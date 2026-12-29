@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. The Bar and the Suites – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-work.htm" title="Part I. Getting to Work">
+<link rel="prev" href="dev-seed.htm" title="Chapter 3. The Seed and the Bootstrap">
+<link rel="next" href="part-dev-compiler.htm" title="Part II. The Compiler">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-work.htm">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 4. The Bar and the Suites</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-seed.htm" title="Chapter 3. The Seed and the Bootstrap"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.htm" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-compiler.htm" title="Part II. The Compiler"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>The Bar and the Suites</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar"><span class="label">4.1. </span>The Bar</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-step"><span class="label">4.1.1. </span>A Step</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-phase1"><span class="label">4.1.2. </span>Phase 1: The Compiler</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-lanes"><span class="label">4.1.3. </span>Phase 2: The Lanes</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-tail"><span class="label">4.1.4. </span>What Runs Alone at the End</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-smaller"><span class="label">4.1.5. </span>Less Than the Bar</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.htm#dev-testing-suites"><span class="label">4.2. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-shape"><span class="label">4.3. </span>How a Suite Is Made</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-literate"><span class="label">4.4. </span>Literate Tests</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-regress"><span class="label">4.5. </span>The Regression Corpus and Its Markers</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-regress-hand"><span class="label">4.5.1. </span>One Fixture by Hand</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.htm#dev-testing-aot"><span class="label">4.6. </span>The AOT Corpus</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-escape"><span class="label">4.7. </span>The Escape Suite</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-fiber"><span class="label">4.8. </span>Fixtures That End Otherwise, and Fixtures That Measure</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-reports"><span class="label">4.9. </span>The Gates of the Reports</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-poison"><span class="label">4.10. </span><code class="envar">SCALY_<wbr>POISON</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-platform"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-packages"><span class="label">4.12. </span>The Suites of the Packages</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-books"><span class="label">4.13. </span>The Programs of the Books</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-outside"><span class="label">4.14. </span>The Suites the Bar Does Not Run</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-choosing"><span class="label">4.15. </span>Choosing a Test for a New Thing</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must"><span class="label">4.16. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-compiler"><span class="label">4.16.1. </span>A Suite Tests the Compiler It Is Handed, and a Change to the Compiler Reaches One Only through the Bootstrap</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-runtime"><span class="label">4.16.2. </span>How a Fixture Is Built Decides Which Runtime It Runs With</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-tree"><span class="label">4.16.3. </span>A Suite Does Not Write into the Tree</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-skip"><span class="label">4.16.4. </span>What Cannot Run Is Skipped by Name, Never Passed Quietly</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>A Fixture Carries Its Own Truth</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>A Runner's Status Is Its Verdict</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>A Program's Output Is Captured, Then Filtered</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.12. </span>A Failure Is Not Run Again</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>Nothing
+    here is tested by a framework. A suite is a directory under
+    <code class="filename">tests/</code> with a script <code class="filename made">run.sh</code>
+    that takes a compiler, builds programs with it, runs them and prints one
+    summary line; a test is a program — a fixture — that says in its own
+    comments what it must print or how it must end. <code class="filename">tools/<wbr>bar.sh</code>,
+    the bar, builds the compiler from the tree and runs nearly all suites
+    side by side. This chapter says what the bar does, step by step; lists
+    every entry of <code class="filename">tests/</code> with what it holds, what it
+    needs and whether the bar runs it; explains the kinds of fixtures and
+    their markers; and ends with the rules a suite keeps and with how a test
+    for a new thing is chosen. How a program of one's own is tested with
+    <b class="command">scal<span class="nb">y t</span>est</b> is in <a class="xref" href="testing.htm">Chapter 10, “Testing” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-testing-bar" class="section">
+<h2 class="title"><span class="label">4.1. </span>The Bar</h2>
+<p class="para"><span id="dev-testing-bar-indexterm-1" class="indexterm"></span><span id="dev-testing-bar-indexterm-2" class="indexterm"></span>The
+      bar is one command, run at the root of the tree:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/bar.sh            <span class="c"># all of it</span>
+tools/bar.sh --quick    <span class="c"># the TypeScript port at its first stage only, without its case yardsticks</span></code></pre>
+<p class="para">It has two phases. The first builds the compiler and is serial,
+      each step feeding the next. The second runs the suites in lanes that
+      start together; inside a lane the steps run one after the other. Three
+      steps that depend on timing follow when the lanes have ended. The exit
+      status is 0 only if every step passed.</p>
+<section id="dev-testing-bar-step" class="section">
+<h3 class="title"><span class="label">4.1.1. </span>A Step</h3>
+<p class="para"><span id="dev-testing-bar-step-indexterm-1" class="indexterm"></span><span id="dev-testing-bar-step-indexterm-2" class="indexterm"></span>Everything
+        the bar runs goes through its function <code class="function">step</code>: a
+        name and a command. The command's output, standard error included,
+        is written to <code class="filename made"><var class="replaceable">name</var>.log</code>
+        in the directory of the run's logs — <code class="envar">BAR_LOG</code>, else a
+        fresh directory the bar makes under <code class="filename made"><span class="nb">/t</span>mp</code>
+        and names in its first line. The step then prints one line: its
+        name, <code class="literal">ok</code> or <code class="literal">FAIL(</code><var class="replaceable">status</var><code class="literal">)</code>,
+        the seconds it took, and the last line of its log that is not
+        blank, cut at ninety characters. A suite that passes ends with
+        its summary line, so that line is what the bar shows. A step whose
+        line shows something else is a suite that listed its failures
+        under the summary, or — a message of a linker, a line of a
+        build — one that stopped before its end; the log has the
+        rest.</p>
+<p class="para"><span id="dev-testing-bar-step-indexterm-3" class="indexterm"></span>The
+        bar exports <code class="envar">SCALY_<wbr>CACHE</code> as the directory
+        <code class="filename made">cache</code> beside the logs: every suite
+        of the run shares one build cache of the tool, and the cache of
+        whoever runs the bar does not collect an entry for every compiler a
+        bar builds. On Linux it appends
+        <code class="literal">glibc<wbr>.malloc<wbr>.hugetlb=0</code> to
+        <code class="envar">GLIBC_<wbr>TUNABLES</code>: with transparent huge pages the
+        compiler's sparse use of its pages costs about twice the memory, and
+        the lanes run side by side.</p>
+</section>
+<section id="dev-testing-bar-phase1" class="section">
+<h3 class="title"><span class="label">4.1.2. </span>Phase 1: The Compiler</h3>
+<p class="para"><span id="dev-testing-bar-phase1-indexterm-1" class="indexterm"></span>Five
+        steps, in this order; the first that fails ends the bar with
+        <code class="literal">bar: phase 1 FAILED</code> and no suite is run.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">mkp</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">mkp</code> generates the parser, the syntax
+              tree, the literate tests and the generated sections of the
+              reference from the grammar and the test documents (<a class="xref" href="dev-grammar.htm">Chapter 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">bootstrap</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>bootstrap.sh</code> builds the
+              compiler from the tree with the compiler built from the seed,
+              and that compiler builds itself:
+              <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>. The bar
+              does not trust the status alone: the log must hold a line
+              that begins with <code class="literal">bootstrap: OK</code>, and it must
+              not hold <code class="literal">Emitter:</code>, the mark of an abort in
+              the emitter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">seed</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>seed.sh</code> emits the seed with
+              that compiler into a directory beside the logs and verifies
+              it — the fixed point, and the programs of
+              <code class="filename">tests<span class="nb">/a</span>ot/</code> (<a class="xref" href="dev-testing.htm#dev-testing-aot">Section 4.6</a>).
+              Then the bar compares the seven files of the seed with those
+              in <code class="filename">seed/</code>; one that differs is copied in.
+              <code class="filename">trust/<wbr>emit.sh</code> writes the compiler as C++
+              the same way, and its four files are copied into
+              <code class="filename">trust/</code> where they differ. Where any file
+              was copied, <code class="filename">seed<span class="nb">/S</span>HA256SUMS</code> is written
+              again. The log ends
+              with <code class="literal">seed unchanged</code> or with
+              <code class="literal">seed REFRESHED:</code> and the files. This is the
+              seed refresh a change of what the compiler emits owes
+              (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">build</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> builds
+              <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> — and the
+              tool and the language server beside it — from that seed. This
+              is the compiler every suite of phase 2 is handed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">interfaces</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>interfaces.sh</code> writes the
+              interfaces of the tree's packages into the cache with that
+              compiler; every lane reads them (<a class="xref" href="dev-modeler.htm">Chapter 6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">tools/<wbr>cycle.sh</code> is not a step of the bar:
+        the fixed point <code class="filename">tools/<wbr>seed.sh</code> verifies is the
+        stronger of the two checks, and its bootstrap is the same one.</p>
+<p class="para">Phase 1 is the part of the bar that writes into the tree: the
+        generated files, <code class="filename">seed/</code>,
+        <code class="filename">trust/</code>, and
+        <code class="filename made">scalyc/<wbr>build/</code>. After a bar over a
+        change of the emitter, the refreshed seed is part of what is
+        committed.</p>
+</section>
+<section id="dev-testing-bar-lanes" class="section">
+<h3 class="title"><span class="label">4.1.3. </span>Phase 2: The Lanes</h3>
+<p class="para"><span id="dev-testing-bar-lanes-indexterm-1" class="indexterm"></span><span id="dev-testing-bar-lanes-indexterm-2" class="indexterm"></span>Each
+        lane is a shell function <code class="function">lane_compiler</code>,
+        <code class="function">lane_lsp</code>, <code class="function">lane_dazzle</code>,
+        <code class="function">lane_ports</code>, <code class="function">lane_tscaly</code>,
+        started in the background with its output in a file of its own. In
+        the lanes compiler, dazzle and ports a step that fails does not end
+        its lane: the steps behind it run, and the lane fails at its
+        end.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">compiler</dt>
+<dd class="listitem"><p class="para">The steps <code class="literal">regress</code>,
+              <code class="literal">selfhosted</code>, <code class="literal">target</code>,
+              <code class="literal">wasm</code>, <code class="literal">fiber</code>,
+              <code class="literal">escape</code>, <code class="literal">pointer-<wbr>report</code>,
+              <code class="literal">write-<wbr>report</code>, <code class="literal">task<span class="nb">-p</span>lan</code>,
+              <code class="literal">gpu<span class="nb">-p</span>lan</code>, <code class="literal">gpu</code>,
+              <code class="literal">math</code>, <code class="literal">tensor</code>,
+              <code class="literal">abi</code>, <code class="literal">published</code>,
+              <code class="literal">debuginfo</code> and <code class="literal">trust</code>, in
+              that order. Each but three is the suite of that name under
+              <code class="filename">tests/</code>, handed
+              <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>.
+              <code class="literal">abi</code> takes no compiler.
+              <code class="literal">published</code> is
+              <code class="filename">tools/<wbr>published.sh</code>: a version of a
+              package that was published is in the working tree what it was
+              at the commit recorded for it (<a class="xref" href="dev-packages.htm">Chapter 13</a>).
+              <code class="literal">trust</code> is <code class="filename">trust/<wbr>check.sh</code>:
+              the compiler built from the C++ in
+              <code class="filename">trust/</code> emits the seed byte for byte
+              (<a class="xref" href="dev-seed.htm">Chapter 3</a>); on Windows the lane says
+              <code class="literal">SKIP trust (a POSIX build)</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">lsp</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, with two variables
+              set. <code class="envar">SCALYLS_<wbr>PREBUILT</code> names the language server
+              phase 1 built, so the suite does not build one of its own.
+              <code class="envar">SCALYLS_<wbr>BUDGET_MS</code> raises the time the server
+              gives a request to 300000 milliseconds: the budget is sized
+              for a machine that does nothing else, and beside the other
+              lanes a request over the whole tree outruns it and is
+              answered empty.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">dazzle</dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-bar-lanes-indexterm-3" class="indexterm"></span>The
+              DSSSL engine is a repository of its own, expected beside this
+              one or where <code class="envar">DAZZLE_REPO</code> says. With it there,
+              the lane first says at which commit it stands, and whether
+              <code class="filename">tools/<wbr>dazzle.pin</code> names another. The step
+              <code class="literal">dazzle</code> runs that repository's own
+              <code class="filename made">tests/<wbr>run.sh</code> with this tree's
+              compiler and under <code class="envar">SCALY_<wbr>POISON</code>; the step
+              <code class="literal">dazzle-<wbr>codegen</code> is
+              <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>. Without the
+              checkout the lane prints one line that begins
+              <code class="literal">SKIP dazzle, dazzle-<wbr>codegen</code> and says where
+              to clone it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ports</dt>
+<dd class="listitem"><p class="para">The suites of the packages and of the tool and the books:
+              <code class="literal">http</code>, <code class="literal">json</code>,
+              <code class="literal">compress</code>, <code class="literal">sqlite</code>,
+              <code class="literal">tds</code>, <code class="literal">tls</code>,
+              <code class="literal">h3</code>, <code class="literal">pg</code>,
+              <code class="literal">redis</code>, <code class="literal">tool</code>,
+              <code class="literal">tour</code>, <code class="literal">book</code>,
+              <code class="literal">mlbook</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">tscaly</dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-bar-lanes-indexterm-4" class="indexterm"></span>The
+              TypeScript port, a repository of its own too
+              (<code class="envar">TSCALY_REPO</code>, else beside this one), tested
+              with this tree's compiler: its suite at its second stage —
+              at the first with <code class="option"><span class="nb">--q</span>uick</code> — and, without
+              <code class="option"><span class="nb">--q</span>uick</code>, its two case yardsticks side by
+              side. A count of <code class="literal">UNEXPLAINED</code> units or of
+              <code class="literal">CRASH</code> that is not zero fails the lane.
+              Without the checkout: <code class="literal">SKIP tscaly</code>, by
+              name. <code class="filename">tools/<wbr>tscaly.pin</code> names the commit
+              the tree was last green with.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The tscaly lane opens with the largest compilation of the bar,
+        and the lsp and dazzle lanes open with their own largest. So those
+        two, and the ports lane beside them, wait
+        (<code class="function">await_<wbr>tscaly_<wbr>build</code>) until
+        the port's suite has compiled its package, or until that lane's
+        first step is over or was skipped. The lanes dazzle, ports and tscaly
+        raise the stack limit first (<code class="literal">ulimit <span class="nb">-s</span> 65520</code>).</p>
+<p class="para"><span id="dev-testing-bar-lanes-indexterm-5" class="indexterm"></span>A
+        sixth lane, <code class="literal">vscode</code>, runs only without
+        <code class="option"><span class="nb">--q</span>uick</code> and with both
+        <code class="envar">BAR_VSCODE_<wbr>SCENARIO</code> and
+        <code class="envar">BAR_VSCODE_<wbr>BASELINE</code> set: it builds the port's bench
+        program and runs the scenario once; the first lines of what it
+        prints — <code class="envar">BAR_VSCODE_<wbr>LINES</code> of them, else as many as
+        the baseline has — must be the baseline's.</p>
+</section>
+<section id="dev-testing-bar-tail" class="section">
+<h3 class="title"><span class="label">4.1.4. </span>What Runs Alone at the End</h3>
+<p class="para"><span id="dev-testing-bar-tail-indexterm-1" class="indexterm"></span>When
+        all lanes have ended, three steps run one after the other with
+        nothing beside them: <code class="literal">cluster</code>
+        (<code class="filename">tests/<wbr>cluster/<wbr>run.sh</code>), whose programs wait a
+        bounded time for each other; <code class="literal">fiber-<wbr>alone</code> and
+        <code class="literal">wasm<span class="nb">-a</span>lone</code>, which run the fixtures of the fiber
+        and wasm suites that are marked <code class="literal">; Isolated:</code>. The
+        compiler lane built those and left them in a directory
+        (<code class="envar">FIBER_<wbr>DEFER</code>, <code class="envar">WASM_DEFER</code>);
+        <a class="xref" href="dev-testing.htm#dev-testing-fiber">Section 4.8</a> says why.</p>
+<p class="para">Then the bar prints what each lane wrote, the seconds of both
+        phases with <code class="literal">PASS</code> or <code class="literal">FAIL</code>, and
+        the highest swap use it saw: beside the run a loop writes a line of
+        the machine's memory every ten seconds into
+        <code class="filename made">memory.txt</code> of the logs. A machine
+        that swaps under the lanes measures nothing.</p>
+</section>
+<section id="dev-testing-bar-smaller" class="section">
+<h3 class="title"><span class="label">4.1.5. </span>Less Than the Bar</h3>
+<p class="para"><span id="dev-testing-bar-smaller-indexterm-1" class="indexterm"></span>Every
+        suite can be run by itself with a compiler as its argument, which
+        is what one does while working on a piece:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/bootstrap.sh                        <span class="c"># the compiler from the tree: /tmp/scalyc_stage2</span>
+tests/regress/run.sh                      <span class="c"># ... is what most suites take by default</span>
+tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</code></pre>
+<p class="para"><code class="filename">tools/<wbr>bootstrap.sh</code> with
+        <code class="option"><span class="nb">--s</span>tage1</code> stops at the first stage,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</code>, which is the
+        new compiler already; it is then named to the suite, because that
+        mode removes <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>.
+        <b class="command">.<span class="nb">/b</span>uild.s<span class="nb">h t</span>est</b> builds from the seed and runs
+        the suites regress, selfhosted, target and fiber on
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> — the compiler
+        of the committed seed, not of the tree
+        (<a class="xref" href="dev-testing.htm#dev-testing-must-compiler">Section 4.16.1</a>).</p>
+</section>
+</section>
+<section id="dev-testing-suites" class="section">
+<h2 class="title"><span class="label">4.2. </span>The Suites</h2>
+<p class="para"><span id="dev-testing-suites-indexterm-1" class="indexterm"></span>Every
+      entry of <code class="filename">tests/</code>, in the order of the directory.
+      The last column names the lane and the step of the bar, or says that
+      the bar does not run it. "Needs" is what the suite needs beyond a
+      built compiler, bash and the C compiler of a build
+      (<a class="xref" href="dev-building.htm">Chapter 2</a>); what a suite says where a need is
+      not met is in <a class="xref" href="dev-testing.htm#dev-testing-must-skip">Section 4.16.4</a>.</p>
+<div id="dev-testing-suites-table" class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 19%"><col style="width: 41%"><col style="width: 24%"><col style="width: 16%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Entry</th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Needs</th>
+<th class="entry" scope="col">In the bar</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/a</span>bi/</code><span id="dev-testing-suites-table-indexterm-1" class="indexterm"></span></td>
+<td class="entry">the <code class="code">extern</code> declarations against the C they stand for: the width of a result, the widths of parameters (pinned by their count), one symbol declared twice, a bare <code class="code">long</code> in the tree's own C files, and the same widths for wasm32</td>
+<td class="entry">python3; C headers and LLVM's for the widths, a wasi-sdk for wasm32 — each part skipped by name without</td>
+<td class="entry">compiler: <code class="literal">abi</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>agents/</code><span id="dev-testing-suites-table-indexterm-2" class="indexterm"></span></td>
+<td class="entry">every program of <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code> runs under <b class="command">scal<span class="nb">y r</span>un</b> and ends and prints as the file says</td>
+<td class="entry">a <b class="command">scaly</b> — by default the installed one on the path —, python3</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/a</span>ot/</code><span id="dev-testing-suites-table-indexterm-3" class="indexterm"></span></td>
+<td class="entry">the AOT corpus: small programs through the whole way to a linked binary, with the output each must print in its comments (<a class="xref" href="dev-testing.htm#dev-testing-aot">Section 4.6</a>)</td>
+<td class="entry">nothing more</td>
+<td class="entry">no step of its own: the step <code class="literal">seed</code> runs it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/b</span>ook/</code><span id="dev-testing-suites-table-indexterm-4" class="indexterm"></span></td>
+<td class="entry">the programs of the User's Guide's chapters on scaling print what the screen under each says, with the pool of workers and with one worker; a transcript is run command by command</td>
+<td class="entry">python3</td>
+<td class="entry">ports: <code class="literal">book</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/c</span>ard/</code><span id="dev-testing-suites-table-indexterm-5" class="indexterm"></span></td>
+<td class="entry">vectors that live on a page's graphics card: each program built for this machine and for the browser, the page printing what the native program prints</td>
+<td class="entry">a Chrome with WebGPU, a wasi-sdk, node; skipped by name without one</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>choose.sgm</code>, <code class="filename">tests/<wbr>controlflow.sgm</code>, <code class="filename">tests/<wbr>definitions.sgm</code>, <code class="filename">tests/<wbr>expressions.sgm</code></td>
+<td class="entry">the literate tests: prose and tests in one document each, from which <code class="filename">mkp</code> generates <code class="filename">tests/<wbr>selfhosted/</code> and four files of sections for the reference (<a class="xref" href="dev-testing.htm#dev-testing-literate">Section 4.4</a>)</td>
+<td class="entry">a DSSSL engine, to generate</td>
+<td class="entry">no: sources; the step <code class="literal">mkp</code> generates from them</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>cluster/</code><span id="dev-testing-suites-table-indexterm-6" class="indexterm"></span></td>
+<td class="entry">regions sent between processes and rounds of a loop run by helpers: round trips in one process and over TCP on the loopback, a peer killed, two builds that refuse each other, a distributed trainer against a single node (<a class="xref" href="dev-scaling.htm">Chapter 9</a>)</td>
+<td class="entry">nothing more; the case of two processors needs an arm64 Mac with Rosetta 2 and is skipped by name elsewhere</td>
+<td class="entry">at the end, alone: <code class="literal">cluster</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>compress/</code><span id="dev-testing-suites-table-indexterm-7" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">compress</code></td>
+<td class="entry">libdeflate; skipped by name without</td>
+<td class="entry">ports: <code class="literal">compress</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/c</span>pp/</code><span id="dev-testing-suites-table-indexterm-8" class="indexterm"></span></td>
+<td class="entry">the C++ emitter against the LLVM one: its own programs, the AOT corpus and what of the regression corpus runs by itself are built both ways and must print and end the same (<a class="xref" href="dev-emitter.htm">Chapter 10</a>)</td>
+<td class="entry">a C++ compiler (<code class="envar">CXX</code>)</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/</code><span id="dev-testing-suites-table-indexterm-9" class="indexterm"></span></td>
+<td class="entry">one suite, <code class="filename">tests/<wbr>dazzle/<wbr>codegen/</code>: the engine runs every generator <code class="filename">mkp</code> runs, in a scratch directory, and each generated file the gate lists is the committed one byte for byte (<a class="xref" href="dev-grammar.htm">Chapter 5</a>)</td>
+<td class="entry">the engine's checkout; skipped by name without</td>
+<td class="entry">dazzle: <code class="literal">dazzle-<wbr>codegen</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>debuginfo/</code><span id="dev-testing-suites-table-indexterm-10" class="indexterm"></span></td>
+<td class="entry"><code class="option"><span class="nb">-g</span></code>: bindings, parameters and strings reach the debug information, a build without it carries none; values read in the debugger, and the debugger driven as an editor drives it (<a class="xref" href="dev-emitter.htm">Chapter 10</a>)</td>
+<td class="entry"><b class="command">llvm<span class="nb">-d</span>warfdump</b> (on Windows <b class="command">llvm<span class="nb">-p</span>dbutil</b>), skipped by name without; <b class="command">lldb</b>, <b class="command">lldb<span class="nb">-d</span>ap</b> and python3 for the last two parts</td>
+<td class="entry">compiler: <code class="literal">debuginfo</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>escape/</code><span id="dev-testing-suites-table-indexterm-11" class="indexterm"></span></td>
+<td class="entry">the escape check: programs the compiler must refuse and programs it must take (<a class="xref" href="dev-testing.htm#dev-testing-escape">Section 4.7</a>)</td>
+<td class="entry">python3</td>
+<td class="entry">compiler: <code class="literal">escape</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>fiber/</code><span id="dev-testing-suites-table-indexterm-12" class="indexterm"></span></td>
+<td class="entry">the runtime's fibers and what is built on them: channels, the scheduler, sockets, threads, the pool, parallel loops and their faults (<a class="xref" href="dev-testing.htm#dev-testing-fiber">Section 4.8</a>)</td>
+<td class="entry">python3</td>
+<td class="entry">compiler: <code class="literal">fiber</code>; at the end: <code class="literal">fiber-<wbr>alone</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/g</span>pu/</code><span id="dev-testing-suites-table-indexterm-13" class="indexterm"></span></td>
+<td class="entry"><code class="option"><span class="nb">--g</span>pu</code>: the kernel's source for both kinds of card, pinned as text; every program prints with the card what it prints without. Its directory <code class="filename">tests/<wbr>gpu<span class="nb">/w</span>eb/</code> is a suite of its own, in a browser (<a class="xref" href="dev-testing.htm#dev-testing-outside">Section 4.14</a>)</td>
+<td class="entry">a Metal device for the card's runs, wgpu-native for WebGPU's; each skipped by name without</td>
+<td class="entry">compiler: <code class="literal">gpu</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>gpu<span class="nb">-p</span>lan/</code><span id="dev-testing-suites-table-indexterm-14" class="indexterm"></span></td>
+<td class="entry">the report of <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code>: which parallel loop a card could run (<a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a>)</td>
+<td class="entry">nothing more</td>
+<td class="entry">compiler: <code class="literal">gpu<span class="nb">-p</span>lan</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/h</span>3/</code><span id="dev-testing-suites-table-indexterm-15" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">h3</code></td>
+<td class="entry">ngtcp2 with its OpenSSL part, OpenSSL 3.5; skipped by name without. perl, for the time limit</td>
+<td class="entry">ports: <code class="literal">h3</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/h</span>ttp/</code><span id="dev-testing-suites-table-indexterm-16" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">http</code>; and two programs of <code class="filename">tools/<wbr>bench/<wbr>httparena/</code> that no other suite builds must compile</td>
+<td class="entry">perl, for the time limit</td>
+<td class="entry">ports: <code class="literal">http</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>install/</code><span id="dev-testing-suites-table-indexterm-17" class="indexterm"></span></td>
+<td class="entry">the public installers: the archives made of this tree, installed into a scratch prefix, and what a newcomer does with the result (<a class="xref" href="dev-release.htm">Chapter 17</a>)</td>
+<td class="entry">what a release build needs</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/j</span>it/</code><span id="dev-testing-suites-table-indexterm-18" class="indexterm"></span></td>
+<td class="entry">two programs run in the compiler's process through <code class="option"><span class="nb">--j</span>it</code>: one that allocates there, one that reads the arguments of its <code class="function">main</code></td>
+<td class="entry">perl</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/j</span>son/</code><span id="dev-testing-suites-table-indexterm-19" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">json</code></td>
+<td class="entry">nothing more</td>
+<td class="entry">ports: <code class="literal">json</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/l</span>sp/</code><span id="dev-testing-suites-table-indexterm-20" class="indexterm"></span></td>
+<td class="entry">the language server: built, its unit tests, and requests sent to it as an editor sends them (<a class="xref" href="dev-lsp.htm">Chapter 14</a>)</td>
+<td class="entry">LLVM's library to link with, python3</td>
+<td class="entry">lsp: <code class="literal">lsp</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/m</span>ath/</code><span id="dev-testing-suites-table-indexterm-21" class="indexterm"></span></td>
+<td class="entry">the functions of <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>math<wbr>.scaly</code> against exact values, and the same bits from a build for another processor</td>
+<td class="entry">python3; the second part an arm64 Mac with Rosetta 2, skipped by name elsewhere</td>
+<td class="entry">compiler: <code class="literal">math</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>mlbook/</code><span id="dev-testing-suites-table-indexterm-22" class="indexterm"></span></td>
+<td class="entry">the book "Machine Learning with Scaly": its programs print what their screens say, the German book is the English one section by section, its pages and formulas are set, the programs beside it print what they must</td>
+<td class="entry">python3; the engine for the pages, numpy, a set of data and node for single programs — each part skipped by name without</td>
+<td class="entry">ports: <code class="literal">mlbook</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/p</span>g/</code><span id="dev-testing-suites-table-indexterm-23" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">pg</code></td>
+<td class="entry">OpenSSL 3, skipped by name without; a server for the tests that name one (<code class="envar">PGTEST_URL</code>), each skipped by name without; perl, for the time limit</td>
+<td class="entry">ports: <code class="literal">pg</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>platform.sh</code></td>
+<td class="entry">no suite: what the runners do differently on Windows, sourced by them (<a class="xref" href="dev-testing.htm#dev-testing-platform">Section 4.11</a>)</td>
+<td class="entry">—</td>
+<td class="entry">no: the suites source it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>pointer-<wbr>report/</code><span id="dev-testing-suites-table-indexterm-24" class="indexterm"></span></td>
+<td class="entry">the report of <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code> (<a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a>)</td>
+<td class="entry">nothing more</td>
+<td class="entry">compiler: <code class="literal">pointer-<wbr>report</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>redis/</code><span id="dev-testing-suites-table-indexterm-25" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">redis</code></td>
+<td class="entry">a server for the tests that name one (<code class="envar">REDISTEST_URL</code>), each skipped by name without; perl, for the time limit</td>
+<td class="entry">ports: <code class="literal">redis</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>regress/</code><span id="dev-testing-suites-table-indexterm-26" class="indexterm"></span></td>
+<td class="entry">the regression corpus: one program for each thing the compiler or the runtime once did wrong (<a class="xref" href="dev-testing.htm#dev-testing-regress">Section 4.5</a>)</td>
+<td class="entry">python3</td>
+<td class="entry">compiler: <code class="literal">regress</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>selfhosted/</code><span id="dev-testing-suites-table-indexterm-27" class="indexterm"></span></td>
+<td class="entry">the generated literate tests, run in the compiler's process (<a class="xref" href="dev-testing.htm#dev-testing-literate">Section 4.4</a>)</td>
+<td class="entry">perl</td>
+<td class="entry">compiler: <code class="literal">selfhosted</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>selfscale/</code><span id="dev-testing-suites-table-indexterm-28" class="indexterm"></span></td>
+<td class="entry">a yardstick, not a gate: programs written without any annotation, timed on one worker against the pool</td>
+<td class="entry">python3; an optimised runtime archive</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>sqlite/</code><span id="dev-testing-suites-table-indexterm-29" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">sqlite</code></td>
+<td class="entry">libsqlite3; skipped by name without</td>
+<td class="entry">ports: <code class="literal">sqlite</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>target/</code><span id="dev-testing-suites-table-indexterm-30" class="indexterm"></span></td>
+<td class="entry"><code class="option"><span class="nb">--t</span>arget</code>: an object for each of four 64-bit targets, two for Windows and one for WebAssembly is of that target; a triple that is none is refused. <code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code>, run by hand, links and runs one of them</td>
+<td class="entry"><b class="command">llvm<span class="nb">-o</span>bjdump</b> for two checks, each skipped by name without</td>
+<td class="entry">compiler: <code class="literal">target</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>task<span class="nb">-p</span>lan/</code><span id="dev-testing-suites-table-indexterm-31" class="indexterm"></span></td>
+<td class="entry">the report of <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>: the slots a parallel loop may write (<a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a>)</td>
+<td class="entry">nothing more</td>
+<td class="entry">compiler: <code class="literal">task<span class="nb">-p</span>lan</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/t</span>ds/</code><span id="dev-testing-suites-table-indexterm-32" class="indexterm"></span></td>
+<td class="entry">the package <code class="literal">tds</code></td>
+<td class="entry">a SQL Server on this machine (<code class="envar">TDSTEST_PORT</code>, <code class="envar">TDSTEST_<wbr>PASSWORD</code>); the whole suite is skipped by name without</td>
+<td class="entry">ports: <code class="literal">tds</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>tensor/</code><span id="dev-testing-suites-table-indexterm-33" class="indexterm"></span></td>
+<td class="entry">the kernels of the tensor module against reference values, built with <code class="option"><span class="nb">-O</span>2</code>, each of the plain kernels required to be planned parallel; gradients, training and sampling</td>
+<td class="entry">nothing more</td>
+<td class="entry">compiler: <code class="literal">tensor</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/t</span>ls/</code><span id="dev-testing-suites-table-indexterm-34" class="indexterm"></span></td>
+<td class="entry">the packages <code class="literal">tls</code> and <code class="literal">https</code>, with a certificate made for the run</td>
+<td class="entry">OpenSSL 3; skipped by name without. perl, for the time limit</td>
+<td class="entry">ports: <code class="literal">tls</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/t</span>ool/</code><span id="dev-testing-suites-table-indexterm-35" class="indexterm"></span></td>
+<td class="entry">the tool <b class="command">scaly</b>: its commands over a build cache of the run's own, from a first build to fetching and publishing packages against local repositories (<a class="xref" href="dev-cli.htm">Chapter 11</a>)</td>
+<td class="entry">git for the cases that fetch and publish and python3 for the session at a terminal, each skipped by name without; cases of one system are skipped by name on the others</td>
+<td class="entry">ports: <code class="literal">tool</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/t</span>our/</code><span id="dev-testing-suites-table-indexterm-36" class="indexterm"></span></td>
+<td class="entry">every program of the tutorial's tour and of the playground's chapters runs and prints or draws; the German playground has the English one's sections and as many programs</td>
+<td class="entry">python3</td>
+<td class="entry">ports: <code class="literal">tour</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests<span class="nb">/w</span>asm/</code><span id="dev-testing-suites-table-indexterm-37" class="indexterm"></span></td>
+<td class="entry">programs built for <code class="literal">wasm32-<wbr>wasip1</code> under two hosts, the regression corpus again for that target, then the profile with threads and a cluster in one process (<a class="xref" href="dev-web.htm">Chapter 16</a>)</td>
+<td class="entry">a wasi-sdk and a node that starts; the whole suite is skipped by name without</td>
+<td class="entry">compiler: <code class="literal">wasm</code>; at the end: <code class="literal">wasm<span class="nb">-a</span>lone</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>win32/</code><span id="dev-testing-suites-table-indexterm-38" class="indexterm"></span></td>
+<td class="entry">for Windows alone: <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code> emits the AOT and fiber corpora as Windows objects on one machine and links and runs them on another; <code class="filename">tests/<wbr>win32/<wbr>static-<wbr>llvm.sh</code>, an experiment in linking; small programs in C and assembly for the Windows side of the runtime's lowest layer: the context switch, the guard page of a fiber's stack, the event backend, a catch point</td>
+<td class="entry">a Windows machine, for all but the emitting half of <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code></td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>write-<wbr>report/</code><span id="dev-testing-suites-table-indexterm-39" class="indexterm"></span></td>
+<td class="entry">the report of <code class="option"><span class="nb">--w</span>rite-<wbr>report</code>, plain and over data named as frozen, and the violations <code class="option"><span class="nb">--p</span>urity-<wbr>check</code> lists (<a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a>)</td>
+<td class="entry">nothing more</td>
+<td class="entry">compiler: <code class="literal">write-<wbr>report</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-testing-shape" class="section">
+<h2 class="title"><span class="label">4.3. </span>How a Suite Is Made</h2>
+<p class="para"><span id="dev-testing-shape-indexterm-1" class="indexterm"></span>A
+      runner changes to the root of the tree, sources
+      <code class="filename">tests/<wbr>platform.sh</code> — most do —,
+      and takes the compiler as its first argument. Where it needs the tool too — to build a program with
+      its packages out of the build cache — it asks
+      <code class="filename">tools/<wbr>scaly<span class="nb">-o</span>f.sh</code> for the
+      <b class="command">scaly</b> that lies beside that
+      <b class="command">scalyc</b>: every build makes the two beside each
+      other, named alike but for the <code class="literal">c</code>. It then walks
+      the fixtures of its directory, counts, and ends with one line and a
+      status:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/selfhosted/run.sh scalyc choose</code></pre>
+<pre class="screen">
+selfhosted: 14 PASS, 0 FAIL (scalyc)</pre>
+<pre class="programlisting">
+<code class="language-sh">tests/json/run.sh scalyc</code></pre>
+<pre class="screen">
+json: 5 PASS, 0 FAIL</pre>
+<p class="para">(The compiler here is one on the path, named by its bare name;
+      the first runner prints the name back.) A failure adds the fixture's
+      name and what it did to the line or under it, and the status is 1.
+      The status and that line are all the bar reads.</p>
+<p class="para"><span id="dev-testing-shape-indexterm-2" class="indexterm"></span>The
+      simplest fixture is a program with a comment that says what it
+      prints. Comments in Scaly begin with a semicolon, and a line
+      <code class="literal">; Expected: </code><var class="replaceable">text</var> is one
+      line of the program's standard output. The suites of the packages,
+      the AOT corpus, and the fiber and cluster suites read it. The larger
+      corpora have more markers; the sections below list them.</p>
+<p class="para">Two defaults for the compiler are in use, and it is worth knowing
+      which a suite has when it is run without an argument. The suites of
+      the compiler — regress, selfhosted, escape, fiber, target, wasm,
+      cluster, gpu, math, tensor, debuginfo, lsp, jit, cpp and the gates
+      of the reports — take
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, the compiler
+      <code class="filename">tools/<wbr>bootstrap.sh</code> built from the tree
+      (<code class="varname">SCALY_<wbr>STAGE_<wbr>DEFAULT</code> of
+      <code class="filename">tests/<wbr>platform.sh</code>). The suites of the packages,
+      of the tool and of the books, and card and selfscale, take
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>. The bar hands
+      every one of them the second.</p>
+</section>
+<section id="dev-testing-literate" class="section">
+<h2 class="title"><span class="label">4.4. </span>Literate Tests</h2>
+<p class="para"><span id="dev-testing-literate-indexterm-1" class="indexterm"></span><span id="dev-testing-literate-indexterm-2" class="indexterm"></span><span id="dev-testing-literate-indexterm-3" class="indexterm"></span>Four
+      SGML documents — <code class="filename">tests/<wbr>expressions.sgm</code>,
+      <code class="filename">tests/<wbr>definitions.sgm</code>,
+      <code class="filename">tests/<wbr>choose.sgm</code> and
+      <code class="filename">tests/<wbr>controlflow.sgm</code> — hold what the language
+      does for small inputs, as prose with tests in it. Their document type
+      is <code class="filename">test.dtd</code>: a <code class="tag">suite</code> of
+      <code class="tag">category</code> elements, each with <code class="tag">tests</code> groups, each
+      a <code class="tag">prose</code> and its <code class="tag">test</code> elements. A test is an
+      <code class="tag">input</code> and an <code class="tag">expect</code>, with an
+      <code class="tag">id</code>; end tags are left out, as the
+      document type allows:</p>
+<pre class="programlisting">
+<code class="language-sgml">&#60;<span class="t">test</span> <span class="a">id</span> = <span class="a">choose-bind-value</span> <span class="a">program</span> = <span class="a">program</span>&#62;&#60;<span class="t">input</span>&#62;define Result union(Ok: int, Err: int)
+choose Result.Ok(42): when x: Ok: x + 1 else 0&#60;<span class="t">expect</span>&#62;43</code></pre>
+<p class="para"><code class="filename">mkp</code> runs a stylesheet over each document
+      (<code class="filename">codegen/<wbr>test-<wbr>choose.dsl</code> and its three
+      siblings) and writes two things. One is a file of sections for the reference of the User's Guide,
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated-<wbr>choose.xml</code> and so on,
+      which the chapters on expressions, definitions and control flow
+      include (<a class="xref" href="expressions.htm">Chapter 19, “Expressions” in <cite>User's Guide</cite></a>,
+      <a class="xref" href="definitions.htm">Chapter 18, “Definitions” in <cite>User's Guide</cite></a>, <a class="xref" href="controlflow.htm">Chapter 20, “Control Flow” in <cite>User's Guide</cite></a>):
+      there the tests are the examples. The other is one program for every
+      test, <code class="filename made">tests/<wbr>selfhosted/<wbr><var class="replaceable">suite</var>__<wbr><var class="replaceable">id</var><wbr>.scaly</code>;
+      <code class="filename">codegen/<wbr>testscaly.scm</code> writes them. The last
+      line of the input is taken as the expression whose value is tested,
+      the lines before it as what it needs. For the test above:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; generated by ./mkp from tests/choose.sgm - DO NOT EDIT</span>
+<span class="c">; test: choose-bind-value</span>
+<span class="c">; mode: run</span>
+<span class="c">; expect: 43</span>
+<span class="k">define</span> Result <span class="k">union</span>(Ok: int, Err: int)
+<span class="k">let</span> literate_result (<span class="k">choose</span> Result.Ok(<span class="n">42</span>): <span class="k">when</span> x: Ok: x + <span class="n">1</span> <span class="k">else</span> <span class="n">0</span>)
+<span class="k">if</span> literate_result = (<span class="n">43</span>)
+    print(<span class="s">"PASS"</span>)
+<span class="k">else</span>
+    print(<span class="s">"FAIL"</span>)</code></pre>
+<p class="para">Where the expected value is a whole number or a truth value, the
+      program is of <code class="literal">; mode: run</code> and checks itself. For
+      every other kind of value the generator writes the input as it is,
+      with <code class="literal">; mode: compile</code>. A test with the attribute
+      <code class="tag">skip</code> gets no program. The attribute
+      <code class="tag">program</code> changes nothing in the
+      generated program: it makes the reference set the input as a
+      listing, for an input of several lines.</p>
+<p class="para"><span id="dev-testing-literate-indexterm-4" class="indexterm"></span><span id="dev-testing-literate-indexterm-5" class="indexterm"></span><code class="filename">tests/<wbr>selfhosted/<wbr>run.sh</code>
+      takes a compiler and, as a second argument, a part of a name to run
+      only the tests that have it. A test of mode <code class="literal">run</code>
+      goes through the compiler's own process
+      (<code class="option"><span class="nb">--j</span>it</code>) and must print <code class="literal">PASS</code>
+      with status 0; one of mode <code class="literal">compile</code> only has to be
+      planned (<code class="option"><span class="nb">--p</span>lan</code> <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code>).
+      Each has thirty seconds (<code class="envar">TIMEOUT_SECS</code>).</p>
+<p class="para"><span id="dev-testing-literate-indexterm-6" class="indexterm"></span><code class="filename">mkt</code>,
+      at the root, is the old name for generating the literate tests. It
+      does nothing but hand on to <code class="filename">mkp</code>, so that there
+      is one place that lists the generators.</p>
+</section>
+<section id="dev-testing-regress" class="section">
+<h2 class="title"><span class="label">4.5. </span>The Regression Corpus and Its Markers</h2>
+<p class="para"><span id="dev-testing-regress-indexterm-1" class="indexterm"></span><span id="dev-testing-regress-indexterm-2" class="indexterm"></span><span id="dev-testing-regress-indexterm-3" class="indexterm"></span><code class="filename">tests/<wbr>regress/</code>
+      is the largest corpus: several hundred programs, each written when
+      something was found wrong and mended.
+      <code class="filename">tests/<wbr>regress/<wbr>run.sh</code> sets up — the platform,
+      the compiler and its tool, one build first so that the cache holds
+      the runtime — and hands on to
+      <code class="filename">tests/<wbr>regress/<wbr>run.py</code>, which runs the fixtures
+      side by side (<code class="envar">REGRESS_JOBS</code> at once, by default as
+      many as the machine has cores) and gives each one verdict. What a
+      fixture must do is said by markers in its comments, each at the
+      beginning of a line; only one branch goes by the file's name.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">no marker</dt>
+<dd class="listitem"><p class="para">The program is built with the tool and run. It must print
+            exactly <code class="literal">PASS</code> on its standard output. The
+            program checks itself; this is the usual fixture.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a name that begins with <code class="literal">xfail_</code></dt>
+<dd class="listitem"><p class="para">The build must fail, and what the compiler said must
+            contain the text of the fixture's line
+            <code class="literal">; xfail: </code><var class="replaceable">text</var>.
+            This is how a diagnostic is held: by its wording, with file,
+            line and column where the marker gives them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; expect<span class="nb">-r</span>c: </code><var class="replaceable">n</var></dt>
+<dd class="listitem"><p class="para">The program must build, and then end with that status;
+            every line <code class="literal">; expect<span class="nb">-o</span>ut: </code><var class="replaceable">text</var>
+            must occur in what it wrote, standard error included. This is
+            the branch for what stops a program at run time
+            (<a class="xref" href="dev-runtime.htm">Chapter 12</a>): a program that is stopped
+            cannot print <code class="literal">PASS</code>.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; Gate: Array.at -- the borrowed reference.</span>
+<span class="c">; expect-rc: 15</span>
+<span class="c">; expect-out: Array.at: index out of bounds</span></code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; expect<span class="nb">-i</span>r: </code><var class="replaceable">text</var></dt>
+<dd class="listitem"><p class="para">The file is compiled with <code class="option"><span class="nb">-S</span></code> by the
+            compiler itself, not built and not run, and the LLVM IR must
+            contain every such line. For a fault that shows in what is
+            emitted and not in what a program prints, and for a fixture
+            that cannot be linked.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Four more markers change how a fixture is compiled or run.
+      <code class="literal">; args: </code> gives options to the compiler; it is read
+      in every branch but that of <code class="literal">; expect<span class="nb">-r</span>c:</code>.
+      <code class="literal">; env: </code><var class="replaceable">NAME</var><code class="literal">=</code><var class="replaceable">value</var>
+      sets a variable for the compile, in the branches of
+      <code class="literal">xfail_</code> and <code class="literal">; expect<span class="nb">-i</span>r:</code>: the
+      fixtures that bring a home of their own — a directory
+      <code class="filename made">tests/<wbr>regress/<wbr><var class="replaceable">name</var>_home</code>
+      with packages, named by <code class="envar">SCALY_HOME</code> — are of these two
+      kinds. <code class="literal">; run<span class="nb">-e</span>nv: </code> sets a variable for the
+      program, in the branch without a marker.
+      <code class="literal">; link: llvm</code> adds LLVM's library to the link.</p>
+<p class="para"><span id="dev-testing-regress-indexterm-4" class="indexterm"></span>The
+      same driver runs the corpus for another target.
+      <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> sets
+      <code class="envar">REGRESS_<wbr>TARGET</code> (every build gets
+      <code class="option"><span class="nb">--t</span>arget</code>), <code class="envar">REGRESS_RUN</code> (the command
+      that runs a built program, which then also has a time limit),
+      <code class="envar">REGRESS_SKIP</code> (a file of lines, a fixture and the
+      reason it is left out: <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code>) and
+      <code class="envar">REGRESS_NAME</code>. With a target the fixtures of
+      <code class="literal">; expect<span class="nb">-i</span>r:</code> and <code class="literal">; link: llvm</code>
+      are skipped, and the summary line has a third count,
+      <code class="literal">SKIP</code>.</p>
+<section id="dev-testing-regress-hand" class="section">
+<h3 class="title"><span class="label">4.5.1. </span>One Fixture by Hand</h3>
+<p class="para"><span id="dev-testing-regress-hand-indexterm-1" class="indexterm"></span>The
+        driver has no filter; it runs the whole corpus. But a fixture is
+        an ordinary program, and what the driver does with it is two
+        commands, with the tool that lies beside the compiler under test.
+        The fixture shown above, which must be stopped at run time:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tests/regress/trap_array_at.scaly -o <span class="s">"$TMPDIR/trap_array_at"</span>
+<span class="s">"$TMPDIR/trap_array_at"</span>; <span class="k">echo</span> <span class="s">"status $?"</span></code></pre>
+<pre class="screen">
+Array.at: index out of bounds (index 2, length 2)
+status 15</pre>
+<p class="para">And one that must be refused. Its marker is
+        <code class="literal">; xfail: not a single character</code>, and its
+        program begins with the line <code class="code">let c: char "ab"</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tests/regress/xfail_char_multichar.scaly -o <span class="s">"$TMPDIR/x"</span>; <span class="k">echo</span> <span class="s">"status $?"</span></code></pre>
+<pre class="screen">
+tests/regress/xfail_char_multichar.scaly:4:13: error: not a single character: "ab" has 2 bytes; a char literal must decode to exactly one
+tests/regress/xfail_char_multichar.scaly:4:1: error: the initializer does not conform to the declared type: String where char is declared
+status 4</pre>
+<p class="para">The marker holds as much of the diagnostic as the fixture is
+        about. A marker that begins with the file, the line and the
+        column holds the place too; one that is a few words survives a
+        change of the rest of the sentence.
+        <a class="xref" href="dev-planner.htm">Chapter 7</a> has the diagnostics and the
+        statuses of the compiler.</p>
+</section>
+</section>
+<section id="dev-testing-aot" class="section">
+<h2 class="title"><span class="label">4.6. </span>The AOT Corpus</h2>
+<p class="para"><span id="dev-testing-aot-indexterm-1" class="indexterm"></span><span id="dev-testing-aot-indexterm-2" class="indexterm"></span>The
+      programs of <code class="filename">tests<span class="nb">/a</span>ot/</code> go the whole way: compiled
+      by <b class="command">scaly<span class="nb">c -o</span></b>, linked with the runtime archive,
+      run. <code class="filename">tools/<wbr>aot_<wbr>corpus.sh</code> is their runner, with
+      the compiler as its argument: a program with
+      <code class="literal">; Expected:</code> lines must end with status 0 and
+      print them. A program without any is built a second time by
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>, and both
+      binaries must print and end alike; where that compiler is not
+      there, or does not build the program, such a program is passed
+      over.</p>
+<p class="para">The corpus has no runner in its directory and no step in the bar
+      because it belongs to the verification of a seed:
+      <code class="filename">tools/<wbr>seed.sh</code> runs it with the compiler it has
+      just linked from the emitted seed. <code class="filename">tools/<wbr>verify-<wbr>seed.sh</code>,
+      on a machine that checks a committed seed, walks the same programs in
+      a loop of its own and leaves out
+      <code class="filename">tests/<wbr>aot/<wbr>scalyc_<wbr>test_<wbr>exit<wbr>.scaly</code>, the one
+      without a marker: each is built with <b class="command">scal<span class="nb">y b</span>uild</b>
+      and must print its <code class="literal">; Expected:</code> line
+      (<a class="xref" href="dev-seed.htm">Chapter 3</a>).
+      Three other suites take the corpus as material:
+      <code class="filename">tests/<wbr>cpp/<wbr>run.sh</code> builds each program both ways,
+      <code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code> for another processor,
+      <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code> for Windows.</p>
+</section>
+<section id="dev-testing-escape" class="section">
+<h2 class="title"><span class="label">4.7. </span>The Escape Suite</h2>
+<p class="para"><span id="dev-testing-escape-indexterm-1" class="indexterm"></span><span id="dev-testing-escape-indexterm-2" class="indexterm"></span><span id="dev-testing-escape-indexterm-3" class="indexterm"></span>The
+      escape check refuses a program in which a reference outlives what it
+      refers to (<a class="xref" href="dev-memory.htm">Chapter 8</a>). Its suite only compiles
+      (<code class="option"><span class="nb">-c</span></code>); the name of a fixture says what must happen
+      and how it is compiled:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 16%"><col style="width: 24%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Name begins</th>
+<th class="entry" scope="col">Compiled</th>
+<th class="entry" scope="col">Must</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">neg_</code></td>
+<td class="entry">with <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code></td>
+<td class="entry">be refused, the output containing <code class="literal">escapes</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pos_</code></td>
+<td class="entry">with <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code></td>
+<td class="entry">compile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">negp_</code></td>
+<td class="entry">with the prelude</td>
+<td class="entry">be refused, the output containing <code class="literal">escapes</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">posp_</code></td>
+<td class="entry">with the prelude</td>
+<td class="entry">compile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">negm_</code></td>
+<td class="entry">with the prelude</td>
+<td class="entry">be refused, the output containing <code class="literal">use after send</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">posm_</code></td>
+<td class="entry">with the prelude</td>
+<td class="entry">compile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two checks of a place come on top: programs of two files each
+      (<code class="filename">tests/<wbr>escape/<wbr>mfloc_<wbr>main<wbr>.scaly</code>,
+      <code class="filename">tests/<wbr>escape/<wbr>mfloc_<wbr>call_<wbr>main<wbr>.scaly</code>) in which the
+      escape is in the second file, and the diagnostic must name that file
+      and its line. The positive fixtures are there because a check that refuses too
+      much is as wrong as one that refuses too little.</p>
+</section>
+<section id="dev-testing-fiber" class="section">
+<h2 class="title"><span class="label">4.8. </span>Fixtures That End Otherwise, and Fixtures That Measure</h2>
+<p class="para"><span id="dev-testing-fiber-indexterm-1" class="indexterm"></span><span id="dev-testing-fiber-indexterm-2" class="indexterm"></span>The
+      fixtures of <code class="filename">tests/<wbr>fiber/</code> are about what a
+      program does at run time, and that includes ending badly on purpose:
+      a deadlock found, a stack that overflows its guard. Their markers,
+      read by <code class="filename">tests/<wbr>fiber/<wbr>run.py</code>, say all three of
+      status, output and error text:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; Expected: </code><var class="replaceable">line</var></dt>
+<dd class="listitem"><p class="para">a line of the standard output; one marker a line, and
+            without any the output must be empty</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; ExpectedExit: </code><var class="replaceable">n</var></dt>
+<dd class="listitem"><p class="para">the status, 0 without the marker</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; ExpectedErr: </code><var class="replaceable">text</var></dt>
+<dd class="listitem"><p class="para">a text the standard error must contain; of several, one
+            suffices</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; Timeout: </code><var class="replaceable">seconds</var></dt>
+<dd class="listitem"><p class="para">the program is ended after that long, for a fixture whose
+            way of failing is to wait forever; the status is then 142</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; NotOnWindows: </code><var class="replaceable">reason</var></dt>
+<dd class="listitem"><p class="para">skipped on Windows with a line that says the fixture and
+            the reason</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">; Isolated: </code><var class="replaceable">reason</var></dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-fiber-indexterm-3" class="indexterm"></span>run
+            alone, after the others</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">All fixtures are built side by side
+      (<code class="envar">FIBER_JOBS</code>), and those that are not isolated run
+      side by side. An isolated fixture is one whose verdict counts what
+      the runtime decided from measured time — whether a loop was forked,
+      how often work was handed over or stolen
+      (<a class="xref" href="dev-scaling.htm">Chapter 9</a>). A core shared with another fixture
+      moves those counts. Alone in the suite is not alone on a machine
+      that runs the bar's lanes, though: with
+      <code class="envar">FIBER_<wbr>DEFER</code> naming a directory the suite builds the
+      isolated fixtures, leaves the programs there and counts them as
+      deferred, and</p>
+<pre class="programlisting">
+<code class="language-sh">tests/fiber/run.sh --deferred <var class="replaceable">directory</var></code></pre>
+<p class="para">runs them later. The bar does that when its lanes have ended.
+      <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> has the same pair,
+      <code class="envar">WASM_DEFER</code> and <code class="option"><span class="nb">--d</span>eferred</code>, for the
+      fiber fixtures it builds for the profile with threads.</p>
+</section>
+<section id="dev-testing-reports" class="section">
+<h2 class="title"><span class="label">4.9. </span>The Gates of the Reports</h2>
+<p class="para"><span id="dev-testing-reports-indexterm-1" class="indexterm"></span>The
+      compiler has options that print what it found out about a program
+      instead of, or beside, compiling it:
+      <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>, <code class="option"><span class="nb">--w</span>rite-<wbr>report</code>,
+      <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code>
+      (<a class="xref" href="dev-memory.htm">Chapter 8</a>, <a class="xref" href="dev-scaling.htm">Chapter 9</a>). A
+      report is an instrument; one that cannot be shown wrong is worth
+      nothing. Each has a directory with a fixture that carries one site
+      or one loop for every class the report knows, and a runner that
+      holds the report in up to three ways:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">for three of the four, the whole report over the fixture against a committed text —
+          <code class="filename">tests/<wbr>pointer-<wbr>report/<wbr>fixture<wbr>.expected</code>,
+          <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.expected</code>,
+          <code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>fixture<wbr>.expected</code>;</p>
+</li>
+<li class="listitem"><p class="para">each decision by its own line, searched for by itself, so
+          that a changed wording shows as one failure and a changed
+          decision as another;</p>
+</li>
+<li class="listitem"><p class="para">negative controls: the lines that must not be there — a
+          site the report must not list, a function that must come out
+          clean.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>task-<wbr>plan/<wbr>run.sh</code> also runs its
+      fixture, on one worker and on all, and both must print the same
+      line: a loop wrongly called parallel computes a result that depends
+      on timing, and ends with status 0.</p>
+</section>
+<section id="dev-testing-poison" class="section">
+<h2 class="title"><span class="label">4.10. </span><code class="envar">SCALY_<wbr>POISON</code></h2>
+<p class="para"><span id="dev-testing-poison-indexterm-1" class="indexterm"></span><span id="dev-testing-poison-indexterm-2" class="indexterm"></span>Memory
+      here is given back by regions, and a reference into a region that
+      was given back reads whatever is there — usually the old value, as
+      long as nobody took the page again. Such a program passes its test.
+      With <code class="envar">SCALY_<wbr>POISON</code> set in its environment, to
+      anything, a program runs in poison mode: every page that goes back
+      to its bucket and every oversized block that is freed is
+      overwritten with the byte <code class="literal">0xDD</code> first, and so is
+      the stretch a rewound mark gives up. A read through a dangling
+      reference then goes wrong at its first use, every time, where
+      without poison it goes wrong on some other day.</p>
+<p class="para">The runtime reads the variable itself: the first bucket a
+      process creates calls <code class="function">poison_<wbr>from_env</code>
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>),
+      which sets the flag <code class="varname">page_poison</code> of
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Page<wbr>.scaly</code>;
+      a program can also call
+      <code class="methodname">Page.enable_<wbr>poison</code>.
+      <a class="xref" href="dev-memory.htm">Chapter 8</a> has the pages and the buckets.</p>
+<p class="para"><span id="dev-testing-poison-indexterm-3" class="indexterm"></span>The compiler is a Scaly program, so the variable works on it
+      too: <code class="filename">tests/<wbr>math/<wbr>run.sh</code> compiles its program
+      with the compiler under poison. And the suites of the packages run
+      every program they built under it
+      (<a class="xref" href="dev-testing.htm#dev-testing-must-poison">Section 4.16.14</a>).</p>
+</section>
+<section id="dev-testing-platform" class="section">
+<h2 class="title"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></h2>
+<p class="para"><span id="dev-testing-platform-indexterm-1" class="indexterm"></span><span id="dev-testing-platform-indexterm-2" class="indexterm"></span>The
+      suites run on Windows too, under Git Bash. What a runner does
+      differently there comes from one file that the runners source, so
+      that a runner reads the same on both and the difference can be read
+      in one place. On the other systems sourcing it changes nothing a
+      runner does.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="varname">SCALY_COFF</code></dt>
+<dd class="listitem"><p class="para">1 on Windows, 0 elsewhere</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="varname">SCALY_EXE</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">.exe</code> there, empty elsewhere: a runner
+            appends it to the name of every program it builds and runs</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="varname">SCALY_<wbr>STAGE_<wbr>DEFAULT</code></dt>
+<dd class="listitem"><p class="para">the compiler a runner takes when none is named:
+            <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, with the
+            suffix on Windows</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_<wbr>need_<wbr>archive</code></dt>
+<dd class="listitem"><p class="para">a suite that links with <b class="command">scaly<span class="nb">c -o</span></b>
+            calls it first: on Windows nothing builds a missing runtime
+            archive on the way, so it is refused there with the command
+            that builds one</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_lf</code></dt>
+<dd class="listitem"><p class="para">a filter that takes carriage returns out of a program's
+            captured output on Windows and is <b class="command">cat</b>
+            elsewhere; always applied to a captured file, never in a
+            pipeline with the program
+            (<a class="xref" href="dev-testing.htm#dev-testing-must-captured">Section 4.16.7</a>)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_path</code></dt>
+<dd class="listitem"><p class="para">a path as a Scaly program prints it back on Windows,
+            where the shell converts a path on its way into a program;
+            for comparing a program's output with a path the shell
+            handed it</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_<wbr>jit_<wbr>available</code></dt>
+<dd class="listitem"><p class="para">whether a compiler can run a program in its own process
+            on this system; true everywhere today, and still asked by
+            the runners</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">On Windows the file also sources
+      <code class="filename">tools/<wbr>win-<wbr>env.sh</code> for the C compiler's
+      environment, takes the export attribute off the variable
+      <code class="varname">TMP</code> — Windows exports it, a dozen runners assign
+      their scratch directory to a variable of that name, and every
+      compiler they started would have taken the runner's directory for
+      its own — and sets <code class="varname">__COMPAT_<wbr>LAYER</code> to
+      <code class="literal">RunAsInvoker</code>: Windows judges a program without a
+      manifest by its name, and a test program whose name contains
+      <code class="literal">patch</code> or <code class="literal">setup</code> is refused a
+      start without elevation.</p>
+</section>
+<section id="dev-testing-packages" class="section">
+<h2 class="title"><span class="label">4.12. </span>The Suites of the Packages</h2>
+<p class="para"><span id="dev-testing-packages-indexterm-1" class="indexterm"></span>A
+      package has its tests in the directory of its name under
+      <code class="filename">tests/</code>, and the nine runners — http, json,
+      compress, sqlite, tds, tls, h3, pg, redis — are one pattern. Every
+      <code class="filename made">*.scaly</code> there is built with
+      <b class="command">scal<span class="nb">y b</span>uild</b> into a scratch directory the runner
+      made for the run and removes at its end. The package, the packages
+      it declares, the C files beside them and the C libraries they name
+      all come in through the tool and its build cache, as they do for a
+      user; no runner passes a library to a linker. The program runs with
+      <code class="envar">SCALY_<wbr>POISON</code> set, must end with status 0, and its
+      standard output must be the fixture's <code class="literal">; Expected:</code>
+      line. <a class="xref" href="dev-packages.htm">Chapter 13</a> says what each package is.</p>
+<p class="para">What differs is what a package needs from the machine:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A library that is not there ends the suite at once with a
+          line <code class="literal"><var class="replaceable">suite</var>: SKIP (</code>…<code class="literal">)</code>
+          that says what is missing and how it is installed, and status
+          0: compress without libdeflate, sqlite without libsqlite3, tls
+          and pg without OpenSSL 3, h3 without ngtcp2 or with an OpenSSL
+          before 3.5.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-testing-packages-indexterm-2" class="indexterm"></span><span id="dev-testing-packages-indexterm-3" class="indexterm"></span>A
+          server is named by a variable of the run. In pg and redis a
+          fixture that reads <code class="envar">DATABASE_URL</code> or
+          <code class="envar">REDIS_URL</code> needs one; the runner sets that
+          variable from <code class="envar">PGTEST_URL</code> or
+          <code class="envar">REDISTEST_URL</code>, and without it skips the fixture
+          with a line and counts it — the summary has a third number,
+          <code class="literal">SKIP</code>. The fixtures that need no server run
+          on every machine. tds has only fixtures that speak to a
+          server, so the suite as a whole is skipped without
+          <code class="envar">TDSTEST_PORT</code> and
+          <code class="envar">TDSTEST_<wbr>PASSWORD</code>; its runner's comment has the
+          command that starts one in a container.</p>
+</li>
+<li class="listitem"><p class="para">tls and h3 make a self-signed certificate for the run with
+          <b class="command">openssl</b> and hand certificate and key to
+          every program as arguments; h3 adds a UDP port chosen at
+          random.</p>
+</li>
+<li class="listitem"><p class="para">The suites whose programs speak a protocol — http, tls, h3,
+          pg, redis — run each under a time limit
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-limit">Section 4.16.10</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">The tool's suite builds and runs every program of
+      <code class="filename">tests<span class="nb">/h</span>ttp/</code> once more on its way, and the
+      server among them again with <code class="option"><span class="nb">--r</span>elease</code>.</p>
+</section>
+<section id="dev-testing-books" class="section">
+<h2 class="title"><span class="label">4.13. </span>The Programs of the Books</h2>
+<p class="para"><span id="dev-testing-books-indexterm-1" class="indexterm"></span>A
+      program printed in a book is a test: a book that shows a program
+      that no longer compiles teaches wrongly. Four suites run them, and
+      one script that is no suite of <code class="filename">tests/</code>.</p>
+<p class="para"><code class="filename">tests/<wbr>book/<wbr>run.sh</code> takes a compiler and,
+      behind it, chapters; without chapters it takes the User's Guide's
+      chapters on scaling,
+      <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>scaling<span class="nb">-*</span>.xml</code>.
+      <code class="filename">tests/<wbr>book/<wbr>listings.py</code> reads them: every
+      <code class="tag">programlisting</code> without an attribute is a whole program,
+      and the <code class="tag">screen</code> elements behind it say what it does; a
+      listing marked <code class="literal">role="fragment"</code> is not run, and
+      one that says a <code class="tag">language</code> is not
+      looked at. A
+      screen of plain lines is what <b class="command">scal<span class="nb">y r</span>un</b> prints,
+      and the suite runs the program twice for it, with the pool and with
+      <code class="envar">SCALY_<wbr>WORKERS</code> set to 1: what a program prints may
+      not depend on how many cores it had. A screen whose first line
+      begins with <code class="literal">$ </code> is a transcript: each such line
+      is a command, run in a directory that holds the program under the
+      name the command gives it, and the lines up to the next command are
+      its output. A listing without a screen is an error. The bar names no chapters,
+      so its step <code class="literal">book</code> is the chapters on
+      scaling. The other chapters of the User's Guide whose listings are
+      whole programs with their output are handed to this suite by name
+      by <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code>, which also runs the
+      examples that lie beside the books; it is no step of the bar, and
+      <a class="xref" href="dev-books.htm">Chapter 19</a> says what it holds.</p>
+<p class="para"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code> runs the programs of the
+      tutorial's tour — the section <code class="literal">tut<span class="nb">-t</span>our</code> of
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code> — and of the
+      playground's chapters under <code class="filename">docs<span class="nb">/p</span>layground/</code>:
+      each must end with status 0 and print something or draw a file.
+      They are the steps of the tour on the web
+      (<a class="xref" href="dev-web.htm">Chapter 16</a>). The German playground must have the
+      sections of the English one and as many programs in each, and the
+      solution of a task must print what the task expects.</p>
+<p class="para"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> does for "Machine
+      Learning with Scaly" what both do together — it calls
+      <code class="filename">tests/<wbr>book/<wbr>run.sh</code> for the programs — and
+      holds the German book against the English one, the formulas, the
+      pictures and the pages (<a class="xref" href="dev-portal.htm">Chapter 18</a>).
+      <code class="filename">tests/<wbr>agents/<wbr>run.sh</code> runs the programs of
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code>, the page that teaches a
+      coding assistant the language: every block marked
+      <code class="literal">scaly</code> is a whole program, a line
+      <code class="literal">; exits </code><var class="replaceable">n</var> in it names
+      another status than 0, and a block marked <code class="literal">output</code>
+      behind it is its exact output. That file describes the published
+      toolchain, so the suite takes the installed
+      <b class="command">scaly</b> by default and is not in the bar.</p>
+</section>
+<section id="dev-testing-outside" class="section">
+<h2 class="title"><span class="label">4.14. </span>The Suites the Bar Does Not Run</h2>
+<p class="para"><span id="dev-testing-outside-indexterm-1" class="indexterm"></span>A
+      suite is left out of the bar because it needs what a machine may
+      not have and a line of <code class="literal">SKIP</code> would be all it ever
+      said, because it costs too much beside the lanes, or because it
+      measures and does not judge. Each is run by hand when the thing it
+      holds was changed.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>install/<wbr>run.sh</code>, <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code></dt>
+<dd class="listitem"><p class="para">The installers of the site
+            (<code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>,
+            <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code>) with archives
+            made of this tree, into a scratch prefix; then a newcomer's
+            first commands, from a directory outside the tree and with
+            <code class="envar">SCALY_HOME</code> unset. It builds the release's
+            programs, which is its cost. It writes nothing into the tree
+            and does not touch an installation the machine has. Run
+            before installers or archives are published
+            (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The card in a browser: the runs of the programs of
+            <code class="filename">tests<span class="nb">/g</span>pu/</code> again in a page, the programs
+            built for the browser, the compiler in the page, the cores of
+            a page, and the showcases under <code class="filename">web/</code>.
+            Needs a Chrome with WebGPU, wgpu-native and node, for its later
+            parts a wasi-sdk and LLVM built for WebAssembly; without one of
+            them the suite, or what is left of it from that part on, is
+            skipped by name. Run after a change to the kernel source the
+            compiler prints for WebGPU, to the page's hosts, or to the
+            runtime's side of them (<a class="xref" href="dev-web.htm">Chapter 16</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>card/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Vectors whose home is a page's card; needs the same
+            browser, and says which card it ran on.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>cpp/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The C++ emitter against the LLVM one, over three corpora.
+            A second argument is a part of a name to run fewer. The bar
+            holds the C++ emitter another way: its step
+            <code class="literal">trust</code> builds the whole compiler from
+            emitted C++.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>jit/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Programs that allocate under <code class="option"><span class="nb">--j</span>it</code>,
+            which the generated literate tests do not.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code></dt>
+<dd class="listitem"><p class="para">Emits, links and runs the AOT corpus for
+            <code class="literal">x86_64-<wbr>apple-<wbr>darwin</code> on an arm64 Mac. It
+            skips, and says so, where the machine cannot link or run
+            such a program.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>selfscale/<wbr>run.sh</code>, and the directories <code class="filename">tests/<wbr>fiber/<wbr>bench/</code>, <code class="filename">tests/<wbr>tensor/<wbr>bench/</code>, <code class="filename">tests/<wbr>cluster/<wbr>spike/</code></dt>
+<dd class="listitem"><p class="para">Measurements. They print times; selfscale's status is 1
+            only when a program does not build or prints another line on
+            one worker than on all.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>agents/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">See <a class="xref" href="dev-testing.htm#dev-testing-books">Section 4.13</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>win32/</code></dt>
+<dd class="listitem"><p class="para">For a Windows machine. No workflow of the tree calls
+            <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code>; of the tree's
+            scripts <code class="filename">tools/<wbr>win-<wbr>undef.sh</code> alone does, for
+            the objects the emitting half writes.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-choosing" class="section">
+<h2 class="title"><span class="label">4.15. </span>Choosing a Test for a New Thing</h2>
+<p class="para"><span id="dev-testing-choosing-indexterm-1" class="indexterm"></span>The
+      question is what the truth of the thing is — a value, a refusal, a
+      status, a text — and the kinds of fixtures answer it in this
+      order.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">What an expression or a small definition evaluates to, and
+          it belongs into the reference: a <code class="tag">test</code> in the
+          document of its chapter under <code class="filename">tests/</code>;
+          then <code class="filename">mkp</code>
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-generated">Section 4.16.16</a>).</p>
+</li>
+<li class="listitem"><p class="para">Something the compiler or the runtime did wrong: a program
+          in <code class="filename">tests/<wbr>regress/</code> that fails before the
+          mending and passes after it. One that checks itself and prints
+          <code class="literal">PASS</code>; where the right answer is a refusal,
+          an <code class="literal">xfail_</code> with the diagnostic's text; where
+          it is a stop at run time, <code class="literal">; expect<span class="nb">-r</span>c:</code>;
+          where it shows only in the emitted code,
+          <code class="literal">; expect<span class="nb">-i</span>r:</code>.</p>
+</li>
+<li class="listitem"><p class="para">Something the escape check must refuse or must take: a pair
+          in <code class="filename">tests/<wbr>escape/</code>, the name saying
+          which.</p>
+</li>
+<li class="listitem"><p class="para">Something a program does at run time with fibers, threads,
+          sockets or the pool, where the status or the error text is
+          part of the truth: <code class="filename">tests/<wbr>fiber/</code>.</p>
+</li>
+<li class="listitem"><p class="para">Something of a package: a program with
+          <code class="literal">; Expected:</code> in the package's
+          directory.</p>
+</li>
+<li class="listitem"><p class="para">Something of the tool: a case in
+          <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, in a scratch directory
+          and with a cache of the run. Of the language server: a block
+          in <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>.</p>
+</li>
+<li class="listitem"><p class="para">A new verdict of a report: a site or a loop in that
+          report's fixture, its line in the expected text, and a check of
+          its own in the runner.</p>
+</li>
+<li class="listitem"><p class="para">Something a book shows: the program in the chapter, with
+          its screen; the suites of the books run it.</p>
+</li>
+</ul>
+</div>
+<p class="para">A new suite is a directory with a
+      <code class="filename made">run.sh</code> of the shape above and a
+      <code class="function">step</code> line in the lane of
+      <code class="filename">tools/<wbr>bar.sh</code> it belongs to. The bar finds no
+      suite by itself: one without a step is not run.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">4.16. </span>What Must Hold</h2>
+<section id="dev-testing-must-compiler" class="section">
+<h3 class="title"><span class="label">4.16.1. </span>A Suite Tests the Compiler It Is Handed, and a Change to the Compiler Reaches One Only through the Bootstrap</h3>
+<p class="para"><span id="dev-testing-must-compiler-indexterm-1" class="indexterm"></span>A
+        runner takes the compiler as its first argument and uses that one
+        for everything, the tool beside it included. Without an argument
+        most take <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>.
+        That file is whatever the last
+        <code class="filename">tools/<wbr>bootstrap.sh</code> left there: after a
+        change to the compiler's sources and before a new bootstrap, a
+        suite run without an argument tests the old compiler without a
+        word. And <code class="filename">build.sh</code> does not compile the
+        compiler from the tree; it links the committed seed, so
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> after a
+        <b class="command">.<span class="nb">/b</span>uild.sh</b> knows nothing of the change
+        either. The order is: bootstrap, then the suite.</p>
+<p class="para">What holds it: <code class="filename">tools/<wbr>bootstrap.sh</code> with
+        <code class="option"><span class="nb">--s</span>tage1</code> removes
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, so that a
+        suite run without an argument fails instead of testing the old
+        one; and the bar always bootstraps first and hands every suite
+        the compiler it built in that run.</p>
+</section>
+<section id="dev-testing-must-runtime" class="section">
+<h3 class="title"><span class="label">4.16.2. </span>How a Fixture Is Built Decides Which Runtime It Runs With</h3>
+<p class="para"><span id="dev-testing-must-runtime-indexterm-1" class="indexterm"></span>A
+        fixture built with the tool (<b class="command">scal<span class="nb">y b</span>uild</b>: the
+        regression, fiber and cluster suites, the packages') gets the
+        standard package through the build cache, compiled from the
+        sources of the tree (<a class="xref" href="dev-cli.htm">Chapter 11</a>). A program linked
+        by the compiler itself (<b class="command">scaly<span class="nb">c -o</span></b>: the AOT
+        corpus, the tensor suite, the gpu suite's programs, the yardstick
+        of <code class="filename">tests/<wbr>selfscale/</code>) links the runtime
+        archive: <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> under
+        <code class="envar">SCALY_HOME</code> where that is set, else
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>, which
+        <code class="filename">tools/<wbr>bootstrap.sh</code> and
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> write.</p>
+<p class="para">So a change to <code class="filename">packages/<wbr>scaly/</code> is in a
+        fixture of the first kind at its next build, and in one of the
+        second kind only after the archive was built again. A test of
+        such a change that is linked with the old archive passes whether
+        the change is right or not — and so does its negative control.
+        Nothing checks this; the bar builds the archive in
+        phase 1, before any suite.</p>
+</section>
+<section id="dev-testing-must-tree" class="section">
+<h3 class="title"><span class="label">4.16.3. </span>A Suite Does Not Write into the Tree</h3>
+<p class="para"><span id="dev-testing-must-tree-indexterm-1" class="indexterm"></span>What
+        a suite builds or generates goes into a scratch directory. The
+        lanes run side by side: a file of the tree that one suite writes
+        is read half-written by another. A gate that generated the
+        generated files in place, to compare them, and copied the
+        committed ones back afterwards would do that: the literate suite
+        in the lane beside it reads a file the engine has just emptied,
+        and a run stopped in that window leaves the tree changed. So
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> runs every case
+        in a scratch directory of its own and only reads the tree. A
+        suite must not put the tree back with git either:
+        that reverts whatever was not committed.</p>
+<p class="para">Nothing checks this for all suites; <b class="command">gi<span class="nb">t
+        s</span>tatus</b> after a suite run alone shows it. Phase 1 of
+        the bar is the exception by design
+        (<a class="xref" href="dev-testing.htm#dev-testing-bar-phase1">Section 4.1.2</a>).</p>
+</section>
+<section id="dev-testing-must-skip" class="section">
+<h3 class="title"><span class="label">4.16.4. </span>What Cannot Run Is Skipped by Name, Never Passed Quietly</h3>
+<p class="para"><span id="dev-testing-must-skip-indexterm-1" class="indexterm"></span><span id="dev-testing-must-skip-indexterm-2" class="indexterm"></span>A
+        suite or a part of it that lacks what it needs — a library, a
+        server, a browser, a checkout, a processor — prints a line with
+        <code class="literal">SKIP</code> or <code class="literal">SKIPPED</code> that names
+        the suite or the part and what is missing, and goes on or ends
+        with status 0. It never counts what it did not run as passed,
+        and it never fails for it. A gate that cannot run must not look
+        like a gate that ran: the line is what tells a reader of the
+        bar's output that a green step held less on this machine than on
+        another.</p>
+<p class="para">Whether a tool is there is asked by running it.
+        <code class="filename">tools/<wbr>node.sh</code> prints a node that starts, or
+        nothing: a node that is on the path and aborts in its loader
+        would fail every run of a suite that only asked whether it is
+        there.</p>
+<p class="para">One suite does not keep the rule in full:
+        <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code> says so where
+        <b class="command">lldb</b> or <b class="command">lldb<span class="nb">-d</span>ap</b> does not
+        start, but leaves a debugger's checks out without a line where that
+        debugger is not found at all. Its summary then counts fewer checks
+        and nothing says why.</p>
+</section>
+<section id="dev-testing-must-truth" class="section">
+<h3 class="title"><span class="label">4.16.5. </span>A Fixture Carries Its Own Truth</h3>
+<p class="para"><span id="dev-testing-must-truth-indexterm-1" class="indexterm"></span>What
+        a fixture must print, how it must end or what the compiler must
+        say stands in the fixture, as a marker or as the check the
+        program makes of itself. It is not a second file that can fall
+        out of step, and it is not the output of another compiler: a
+        fault two compilers share is then no difference. The expectation
+        in the file catches a wrong result even when every compiler at
+        hand produces it. <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code>
+        shows the use: it reads the expectations from the sources on
+        both machines and needs no list between them — and it leaves
+        out, and counts, every fixture that has none.</p>
+<p class="para">The exceptions are texts too long for a comment — the
+        reports (<a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a>), the kernels'
+        source <code class="filename">tests/<wbr>gpu/<wbr>fixture.msl</code> and
+        <code class="filename">tests/<wbr>gpu/<wbr>fixture.wgsl</code>, the session with the
+        REPL <code class="filename">tests/<wbr>tool/<wbr>repl<wbr>.expected</code> — and a
+        program of the AOT corpus without a marker.</p>
+</section>
+<section id="dev-testing-must-status" class="section">
+<h3 class="title"><span class="label">4.16.6. </span>A Runner's Status Is Its Verdict</h3>
+<p class="para"><span id="dev-testing-must-status-indexterm-1" class="indexterm"></span><span id="dev-testing-must-status-indexterm-2" class="indexterm"></span>A
+        runner ends with status 0 if and only if nothing failed: after
+        the summary it sets its status from its count of failures, and
+        does not leave it to the <b class="command">echo</b> of the
+        summary. And
+        whoever calls a runner through a pipeline reads the runner's
+        status, not the pipeline's. A runner that ends with the
+        <b class="command">echo</b> of its summary always ends with 0, and a
+        caller that pipes a runner through <b class="command">tail</b> to
+        keep the summary line reads the status of
+        <b class="command">tail</b>: with either of the two, programs that
+        do not link ride along under a seed that is reported good. So
+        <code class="filename">tools/<wbr>aot_<wbr>corpus.sh</code> ends with a test of its
+        count of failures, <code class="filename">tools/<wbr>seed.sh</code>, which
+        pipes it, reads <code class="varname">PIPESTATUS</code>, and the bar's
+        <code class="function">step</code> takes the status of the command
+        itself.</p>
+</section>
+<section id="dev-testing-must-captured" class="section">
+<h3 class="title"><span class="label">4.16.7. </span>A Program's Output Is Captured, Then Filtered</h3>
+<p class="para">Where a runner must change what a program wrote before it
+        compares — the carriage returns on Windows — it writes the
+        output to a file, keeps the program's status, and filters the
+        file (<code class="function">scaly_lf</code>). In
+        <code class="literal">program | filter</code> the status is the filter's,
+        and a program that crashed after printing the right line
+        passes.</p>
+</section>
+<section id="dev-testing-must-own" class="section">
+<h3 class="title"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</h3>
+<p class="para"><span id="dev-testing-must-own-indexterm-1" class="indexterm"></span>Fixtures
+        run side by side, so nothing two of them write may have one
+        name. A fixture's program is named after the fixture
+        (<code class="filename made">rt_<var class="replaceable">name</var></code>
+        in the regression suite,
+        <code class="filename made">fiber_<var class="replaceable">name</var></code>
+        in the fiber suite); a compile names its temporary object by its
+        process; a case of the tool's suite that builds twice links into
+        two files, because on Windows the image of a program that has
+        just run may still be held when it is linked again; and a
+        block of <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> that asks the
+        server about a workspace makes a directory of its own for it. A
+        shared directory is a coupling that
+        shows as a wrong count, not as an error: the language server
+        answers for a whole workspace, and a neighbour's file that names
+        the same thing turns a correct answer into a failed test.</p>
+</section>
+<section id="dev-testing-must-warm" class="section">
+<h3 class="title"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</h3>
+<p class="para">The tool compiles the runtime into the build cache at its
+        first build. A runner that starts its fixtures in parallel with
+        an empty cache would have every one of them compile the runtime
+        at once. <code class="filename">tests/<wbr>regress/<wbr>run.sh</code> and
+        <code class="filename">tests/<wbr>fiber/<wbr>run.sh</code> therefore build
+        <code class="filename">tests/<wbr>tool/<wbr>hello<wbr>.scaly</code> first, alone, and
+        throw the program away.</p>
+</section>
+<section id="dev-testing-must-limit" class="section">
+<h3 class="title"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</h3>
+<p class="para"><span id="dev-testing-must-limit-indexterm-1" class="indexterm"></span>A
+        test of a protocol that loses a frame does not fail; both sides
+        wait. So the runners of the packages that speak one, the literate
+        suite, and the suites of the JIT and of the C++ emitter start
+        each program through <b class="command">perl</b> with an alarm —
+        macOS has no <b class="command">timeout</b> —, and the Python
+        drivers pass a time limit where a fixture or the target asks for
+        one. A program that is ended by the alarm has status 142,
+        the signal's — the regression driver reports 124 and the words
+        <code class="literal">timed out</code> —, which reads as a time limit and
+        not as a crash. A
+        limit must leave room for a slow machine: one sized for the
+        fastest turns a late answer into a missing one, and that reads
+        like a fault of the thing tested.</p>
+</section>
+<section id="dev-testing-must-alone" class="section">
+<h3 class="title"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</h3>
+<p class="para">The runtime decides from measured time whether work is worth
+        handing to another core, and some fixtures count those decisions;
+        the cluster's programs wait a bounded time for a peer. Beside
+        other suites such a fixture measures a cold loop as a heavy one,
+        or misses its peer. They are marked
+        (<code class="literal">; Isolated:</code>), built in their lane and run
+        when the lanes have ended; <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code>
+        runs there as a whole (<a class="xref" href="dev-testing.htm#dev-testing-bar-tail">Section 4.1.4</a>).
+        A new fixture that counts forks, handovers or steals gets the
+        marker; without it, it passes alone and fails now and then in
+        the bar.</p>
+</section>
+<section id="dev-testing-must-retry" class="section">
+<h3 class="title"><span class="label">4.16.12. </span>A Failure Is Not Run Again</h3>
+<p class="para"><span id="dev-testing-must-retry-indexterm-1" class="indexterm"></span>No
+        runner runs a failed fixture a second time, and none keeps a list
+        of failures to pass over. A fixture that fails now and then is
+        either a fault of the thing tested or a fixture that shares
+        something — a core, a file, a port — and both are what the suite
+        is there to show; a second try and a list of known failures hide
+        exactly these. The one list there is,
+        <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code>, names fixtures that cannot
+        hold for that target, each with its reason, and they are counted
+        as skipped.</p>
+</section>
+<section id="dev-testing-must-pin" class="section">
+<h3 class="title"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</h3>
+<p class="para"><span id="dev-testing-must-pin-indexterm-1" class="indexterm"></span>The
+        ABI gate compares the tree's <code class="code">extern</code> declarations
+        with the C headers of the machine it runs on, and those differ
+        from system to system. A result that is wider or narrower than
+        the C function's fails everywhere. For the parameters the gate
+        pins a count — <code class="varname">EXPECTED_<wbr>PARAM_<wbr>FINDINGS</code>, one
+        value for each system the script knows — and fails on more and
+        on fewer: more is a new mismatch, fewer means one was mended and
+        the pin is brought into line. On a system without a pin it fails
+        and says the count it measured, so that a new system is looked
+        at once and not passed. On Windows, where there are no such
+        headers to read, the comparison of widths is skipped by name.</p>
+</section>
+<section id="dev-testing-must-poison" class="section">
+<h3 class="title"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</h3>
+<p class="para"><span id="dev-testing-must-poison-indexterm-1" class="indexterm"></span>A
+        program that reads a page it gave back prints the right line
+        nearly every time. A run without poison that passes proves
+        nothing about that, and a crash now and then is a witness nobody
+        can call. So every runner of a package sets
+        <code class="envar">SCALY_<wbr>POISON</code> for the programs it built, the tool's
+        suite does for the http programs it builds and for its sessions
+        with the REPL, the card's
+        runs in <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code> do, and the bar
+        runs the two other repositories' suites under it. A new runner
+        of the pattern in <a class="xref" href="dev-testing.htm#dev-testing-packages">Section 4.12</a> keeps
+        the variable in the line that starts the program.</p>
+</section>
+<section id="dev-testing-must-report" class="section">
+<h3 class="title"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</h3>
+<p class="para">A gate that compares only the whole report says "differs"
+        for a changed word and for a changed decision alike, and a gate
+        with only positive checks passes when the report lists
+        everything. The three kinds of check of
+        <a class="xref" href="dev-testing.htm#dev-testing-reports">Section 4.9</a> belong together; a new
+        class in a report gets all three in the same change.</p>
+</section>
+<section id="dev-testing-must-generated" class="section">
+<h3 class="title"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</h3>
+<p class="para"><span id="dev-testing-must-generated-indexterm-1" class="indexterm"></span>The
+        programs of <code class="filename">tests/<wbr>selfhosted/</code> and the
+        files <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>
+        are written by <code class="filename">mkp</code> and committed; each says
+        so at its head. A change goes into the
+        <code class="filename made">.sgm</code> document and then through
+        <code class="filename">mkp</code>. An edit to a generated file is
+        overwritten by the next run, and before that it is found:
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> generates every
+        one of these files again and fails where one differs from the
+        committed one by a byte. A test that was taken out of a document
+        leaves its generated program behind, and the same gate fails on
+        it (<code class="literal">was not generated</code>) until the file is
+        removed by hand.</p>
+</section>
+<section id="dev-testing-must-phase1" class="section">
+<h3 class="title"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</h3>
+<p class="para"><span id="dev-testing-must-phase1-indexterm-1" class="indexterm"></span>The
+        bootstrap, the seed and the build write files of fixed names
+        under <code class="filename made"><span class="nb">/t</span>mp</code>: the stages
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</code> and
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, their
+        objects, and the runtime archive
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Two of them at
+        once, from two checkouts or two shells, overwrite each other's
+        compiler, and the suites then test a mixture. Phase 2 only reads
+        those files, but its suites write fixed names of their own
+        there: the programs of the regression suite, the language server
+        the lsp suite tests. One bar, or one bootstrap, at a time on a
+        machine; nothing enforces it.</p>
+</section>
+<section id="dev-testing-must-stack" class="section">
+<h3 class="title"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</h3>
+<p class="para">The planner recurses once for every level of nesting in the
+        source, and the compiler the bootstrap leaves is built without
+        optimisation, so its frames are large. The runners that compile
+        much with it raise the limit themselves
+        (<code class="literal">ulimit <span class="nb">-s</span> 65520</code> in the literate suite, the
+        escape suite, the JIT's and the language server's, and in three
+        lanes of the bar). A compile by hand of a large package with
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code> needs the
+        same line in front, or the compiler of
+        <code class="filename made">scalyc/<wbr>build/</code>.
+        <a class="xref" href="dev-planner.htm">Chapter 7</a> says what the planner does when
+        the stack does not suffice; the fixture
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>nesting_<wbr>too_<wbr>deep<wbr>.scaly</code>
+        holds that it is a message.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-seed.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Seed and the Bootstrap</span></a><a rel="next" class="next" href="part-dev-compiler.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. The Compiler</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13. Images in the File – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="ref-fonts.html" title="Chapter 12. Fonts in the File">
+<link rel="next" href="ref-beneath.html" title="Chapter 14. The Modules Beneath">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 13. Images in the File</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-fonts.html" title="Chapter 12. Fonts in the File"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-beneath.html" title="Chapter 14. The Modules Beneath"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-images" class="chapter">
+<h1 class="title"><span class="label">Chapter 13. </span>Images in the File</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-images.html#ref-images-kinds"><span class="label">13.1. </span>Which Files Are Taken, and How They Go In</a></li>
+<li class="section"><a href="ref-images.html#ref-images-alpha"><span class="label">13.2. </span>Transparency</a></li>
+<li class="section"><a href="ref-images.html#ref-images-pdf"><span class="label">13.3. </span>A PDF as an Image</a></li>
+<li class="section"><a href="ref-images.html#ref-images-size"><span class="label">13.4. </span>The Size an Image Appears At</a></li>
+<li class="section"><a href="ref-images.html#ref-images-once"><span class="label">13.5. </span>An Image Is in the File Once, and Always</a></li>
+</ol>
+</nav>
+<p class="para">This chapter says which image files a document takes, what of
+    each goes into the PDF, and at which size an image appears. How
+    the files are read is the subject of
+    <a class="xref" href="dev-images.html">Chapter 4, “Images and Forms” in <cite>Developer's Guide</cite></a>.</p>
+<section id="ref-images-kinds" class="section">
+<h2 class="title"><span class="label">13.1. </span>Which Files Are Taken, and How They Go In</h2>
+<p class="para"><span id="ref-images-kinds-indexterm-1" class="indexterm"></span>The package has no library to decode pictures with, and
+      mostly needs none: a PDF can hold the data of a JPEG and of a
+      PNG nearly as their files have them. So an image goes into the
+      file as it is wherever that is possible, as small as its file
+      was, and nothing of its quality is lost on the way.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">the file</th>
+<th class="entry" scope="col">taken by</th>
+<th class="entry" scope="col">what goes into the PDF</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a JPEG in grey, in colour or with four
+              components</td>
+<td class="entry"><code class="function">add_jpeg</code></td>
+<td class="entry">the file as it is</td>
+</tr>
+<tr class="row"><td class="entry">a PNG in grey or in colour without an alpha
+              channel, of any bit depth a PNG has</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">its compressed rows as they are</td>
+</tr>
+<tr class="row"><td class="entry">a PNG with a palette</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">its compressed rows and its palette as they
+              are</td>
+</tr>
+<tr class="row"><td class="entry">a PNG of eight bits with an alpha channel, grey or
+              colour</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">its colours and its transparency, decoded and
+              coded again, as two images</td>
+</tr>
+<tr class="row"><td class="entry">the first page of a PDF</td>
+<td class="entry"><code class="function">add_pdf</code></td>
+<td class="entry">its drawing instructions, decoded, and what they
+              name</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-images-kinds-indexterm-2" class="indexterm"></span>Refused, with the answer -1, are: an interlaced PNG; a PNG
+      of sixteen bits with an alpha channel; a PNG that is cut off
+      inside a chunk; a file that is not what the procedure takes; a JPEG with two components
+      or more than four. There is no other kind of picture: no GIF, no
+      TIFF, no WebP.</p>
+<p class="para"><span id="ref-images-kinds-indexterm-3" class="indexterm"></span>Of a JPEG the package reads the head alone: its pixels and
+      the number of its colour components. It does not ask which kind
+      of JPEG the file is, and does not read to its end. The baseline
+      and the progressive kind that cameras and programs write are
+      what a PDF takes; a lossless or arithmetically coded JPEG, or
+      one of twelve bits, is written into the file just so, and a
+      reader need not show it. In the same way a PNG without an
+      alpha channel is not looked into: one that ends between two
+      chunks with rows missing, or whose rows are damaged, is taken,
+      and it is the reader that finds the damage. A JPEG
+      with four components is written as an image in cyan, magenta,
+      yellow and black with its values inverted, which is how such
+      files usually store them.</p>
+<p class="para"><span id="ref-images-kinds-indexterm-4" class="indexterm"></span>The PDF says of an image its pixels and whether they are
+      grey, red, green and blue, or the four printing colours, and
+      nothing else. A colour profile and a gamma value a file carries
+      are not named in it -- of a PNG they are left behind with
+      everything but the rows and the palette --, and neither is the
+      resolution, which <code class="function">resolution</code> reads for the
+      program to use.</p>
+</section>
+<section id="ref-images-alpha" class="section">
+<h2 class="title"><span class="label">13.2. </span>Transparency</h2>
+<p class="para"><span id="ref-images-alpha-indexterm-1" class="indexterm"></span><span id="ref-images-alpha-indexterm-2" class="indexterm"></span><span id="ref-images-alpha-indexterm-3" class="indexterm"></span>In a PDF the transparency of an image is an image of its
+      own, a soft mask, while a PNG has it pixel by pixel beside the
+      colours. So a PNG with an alpha channel is the one kind of image
+      the package decodes: it takes the rows apart into colours and
+      transparency and writes each run-length coded, a simple coding
+      that serves drawings with flat colours well and photographs
+      badly. Such an image may come out larger in the PDF than its
+      file was.</p>
+<p class="para">The decoding happens when the file is built, not when the
+      image is taken: <code class="function">add_png</code> only keeps the
+      rows. A document that is laid out and cleared before it is
+      written decodes nothing in that round.</p>
+<p class="para">An image that is opaque in every pixel gets no soft mask. An
+      image whose rows turn out to be damaged when they are decoded
+      does not stop the file: it is written as an image that is
+      transparent throughout, and shows nothing.</p>
+<p class="para"><span id="ref-images-alpha-indexterm-4" class="indexterm"></span>The transparency a PNG with a palette may give to single
+      colours of the palette is not read: such an image is taken, and
+      all its colours are solid.</p>
+</section>
+<section id="ref-images-pdf" class="section">
+<h2 class="title"><span class="label">13.3. </span>A PDF as an Image</h2>
+<p class="para"><span id="ref-images-pdf-indexterm-1" class="indexterm"></span>Drawings often come as PDF files: a diagram, a logo, a shape
+      a word processor made. <code class="function">add_pdf</code> takes the
+      first page of such a file and places it like an image; it stays
+      a drawing, sharp at every size. The page's box becomes the
+      image's rectangle: <code class="function">image</code> stretches the
+      whole page into the rectangle it is given. The box is the one
+      named MediaBox; a crop box and a rotation the page states are
+      not read. Of a file that was changed by appending to it, as
+      some programs save, the page is taken as it was before the
+      change.</p>
+<p class="para">The package reads PDF files only as far as this takes, and
+      not every file:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The file must be of the plain kind, whose objects stand
+          in the file one after the other. A file whose objects are
+          packed into object streams, as many newer programs write
+          them, is refused.</p>
+</li>
+<li class="listitem"><p class="para">The drawing instructions of the page must be
+          uncompressed or compressed in the usual way, with the filter
+          named FlateDecode -- named directly, not as a list of one
+          filter.</p>
+</li>
+<li class="listitem"><p class="para">What the page needs beside its instructions -- its
+          resources -- must be things that can be written down in
+          place: graphics states, colour spaces given by name, a font
+          that is only named. A page that needs an image of its own or
+          a font that is embedded in its file is refused, since those
+          are streams. A drawing made of lines, curves and filled
+          areas is what is taken; text in it only where its font is
+          one a reader has.</p>
+</li>
+</ul>
+</div>
+<p class="para">Of a file with several pages the first is taken, and there
+      is no way to ask for another.</p>
+</section>
+<section id="ref-images-size" class="section">
+<h2 class="title"><span class="label">13.4. </span>The Size an Image Appears At</h2>
+<p class="para"><span id="ref-images-size-indexterm-1" class="indexterm"></span>An image has the size of the rectangle
+      <code class="function">image</code> is given, always: it is stretched
+      across and down to fill it. Keeping its proportions is
+      arithmetic for the program. With the width chosen, the height is
+      the width times <code class="function">image_<wbr>height</code> divided by
+      <code class="function">image_<wbr>width</code>.</p>
+<p class="para"><span id="ref-images-size-indexterm-2" class="indexterm"></span>The size an image file states for itself comes from its
+      pixels and its resolution. <code class="function">resolution</code>
+      answers thousandths of a pixel to the inch, and an inch is 72000
+      thousandths of a point, so with the pixels from
+      <code class="function">probe</code> or from the image taken:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the width in thousandths of a point is the pixels across
+          times 72000 divided by the pixels to the inch -- that is, by
+          a thousandth of what <code class="function">resolution</code>
+          answered;</p>
+</li>
+<li class="listitem"><p class="para">an image of 600 pixels at 300 to the inch is 600 times
+          72000 divided by 300, 144000: two inches.</p>
+</li>
+</ul>
+</div>
+<p class="para">A file that states no resolution is taken at 72 pixels to
+      the inch, a pixel a point. For the page of a PDF,
+      <code class="function">image_<wbr>width</code> and
+      <code class="function">image_<wbr>height</code> answer its size in thousandths
+      of a point outright, as <code class="function">pdf_size</code> does
+      without a document. The program <code class="literal">images<span class="nb">-s</span>ize</code>
+      of <a class="xref" href="images.html">Chapter 5</a> does all of this.</p>
+</section>
+<section id="ref-images-once" class="section">
+<h2 class="title"><span class="label">13.5. </span>An Image Is in the File Once, and Always</h2>
+<p class="para"><span id="ref-images-once-indexterm-1" class="indexterm"></span>An image taken is in the file once -- one object, two for a
+      PNG with an alpha channel --, however often it
+      is placed and on however many pages: a logo on every page costs
+      its bytes once. The other side of it is that every image taken
+      is written, whether a page places it or not. A program that
+      takes an image to look at its size and then leaves it out has
+      it in the file all the same;
+      <code class="function">probe</code> looks without taking.</p>
+<p class="para"><code class="function">clear</code> forgets the images, and their
+      numbers begin at 0 again: a program that sets its pages twice
+      takes its images in each round.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. Fonts in the File</span></a><a rel="next" class="next" href="ref-beneath.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. The Modules Beneath</span></a></nav>
+</footer>
+</body>
+</html>

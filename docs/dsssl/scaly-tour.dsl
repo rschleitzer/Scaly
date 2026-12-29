@@ -5,9 +5,10 @@
 
 ;; The tour's steps (web/repl/tour.html), set by the Scaly DSSSL engine from
 ;; the tutorial's "A Tour of Scaly" section (tutorial.xml, tut-tour) -- the
-;; same text as the specification's, not a second one to keep in step:
+;; same text as the User's Guide's, not a second one to keep in step (the
+;; document is the set of the three books, of which it is one):
 ;;
-;;   dazzle -t sgml -d dsssl/scaly-tour.dsl scaly-spec.xml
+;;   dazzle -t sgml -d dsssl/scaly-tour.dsl docbook/xml.dcl scaly-book.xml
 ;;
 ;; (web/repl/build.sh, and docs/deploy.sh, which publishes the steps anew
 ;; when they changed).

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. From a Checkout of the Sources – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-install.htm" title="Installation">
+<link rel="prev" href="install-editors.htm" title="Chapter 4. The Extensions for the Editors">
+<link rel="next" href="install-verifying.htm" title="Chapter 6. Checking What You Got">
+<link rel="index" href="index-install.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-install.htm">Installation</a></li><li><span aria-current="page">Chapter 5. From a Checkout of the Sources</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Search the index"><a href="index-install.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-editors.htm" title="Chapter 4. The Extensions for the Editors"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-verifying.htm" title="Chapter 6. Checking What You Got"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-install.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="install-source" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>From a Checkout of the Sources</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-source.htm#install-source-needs"><span class="label">5.1. </span>What a Checkout Needs</a></li>
+<li class="section"><a href="install-source.htm#install-source-build"><span class="label">5.2. </span>Building</a></li>
+<li class="section"><a href="install-source.htm#install-source-install"><span class="label">5.3. </span>Onto the <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-uninstall"><span class="label">5.4. </span>Off Again: <code class="filename">tools/<wbr>uninstall.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-beside"><span class="label">5.5. </span>A Checkout Beside an Installed Scaly</a></li>
+</ol>
+</nav>
+<p class="para">Whoever wants to change Scaly works in a checkout of its
+    repository and builds the three programs there. This chapter says
+    what that takes as far as installing goes: what the machine needs,
+    the one script that builds, the script that puts the result on the
+    <code class="envar">PATH</code> and the one that takes it off again, and how a
+    checkout and an installed Scaly live on one machine. How Scaly is
+    built in all its parts is the subject of
+    <a class="xref" href="dev-building.htm">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>.</p>
+<p class="para">A checkout is not needed to get Scaly onto a system that has no
+    ready-made programs: the installer builds from the same seed, and
+    asks for the same LLVM
+    (<a class="xref" href="install-installer.htm#install-installer-seed">Section 2.7</a>).</p>
+<section id="install-source-needs" class="section">
+<h2 class="title"><span class="label">5.1. </span>What a Checkout Needs</h2>
+<p class="para"><span id="install-source-needs-indexterm-1" class="indexterm"></span><span id="install-source-needs-indexterm-2" class="indexterm"></span>The repository is
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>Scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/Scaly
+<span class="k">cd</span> Scaly</code></pre>
+<p class="para">It builds from the seed that is committed in it,
+      <code class="filename">seed/</code>, and so needs what a build from the
+      seed needs: LLVM 21 with its headers, and
+      <b class="command">clang</b> with <b class="command">clang++</b>. The
+      scripts of a checkout call the two by these names; the second
+      compiles the one file of the compiler that is C++.</p>
+<pre class="programlisting">
+<code class="language-sh">brew install llvm@<span class="n">21</span>
+sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-dev lld-<span class="n">21</span> clang</code></pre>
+<p class="para">The first line is for macOS with Homebrew, the second for
+      Ubuntu. The version is not a lower bound: it must be LLVM 21. The
+      scripts look for the tools and the library of that version and of
+      no other, and the compiler is linked against that library.
+      The scripts find it where the installer does, and
+      <code class="envar">LLVM21</code> names its directory where they do
+      not.</p>
+<p class="para">No Scaly has to be installed first, and none that is
+      installed takes part: the programs are built from the seed with
+      LLVM's tools and the C compiler.</p>
+</section>
+<section id="install-source-build" class="section">
+<h2 class="title"><span class="label">5.2. </span>Building</h2>
+<p class="para"><span id="install-source-build-indexterm-1" class="indexterm"></span><span id="install-source-build-indexterm-2" class="indexterm"></span>From the root of the checkout:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/build-from-seed.sh</code></pre>
+<p class="para">The script checks the seed's files against
+      <code class="filename">seed<span class="nb">/S</span>HA256SUMS</code>, with
+      <b class="command">shasum</b> or <b class="command">sha256sum</b>, and
+      stops if one differs; where it finds neither program, it says
+      that the seed was not checked.
+      Then it builds, into a directory of the checkout that git
+      ignores:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code></td>
+<td class="entry">the compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scaly</code></td>
+<td class="entry">the tool</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scalyls</code></td>
+<td class="entry">the language server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">and, with the compiler it has just built, the runtime archive
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. These programs
+      are linked against the LLVM library of the machine, as those of
+      the installer's route from the seed are.</p>
+<p class="para">A program of the checkout that is started by its path finds
+      the packages by the current directory: it is meant to be started
+      at the root of the checkout, and <b class="command">scalyc</b> links
+      a program against the archive in
+      <code class="filename made"><span class="nb">/t</span>mp</code>, which a restart of the
+      machine may clear. The script of the next section does away with
+      both limits.</p>
+<p class="para"><code class="filename">build.sh</code> at the root does more: it first
+      writes anew the sources that are generated from the grammar, then
+      calls the script above and prepares the packages' interfaces. It
+      is the build of someone who changes Scaly, and
+      <a class="xref" href="dev-building.htm">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a> describes it, with the build on
+      Windows, which goes another way.</p>
+</section>
+<section id="install-source-install" class="section">
+<h2 class="title"><span class="label">5.3. </span>Onto the <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></h2>
+<p class="para"><span id="install-source-install-indexterm-1" class="indexterm"></span><span id="install-source-install-indexterm-2" class="indexterm"></span>This is not the installer of the chapters before; it serves
+      a checkout on macOS or Linux.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/install.sh</code></pre>
+<p class="para">What it does:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">If there is no
+          <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> yet, it
+          builds from the seed first.</p>
+</li>
+<li class="listitem"><p class="para">It builds the runtime archive into the checkout,
+          <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, where a
+          restart does not remove it.</p>
+</li>
+<li class="listitem"><p class="para">It writes three small scripts named
+          <b class="command">scalyc</b>, <b class="command">scaly</b> and
+          <b class="command">scalyls</b> into
+          <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>. Each sets
+          <code class="envar">SCALY_HOME</code> to the checkout, unless the variable
+          is set already, and starts the program of that name in
+          <code class="filename made">scalyc/<wbr>build/</code> of the
+          directory the variable names. With
+          <code class="envar">SCALY_HOME</code> set, the program finds the packages
+          and the archive of the checkout from any directory.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="install-source-install-indexterm-3" class="indexterm"></span>Where
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code> cannot be written
+      by you, the script moves the three files there with
+      <b class="command">sudo</b>, which asks for your password. A
+      directory of your own needs none:</p>
+<pre class="programlisting">
+<code class="language-sh">BINDIR=<span class="s">"$HOME/.local/bin"</span> tools/install.sh</code></pre>
+<p class="para">The script says at its end whether that directory is on your
+      <code class="envar">PATH</code>; it does not put it there.</p>
+<p class="para">The three scripts are not copies of the programs. They point
+      into the checkout, so a program built anew is the one that runs
+      from then on, without this script being run again; and a checkout
+      that is moved or removed leaves three scripts that start
+      nothing.</p>
+</section>
+<section id="install-source-uninstall" class="section">
+<h2 class="title"><span class="label">5.4. </span>Off Again: <code class="filename">tools/<wbr>uninstall.sh</code></h2>
+<p class="para"><span id="install-source-uninstall-indexterm-1" class="indexterm"></span><span id="install-source-uninstall-indexterm-2" class="indexterm"></span>The other script undoes that, with the same
+      <code class="envar">BINDIR</code> if one was given:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/uninstall.sh</code></pre>
+<p class="para">It removes each of the three scripts if it is one this
+      installer wrote — it looks for the line that says so — and
+      leaves a file of that name that is something else;
+      <code class="envar">FORCE</code><code class="literal">=1</code> removes it all the
+      same. It uses <b class="command">sudo</b> only where the directory
+      cannot be written. It removes the runtime archive and the object
+      files of <code class="filename made">lib/</code> it knows of, and
+      those in <code class="filename made"><span class="nb">/t</span>mp</code>. If a
+      <b class="command">scalyc</b> is still found on the
+      <code class="envar">PATH</code> afterwards, it says which. The programs in
+      <code class="filename made">scalyc/<wbr>build/</code> and the sources
+      stay as they are.</p>
+</section>
+<section id="install-source-beside" class="section">
+<h2 class="title"><span class="label">5.5. </span>A Checkout Beside an Installed Scaly</h2>
+<p class="para"><span id="install-source-beside-indexterm-1" class="indexterm"></span><span id="install-source-beside-indexterm-2" class="indexterm"></span>Neither changes the other's programs. What they share is
+      the names of the three commands, the directory
+      <code class="filename made">.scaly</code> of your home with its
+      cache and its fetched packages, and one variable.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The names</dt>
+<dd class="listitem"><p class="para">Which <b class="command">scaly</b> a bare
+            <kbd class="userinput">scaly</kbd> starts is the first on the
+            <code class="envar">PATH</code>. The line the installer of scaly.io
+            writes puts its directory at the front, so in a shell that
+            reads that line the installed Scaly is found before the
+            scripts in <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>.
+            <kbd class="userinput">command <span class="nb">-v</span> scaly</kbd> says which one a
+            shell takes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The cache</dt>
+<dd class="listitem"><p class="para">Both compile packages into the same cache. That is
+            safe: an entry is kept under a key that holds the compiler
+            that made it (<a class="xref" href="modules.htm#mod-package-cache">Section 21.3.2, “The cache” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_HOME</code></dt>
+<dd class="listitem"><p class="para">The scripts of the checkout set it only for the program
+            they start. If you export it in your shell instead, every
+            Scaly program started from that shell reads the packages of
+            the directory it names — the installed ones too
+            (<a class="xref" href="install-keeping.htm#install-keeping-place">Section 3.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-editors.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. The Extensions for the Editors</span></a><a rel="next" class="next" href="install-verifying.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. Checking What You Got</span></a></nav>
+</footer>
+</body>
+</html>

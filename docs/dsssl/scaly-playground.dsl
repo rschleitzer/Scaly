@@ -8,7 +8,7 @@
 ;; part of the specification; the playground's first chapter is the book's
 ;; tour (scaly-tour.dsl), taken as it is:
 ;;
-;;   dazzle -t sgml -d dsssl/scaly-playground.dsl scaly-playground.xml
+;;   dazzle -t sgml -d dsssl/scaly-playground.dsl docbook/xml.dcl scaly-playground.xml
 ;;
 ;; (web/repl/build.sh). Each chapter's sections become steps as the tour's
 ;; do, each step marked with its chapter's title (data-chapter) and id

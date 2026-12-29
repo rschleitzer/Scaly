@@ -1,0 +1,6 @@
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+let ch Channel.create()
+print "waiting"
+let raw Channel.receive(ch)
+print "not reached"

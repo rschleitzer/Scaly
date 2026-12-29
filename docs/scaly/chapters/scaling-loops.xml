@@ -167,10 +167,13 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</screen>
     <para><indexterm significance="preferred"><primary>reductions</primary></indexterm>A loop that folds its rounds into one variable writes something
       it did not make, and still runs in parallel when the fold is one the
       compiler knows: <code>v := v + e</code> and the same with
-      <code>-</code> and <code>*</code>, the bitwise <code>|</code>,
+      <code>-</code>, with <code>*</code> on floating-point numbers, the
+      bitwise <code>|</code>,
       <code>&amp;</code> and <code>xor</code> on integers, and
       <code>if e &gt; v</code> followed by <code>v := e</code> for a maximum
-      (<code>&lt;</code> for a minimum) of integers. Each part of the range
+      (<code>&lt;</code> for a minimum) of integers. A product of integers
+      is not among them, and its loop stays in order
+      (<code>writes loop-external</code> and the variable's name). Each part of the range
       folds its own rounds, and the parts are folded together at the end.
       The rectangles of perimeter 40, their areas summed and the largest
       one found:</para>

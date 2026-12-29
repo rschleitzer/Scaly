@@ -1,0 +1,219 @@
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="playground">
+  <title>Scaly in the Browser</title>
+  <para>Scaly runs in a browser without anything installed. The Scaly
+    Playground at
+    <uri xlink:href="https://scaly.io/play/playground.html">scaly.io/play/playground.html</uri>
+    leads through the language step by step, each step a program to change
+    and run; the page at
+    <uri xlink:href="https://scaly.io/play/">scaly.io/play</uri> is the
+    interactive session. Both hold the compiler itself, built for
+    WebAssembly: what is typed there is compiled and run in the browser
+    tab, and nothing of it leaves the page. This chapter says what the
+    pages offer, what a program can do there and what it cannot, and how a
+    program of your own is built for a browser.</para>
+
+  <section xml:id="playground-steps">
+    <title>The Playground, Step by Step</title>
+    <para><indexterm significance="preferred"><primary>Scaly Playground</primary></indexterm><indexterm><primary>browser, Scaly in a</primary></indexterm><indexterm><primary>tour of Scaly, in the browser</primary></indexterm>The playground is a sequence of steps. A step is a short text and,
+      beside it on a wide screen, an editor that holds the step's
+      program.
+      Its first chapter is the tour of this book
+      (<xref linkend="tut-tour"/>), section by section and program by
+      program; its own chapters follow: <emphasis>Your Turn</emphasis>,
+      which sets tasks, <emphasis>Drawing</emphasis>, and <emphasis>Many
+      Cores, and the Card</emphasis>. The address
+      <uri>scaly.io/play/tour.html</uri>, under which the tour was first
+      published, leads to the playground.</para>
+    <para><guibutton>Next ›</guibutton> and <guibutton>‹ Back</guibutton>
+      under the text go from step to step, as the two arrows at the head of
+      the page do; the list between the arrows names every step and jumps
+      to one. Between the buttons stands where you are, as
+      <computeroutput>3 / 40</computeroutput> would say for the third of
+      forty steps. The address of the page ends in the number of the step
+      (<literal>#3</literal>), so a step can be bookmarked and passed on.
+      At the last step, the button leads on to the interactive
+      session.</para>
+    <para><indexterm><primary><guibutton>Run</guibutton> (in the playground)</primary></indexterm><guibutton>Run</guibutton> compiles the program in the editor and
+      runs it; <keycap>Ctrl</keycap>+<keycap>Enter</keycap>, or
+      <keycap>⌘</keycap>+<keycap>Enter</keycap>, does the same from the
+      keyboard. While the program runs, the button reads
+      <guibutton>Stop</guibutton> and ends it. What the program prints
+      appears under the editor, and so does what the compiler has to say
+      where the program does not compile, with the line numbers of the
+      program. The line beside the buttons says how the run went.
+      <guibutton>Reset</guibutton> brings back the program the step came
+      with.</para>
+    <para>After a run of a program that the page runs directly — every
+      step but those about the cores and the card —, the values of the
+      program stand beside its code:
+      next to each line that binds or assigns at the top level of the
+      program, the value it bound — where that is a number, a text, a
+      character or <code>true</code> or <code>false</code>; a value of
+      another type gets no note —; for a line in a loop the last value,
+      how many there were, and a small curve of them where they are
+      numbers. As soon as the program is changed these values are marked
+      as stale, until the next run.</para>
+    <para>A program you changed stays as you left it: the page keeps it in
+      the browser's own storage for that address, step by step, and shows
+      it again at the next visit. Nothing of it is kept anywhere else:
+      another browser starts with the programs as they were
+      written.</para>
+    <para><indexterm><primary>languages of the playground</primary></indexterm>The pages are in English and in German. They take the first of
+      the two that the browser prefers; the switch at the head of the page
+      chooses the other, and the choice is kept. In German the steps of the
+      tour are a translation of this book's section.</para>
+  </section>
+
+  <section xml:id="playground-tasks">
+    <title>Tasks, Drawings, Cores and the Card</title>
+    <para><indexterm><primary>tasks (in the playground)</primary></indexterm>A step of <emphasis>Your Turn</emphasis> sets a task: change the
+      program so that it prints what the task asks. After a run the page
+      compares what the program printed with what the task expects and
+      says how it went. <guibutton>Show a hint</guibutton> gives a hint,
+      then another; after the last hint <guibutton>Show a
+      solution</guibutton> shows one way to do it. A task that was solved
+      keeps a check mark in the list of steps.</para>
+    <para><indexterm><primary><code>Drawing</code> (type)</primary></indexterm>The steps of <emphasis>Drawing</emphasis> use the standard
+      library's <code>Drawing</code> and <code>Chart</code>: a sheet of
+      a width and a height on which a program draws rectangles, circles,
+      lines and text, and a chart of numbers. <code>show()</code> puts the
+      sheet beside the program. The same program runs outside the browser:
+      there <code>show()</code> writes the sheet as a file,
+      <filename>drawing-1.svg</filename> for the first, into the directory
+      the program runs in.</para>
+    <programlisting role="fragment">var sheet Drawing(400, 300)
+sheet.rect(0, 0, 400, 300, "midnightblue")     ; the sky
+sheet.circle(300, 80, 40, "gold")              ; the sun
+sheet.show()</programlisting>
+    <para><indexterm><primary>WebGPU</primary></indexterm>The steps of <emphasis>Many Cores, and the Card</emphasis> are
+      about the loops of <xref linkend="scaling-loops"/> and
+      <xref linkend="scaling-gpu"/>. Such a step has a choice beside its
+      buttons — <guimenuitem>On one core</guimenuitem>, <guimenuitem>On all
+      cores</guimenuitem>, <guimenuitem>On the graphics card</guimenuitem>,
+      <guimenuitem>Where it pays</guimenuitem> — and each run adds a bar as
+      long as the program took, so that the same program on one core, on
+      all of them and on the card can be compared at a glance. Two steps
+      have an experiment of their own: a race of the program on 1, 2, 4
+      and more cores and on the card, and a comparison over growing sizes
+      that shows from where on the card is the faster one. The card is the
+      one the browser gives the page through WebGPU; where the browser
+      gives none, the page says so and the cores do the work.</para>
+  </section>
+
+  <section xml:id="playground-repl">
+    <title>The Interactive Session in the Page</title>
+    <para><indexterm><primary>interactive session</primary></indexterm>The page at <uri>scaly.io/play</uri> is the session that
+      <command>scaly</command> without arguments starts at a terminal
+      (<xref linkend="tut-repl"/>): a prompt, an entry, its value and its
+      type, and what an entry binds is there for the entries that follow.
+      <keycap>Enter</keycap> sends a line; an open brace continues the
+      entry on the next line. The up and down arrows walk through the
+      lines sent before, which the browser keeps for the next visit.
+      <userinput>:help</userinput> lists the session's commands. A row of
+      examples above the prompt sends each with a click.
+      <guibutton>Restart</guibutton> ends the session and begins a new
+      one, with nothing bound; <guibutton>Clear</guibutton> empties what
+      is shown and leaves the session as it is.</para>
+    <para>The pages of this book on scaly.io use the same compiler: a
+      listing there that is a whole program has a
+      <guibutton>Run</guibutton> button, which runs it in the page.</para>
+  </section>
+
+  <section xml:id="playground-limits">
+    <title>What Runs There, and What Does Not</title>
+    <para><indexterm><primary>WebAssembly</primary><secondary>what a program can do there</secondary></indexterm>A program in a page lives in the sandbox of the browser, and the
+      standard library reaches the world through what that sandbox
+      offers. So in the playground and in the session:</para>
+    <itemizedlist>
+      <listitem><para>the language is all there — it is the same compiler
+        —, and so is the standard library where it computes: strings,
+        containers, numbers, time;</para></listitem>
+      <listitem><para>files exist in the memory of the page only: a
+        program can write a file and read it again, and nothing of it
+        reaches a disk;</para></listitem>
+      <listitem><para>a program of the playground gets no input: nothing
+        can be typed to it while it runs. The interactive session reads
+        what is typed;</para></listitem>
+      <listitem><para>there is no network and no other program to start:
+        a socket, a child process, a C library to load are refused, as a
+        system refuses what it does not have;</para></listitem>
+      <listitem><para>a program that is run directly — every step of the
+        tour, every entry of the session — runs on one core. A parallel
+        <code>for</code> does its rounds one after the other there and
+        gives the same result. Only the steps about the cores and the
+        card are built to use more: they run on as many cores as are
+        chosen, and on the card.</para></listitem>
+    </itemizedlist>
+    <para>A program that ends with a status other than 0, or that is
+      stopped by a failure (<xref linkend="failures"/>), ends as it would
+      at a terminal: the page shows what it wrote and says how it
+      ended.</para>
+  </section>
+
+  <section xml:id="playground-build">
+    <title>Building a Program for the Browser</title>
+    <para><indexterm><primary>WebAssembly</primary><secondary>building a program for</secondary></indexterm><indexterm><primary><option>--target</option></primary></indexterm><indexterm><primary><literal>wasm32-wasip1</literal> (target)</primary></indexterm>A program of your own is built for WebAssembly as it is
+      written. Take this one, <filename>squares.scaly</filename>:</para>
+    <programlisting>function square(n: int) returns int
+    n * n
+
+let n 1000
+var squares Vector[int](n as size_t)
+for i in n
+    squares.put(i as size_t, square(i))
+var total 0
+for s in squares
+    total := total + s
+print "the squares below `n` add up to `total`"</programlisting>
+    <screen>the squares below 1000 add up to 332833500</screen>
+    <para><option>--target</option> builds it for the browser:</para>
+    <programlisting role="fragment">SCALY_CC=<replaceable>wasi-sdk</replaceable>/bin/clang scaly build --target wasm32-wasip1 squares.scaly -o squares.wasm</programlisting>
+    <para><indexterm><primary>WASI</primary></indexterm>The target <literal>wasm32-wasip1</literal> is WebAssembly with
+      WASI, the interface through which such a program reads files, writes
+      its output and asks for the time. The build needs one thing an
+      installation of Scaly does not bring: the WASI SDK, a clang with
+      the C library for that target. <envar>SCALY_CC</envar> names its
+      clang (<xref linkend="tools-environment"/>); the standard library
+      is compiled for the target the first time, into the cache, as for
+      any other. Without the SDK's clang the build stops at the first C
+      file of the standard library, which a C compiler without that C
+      library cannot compile for WebAssembly.</para>
+    <para>What comes out is one file, a WASI module, and it runs wherever
+      WASI does. The standard library brings a host for it in JavaScript,
+      in the directory <filename>web</filename> of the package
+      <literal>scaly</literal>:
+      <filename>run.mjs</filename> runs a module at the command line under
+      node, with the directory it is started in as the program's, and
+      hands on the arguments. In an installation the package lies under
+      <filename>~/.scaly/toolchain</filename>:</para>
+    <programlisting role="fragment">$ node ~/.scaly/toolchain/packages/scaly/0.2.1/web/run.mjs squares.wasm
+the squares below 1000 add up to 332833500</programlisting>
+    <para><indexterm><primary><filename>web/wasi.mjs</filename></primary></indexterm>In a page the same host is <filename>wasi.mjs</filename>. The
+      page compiles the module, says which files the program shall find —
+      they are held in memory —, starts it and reads what it wrote:</para>
+    <programlisting role="fragment">import { MemoryFiles, Wasi } from './wasi.mjs';
+
+const module = await WebAssembly.compileStreaming(fetch('squares.wasm'));
+const files = new MemoryFiles({ '/work/input.txt': 'some text' });
+const wasi = new Wasi({ args: ['squares'], cwd: '/work', files });
+const instance = await WebAssembly.instantiate(module, wasi.imports());
+const status = wasi.start(instance);       // the program's exit status
+const printed = wasi.stdout_text();        // what it printed
+const written = files.written;             // the paths it wrote</programlisting>
+    <para>One instance runs once; for the next run the module is
+      instantiated again. A module that is to stay in the page and be
+      called again and again is not a program but a library, built with
+      <option>--library</option> (<xref linkend="def-library"/>).</para>
+    <para>Built for <literal>wasm32-wasip1</literal>, a program has one
+      core, and what the list above says of the playground holds for it. A
+      second target, <literal>wasm32-wasip1-threads</literal>, is the same
+      with threads: built for it, the loops of a program run on the cores
+      the host gives it, which <filename>run.mjs</filename> does under
+      node. Built with <option>--gpu</option>, a program for either target
+      asks the page it runs in for its graphics card
+      (<xref linkend="scaling-gpu"/>). How the playground
+      itself is built — the compiler as a WebAssembly module, the steps
+      set from this book — is told in <xref linkend="dev-web"/>.</para>
+  </section>
+
+</chapter>

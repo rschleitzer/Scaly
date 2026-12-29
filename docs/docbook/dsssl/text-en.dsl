@@ -86,6 +86,7 @@
     ("xref-step" "Step %n")
     ("xref-production" "Production %n")
     ("xref-title" "\U-201C;%t\U-201D;")
+    ("xref-other-book" "%r in %b")
     ("xref-page" "page")
     ("xref-Page" "Page")
     ("xref-pageabbrev" "p.")

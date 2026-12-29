@@ -3,8 +3,10 @@
   <para>Scaly comes as three programs: <command>scaly</command>, the tool
     that runs, builds and tests programs; <command>scalyc</command>, the
     compiler by itself; and <command>scalyls</command>, the language server
-    an editor talks to. This appendix says how they are installed and what
-    each of them takes.</para>
+    an editor talks to. This appendix says what an installation consists
+    of and what each of the programs takes; installing itself, step by
+    step and with everything that can be chosen, is the subject of
+    <xref linkend="book-install"/>.</para>
 
   <section xml:id="tools-install">
     <title>Installation</title>
@@ -17,7 +19,8 @@
       standard packages — <literal>http</literal>, <literal>https</literal>,
       <literal>tls</literal>, <literal>json</literal>,
       <literal>compress</literal>, <literal>pg</literal>,
-      <literal>redis</literal> and <literal>h3</literal> — come with it as
+      <literal>redis</literal>, <literal>h3</literal>,
+      <literal>sqlite</literal> and <literal>tds</literal> — come with it as
       sources; a package is compiled the first time a program uses it and
       kept in <filename>~/.scaly/cache</filename>.</para>
     <para><indexterm><primary>license</primary></indexterm><indexterm><primary><envar>SCALY_ACCEPT_LICENSE</envar></primary></indexterm>Before it fetches anything, the installer shows Scaly's license
@@ -26,36 +29,37 @@
       Dockerfile, CI — <userinput>SCALY_ACCEPT_LICENSE=1</userinput> accepts
       it:</para>
     <programlisting>curl -fsSL https://scaly.io/install.sh | SCALY_ACCEPT_LICENSE=1 sh</programlisting>
+    <para>What each step of the installer does, the variables it reads,
+      where every file lands and how a download is checked is told in
+      <xref linkend="book-install"/>. The two sections here hold what a
+      reader of this book meets while working.</para>
 
     <section xml:id="tools-install-ready">
       <title>Ready to run, or built on your machine</title>
-      <para>For these systems the installer downloads the programs ready to
-        run, which takes a few seconds:</para>
-      <itemizedlist>
-        <listitem><para>macOS 26 on Apple silicon, macOS 15 and newer on
-          Intel</para></listitem>
-        <listitem><para>Linux with glibc 2.35 or newer (RHEL 9,
-          Debian 12, Ubuntu 22.04 and later, Fedora, openSUSE, Arch, NixOS), on
-          arm64 and x86-64</para></listitem>
-        <listitem><para>Windows 10 and 11, on x64 and arm64</para></listitem>
-      </itemizedlist>
-      <para><indexterm><primary><envar>SCALY_BUILD_TOOLS</envar></primary></indexterm>Building a program needs a C compiler, which links it: Apple's
-        Command Line Tools on macOS, clang on Linux, the Visual Studio Build
-        Tools on Windows. Where it is missing, the installer fetches it, and
-        the system asks for your password (on Windows, for administrator
-        rights) once. On macOS and Linux,
-        <userinput>SCALY_BUILD_TOOLS=skip</userinput> leaves that out.</para>
-      <para><indexterm><primary>seed</primary></indexterm><indexterm><primary><envar>SCALY_FROM_SEED</envar></primary></indexterm><indexterm><primary>LLVM</primary></indexterm>On a macOS or a Linux that is not in the list — an older
-        version, another distribution, or one where the ready-made programs
-        do not start — the installer builds Scaly on your machine instead.
-        Scaly ships its compiler as LLVM IR, the <emphasis>seed</emphasis>
-        (<xref linkend="appendix-bootstrap"/>), so that route needs LLVM 21
-        and takes about half a minute:</para>
-      <programlisting>brew install llvm@21                                   ; macOS
-sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</programlisting>
-      <para>The installer says which of the two routes it takes;
-        <userinput>SCALY_FROM_SEED=1</userinput> asks for the second one
-        anywhere.</para>
+      <para>For macOS on Apple silicon and on Intel, for Linux on arm64 and
+        x86-64 and for Windows on x64 and arm64 the installer downloads the
+        programs ready to run;
+        <xref linkend="install-what"/> names the versions of each system
+        they start on.</para>
+      <para><indexterm><primary><envar>SCALY_BUILD_TOOLS</envar></primary></indexterm>Building a program needs something that links it: a C compiler on
+        macOS and Linux — Apple's Command Line Tools, clang —, the Visual
+        Studio Build Tools on Windows. Where it is missing, the installer
+        fetches it — on Linux where the system has
+        <command>apt-get</command> —, and the system asks for your
+        password (on Windows, for administrator rights) once.
+        <userinput>SCALY_BUILD_TOOLS=skip</userinput> leaves that out.
+        <command>scaly run</command>, <command>scaly test</command> and the
+        interactive session need no C compiler; <command>scaly
+        build</command> says so when it finds none.</para>
+      <para><indexterm><primary>seed</primary></indexterm><indexterm><primary><envar>SCALY_FROM_SEED</envar></primary></indexterm><indexterm><primary>LLVM</primary></indexterm>On a macOS or a Linux for which there are no ready-made programs,
+        or on which they do not start, the installer builds Scaly on your
+        machine instead. Scaly ships its compiler as LLVM IR, the
+        <emphasis>seed</emphasis> (<xref linkend="appendix-bootstrap"/>), and
+        that route needs LLVM 21. The installer says which of the two routes
+        it takes; <userinput>SCALY_FROM_SEED=1</userinput> asks for the
+        second one on any macOS or Linux. On Windows there is the first
+        route alone. <xref linkend="install-installer"/> has both
+        routes in full.</para>
     </section>
 
     <section xml:id="tools-install-versions">
@@ -73,7 +77,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
       <para>Running the installer again replaces the toolchain with the
         current one. To remove Scaly, delete <filename>~/.scaly</filename>
         and the <envar>PATH</envar> line the installer added to your shell
-        profile.</para>
+        profile. <xref linkend="install-keeping"/> says what a newer version
+        keeps and what goes with a removal.</para>
     </section>
   </section>
 
@@ -86,7 +91,10 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
       <varlistentry>
         <term><userinput>scaly run [--gpu] <replaceable>file</replaceable> [<replaceable>arguments</replaceable>]</userinput></term>
         <listitem><para><indexterm significance="preferred"><primary><command>scaly run</command></primary></indexterm><indexterm><primary><option>--gpu</option></primary></indexterm>Compiles the program in memory and runs it at once,
-          handing it the arguments. Nothing is left on disk.
+          handing it the arguments; the program's exit status is the
+          command's. No executable is written: all a run leaves behind lies
+          in the cache (<xref linkend="mod-package-cache"/>). A file of
+          definitions alone has nothing to run, and the command says so.
           <option>--gpu</option> lets its loops go to the graphics card
           where the tool has one to give: in a web page
           (<xref linkend="scaling-gpu"/>). Anywhere else the program runs
@@ -94,40 +102,55 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           built.</para></listitem>
       </varlistentry>
       <varlistentry>
-        <term><userinput>scaly build <replaceable>file</replaceable> [-o <replaceable>out</replaceable>]</userinput></term>
-        <listitem><para><indexterm significance="preferred"><primary><command>scaly build</command></primary></indexterm><indexterm><primary><option>--release</option></primary></indexterm><indexterm><primary><option>-mcpu=</option></primary></indexterm><indexterm><primary><option>--pgo-train</option> and <option>--pgo</option></primary></indexterm><indexterm><primary><option>-g</option></primary></indexterm><indexterm><primary><option>--gpu</option></primary></indexterm><indexterm><primary><option>--target</option></primary></indexterm><indexterm><primary><option>-L</option> and <option>-l</option></primary></indexterm><indexterm><primary><option>--export</option></primary></indexterm><indexterm><primary><option>--library</option></primary></indexterm>Builds an executable. <option>--release</option>
+        <term><userinput>scaly build <replaceable>file</replaceable> [-o <replaceable>out</replaceable>] [<replaceable>options</replaceable>]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly build</command></primary></indexterm><indexterm><primary><option>--release</option></primary></indexterm><indexterm><primary><option>-mcpu=</option></primary></indexterm><indexterm><primary><option>--pgo-train</option> and <option>--pgo</option></primary></indexterm><indexterm><primary><option>-g</option></primary></indexterm><indexterm><primary><option>--gpu</option></primary></indexterm><indexterm><primary><option>--target</option></primary></indexterm><indexterm><primary><option>-L</option> and <option>-l</option></primary></indexterm><indexterm><primary><option>--export</option></primary></indexterm><indexterm><primary><option>--library</option></primary></indexterm>Builds an executable; without <option>-o</option> it is
+          named after the file, less its <filename>.scaly</filename>, and
+          written into the current directory. <option>--release</option>
           optimises it, <option>-mcpu=native</option> generates code for the
           processor at hand, <option>--pgo-train</option> and
           <option>--pgo</option> build with a profile
           (<xref linkend="tut-production"/>); <option>-g</option> adds debug
           information, <option>--gpu</option> lets a loop run on the
           graphics card where that pays (<xref linkend="scaling-gpu"/>),
+          <option>--cluster</option> lets one share its rounds with other
+          machines (<xref linkend="scaling-machines"/>),
           <option>--target</option> builds for another system
-          (<literal>wasm32-wasip1</literal>, for WebAssembly),
+          (<literal>wasm32-wasip1</literal>, for WebAssembly:
+          <xref linkend="playground"/>),
           <option>-L</option> and <option>-l</option> link C
           libraries, and <option>--export</option> keeps every definition
           visible, for a program that runs others in its own
           process. <option>--library</option> builds a library instead of
           a program: the routines the file exports, for a host that calls
           them (<xref linkend="def-library"/>; for
-          <literal>wasm32-wasip1</literal>).</para></listitem>
+          <literal>wasm32-wasip1</literal>). What follows
+          <userinput>build</userinput> is read as <command>scalyc</command>
+          reads its command line, so the other options of
+          <xref linkend="tools-scalyc"/> are taken as well. The link is
+          done by a C compiler; <command>scaly build</command> names what
+          is missing where there is none.</para></listitem>
       </varlistentry>
       <varlistentry>
-        <term><userinput>scaly test <replaceable>file</replaceable> [<replaceable>filter</replaceable>]</userinput></term>
-        <listitem><para><indexterm significance="preferred"><primary><command>scaly test</command></primary></indexterm><indexterm><primary>tests</primary></indexterm>Runs the tests of the file: every function named
+        <term><userinput>scaly test <replaceable>file</replaceable> [--list] [<replaceable>filter</replaceable>]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly test</command></primary></indexterm><indexterm><primary>tests</primary></indexterm>Runs the tests of the file: every function or procedure named
           <literal>test</literal> or <literal>test_</literal>… that takes
           nothing and answers an <code>int</code>, zero meaning passed; with
-          a filter, only those whose name contains it.</para></listitem>
+          a filter, only those whose name contains it. The status is 0
+          when all passed and 1 when one failed. <option>--list</option>
+          names the tests and runs none. <xref linkend="testing"/> is the
+          chapter about it.</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><userinput>scaly new <replaceable>name</replaceable> [--lib]</userinput></term>
         <listitem><para><indexterm significance="preferred"><primary><command>scaly new</command></primary></indexterm><indexterm><primary><option>--lib</option></primary></indexterm>Writes a start: a directory with a root file that
           holds a function, a test for it and a line that prints; with
           <option>--lib</option>, a package
-          (<xref linkend="mod-package-new"/>).</para></listitem>
+          (<xref linkend="mod-package-new"/>). A name is letters, digits
+          and <literal>_</literal>, a letter first; a directory that exists
+          already is left alone, and the command says so.</para></listitem>
       </varlistentry>
       <varlistentry>
-        <term><userinput>scaly install</userinput>, <userinput>scaly uninstall</userinput></term>
+        <term><userinput>scaly install [<replaceable>source</replaceable> <replaceable>package</replaceable> <replaceable>version</replaceable> [<replaceable>program</replaceable>]]</userinput>, <userinput>scaly uninstall <replaceable>program</replaceable></userinput></term>
         <listitem><para><indexterm><primary><command>scaly install</command></primary></indexterm><indexterm><primary><command>scaly uninstall</command></primary></indexterm>Install the programs a package in a git repository
           offers, list them, remove one
           (<xref linkend="tut-install-program"/>).</para></listitem>
@@ -137,27 +160,38 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
         <listitem><para><indexterm><primary><command>scaly update</command></primary></indexterm>Fetches again the packages a program uses whose
           version is not published yet, from the head they came from, and
           says from which commit to which each moved
-          (<xref linkend="mod-package-source"/>).</para></listitem>
+          (<xref linkend="mod-package-source"/>). A program that uses no
+          package fetched from git is answered with that.</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><userinput>scaly clean</userinput></term>
-        <listitem><para><indexterm><primary><command>scaly clean</command></primary></indexterm>Empties the cache of compiled packages; they are
-          compiled again when a program needs them
-          (<xref linkend="mod-package-cache"/>).</para></listitem>
+        <listitem><para><indexterm><primary><command>scaly clean</command></primary></indexterm>Empties the cache of compiled packages and says how
+          many files went; they are compiled again when a program needs
+          them (<xref linkend="mod-package-cache"/>).</para></listitem>
       </varlistentry>
       <varlistentry>
-        <term><userinput>scaly publish</userinput>, <userinput>scaly next</userinput></term>
+        <term><userinput>scaly publish [--check] [<replaceable>remote</replaceable>]</userinput>, <userinput>scaly next <replaceable>package</replaceable> <replaceable>version</replaceable></userinput></term>
         <listitem><para><indexterm><primary><command>scaly publish</command></primary></indexterm><indexterm><primary><command>scaly next</command></primary></indexterm>For a package's author: record new versions as
-          published, and begin a package's next version
+          published — with <option>--check</option>, only say whether they
+          could be —, and begin a package's next version
           (<xref linkend="mod-package-versions"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly help</userinput></term>
+        <listitem><para><indexterm><primary><command>scaly help</command></primary></indexterm>Lists the commands;
+          <option>--help</option> and <option>-h</option> do the same. A
+          word that is no command is answered with that list and the status
+          1. A file or an option alone is not a command either: compiling
+          a file by itself is what <command>scalyc</command> does.</para></listitem>
       </varlistentry>
     </variablelist>
 
       <section xml:id="tut-production">
         <title>Building for Production</title>
         <para><indexterm significance="preferred"><primary>builds</primary></indexterm><indexterm><primary>optimisation</primary></indexterm>A program meant to run in production is built in up to three
-          steps, each optional; the toolchain's own programs are built with all
-          three.</para>
+          steps, each optional; the ready-made <command>scaly</command> and
+          <command>scalyc</command> are built with the first and the
+          third.</para>
         <para><option>--release</option> <indexterm significance="preferred"><primary><option>--release</option></primary></indexterm>optimises the whole program as one
           piece: your code, the standard library and every package, linked and
           optimised together, with every definition the program does not export
@@ -172,16 +206,14 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           Build it instrumented, run it on a representative load, and build
           again with the profile it wrote:</para>
         <programlisting>scaly build server.scaly --pgo-train -o server-train
-  ./server-train                 ; under a typical load; writes default.profraw
-  scaly build server.scaly --pgo default.profraw -mcpu=native -o server</programlisting>
+./server-train                 ; under a typical load; writes default.profraw
+scaly build server.scaly --pgo default.profraw -mcpu=native -o server</programlisting>
         <para>The instrumented build needs the profile runtime of clang and
           <command>llvm-profdata</command> of LLVM 21 (Homebrew's
           <literal>llvm@21</literal> on macOS; <literal>llvm-21</literal> and
           <literal>libclang-rt-21-dev</literal> on Ubuntu). A profile belongs to
           the sources it was made from: make it again after they changed — a
-          stale one costs speed, never correctness. The Scaly compiler built
-          this way compiles about 30 percent faster than without its
-          profile.</para>
+          stale one costs speed, never correctness.</para>
       </section>
 
       <section xml:id="tut-install-program">
@@ -190,7 +222,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           is one command away. <command>dazzle</command>, for one — a DSSSL
           processor that turns a DocBook book into HTML or a typeset PDF, and
           the program this documentation is built with:</para>
-        <programlisting>scaly install github.com/rschleitzer/dazzle dazzle 0.1.0</programlisting>
+        <programlisting>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2</programlisting>
         <para><indexterm><primary><command>scaly install</command></primary></indexterm>The three arguments are the repository, the package in it and
           the package's version. <command>scaly</command> fetches the package
           and the packages it uses, builds its programs optimised, and puts
@@ -199,7 +231,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           (if it is not there, <command>scaly install</command> says so). A fourth argument names one program where a package offers
           several. This needs <command>git</command>.</para>
         <programlisting>scaly install               ; what has been installed so
-  scaly uninstall dazzle      ; remove one of them</programlisting>
+scaly uninstall dazzle      ; remove one of them</programlisting>
         <para><xref linkend="mod-package-programs"/> has the other side: how a
           package offers programs.</para>
       </section>
@@ -210,13 +242,21 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
     <para><indexterm significance="preferred"><primary><command>scalyc</command></primary></indexterm><indexterm><primary>compiler</primary></indexterm>The compiler by itself, with the command line of a C compiler:
       what <userinput>scaly build</userinput> does in one step,
       <command>scalyc</command> does in the steps a build system asks
-      for.</para>
+      for. It takes one source file and options, and it never reaches the
+      network: a package a program declares with a source is fetched by
+      <command>scaly</command> (<xref linkend="mod-package-source"/>).
+      An error at a place of the source is written with that place before the message,
+      <computeroutput><replaceable>file</replaceable>:<replaceable>line</replaceable>:<replaceable>column</replaceable>: error: <replaceable>message</replaceable></computeroutput>
+      (an error of the syntax without the word
+      <computeroutput>error:</computeroutput>), and the status is then
+      not 0.</para>
     <variablelist>
       <varlistentry>
         <term><option>-o <replaceable>file</replaceable></option></term>
         <listitem><para><indexterm><primary><option>-o</option></primary></indexterm>The output: an executable, or with
           <option>-c</option> an object file, with <option>-S</option>
-          LLVM IR.</para></listitem>
+          LLVM IR. <command>scalyc</command> chooses no name itself: each
+          of the three asks for <option>-o</option>.</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><option>-c</option>, <option>-S</option></term>
@@ -231,7 +271,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
       <varlistentry>
         <term><option>-g</option></term>
         <listitem><para><indexterm significance="preferred"><primary><option>-g</option></primary></indexterm><indexterm><primary>builds</primary></indexterm>Debug information, for a source-level debugger
-          (<xref linkend="tut-vscode"/>, on Windows <xref linkend="tut-windows"/>).</para></listitem>
+          (<xref linkend="editors"/>; step by step in
+          <xref linkend="tut-vscode"/>, on Windows <xref linkend="tut-windows"/>).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><option>-L<replaceable>path</replaceable></option>, <option>-l<replaceable>name</replaceable></option>, <replaceable>file</replaceable><literal>.a</literal>, <replaceable>file</replaceable><literal>.o</literal></term>
@@ -260,12 +301,124 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           loops run on every core and why the others do not, which pairs of
           recursive calls may run on two (<xref linkend="scaling-loops"/>,
           <xref linkend="scaling-forks"/>), and which <code>while</code>
-          loops could.</para></listitem>
+          loops could. A report alone needs no <option>-o</option>: the
+          compiler answers and writes nothing.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--gpu</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></term>
+        <listitem><para><indexterm><primary><option>--gpu</option></primary></indexterm><indexterm><primary><option>--gpu-plan</option></primary></indexterm>The graphics card: let the program run a parallel
+          <code>for</code> on it where that pays; report which loops a card
+          could run and for which kind of card; print the code a card would
+          be given for them (<xref linkend="scaling-gpu"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--cluster</option></term>
+        <listitem><para><indexterm><primary><option>--cluster</option></primary></indexterm>Let the program hand rounds of a parallel
+          <code>for</code> to helpers of its own build on other machines
+          (<xref linkend="scaling-machines"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--use-vis</option>, <option>--no-use-vis</option></term>
+        <listitem><para><indexterm><primary><option>--no-use-vis</option> and <option>--use-vis</option></primary></indexterm>Report every name a file uses without importing it;
+          compile without asking for imports
+          (<xref linkend="mod-use-diagnostic"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--lex</option>, <option>--parse</option>, <option>--model</option>, <option>--plan</option></term>
+        <listitem><para><indexterm><primary>stages of the compiler</primary></indexterm>Stop after one stage of the compiler: the lexer, the
+          parser, the model of the program, the plan with every type
+          resolved. The last three answer that the stage succeeded, or
+          with the errors it found.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-v</option>, <option>--verbose</option></term>
+        <listitem><para><indexterm><primary><option>--verbose</option></primary></indexterm>Say each stage as it completes.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-h</option>, <option>--help</option></term>
+        <listitem><para><indexterm><primary><option>--help</option> (of <command>scalyc</command>)</primary></indexterm>List the options. <command>scalyc</command> without
+          arguments does the same and ends with the status 1.</para></listitem>
       </varlistentry>
     </variablelist>
-    <para><userinput>scalyc --help</userinput> <indexterm><primary><option>--help</option> (of <command>scalyc</command>)</primary></indexterm>lists the rest: the stages
-      of the compiler one by one, and the reports it writes about a
-      program.</para>
+    <para><option>--release</option>, <option>--pgo-train</option>,
+      <option>--pgo</option>, <option>--export</option> and
+      <option>--library</option> are read by the same command line and
+      belong to <userinput>scaly build</userinput>, which builds a whole
+      program with its packages (<xref linkend="tools-scaly"/>).
+      <userinput>scalyc --help</userinput> lists a few options more — reports
+      on the pointers and the writes of a program
+      (<option>--pointer-report</option>, <option>--write-report</option>,
+      <option>--purity-check</option>) and what the toolchain's own build
+      and <command>scaly publish</command> ask of the compiler
+      (<option>--emit-interface</option>, <option>--emit-surface</option>,
+      <option>--no-tests</option>, <option>--portable-simd</option>). A
+      program is written without them; <xref linkend="dev-cli"/> has
+      them.</para>
+  </section>
+
+  <section xml:id="tools-environment">
+    <title>The Environment</title>
+    <para><indexterm significance="preferred"><primary>environment variables</primary></indexterm>A few variables of the environment say where the tools keep and
+      find things. None of them needs to be set: each has the default
+      named here.</para>
+    <variablelist>
+      <varlistentry>
+        <term><envar>SCALY_HOME</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>The installation whose packages a program is compiled
+          against. The installed programs find theirs beside themselves
+          and need no variable; one that is set wins
+          (<xref linkend="mod-package"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_CACHE</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm>Where compiled packages are kept, instead of
+          <filename>~/.scaly/cache</filename>
+          (<xref linkend="mod-package-cache"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_PACKAGES</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm>Where packages fetched from git are kept, instead of
+          <filename>~/.scaly/packages</filename>
+          (<xref linkend="mod-package-source"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_BIN</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm>Where <command>scaly install</command> puts programs,
+          instead of the <filename>bin</filename> directory of the
+          installation (<xref linkend="mod-package-programs"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_CC</envar>, <envar>CC</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm><indexterm><primary>C compiler</primary></indexterm>The C compiler that links a program and compiles the C
+          files a package brings: <envar>SCALY_CC</envar> where it is set,
+          else <envar>CC</envar>, else <command>clang</command>. On
+          Windows a program is linked by the Visual Studio Build Tools
+          unless one of the two names a compiler; the C files a package
+          brings are compiled by a C compiler there as well, so a package
+          with C files of its own needs <command>clang</command>, or the
+          compiler named here, beside the Build Tools. A program
+          for WebAssembly is built by naming the C compiler of a WASI
+          SDK here (<xref linkend="playground"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_LIBRARY_PATH</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_LIBRARY_PATH</envar></primary></indexterm><indexterm><primary>C libraries, linking</primary></indexterm>Directories, separated by <literal>:</literal> or
+          <literal>;</literal>, in which a C library is looked for first
+          that a file names after <code>extern</code>
+          (<xref linkend="def-extern"/>). After them come the directories
+          of Homebrew, where there are any; a library found in neither is
+          left to the linker's own search.</para></listitem>
+      </varlistentry>
+    </variablelist>
+    <para>A program that was built reads variables of its own when it
+      runs: <envar>SCALY_WORKERS</envar> caps the cores its loops use
+      (<xref linkend="scaling-why"/>), <envar>SCALY_GPU</envar> decides
+      whether they go to the graphics card
+      (<xref linkend="scaling-gpu"/>), and <envar>SCALY_CLUSTER</envar>
+      whether they go to other machines
+      (<xref linkend="scaling-machines"/>). <envar>SCALY_WORKERS</envar>
+      holds for a program under <command>scaly run</command> as
+      well.</para>
   </section>
 
   <section xml:id="tools-scalyls">
@@ -284,13 +437,19 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
         uses of a name, rename it</para></listitem>
       <listitem><para>completion, and the parameters of the call being
         written</para></listitem>
-      <listitem><para>an outline of the file, folding, semantic
-        highlighting, formatting</para></listitem>
+      <listitem><para>an outline of the file, the symbols of the whole
+        workspace, folding, semantic highlighting, formatting</para></listitem>
+      <listitem><para>quick fixes for some of the compiler's errors, and
+        notes above the code — code lenses — that say what the compiler
+        decided: whether a <code>for</code> runs in parallel, how many
+        definitions of a generic routine it emitted</para></listitem>
     </itemizedlist>
-    <para>The Scaly extension for Visual Studio Code starts it
-      (<xref linkend="tut-vscode"/>). Any other editor that speaks the
-      protocol can use it: start <command>scalyls</command> for files
-      ending in <filename>.scaly</filename>.</para>
+    <para>The Scaly extensions for Visual Studio Code and for Visual Studio
+      start it (<xref linkend="tut-vscode"/>,
+      <xref linkend="tut-windows-vs"/>), and <xref linkend="editors"/> says
+      what each of these is and where its limits are. Any other editor that
+      speaks the protocol can use it: start <command>scalyls</command> for
+      files ending in <filename>.scaly</filename>.</para>
   </section>
 
 </appendix>

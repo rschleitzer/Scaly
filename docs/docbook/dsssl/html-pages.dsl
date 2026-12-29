@@ -76,15 +76,29 @@
                                (list "title" (gentext "index" nd))))
             (line-end))
           (empty-sosofo))
+      ;; (the index the page leads to: its own book's in a set; and on
+      ;; the first page of a set that has no index over all, the index
+      ;; of each book, said with the book's title)
       (let ((index (index-address top nd)))
-        (if (and index (not (node-list=? (index-page top) nd)))
+        (if (and index (not (node-list=? (index-for top nd) nd)))
             (sosofo-append
               (void "link" (list (list "rel" "index") (list "href" index)
-                                 (list "title" (if (node-list-empty? (index-page top))
+                                 (list "title" (if (node-list-empty? (index-for top nd))
                                                    (gentext "index" nd)
-                                                   (title-text (index-page top))))))
+                                                   (title-text (index-for top nd))))))
               (line-end))
             (empty-sosofo)))
+      (let loop ((indexes (indexes-under top nd)) (out (empty-sosofo)))
+        (if (node-list-empty? indexes)
+            out
+            (let ((index (node-list-first indexes)))
+              (loop (node-list-rest indexes)
+                    (sosofo-append
+                      out
+                      (void "link" (list (list "rel" "index") (list "href" (address-of index nd))
+                                         (list "title" (string-append (bare-title-text (book-of index)) ": "
+                                                                      (title-text index)))))
+                      (line-end))))))
       (page-scripts nd top))))
 
 ;; The style sheets a page names: the one the stylesheets write, in the

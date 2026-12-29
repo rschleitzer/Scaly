@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part I. Getting to Work – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-developer.htm" title="Developer's Guide">
+<link rel="prev" href="book-developer.htm" title="Developer's Guide">
+<link rel="next" href="dev-overview.htm" title="Chapter 1. What Scaly Is Made Of">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><span aria-current="page">Part I. Getting to Work</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-developer.htm" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.htm" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-overview.htm" title="Chapter 1. What Scaly Is Made Of"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-work" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part I. </span>Getting to Work</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-overview.htm"><span class="label">Chapter 1. </span>What Scaly Is Made Of</a><ol>
+<li class="section"><a href="dev-overview.htm#dev-overview-programs"><span class="label">1.1. </span>Three Programs out of Two Packages</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-layout"><span class="label">1.2. </span>The Repository, Directory by Directory</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-compiler"><span class="label">1.3. </span>The Modules of the Compiler</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-pipeline"><span class="label">1.4. </span>The Way of a Program from Source to a Binary</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-generated"><span class="label">1.5. </span>What Is Generated from the Grammar</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-must"><span class="label">1.6. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-where"><span class="label">1.7. </span>Where a Reader with a Task Goes</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-building.htm"><span class="label">Chapter 2. </span>Building It</a><ol>
+<li class="section"><a href="dev-building.htm#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-llvm-env"><span class="label">2.2. </span>How LLVM Is Found</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build"><span class="label">2.3. </span>The Script <code class="filename">build.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-from-seed"><span class="label">2.4. </span>From the Seed to Three Programs</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-mkp"><span class="label">2.5. </span>Generating: <code class="filename">mkp</code> and <code class="filename">mkt</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-bootstrap"><span class="label">2.6. </span>Compiling the Compiler: <code class="filename">tools/<wbr>bootstrap.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive"><span class="label">2.7. </span>The Runtime Archive</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-native"><span class="label">2.8. </span>The Native Objects</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-install"><span class="label">2.9. </span>A Checkout on the <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-interfaces"><span class="label">2.10. </span>The Interfaces of the Packages</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows"><span class="label">2.11. </span>Windows</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-must"><span class="label">2.12. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>What Holds the Build</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-seed.htm"><span class="label">Chapter 3. </span>The Seed and the Bootstrap</a><ol>
+<li class="section"><a href="dev-seed.htm#dev-seed-files"><span class="label">3.1. </span>What the Seed Is</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-build"><span class="label">3.2. </span>From the Seed to Three Programs</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-stages"><span class="label">3.3. </span>The Stages of the Bootstrap</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-fixpoint"><span class="label">3.4. </span>The Fixed Point</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-refresh"><span class="label">3.5. </span>Writing the Seed Anew</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-trust"><span class="label">3.6. </span>The Compiler as C++</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-verify"><span class="label">3.7. </span>Verifying a Seed</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must"><span class="label">3.8. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>What Holds It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.htm"><span class="label">Chapter 4. </span>The Bar and the Suites</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar"><span class="label">4.1. </span>The Bar</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-suites"><span class="label">4.2. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-shape"><span class="label">4.3. </span>How a Suite Is Made</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-literate"><span class="label">4.4. </span>Literate Tests</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-regress"><span class="label">4.5. </span>The Regression Corpus and Its Markers</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-aot"><span class="label">4.6. </span>The AOT Corpus</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-escape"><span class="label">4.7. </span>The Escape Suite</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-fiber"><span class="label">4.8. </span>Fixtures That End Otherwise, and Fixtures That Measure</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-reports"><span class="label">4.9. </span>The Gates of the Reports</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-poison"><span class="label">4.10. </span><code class="envar">SCALY_<wbr>POISON</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-platform"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-packages"><span class="label">4.12. </span>The Suites of the Packages</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-books"><span class="label">4.13. </span>The Programs of the Books</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-outside"><span class="label">4.14. </span>The Suites the Bar Does Not Run</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-choosing"><span class="label">4.15. </span>Choosing a Test for a New Thing</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must"><span class="label">4.16. </span>What Must Hold</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-developer.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Developer's Guide</span></a><a rel="next" class="next" href="dev-overview.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 1. What Scaly Is Made Of</span></a></nav>
+</footer>
+</body>
+</html>

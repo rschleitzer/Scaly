@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. Fonts in the File – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="ref-fontfiles.html" title="Chapter 11. PdfFontFiles: the Font Files of a Directory">
+<link rel="next" href="ref-images.html" title="Chapter 13. Images in the File">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 12. Fonts in the File</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-fontfiles.html" title="Chapter 11. PdfFontFiles: the Font Files of a Directory"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-images.html" title="Chapter 13. Images in the File"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-fonts" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>Fonts in the File</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-fonts.html#ref-fonts-standard"><span class="label">12.1. </span>A Standard Font Is Only Named</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-given"><span class="label">12.2. </span>A Font Given Is Embedded</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-refused"><span class="label">12.3. </span>What <code class="function">add_font</code> Takes</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-text"><span class="label">12.4. </span>A Character Is Its Glyph</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-kerning"><span class="label">12.5. </span>Kerning</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-line"><span class="label">12.6. </span>The Line of a Font</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-scores"><span class="label">12.7. </span>Underline, Line Through, Capital Height</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-math"><span class="label">12.8. </span>Fonts Made for Formulas</a></li>
+</ol>
+</nav>
+<p class="para">This chapter says what a document does with a font: what of
+    it goes into the PDF, which font files it takes, how text in it is
+    set and can be found again, and where the numbers come from that
+    the measuring functions answer. How it is done inside is the
+    subject of <a class="xref" href="dev-fonts.html">Chapter 3, “Fonts” in <cite>Developer's Guide</cite></a>.</p>
+<section id="ref-fonts-standard" class="section">
+<h2 class="title"><span class="label">12.1. </span>A Standard Font Is Only Named</h2>
+<p class="para"><span id="ref-fonts-standard-indexterm-1" class="indexterm"></span>For a standard font the file holds about a hundred bytes: its
+      name and that its codes are those of code page 1252. The
+      outlines are the reader's. That keeps a file small and makes it
+      depend on the reader: one reader shows Helvetica, another a face
+      it has in its place. The widths the package measures with are
+      Adobe's metrics of the fonts, which the faces readers put in
+      their place are usually made to match.</p>
+<p class="para">Only the standard fonts a page sets text in are named. What
+      such a font cannot show is said in
+      <a class="xref" href="ref-font.html#ref-font-characters">Section 10.3</a>.</p>
+</section>
+<section id="ref-fonts-given" class="section">
+<h2 class="title"><span class="label">12.2. </span>A Font Given Is Embedded</h2>
+<p class="para"><span id="ref-fonts-given-indexterm-1" class="indexterm"></span><span id="ref-fonts-given-indexterm-2" class="indexterm"></span>A font handed to <code class="function">add_font</code> goes into the
+      file if a page sets text in it, and only then. How much of it
+      goes in depends on its outlines:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">TrueType outlines</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-3" class="indexterm"></span>The font is embedded as a subset: the outlines of the
+            glyphs the pages use, of the glyphs those are composed of
+            -- an accented letter is often built from the letter and
+            the accent --, and of the font's glyph for what it lacks.
+            Every glyph keeps the number it has in the font, and the
+            others are empty. The tables a reader does not need of an
+            embedded font are left out. In the file the font's name
+            has six letters and a plus sign before it,
+            <code class="literal">AAAAAA+</code> for the first font given,
+            <code class="literal">BAAAAA+</code> for the second, which is how a
+            PDF marks a subset.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PostScript outlines</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-4" class="indexterm"></span>An OpenType font whose outlines are PostScript's (its
+            file begins with <code class="literal">OTTO</code> and has a table
+            named CFF) is embedded whole, as the file it is, under its
+            name alone. A file that carries such a font file is a PDF
+            of version 1.6, and the package says so in its first line
+            -- as soon as such a font was given, also when no page
+            uses it. Otherwise the file is of version 1.4.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A collection</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-5" class="indexterm"></span>Of a file that holds several fonts
+            (<code class="filename made">.ttc</code>) the first is
+            taken. There is no way to ask for another.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The font is in the file as it is, not compressed. A font
+      is embedded as the font it is: no outlines are converted, and
+      nothing is done about the licence a font may carry against
+      embedding. That is the program's to know.</p>
+</section>
+<section id="ref-fonts-refused" class="section">
+<h2 class="title"><span class="label">12.3. </span>What <code class="function">add_font</code> Takes</h2>
+<p class="para"><span id="ref-fonts-refused-indexterm-1" class="indexterm"></span>A font file is taken when all of this holds, and answers -1
+      otherwise:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">It is a TrueType or an OpenType font file, or a
+          collection of such. A Type 1 font, a WOFF file and a font
+          for the web in any other wrapping are none.</p>
+</li>
+<li class="listitem"><p class="para">It has the tables every such font has -- the head, the
+          horizontal metrics with their head, the count of glyphs, a
+          character map --, and its outlines: the tables of glyphs
+          and their places of a TrueType font, or the CFF table of
+          one with PostScript outlines. A font whose outlines are in a
+          table named CFF2, as variable fonts of that kind have them,
+          is not taken.</p>
+</li>
+<li class="listitem"><p class="para">It has a character map for Unicode. Of several the
+          fullest is taken: one that covers all of Unicode before one
+          that covers the basic plane of sixteen bits alone, and a
+          map made for Windows before one made for no system. A font
+          whose only map is of another kind -- an old map for the
+          Macintosh, or the map of a symbol font -- is not
+          taken.</p>
+</li>
+</ul>
+</div>
+<p class="para">A variable font with TrueType outlines is taken as the one
+      design its plain tables hold; its axes are not read.</p>
+</section>
+<section id="ref-fonts-text" class="section">
+<h2 class="title"><span class="label">12.4. </span>A Character Is Its Glyph</h2>
+<p class="para"><span id="ref-fonts-text-indexterm-1" class="indexterm"></span><span id="ref-fonts-text-indexterm-2" class="indexterm"></span>Text in a font given is set character by character: each
+      character is looked up in the font's character map and its
+      glyph is placed, left to right, each where the one before it
+      ends. There is no shaping. That means no ligatures, no letters
+      that change with their place in a word as Arabic letters do, no
+      marks combined with the letters before them, and nothing set
+      from right to left. An accented letter that Unicode has as one
+      character is set as the font draws it; the same letter given as
+      a letter and a combining accent is two glyphs side by side. The
+      only thing the package takes from the font beyond glyphs and
+      widths is the kerning of pairs.</p>
+<p class="para"><span id="ref-fonts-text-indexterm-3" class="indexterm"></span>A character the font has no glyph for is set as glyph 0,
+      which every font has for that and which mostly shows an empty
+      box. <code class="function">has_character</code> answers false for
+      it.</p>
+<p class="para"><span id="ref-fonts-text-indexterm-4" class="indexterm"></span>The page holds numbers of glyphs, not characters. So that a
+      reader can still search the text and copy it, the file has for
+      every font a table that says for each glyph used the character
+      it stood for. A glyph has one entry there: where two characters
+      share a glyph, text that is copied has the one that was set
+      first for both. That holds for glyph 0 too: all the characters a
+      font lacks are copied as the first of them.</p>
+</section>
+<section id="ref-fonts-kerning" class="section">
+<h2 class="title"><span class="label">12.5. </span>Kerning</h2>
+<p class="para"><span id="ref-fonts-kerning-indexterm-1" class="indexterm"></span>A font file may say that certain pairs of glyphs stand
+      closer together or further apart than their widths make them. A
+      font has that in one of two places, and the package reads
+      both:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Its table of glyph positioning, named GPOS, where it has
+          a feature named <code class="literal">kern</code>: the one named by
+          the default language of the Latin script or, where the font
+          has no such script, of the default script; else the first
+          such feature the table lists. Of what that feature does, the adjustments of pairs
+          are read, given by single pairs or by classes of
+          glyphs.</p>
+</li>
+<li class="listitem"><p class="para">Else its older table named <code class="literal">kern</code>, in
+          the form fonts for Windows have it.</p>
+</li>
+</ul>
+</div>
+<p class="para">A font with the feature is kerned by it alone, even if it
+      has the older table as well. Only what a pair is moved by along
+      the line is taken. A font with neither, and every standard font,
+      kerns nothing.</p>
+<p class="para"><code class="function">text</code>, <code class="function">spaced_text</code>
+      and <code class="function">text_width</code> follow the kerning;
+      <code class="function">unkerned_text</code> and
+      <code class="function">unkerned_<wbr>width</code> do not;
+      <code class="function">kern</code> answers what the font says of one
+      pair. A width measured with kerning is the width of the run as
+      <code class="function">text</code> sets it.</p>
+</section>
+<section id="ref-fonts-line" class="section">
+<h2 class="title"><span class="label">12.6. </span>The Line of a Font</h2>
+<p class="para"><span id="ref-fonts-line-indexterm-1" class="indexterm"></span><span id="ref-fonts-line-indexterm-2" class="indexterm"></span><code class="function">line_height</code> answers the sum of three
+      values of a font -- how far its line reaches above the baseline,
+      how far below, and the gap between two lines --, and
+      <code class="function">descent</code> the second of them. A font file
+      states such values up to three times, and they often differ. The
+      package reads them as applications on Windows do, so that a line
+      set here is as high as a word processor there makes it:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A font whose table named OS/2 says that its typographic
+          values are to be used has those: its typographic ascender,
+          descender and line gap.</p>
+</li>
+<li class="listitem"><p class="para">Any other font with that table has its Windows ascent
+          and its Windows descent, and as the gap what the line of the
+          horizontal head table -- its ascender, its descender and its
+          gap together -- is higher than those two, if it is
+          higher.</p>
+</li>
+<li class="listitem"><p class="para">A font without that table, or with one that is too short
+          to hold these values or names no typographic value at all,
+          has the ascender, the descender
+          and the line gap of its horizontal head table.</p>
+</li>
+</ol>
+</div>
+<p class="para">For a standard font there is no file to read. Its line is
+      1.15 times its size, whatever the family, and its descent comes
+      from the
+      font's metrics (<a class="xref" href="ref-font.html#ref-font-measuring">Section 10.4</a>).</p>
+</section>
+<section id="ref-fonts-scores" class="section">
+<h2 class="title"><span class="label">12.7. </span>Underline, Line Through, Capital Height</h2>
+<p class="para"><span id="ref-fonts-scores-indexterm-1" class="indexterm"></span>A font given states where an underline goes and how thick
+      it is, where a line through the text goes, and how high its
+      capitals are; the last two only if it has the table named OS/2,
+      and the height of the capitals only in a newer form of that
+      table. <code class="function">underline</code>,
+      <code class="function">score_<wbr>thickness</code>,
+      <code class="function">strike</code> and <code class="function">cap_height</code>
+      answer these at a size. Where a font does not state a value, and
+      for every standard font, they answer what a word processor takes
+      then: a tenth of the size below the baseline for the underline,
+      a twentieth for the thickness, three tenths above the baseline
+      for the line through, seven tenths for the capitals.</p>
+</section>
+<section id="ref-fonts-math" class="section">
+<h2 class="title"><span class="label">12.8. </span>Fonts Made for Formulas</h2>
+<p class="para"><span id="ref-fonts-math-indexterm-1" class="indexterm"></span><span id="ref-fonts-math-indexterm-2" class="indexterm"></span>A font made for setting formulas has a table named MATH with
+      the measures a formula is built by: how high the axis lies on
+      which a fraction's bar stands, how far an exponent is raised,
+      and some fifty more. The package sets no formulas, but it reads
+      these constants for a program that does.
+      <code class="function">has_math</code> says whether a font has the
+      table, and <code class="function">math_value</code> answers one constant
+      in the font's own units, by its number
+      <code class="literal">k</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><code class="literal">k</code></th>
+<th class="entry" scope="col">the constant</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0 to 50</td>
+<td class="entry">the 51 measures in the order the OpenType
+              specification lists them in the table of constants,
+              from MathLeading (0) and AxisHeight (1) to
+              RadicalKernAfterDegree (50)</td>
+</tr>
+<tr class="row"><td class="entry">51</td>
+<td class="entry">RadicalDegreeBottomRaisePercent, how far the degree
+              of a root is raised, in percent</td>
+</tr>
+<tr class="row"><td class="entry">-2</td>
+<td class="entry">ScriptPercentScaleDown, the size of a first-level
+              exponent or index in percent of the size</td>
+</tr>
+<tr class="row"><td class="entry">-1</td>
+<td class="entry">ScriptScriptPercentScaleDown, the same for the
+              second level</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A number above 51 answers 0, and so does every number for a
+      font without the table. The two minimum heights that stand
+      between the percents and the measures in that table are not
+      reachable.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-fontfiles.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. PdfFontFiles: the Font Files of a Directory</span></a><a rel="next" class="next" href="ref-images.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. Images in the File</span></a></nav>
+</footer>
+</body>
+</html>

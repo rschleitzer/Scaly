@@ -1,4 +1,4 @@
-// What the pages under dazy/ and dazzle/ do without being asked: say which
+// What the page of a project on scaly.io does without being asked: say which
 // system the reader sits at, so that an install line is that system's;
 // copy a line; and show a link only where what it leads to is there.
 // (The same file in both directories.)

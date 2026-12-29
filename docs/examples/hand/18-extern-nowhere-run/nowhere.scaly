@@ -1,0 +1,5 @@
+procedure nowhere_at_all(n: i32) returns i32 extern
+
+print "calling"
+let r nowhere_at_all(3 as i32)
+print "not reached"

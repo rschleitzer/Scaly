@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. Tests and Tools – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-images.html" title="Chapter 4. Images and Forms">
+<link rel="next" href="dev-change.html" title="Chapter 6. How a Change Is Made, and a Version Published">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 5. Tests and Tools</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-images.html" title="Chapter 4. Images and Forms"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.html" title="Chapter 6. How a Change Is Made, and a Version Published"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>Tests and Tools</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-run"><span class="label">5.1. </span>One Script</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-program"><span class="label">5.2. </span>A Test Program</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tools"><span class="label">5.3. </span>The Two Tools</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-examples"><span class="label">5.4. </span>The Programs of These Books</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">5.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-bytes"><span class="label">5.5.1. </span>A Test That Builds a File Prints Its Length and the Sum of Its Bytes</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-expected"><span class="label">5.5.2. </span>A Test Says in Its Head What Its Line Means</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fonts-written"><span class="label">5.5.3. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-generated"><span class="label">5.5.4. </span>The Width Table Is Generated, Never Edited</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip"><span class="label">5.5.5. </span>What Cannot Be Asked Is Skipped by Name, Never Passed</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-new"><span class="label">5.5.6. </span>A New Capability Comes With Its Test, and With What It Refuses</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">The package is held by one script that takes a few seconds:
+    twelve programs that each build something and print one line, and
+    two checks that files of the repository are what they are said to
+    be. Two tools generate what nobody should write by hand. And the
+    programs of these books are a second suite beside the first. This
+    chapter says how each works and what a change owes them.</p>
+<section id="dev-testing-run" class="section">
+<h2 class="title"><span class="label">5.1. </span>One Script</h2>
+<p class="para"><span id="dev-testing-run-indexterm-1" class="indexterm"></span><span id="dev-testing-run-indexterm-2" class="indexterm"></span>The tests are run from anywhere; the script goes to the root
+      of the repository itself:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh
+tests/run.sh <var class="replaceable">path-to-scaly</var>
+SCALY=<var class="replaceable">path-to-scaly</var> tests/run.sh</code></pre>
+<p class="para"><span id="dev-testing-run-indexterm-3" class="indexterm"></span>It takes the tool from its argument, else from the variable
+      <code class="envar">SCALY</code>, else the <b class="command">scaly</b> on the
+      <code class="envar system">PATH</code>, and says so and ends with
+      status 2 if there is none. Then it does three things:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Every <code class="filename">tests<span class="nb">/*</span>.scaly</code> is built with
+          <b class="command">scal<span class="nb">y b</span>uild</b> into a scratch directory and
+          run. A test passes when it ends with status 0 and the line
+          it printed is, character for character, the line its source
+          has behind <code class="literal">; Expected:</code>.</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 t</span>ools/<wbr>metrics.p<span class="nb">y --c</span>heck</b>: the
+          width table in the tree is what its generator
+          writes.</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b>: no published
+          version of the package was changed
+          (<a class="xref" href="dev-change.html">Chapter 6</a>). The same command also says
+          when the number of the version being written understates
+          what it changed; the script counts only the first as a
+          failure and prints the second in a line that begins with
+          <code class="literal">SKIP</code>, so before a version is published
+          the command is run by itself.</p>
+</li>
+</ol>
+</div>
+<p class="para">The line <code class="literal">pdf:</code> with the two numbers counts
+      what passed and what failed, and each
+      failure has a line of its own under it: the test, how it ended,
+      what it printed in place of what was expected. The status is 0
+      when nothing failed.</p>
+<p class="para"><span id="dev-testing-run-indexterm-4" class="indexterm"></span>The script must stand in the root when it builds, and does:
+      the tool finds a package that a program declares without an
+      address in the directory <code class="filename">packages/</code> of the
+      directory it is started in, and the tests declare
+      <code class="literal">package pdf 0.2.0</code> so. They also name their
+      data as <code class="filename">tests<span class="nb">/d</span>ata/</code> from there. A test
+      built by hand is built at the root too.</p>
+</section>
+<section id="dev-testing-program" class="section">
+<h2 class="title"><span class="label">5.2. </span>A Test Program</h2>
+<p class="para"><span id="dev-testing-program-indexterm-1" class="indexterm"></span>Each test is a whole program with a
+      <code class="literal">main</code>. Its head comment says what the test is
+      about and then, word by word, what each part of its one line of
+      output means; the line <code class="literal">; Expected:</code> under
+      that is the output itself. The program makes a document, calls
+      what it tests, asks the document for its bytes with
+      <code class="function">finish</code>, and looks at them in two ways: it
+      counts how often a piece of text that must be in the file is
+      there -- the content of a page is not compressed, so an operator
+      or an object can be searched for as text --, and it prints the
+      length of the file and the sum of its bytes.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">test</th>
+<th class="entry" scope="col">what it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>hello<wbr>.scaly</code></td>
+<td class="entry">the smallest document: the three families, a
+              colour, a rule, a filled rectangle, a destination, a
+              page label; a width from the metrics</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>circles<wbr>.scaly</code></td>
+<td class="entry">circles drawn and filled</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>paths<wbr>.scaly</code></td>
+<td class="entry">paths: filled with a hole, drawn, both; ends and
+              corners; the colour afterwards</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>states<wbr>.scaly</code></td>
+<td class="entry">save and restore, clipping, turning and scaling;
+              the colour after a restore</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>fonts<wbr>.scaly</code></td>
+<td class="entry">fonts found by family and style, given, measured
+              and embedded as subsets; a character beyond the basic
+              plane, a composed glyph, a refused file; pages set,
+              cleared and set again; a title outside ASCII</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>opentype<wbr>.scaly</code></td>
+<td class="entry">a font with PostScript outlines, embedded whole;
+              the version of the file; the MATH constants</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>kerning<wbr>.scaly</code></td>
+<td class="entry">kerning from the GPOS table by pairs and by
+              classes, from the old table, and what must not count;
+              text set and measured with and without</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>lines<wbr>.scaly</code></td>
+<td class="entry">the height and the descent of a line for the four
+              ways a font states them, and for a standard font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>images<wbr>.scaly</code></td>
+<td class="entry">a JPEG and four kinds of PNG taken, one with a soft
+              mask; an interlaced one and a text refused; a damaged
+              one written as nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>forms<wbr>.scaly</code></td>
+<td class="entry">the first page of a PDF as a form with its matrix;
+              a PDF with a stream among its resources refused</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>links<wbr>.scaly</code></td>
+<td class="entry">links to an address and to a destination set later,
+              an address escaped</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>outline<wbr>.scaly</code></td>
+<td class="entry">the outline: levels, counts, a title in
+              UTF-16</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-testing-program-indexterm-2" class="indexterm"></span>All but <code class="filename">tests/<wbr>lines<wbr>.scaly</code>, which builds
+      no file, write their file when they are given a name, so that it
+      can be looked at in a reader:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tests/paths.scaly -o <var class="replaceable">scratch</var>/paths
+<var class="replaceable">scratch</var>/paths <var class="replaceable">scratch</var>/paths.pdf</code></pre>
+<p class="para"><span id="dev-testing-program-indexterm-3" class="indexterm"></span>The script runs every test with
+      <code class="envar">SCALY_<wbr>POISON</code> set to 1. That turns on a mode of
+      Scaly's memory in which every piece of memory that is given back
+      is overwritten first. A program that reads memory it no longer
+      owns then fails where it does so, instead of passing because the
+      old bytes happened to be still there. With slices into buffers
+      that grow, that is the mistake this code would make.</p>
+</section>
+<section id="dev-testing-tools" class="section">
+<h2 class="title"><span class="label">5.3. </span>The Two Tools</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>metrics.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-tools-indexterm-1" class="indexterm"></span><span id="dev-testing-tools-indexterm-2" class="indexterm"></span>writes
+            <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code>,
+            the widths of the eight proportional standard fonts for
+            the codes 32 to 255 of their encoding, from the Adobe Font
+            Metrics files in <code class="filename">tools<span class="nb">/a</span>fm/</code>. It
+            finds the version directory itself, the highest one the
+            tree holds. With <code class="option"><span class="nb">--c</span>heck</code> it writes
+            nothing and says whether the file in the tree is what it
+            would write. The metrics files are Adobe's and may be
+            passed on with their notice,
+            <code class="filename">tools/<wbr>afm/<wbr>MustRead.html</code>; the
+            directory has the files of nine fonts, of which the script
+            reads eight: every glyph of Courier is 600 wide, and the
+            code says so without a table.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>tinyfont.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-tools-indexterm-3" class="indexterm"></span><span id="dev-testing-tools-indexterm-4" class="indexterm"></span>writes the eight fonts of
+            <code class="filename">tests<span class="nb">/d</span>ata/</code>. They are fonts only in
+            form: every glyph is a rectangle as wide and as high as
+            its code makes it, and one glyph, the e with an acute
+            accent, is composed of two others. Each font is made for
+            what a test asks: a regular one with a character beyond
+            the basic plane and so both kinds of character map; a bold
+            one with the map of the basic plane alone; one with
+            PostScript outlines and a MATH table; one whose GPOS table
+            kerns, with entries that must not count; one with the
+            old kerning table alone; and three whose OS/2 table states
+            the line in the three ways there are. The script takes no
+            arguments and writes the files anew.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Both need python3 and nothing beside its standard library.
+      The images and the two PDF files of
+      <code class="filename">tests<span class="nb">/d</span>ata/</code> are kept as files; no script
+      writes them.</p>
+</section>
+<section id="dev-testing-examples" class="section">
+<h2 class="title"><span class="label">5.4. </span>The Programs of These Books</h2>
+<p class="para"><span id="dev-testing-examples-indexterm-1" class="indexterm"></span><span id="dev-testing-examples-indexterm-2" class="indexterm"></span>Every program the three books show lies under
+      <code class="filename">book<span class="nb">/e</span>xamples/</code>, and
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> builds and runs them
+      all, as a user would write them, with the address of the package
+      in their declaration. It holds what each printed against what
+      the book shows, and reads every PDF they wrote again with
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code>: that the table of
+      the file leads to every object, that every stream is as long as
+      it says, that the pages counted are there; and what is in the
+      file -- its length and the sum of its bytes, its pages, fonts,
+      images, links, destinations, outline -- is compared with what
+      was recorded. Where poppler's <b class="command">pdfinfo</b> is on
+      the machine, each file is read by that as well.
+      <a class="xref" href="dev-books.html">Chapter 7</a> has the details.</p>
+<p class="para">The two suites overlap on purpose. The tests of the package
+      hold single capabilities and their edges; the examples hold that
+      the package does, call for call, what its books tell a user.
+      A change to the bytes of a file fails both.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">5.5. </span>What Must Hold</h2>
+<section id="dev-testing-bytes" class="section">
+<h3 class="title"><span class="label">5.5.1. </span>A Test That Builds a File Prints Its Length and the Sum of Its Bytes</h3>
+<p class="para"><span id="dev-testing-bytes-indexterm-1" class="indexterm"></span><span id="dev-testing-bytes-indexterm-2" class="indexterm"></span>The bytes of a file for given calls are what users lean
+        on (<a class="xref" href="dev-file.html#dev-file-same-bytes">Section 2.7.1</a>), and this is where
+        that is held. A test adds up the bytes of the finished file
+        modulo 65521 and prints the length and that sum in its line,
+        behind the word <code class="literal">bytes</code>: nine of the twelve
+        do,
+        <code class="filename">tests/<wbr>opentype<wbr>.scaly</code> prints the length
+        alone, and <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> hold numbers that are
+        measured. Whatever a change does to a file these tests build
+        -- one digit of a coordinate, the order of two keys of a
+        dictionary -- shows as another sum.</p>
+<p class="para">So a failing sum is never mended by itself. First the
+        change is understood: which bytes moved and why. If they were
+        meant to move, the expected line is changed in the same
+        commit, and the commit says that the output changed; the
+        engine built on the package has files to renew then. If they
+        were not, the change is wrong. A new test that builds a file
+        prints the two numbers as the others do.</p>
+</section>
+<section id="dev-testing-expected" class="section">
+<h3 class="title"><span class="label">5.5.2. </span>A Test Says in Its Head What Its Line Means</h3>
+<p class="para">The expected line of a test is a row of words and
+        numbers. What makes it readable a year later is the comment
+        above it, which names every word of the line and says what the
+        number behind it is and why it is that number:
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> derives each of its
+        heights from the values <code class="filename">tools/<wbr>tinyfont.py</code>
+        wrote into the font. A check that is added to a test is added
+        to that comment. A number in an expected line that nobody can
+        derive is a number nobody will dare to change.</p>
+</section>
+<section id="dev-testing-fonts-written" class="section">
+<h3 class="title"><span class="label">5.5.3. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</h3>
+<p class="para">No font file of a foundry lies in the repository, and none
+        comes in. A font that a test needs -- one with a table in a
+        form not covered yet, one that is damaged in a certain way --
+        is a new font written by
+        <code class="filename">tools/<wbr>tinyfont.py</code>, as the eight are. That
+        keeps the repository free of anybody's licence, keeps the
+        fonts a few kilobytes small, and makes every number a test
+        expects one that can be read off the script. The script is run
+        again when it is changed, and the fonts it wrote are committed
+        with it. No check holds that the fonts in the tree are what
+        the script writes, as one holds the width table: after
+        running the script, git says whether a font changed.</p>
+</section>
+<section id="dev-testing-generated" class="section">
+<h3 class="title"><span class="label">5.5.4. </span>The Width Table Is Generated, Never Edited</h3>
+<p class="para"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code>
+        says in its head that it is generated. A width that seems
+        wrong is looked up in the metrics file of its font; a change
+        to the table's form is a change to
+        <code class="filename">tools/<wbr>metrics.py</code>, which is then run. The
+        check of <code class="filename">tests/<wbr>run.sh</code> fails for a table
+        that was touched by hand, and for a generator that was changed
+        without being run.</p>
+</section>
+<section id="dev-testing-skip" class="section">
+<h3 class="title"><span class="label">5.5.5. </span>What Cannot Be Asked Is Skipped by Name, Never Passed</h3>
+<p class="para"><span id="dev-testing-skip-indexterm-1" class="indexterm"></span>The check of the published versions asks the repository's
+        remote, <code class="literal">origin</code>, what is published there,
+        and cannot always: there may be
+        no network, no git repository around the tree, or a tool too
+        old to know the command. The script then prints a line that
+        begins with <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> and gives
+        the reason, and counts neither a pass nor a failure. A check
+        that could not run is said; it is not counted among those that
+        held. (The branch that prints the line is wider than it
+        should be: it also takes an answer of the command that is no
+        inability, the understated number named above.) <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> does the same
+        for a command that needs something the machine does not have.
+        Whoever reads a result reads the lines above the count.</p>
+</section>
+<section id="dev-testing-new" class="section">
+<h3 class="title"><span class="label">5.5.6. </span>A New Capability Comes With Its Test, and With What It Refuses</h3>
+<p class="para">Every capability of the package has a test that uses it
+        and looks at the file, and the tests of things that take a
+        file -- a font, an image, a PDF -- each hand over something
+        that must be refused as well, and look at the -1. A new
+        procedure comes with a new test or a new part of one: what it
+        writes, found in the bytes; what it answers at its edges; and
+        the length and the sum. Where it reads a file, the file is one
+        that a script of the repository writes or that is small and
+        nobody else's.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Images and Forms</span></a><a rel="next" class="next" href="dev-change.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. How a Change Is Made, and a Version Published</span></a></nav>
+</footer>
+</body>
+</html>

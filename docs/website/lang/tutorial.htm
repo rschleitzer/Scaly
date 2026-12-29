@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 2. Tutorial – The Scaly Programming Language</title>
+<title>Chapter 2. Tutorial – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="home" href="index.html" title="The Scaly Book">
 <link rel="up" href="first-steps.htm" title="Part I. First Steps">
 <link rel="prev" href="introduction.htm" title="Chapter 1. Introduction">
 <link rel="next" href="scaling.htm" title="Part II. Scaling">
@@ -21,10 +21,10 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="first-steps.htm">Part I. First Steps</a></li><li><span aria-current="page">Chapter 2. Tutorial</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm" title="Chapter 1. Introduction"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="first-steps.htm" title="Part I. First Steps"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling.htm" title="Part II. Scaling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="first-steps.htm">Part I. First Steps</a></li><li><span aria-current="page">Chapter 2. Tutorial</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm" title="Chapter 1. Introduction"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="first-steps.htm" title="Part I. First Steps"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="scaling.htm" title="Part II. Scaling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
@@ -124,7 +124,7 @@
 <pre class="screen">
 Hello, World!</pre>
 <p class="para"><kbd class="userinput">scaly run</kbd> <span id="tut-hello-indexterm-3" class="indexterm"></span>compiles the file in memory and
-        runs it at once; nothing is left on disk. <span id="tut-hello-indexterm-4" class="indexterm"></span>To get a program you can keep
+        runs it at once; no program is written to disk. <span id="tut-hello-indexterm-4" class="indexterm"></span>To get a program you can keep
         and hand to someone else, build it:</p>
 <pre class="programlisting">
 <code>scaly build hello.scaly -o hello
@@ -135,8 +135,11 @@ Hello, World!</pre>
 <p class="para"><kbd class="userinput">scaly new hello</kbd> <span id="tut-hello-indexterm-6" class="indexterm"></span><span id="tut-hello-indexterm-7" class="indexterm"></span><span id="tut-hello-indexterm-8" class="indexterm"></span>writes such a start for
         you: a directory <code class="filename">hello</code> with
         <code class="filename">hello<wbr>.scaly</code> in it — a function, a test for it
-        (<kbd class="userinput">scaly test hello<wbr>.scaly</kbd> runs every function
-        whose name begins with <code class="literal">test</code>) and the line that
+        (<kbd class="userinput">scaly test hello<wbr>.scaly</kbd> runs the tests of the
+        file: every function or procedure whose name is <code class="literal">test</code>
+        or begins with <code class="literal">test_</code>,
+        that takes nothing and answers an <code class="code">int</code>, 0 for passed —
+        <a class="xref" href="testing.htm">Chapter 10</a>) and the line that
         prints.</p>
 <p class="para">That is the whole edit-compile-run loop. Everything that follows is
         just more interesting things to put between the braces.</p>
@@ -1351,7 +1354,7 @@ var count 0          ; mutable binding
 count := count + 1   ; assignment is :=
 print "answer is `answer`, count is `count`"</code></pre>
 <p class="para">The equals sign <code class="code">=</code> <span id="tut-values-indexterm-7" class="indexterm"></span>is reserved for comparison, so it
-        never gets confused with assignment. See <a class="xref" href="lexical.htm">Chapter 10</a> for
+        never gets confused with assignment. See <a class="xref" href="lexical.htm">Chapter 15</a> for
         the full lexical rules.</p>
 </section>
 <section id="tut-operators" class="section">
@@ -1374,7 +1377,7 @@ else
         around it combine, and a call without parentheses takes exactly one
         argument: <code class="code">print "hi"</code> is <code class="code">print("hi")</code>, but an
         argument that is itself a call takes its parentheses,
-        <code class="code">print(describe(x))</code>. See <a class="xref" href="expressions.htm">Chapter 14</a> for
+        <code class="code">print(describe(x))</code>. See <a class="xref" href="expressions.htm">Chapter 19</a> for
         the complete model, tuples and functions as values included.</p>
 </section>
 <section id="tut-control-flow" class="section">
@@ -1439,7 +1442,7 @@ print "5! is `factorial(5)`"</code></pre>
         <code class="code">this</code> included, <span id="tut-procedures-indexterm-4" class="indexterm"></span>and a field that may change after the
         object is built is declared <code class="code">var</code>. A reader always knows
         which calls can mutate state, and the compiler checks it. See
-        <a class="xref" href="types.htm#types-params-mutation">Section 11.8.2</a> for the details.</p>
+        <a class="xref" href="types.htm#types-params-mutation">Section 16.8.2</a> for the details.</p>
 <pre class="programlisting">
 <code>define Counter(var value: int)
 {
@@ -1469,7 +1472,7 @@ print "the counter is at `c.get()`"</code></pre>
 
 let p Point(3, 4)
 print "the distance squared is `p.distance_squared()`"</code></pre>
-<p class="para"><a class="xref" href="types.htm#types-constructors">Section 11.9</a> covers constructors, including
+<p class="para"><a class="xref" href="types.htm#types-constructors">Section 16.9</a> covers constructors, including
         explicit <code class="code">init</code> forms with their own signatures.</p>
 </section>
 <section id="tut-unions" class="section">
@@ -1497,7 +1500,7 @@ function or_zero(o: Option) returns int
             0
 
 print "`or_zero(Option.Some(7))` and `or_zero(Option.None)`"</code></pre>
-<p class="para">See <a class="xref" href="types.htm#types-unions">Section 11.12</a> for union layout, the
+<p class="para">See <a class="xref" href="types.htm#types-unions">Section 16.12</a> for union layout, the
         <code class="code">T?</code> shorthand, and pattern matching in full.</p>
 </section>
 <section id="tut-modules" class="section">
@@ -1532,7 +1535,7 @@ if b.area() = 12
         first time the program is run, tested or built; and
         <kbd class="userinput">scaly install</kbd> builds the programs such a
         package offers and puts them on your <code class="envar">PATH</code>. See
-        <a class="xref" href="modules.htm">Chapter 16</a> for packages and their sources, visibility
+        <a class="xref" href="modules.htm">Chapter 21</a> for packages and their sources, visibility
         rules, and glob imports.</p>
 </section>
 </section>
@@ -1576,8 +1579,8 @@ choose result
       prints <samp class="computeroutput">cannot divide by zero</samp> — the union
       makes the failure a value you must handle, not a crash you can forget.</p>
 <p class="para">From here, the rest of this specification fills in the details: the
-      <a class="xref" href="lexical.htm">Chapter 10</a> rules, the full <a class="xref" href="expressions.htm">Chapter 14</a>
-      model, and the <a class="xref" href="types.htm">Chapter 11</a> system including generics and the
+      <a class="xref" href="lexical.htm">Chapter 15</a> rules, the full <a class="xref" href="expressions.htm">Chapter 19</a>
+      model, and the <a class="xref" href="types.htm">Chapter 16</a> system including generics and the
       inferred region-based memory management.</p>
 </section>
 </section>

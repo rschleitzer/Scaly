@@ -1,7 +1,8 @@
-/* The look of the pages under dazy/ and dazzle/: the colours of scaly.io --
-   stone and emerald --, light or dark as the reader's system is. The two
-   directories each have this file, and the two are the same file
-   (docs/books.sh says so where they are not). Nothing is fetched from
+/* The look of the page of every project on scaly.io: the colours of
+   scaly.io -- stone and emerald --, light or dark as the reader's system
+   is. The file is the one in dazy/, which the pages of the other projects
+   name there; the copy in dazzle/ is the same file
+   (docs/books.sh says so where it is not). Nothing is fetched from
    another host: the two faces are the portal's own (fonts/fonts.css at the
    top of the site, which each page names before this file), and the
    system's until they have come. */

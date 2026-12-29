@@ -1,0 +1,4 @@
+module shapes
+
+let b Box(3, 4)
+print "area is `b.area()`"

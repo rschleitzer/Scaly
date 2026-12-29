@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. Fonts of Your Own – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-tour.html" title="Part I. A Tour">
+<link rel="prev" href="text.html" title="Chapter 2. Text in the Standard Fonts">
+<link rel="next" href="drawing.html" title="Chapter 4. Rules, Shapes and Paths">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-tour.html">Part I. A Tour</a></li><li><span aria-current="page">Chapter 3. Fonts of Your Own</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="text.html" title="Chapter 2. Text in the Standard Fonts"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="drawing.html" title="Chapter 4. Rules, Shapes and Paths"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="fonts" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>Fonts of Your Own</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="fonts.html#fonts-files"><span class="label">3.1. </span>Finding the File of a Family</a></li>
+<li class="section"><a href="fonts.html#fonts-giving"><span class="label">3.2. </span>Giving a Font to the Document</a></li>
+<li class="section"><a href="fonts.html#fonts-kerning"><span class="label">3.3. </span>Kerning, and Measuring With It</a></li>
+<li class="section"><a href="fonts.html#fonts-line"><span class="label">3.4. </span>The Line of a Font</a></li>
+<li class="section"><a href="fonts.html#fonts-opentype"><span class="label">3.5. </span>OpenType Fonts With PostScript Outlines</a></li>
+</ol>
+</nav>
+<p class="para">A document can be given a font file: TrueType or OpenType. Such
+    a font goes into the PDF, so the page looks the same wherever it is
+    read, and the text may be any Unicode the font has. This chapter
+    finds a font file by the name of its family, gives it to a
+    document, sets and measures text in it, and looks at what its
+    kerning and its line do.</p>
+<p class="para"><span id="fonts-indexterm-1" class="indexterm"></span><span id="fonts-indexterm-2" class="indexterm"></span>The programs here use the fonts the package's tests are run
+    with, which lie in <code class="filename">tests<span class="nb">/d</span>ata/</code> and are laid
+    beside the programs as <code class="filename made">data/</code>. They
+    are fonts only in form: every character of theirs is a rectangle,
+    as wide and as high as its code makes it. They have the Latin
+    letters, the digits, a few signs, and one character each of several
+    scripts. On your pages take a font of your system; everything works
+    the same, and looks better.</p>
+<section id="fonts-files" class="section">
+<h2 class="title"><span class="label">3.1. </span>Finding the File of a Family</h2>
+<p class="para"><span id="fonts-files-indexterm-1" class="indexterm"></span><span id="fonts-files-indexterm-2" class="indexterm"></span>A text asks for a font by name, <span class="quote">“Tiny, bold”</span>.
+      The names of font files follow no rule, so the files are asked: a
+      <code class="classname">PdfFontFiles</code> reads, from every font file
+      of a directory, the family name and the style the file states
+      for itself. <code class="function">scan</code> takes the directory and how
+      many levels below it are looked into as well; 0 is the directory
+      alone. On a real system the directory is where the fonts are --
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+      <code class="filename made"><span class="nb">/L</span>ibrary/<wbr>Fonts</code>,
+      <code class="filename made">C:\Windows\Fonts</code> -- with a depth
+      of two or three. <code class="function">find</code> then answers the path
+      of the file of a family in a style, or an empty path:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.FontFiles.PdfFontFiles
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; the font files of a directory, and the file of a family in a style</span>
+<span class="k">var</span> files PdfFontFiles()
+files.scan(String(<span class="s">"data"</span>), <span class="n">0</span>)
+<span class="k">let</span> regular_path files.find(<span class="s">"Tiny"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> bold_path files.find(<span class="s">"Tiny"</span>, <span class="n">true</span>, <span class="n">false</span>)
+<span class="k">let</span> italic_path files.find(<span class="s">"Tiny"</span>, <span class="n">false</span>, <span class="n">true</span>)
+print <span class="s">"`files.count()` font files; regular: `regular_path`, bold: `bold_path`"</span>
+<span class="k">if</span> italic_path.get_length() = <span class="n">0</span>
+    print <span class="s">"the family has no italic"</span></code></pre>
+<p class="para">The name of the family must be the whole name the font gives
+      itself, in any case of its letters; the style is bold or not,
+      italic or not, exactly. The family Tiny has a regular and a bold
+      font and no italic one, so the third question is answered with
+      an empty path. A program looks at that before it reads the
+      file.</p>
+</section>
+<section id="fonts-giving" class="section">
+<h2 class="title"><span class="label">3.2. </span>Giving a Font to the Document</h2>
+<p class="para"><span id="fonts-giving-indexterm-1" class="indexterm"></span><code class="function">add_font</code> takes the bytes of a font file
+      and answers the number of the font, to be used wherever the
+      number of a standard font is. The first font given is 12, the
+      next 13. What is no font the package can use answers -1 -- and
+      that number must not be used as a font. The rest of the
+      program:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; a font is given as the bytes of its file and answers its number</span>
+<span class="k">var</span> doc PdfDocument()
+<span class="k">let</span> regular doc.add_font(File.read_to_string(regular_path).as_slice())
+<span class="k">let</span> bold doc.add_font(File.read_to_string(bold_path).as_slice())
+<span class="k">let</span> none doc.add_font(<span class="s">"a text is no font file, however long it may be"</span>)
+print <span class="s">"the fonts are `regular` and `bold`; what is no font answers `none`"</span>
+
+doc.begin_page(<span class="n">300000</span>, <span class="n">120000</span>)
+doc.text(bold, <span class="n">16000</span>, <span class="n">20000</span>, <span class="n">35000</span>, <span class="s">"Tiny Bold"</span>)
+<span class="k">let</span> step doc.line_height(regular, <span class="n">12000</span>)
+doc.text(regular, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">35000</span> + step, <span class="s">"Abc é Ω Ж € 中 �"</span>)
+<span class="k">if</span> doc.has_character(regular, <span class="n">0x3B1</span>) = <span class="n">false</span>
+    print <span class="s">"the font has no alpha"</span>
+doc.text(regular, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">35000</span> + <span class="n">2</span> * step, <span class="s">"alpha: α"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"fonts.pdf"</span>))</code></pre>
+<pre class="screen">
+8 font files; regular: data/tiny.ttf, bold: data/tiny-bold.ttf
+the family has no italic
+the fonts are 12 and 13; what is no font answers -1
+the font has no alpha</pre>
+<p class="para">The page has a line in the bold font and under it a line of
+      rectangles of many widths and heights: Latin letters, an e with
+      an acute accent, a Greek, a Cyrillic and a Chinese character, the
+      euro and, from beyond the sixteen bits of the basic plane, the
+      emoji U+1F600. Each is one character of the text and one glyph
+      of the font. (The emoji is the last character of the run in the
+      program. In the listing above a replacement mark may stand in
+      its place; the file of the example,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>04-<wbr>fonts/<wbr>fonts<wbr>.scaly</code>, has the
+      character itself.)</p>
+<p class="para"><span id="fonts-giving-indexterm-2" class="indexterm"></span><span id="fonts-giving-indexterm-3" class="indexterm"></span>The third line shows what happens with a character the font
+      lacks. No question mark is set, as with a standard font: what
+      is set is the glyph every font has for <span class="quote">“not here”</span>,
+      mostly an empty box. <code class="function">has_character</code> answers
+      beforehand, so that a program can take another font for such a
+      character.</p>
+<p class="para">What the file holds:</p>
+<pre class="screen">
+version 1.4
+bytes 6202 sum 7929
+pages 1
+page 1: 300 x 120 points, 224 bytes of content, 0 links
+font AAAAAA+Tiny-Regular (embedded)
+font file: TrueType, 1448 bytes
+font BAAAAA+Tiny-Bold (embedded)
+font file: TrueType, 1160 bytes</pre>
+<p class="para"><span id="fonts-giving-indexterm-4" class="indexterm"></span>Two fonts are embedded, and each font file in the PDF is a
+      good deal smaller than the file it was read from: it holds the
+      outlines of the glyphs the pages use and no others. The six
+      letters before a font's name mark it as such a subset. Beside
+      each font the file holds a table from the glyphs back to the
+      characters, so a reader can search the text and copy it, though
+      the page itself holds only numbers of glyphs.
+      <a class="xref" href="ref-fonts.html">Chapter 12</a> says exactly what of a font goes into
+      the file.</p>
+</section>
+<section id="fonts-kerning" class="section">
+<h2 class="title"><span class="label">3.3. </span>Kerning, and Measuring With It</h2>
+<p class="para"><span id="fonts-kerning-indexterm-1" class="indexterm"></span>Many fonts say that certain pairs of letters stand closer
+      than their widths make them: an A and a V lean into each other.
+      The package follows the font in what it sets and in what it
+      measures, so that a width measured is the width set. A program
+      that sets text character by character, or wants none of it, asks
+      for the plain widths:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.FontFiles.PdfFontFiles
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> files PdfFontFiles()
+files.scan(String(<span class="s">"data"</span>), <span class="n">0</span>)
+<span class="k">var</span> doc PdfDocument()
+<span class="k">let</span> path files.find(<span class="s">"Tiny Kern"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> font doc.add_font(File.read_to_string(path).as_slice())
+
+<span class="c">; a pair that kerns, in the font's own units, and what it does to a width</span>
+<span class="k">let</span> pair doc.kern(font, <span class="n">0x41</span>, <span class="n">0x56</span>)
+<span class="k">let</span> kerned doc.text_width(font, <span class="n">12000</span>, <span class="s">"AVA"</span>)
+<span class="k">let</span> plain doc.unkerned_width(font, <span class="n">12000</span>, <span class="s">"AVA"</span>)
+print <span class="s">"A V kerns by `pair` of `doc.units(font)` units"</span>
+print <span class="s">"AVA at 12 points: `kerned` kerned, `plain` without"</span>
+
+doc.begin_page(<span class="n">300000</span>, <span class="n">120000</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">40000</span>, <span class="s">"AVA"</span>)
+doc.unkerned_text(font, <span class="n">12000</span>, <span class="n">20000</span> + kerned + <span class="n">12000</span>, <span class="n">40000</span>, <span class="s">"AVA"</span>, <span class="n">0</span>)
+
+<span class="c">; a word underlined: the font says where the line goes and how thick it is</span>
+<span class="k">let</span> word <span class="s">"To"</span>
+<span class="k">let</span> below doc.underline(font, <span class="n">12000</span>)
+<span class="k">let</span> thick doc.score_thickness(font, <span class="n">12000</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">80000</span>, word)
+<span class="k">let</span> end <span class="n">20000</span> + doc.text_width(font, <span class="n">12000</span>, word)
+doc.line(<span class="n">20000</span>, <span class="n">80000</span> + below, end, <span class="n">80000</span> + below, thick)
+doc.end_page()
+doc.write(String(<span class="s">"fonts-measure.pdf"</span>))
+print <span class="s">"the underline lies `below` below the baseline and is `thick` thick"</span></code></pre>
+<pre class="screen">
+A V kerns by -80 of 1000 units
+AVA at 12 points: 13704 kerned, 15504 without
+the underline lies 1200 below the baseline and is 600 thick</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">kern</code></dt>
+<dd class="listitem"><p class="para"><span id="fonts-kerning-indexterm-2" class="indexterm"></span>answers what a font says of two characters one after the
+            other, in the font's own units; <code class="function">units</code>
+            says how many of those make the size of the font. Negative
+            is closer.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">text_width</code> and <code class="function">text</code></dt>
+<dd class="listitem"><p class="para">measure and set with the kerning.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">unkerned_<wbr>width</code> and <code class="function">unkerned_text</code></dt>
+<dd class="listitem"><p class="para"><span id="fonts-kerning-indexterm-3" class="indexterm"></span><span id="fonts-kerning-indexterm-4" class="indexterm"></span>measure and set every character by its own width.
+            <code class="function">unkerned_text</code> takes a spacing as its
+            last argument, like <code class="function">spaced_text</code>; 0 is
+            none.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The page shows <span class="quote">“AVA”</span> twice in a line, the first
+      narrower than the second. A standard font kerns nothing:
+      <code class="function">kern</code> answers 0 for it.</p>
+<p class="para"><span id="fonts-kerning-indexterm-5" class="indexterm"></span><span id="fonts-kerning-indexterm-6" class="indexterm"></span><span id="fonts-kerning-indexterm-7" class="indexterm"></span>The second half of the program underlines a word. The package
+      has no procedure that underlines; it says where the font wants
+      the line -- <code class="function">underline</code>: how far below the
+      baseline, <code class="function">score_<wbr>thickness</code>: how thick -- and
+      the program draws it, here with <code class="function">line</code>, as
+      long as the word measures. <code class="function">strike</code> answers the same for a
+      line through the letters, counted upwards from the
+      baseline.</p>
+</section>
+<section id="fonts-line" class="section">
+<h2 class="title"><span class="label">3.4. </span>The Line of a Font</h2>
+<p class="para"><span id="fonts-line-indexterm-1" class="indexterm"></span><span id="fonts-line-indexterm-2" class="indexterm"></span><span id="fonts-line-indexterm-3" class="indexterm"></span>The first program stepped from one line to the next by
+      <code class="function">line_height</code>. For a font given that is what
+      the font file says: how far its letters rise above the baseline,
+      how far they fall below it, and the gap the font wants between
+      two lines. <code class="function">descent</code> answers the part below
+      the baseline alone, which a program needs to put a box around a
+      line or to keep the last line of a page off its edge. Both take
+      the size and answer in its unit.</p>
+<p class="para">Font files say these things in more than one place, and
+      programs do not agree which to believe. The package reads a font
+      as applications on Windows read it, so a line is as high here as
+      a word processor there makes it; <a class="xref" href="ref-fonts.html">Chapter 12</a> has
+      the rule.</p>
+</section>
+<section id="fonts-opentype" class="section">
+<h2 class="title"><span class="label">3.5. </span>OpenType Fonts With PostScript Outlines</h2>
+<p class="para"><span id="fonts-opentype-indexterm-1" class="indexterm"></span>Font files come with two kinds of outlines. Those of TrueType
+      are what the fonts so far had. An OpenType font may instead hold
+      outlines of the kind PostScript uses; such files mostly end in
+      <code class="filename made">.otf</code>. A program does nothing
+      different for one:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.FontFiles.PdfFontFiles
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> files PdfFontFiles()
+files.scan(String(<span class="s">"data"</span>), <span class="n">0</span>)
+<span class="k">var</span> doc PdfDocument()
+<span class="k">let</span> path files.find(<span class="s">"Tiny PS"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> font doc.add_font(File.read_to_string(path).as_slice())
+doc.begin_page(<span class="n">300000</span>, <span class="n">80000</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">40000</span>, <span class="s">"a + b = c"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"fonts-opentype.pdf"</span>))
+print <span class="s">"the font is `font`"</span></code></pre>
+<pre class="screen">
+version 1.6
+bytes 5372 sum 29152
+pages 1
+page 1: 300 x 80 points, 68 bytes of content, 0 links
+font TinyPS-Regular (embedded)
+font file: OpenType, 3516 bytes</pre>
+<p class="para">Two things differ in the file. The font is embedded whole,
+      with every glyph it has, and not as a subset: its name has no six
+      letters before it. And the file says it is a PDF of version 1.6,
+      the first version in which a reader must take a font file of this
+      kind.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="text.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Text in the Standard Fonts</span></a><a rel="next" class="next" href="drawing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Rules, Shapes and Paths</span></a></nav>
+</footer>
+</body>
+</html>

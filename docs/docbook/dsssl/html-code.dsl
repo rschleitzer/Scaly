@@ -93,13 +93,14 @@
             "void" "while")
           '("true" "false" "null" "nil" "None" "Some")
           'words)
-    (list '("scaly") '(";") '(("*;" ";*")) "\"'`" "_"
-          '("as" "break" "case" "catch" "choose" "continue" "define" "drop" "else" "extends"
-            "extern" "for" "function" "if" "implement" "in" "init" "instruction" "intrinsic"
-            "is" "label" "lambda" "let" "loop" "macro" "match" "module" "mutable" "operator"
-            "private" "procedure" "return" "returns" "set" "sizeof" "this" "throw" "throws"
-            "trait" "try" "union" "use" "var" "when" "while")
-          '("true" "false" "null")
+    (list '("scaly") '(";") '((";*" "*;")) "\"'`" "_"
+          '("alignof" "and" "as" "atomic" "break" "case" "choose" "continue" "define" "delegate"
+            "else" "extends" "extern" "for" "function" "if" "implement" "in" "init" "instruction"
+            "intrinsic" "io" "is" "label" "lazy" "let" "linked" "loop" "macro" "match" "module"
+            "mutable" "not" "operator" "or" "package" "pending" "private" "procedure" "reads"
+            "relaxed" "repeat" "return" "returns" "shared" "sizeof" "throw" "throws" "trait"
+            "try" "union" "use" "var" "when" "while" "xor")
+          '("true" "false" "null" "this")
           'words)
     (list '("sql") '("--") '(("/*" "*/")) "'" "_"
           '("select" "from" "where" "insert" "into" "values" "update" "set" "delete" "create"

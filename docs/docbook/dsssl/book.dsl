@@ -8,7 +8,16 @@
 
 ;; -------------------------------------------------------- a set and a book
 
-(element set (division))
+;; A set of which one book is set alone (%set-book%) is that book and
+;; nothing else: no title page of the set, no contents of it, no other
+;; book. An ID that no book of the document has stops the engine with
+;; the parameter's name, so that a run for a book that is not there does
+;; not end with an empty file.
+(element set
+  (cond ((not %set-book%) (division))
+        ((node-list-empty? (set-book))
+         (error (string-append "%set-book%: no book of this document has the ID " %set-book%)))
+        (else (process-node-list (set-book)))))
 (element book (division))
 
 (define (division)
@@ -17,7 +26,7 @@
          (body (children-except nd %division-front%)))
     (sosofo-append
       (if (titlepage-wanted? nd)
-          (pages-for "i" (empty-sosofo) (titlepage nd)
+          (pages-for "i" (empty-sosofo) (sosofo-append (set-over nd) (titlepage nd))
                      (let ((shown (titlepage-candidates nd)))
                        (or (node-list-empty? shown) (holds-empty? shown)))
                      ;; (the pages of a book begin at i, of each book of a set)
@@ -33,6 +42,30 @@
       (if (and (equal? (gi nd) "book") (not %component-pages%))
           (pages-for "1" (running-head nd) (process-node-list body) (open-end? body))
           (process-node-list body)))))
+
+;; A book that is set alone says, over its own title, the set it is a
+;; book of: the title of the set, shown again. (A line the stylesheet
+;; writes, so it is made in a mode, of the set's title.)
+(define (set-over nd)
+  (let ((set (parent nd)))
+    (if (and %set-book%
+             (equal? (gi nd) "book")
+             (equal? (gi set) "set")
+             (not (node-list-empty? (title-of set))))
+        (with-mode set-over (process-node-list (title-of set)))
+        (empty-sosofo))))
+
+(mode set-over
+  (element title
+    (make paragraph
+      font-family-name: %title-font-family%
+      font-weight: 'medium
+      font-size: (HSIZE 3)
+      line-spacing: (leading (HSIZE 3))
+      quadding: %division-title-quadding%
+      start-indent: 0pt
+      space-after: (HSIZE 3)
+      (with-mode again (process-node-list (children (current-node)))))))
 
 ;; ------------------------------------------------- a part and a reference
 

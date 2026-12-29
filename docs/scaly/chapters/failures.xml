@@ -1,0 +1,665 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="failures">
+  <title>When a Program Fails</title>
+  <para>A program that the compiler accepted can still go wrong while it
+    runs: it reads a slot that is not there, it relies on a reference
+    that is nothing, the system has no more memory. This chapter says
+    what Scaly does then — which failures it notices, what the program
+    says and which status it ends with, how a failure is caught so that
+    the program goes on, and which failures cannot be caught. It ends
+    with what Scaly does <emphasis>not</emphasis> notice.</para>
+  <para>These failures are not the errors a routine declares with
+    <code>throws</code> (<xref linkend="types-errors"/>). A thrown error
+    is a value the caller must deal with, and the compiler sees to it. A
+    failure of the kind this chapter is about is declared nowhere: any
+    indexing can cause one, and nobody is made to handle it.
+    <xref linkend="failures-thrown"/> puts the two side by side.</para>
+
+  <section xml:id="failures-stops">
+    <title>What Stops a Program</title>
+    <para><indexterm><primary>index out of bounds</primary></indexterm>The failure met first is an index outside its container. Scaly
+      checks the index of an <code>Array</code>, a <code>Vector</code>
+      and a <code>Slice</code>, where an element is read and where one
+      is written, and a program that fails the check ends there:</para>
+    <programlisting>var a Array[int]()
+a.add(1)
+print "reading"
+let x a[3]
+print "read `x`"</programlisting>
+<screen>$ scaly run slots.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+reading
+exit status 15</screen>
+    <para>The message says which container, which index and how long the
+      container was. It goes to the standard error output; the status is
+      15. That the message stands <emphasis>above</emphasis> the line the
+      program printed before it failed is the order of the two outputs,
+      not of the events: what a program prints is collected and written
+      out when it ends, where its output goes to a file or to another
+      program, as it did when this screen was made. In a terminal the
+      lines appear in the order in which they were written.</para>
+    <para><indexterm><primary><code>null</code></primary></indexterm>The second is a reference that was said to be there and is not.
+      <code>x as ref[T]</code> turns a reference that may be nothing into
+      one that is there, and checks it:</para>
+    <programlisting>define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+{
+    let sure p as ref[Point]
+    sure.x
+}
+
+print "reading"
+print "`x_of(null)`"</programlisting>
+<screen>$ scaly run sure.scaly || echo "exit status $?"
+Scaly: null unwrapped as ref in _Z4x_of6OptionIR5PointE
+reading
+exit status 21</screen>
+    <para>The message names the routine in which the conversion stands, by
+      the name the linker knows it by: <code>x_of</code> is in it, with
+      the types of its parameters behind it. The status is 21.</para>
+    <para><indexterm><primary><code>exit</code> (routine)</primary></indexterm>A program also ends where it says so: <code>exit(n)</code>
+      ends it with status <code>n</code>, and what it printed until then
+      is written out.</para>
+    <programlisting>print "leaving"
+exit(3)
+print "not reached"</programlisting>
+<screen>$ scaly run leave.scaly || echo "exit status $?"
+leaving
+exit status 3</screen>
+  </section>
+
+  <section xml:id="failures-statuses">
+    <title>The Statuses</title>
+    <para><indexterm><primary>exit status</primary></indexterm>A program that ran to its end ends with status 0. The failures
+      Scaly notices have statuses of their own, so a script that started
+      the program can tell them apart without reading the message:</para>
+    <informaltable>
+      <tgroup cols="4">
+        <colspec colwidth="1*"/>
+        <colspec colwidth="5*"/>
+        <colspec colwidth="5*"/>
+        <colspec colwidth="3*"/>
+        <thead>
+          <row>
+            <entry>status</entry>
+            <entry>the message begins</entry>
+            <entry>what happened</entry>
+            <entry>caught as</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>11</entry>
+            <entry><computeroutput>String.get_length: malformed string length prefix at</computeroutput>, or another routine of <code>String</code> in the place of <code>get_length</code></entry>
+            <entry>what a <code>String</code> points at is not a string</entry>
+            <entry>not caught</entry>
+          </row>
+          <row>
+            <entry>15</entry>
+            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, and likewise <code>Vector[]</code> and <code>Slice[]</code>, and <code>at</code> and <code>put</code> of the three, as in <computeroutput>Vector.put:</computeroutput></entry>
+            <entry>an index outside its container</entry>
+            <entry><code>OutOfBounds</code></entry>
+          </row>
+          <row>
+            <entry>18</entry>
+            <entry><computeroutput>Region.deserialize:</computeroutput>, <computeroutput>Region.serialize:</computeroutput>, <computeroutput>ReceivedRegion.fix:</computeroutput> or <computeroutput>ReceivedRegion.fix_value:</computeroutput></entry>
+            <entry>a region received from elsewhere, or one to be sent, does not hold together</entry>
+            <entry><code>InvalidRegion</code></entry>
+          </row>
+          <row>
+            <entry>19</entry>
+            <entry><computeroutput>Page.allocate: this page is OVERSIZED</computeroutput></entry>
+            <entry>memory was asked of a page that holds one large object</entry>
+            <entry>not caught</entry>
+          </row>
+          <row>
+            <entry>21</entry>
+            <entry><computeroutput>Scaly: null unwrapped as ref in</computeroutput></entry>
+            <entry><code>as ref[T]</code> met a null</entry>
+            <entry><code>NullReference</code></entry>
+          </row>
+          <row>
+            <entry>22</entry>
+            <entry><computeroutput>Array.add: adding</computeroutput> … <computeroutput>wraps around</computeroutput>, or <computeroutput>Array.extend:</computeroutput></entry>
+            <entry>a length grew beyond what a length can hold</entry>
+            <entry><code>SizeOverflow</code></entry>
+          </row>
+          <row>
+            <entry>23</entry>
+            <entry><computeroutput>Page.allocate_oversized: out of memory asking for</computeroutput>; <code>Page.create_stack_bucket</code>, <code>Page.create_heap_bucket</code> or <code>Region.deserialize</code> may stand in the place of the first name</entry>
+            <entry>the system gave no more memory</entry>
+            <entry><code>OutOfMemory</code></entry>
+          </row>
+          <row>
+            <entry>103</entry>
+            <entry><computeroutput>Fiber.create: stack mmap: refused, asked for</computeroutput></entry>
+            <entry>the system refused the memory for a stack</entry>
+            <entry><code>ResourceExhausted</code></entry>
+          </row>
+          <row>
+            <entry>106</entry>
+            <entry><computeroutput>Scheduler.poll_io: deadlock -- nothing can make progress</computeroutput>, or <code>Scheduler.run</code> or <code>Scheduler.join</code> in the place of the first name</entry>
+            <entry>nothing can go on: all that is left waits for something that cannot happen</entry>
+            <entry><code>Deadlock</code></entry>
+          </row>
+          <row>
+            <entry>108</entry>
+            <entry><computeroutput>fiber stack overflow (guard page hit)</computeroutput></entry>
+            <entry>a task called itself too deep</entry>
+            <entry>not caught</entry>
+          </row>
+          <row>
+            <entry>110</entry>
+            <entry>nothing</entry>
+            <entry>a send on a channel that was closed</entry>
+            <entry>not caught</entry>
+          </row>
+          <row>
+            <entry>139</entry>
+            <entry>nothing from Scaly</entry>
+            <entry>the system ended the program for reading memory that is not its own (<xref linkend="failures-not-caught"/>)</entry>
+            <entry>not caught</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Each status of the table is what a program did on macOS, under
+      <command>scaly run</command>, with the first message of its row;
+      the other messages of a row are those the run time has for the
+      same status. The statuses 15 and 21 are those of the two programs
+      above, 106 and 108 those of the tasks in
+      <xref linkend="failures-tasks"/>. Status 139 is the shell's way to
+      say that signal 11 ended the program; it is the system's number,
+      not Scaly's. The statuses 11 and 19 were those of two programs
+      that handle pointers and pages themselves: one made a
+      <code>String</code> point at bytes that are no string, the other
+      took a page from an address inside a large buffer and asked it for
+      memory.</para>
+    <para>The table is not all there is. <code>ResourceExhausted</code>
+      stands for whatever the system refuses, and each thing refused has
+      a status of its own: beside the 103 of the table, the run time
+      ends a program with 104 for the guard page of a stack, 109 for a
+      thread, 111 or 112 for a pipe and 113 for a table of a node of a
+      cluster that is full. No program was made to end with those for
+      this book, nor with the few statuses the run time has for the
+      case that its own work with the system fails;
+      <xref linkend="dev-runtime"/> has them all.</para>
+    <para>With the statuses 2, 4 and 14 <command>scaly run</command> and
+      <command>scaly build</command> end when the compiler does not take
+      the program, and nothing has run
+      (<xref linkend="pitfalls"/>). Nothing has run either where a
+      program declares a routine of C (<xref linkend="def-extern"/>)
+      that exists nowhere: <command>scaly run</command> ended with
+      status 127 and a message that begins <computeroutput>JIT session
+      error: Symbols not found</computeroutput>, and
+      <command>scaly build</command> with status 9, behind the linker's
+      own message.</para>
+  </section>
+
+  <section xml:id="failures-catch">
+    <title>Catching a Failure</title>
+    <para><indexterm><primary><code>try</code> (keyword)</primary></indexterm>A failure is caught where the program can do something about
+      it, with the <code>try</code> that also handles thrown errors
+      (<xref linkend="types-errors-try"/>). A <code>when</code> arm names
+      the kind of failure, and its binding holds what the message would
+      have said:</para>
+    <programlisting>var a Array[int]()
+a.add(1)
+try let x a[3]
+    when e: OutOfBounds
+        print "no slot `e.index` among `e.length`"
+print "going on"</programlisting>
+<screen>no slot 3 among 1
+going on</screen>
+    <para>The <code>try</code> need not stand at the indexing itself. It
+      catches what fails in the operation it guards, however deep in the
+      routines that operation calls, so a program can guard a call into
+      code it did not write. An <code>else</code> takes every kind:</para>
+    <programlisting>function third(a: Array[int]) returns int
+    a[2]
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+var a Array[int]()
+a.add(1)
+print "`third_or_zero(a)`"
+a.add(2)
+a.add(3)
+print "`third_or_zero(a)`"</programlisting>
+<screen>0
+3</screen>
+    <para><indexterm><primary>failures, kinds of</primary></indexterm>The kinds that can be named in a <code>when</code> arm, and
+      what their bindings hold:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>kind</entry>
+            <entry>fields</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><code>OutOfBounds</code></entry>
+            <entry><code>index</code>, <code>length</code></entry>
+          </row>
+          <row>
+            <entry><code>NullReference</code></entry>
+            <entry><code>where</code>: the routine, as a C string</entry>
+          </row>
+          <row>
+            <entry><code>InvalidRegion</code></entry>
+            <entry><code>what</code>, <code>address</code></entry>
+          </row>
+          <row>
+            <entry><code>SizeOverflow</code></entry>
+            <entry><code>added</code>, <code>length</code></entry>
+          </row>
+          <row>
+            <entry><code>OutOfMemory</code></entry>
+            <entry><code>what</code>, <code>bytes</code></entry>
+          </row>
+          <row>
+            <entry><code>ResourceExhausted</code></entry>
+            <entry><code>what</code>, <code>requested</code></entry>
+          </row>
+          <row>
+            <entry><code>Deadlock</code></entry>
+            <entry><code>what</code></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>A field that is a C string — <code>where</code>, and every
+      <code>what</code> — becomes a <code>String</code> by
+      construction:</para>
+    <programlisting>define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+{
+    let sure p as ref[Point]
+    sure.x
+}
+
+try let n x_of(null)
+    when e: NullReference
+        print "a null in `String(e.where)`"
+print "going on"</programlisting>
+<screen>a null in _Z4x_of6OptionIR5PointE
+going on</screen>
+
+    <section xml:id="failures-catch-care">
+      <title>Four Things to Know About <code>try</code> Today</title>
+      <para>What this section says is what the compiler of this book
+        does with a <code>try</code>, each shown by a program. None of it
+        is a rule of the language to build a program on.</para>
+      <para><emphasis>Arms without an <code>else</code> let the other
+        kinds through — silently.</emphasis> Where a failure is of a kind
+        no arm names and there is no <code>else</code>, the program is
+        neither stopped nor told: it goes on behind the
+        <code>try</code>. Here an index is out of bounds, the one arm
+        waits for a null, and the function answers as if nothing had
+        happened:</para>
+      <programlisting>function fourth(a: Array[int]) returns int
+{
+    try let x a[3]
+        when e: NullReference
+            return 0 - 1
+    7
+}
+
+var a Array[int]()
+a.add(1)
+print "went on and answered `fourth(a)`"</programlisting>
+<screen>went on and answered 7</screen>
+      <para>So end a <code>try</code> that catches failures with an
+        <code>else</code>, unless its arms name every kind the operation
+        can fail with.</para>
+      <para><emphasis>A branch that does not leave goes on without a
+        value.</emphasis> After a caught failure the binding of the
+        <code>try</code> was never given a value. A branch that returns,
+        as the one in <code>third_or_zero</code> above does, never meets
+        it. A branch that only prints and lets the program run on to a
+        line that reads the binding reads a number without meaning: the
+        program below printed a different one at each
+        <command>scaly run</command>.</para>
+      <programlisting role="fragment">var a Array[int]()
+a.add(1)
+try let x a[3]
+else
+    print "no such slot"
+print "x is `x`"</programlisting>
+      <para><emphasis>Arms together with an <code>else</code> belong in a
+        routine.</emphasis> Among the statements of a program itself, a
+        <code>try</code> with a <code>when</code> arm and an
+        <code>else</code> is more than <command>scaly run</command>
+        manages today, whether it catches a failure or handles a thrown
+        error. It does not refuse the program; it fails itself, with
+        status 134 and a message meant for its makers:</para>
+      <programlisting role="fragment">var a Array[int]()
+a.add(1)
+try let x a[3]
+    when e: NullReference
+        print "a null"
+    else
+        print "something else"
+print "going on"</programlisting>
+      <programlisting role="fragment">Basic Block in function 'main' does not have terminator!
+label %try.unmatched
+LLVM ERROR: Broken module found, compilation aborted!</programlisting>
+      <para><command>scaly build</command> built the same program, and
+        what it built caught the failure in its <code>else</code>. The
+        same lines inside a procedure run and catch under
+        <command>scaly run</command> too. At the top level, arms alone
+        work there, as the programs above show, and so does an
+        <code>else</code> alone.</para>
+      <para><emphasis>A <code>try</code> over a routine that
+        <code>throws</code> handles what the routine throws, and no
+        failure.</emphasis> Its <code>else</code> takes the thrown error
+        and lets a failure inside the routine pass: the first call below
+        is answered by the <code>else</code>, the second ends the
+        program.</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function third(a: Array[int]) returns int throws Problem
+{
+    if a.length = 0
+        throw Problem.Empty(0)
+    a[2]
+}
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+var a Array[int]()
+print "`third_or_zero(a)`"
+a.add(1)
+print "`third_or_zero(a)`"</programlisting>
+<screen>$ scaly run throwing.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 2, length 1)
+0
+exit status 15</screen>
+      <para>Nor can an arm of such a <code>try</code> name a kind of
+        failure beside the variants of the thrown error; the compiler
+        answers <computeroutput>unknown variant:
+        OutOfBounds</computeroutput>. A failure is caught one routine
+        further out, by a <code>try</code> over a routine that throws
+        nothing:</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function third(a: Array[int]) returns int throws Problem
+{
+    if a.length = 0
+        throw Problem.Empty(0)
+    a[2]
+}
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+function third_or_less(a: Array[int]) returns int
+{
+    try let x third_or_zero(a)
+    else
+        return 0 - 1
+    x
+}
+
+var a Array[int]()
+print "`third_or_less(a)`"
+a.add(1)
+print "`third_or_less(a)`"</programlisting>
+<screen>0
+-1</screen>
+    </section>
+  </section>
+
+  <section xml:id="failures-thrown">
+    <title>Thrown Errors Are Another Matter</title>
+    <para><indexterm><primary><code>throws</code> (keyword)</primary></indexterm>An error a routine declares with <code>throws</code> is part of
+      its signature (<xref linkend="types-errors-throws"/>), and a call
+      that ignores it is not a program that fails later but one the
+      compiler does not take:</para>
+    <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+let v check(0)
+print "`v`"</programlisting>
+<screen>$ scaly run unhandled.scaly || echo "exit status $?"
+unhandled.scaly:12:1: error: the error of this throws call is not handled: the value bound here is the Result wrapper read as a success, not the callee's result -- wrap the call in a try, or choose over it and rethrow
+exit status 4</screen>
+    <para>With its <code>try</code>, the call reads as the catching of a
+      failure does — the same keyword, <code>when</code> arms that name
+      the variants of the declared error, an <code>else</code> for the
+      rest:</para>
+    <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+function checked(n: int) returns int
+{
+    try let v check(n)
+        when e: TooLong
+            return 9
+        else
+            return 0
+    v
+}
+
+print "`checked(5)`, `checked(0)` and `checked(12)`"</programlisting>
+<screen>5, 0 and 9</screen>
+    <para>The <code>else</code> is not to be left out here either. The
+      compiler of this book accepted a <code>try</code> over
+      <code>check</code> that had the one arm for <code>TooLong</code>
+      and no <code>else</code>, and an <code>Empty</code> error then ran
+      that arm, with its own value in the arm's binding.</para>
+    <para>The difference is in who must act. A thrown error is the
+      routine's way to say <quote>this can happen, deal with it</quote>,
+      and it is the right way for whatever a caller can be expected to
+      handle: a file that is not there, input that does not parse. A
+      failure says that the program itself is wrong, and catching one is
+      for the places that must keep going all the same — a server that
+      loses one request rather than all of them.</para>
+  </section>
+
+  <section xml:id="failures-parallel">
+    <title>In a Loop That Scales</title>
+    <para><indexterm><primary>loops, parallel</primary></indexterm>The rounds of a <code>for</code> may run on several cores at
+      once (<xref linkend="scaling-loops"/>), and a program must not
+      behave differently for it. A round that fails ends the program
+      with the same message and the same status as it would in a loop
+      that runs in order. This loop is one the compiler runs side by
+      side, as <option>--task-plan</option> says, and its fifth round
+      writes a slot that is not there:</para>
+    <programlisting>function cube(x: int) returns int
+    x * x * x
+
+var cubes Vector[int](4)
+print "filling"
+for i in 5
+    cubes.put(i, cube(i))
+print "filled"</programlisting>
+<screen>$ scaly run filling.scaly || echo "exit status $?"
+Vector.put: index out of bounds (index 4, length 4)
+filling
+exit status 15
+$ scalyc --task-plan filling.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: filling.scaly:6:1: parallel</screen>
+    <para>A <code>try</code> around the routine that holds the loop
+      catches the failure of a round, on whichever core the round
+      ran:</para>
+    <programlisting>function cube(x: int) returns int
+    x * x * x
+
+procedure fill(mutable cubes: Vector[int], n: int) returns int
+{
+    for i in n
+        cubes.put(i, cube(i))
+    n
+}
+
+var cubes Vector[int](4)
+try let filled fill(cubes, 5)
+    when e: OutOfBounds
+        print "no slot `e.index` among `e.length`"
+print "going on"</programlisting>
+<screen>no slot 4 among 4
+going on</screen>
+    <para>Where several rounds fail, one failure arrives; write nothing
+      that depends on which.</para>
+  </section>
+
+  <section xml:id="failures-tasks">
+    <title>In a Task</title>
+    <para><indexterm><primary>tasks</primary></indexterm>A task — a routine started with <code>Scheduler.spawn</code>,
+      like the handlers and clients of
+      <xref linkend="scaling-connections"/> — has a stack of its own, and
+      with it <code>try</code>s of its own. A task catches what fails
+      inside it and goes on:</para>
+    <programlisting>procedure worker()
+{
+    var a Array[int]()
+    a.add(1)
+    try let x a[3]
+        when e: OutOfBounds
+            print "the task caught slot `e.index`"
+    print "the task goes on"
+}
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+Scheduler.spawn(&amp;worker)
+Scheduler.run()
+print "all tasks are done"</programlisting>
+<screen>the task caught slot 3
+the task goes on
+all tasks are done</screen>
+    <para>What a task does not catch ends the whole program, not the
+      task alone, and a <code>try</code> outside the task does not reach
+      in — not even one around the call that runs the tasks:</para>
+    <programlisting>procedure worker()
+{
+    var a Array[int]()
+    a.add(1)
+    let x a[3]
+    print "not reached"
+}
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+Scheduler.spawn(&amp;worker)
+try Scheduler.run()
+else
+    print "caught outside the task"
+print "not reached either"</programlisting>
+<screen>$ scaly run taskout.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+exit status 15</screen>
+    <para>Two failures come only with tasks and the channels between
+      them. A task that recurses
+      beyond its stack ends the program with
+      <computeroutput>fiber stack overflow (guard page
+      hit)</computeroutput> and status 108, and no <code>try</code>
+      catches that. And where all that is left waits for something that
+      cannot happen — a program that receives from a channel nobody
+      sends on —, the program ends with the deadlock message of the
+      table and status 106; that one is a kind a <code>try</code> can
+      name.</para>
+  </section>
+
+  <section xml:id="failures-not-caught">
+    <title>What Cannot Be Caught</title>
+    <para><indexterm><primary>segmentation fault</primary></indexterm>A <code>try</code> catches the seven kinds of
+      <xref linkend="failures-catch"/>. The other failures Scaly notices
+      — those the table of statuses calls not caught — end the program
+      whatever <code>try</code> stands around them. And where the system
+      ends the program, nothing in the program is asked. Two ways lead
+      there that need neither C nor arithmetic on pointers:</para>
+    <itemizedlist>
+      <listitem><para>Reading through a <code>ref[T]?</code> that is
+        nothing, without a test. The compiler lets an optional reference
+        be read as it stands; where it is null, the read is of memory
+        that is not the program's. A <code>try</code> around the read
+        changes nothing: the program below ended with status 139 and no
+        message.</para></listitem>
+      <listitem><para>A recursion that never ends, outside a task. The
+        stack is used up, and the system ends the program the same way,
+        with the same status.</para></listitem>
+    </itemizedlist>
+    <programlisting role="fragment">define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+    p.x
+
+try let n x_of(null)
+else
+    print "caught"
+print "going on"</programlisting>
+    <para>Against the first, test the reference, or convert it with
+      <code>as ref[T]</code>, whose failure has a message and can be
+      caught (<xref linkend="failures-stops"/>).</para>
+  </section>
+
+  <section xml:id="failures-unnoticed">
+    <title>What Scaly Does Not Notice</title>
+    <para><indexterm><primary>integers</primary></indexterm>Some things that other languages stop a program for go
+      unremarked, and the program runs on with the result:</para>
+    <programlisting>let big 9223372036854775807
+let more big + 1
+let zero 0.0
+print "`more` and `1.0 / zero`"</programlisting>
+<screen>-9223372036854775808 and inf</screen>
+    <para>An integer that grows beyond its type wraps around; a
+      floating-point division by zero answers infinity. Two more have
+      no result worth the name. An <emphasis>integer</emphasis> division
+      by zero is not checked: on the machine this book's programs ran
+      on, a program that divided 7 by a zero went on and printed a
+      different number at each run. And <code>unwrap()</code> on an
+      option that is nothing is not checked either: on an
+      <code>Option[int]</code> that was <code>None</code> it answered a
+      number without meaning, and the program ran on. Test a divisor
+      that can be zero, and ask an option with <code>is_none()</code>,
+      or give <code>unwrap_or</code> the value to answer in its
+      place.</para>
+    <para>Nor is every index checked. The check of
+      <xref linkend="failures-stops"/> is that of the three containers;
+      the index of a fixed-size array, <code>var buf int[2]</code>, is
+      not checked: a program that read <code>buf[5]</code> went on with
+      whatever lay behind the array, a number without meaning.</para>
+  </section>
+
+</chapter>

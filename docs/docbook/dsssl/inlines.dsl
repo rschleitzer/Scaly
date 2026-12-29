@@ -46,9 +46,10 @@
 ;; An option with its argument written in it ("-t pdf") and a command
 ;; with a blank in it are ONE thing to a reader, and are asked to stay
 ;; in one line (%name-keep-blanks%): the standard's characteristic for
-;; it is said in the sequence of the name. (The engine takes it and does
-;; not do it yet: until it does, a line may end at such a blank on the
-;; printed page. The pages of HTML hold the blank themselves.)
+;; it is said in the sequence of the name. (An engine older than the
+;; one of 2026-12-25 that does it takes it and does nothing: there a
+;; line may end at such a blank on the printed page. The pages of HTML
+;; hold the blank themselves.)
 ;; (name-bound?, which says whether the current element is such a one,
 ;; is in structure.dsl)
 ;; In the typewriter face, as large as it looks beside the text face.

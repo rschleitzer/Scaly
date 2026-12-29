@@ -1,0 +1,8 @@
+var a Array[int]()
+a.add(1)
+try let x a[3]
+    when e: NullReference
+        print "a null"
+    else
+        print "something else"
+print "going on"

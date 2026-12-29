@@ -1,0 +1,260 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="testing">
+  <title>Testing</title>
+  <para>A test in Scaly is a function. It stands beside the code it tests,
+    in the same file, and <command>scaly test</command> runs it. There is
+    nothing to declare and nothing to set up: no test project, no
+    attribute, no file of its own. This chapter says which functions are
+    tests, what <command>scaly test</command> prints when they pass, fail
+    or stop, and how a package is tested.</para>
+
+  <section xml:id="testing-functions">
+    <title>A Test Is a Function</title>
+    <para><indexterm><primary>tests</primary></indexterm><indexterm significance="preferred"><primary>test functions</primary></indexterm><indexterm><primary><command>scaly test</command></primary></indexterm>A function or a procedure is a test when three things hold: its
+      name is <code>test</code> or begins with <code>test_</code>, it takes
+      nothing, and it answers an <code>int</code>. The answer 0 says the
+      test passed; any other number says it failed. The program below
+      counts the words of a text and brings two tests of that
+      function:</para>
+    <programlisting>function count_words(text: String) returns int
+{
+    var count 0
+    var inside false
+    for c in text
+    {
+        if c = (" " as char)
+            inside := false
+        else if inside = false
+        {
+            inside := true
+            count := count + 1
+        }
+    }
+    count
+}
+
+function test_empty() returns int
+{
+    if count_words("") &lt;&gt; 0
+        return 1
+    0
+}
+
+function test_two() returns int
+{
+    if count_words("hello world") &lt;&gt; 2
+        return 1
+    if count_words("  hello   world  ") &lt;&gt; 2
+        return 2
+    0
+}
+
+let n count_words("a few words to count")
+print "`n` words"</programlisting>
+    <screen>5 words</screen>
+    <screen>$ scaly test words.scaly
+test test_empty ... ok
+test test_two ... ok
+2 passed</screen>
+    <para><command>scaly run</command> runs the program and never calls a
+      test. <command>scaly test</command> does the opposite: it compiles
+      the file as <command>scaly run</command> does, runs every test of
+      it, and leaves the program's own statements alone — the line
+      <computeroutput>5 words</computeroutput> does not appear. Each test
+      is named before it runs, and <computeroutput>ok</computeroutput>
+      follows when it answered 0. The last line counts.</para>
+    <para>What a test answers when it fails is the test's own choice.
+      <code>test_two</code> answers 1 for its first check and 2 for its
+      second, so the number says which of them did not hold.</para>
+    <para>A function that looks like a test and is none is passed over
+      without a word: one that takes an argument
+      (<code>test_with(n: int)</code>), one that answers something other
+      than an <code>int</code>, one whose name only begins alike
+      (<code>testFoo</code>), and a method of a record, which takes
+      <code>this</code>. A function in a <code>define</code> that takes no
+      <code>this</code> is a test like any other. A file without any test
+      is answered with a line
+      that says what a test is, and with the status 0.</para>
+  </section>
+
+  <section xml:id="testing-filter">
+    <title>Running Some of the Tests</title>
+    <para><indexterm significance="preferred"><primary>filter (of <command>scaly test</command>)</primary></indexterm><indexterm><primary><option>--list</option> (of <command>scaly test</command>)</primary></indexterm>A word after the file is a filter: only the tests whose name
+      contains it run. With the program above:</para>
+    <screen>$ scaly test words.scaly two
+test test_two ... ok
+1 passed</screen>
+    <para><option>--list</option> runs nothing and names the tests
+      instead, each with the file it is written in and the line it begins
+      on, separated by tabs; a filter applies there as well:</para>
+    <programlisting role="fragment">$ scaly test words.scaly --list
+test_empty      words.scaly     18
+test_two        words.scaly     25</programlisting>
+    <para>A test written inside a <code>define</code> is named through
+      it: <code>test_inside</code> in <code>define Checks</code> is
+      <computeroutput>Checks.test_inside</computeroutput> in the output,
+      and the filter <userinput>Checks</userinput> runs the tests of that
+      definition — and no others, unless another test has the word in its
+      name. <option>--list</option> is what a
+      tool that shows the tests asks, such as the Test Explorer of Visual
+      Studio (<xref linkend="tut-windows-vs-test"/>).</para>
+  </section>
+
+  <section xml:id="testing-failing">
+    <title>A Test That Fails</title>
+    <para><indexterm><primary>exit status</primary></indexterm>The function above takes a blank for the only thing that parts
+      two words. A test that expects a tab to part them as well fails,
+      and <command>scaly test</command> says with which answer:</para>
+    <programlisting>function count_words(text: String) returns int
+{
+    var count 0
+    var inside false
+    for c in text
+    {
+        if c = (" " as char)
+            inside := false
+        else if inside = false
+        {
+            inside := true
+            count := count + 1
+        }
+    }
+    count
+}
+
+function test_empty() returns int
+{
+    if count_words("") &lt;&gt; 0
+        return 1
+    0
+}
+
+function test_tab() returns int
+{
+    if count_words("hello\tworld") &lt;&gt; 2
+        return 3
+    0
+}
+
+procedure test_says() returns int
+{
+    print "counting"
+    0
+}</programlisting>
+    <screen>$ scaly test fails.scaly || echo "status $?"
+test test_empty ... ok
+test test_tab ... FAIL (answered 3)
+test test_says ... counting
+ok
+1 of 3 failed
+status 1</screen>
+    <para>A failed test does not end the run: the tests after it run as
+      well, and the last line says how many of how many failed.
+      <command>scaly test</command> ends with the status 0 only when
+      every test passed, and with 1 when one failed — so a script or a
+      build server can go by the status alone. What a test prints appears
+      where it runs, between its name and its verdict, as the output of
+      <code>test_says</code> does here.</para>
+    <para>A file that does not compile runs no test. The compiler's
+      messages are all there is, and the status is the compiler's, not
+      0.</para>
+  </section>
+
+  <section xml:id="testing-stopping">
+    <title>A Test That Stops the Program</title>
+    <para>All tests of a file run one after the other in one process.
+      A test that does what stops a program (<xref linkend="failures"/>)
+      therefore stops the run of the tests, too:</para>
+    <programlisting>function test_first() returns int
+    0
+
+function test_slot() returns int
+{
+    var numbers Vector[int](2)
+    numbers.put(5, 1)
+    0
+}
+
+function test_last() returns int
+    0</programlisting>
+    <screen>$ scaly test slots.scaly || echo "status $?"
+test test_first ... ok
+test test_slot ... Vector.put: index out of bounds (index 5, length 2)
+status 15</screen>
+    <para>Because a test's name is written before the test runs, the
+      message of the failure stands behind the name of the test that
+      caused it. No count follows, <code>test_last</code> did not run,
+      and the status is the one the failure ends a program with. Mend the
+      test or the code, and run again.</para>
+  </section>
+
+  <section xml:id="testing-modules">
+    <title>Tests in Modules, and Packages a Program Uses</title>
+    <para><indexterm><primary>modules</primary></indexterm>The tests of a file are those of all its own code: of the file
+      itself and of every module it loads with <code>module</code>
+      (<xref linkend="mod-module"/>). The tests of a package the file uses are not among them. A
+      program <filename>uses.scaly</filename> that declares
+      <code>package shapes 0.1.0</code>, loads <code>module area</code>
+      and has a test of its own and one in a <code>define</code>
+      answers:</para>
+    <programlisting role="fragment">$ scaly test uses.scaly
+test test_area ... ok
+test test_uses ... ok
+test Checks.test_inside ... ok
+3 passed</programlisting>
+    <para>The test <code>shapes.test_greeting</code> of the package did
+      not run. A package's tests are run where the package is.</para>
+  </section>
+
+  <section xml:id="testing-packages">
+    <title>Testing a Package</title>
+    <para><indexterm><primary>testing a package</primary></indexterm>A package is tested by naming its root file. <userinput>scaly new
+      shapes --lib</userinput> writes a package with one function and its
+      test (<xref linkend="mod-package-new"/>), and says how its tests are
+      run. Here a second function, <code>area</code>, and a test of it
+      were added to the file it wrote; the comment at the file's head is
+      left out:</para>
+    <programlisting>package scaly 0.2.0
+
+define shapes
+{
+    function greeting(name: String) returns String
+        "Hello, `name`!"
+
+    function area(width: int, height: int) returns int
+        width * height
+
+    function test_greeting() returns int
+    {
+        if greeting("Scaly") &lt;&gt; "Hello, Scaly!"
+            return 1
+        0
+    }
+
+    function test_area() returns int
+    {
+        if area(3, 4) &lt;&gt; 12
+            return 1
+        0
+    }
+}</programlisting>
+    <screen>$ scaly new shapes --lib
+created shapes/packages/shapes/0.1.0/shapes.scaly
+  cd shapes &amp;&amp; scaly test packages/shapes/0.1.0/shapes.scaly
+$ scaly test shapes/packages/shapes/0.1.0/shapes.scaly
+test shapes.test_greeting ... ok
+test shapes.test_area ... ok
+2 passed</screen>
+    <para>The tests of the modules the package's root file loads run with
+      them. Nothing else is needed for a package that depends on others:
+      <command>scaly test</command> fetches the packages a file declares
+      with a source before it compiles, as <command>scaly run</command>
+      and <command>scaly build</command> do
+      (<xref linkend="mod-package-source"/>).</para>
+    <para>For the author of a package that others fetch, one more check
+      belongs to the test run: <userinput>scaly publish --check</userinput>,
+      which says whether a published version was changed and whether each
+      new version's number says what it changed
+      (<xref linkend="mod-package-versions"/>).</para>
+  </section>
+
+</chapter>

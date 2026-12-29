@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16. Scaly in the Browser – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-around.htm" title="Part IV. Around the Compiler">
+<link rel="prev" href="dev-editors.htm" title="Chapter 15. The Editors' Extensions and the Debugger's Helpers">
+<link rel="next" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-around.htm">Part IV. Around the Compiler</a></li><li><span aria-current="page">Chapter 16. Scaly in the Browser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-editors.htm" title="Chapter 15. The Editors' Extensions and the Debugger's Helpers"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.htm" title="Part IV. Around the Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-web" class="chapter">
+<h1 class="title"><span class="label">Chapter 16. </span>Scaly in the Browser</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-web.htm#dev-web-target"><span class="label">16.1. </span>The Target, in Two Profiles</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-target-compiler"><span class="label">16.1.1. </span>What the Compiler Does Differently</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-target-tool"><span class="label">16.1.2. </span>What the Tool Does Differently</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-runtime"><span class="label">16.2. </span>The Run Time on WebAssembly</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host"><span class="label">16.3. </span>The Host a Page Gives a Program</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-host-wasi"><span class="label">16.3.1. </span><code class="literal">wasi.mjs</code>: Files in Memory, Streams as Callbacks</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-run"><span class="label">16.3.2. </span><code class="literal">run.mjs</code>: The Same Host on a Command Line</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-library"><span class="label">16.3.3. </span><code class="literal">library.mjs</code>: A Module That Stays</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-threads"><span class="label">16.3.4. </span><code class="literal">threads.mjs</code> and <code class="literal">thread.mjs</code>: Threads on Workers</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-net"><span class="label">16.3.5. </span><code class="literal">net.mjs</code>: A Network Between Workers</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-card"><span class="label">16.3.6. </span>The Card: Two Hosts, Each with a Worker of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-compiler"><span class="label">16.4. </span>The Compiler Built for WebAssembly</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-compiler-side"><span class="label">16.4.1. </span>No JIT: An Entry Is a Side Module</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-playground"><span class="label">16.5. </span>The Playground and the Tour</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-playground-modules"><span class="label">16.5.1. </span>The Modules of the Page</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground-build"><span class="label">16.5.2. </span>Building and Serving It</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground-steps"><span class="label">16.5.3. </span>The Steps Are Set from the Books</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-pages"><span class="label">16.6. </span>The Other Pages</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-deploy"><span class="label">16.7. </span>How the Pages Are Published</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must"><span class="label">16.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-must-signatures"><span class="label">16.8.1. </span>A Call Has Its Callee's Exact Type</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-sizes"><span class="label">16.8.2. </span>No Size of a 64-Bit Layout Is Written as a Number</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-eio"><span class="label">16.8.3. </span>Every Function of <code class="literal">eio.c</code> Is in <code class="literal">eio_wasm.c</code></a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-coordinator"><span class="label">16.8.4. </span>Only the Coordinator Makes a Worker, and It Never Blocks</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-thread-files"><span class="label">16.8.5. </span>A Thread That Names a File Ends the Program</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-thread-status"><span class="label">16.8.6. </span>A Thread That Ends the Program Says Its Status First</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-memory"><span class="label">16.8.7. </span>A Page That Runs a Program Again Keeps Its Memory</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-unsigned"><span class="label">16.8.8. </span>An Address from the Module Is Read as Unsigned</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-isolated"><span class="label">16.8.9. </span>A Page with a Shared Buffer Is Served Cross-Origin Isolated</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-relay"><span class="label">16.8.10. </span>The Card's Worker Is Reached Through the Page, Not Through a Port</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-pays"><span class="label">16.8.11. </span>Whether the Card Pays Is Decided Alike in Two Languages</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-exports"><span class="label">16.8.12. </span>What an Entry Imports, the Compiler's Module Exports</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-cache"><span class="label">16.8.13. </span>The Page's Build Cache Is Made by the Page's Compiler</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-one-text"><span class="label">16.8.14. </span>The Tour Is the Book's Text, and Every Listing of It Runs</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-step-keys"><span class="label">16.8.15. </span>A Step Is Known by Its Section's ID and Its Place in It</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-two-lists"><span class="label">16.8.16. </span>A File the Page Needs Is Named Twice</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Which Tests Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-web-indexterm-1" class="indexterm"></span><span id="dev-web-indexterm-2" class="indexterm"></span>A Scaly program runs in a web page as a WebAssembly module, and so
+    does the compiler: the playground on the site compiles and runs what
+    a reader types without a server behind it. This chapter says how that
+    is made. It has four layers, each resting on the one before: the
+    target <code class="literal">wasm32-<wbr>wasip1</code>, which the compiler and the
+    run time treat as one more system; the host, a handful of JavaScript
+    modules of the standard package that give a module in a page what an
+    operating system gives a program; the compiler built for that very
+    target, which needs a libLLVM and a linker built for it too; and the
+    pages under <code class="filename">web/</code>, the playground first among
+    them. What a reader of the playground sees and does is in the User's
+    Guide (<a class="xref" href="playground.htm">Chapter 12, “Scaly in the Browser” in <cite>User's Guide</cite></a>); how the emitter generates code
+    for any target is in <a class="xref" href="dev-emitter.htm">Chapter 10</a>, the run time's
+    native files in <a class="xref" href="dev-runtime.htm">Chapter 12</a>, loops on cores, cards
+    and other machines in <a class="xref" href="dev-scaling.htm">Chapter 9</a>.</p>
+<section id="dev-web-target" class="section">
+<h2 class="title"><span class="label">16.1. </span>The Target, in Two Profiles</h2>
+<p class="para"><span id="dev-web-target-indexterm-1" class="indexterm"></span><span id="dev-web-target-indexterm-2" class="indexterm"></span><span id="dev-web-target-indexterm-3" class="indexterm"></span>The module a build writes is a WASI module: it reaches the world
+      only through the calls of WASI preview 1, the same ones under
+      node's own WASI on a command line and under the host of a page.
+      There are two profiles, told apart by the triple alone.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">wasm32-<wbr>wasip1</code></dt>
+<dd class="listitem"><p class="para">One core and one thread, without fibers. WASI preview 1
+            has no threads, no signals, no sockets a program may open, no
+            poller and no child processes; a parallel
+            <code class="code">for</code> runs inline, and a read blocks where it
+            stands. A program for it may also be a
+            <em class="emphasis">library</em> (<code class="option"><span class="nb">--l</span>ibrary</code>): a
+            module without a program, which its host keeps and
+            calls.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">wasm32-<wbr>wasip1-<wbr>threads</code></dt>
+<dd class="listitem"><p class="para">The profile of wasi-threads: the memory is shared and
+            belongs to the host, and a thread is a new instance of the
+            same module over that memory, which the host starts in a
+            worker. Parallel loops and the task pool run on as many cores
+            as the host says it gives, and a program built with
+            <code class="option"><span class="nb">--c</span>luster</code> finds its helpers over a network
+            the host stands in for.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A build for either needs a C compiler that targets WebAssembly
+      and a C library for WASI, because the standard package has C files
+      (below) and the link takes wasi-libc. The wasi-sdk brings both; the
+      tool is told of its <b class="command">clang</b> as of any other C
+      compiler, by <code class="envar">SCALY_CC</code>, and since that
+      <b class="command">clang</b> must be told its sysroot, what is named is
+      a script of two lines. The scripts of the tree that build for the
+      target write one like it into a scratch directory
+      (<code class="filename">tests/<wbr>wasm/<wbr>run.sh</code>,
+      <code class="filename">web<span class="nb">/f</span>ractals/<wbr>build.sh</code>):</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="k">exec</span> <span class="s">"$WASI_SDK/bin/clang"</span> --sysroot=<span class="s">"$WASI_SDK/share/wasi-sysroot"</span> <span class="s">"$@"</span></code></pre>
+<p class="para">With that script as <code class="filename made">cc</code> in the
+      current directory and a program of four lines,</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> total <span class="n">0</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="n">1000</span>
+    total := total + i
+print <span class="s">"The sum is `total`."</span></code></pre>
+<p class="para">the build and a run under the page's host on the command line
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>run.mjs</code>, below)
+      are:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_CC=<span class="e">$PWD</span>/cc scaly build --target wasm32-wasip1 hello.scaly -o hello.wasm
+node packages/scaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/web/run.mjs hello.wasm</code></pre>
+<pre class="screen">
+The sum is 499500.</pre>
+<p class="para">What such a module asks of its host is short. Listed with the
+      JavaScript API (<code class="code">WebAssembly<wbr>.Module<wbr>.imports</code> and
+      <code class="code">exports</code>), the module above imports functions of one
+      module, <code class="literal">wasi_snapshot_<wbr>preview1</code>, and nothing
+      else, and exports its memory and <code class="function">_start</code>. The
+      same program built for <code class="literal">wasm32-<wbr>wasip1-<wbr>threads</code>
+      imports its memory (<code class="literal">env.memory</code>), the start of a
+      thread (<code class="literal">wasi.thread-<wbr>spawn</code>) and the functions of
+      the import module <code class="literal">scaly_net</code> besides, and exports
+      <code class="function">wasi_thread_<wbr>start</code> and
+      <code class="function">scaly_<wbr>thread_<wbr>ended</code> beside
+      <code class="function">_start</code>. The suite's runner over node's own
+      WASI (<code class="filename">tests/<wbr>wasm/<wbr>run.mjs</code>) cannot start that
+      one — node's WASI has no threads —, the page's host can.</p>
+<section id="dev-web-target-compiler" class="section">
+<h3 class="title"><span class="label">16.1.1. </span>What the Compiler Does Differently</h3>
+<p class="para"><span id="dev-web-target-compiler-indexterm-1" class="indexterm"></span>The planner makes no difference between targets: what it
+        demands for this one — a conversion written out, a width said —
+        it demands on all of them
+        (<a class="xref" href="dev-web.htm#dev-web-must-signatures">Section 16.8.1</a>). The emitter asks,
+        by one question
+        (<code class="methodname">Emitter<wbr>.triple_<wbr>is_wasm</code>: the triple
+        begins with <code class="literal">wasm</code>), whose answer it keeps as
+        <code class="property">target_<wbr>is_wasm</code>. What follows from it, in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
+        and
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Parts<wbr>.scaly</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The target machine</dt>
+<dd class="listitem"><p class="para"><span id="dev-web-target-compiler-indexterm-2" class="indexterm"></span><code class="methodname">Parts<wbr>.wasm_<wbr>target_<wbr>machine</code> makes it:
+              the generic CPU, the feature
+              <code class="literal">+exception-<wbr>handling</code>, and for the threads
+              profile <code class="literal">+atomics</code> and
+              <code class="literal">+bulk<span class="nb">-m</span>emory</code> as well, as
+              <b class="command">clang</b> compiles the C library for that
+              profile — the linker takes a shared memory only where every
+              object was compiled so, and without them LLVM lowers an
+              atomic to a plain access and a thread-local to a global.
+              The relocation model is static; only the object of a side
+              module (<a class="xref" href="dev-web.htm#dev-web-compiler-side">Section 16.4.1</a>) is
+              position-independent
+              (<code class="property">wasm_shared</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Catch points</dt>
+<dd class="listitem"><p class="para"><span id="dev-web-target-compiler-indexterm-3" class="indexterm"></span><span id="dev-web-target-compiler-indexterm-4" class="indexterm"></span>The emitter writes a <code class="code">setjmp</code> at every catch
+              point (a <code class="code">try</code>, a panic arm). WebAssembly has no
+              <code class="code">setjmp</code>; LLVM lowers one to wasm exception
+              handling when its option
+              <code class="literal"><span class="nb">-w</span>asm<span class="nb">-e</span>nable<span class="nb">-s</span>jlj</code> is given
+              (<code class="methodname">Parts<wbr>.enable_<wbr>wasm_sjlj</code>, once in a
+              process) and the target machine's exception model is Wasm.
+              LLVM's C API cannot say the model, so the compiler's one
+              C++ file says it:
+              <code class="function">scalyc_<wbr>target_<wbr>machine_<wbr>wasm_eh</code> in
+              <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>,
+              compiled by <code class="filename">tools/<wbr>wasmeh.sh</code> and on
+              every link of the three programs. The jump itself is
+              wasi-libc's <code class="literal">libsetjmp</code>, which the link
+              names.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The entry</dt>
+<dd class="listitem"><p class="para"><span id="dev-web-target-compiler-indexterm-5" class="indexterm"></span>WASI's start code calls <code class="function">__main_void</code>,
+              which the C library defines weakly to read the arguments
+              and call <code class="function">__main_argc_argv</code>, and a
+              WebAssembly call holds its callee's exact type. A program's
+              main takes and answers 64-bit integers, so
+              <code class="methodname">Emitter<wbr>.name_<wbr>wasm_<wbr>entry</code> renames it
+              <code class="literal">scaly.main</code> and writes an entry of the
+              type WASI expects that converts and calls it:
+              <code class="function">__main_void</code> for a main without
+              parameters, <code class="function">__main_argc_argv</code>
+              otherwise. It runs last, because everything before it
+              looks the entry up as <code class="literal">main</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Declarations without a type</dt>
+<dd class="listitem"><p class="para">A callee a module only calls is declared
+              <code class="literal">(...)</code>, a type every other target
+              ignores. WebAssembly passes the arguments of such a call
+              through a buffer, and the linker puts a trap where a call
+              and its callee differ.
+              <code class="methodname">Emitter<wbr>.type_<wbr>wasm_<wbr>declarations</code>
+              gives each such declaration the type of its first
+              call.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Exports</dt>
+<dd class="listitem"><p class="para">A routine that is <code class="code">extern</code> with a body is
+              one of the module's exports under its own name:
+              <code class="methodname">Emitter<wbr>.mark_<wbr>wasm_<wbr>export</code> gives it
+              the attribute <code class="literal">wasm<span class="nb">-e</span>xport<span class="nb">-n</span>ame</code>, which
+              has the linker export the symbol and keep it though
+              nothing in the module calls it. A native object needs no
+              word for that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Widths</dt>
+<dd class="listitem"><p class="para"><span id="dev-web-target-compiler-indexterm-6" class="indexterm"></span>A pointer is four bytes, read from the target's data
+              layout. Scaly's <code class="code">int</code> and <code class="code">size_t</code>
+              stay 64 bits wide; the C side's <code class="code">size_t</code> is 32
+              (<a class="xref" href="dev-web.htm#dev-web-must-signatures">Section 16.8.1</a>). A copy of a
+              record's bytes is LLVM's intrinsic on this target and not a call of
+              the C library's <code class="code">memcpy</code>, whose length is 32
+              bits wide there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The card</dt>
+<dd class="listitem"><p class="para">With <code class="option"><span class="nb">--g</span>pu</code> the kernel of a parallel
+              <code class="code">for</code> is carried in WGSL, and the program asks
+              the page it runs in for its card
+              (<a class="xref" href="dev-web.htm#dev-web-host-card">Section 16.3.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-web-target-tool" class="section">
+<h3 class="title"><span class="label">16.1.2. </span>What the Tool Does Differently</h3>
+<p class="para"><span id="dev-web-target-tool-indexterm-1" class="indexterm"></span><span id="dev-web-target-tool-indexterm-2" class="indexterm"></span>The tool
+        (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>)
+        chooses the C and assembly files of a package by their names: a
+        stem that ends in <code class="literal">_wasm</code> names the system, as
+        <code class="literal">_windows</code>, <code class="literal">_linux</code> and
+        <code class="literal">_darwin</code> do
+        (<code class="methodname">tool.native_name</code>), and of the files
+        that share a base name the most specific one whose tags match is
+        taken (<code class="methodname">tool.select_<wbr>native</code>). So
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code>
+        replaces <code class="literal">eio.c</code> for this target without a line
+        of configuration. A C file for it is compiled with
+        <code class="literal"><span class="nb">-m</span>llvm <span class="nb">-w</span>asm<span class="nb">-e</span>nable<span class="nb">-s</span>jlj</code>, so that a
+        <code class="code">setjmp</code> in C becomes what the compiler's own code
+        makes of one. The two profiles take different objects — the
+        threads profile's are compiled with atomics —, so
+        <code class="methodname">tool.triple_arch</code> answers
+        <code class="literal">wasm32</code> for the one and
+        <code class="literal">wasm32-<wbr>threads</code> for the other, and the
+        ready-made objects of the two lie apart.</p>
+<p class="para">The link
+        (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>) is
+        the C compiler's, as on every system, with what this target
+        needs behind it:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">-l</span>setjmp <span class="nb">-l</span>wasi-<wbr>emulated<span class="nb">-m</span>man</code></dt>
+<dd class="listitem"><p class="para">The jump of a catch point, and the
+              <code class="code">munmap</code> the run time calls, which WASI has only
+              as an emulation.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">--s</span>tack-<wbr>first</code>, <code class="literal">stack-<wbr>size=8388608</code></dt>
+<dd class="listitem"><p class="para">The stack in linear memory is 64 KB unless the link
+              says otherwise, and by default it lies above the data: a
+              buffer on it that runs past its end overwrites the data
+              below. Eight megabytes, as on the other targets, and ahead
+              of the data, so that an overflow traps.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">-m</span>exec-<wbr>model=reactor</code></dt>
+<dd class="listitem"><p class="para">For <code class="option"><span class="nb">--l</span>ibrary</code>: WASI's reactor has no
+              <code class="function">_start</code> and no main; the module exports
+              <code class="function">_initialize</code>, which its host calls once
+              before any other export.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">--i</span>mport-<wbr>memory</code>, <code class="literal"><span class="nb">--e</span>xport-<wbr>memory</code>, <code class="literal"><span class="nb">--m</span>ax<span class="nb">-m</span>emory=4294967296</code>, <code class="literal"><span class="nb">--w</span>rap=close</code></dt>
+<dd class="listitem"><p class="para">For the threads profile: the memory is the host's,
+              imported, and exported too, the one name a host reads it
+              by; and <code class="code">close</code> goes through the standard
+              package's own, which knows the pipes it keeps in that
+              memory.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-web-target-tool-indexterm-3" class="indexterm"></span>A library is built for <code class="literal">wasm32-<wbr>wasip1</code> alone.
+        <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --l</span>ibrary</b> without a target
+        answers that a native library is not built yet, and for the
+        threads profile that it is not built for it yet — that
+        profile's memory is its host's, and no host of a library has
+        one. A file with a statement at its top level, one with a main,
+        and one that exports nothing are refused, each with its reason;
+        the fixtures <code class="filename">tests/<wbr>wasm/<wbr>library/<wbr>refused_<wbr>main<wbr>.scaly</code>
+        and its two neighbours carry the words in a line
+        <code class="literal">; refused:</code>.</p>
+<p class="para">The smallest library is one line, a routine that is
+        <code class="code">extern</code> and has a body:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> add_seven(n: i32) <span class="k">returns</span> i32 <span class="k">extern</span> n + <span class="n">7</span></code></pre>
+<p class="para">Built with <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t w</span>asm32-<wbr>wasip<span class="nb">1
+        --l</span>ibrar<span class="nb">y l</span>ib.scal<span class="nb">y -o l</span>ib.wasm</b>, the module exports
+        its memory, <code class="function">_initialize</code> and
+        <code class="function">add_seven</code>. Under node, the standard
+        package's host for a library
+        (<a class="xref" href="dev-web.htm#dev-web-host-library">Section 16.3.3</a>) calls it:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { Library } <span class="k">from</span> <span class="s">'./packages/scaly/0.2.1/web/library.mjs'</span>;
+
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(<span class="s">'lib.wasm'</span>));
+<span class="k">const</span> lib = <span class="k">new</span> Library(module);
+<span class="k">const</span> answer = <span class="k">await</span> lib.call(<span class="s">'add_seven'</span>, <span class="n">35</span>);
+console.log(answer.value, answer.status);</code></pre>
+<pre class="screen">
+42 0</pre>
+</section>
+</section>
+<section id="dev-web-runtime" class="section">
+<h2 class="title"><span class="label">16.2. </span>The Run Time on WebAssembly</h2>
+<p class="para"><span id="dev-web-runtime-indexterm-1" class="indexterm"></span>Four C files of the standard package are this target's. The
+      first is the twin of <code class="literal">eio.c</code> and
+      <code class="literal">eio_windows.c</code>, the run time's questions to the
+      operating system:
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code>.
+      It has every function of <code class="literal">eio.c</code> that other files
+      call, so that whatever the standard package names links — all but
+      the routines of the vectors that live on a card, which this target
+      takes from a file of its own (below) —, and its answers are of
+      three kinds.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">The same as POSIX, through WASI</em>:
+          reading and writing (blocking; no call ever answers "not
+          now"), the clocks, sleeping, a file's facts, directories,
+          aligned allocation, whether a descriptor is a terminal.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The honest refusal</em>: the evented-I/O
+          queue, every socket, a thread, a child process, a library to
+          load answer <code class="literal"><span class="nb">-1</span></code> or nothing, which is what
+          their callers already handle where a call of an operating
+          system fails.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The fixed answer</em>: one CPU
+          (<code class="function">scaly_<wbr>eio_ncpu</code>), so that a
+          <code class="code">for</code> runs inline and no task pool starts a worker;
+          no stack limit to tell; no guard page; and the process id 1,
+          for a program that names one in a file name.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-web-runtime-indexterm-2" class="indexterm"></span>WASI hands a program no working directory: wasi-libc begins at
+      <code class="literal">/</code>. A host that means one says so in
+      <code class="envar">PWD</code>, and a constructor in this file changes to it
+      before main runs. Without <code class="envar">PWD</code> — a page that hands in
+      its files by absolute path — the root stays.</p>
+<p class="para"><span id="dev-web-runtime-indexterm-3" class="indexterm"></span><span id="dev-web-runtime-indexterm-4" class="indexterm"></span>Compiled for the threads profile — <b class="command">clang</b>
+      defines <code class="literal">__wasm_atomics__</code> there — the same file
+      answers five of the questions differently, in the section
+      <code class="literal">threads</code> at its end. The CPUs are the host's:
+      WASI has no question for them, so the host says them in
+      <code class="envar">SCALY_CPUS</code>; <code class="envar">SCALY_<wbr>WORKERS</code>, where it
+      is set, is asked first and its number taken; without either the
+      answer is one and every loop runs inline. A thread starts, as a
+      thread of wasi-libc. A pipe
+      is one in the program's own memory — WASI has none, and the task
+      pool's workers wait on one —, which is why <code class="code">close</code> is
+      wrapped. A TCP socket is the host's, through the import module
+      <code class="literal">scaly_net</code>. And the evented-I/O queue is one of
+      wakes and readiness that a thread's main context waits on.
+      Everything else is the one-thread profile's: a thread does no file
+      I/O.</p>
+<p class="para">The other three are short.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>wasm.c</code>
+      stands where the assembly of a context switch stands elsewhere: a
+      WebAssembly function cannot switch to another stack, so the two
+      routines (<code class="function">scaly_<wbr>make_<wbr>context</code>,
+      <code class="function">scaly_<wbr>jump_<wbr>context</code>) exist only so that the
+      package links, and reaching one says "no fibers on WebAssembly"
+      and ends the program with status 2.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code>
+      hands a kernel's run to the import module
+      <code class="literal">scaly_gpu</code>, and
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code>
+      the vectors that live on a card to <code class="literal">scaly_card</code>
+      (<a class="xref" href="dev-web.htm#dev-web-host-card">Section 16.3.6</a>). Both pass a request as the
+      address of a record in the program's memory whose fields lie at
+      fixed places, 32 or 64 bits wide, so that a host written in
+      JavaScript reads it without knowing C. Only a program that names
+      these routines imports the module: the program of four lines above,
+      built without <code class="option"><span class="nb">--g</span>pu</code> and with no such vector,
+      imports neither.</p>
+<p class="para">Elsewhere the target shows in single lines. The process clock
+      of <code class="literal">ctime.c</code> is the monotonic clock under
+      <code class="literal">__wasi__</code>, since WASI has none for a process. And
+      the header of a page of memory is 20 bytes where it is 40 on a
+      64-bit target, which is why nothing in the run time or in a test
+      may write such a size down as a number
+      (<a class="xref" href="dev-web.htm#dev-web-must-sizes">Section 16.8.2</a>).</p>
+</section>
+<section id="dev-web-host" class="section">
+<h2 class="title"><span class="label">16.3. </span>The Host a Page Gives a Program</h2>
+<p class="para"><span id="dev-web-host-indexterm-1" class="indexterm"></span><span id="dev-web-host-indexterm-2" class="indexterm"></span>A page has no files and no standard streams. What it offers in
+      their place is a directory of JavaScript modules in the standard
+      package,
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1<span class="nb">/w</span>eb/</code>, which need
+      nothing but each other and no build step: a page copies the ones
+      it needs beside itself. The same modules run under node, which is how the
+      suites reach them.</p>
+<section id="dev-web-host-wasi" class="section">
+<h3 class="title"><span class="label">16.3.1. </span><code class="literal">wasi.mjs</code>: Files in Memory, Streams as Callbacks</h3>
+<p class="para"><span id="dev-web-host-wasi-indexterm-1" class="indexterm"></span><span id="dev-web-host-wasi-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>wasi.mjs</code> is the WASI
+        preview 1 host. It exports two classes, an error and three
+        constants.</p>
+<p class="para"><code class="classname">MemoryFiles</code> is the file system:
+        absolute paths to contents, a directory being a path some file
+        lies under or one made explicitly. The page fills it before the
+        run (<code class="methodname">MemoryFiles<wbr>.write</code>) and reads it
+        after (<code class="methodname">MemoryFiles.read</code>), and three
+        lists say what the program did:
+        <code class="property">written</code>, <code class="property">made</code> and
+        <code class="property">removed</code>. Every call of WASI is synchronous,
+        so a file the program opens must be there before the run — or
+        the host is given three functions that are asked when a path is
+        not: <code class="property">fallback</code> answers a file's bytes, the
+        string <code class="literal">'dir'</code> or <code class="literal">null</code>,
+        <code class="property">fallback_list</code> the names in a directory,
+        <code class="property">fallback_kind</code> what an entry is without its
+        content.</p>
+<p class="para"><code class="classname">Wasi</code> takes the arguments, the
+        environment, the working directory (handed in as
+        <code class="envar">PWD</code>), the files, standard input as bytes or as a
+        function asked when the program first reads, and functions for
+        standard output and error, called with each chunk as it is
+        written; without them the output is kept. Descriptors 0 to 2 are
+        the streams and 3 is the one preopened directory, the root.
+        <code class="methodname">Wasi.imports</code> answers the import object,
+        <code class="methodname">Wasi.start</code> runs
+        <code class="function">_start</code> and answers the exit code — the
+        program's <code class="literal">proc_exit</code> arrives as a thrown
+        <code class="classname">WasiExit</code> —, and
+        <code class="methodname">Wasi.initialize</code> runs a library's
+        <code class="function">_initialize</code>. One instance runs once: a
+        page compiles the module once and instantiates it for every
+        run.</p>
+<p class="para">Four more options are the hosts of what WASI does not have,
+        each an object of another module here: <code class="property">gpu</code>
+        (a <code class="classname">GpuHost</code>), <code class="property">card</code> (a
+        <code class="classname">CardHost</code>), <code class="property">threads</code>
+        (a <code class="classname">ThreadHost</code>) and
+        <code class="property">net</code> (a <code class="classname">Net</code>). Without
+        a host of the card, of its vectors or of the network, the import
+        module of that name is answered by a constant that refuses:
+        <code class="constant">NO_CARD</code> keeps every loop on the processor,
+        <code class="constant">NO_CARD_HOST</code> keeps every vector in the
+        program's memory, <code class="constant">NO_NET</code> refuses every
+        socket. Without a <code class="classname">ThreadHost</code> the import
+        object has neither a memory nor the start of a thread, which only
+        a module built for threads asks for.</p>
+</section>
+<section id="dev-web-host-run" class="section">
+<h3 class="title"><span class="label">16.3.2. </span><code class="literal">run.mjs</code>: The Same Host on a Command Line</h3>
+<p class="para"><span id="dev-web-host-run-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>run.mjs</code> runs a
+        module under node through <code class="classname">Wasi</code>, as a page
+        would: <b class="command">nod<span class="nb">e r</span>un.mj<span class="nb">s p</span>rogram.wasm</b> and the
+        program's arguments, with <code class="option"><span class="nb">--a</span>rgv0</code> and a name
+        before the module where a wrapper wants its own name in the
+        program's messages. The one difference from a page is where the
+        files come from: a file the program opens is read from the disk
+        when it is first named, a directory it lists is listed from the
+        disk — the three fallbacks —, and every directory it made, file
+        it wrote and file it removed goes back to the disk at the end.
+        Only a regular file is read. A module that imports a memory is
+        one for threads, and then the process's main thread becomes the
+        coordinator and the program runs in a worker of this same
+        file.</p>
+</section>
+<section id="dev-web-host-library" class="section">
+<h3 class="title"><span class="label">16.3.3. </span><code class="literal">library.mjs</code>: A Module That Stays</h3>
+<p class="para"><span id="dev-web-host-library-indexterm-1" class="indexterm"></span>Where <code class="classname">Wasi</code> runs an instance once,
+        <code class="classname">Library</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>library.mjs</code> keeps
+        one: the constructors run once, every
+        <code class="methodname">Library.call</code> after that is a call of
+        an export, and what the library holds in its globals it still
+        holds at the next call. A call answers the routine's value, a
+        status and what was written to the two streams during it.
+        Numbers cross as WebAssembly's — an <code class="code">i64</code> is a
+        <code class="code">BigInt</code> —, text and bytes as an address and a
+        length. The host's bytes go into memory the host holds in the
+        module for the one call that follows
+        (<code class="methodname">Library.put</code>,
+        <code class="methodname">Library<wbr>.reserve</code>: pages the library's
+        own allocator never hands out); the library's stay the
+        library's, and the host reads them
+        (<code class="methodname">Library<wbr>.bytes</code>,
+        <code class="methodname">Library.text</code>) before it calls
+        again.</p>
+<p class="para">An instance ends on purpose in two cases. A call that ends
+        the program — an exit, a trap, a panic — leaves the instance
+        where it stopped, its stack not unwound: it is dropped, the
+        status is the exit code or a string that begins with
+        <code class="literal">trap:</code>, and the next call gets a new instance
+        whose globals are as the source writes them. And a memory grows
+        and never shrinks: with <code class="property">recycle_<wbr>above</code> an
+        instance whose memory has grown past that many bytes is dropped
+        after its call.</p>
+</section>
+<section id="dev-web-host-threads" class="section">
+<h3 class="title"><span class="label">16.3.4. </span><code class="literal">threads.mjs</code> and <code class="literal">thread.mjs</code>: Threads on Workers</h3>
+<p class="para"><span id="dev-web-host-threads-indexterm-1" class="indexterm"></span><span id="dev-web-host-threads-indexterm-2" class="indexterm"></span><span id="dev-web-host-threads-indexterm-3" class="indexterm"></span>Three kinds of place take part in a program with threads, and
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>threads.mjs</code> names
+        them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The coordinator</dt>
+<dd class="listitem"><p class="para">The page, or node's main thread. It makes every
+              worker, and does nothing that blocks.
+              <code class="classname">Threads</code> is its part:
+              <code class="methodname">Threads<wbr>.handle</code> takes a message of
+              the program's worker or of a thread and answers whether it
+              was one of the threads', <code class="methodname">Threads.end</code>
+              ends the worker of every thread.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The program</dt>
+<dd class="listitem"><p class="para">A worker the coordinator made: the program's main
+              thread, with the files and the standard streams. Its
+              <code class="classname">Wasi</code> takes a
+              <code class="classname">ThreadHost</code>, which gives an instance
+              its two imports: the memory, and
+              <code class="literal">thread-<wbr>spawn</code>, which numbers the thread
+              and posts a message <code class="literal">scaly-<wbr>thread</code> to the
+              coordinator.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A thread</dt>
+<dd class="listitem"><p class="para">A worker the coordinator made from
+              <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>thread.mjs</code>:
+              it makes an instance of the module over the program's
+              memory, enters it at
+              <code class="function">wasi_thread_<wbr>start</code>, and then waits for
+              the next thread the coordinator gives it. Its WASI is
+              <code class="classname">Wasi</code> without files.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-web-host-threads-indexterm-4" class="indexterm"></span>The memory is made from what the module asks for.
+        <code class="function">memoryImport</code> reads the limits out of the
+        module's bytes, since the JavaScript API does not tell them;
+        <code class="function">threadMemory</code> makes the memory, and
+        <code class="function">runMemory</code> makes it for a page that runs a
+        program again and again
+        (<a class="xref" href="dev-web.htm#dev-web-must-memory">Section 16.8.7</a>). A shared memory cannot
+        move when it grows, so a browser sets its whole maximum aside
+        when it is made; the module asks for four gigabytes, and
+        <code class="constant">PAGE_MEMORY</code>, a gigabyte in pages of 64 KiB,
+        is what a page asks at most. Where even that is refused, half
+        is asked, and so on down to what the module needs to
+        start.</p>
+</section>
+<section id="dev-web-host-net" class="section">
+<h3 class="title"><span class="label">16.3.5. </span><code class="literal">net.mjs</code>: A Network Between Workers</h3>
+<p class="para"><span id="dev-web-host-net-indexterm-1" class="indexterm"></span>A cluster in a page is nodes that are workers.
+        <code class="classname">Net</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>net.mjs</code> is the
+        network between them: listening ports and connections, each
+        connection two rings of bytes, one each way, all in one
+        <code class="code">SharedArrayBuffer</code> that every node and every thread
+        of every node is handed. There is one port space for all nodes,
+        and a group that stands for multicast: a datagram sent to a port
+        comes to every descriptor that joined on that port. The
+        cluster's own code — its handshake, frames and heartbeats — runs
+        over it unchanged. A call that would wait waits on one word of
+        the buffer that changes with every change of the network, so it
+        is made in a worker only. <code class="methodname">Net.kill</code>
+        closes a node's ends as a kernel closes a killed process's
+        sockets, and its peers read the end.</p>
+</section>
+<section id="dev-web-host-card" class="section">
+<h3 class="title"><span class="label">16.3.6. </span>The Card: Two Hosts, Each with a Worker of Its Own</h3>
+<p class="para"><span id="dev-web-host-card-indexterm-1" class="indexterm"></span><span id="dev-web-host-card-indexterm-2" class="indexterm"></span><span id="dev-web-host-card-indexterm-3" class="indexterm"></span>A program calls its host and waits for the answer — it is in the
+        middle of a loop. WebGPU answers through promises, which resolve
+        only on a thread that goes back to its event loop. So the card
+        has a thread of its own, and the program's side posts a run
+        there and sleeps on a shared word until the results are behind
+        it. That shape is built twice.</p>
+<p class="para">For a loop the compiler made into a kernel
+        (<code class="option"><span class="nb">--g</span>pu</code>):
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu.mjs</code> runs one
+        kernel through the page's WebGPU (<code class="classname">Card</code>),
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>worker.mjs</code> is
+        the worker that owns the card, and
+        <code class="classname">GpuHost</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>host.mjs</code> is the
+        program's side. It also decides, as the native host does, by
+        its <code class="property">mode</code>: <code class="literal">'on'</code> tries the
+        card at every loop's head, <code class="literal">'off'</code> keeps every
+        loop on the processor, <code class="literal">'auto'</code>, the default,
+        lets the card take a loop where it pays, by what was measured at
+        that loop before.</p>
+<p class="para">For vectors that live on the card (the standard package's
+        <code class="literal">CardVector</code>):
+        <code class="classname">CardHost</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>card-<wbr>host.mjs</code>
+        lists what the program asks — a vector made, bytes written, a
+        vector filled from a file, a kernel's run — and waits for
+        nothing until the program reads a vector. Then the whole list
+        goes to
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>card-<wbr>worker.mjs</code> in
+        one message, and its runs are recorded into one command buffer,
+        handed to the card earlier only where a write or a load stands
+        between two runs.</p>
+<p class="para">Both <code class="methodname">GpuHost.open</code> and
+        <code class="methodname">CardHost.open</code> answer
+        <code class="literal">null</code> where this cannot work — outside a
+        worker, without <code class="code">SharedArrayBuffer</code>, or where the
+        browser gives the page no card — and say why in a property
+        <code class="property">why</code>. Without a card every loop stays on
+        the processor and every vector in the program's memory.</p>
+</section>
+</section>
+<section id="dev-web-compiler" class="section">
+<h2 class="title"><span class="label">16.4. </span>The Compiler Built for WebAssembly</h2>
+<p class="para"><span id="dev-web-compiler-indexterm-1" class="indexterm"></span><span id="dev-web-compiler-indexterm-2" class="indexterm"></span>The compiler in a page is the tool itself,
+      <b class="command">scaly</b>, built with
+      <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t w</span>asm32-<wbr>wasip1</b> from the
+      sources every other build uses. Natively the compiler links an
+      installed libLLVM, starts a C compiler for every link, and runs a
+      program or an entry of the REPL through LLVM's JIT. A page has
+      none of the three. <code class="filename">tools<span class="nb">/w</span>asm/</code> builds a
+      libLLVM for the target and puts a linker into the compiler
+      itself; what stands in for the JIT is the next section.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>wasm/<wbr>build-<wbr>llvm.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-web-compiler-indexterm-3" class="indexterm"></span>Builds libLLVM with the WebAssembly backend alone and lld's
+            wasm linker as static libraries for
+            <code class="literal">wasm32-<wbr>wasip1</code>, once, into a directory
+            outside the tree (the script's argument; the other scripts
+            find it by <code class="envar">SCALY_<wbr>WASM_LLVM</code>). It fetches the
+            sources of the LLVM version the compiler binds, applies a
+            patch for building LLVM for WASI and one fix of its own,
+            builds a native <b class="command">llvm<span class="nb">-t</span>blgen</b> and then the
+            libraries, without threads. It needs a wasi-sdk
+            (<code class="envar">WASI_SDK</code>), <b class="command">cmake</b>,
+            <b class="command">curl</b> and <b class="command">git</b>: it
+            downloads the sources and the patch.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>wasm<span class="nb">/c</span>c.sh</code></dt>
+<dd class="listitem"><p class="para">The wasi-sdk's <b class="command">clang</b> as the C
+            compiler of that one build. Compiling, it only adds the
+            sysroot. Linking, it adds what the compiler links besides
+            its own code — the libraries above, the C++ bridge compiled
+            for wasm, the C++ library without exceptions —, a stack of
+            64 MB, as the planner wants natively, and the exports an
+            entry of the REPL needs
+            (<a class="xref" href="dev-web.htm#dev-web-must-exports">Section 16.8.12</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>wasm/<wbr>repl.sh</code></dt>
+<dd class="listitem"><p class="para">With <code class="literal">build</code> as its argument it compiles
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>
+            for wasm32 and builds the tool, with a tool of a native
+            build and <code class="filename">tools/<wbr>wasm<span class="nb">/c</span>c.sh</code> as its C
+            compiler, into <code class="filename made">scaly.wasm</code>
+            beside the libraries. Then, and without the argument, it
+            runs that module's REPL under node.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>wasm/<wbr>repl-<wbr>node.mjs</code></dt>
+<dd class="listitem"><p class="para">The command line's host for that module:
+            <code class="classname">Wasi</code> and the side-module loader of
+            the page. It differs from the page's worker in that a file
+            is read from the disk when it is first named and standard
+            input is the process's; nothing the program writes goes back
+            to the disk. With <code class="envar">SCALY_<wbr>WASM_<wbr>TRACE</code> naming a
+            file, it lists there every path read from the disk — what a
+            page has to carry.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>wasm/<wbr>precache.mjs</code></dt>
+<dd class="listitem"><p class="para">Makes what the compiler in a page needs to
+            <em class="emphasis">build</em> a program and not only to run
+            one (<a class="xref" href="dev-web.htm#dev-web-must-cache">Section 16.8.13</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Beside these stands
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>stubs_<wbr>wasm.c</code>,
+      taken by its name for this target as the run time's files are:
+      what the compiler calls that a build for WASI has not. The
+      initializers of the backends other than WebAssembly are empty
+      functions, dynamic loading answers that there is none, and
+      <code class="code">system</code> answers <code class="literal"><span class="nb">-1</span></code>.</p>
+<section id="dev-web-compiler-side" class="section">
+<h3 class="title"><span class="label">16.4.1. </span>No JIT: An Entry Is a Side Module</h3>
+<p class="para"><span id="dev-web-compiler-side-indexterm-1" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-2" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-3" class="indexterm"></span>Natively <b class="command">scal<span class="nb">y r</span>un</b> and every entry of the
+        REPL go through LLVM's JIT. A WebAssembly module cannot make
+        code and jump into it, so the compiler built for this target has
+        none. The Scaly sources are the same for both and ask by a
+        call: <code class="function">scalyc_<wbr>has_jit</code> answers 0 there. Where it
+        does, <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>,
+        for <b class="command">scal<span class="nb">y r</span>un</b>, and
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>repl<wbr>.scaly</code>, for
+        an entry, call <code class="methodname">Emitter<wbr>.wasm_run</code> in
+        place of the JIT's run. That writes the program as a position-independent
+        object, makes every definition but the entry hidden
+        (<code class="methodname">Emitter<wbr>.hide_<wbr>side_<wbr>definitions</code>), and
+        links it in this process with lld's wasm linker
+        (<code class="function">scalyc_<wbr>wasm_link</code>) as a shared module with
+        nothing: what the module does not define it imports. Then it
+        hands the written module to the host
+        (<code class="function">scalyc_<wbr>wasm_run</code>, the import
+        <code class="literal">scaly.run</code>).</p>
+<p class="para">The host's part is <code class="classname">SideModules</code> in
+        <code class="filename">web<span class="nb">/r</span>epl/<wbr>side.mjs</code>, the same for the page's
+        worker and for <code class="filename">tools/<wbr>wasm/<wbr>repl-<wbr>node.mjs</code>. It
+        reads what the module needs from its
+        <code class="literal">dylink.0</code> section, takes a block of the
+        compiler's heap for its data — never freed, since a value of the
+        session may point into it —, grows the compiler's table for its
+        functions, resolves its imports against the compiler's exports,
+        and calls its entry. So there is one memory and one allocator,
+        as under the JIT: what an entry binds reaches the session. Two
+        things follow. A program that uses a package other than the
+        standard one is refused in a page, because the objects of other
+        packages are not position-independent. And the module of an
+        entry is compiled synchronously, as the import it answers is a
+        synchronous call, which a browser allows in a worker
+        only.</p>
+<p class="para"><b class="command">scal<span class="nb">y b</span>uild</b> in a page starts no process
+        either. For a wasm target,
+        <code class="methodname">cli.wasm_link</code> hands lld the line the
+        wasi-sdk's <b class="command">clang</b> would, and takes the start
+        code, the C library and the compiler's builtins from
+        <code class="filename made">wasi/<var class="replaceable">target</var>/</code>
+        under <code class="envar">SCALY_HOME</code>, where the page puts them.</p>
+</section>
+</section>
+<section id="dev-web-playground" class="section">
+<h2 class="title"><span class="label">16.5. </span>The Playground and the Tour</h2>
+<p class="para"><span id="dev-web-playground-indexterm-1" class="indexterm"></span><span id="dev-web-playground-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/r</span>epl/</code> holds three pages and the
+      modules they share. <code class="filename">web<span class="nb">/r</span>epl/<wbr>index.html</code> is the
+      REPL: a terminal in a page.
+      <code class="filename">web<span class="nb">/r</span>epl/<wbr>playground.html</code> is the playground:
+      steps of prose, each with a program in an editor, a button that
+      runs it, and what it printed or drew. And
+      <code class="filename">web<span class="nb">/r</span>epl/<wbr>tour.html</code> is a few lines that lead
+      to the playground: the tour grew into its first chapter, and the
+      address stays because the book links to it.</p>
+<section id="dev-web-playground-modules" class="section">
+<h3 class="title"><span class="label">16.5.1. </span>The Modules of the Page</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>load.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="function">loadCompiler</code> fetches the standard
+              package's files and the compiler's module, compiles the
+              module once, and answers both; every worker instantiates
+              that module. A page whose programs read no input passes
+              <code class="literal">isolated: false</code>: the Run buttons of the
+              reference's pages do, through
+              <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>worker.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-web-playground-modules-indexterm-1" class="indexterm"></span>The worker the compiler runs in, off the page's thread
+              for two reasons: it reads its standard input as it comes
+              and must wait for the next line, and an entry's module is
+              compiled synchronously. The page hands over the module,
+              the files (the standard package under
+              <code class="literal"><span class="nb">/s</span>caly</code>, which is
+              <code class="envar">SCALY_HOME</code> there; the program under
+              <code class="literal"><span class="nb">/w</span>ork</code>), the arguments — none for the
+              REPL, <code class="literal">scaly run main.scaly</code> for a step —
+              and a <code class="code">SharedArrayBuffer</code> through
+              which what is typed arrives: a state word (0 nothing there, 1
+              bytes there, 2 the end of the input), a count, the bytes.
+              The REPL's page feeds it a line at a time; the playground
+              answers a program that asks for input with the end of the
+              input; a page that hands over no buffer gives an empty
+              input.
+              Back come messages: <code class="literal">out</code> and
+              <code class="literal">err</code> with bytes as they are written,
+              <code class="literal">wants</code> when the program waits for input,
+              <code class="literal">began</code> when a compiled program starts to
+              run, <code class="literal">exit</code> with the status,
+              <code class="literal">crash</code> with a trap's text. With
+              <code class="literal">exit</code> come the pictures and drawings the
+              program wrote under <code class="literal"><span class="nb">/w</span>ork</code> — a file whose
+              name ends in
+              <code class="literal">.<var class="replaceable">width</var>x<var class="replaceable">height</var>.rgba</code>,
+              every SVG file — and the files the page asked to
+              collect.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>side.mjs</code></dt>
+<dd class="listitem"><p class="para">The loader of side modules
+              (<a class="xref" href="dev-web.htm#dev-web-compiler-side">Section 16.4.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>runner.mjs</code></dt>
+<dd class="listitem"><p class="para">The worker of a program the page
+              <em class="emphasis">built</em>. A step for the cores and the
+              card cannot run inside the compiler's memory, which has
+              one core. The page has
+              <code class="filename">web<span class="nb">/r</span>epl/<wbr>worker.mjs</code> run
+              <code class="literal">scaly build <span class="nb">--t</span>arget wasm32-<wbr>wasip1-<wbr>threads
+              <span class="nb">--g</span>pu</code> and collect the module, hands it to this
+              worker, and is itself the coordinator of the program's
+              threads. The card is opened once and kept, so that a
+              kernel is compiled once.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>notes.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-web-playground-modules-indexterm-2" class="indexterm"></span>The values beside the code.
+              <code class="function">instrument</code> writes a call after each
+              binding and each assignment of the program — its
+              statements at the top level and the loops and blocks among
+              them, never the inside of a definition — and
+              appends the procedures it calls, one per type that has a
+              text; they print a line the page takes out of the output
+              (<code class="classname">Notes</code>) and shows beside the line
+              it names. A value of another type has no overload: the
+              compiler refuses that call,
+              <code class="function">failedNotes</code> reads which lines, and
+              the page compiles again without exactly those notes.
+              <code class="function">relines</code> puts the original line
+              numbers back into the compiler's messages.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-web-playground-build" class="section">
+<h3 class="title"><span class="label">16.5.2. </span>Building and Serving It</h3>
+<p class="para"><span id="dev-web-playground-build-indexterm-1" class="indexterm"></span><code class="filename">web<span class="nb">/r</span>epl/<wbr>build.sh</code> lays the page out, into
+        its own directory or the one named. It refuses with status 3
+        without the compiler's module
+        (<code class="filename">tools/<wbr>wasm/<wbr>repl.sh</code> builds it), without a
+        node that starts, and without an engine for the steps. What it
+        writes beside the pages and their modules:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">scaly.wasm</code></dt>
+<dd class="listitem"><p class="para">The compiler, without its names and the C library's
+              debugging sections (the wasi-sdk's
+              <b class="command">llvm<span class="nb">-s</span>trip</b>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The hosts</dt>
+<dd class="listitem"><p class="para"><code class="filename made">wasi.mjs</code>, the three
+              modules of the card and the two of the threads, copied
+              from the standard package.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">stdlib.json</code></dt>
+<dd class="listitem"><p class="para">Every file of the standard package, path under
+              <code class="literal"><span class="nb">/s</span>caly</code> to base64
+              (<code class="filename">web<span class="nb">/r</span>epl/<wbr>stdlib.mjs</code>). Every file and
+              not only the sources: the compiler keys a package by all
+              of them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">playground.json</code></dt>
+<dd class="listitem"><p class="para">What a build in the page needs
+              (<code class="filename">tools/<wbr>wasm/<wbr>precache.mjs</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The steps</dt>
+<dd class="listitem"><p class="para"><code class="filename made">tour<span class="nb">-s</span>teps.htm</code>,
+              <code class="filename made">playground-<wbr>steps.htm</code> and
+              <code class="filename made">playground-<wbr>steps<wbr>.de.htm</code>,
+              set from the books (below).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">lizard.svg</code></dt>
+<dd class="listitem"><p class="para">Scaly's lizard,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>scaly-<wbr>lizard.svg</code>, which
+              the playground shows.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">web<span class="nb">/r</span>epl/<wbr>compress.mjs</code> writes the
+        compiler and the two JSON files beside themselves as brotli and
+        gzip, and <code class="filename">web<span class="nb">/r</span>epl/<wbr>serve.mjs</code> serves a
+        directory on localhost — by default its own, on port 8765 —
+        with the two headers of cross-origin isolation, a compressed
+        twin where the browser takes that encoding, and the portal's
+        fonts out of <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/</code>. With the
+        compiler's module where <code class="envar">SCALY_<wbr>WASM_LLVM</code> says and
+        an engine named in <code class="envar">DAZZLE</code>, from the root of the
+        tree:</p>
+<pre class="programlisting">
+<code class="language-sh">web/repl/build.sh play
+node web/repl/serve.mjs play <span class="n">8791</span></code></pre>
+<pre class="screen">
+http://localhost:8791/</pre>
+<p class="para">The first line ends by saying the sizes of what it made,
+        the compiler's as it is and as brotli; the second prints its
+        address and serves until it is stopped; <code class="literal">playground.html</code> under that address
+        is the playground.</p>
+</section>
+<section id="dev-web-playground-steps" class="section">
+<h3 class="title"><span class="label">16.5.3. </span>The Steps Are Set from the Books</h3>
+<p class="para"><span id="dev-web-playground-steps-indexterm-1" class="indexterm"></span><span id="dev-web-playground-steps-indexterm-2" class="indexterm"></span><span id="dev-web-playground-steps-indexterm-3" class="indexterm"></span>The playground has no text of its own in JavaScript. Its steps
+        are DocBook, set to a file of HTML by the DSSSL engine with a
+        short stylesheet, and the page reads that
+        file with the browser's own parser
+        (<code class="code">section.step</code>, a <code class="code">pre</code> of class
+        <code class="literal">program</code>).</p>
+<p class="para">The first chapter is the tutorial's "A Tour of Scaly"
+        (<a class="xref" href="tutorial.htm#tut-tour">Section 2.4, “A Tour of Scaly” in <cite>User's Guide</cite></a>), taken as it is:
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>tour.dsl</code> is applied to the
+        set's document, <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, finds
+        the section by its ID and writes one step per program of it — its title,
+        the prose since the program before, the program. A listing
+        marked <code class="literal">role="fragment"</code> is prose; a paragraph
+        marked <code class="literal">role="spec<span class="nb">-o</span>nly"</code>, the pointer to this
+        very page, is left out; a subsection without a program is one
+        step of prose alone.</p>
+<p class="para">The chapters after it are the playground's own:
+        <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground.xml</code> with its chapters
+        under <code class="filename">docs<span class="nb">/p</span>layground/</code>, a document of its
+        own in the document type of the books, set by
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>playground.dsl</code>. It marks
+        each step with its chapter's title and ID, and knows more
+        roles. A program marked <code class="literal">role="gpu"</code> is one for
+        the cores and the card, here and in the tour's stylesheet; here
+        <code class="literal">gpu<span class="nb">-r</span>ace</code> adds a race over the cores and the
+        card, <code class="literal">gpu<span class="nb">-s</span>izes</code> a comparison over the sizes
+        the program prints. A step may set a
+        task: a paragraph marked <code class="literal">task</code>, paragraphs
+        marked <code class="literal">hint</code>, a <code class="tag">screen</code> marked
+        <code class="literal">expect</code> with what the program must print, and
+        a listing marked <code class="literal">solution</code>, which is no step
+        of its own. German is a second document,
+        <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground<wbr>.de.xml</code> with
+        <code class="filename">docs<span class="nb">/p</span>layground<span class="nb">/d</span>e/</code>, which has the tour
+        translated as its first chapter; the page loads the two English
+        files or the one German file by the reader's language.</p>
+<p class="para">The steps of the tour reach the site by two ways:
+        <code class="filename">web<span class="nb">/r</span>epl/<wbr>build.sh</code> sets all three files, and
+        <code class="filename">docs<span class="nb">/d</span>eploy.sh</code>, which publishes the books,
+        sets the tour's steps again and sends them where they differ
+        from what is published — a change to the tutorial reaches the
+        tour with the books it belongs to
+        (<a class="xref" href="dev-portal.htm">Chapter 18</a>). Because the tour is found in the
+        set's document, the whole set must be read without an error for
+        it: an error anywhere in the three books stops
+        <code class="filename">web<span class="nb">/r</span>epl/<wbr>build.sh</code>, and
+        <code class="filename">docs<span class="nb">/d</span>eploy.sh</code> then says that it leaves the
+        published tour as it was.</p>
+</section>
+</section>
+<section id="dev-web-pages" class="section">
+<h2 class="title"><span class="label">16.6. </span>The Other Pages</h2>
+<p class="para"><span id="dev-web-pages-indexterm-1" class="indexterm"></span>Five more directories under <code class="filename">web/</code> are
+      pages of the site. Four are one Scaly program each, built for
+      <code class="literal">wasm32-<wbr>wasip1-<wbr>threads</code> by a script
+      <code class="literal">build.sh</code> of the same shape: the
+      compiler as its second argument, the wasi-sdk's
+      <b class="command">clang</b> named as above, the module and the page
+      into a directory <code class="filename made">site/</code> that is
+      not in the repository, the hosts copied beside them; status 3
+      without a wasi-sdk. Each is served with
+      <code class="filename">web<span class="nb">/r</span>epl/<wbr>serve.mjs</code>, since its threads share
+      memory.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/f</span>ractals/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-web-pages-indexterm-2" class="indexterm"></span>One program,
+            <code class="filename">web<span class="nb">/f</span>ractals/<wbr>fractals<wbr>.scaly</code>, built with
+            <code class="option"><span class="nb">--g</span>pu</code>, which the page runs on one core, on
+            all of them and on the card: what changes is not the program
+            but what its host gives it. The work is one
+            <code class="code">for</code> over the points of a picture. Its worker,
+            <code class="filename">web<span class="nb">/f</span>ractals/<wbr>runner.mjs</code>, runs the module
+            once per message over a memory the page keeps, and the page
+            may hold the card's worker itself, so that breaking a run
+            off — ending the program's worker — leaves the compiled
+            kernels. The page has an editor too, which builds the
+            program with the playground's compiler.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/f</span>ield/</code></dt>
+<dd class="listitem"><p class="para">A small network learns to tell two kinds of points in a
+            plane apart, for the book on machine learning.
+            <code class="filename">web<span class="nb">/f</span>ield/<wbr>field<wbr>.scaly</code> keeps everything
+            the page shows in one vector of numbers, the board, and says
+            where it lies; the page reads the board straight out of the
+            program's shared memory and writes its settings into the
+            board's head, where the program finds them on its next
+            round. Nothing is copied between the two, and the program
+            runs until the page ends it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/m</span>odel/</code></dt>
+<dd class="listitem"><p class="para">The same construction for the first models of that
+            book: <code class="filename">web<span class="nb">/m</span>odel/<wbr>model<wbr>.scaly</code> colours the
+            plane by a function whose parameters the page moves, or lets
+            the program find by gradient descent.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/c</span>luster/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-web-pages-indexterm-3" class="indexterm"></span>A render farm in one page.
+            <code class="filename">web<span class="nb">/c</span>luster/<wbr>render<wbr>.scaly</code> is a path
+            tracer whose passes are a plain <code class="code">for</code>, built with
+            <code class="option"><span class="nb">--c</span>luster</code>. The page starts it once as the
+            program and several times as a helper, each in a worker of
+            <code class="filename">web<span class="nb">/c</span>luster/<wbr>node.mjs</code> with a memory and
+            threads of its own, all on one <code class="classname">Net</code>.
+            Every ray's colour is rounded before it is added, so the
+            picture is the same bit for bit wherever a point was
+            rendered and whatever helper was lost on the way; ending a
+            node's worker is switching a machine off.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/m</span>atmul/</code></dt>
+<dd class="listitem"><p class="para">The matrix product as an animation, for the same book:
+            one file, <code class="filename">web<span class="nb">/m</span>atmul/<wbr>index.html</code>, with
+            no program and nothing to build.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-web-deploy" class="section">
+<h2 class="title"><span class="label">16.7. </span>How the Pages Are Published</h2>
+<p class="para"><span id="dev-web-deploy-indexterm-1" class="indexterm"></span>Everything of this chapter is published under one path of the
+      site, <code class="literal"><span class="nb">/p</span>lay/</code>, and by scripts of its own:
+      <code class="filename">docs<span class="nb">/d</span>eploy.sh</code>, which sends the rest of the
+      site, leaves that path out of its sync. What lies under the path is
+      sent cross-origin isolated, by a rule of the site's distribution
+      that the scripts name in a comment and do not make. Every script here copies files with the command-line
+      client of the site's storage, each with its content type and
+      <code class="literal">no<span class="nb">-c</span>ache</code>, and then asks the distribution to
+      forget its copies of the path. None builds what it
+      sends, with two exceptions below; one that sends what a build
+      left refuses with status 3 where that is not there.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>deploy.sh</code></dt>
+<dd class="listitem"><p class="para">The REPL, the playground and the tour, from what
+            <code class="filename">web<span class="nb">/r</span>epl/<wbr>build.sh</code> left in its own
+            directory. The compiler and the two JSON files go up as
+            their brotli twins under their plain names, with the
+            encoding said in a header.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/f</span>ractals/<wbr>deploy.sh</code>, <code class="filename">web<span class="nb">/f</span>ield/<wbr>deploy.sh</code>, <code class="filename">web<span class="nb">/m</span>odel/<wbr>deploy.sh</code>, <code class="filename">web<span class="nb">/c</span>luster/<wbr>deploy.sh</code>, <code class="filename">web<span class="nb">/m</span>atmul/<wbr>deploy.sh</code></dt>
+<dd class="listitem"><p class="para">Each page from its <code class="filename made">site/</code>,
+            <code class="filename">web<span class="nb">/m</span>atmul/</code> its one file. The
+            showcase's editor builds with the playground's compiler, so
+            <code class="filename">web<span class="nb">/r</span>epl/<wbr>deploy.sh</code> goes first, built
+            from the same tree.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>deploy-<wbr>dazy.sh</code></dt>
+<dd class="listitem"><p class="para">The pages on which the editor dazy is tried in a
+            browser. It builds: it exports the commit at the head of a
+            dazy checkout beside this tree (<code class="envar">DAZY_REPO</code>),
+            not its working tree, links the package the editor takes
+            from a dazzle checkout (<code class="envar">DAZZLE_REPO</code>) into the
+            export, and runs that repository's own script there with an
+            installed Scaly. Then it lays three things over the start
+            page — the portal's fonts and colours, a line that leads to
+            the portal, and the commit and day, which an export cannot
+            say of itself —, each at a place that must be in the page
+            exactly once, or the script stops. Modules and libraries go
+            up compressed under their plain names.
+            <code class="option"><span class="nb">--b</span>uild</code> with a directory builds into it
+            and uploads nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/r</span>epl/<wbr>deploy-<wbr>dazzle.sh</code></dt>
+<dd class="listitem"><p class="para">The plain page on which a stylesheet and a document of
+            one's own are set by the engine dazzle. The page is the one
+            at the head of the dazzle checkout; the engine is taken from
+            a directory named in <code class="envar">DAZZLE_WEB</code>, else built
+            from that checkout with an installed compiler. The page is
+            dressed in the same way, and <code class="option"><span class="nb">--b</span>uild</code> does
+            the same.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The two that build do so with an <em class="emphasis">installed</em>
+      Scaly and not with this tree's compiler, which is as old as its
+      last build.</p>
+</section>
+<section id="dev-web-must" class="section">
+<h2 class="title"><span class="label">16.8. </span>What Must Hold</h2>
+<section id="dev-web-must-signatures" class="section">
+<h3 class="title"><span class="label">16.8.1. </span>A Call Has Its Callee's Exact Type</h3>
+<p class="para"><span id="dev-web-must-signatures-indexterm-1" class="indexterm"></span>On every other target a call and its callee may disagree in
+        ways a register hides: a 32-bit result read as 64, a pointer
+        taken for an integer. WebAssembly checks the type of every call,
+        the linker puts a trap where a direct call differs from its
+        callee, and a call through a table traps at run time. A pointer
+        and a 64-bit integer are one register on a 64-bit target and
+        two types here: <code class="function">task_guarded_body</code> in the
+        standard package's fibers exists only because a catch point's
+        body answers an integer and a task of the pool an address. So a
+        declaration of a C function says the C side's widths exactly: a
+        C <code class="code">size_t</code> is <code class="code">c_size</code>, 32 bits wide here
+        and 64 elsewhere, a C <code class="code">int</code> — a descriptor, a
+        mode — is <code class="code">i32</code>, and between <code class="code">c_size</code> and
+        another integer the conversion is written with
+        <code class="code">as</code>. A count of the run time's own C files is
+        <code class="code">unsigned long long</code> in C and <code class="code">size_t</code> in
+        Scaly, 64 bits on every target.</p>
+<p class="para">The compiler holds the half of this that it can see:
+        where a <code class="code">c_size</code> goes where another integer is wanted
+        or the other way round, and the value is no constant, the
+        planner reports it and says to write the conversion
+        (<code class="methodname">Planner<wbr>.report_<wbr>c_<wbr>size_<wbr>mixing</code>) — on
+        every target, since the same source is compiled for all of
+        them.</p>
+<p class="para">What goes wrong otherwise is a module that links and stops
+        at the first such call, on this target only. The fifth check of
+        <code class="filename">tests/<wbr>abi/<wbr>run.sh</code> holds the declarations
+        against wasi-libc's headers and the run time's own definitions
+        (skipped by name without a wasi-sdk), and the whole regression
+        corpus runs on the target in
+        <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code>. One construction cannot
+        be made right and is listed in
+        <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code>: a function called through
+        an untyped pointer is called as answering 64 bits, so one that
+        answers a pointer traps.</p>
+</section>
+<section id="dev-web-must-sizes" class="section">
+<h3 class="title"><span class="label">16.8.2. </span>No Size of a 64-Bit Layout Is Written as a Number</h3>
+<p class="para">A page header is 40 bytes on the 64-bit targets and 20 on
+        wasm32; a pointer is 8 and 4. Code that needs such a size asks
+        for it. A test that writes one down — a field at offset 24, an
+        object 40 bytes past its page — is true of one layout, and
+        <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code> lists the six fixtures of
+        the corpus that do, each with its reason; the file's format is a
+        fixture's name and why, a line each, which
+        <code class="filename">tests/<wbr>regress/<wbr>run.py</code> reads. A new fixture
+        that fails on this target for that reason goes into the list
+        with its reason; one that fails for any other is a fault.</p>
+</section>
+<section id="dev-web-must-eio" class="section">
+<h3 class="title"><span class="label">16.8.3. </span>Every Function of <code class="literal">eio.c</code> Is in <code class="literal">eio_wasm.c</code></h3>
+<p class="para">The standard package is one text for all targets, and what
+        it names must link on each. A function added to
+        <code class="literal">eio.c</code> for a new question to the operating
+        system gets its twin in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code>
+        in the same change, with one of the three kinds of answer — and
+        where the answer is a refusal, the value its callers already
+        take for a failed call. The one exception that stands are the
+        routines of the vectors on a card, whose twins are in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code>.
+        Without the twin a program that names the function does not
+        build for the target: the link fails on the missing symbol, and
+        the first part of <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code>, which
+        builds its fixtures before anything else runs, counts each as
+        failed with the first line of the build that says
+        <code class="literal">error</code>.</p>
+</section>
+<section id="dev-web-must-coordinator" class="section">
+<h3 class="title"><span class="label">16.8.4. </span>Only the Coordinator Makes a Worker, and It Never Blocks</h3>
+<p class="para">A thread that waits for its siblings blocks, in
+        <code class="code">Atomics.wait</code>. A worker that a blocked thread made
+        would never start. So no thread makes a worker: it asks the
+        coordinator (the message <code class="literal">scaly-<wbr>thread</code>), whose
+        event loop is always free — which is why the program itself
+        runs in a worker and never on the page's thread, and why
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>run.mjs</code> gives its
+        main thread nothing else to do. The fourth part
+        of <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> runs the fiber suite's
+        fixtures of parallel loops, the task pool and threads on four
+        threads each.</p>
+</section>
+<section id="dev-web-must-thread-files" class="section">
+<h3 class="title"><span class="label">16.8.5. </span>A Thread That Names a File Ends the Program</h3>
+<p class="para">The program's files are held by the program's worker, and
+        that worker is waiting for its threads while they run: a thread
+        that asked it for a file would wait for ever. A loop that reads
+        files may run in parallel, so the case is real. In
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>thread.mjs</code> every
+        call of WASI whose name begins with <code class="literal">path_</code>
+        throws, naming the file — the program ends and says why. The
+        alternative, a file system without files, would have the
+        program go on with an empty file. This is why the fixture
+        <code class="literal">parallel_read</code> is not among those the suite
+        runs for the threads profile.</p>
+</section>
+<section id="dev-web-must-thread-status" class="section">
+<h3 class="title"><span class="label">16.8.6. </span>A Thread That Ends the Program Says Its Status First</h3>
+<p class="para"><span id="dev-web-must-thread-status-indexterm-1" class="indexterm"></span>Where a thread ends the program — a fault no catch point
+        took —, two things reach the host: that thread's exit, and the
+        end of the program's own thread, which wakes when the thread is
+        gone. If the second arrived with a status of its own, the host
+        would hear one or the other first. So
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>thread.mjs</code> calls
+        the module's export <code class="function">scaly_<wbr>thread_<wbr>ended</code> with
+        the status in the thread's instance
+        <em class="emphasis">before</em> it tells the coordinator; the run
+        time keeps the status, closes the pipes then, and the program's
+        thread ends with the status it finds. Whichever the host hears
+        first, it hears the same. A race shows in one run of many, so
+        the suite runs the fixture
+        <code class="literal">parfor_<wbr>fault_<wbr>fatal</code> thirty times more and
+        fails if one run ends with another status than 15.</p>
+</section>
+<section id="dev-web-must-memory" class="section">
+<h3 class="title"><span class="label">16.8.7. </span>A Page That Runs a Program Again Keeps Its Memory</h3>
+<p class="para">A browser sets the whole maximum of a shared memory aside
+        when it is made, and gives the address space back late. A page
+        that makes a new memory for every run has none left after some
+        runs: the next is made smaller, and the program runs out of
+        memory. <code class="function">runMemory</code> takes what it answered
+        for the run before and answers the same memory, wiped, wherever
+        the module can take it.</p>
+<p class="para">A memory that is taken again must be one nobody is still
+        waiting in. A thread of the run before that is left waiting
+        there is woken by the next run and runs on in that run's state,
+        and the page hangs. Three things together
+        keep that from happening. The program ends the threads of its
+        task pool at its own end: the run time registers a routine with
+        <code class="code">atexit</code> when the first pipe is made, which closes
+        the writing end of every pipe, and the workers waiting on
+        theirs return. The page ends the threads' workers of the run before
+        (<code class="methodname">Threads.end</code>). And since a browser ends
+        a worker some time after it is told to, a memory rests before it
+        is taken again: <code class="filename">web<span class="nb">/r</span>epl/<wbr>runner.mjs</code> keeps
+        up to three (<code class="constant">MEMORIES</code>) and takes one that
+        has rested half a second (<code class="constant">REST_MS</code>). A new
+        page that runs a program more than once does the same.</p>
+</section>
+<section id="dev-web-must-unsigned" class="section">
+<h3 class="title"><span class="label">16.8.8. </span>An Address from the Module Is Read as Unsigned</h3>
+<p class="para">Every number WASI hands over is unsigned, an address among
+        them, and arrives in JavaScript as a signed 32-bit integer. Below
+        two gigabytes nobody notices. A program with threads, whose
+        memory grows with every stack, passes that line, and an address
+        read as it arrives is negative. <code class="classname">Wasi</code>
+        wraps every function of the import object so that its numbers
+        are read as unsigned — all but the exit code, which is the
+        program's own —, and the hosts of the card and of the network
+        do the same for each address they take
+        (<code class="code">&#62;&#62;&#62; 0</code>). A new import that takes an
+        address does too.</p>
+</section>
+<section id="dev-web-must-isolated" class="section">
+<h3 class="title"><span class="label">16.8.9. </span>A Page with a Shared Buffer Is Served Cross-Origin Isolated</h3>
+<p class="para"><span id="dev-web-must-isolated-indexterm-1" class="indexterm"></span>A browser grants <code class="code">SharedArrayBuffer</code> only to a page
+        sent with two headers, <code class="literal">Cross-<wbr>Origin-<wbr>Opener-<wbr>Policy:
+        same<span class="nb">-o</span>rigin</code> and <code class="literal">Cross-<wbr>Origin-<wbr>Embedder-<wbr>Policy:
+        require<span class="nb">-c</span>orp</code>. Typed input to the REPL, threads, the
+        network and both hosts of the card rest on one. So every page
+        here is tried through <code class="filename">web<span class="nb">/r</span>epl/<wbr>serve.mjs</code>
+        and never from a plain file server, and the code says so where
+        it fails: <code class="function">loadCompiler</code> throws with the
+        reason, <code class="methodname">GpuHost.open</code> and
+        <code class="methodname">CardHost.open</code> answer
+        <code class="literal">null</code> and keep it in
+        <code class="property">why</code>. A page that needs no shared buffer —
+        the reference's Run buttons, whose programs read no input —
+        says <code class="literal">isolated: false</code> and is served as any
+        page.</p>
+</section>
+<section id="dev-web-must-relay" class="section">
+<h3 class="title"><span class="label">16.8.10. </span>The Card's Worker Is Reached Through the Page, Not Through a Port</h3>
+<p class="para">A page that keeps its card while a program's worker is ended
+        and made again makes the card's worker itself and passes the
+        program's runs on to it: a relay, an object with
+        <code class="code">postMessage</code> and the first answer of that worker,
+        which <code class="methodname">GpuHost.open</code> takes in place of a
+        URL. A <code class="code">MessagePort</code> between the two workers would be
+        shorter, and is not used: the sources say that Safari
+        delivered a message on such a port late.</p>
+</section>
+<section id="dev-web-must-pays" class="section">
+<h3 class="title"><span class="label">16.8.11. </span>Whether the Card Pays Is Decided Alike in Two Languages</h3>
+<p class="para">Natively the run time's host of a kernel decides whether a
+        loop goes to the card
+        (<code class="function">gpu_pays</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>);
+        in a page the program's side of the card's host does
+        (<code class="methodname">GpuHost.pays</code>), since it is the page
+        that knows its card and what a call to it costs. The two are one
+        account in outline: a loop the card has not run is weighed
+        against a compilation and a call, a loop it has run against a
+        fixed part and a part for every round; the card must win by the
+        same margin, a quarter; and a card that lost is asked again
+        after a number of runs that grows with how clearly it lost.
+        Line for line they are not the same. The native one keeps what a
+        round is worth and what the card and the processor take
+        relative to that, and tries the card anew where a round's work
+        has grown by more than half or shrunk by more than a third since
+        the card last ran; the page's keeps the times as
+        measured, and caps what a run that stalled teaches. A change to
+        how the one weighs is looked at in the other, or the same
+        program chooses differently on a desk and in a page for no
+        reason a reader could find. The second
+        part of <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code> runs each
+        program with the card off, forced and left to the decision, and
+        one fixture there must have gone to the card at least twice by
+        the decision alone.</p>
+</section>
+<section id="dev-web-must-exports" class="section">
+<h3 class="title"><span class="label">16.8.12. </span>What an Entry Imports, the Compiler's Module Exports</h3>
+<p class="para">A side module brings no library. Whatever it calls of the
+        standard package or of the C library it imports, and the loader
+        resolves the import against the exports of the compiler's own
+        module; a name that is not there ends the entry with status 127
+        and the line "not in the REPL". So
+        <code class="filename">tools/<wbr>wasm<span class="nb">/c</span>c.sh</code> links the compiler with
+        its table and stack pointer exported, the table growable, every
+        Scaly definition exported, and — by name, since the C library
+        defines them hidden — every C symbol the standard package's
+        objects leave undefined and every routine its sources declare
+        <code class="code">extern</code>, pulled in even where the compiler itself
+        does not call it: a generic or inline routine is made in the
+        entry, not in the compiler. Four kinds of name are listed there
+        by hand: the allocator and the copying routines, the routines of
+        exception handling, <code class="function">scaly_<wbr>set_<wbr>arguments</code>,
+        which no source declares and every main the compiler emits
+        calls, and the routines of the card's host. A new routine the emitter calls without a
+        declaration in the sources goes into that list. The third part
+        of <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code> compiles programs
+        in a page and holds what they print.</p>
+</section>
+<section id="dev-web-must-cache" class="section">
+<h3 class="title"><span class="label">16.8.13. </span>The Page's Build Cache Is Made by the Page's Compiler</h3>
+<p class="para"><span id="dev-web-must-cache-indexterm-1" class="indexterm"></span>A package compiled into the build cache is keyed by the
+        compiler that compiled it. The native tool therefore cannot make
+        the cache a page carries: the page's compiler would not find its
+        entries. <code class="filename">tools/<wbr>wasm/<wbr>precache.mjs</code> runs the
+        compiler built for WebAssembly itself, under node, through the
+        page's own hosts and in the page's file system, building a small
+        program for the target; what that writes under
+        <code class="literal"><span class="nb">/c</span>ache</code> is the cache. Beside it go the two
+        things a page has no means to make: the standard package's C
+        files compiled for the target, as ready-made objects where the
+        tool looks for them, and the start code and C library the link
+        takes. The script then runs the program it built and stops
+        unless it prints what it must, so a
+        <code class="filename made">playground.json</code> that exists
+        has built and run a program.</p>
+</section>
+<section id="dev-web-must-one-text" class="section">
+<h3 class="title"><span class="label">16.8.14. </span>The Tour Is the Book's Text, and Every Listing of It Runs</h3>
+<p class="para">The tour in the page and the tour in the book are one
+        section of one file. Nothing is copied into the page's sources,
+        so there is no second text to keep in step — and whatever is
+        written into that section of the tutorial is published as a
+        step with a Run button. Hence the rule of the User's Guide that
+        a listing is a whole program unless it says
+        <code class="literal">role="fragment"</code>: a fragment not marked so is
+        a step that fails for every reader.</p>
+<p class="para"><span id="dev-web-must-one-text-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>tour/<wbr>run.sh</code> holds it, in the bar. It
+        takes every program out of the section
+        (<code class="filename">tests/<wbr>tour/<wbr>listings.py</code>, which reads only
+        the listings; the stylesheet reads the same section for the
+        page) and out of every section of the playground's chapters,
+        and runs each with <b class="command">scal<span class="nb">y r</span>un</b> in a scratch
+        directory: status 0, and it must print or leave a file there,
+        as a program of the playground's chapters that draws does. A
+        task's solution must print exactly what the task expects. And
+        the German chapters must have the sections of
+        their English twins, by ID and in order, with as many programs
+        each (<code class="filename">tests/<wbr>tour/<wbr>parity.py</code>).</p>
+</section>
+<section id="dev-web-must-step-keys" class="section">
+<h3 class="title"><span class="label">16.8.15. </span>A Step Is Known by Its Section's ID and Its Place in It</h3>
+<p class="para"><span id="dev-web-must-step-keys-indexterm-1" class="indexterm"></span>The page keeps two things in the reader's browser: the program
+        of a step as the reader left it, which takes the place of the
+        step's own program when the step is shown again, and the mark of
+        a task solved. Both are kept under the ID of the step's section
+        and the number of the program within that section — the edited
+        program apart for each language, the mark the same in all. So
+        the ID of a section of the tour or of a chapter of the
+        playground is a key in other people's browsers, and so is the
+        order of the programs in one section. A program put in before
+        another in the same section takes over what a reader kept for
+        the one behind it: the editor shows a text that belongs to
+        another step. A new program therefore gets a section of its
+        own, with an ID of its own, or comes last in its section; and an
+        ID that is published stays. The German chapters have the IDs of
+        the English ones (<code class="filename">tests/<wbr>tour/<wbr>parity.py</code>
+        holds that), which is what lets the mark be one for both.
+        Nothing holds the rest: the page cannot know what a browser
+        keeps.</p>
+<p class="para">The address of a step, the number behind
+        <code class="literal">#</code>, is something else: the step's place in the
+        whole sequence. A step that comes in moves the address of every
+        step behind it.</p>
+</section>
+<section id="dev-web-must-two-lists" class="section">
+<h3 class="title"><span class="label">16.8.16. </span>A File the Page Needs Is Named Twice</h3>
+<p class="para">The playground's files are listed by name in
+        <code class="filename">web<span class="nb">/r</span>epl/<wbr>build.sh</code>, which copies or makes
+        them, and again in <code class="filename">web<span class="nb">/r</span>epl/<wbr>deploy.sh</code>,
+        which sends them; the showcases do the same in their two
+        scripts. A module added to a page and to the first list only
+        works wherever it is tried and is missing on the site. No test
+        holds this: the page is looked at after it is published.</p>
+</section>
+</section>
+<section id="dev-web-tests" class="section">
+<h2 class="title"><span class="label">16.9. </span>Which Tests Hold It</h2>
+<p class="para"><span id="dev-web-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> is the target's suite and
+      part of the bar. It takes the compiler as its argument, finds the
+      tool beside it, builds with a cache of its own, and needs a
+      wasi-sdk and a node that starts; without either it says
+      <code class="literal">SKIP</code> with the reason and ends with status 0.
+      It has five parts.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The profile: the fixtures of
+          <code class="filename">tests<span class="nb">/w</span>asm/</code> — the entry and its
+          arguments, allocation, files and clocks over WASI, a parallel
+          <code class="code">for</code> run inline —, what a module exports
+          (<code class="filename">tests/<wbr>wasm/<wbr>exports.mjs</code>), and a library
+          kept in one instance and called a thousand times, built plain
+          and with <code class="option"><span class="nb">--r</span>elease</code>, with what is no library
+          refused.</p>
+</li>
+<li class="listitem"><p class="para">The whole regression corpus, by the rules of
+          <code class="filename">tests/<wbr>regress/<wbr>run.py</code>, every catch point
+          and trap among it. Skipped, each with its reason: fixtures
+          that hold the host's IR, fixtures that link libLLVM, and those
+          <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code> names.</p>
+</li>
+<li class="listitem"><p class="para">Two programs of <code class="filename">tests<span class="nb">/g</span>pu/</code> built with
+          <code class="option"><span class="nb">--g</span>pu</code>: the module must ask for the import
+          module <code class="literal">scaly_gpu</code>, the one built without
+          must not, and under a host without a card both print the
+          same.</p>
+</li>
+<li class="listitem"><p class="para">The threads profile: fixtures of
+          <code class="filename">tests/<wbr>fiber/</code> on four threads, then the
+          whole corpus again.</p>
+</li>
+<li class="listitem"><p class="para">A cluster in one process: the programs of
+          <code class="filename">tests/<wbr>cluster/</code> and the render farm built
+          for the threads profile, their nodes workers on one
+          <code class="classname">Net</code>, driven by
+          <code class="filename">tests/<wbr>cluster/<wbr>wasm.mjs</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para">The fixtures of part 1, the corpus and the two programs of
+      part 3 run twice, under node's own WASI
+      (<code class="filename">tests/<wbr>wasm/<wbr>run.mjs</code>) and under the page's
+      host; what a module exports and the library are held once. Parts
+      4 and 5 run under the page's host alone, since node's WASI has no
+      threads. Two fixtures of the fiber suite's parallel loops are left
+      out of part 4, with their reasons in the script's head:
+      <code class="literal">parallel_read</code>
+      (<a class="xref" href="dev-web.htm#dev-web-must-thread-files">Section 16.8.5</a>), and
+      <code class="literal">parallel_<wbr>spike_<wbr>no_fork</code>, whose verdict rests on
+      windows of a few microseconds, which is about what a clock read
+      through the host costs. A fixture of part 4 marked
+      <code class="literal">; Isolated:</code> judges by counts that follow
+      measured time; with <code class="envar">WASM_DEFER</code> naming a directory
+      it is built and left there, and
+      <b class="command">tests/<wbr>wasm/<wbr>run.s<span class="nb">h --d</span>eferred</b> with that
+      directory runs such fixtures later, by themselves, which is what
+      the bar does.</p>
+<p class="para"><span id="dev-web-tests-indexterm-2" class="indexterm"></span>What only a browser shows is in
+      <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code>, which is not in the bar:
+      it needs a Chrome with WebGPU. It runs the kernels on a page's own
+      card, programs in a page with the card off, forced and left to
+      decide, the compiler in a page, programs on the cores of a page,
+      and the self-tests of the pages themselves —
+      <code class="filename">web<span class="nb">/r</span>epl/<wbr>playground.html</code>, the showcase and the
+      render farm each run themselves when asked with
+      <code class="literal">?selftest</code> and post what they saw to the
+      suite's server. It is run
+      after a change to the WGSL the compiler prints, to the hosts of
+      this chapter, or to the run time's side of the card.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-editors.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. The Editors' Extensions and the Debugger's Helpers</span></a><a rel="next" class="next" href="part-dev-release.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part V. Releases, the Site and the Books</span></a></nav>
+</footer>
+</body>
+</html>

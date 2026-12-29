@@ -1,15 +1,30 @@
 <appendix xml:id="appendix-bootstrap">
   <title>Bootstrap History and the Seed</title>
 
-  <para><indexterm significance="preferred"><primary>seed</primary></indexterm><indexterm><primary>self-hosted compiler</primary></indexterm><indexterm><primary>bootstrap</primary><see>seed</see></indexterm>Scaly is self-hosted, and the committed <emphasis>seed</emphasis> — the
-    compiler emitted as its own textual LLVM IR under
-    <filename>seed/</filename> — is the sole bootstrap root. The normal way to
-    build the compiler is from that seed — it is what the installer of
-    <xref linkend="tut-install"/> does on your machine; it needs only LLVM 21
-    and a C compiler. A
+  <para><indexterm significance="preferred"><primary>seed</primary></indexterm><indexterm><primary>self-hosted compiler</primary></indexterm><indexterm><primary>bootstrap</primary><see>seed</see></indexterm>Scaly is self-hosted: its compiler is written in Scaly. What a
+    compiler is built from when there is none yet is the committed
+    <emphasis>seed</emphasis> — the three programs emitted by the compiler
+    as textual LLVM IR, seven files under <filename>seed/</filename> with
+    their checksums — and it is the sole bootstrap root. The normal way to
+    build the compiler is from that seed. It needs LLVM 21 with its
+    development files and a C compiler with its twin for C++ — clang, as a
+    rule —, which compiles the few C and assembly files
+    of the runtime and one C++ file of the compiler. A
     single seed covers every 64-bit little-endian target, Windows included,
     and the release workflow builds the programs from it natively on macOS,
     Linux and Windows, on both x86-64 and AArch64.</para>
+
+  <para>Whoever installs Scaly meets the seed in one case: on a macOS or
+    a Linux for which the installer has no ready-made programs, or on which
+    they do not start (<xref linkend="tools-install-ready"/>). The installer
+    then checks the seed's files against their checksums, lets LLVM turn
+    them into object code, compiles the native files beside them and links
+    the three programs — the same recipe a checkout of the sources uses.
+    The seed comes with every installation, whichever way its programs
+    were made, in <filename>~/.scaly/toolchain/seed</filename>.
+    <xref linkend="install-installer"/> goes through that route, and
+    <xref linkend="install-verifying"/> says how a download and the seed in
+    it are checked.</para>
 
   <para>The seed is refreshed by <filename>tools/seed.sh</filename>: it
     bootstraps a compiler from the committed seed, re-emits the compiler
@@ -23,9 +38,11 @@
   <para>Historically, the self-hosted compiler was bootstrapped from a
     reference implementation written in C++. That C++ stage-0 compiler was retired in
     July 2026, once the seed became self-sufficient: its sources are frozen
-    under <filename>retired/scalyc0/</filename> as a historical reference, it
-    has no build, and it cannot parse the current language. Today's build
-    needs no C++ toolchain; C++ comes back only as a check on the seed.</para>
+    under <filename>retired/scalyc0/</filename> as a historical reference,
+    nothing builds it, and it cannot parse the current language. Of C++ one
+    file of the compiler is left, some hundred lines that tell LLVM the
+    exception model of a WebAssembly target, which LLVM's C interface cannot
+    say; beyond it, C++ comes back only as a check on the seed.</para>
 
   <para><indexterm><primary>trusting trust</primary></indexterm><indexterm><primary>diverse double-compiling</primary></indexterm><indexterm><primary><option>--emit-cpp</option></primary></indexterm>A compiler that compiles itself could carry something its sources do
     not say and hand it on through every seed — Ken Thompson's
@@ -47,4 +64,8 @@
     covered by the seed; supporting one would mean
     generalizing the compiler's size and alignment emission off its fixed
     64-bit constants and minting a seed for that data model.</para>
+
+  <para>How the seed is made, when it is refreshed and what holds it to the
+    sources is the subject of <xref linkend="dev-seed"/>, for whoever works
+    on the compiler.</para>
 </appendix>

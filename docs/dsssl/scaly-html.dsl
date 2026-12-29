@@ -3,7 +3,8 @@
 ]>
 <!--
     scaly-html.dsl: the books of Scaly as pages of the site, The Scaly
-    Programming Language (scaly-spec.xml, website/lang) and Machine
+    Book, a set of three: Installation, the User's Guide and the
+    Developer's Guide (scaly-book.xml, website/lang), and Machine
     Learning with Scaly in English and in German (scaly-ml.xml,
     scaly-ml.de.xml, both in website/ml), set by the Scaly DSSSL engine
     with the dazy stylesheets for DocBook, of which docbook/ is a copy
@@ -11,10 +12,11 @@
 
       dazzle -t sgml-html -d dsssl/scaly-html.dsl docbook/xml.dcl book.xml
 
-    started in the directory the pages are to lie in (docs/books.sh runs
-    it). A stylesheet over html.dsl: a page for each part, chapter and
-    appendix, the contents on the first one, the index of the book as a
-    page, a box on every page that searches it. Here is only what these
+    started in the directory the pages are to lie in, or told it with
+    %html-dir% (tools/set.sh runs it for the set, docs/books.sh for the
+    other book). A stylesheet over html.dsl: a page for each book, part,
+    chapter and appendix, the contents on the first one, the index of
+    each book as a page, a box on every page that searches all of them. Here is only what these
     books want otherwise, each said where the outfit has a parameter or
     a place for it and no rule of the outfit written again: the names of
     their files, which are the addresses the site has had for them; the
@@ -38,6 +40,19 @@
 ;; directory: field.htm and field.de.htm, index.html and index.de.html,
 ;; dazy-index.js and dazy-index.de.js.
 (define %html-name-suffix% "")
+
+;; The pages of the three books of the set lie in one directory, as the
+;; pages of the one book did that the site has had there: a chapter of
+;; the User's Guide keeps its address.
+(define %html-book-dirs% #f)
+
+;; Where the PDFs of the set's books lie, as a page says it: "" beside
+;; the pages, "../", an address with a slash at its end -- or #f, and no
+;; page of the set names a PDF (tools/set.sh defines it where it is told
+;; SET_PDFS). And what the name of each begins with, before the name of
+;; its book: scaly-user.pdf is the book with the xml:id book-user.
+(define %book-pdfs% #f)
+(define %book-pdf-prefix% "scaly-")
 
 ;; The pictures of a book are laid beside its pages by docs/books.sh,
 ;; which has them drawn by their programs (docs/figures.py) into the
@@ -66,14 +81,31 @@
 
 ;; ---------------------------------------------------- what a book is
 
-;; A book is known by the xml:id of its element, and its PDF is named
-;; by it: scaly-spec.pdf, scaly-ml.pdf, scaly-ml.de.pdf.
+;; A book that is a document of its own is known by the xml:id of its
+;; element, and its PDF is named by it: scaly-ml.pdf, scaly-ml.de.pdf.
 (define (book-id nd)
   (let ((id (attr-text "xml:id" (document-element nd))))
     (if id id "book")))
 
+;; Is the document a set of books?
+(define (in-set? nd)
+  (equal? (gi (document-element nd)) "set"))
+
+;; The PDF of a book of the set, by the xml:id of the book: book-user is
+;; scaly-user.pdf, where the PDFs lie.
+(define (set-book-pdf book)
+  (let ((id (attr-text "xml:id" book)))
+    (string-append %book-pdfs% %book-pdf-prefix%
+                   (substring id 5 (string-length id)) ".pdf")))
+
+;; The PDF a page leads to: that of its book -- #f on a page of the set
+;; that is in no book (the first one), and on every page of the set
+;; where no PDFs are said to lie.
 (define (book-pdf nd)
-  (string-append (book-id nd) %html-name-suffix% ".pdf"))
+  (if (in-set? nd)
+      (let ((book (book-of nd)))
+        (if (and %book-pdfs% book) (set-book-pdf book) #f))
+      (string-append (book-id nd) %html-name-suffix% ".pdf")))
 
 ;; Has the book another language beside it? Machine Learning with Scaly
 ;; has, English and German.
@@ -109,7 +141,9 @@
     (if (two-languages? nd)
         (list (list (scaly-word "other-language" nd) (other-language-file nd) "language"))
         '())
-    (list (list "PDF" (book-pdf nd) #f))
+    (if (book-pdf nd)
+        (list (list "PDF" (book-pdf nd) #f))
+        '())
     (if (two-languages? nd)
         (list (list (scaly-word "The playground" nd) "../play/" #f)
               (list (scaly-word "The language" nd) "../lang/" #f))
@@ -146,25 +180,51 @@
 (define (action class address text)
   (h "a" (list (list "class" class) (list "href" address)) (literal text)))
 
+;; The PDFs of the books of a set, a button each that says the book.
+(define (set-pdfs nd)
+  (let loop ((books (select-elements (children nd) "book")) (out (empty-sosofo)))
+    (if (node-list-empty? books)
+        out
+        (loop (node-list-rest books)
+              (sosofo-append out
+                (h "a" (list (list "class" "button")
+                             (list "href" (set-book-pdf (node-list-first books))))
+                  (title-again (node-list-first books))
+                  (literal " (PDF)")))))))
+
 ;; Under the title matter of a book, above its contents (the outfit's
 ;; place for it): the ways into it -- the first chapter, the PDF, for
 ;; the language the tour in the browser, for a book in two languages the
-;; other one.
+;; other one. The first page of the set leads to the tour and to the PDF
+;; of each of its books, the first page of a book of the set to its
+;; first chapter and to its PDF.
 (define ($html-under-title$ nd)
   (let ((first (first-reading nd)))
-    (if (top-element? nd)
-        (hb "p" '(("class" "actions"))
-          (if (node-list-empty? first)
-              (empty-sosofo)
-              (action "button primary" (address-of first) (scaly-word "Start reading" nd)))
-          (if (two-languages? nd)
-              (empty-sosofo)
-              (action "button" "../play/tour.html" "Take the tour in the browser"))
-          (action "button" (book-pdf nd) (scaly-word "The PDF" nd))
-          (if (two-languages? nd)
-              (action "button" (other-language-file nd) (scaly-word "other-language" nd))
-              (empty-sosofo)))
-        (empty-sosofo))))
+    (cond ((and (in-set? nd) (top-element? nd))
+           (hb "p" '(("class" "actions"))
+             (action "button primary" "../play/tour.html" "Take the tour in the browser")
+             (if %book-pdfs% (set-pdfs nd) (empty-sosofo))))
+          ((and (in-set? nd) (equal? (gi nd) "book"))
+           (hb "p" '(("class" "actions"))
+             (if (node-list-empty? first)
+                 (empty-sosofo)
+                 (action "button primary" (address-of first) (scaly-word "Start reading" nd)))
+             (if (book-pdf nd)
+                 (action "button" (book-pdf nd) (scaly-word "The PDF" nd))
+                 (empty-sosofo))))
+          ((top-element? nd)
+           (hb "p" '(("class" "actions"))
+             (if (node-list-empty? first)
+                 (empty-sosofo)
+                 (action "button primary" (address-of first) (scaly-word "Start reading" nd)))
+             (if (two-languages? nd)
+                 (empty-sosofo)
+                 (action "button" "../play/tour.html" "Take the tour in the browser"))
+             (action "button" (book-pdf nd) (scaly-word "The PDF" nd))
+             (if (two-languages? nd)
+                 (action "button" (other-language-file nd) (scaly-word "other-language" nd))
+                 (empty-sosofo))))
+          (else (empty-sosofo)))))
 
 ;; -------------------------------------------------------------- pictures
 

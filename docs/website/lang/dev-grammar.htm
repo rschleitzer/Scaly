@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. The Grammar, the Lexer and the Parser – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-compiler.htm" title="Part II. The Compiler">
+<link rel="prev" href="part-dev-compiler.htm" title="Part II. The Compiler">
+<link rel="next" href="dev-modeler.htm" title="Chapter 6. From the Syntax to the Model">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-compiler.htm">Part II. The Compiler</a></li><li><span aria-current="page">Chapter 5. The Grammar, the Lexer and the Parser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-compiler.htm" title="Part II. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.htm" title="Part II. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-modeler.htm" title="Chapter 6. From the Syntax to the Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-grammar" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>The Grammar, the Lexer and the Parser</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-document"><span class="label">5.1. </span>The Grammar Is a Document</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-generators"><span class="label">5.2. </span>The Generators</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-mkp"><span class="label">5.3. </span>What <b class="command">.<span class="nb">/m</span>kp</b> Does</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-lexer"><span class="label">5.4. </span>The Lexer</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-parser"><span class="label">5.5. </span>The Generated Parser</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-syntax"><span class="label">5.6. </span>The Syntax Tree</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-operation"><span class="label">5.7. </span>The Levels of an Operation</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-stages"><span class="label">5.8. </span>Asking the Compiler How Far a Text Gets</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-must"><span class="label">5.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-generated"><span class="label">5.9.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-outputs"><span class="label">5.9.2. </span>A New Output Is Named in Every List of Outputs</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-engine"><span class="label">5.9.3. </span>Only an Engine That Writes the Same Bytes Writes the Files Again</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-directory"><span class="label">5.9.4. </span>The Engine Writes Where It Stands, and Makes No Directory</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-sgml"><span class="label">5.9.5. </span>A Generator Is Read as SGML Before It Is Read as Scheme</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-case"><span class="label">5.9.6. </span>A Syntax and Its Keyword Differ Only by a Capital</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-property"><span class="label">5.9.7. </span>A Property Is a Name in Scaly</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-first"><span class="label">5.9.8. </span>The First Content of a Syntax Says Whether It Is This Syntax</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-optional"><span class="label">5.9.9. </span>An Optional Content Passes On an Error Inside It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-colon"><span class="label">5.9.10. </span>A Separator and the Sign of a Colon Are Two Contents</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-peek"><span class="label">5.9.11. </span>What Continues a Statement Reads the Separator in Front of Itself</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-end"><span class="label">5.9.12. </span>Nothing Is Left Over After a Program</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-keywords"><span class="label">5.9.13. </span>A Keyword Is an Identifier the Parser Does Not Take for a Name</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-opchars"><span class="label">5.9.14. </span>The Operator Characters Are Said Twice in the Lexer and Once Beside It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-payload"><span class="label">5.9.15. </span>What a Token Holds Is Copied Before the Lexer Scans On</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-comment"><span class="label">5.9.16. </span>A Comment Leaves the Line Feed That Ends It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-folded"><span class="label">5.9.17. </span>A Colon That Ends Its Line and the Line Feed Are One Separator</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-invalid"><span class="label">5.9.18. </span>What No Token Begins With Is an Invalid Token, Not a Sign</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-tests"><span class="label">5.10. </span>What Holds the Front End</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-grammar-indexterm-1" class="indexterm"></span><span id="dev-grammar-indexterm-2" class="indexterm"></span>The first two stations of a program on its way through the
+    compiler are the lexer, which makes tokens of the text, and the
+    parser, which makes a tree of the tokens. The lexer is written by
+    hand. The parser is not written at all: it is generated, together
+    with the types of the tree it builds, from one document that says
+    what the syntax of Scaly is. The same document gives the language
+    server its keywords, two editors their colours, the book its
+    chapter of productions (<a class="xref" href="grammar.htm">Chapter 17, “Grammar” in <cite>User's Guide</cite></a>) and the standard
+    package the binding strength of the operators. This chapter says
+    what that document is, what is generated from it and by what, how
+    the lexer and the generated parser work together, and what must
+    hold when any of it is changed. What the tree is made into next is
+    the subject of <a class="xref" href="dev-modeler.htm">Chapter 6</a>.</p>
+<section id="dev-grammar-document" class="section">
+<h2 class="title"><span class="label">5.1. </span>The Grammar Is a Document</h2>
+<p class="para"><span id="dev-grammar-document-indexterm-1" class="indexterm"></span><span id="dev-grammar-document-indexterm-2" class="indexterm"></span><span id="dev-grammar-document-indexterm-3" class="indexterm"></span>The grammar is <code class="filename">scaly.sgm</code> at the root of the
+      repository, an SGML document of the type
+      <code class="filename">grammar.dtd</code> beside it. Its document element
+      <code class="tag">grammar</code> holds syntaxes, then keywords, then
+      punctuations, then levels, and a syntax holds contents:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="tag">syntax</code></dt>
+<dd class="listitem"><p class="para">One construct of the language, named by its
+          <code class="tag">id</code>. A syntax is either
+          <em class="emphasis">concrete</em>, then its
+          <code class="tag">content</code> children are what it consists of, one
+          after the other; or it says <code class="literal">abstract</code>,
+          then its children are alternatives and it is exactly one of
+          them. <code class="literal">multiple</code> says the syntax also
+          occurs as a list of itself. <code class="literal">peek</code> is said
+          of three syntaxes and is explained in
+          <a class="xref" href="dev-grammar.htm#dev-grammar-peek">Section 5.9.11</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">content</code></dt>
+<dd class="listitem"><p class="para">One piece of a syntax. With
+          <code class="tag">link</code> it names another element
+          of the grammar by its ID: a syntax, a keyword or a
+          punctuation. Without a link its
+          <code class="tag">type</code> says which token it is:
+          <code class="literal">identifier</code>, <code class="literal">literal</code>,
+          <code class="literal">attribute</code> (a name behind an
+          <code class="literal">@</code>) or <code class="literal">colon</code> (a
+          separator). <code class="tag">property</code> gives the
+          piece a name, and only a piece with a property is kept in
+          the tree. <code class="literal">multiple</code> and
+          <code class="literal">optional</code> say how often it may
+          stand.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">keyword</code>, <code class="tag">punctuation</code></dt>
+<dd class="listitem"><p class="para">The words and the signs a content may link
+          to. A keyword is its ID; a punctuation has an ID and, in
+          <code class="tag">value</code>, the one character it
+          is, written as a string of Scaly writes it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">level</code> with <code class="tag">operator</code></dt>
+<dd class="listitem"><p class="para">The binding strength of the binary operators,
+          a level an element, the strongest first
+          (<a class="xref" href="dev-grammar.htm#dev-grammar-operation">Section 5.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The document is written with every abbreviation SGML has, so
+      that a construct reads like a line of a table. This is the syntax
+      of a declaration that says <code class="code">private</code>, and the
+      alternatives of what may follow the word:</p>
+<pre class="programlisting">
+<code class="language-sgml">&#60;<span class="t">syntax</span> <span class="a">id</span> = <span class="a">Private</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">private</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Export</span>                                  <span class="a">property</span> = <span class="a">export_</span>
+
+&#60;<span class="a">syntax</span> <span class="a">id</span> = <span class="a">Export</span>                                <span class="a">abstract</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Definition</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Function</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Procedure</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Operator</span>
+    &#60;<span class="a">content</span> <span class="a">link</span> = <span class="a">Module</span></code></pre>
+<p class="para"><span id="dev-grammar-document-indexterm-4" class="indexterm"></span><span id="dev-grammar-document-indexterm-5" class="indexterm"></span>Inside the document element no start tag is closed and no end
+      tag is written, only the values of <code class="tag">value</code>
+      are quoted, and <code class="literal">abstract</code> stands for
+      <code class="literal">abstract = abstract</code>. What allows this is the
+      SGML declaration <code class="filename">scaly.dcl</code>, which the
+      one-line <code class="filename">catalog</code> beside the grammar names:
+      it is the declaration for XML with
+      tag omission and the short forms of tags and attributes switched
+      on. The same declaration keeps the case of names, and the
+      grammar depends on that
+      (<a class="xref" href="dev-grammar.htm#dev-grammar-case">Section 5.9.6</a>).</p>
+<p class="para">A reader who wants the grammar as productions reads
+      <a class="xref" href="grammar.htm">Chapter 17, “Grammar” in <cite>User's Guide</cite></a>: that chapter is generated from this
+      document.</p>
+</section>
+<section id="dev-grammar-generators" class="section">
+<h2 class="title"><span class="label">5.2. </span>The Generators</h2>
+<p class="para"><span id="dev-grammar-generators-indexterm-1" class="indexterm"></span><span id="dev-grammar-generators-indexterm-2" class="indexterm"></span><span id="dev-grammar-generators-indexterm-3" class="indexterm"></span><span id="dev-grammar-generators-indexterm-4" class="indexterm"></span>The generators are DSSSL stylesheets in
+      <code class="filename">codegen/</code>. A DSSSL engine reads the grammar
+      as a tree of elements, and the stylesheet's rule for the element
+      <code class="tag">grammar</code> makes one file after the other. The procedure
+      <code class="function">file</code> of
+      <code class="filename">codegen/<wbr>helpers.scm</code> is the whole trick: an
+      <code class="literal">entity</code> flow object with a system identifier,
+      holding one <code class="literal">formatting-<wbr>instruction</code> whose data
+      is a string. A generator is therefore a Scheme procedure that
+      answers the text of a file, put together with
+      <code class="function">$</code>, which is
+      <code class="literal">string-<wbr>append</code>.</p>
+<p class="para"><code class="filename">codegen/<wbr>scaly.dsl</code> is the stylesheet for
+      the grammar. It only includes the files beside it as entities;
+      <code class="filename">codegen/<wbr>rules.scm</code> holds the one rule and
+      names every output:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 40%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Generator</th>
+<th class="entry" scope="col">What it writes</th>
+<th class="entry" scope="col">Who reads that</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">codegen/<wbr>syntax.scm</code>,
+              <code class="function">generate-<wbr>syntax</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code></td>
+<td class="entry">the compiler: the types of the syntax tree</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/<wbr>parser.scm</code>,
+              <code class="function">generate-<wbr>parser</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code></td>
+<td class="entry">the compiler: the parser</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/<wbr>operation.scm</code>,
+              <code class="function">generate-<wbr>operation</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code></td>
+<td class="entry">every program, through the standard package: how
+              strongly each operator binds</td>
+</tr>
+<tr class="row"><td class="entry" rowspan="4"><code class="filename">codegen/<wbr>highlight.scm</code>:
+              <code class="function">generate-<wbr>highlight</code>,
+              <code class="function">generate-<wbr>textmate</code>,
+              <code class="function">generate-<wbr>language-<wbr>configuration</code>,
+              <code class="function">generate-<wbr>words</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code></td>
+<td class="entry">the language server: keywords, operator characters,
+              the words completion offers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>scaly<wbr>.tmLanguage.json</code></td>
+<td class="entry">the extensions for VS Code and for Visual Studio, which
+              takes the file from the directory of the first: colours
+              before the language server answers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code></td>
+<td class="entry">the same two: comments, brackets, what a word
+              is</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code></td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code>, which
+              colours the listings of the books' pages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/<wbr>grammar-<wbr>doc.scm</code>,
+              <code class="function">generate-<wbr>grammar<span class="nb">-d</span>oc</code></td>
+<td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code></td>
+<td class="entry">the book: the productions of
+              <a class="xref" href="grammar.htm">Chapter 17, “Grammar” in <cite>User's Guide</cite></a>, with their index terms</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">codegen/<wbr>helpers.scm</code> has what all of
+      them use: the accessors of the grammar's attributes
+      (<code class="function">link</code>, <code class="function">property</code>,
+      <code class="function">multiple?</code>, <code class="function">optional?</code>,
+      <code class="function">abstract?</code>), <code class="function">type</code>,
+      which answers for a content with a link the kind of the element
+      it links to, and the walks over children.
+      <code class="filename">codegen/<wbr>fodeclare.scm</code> declares the flow
+      object classes of the SGML back end.</p>
+<p class="para"><span id="dev-grammar-generators-indexterm-5" class="indexterm"></span>Four more stylesheets,
+      <code class="filename">codegen/<wbr>test-<wbr>expressions.dsl</code>,
+      <code class="filename">codegen/<wbr>test-<wbr>definitions.dsl</code>,
+      <code class="filename">codegen/<wbr>test-<wbr>choose.dsl</code> and
+      <code class="filename">codegen/<wbr>test-<wbr>controlflow.dsl</code>, are run over
+      the test documents <code class="filename">tests<span class="nb">/*</span>.sgm</code>, not over
+      the grammar. Each writes a chapter's worth of examples for the
+      book, <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>
+      (<code class="filename">codegen/<wbr>testdoc.scm</code>), and one small program
+      for every test that is not marked to be skipped, under
+      <code class="filename">tests/<wbr>selfhosted/</code>
+      (<code class="filename">codegen/<wbr>testscaly.scm</code>). What these tests
+      are and how they are run is said in
+      <a class="xref" href="dev-testing.htm">Chapter 4</a>; here they matter because the same
+      script writes them.</p>
+<p class="para">One file at the root looks generated and is not:
+      <code class="filename">grammar.xml</code> is an older set of productions
+      that nothing writes any more. The productions of the book are
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>. Likewise the
+      <code class="filename">grammar.dtd</code>, <code class="filename">scaly.dcl</code>
+      and <code class="filename">catalog</code> that lie in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/</code> are not the
+      ones the grammar is read with; those are at the root, beside
+      <code class="filename">scaly.sgm</code>.</p>
+</section>
+<section id="dev-grammar-mkp" class="section">
+<h2 class="title"><span class="label">5.3. </span>What <b class="command">.<span class="nb">/m</span>kp</b> Does</h2>
+<p class="para"><span id="dev-grammar-mkp-indexterm-1" class="indexterm"></span><code class="filename">mkp</code> at the root is the one script that runs
+      the generators. <code class="filename">build.sh</code> calls it before it
+      builds the compiler, <code class="filename">tools/<wbr>bar.sh</code> as its
+      first step, and <code class="filename">mkt</code> is nothing but a call
+      of it. It is run at the root of the repository and does five
+      things.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It copies the generated files it knows by name (its list
+          <code class="literal">GENERATED</code>) into a scratch directory, with
+          their times.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-grammar-mkp-indexterm-2" class="indexterm"></span>It finds an engine. The engine is dazzle, the DSSSL engine
+          written in Scaly, which is a repository of its own. The
+          script expects a checkout of it beside this one,
+          <code class="filename made">..<span class="nb">/d</span>azzle</code>, or where
+          <code class="envar">DAZZLE_REPO</code> says, and builds the engine there
+          with this tree's compiler (<code class="envar">SCALYC</code>, else
+          <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>) into
+          <code class="filename made">scalyc/<wbr>build/<wbr>dazzle</code>
+          (<code class="envar">DAZZLE</code> names another place) when there is such
+          a compiler and the engine is missing or older than a source
+          of its own or of <code class="filename">packages/<wbr>scaly/</code>. What the build said
+          is in <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/m</span>kp-<wbr>dazzle-<wbr>build.log</code>.
+          Without such a program the script takes an
+          <b class="command">openjade</b> from the
+          <code class="envar">PATH</code>, but only one that is the build the
+          committed files came from
+          (<a class="xref" href="dev-grammar.htm#dev-grammar-engine">Section 5.9.3</a>). With neither it
+          says <samp class="computeroutput">mkp: skipping codegen</samp>
+          and goes on: the generated files are committed, and they
+          stay valid.</p>
+</li>
+<li class="listitem"><p class="para">It runs the engine five times, as
+          <code class="literal"><var class="replaceable">engine</var> <span class="nb">-t</span> sgml <span class="nb">-d</span>
+          <var class="replaceable">stylesheet</var>
+          <var class="replaceable">document</var></code>: once with
+          <code class="filename">codegen/<wbr>scaly.dsl</code> over
+          <code class="filename">scaly.sgm</code>, and once for each of the
+          four test documents with its stylesheet.
+          <code class="envar">SCALY_HOME</code> is set for these calls alone: to
+          the checkout of dazzle, where that engine finds its own
+          files, else to the root of this tree.</p>
+</li>
+<li class="listitem"><p class="para">On Windows it takes the carriage return out of every
+          line the engine wrote. The engine ends a line there as the
+          system does; the repository keeps every file with line feeds
+          alone, on every system.</p>
+</li>
+<li class="listitem"><p class="para">It puts back the copy of every file of its list that
+          came out byte for byte as it was, so that the file keeps its
+          old time. Only a file whose content changed is new to
+          whatever looks at times afterwards — the build of the
+          engine in step two among them, which would otherwise find
+          the standard package newer than the engine after every
+          run.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-grammar-mkp-indexterm-3" class="indexterm"></span><code class="filename">tools/<wbr>dazzle.pin</code> holds the commit of dazzle
+      this tree was last proved with. Nothing refuses another commit:
+      <code class="filename">tools/<wbr>bar.sh</code> prints which commit the
+      checkout is at, and names the pin beside it when the two differ.
+      The pins and when they are raised belong to
+      <a class="xref" href="dev-release.htm">Chapter 17</a>.</p>
+<p class="para">To see what a generator writes without touching the tree,
+      the engine is run in an empty directory in which the directories
+      of the outputs exist; it reads the tree and writes where it
+      stands (<a class="xref" href="dev-grammar.htm#dev-grammar-directory">Section 5.9.4</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p out/packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scalyc/compiler out/packages/scaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scaly \
+    out/packages/scalyls/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scalyls out/editors/vscode/syntaxes out/docs/book out/docs/scaly
+<span class="k">cd</span> out
+dazzle -t sgml -d ../codegen/scaly.dsl ../scaly.sgm
+cmp packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scalyc/compiler/parser.scaly ../packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scalyc/compiler/parser.scaly</code></pre>
+<p class="para">This is what the test of the generators does for every
+      output it lists (<a class="xref" href="dev-grammar.htm#dev-grammar-tests">Section 5.10</a>).</p>
+</section>
+<section id="dev-grammar-lexer" class="section">
+<h2 class="title"><span class="label">5.4. </span>The Lexer</h2>
+<p class="para"><span id="dev-grammar-lexer-indexterm-1" class="indexterm"></span><span id="dev-grammar-lexer-indexterm-2" class="indexterm"></span><span id="dev-grammar-lexer-indexterm-3" class="indexterm"></span><span id="dev-grammar-lexer-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>lexer<wbr>.scaly</code>
+      is written by hand. Its type <code class="classname">Lexer</code> holds
+      the source text, a pointer to the character it stands at, the
+      <code class="property">position</code> of that character, the position
+      at which the token scanned last begins
+      (<code class="property">previous_<wbr>position</code>), and exactly one token,
+      <code class="property">token</code>. There is no
+      list of tokens: the parser asks, and the lexer scans one token
+      when it is asked and has none.</p>
+<p class="para">A <code class="classname">Token</code> is one of seven things:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Empty</code></dt>
+<dd class="listitem"><p class="para">No token is held: the last one was taken, or
+          none was scanned yet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Identifier</code></dt>
+<dd class="listitem"><p class="para">A name: a letter followed by letters, digits
+          and underscores. A keyword is an identifier to the lexer
+          (<a class="xref" href="dev-grammar.htm#dev-grammar-keywords">Section 5.9.13</a>), and so is an
+          operator (<a class="xref" href="dev-grammar.htm#dev-grammar-opchars">Section 5.9.14</a>) and a name
+          written between single quotes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Attribute</code></dt>
+<dd class="listitem"><p class="para">A name behind an
+          <code class="literal">@</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Punctuation</code></dt>
+<dd class="listitem"><p class="para">One of the signs, held as its
+          character.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Literal</code></dt>
+<dd class="listitem"><p class="para">A string, a fragment between backticks, a
+          number — whole, with a fraction or an exponent, or
+          hexadecimal — or one of <code class="literal">0B0</code> and
+          <code class="literal">0B1</code>, which the lexer scans as a Boolean
+          literal (the words <code class="code">true</code> and <code class="code">false</code>
+          are identifiers here). The payload is the type
+          <code class="classname">Literal</code> of the generated
+          <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>,
+          which the lexer uses instead of declaring its own, and it
+          holds the <em class="emphasis">text</em> of a string or a number:
+          the lexer checks the escapes of a string and converts
+          nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Colon</code></dt>
+<dd class="listitem"><p class="para">A separator, or the assignment sign. The
+          <code class="classname">ColonToken</code> says which by two flags:
+          <code class="property">line_feed</code> is true when the separator was
+          a line feed and no colon stood in the source;
+          <code class="property">becomes</code> is true for
+          <code class="literal">:=</code>
+          (<a class="xref" href="dev-grammar.htm#dev-grammar-colon">Section 5.9.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Invalid</code></dt>
+<dd class="listitem"><p class="para">A character no token begins with, a string
+          that does not end, an escape there is not. The lexer reports
+          nothing itself: no content of the grammar takes an invalid
+          token, so the parser fails at it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-grammar-lexer-indexterm-5" class="indexterm"></span><span id="dev-grammar-lexer-indexterm-6" class="indexterm"></span><code class="methodname">Lexer<wbr>.advance</code> scans one token by the
+      character it stands at and then skips what follows the token:
+      blanks, tabs, carriage returns, comments, and a backslash
+      together with the line end behind it, which continues a line.
+      A line feed is skipped only at the beginning of the text and
+      behind <code class="literal">{</code>, <code class="literal">(</code>,
+      <code class="literal">[</code>, a comma and <code class="literal">:=</code>, where
+      a construct obviously goes on.
+      Everywhere else a line feed is a token:
+      <code class="methodname">Lexer<wbr>.scan_<wbr>line_feed</code> takes it, with
+      every further line feed and every comment between them, as one
+      <code class="literal">Colon</code>. So the parser sees an empty line, ten
+      empty lines and a line of comment as the same single
+      separator.</p>
+<p class="para">The parser asks for tokens by kind. It calls one of six
+      procedures, each of which scans if no token is
+      held, answers whether the token is the one asked for and, if so,
+      takes it: <code class="methodname">Lexer<wbr>.parse_<wbr>keyword</code>,
+      <code class="methodname">Lexer<wbr>.parse_<wbr>identifier</code>,
+      <code class="methodname">Lexer<wbr>.parse_<wbr>attribute</code>,
+      <code class="methodname">Lexer<wbr>.parse_<wbr>punctuation</code>,
+      <code class="methodname">Lexer<wbr>.parse_<wbr>colon</code> and, in the parser
+      itself, <code class="function">parse_<wbr>literal_<wbr>token</code>. A token that
+      was not the one asked for stays held for the next question. That
+      is all the lookahead there is: one token. Where the grammar needs
+      more, <code class="methodname">Lexer<wbr>.save_<wbr>state</code> hands out a
+      <code class="classname">LexerState</code> and
+      <code class="methodname">Lexer<wbr>.restore_<wbr>state</code> goes back to it
+      (<a class="xref" href="dev-grammar.htm#dev-grammar-peek">Section 5.9.11</a>).</p>
+<p class="para"><span id="dev-grammar-lexer-indexterm-7" class="indexterm"></span>One thing in the lexer serves a later stage. A text that was
+      itself made from a source — the interface of a package, the
+      block an interpolated string is rewritten into — is scanned with
+      pairs of positions handed to
+      <code class="methodname">Lexer<wbr>.use_<wbr>positions</code>: when the scan
+      reaches the first position of a pair,
+      <code class="property">position</code> becomes the second. Every span the
+      parser records is then a place in the source a person wrote, and
+      a message names that place. Who hands over such pairs is said in
+      <a class="xref" href="dev-modeler.htm">Chapter 6</a>.</p>
+</section>
+<section id="dev-grammar-parser" class="section">
+<h2 class="title"><span class="label">5.5. </span>The Generated Parser</h2>
+<p class="para"><span id="dev-grammar-parser-indexterm-1" class="indexterm"></span><span id="dev-grammar-parser-indexterm-2" class="indexterm"></span><span id="dev-grammar-parser-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code>
+      begins with two lines of the kind that mark the files of Scaly
+      the grammar's generators write:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; parser.scaly - Generated from scaly.sgm</span>
+<span class="c">; DO NOT EDIT - generated by codegen</span></code></pre>
+<p class="para">It is a parser by recursive descent. The type
+      <code class="classname">Parser</code> holds a
+      <code class="classname">Lexer</code> and the set of the keywords, built
+      from the <code class="tag">keyword</code> elements. For every syntax of the
+      grammar there is a procedure <code class="literal">parse_</code> with the
+      syntax's ID in small letters, and for every syntax that says
+      <code class="literal">multiple</code> a second one that ends in
+      <code class="literal">_list</code>. The entry is
+      <code class="function">parse_<wbr>program</code>, for the syntax
+      <code class="literal">Program</code>: a file's declarations followed by
+      statements. The compiler, the tool, the REPL and the Modeler,
+      which parses every module and package itself, all call
+      it.</p>
+<p class="para"><span id="dev-grammar-parser-indexterm-4" class="indexterm"></span><span id="dev-grammar-parser-indexterm-5" class="indexterm"></span>Every such procedure answers its node or throws a
+      <code class="classname">ParserError</code>, and the whole design is in
+      the two variants of that error:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Different</code>
+          (<code class="classname">DifferentSyntax</code>)</dt>
+<dd class="listitem"><p class="para">"This is not what stands here." Nothing was
+          taken; the caller may try something else. It is no
+          fault.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Invalid</code>
+          (<code class="classname">InvalidSyntax</code>)</dt>
+<dd class="listitem"><p class="para">"This is what stands here, and it is wrong."
+          The error carries two positions and a message such as
+          <code class="literal">expected Export</code> or
+          <code class="literal">expected '}'</code>. It is the program's fault
+          and is handed upwards until somebody prints
+          it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The procedure for a concrete syntax goes through its
+      contents in order. This is the beginning of the one generated
+      for <code class="literal">Private</code>, the syntax shown above:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> parse_private(<span class="k">mutable</span> <span class="n">this</span>: Parser) <span class="k">returns</span> PrivateSyntax <span class="k">throws</span> ParserError
+{
+    <span class="k">let</span> start lexer.previous_position
+
+    <span class="k">if</span> ~lexer.parse_keyword(<span class="s">"private"</span>)
+        <span class="k">throw</span> ParserError.Different(DifferentSyntax())
+
+    <span class="k">let</span> export__start lexer.position
+    <span class="k">var</span> export_: ExportSyntax
+    <span class="k">choose</span> parse_export()
+        <span class="k">when</span> err: Error
+        {
+            <span class="k">choose</span> err
+                <span class="k">when</span> d: Different
+                    <span class="k">throw</span> ParserError.Invalid(InvalidSyntax(export__start, lexer.position, <span class="s">"expected Export"</span>))
+                <span class="k">when</span> i: Invalid
+                    <span class="k">throw</span> ParserError.Invalid(i)
+        }
+        <span class="k">when</span> success: Success
+            export_ := success</code></pre>
+<p class="para">The first content decides: no <code class="code">private</code>, no
+      <code class="literal">Private</code>. After it the syntax is committed,
+      and a second content that is missing is an error with the name
+      of what was expected. The procedure for an abstract syntax tries
+      its alternatives in the order the grammar writes them, goes to
+      the next on <code class="literal">Different</code>, and hands on the first
+      success or the first <code class="literal">Invalid</code>. A list takes
+      items until one answers <code class="literal">Different</code>; an empty
+      list is itself <code class="literal">Different</code>. An optional content
+      turns <code class="literal">Different</code> into "not there" and passes
+      <code class="literal">Invalid</code> on. The rules that follow from this
+      for whoever writes the grammar are in
+      <a class="xref" href="dev-grammar.htm#dev-grammar-first">Section 5.9.8</a> and the sections behind
+      it.</p>
+<p class="para">Where the error is reported depends on what was missed. A
+      keyword or a sign that is missed is reported where the parse
+      stopped, from the lexer's
+      <code class="property">previous_<wbr>position</code>; a syntax that is missed,
+      where it should have begun; an identifier or an attribute that is
+      missed, at the start of the syntax it belongs to. The first of
+      these matters most: a missing closing brace reported at the
+      opening of the construct it closes can point far away from the
+      line that was edited.
+      <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>braceless_<wbr>body_<wbr>statement<wbr>.scaly</code>
+      holds it, with line and column in the message it
+      expects.</p>
+</section>
+<section id="dev-grammar-syntax" class="section">
+<h2 class="title"><span class="label">5.6. </span>The Syntax Tree</h2>
+<p class="para"><span id="dev-grammar-syntax-indexterm-1" class="indexterm"></span><span id="dev-grammar-syntax-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>
+      is generated too and holds nothing but types: the
+      <code class="classname">Literal</code> union with its variants, written
+      out in the generator, and then one type for every syntax, named
+      by its ID and the word <code class="literal">Syntax</code>. The types
+      stand in the reverse order of the grammar, so that the file
+      begins with what the grammar ends with and ends with
+      <code class="classname">ProgramSyntax</code>.</p>
+<p class="para">An abstract syntax is a union with a variant for each
+      alternative. A concrete syntax is a record that begins with
+      <code class="property">start</code> and <code class="property">end</code>, two
+      positions taken from the lexer when its procedure begins and
+      when it ends, and has a field for every content with a
+      <code class="tag">property</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> PrivateSyntax
+(
+    start: size_t
+    end: size_t
+    export_: ExportSyntax
+)</code></pre>
+<p class="para">The type of a field follows from the content:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">a syntax, <code class="literal">multiple</code></dt>
+<dd class="listitem"><p class="para">an optional reference to a vector,
+          <code class="code">ref[Vector[<var class="replaceable">X</var>Syntax]]?</code>,
+          whether or not the content is also
+          optional;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a syntax, <code class="literal">optional</code></dt>
+<dd class="listitem"><p class="para">an optional reference,
+          <code class="code">ref[<var class="replaceable">X</var>Syntax]?</code>;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a syntax, required</dt>
+<dd class="listitem"><p class="para">the node itself — or a
+          <code class="code">pointer</code> to it where the content links to an
+          abstract syntax of which this syntax is an alternative, the
+          one case in which a record would otherwise hold itself
+          (<code class="function">is<span class="nb">-r</span>ecursive<span class="nb">-r</span>ef?</code> in
+          <code class="filename">codegen/<wbr>helpers.scm</code>; the grammar as it
+          stands has no such content);</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">an identifier or an attribute</dt>
+<dd class="listitem"><p class="para">a <code class="code">String</code>;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a literal</dt>
+<dd class="listitem"><p class="para">a <code class="classname">Literal</code>;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a keyword, a punctuation, a colon</dt>
+<dd class="listitem"><p class="para">a <code class="code">bool</code>, if a content of this kind
+          has a property; in the grammar as it stands none
+          has.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What reads these types is the Modeler, which makes the model
+      of them (<a class="xref" href="dev-modeler.htm">Chapter 6</a>).</p>
+</section>
+<section id="dev-grammar-operation" class="section">
+<h2 class="title"><span class="label">5.7. </span>The Levels of an Operation</h2>
+<p class="para"><span id="dev-grammar-operation-indexterm-1" class="indexterm"></span><span id="dev-grammar-operation-indexterm-2" class="indexterm"></span><span id="dev-grammar-operation-indexterm-3" class="indexterm"></span>The parser knows nothing of operators. To it
+      <code class="code">a + b * c</code> is an <code class="literal">Operation</code> of
+      five operands in a row, and <code class="code">+</code> is an identifier like
+      <code class="code">a</code>. Which operator binds more strongly is said once,
+      at the end of the grammar, in the <code class="tag">level</code> elements: a
+      level names its operators with the way each is written, the
+      strongest level stands first, and the one level marked
+      <code class="literal">others</code> takes every operator a type declares
+      that no level names.</p>
+<p class="para"><code class="filename">codegen/<wbr>operation.scm</code> writes these
+      levels out as Scaly:
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>,
+      a file of the standard package. For every operator it holds two
+      types declared <code class="code">pending</code>, one for "left operand and
+      operator, waiting for the right operand" and one for "left,
+      operator and right, waiting to see what follows"; the second has
+      an <code class="code">operator</code> member for every operator there is, and
+      the member's body says what a following operator of that name
+      does — descend, if it binds more strongly, or fold what is there
+      first. The compiler has no table of its own. How the planner
+      evaluates these types where it reads an operation is the subject
+      of <a class="xref" href="dev-planner.htm">Chapter 7</a>; what matters here is that the
+      binding strength is changed in <code class="filename">scaly.sgm</code>
+      and nowhere else.</p>
+</section>
+<section id="dev-grammar-stages" class="section">
+<h2 class="title"><span class="label">5.8. </span>Asking the Compiler How Far a Text Gets</h2>
+<p class="para"><span id="dev-grammar-stages-indexterm-1" class="indexterm"></span><span id="dev-grammar-stages-indexterm-2" class="indexterm"></span><span id="dev-grammar-stages-indexterm-3" class="indexterm"></span><b class="command">scalyc</b> stops after a stage when it is told
+      to. <code class="option"><span class="nb">--p</span>arse</code> stops behind the parser and
+      <code class="option"><span class="nb">--m</span>odel</code> behind the Modeler; each says one line
+      when the stage went through. <code class="option"><span class="nb">--l</span>ex</code> runs the
+      lexer alone and prints, under a line <samp class="computeroutput">Tokens:</samp>,
+      one line for a token without saying which, and none for the
+      token that reaches the end of the text; so it tells roughly how
+      many tokens a text has and nothing else.
+      With a file <code class="filename made">sum.scaly</code> of two
+      lines, <code class="code">let a 1 + 2 * 3</code> and
+      <code class="code">print(a)</code>:</p>
+<pre class="screen">
+$ scalyc --parse sum.scaly
+Parse successful
+$ scalyc --model sum.scaly
+Model built successfully</pre>
+<p class="para">A text the parser does not take ends the compiler with the
+      status 2 and one line: the file, the line and the column of the
+      error's first position, and its message. The file
+      <code class="filename made">private<wbr>.scaly</code> holds the single
+      line <code class="code">private let a 1</code>. The parser commits to a
+      <code class="literal">Private</code> at the keyword and finds none of the
+      alternatives of <code class="literal">Export</code> behind it:</p>
+<pre class="screen">
+$ scalyc --parse private.scaly
+private.scaly:1:9: expected Export</pre>
+<p class="para"><code class="methodname">cli.print_<wbr>parse_<wbr>error</code> in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>
+      prints the line. Before it prints the parser's message it asks
+      <code class="methodname">Modeler<wbr>.reserved_<wbr>word_note</code> whether the
+      line of the error begins with one of the words that are reserved
+      without a meaning, and prints that note instead
+      (<a class="xref" href="dev-grammar.htm#dev-grammar-keywords">Section 5.9.13</a>).</p>
+</section>
+<section id="dev-grammar-must" class="section">
+<h2 class="title"><span class="label">5.9. </span>What Must Hold</h2>
+<p class="para">The first five rules are about the generators and the script
+      that runs them, the next eight about writing the grammar, the
+      last five about the lexer.</p>
+<section id="dev-grammar-generated" class="section">
+<h3 class="title"><span class="label">5.9.1. </span>A Generated File Is Changed in Its Generator</h3>
+<p class="para"><span id="dev-grammar-generated-indexterm-1" class="indexterm"></span>The parser, the types of the tree, the protocol of an
+        operation, the language server's
+        <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code>,
+        the two files of the VS Code extension,
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>, the productions and
+        the examples under <code class="filename">docs<span class="nb">/s</span>caly/</code> and the
+        programs <code class="filename">tests/<wbr>selfhosted<span class="nb">/*</span>.scaly</code> are
+        outputs. A change is made in <code class="filename">scaly.sgm</code>,
+        in a test document or in a file of
+        <code class="filename">codegen/</code>, then
+        <b class="command">.<span class="nb">/m</span>kp</b> is run, and the generator and what it
+        wrote are committed together.</p>
+<p class="para">The committed outputs are byte for byte what the
+        generators write. A change made by hand in an output works
+        until the next person runs <b class="command">.<span class="nb">/m</span>kp</b>, which
+        takes it away without a word, in a commit about something
+        else. Most of the files say so themselves: the files of Scaly
+        generated from the grammar,
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>,
+        <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code>
+        and the examples under <code class="filename">docs<span class="nb">/s</span>caly/</code> have
+        <code class="literal">DO NOT EDIT</code> in a comment that is their
+        second line, the programs under
+        <code class="filename">tests/<wbr>selfhosted/</code> in their first,
+        together with the document they came from. The grammar for
+        TextMate is JSON and can hold no such line, and the
+        productions have none. The language server
+        reads no marker; it knows the generated Scaly files by their
+        paths and shows above each a line that names its generator
+        (<code class="function">generated_<wbr>banner</code> in
+        <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>codelens<wbr>.scaly</code>).</p>
+<p class="para">Held by <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>:
+        it generates into a scratch directory and compares with the
+        tree, so an output edited by hand, and a generator changed
+        without its output, both fail there — for the outputs it
+        lists, which are not all
+        (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Section 5.9.2</a>).</p>
+</section>
+<section id="dev-grammar-outputs" class="section">
+<h3 class="title"><span class="label">5.9.2. </span>A New Output Is Named in Every List of Outputs</h3>
+<p class="para"><span id="dev-grammar-outputs-indexterm-1" class="indexterm"></span>A generator that writes a new file is named in four places:
+        the rule in <code class="filename">codegen/<wbr>rules.scm</code> that makes
+        the file; the list <code class="literal">GENERATED</code> of
+        <code class="filename">mkp</code>, or the file gets a new time at every
+        run; the case of
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> for its
+        stylesheet, or nothing compares it; and, for a file of Scaly,
+        the table in <code class="function">generated_<wbr>banner</code>, which
+        <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> holds against the tree
+        file by file.</p>
+<p class="para">The third place is the one that is forgotten, because a
+        missing line there fails nothing. An output that only a person
+        reads — the colours of an editor, a page of the book — is
+        exactly the one no compiler and no other suite will catch when
+        it is wrong, and so needs the comparison most. As the lists
+        stand, the case for <code class="filename">codegen/<wbr>scaly.dsl</code>
+        compares six of that stylesheet's eight outputs:
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
+        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> are not in it,
+        and <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> is compared but is
+        not in <code class="filename">mkp</code>'s list, and neither are the
+        programs under <code class="filename">tests/<wbr>selfhosted/</code>, which
+        the cases for the test stylesheets compare.</p>
+</section>
+<section id="dev-grammar-engine" class="section">
+<h3 class="title"><span class="label">5.9.3. </span>Only an Engine That Writes the Same Bytes Writes the Files Again</h3>
+<p class="para"><span id="dev-grammar-engine-indexterm-1" class="indexterm"></span><span id="dev-grammar-engine-indexterm-2" class="indexterm"></span><b class="command">.<span class="nb">/m</span>kp</b> rewrites committed sources. An engine
+        that writes one of them differently — another version of the
+        program dazzle was ported from, as a distribution packages it
+        — would show up as a change to
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code>
+        that nobody made, found later and far from its cause. So the
+        script takes dazzle where it can build or find it, takes an
+        <b class="command">openjade</b> only if the program says of itself
+        that it is the build the committed files came from (its name,
+        or its version; <code class="envar">MKP_OPENJADE_<wbr>VERSION</code> admits one
+        more version on purpose), and otherwise generates nothing and
+        says so. Skipping is always safe, because the outputs are in
+        the repository; a fresh checkout has no engine at its first
+        build, and builds.</p>
+<p class="para">That dazzle writes the same bytes is not assumed:
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> is that
+        proof, run in the bar with the engine built from the checkout
+        beside the tree.</p>
+</section>
+<section id="dev-grammar-directory" class="section">
+<h3 class="title"><span class="label">5.9.4. </span>The Engine Writes Where It Stands, and Makes No Directory</h3>
+<p class="para"><span id="dev-grammar-directory-indexterm-1" class="indexterm"></span>The paths in <code class="filename">codegen/<wbr>rules.scm</code> and in
+        the test stylesheets are written from the root of the
+        repository, and the engine opens them from its working
+        directory. <b class="command">.<span class="nb">/m</span>kp</b> is therefore run at the
+        root and nowhere else. A directory that is not there is not
+        made: the engine says that it cannot open the output file,
+        writes the text to its standard output instead and goes on to
+        the next file, so a generator that writes into a new
+        directory needs that directory in the tree first.</p>
+<p class="para">The same property is what lets the test run without
+        touching the tree: each of its cases stands in a scratch
+        directory of its own, where the directories of the outputs
+        were made, and reads stylesheet and document from the tree.
+        A test that generated in the tree and compared afterwards
+        would, for a moment, leave a generated file half written
+        where a suite running beside it reads it.</p>
+</section>
+<section id="dev-grammar-sgml" class="section">
+<h3 class="title"><span class="label">5.9.5. </span>A Generator Is Read as SGML Before It Is Read as Scheme</h3>
+<p class="para"><span id="dev-grammar-sgml-indexterm-1" class="indexterm"></span><span id="dev-grammar-sgml-indexterm-2" class="indexterm"></span><span id="dev-grammar-sgml-indexterm-3" class="indexterm"></span>The files of <code class="filename">codegen/</code> are entities of
+        an SGML document, the stylesheet. Three things follow.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A file that holds a less-than sign or an ampersand
+            before a letter — and a generator of Scaly, of JSON or of
+            XML holds many — is wrapped whole in a CDATA marked
+            section: it begins with <code class="literal">&#60;![CDATA[</code>
+            and ends with <code class="literal">]]&#62;</code>.
+            <code class="filename">codegen/<wbr>helpers.scm</code> and
+            <code class="filename">codegen/<wbr>fodeclare.scm</code> are not
+            wrapped, and a procedure added to them must do without
+            such a character.</p>
+</li>
+<li class="listitem"><p class="para">The files are ASCII. Read as <b class="command">.<span class="nb">/m</span>kp</b>
+            runs the engine, the bytes of a typographic dash in a
+            comment are characters the SGML declaration does not
+            have, and the engine reports each of them.</p>
+</li>
+<li class="listitem"><p class="para">A string of DSSSL has no <code class="literal">\n</code>: the
+            engine takes what stands behind the backslash for the name
+            of a character and reports that it knows none of that
+            name. A line end in a
+            generated file is a line end in the string, which is why
+            the generators are written as long strings broken across
+            lines, with the expressions between them.</p>
+</li>
+</ul>
+</div>
+<p class="para">To SGML an unwrapped less-than sign before a letter is the
+        beginning of a tag, and what stands behind it does not reach
+        Scheme as it was written. Whatever comes of it, the comparison
+        of <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> sees an
+        output that changed.</p>
+</section>
+<section id="dev-grammar-case" class="section">
+<h3 class="title"><span class="label">5.9.6. </span>A Syntax and Its Keyword Differ Only by a Capital</h3>
+<p class="para"><span id="dev-grammar-case-indexterm-1" class="indexterm"></span>The IDs of syntaxes begin with a capital, those of keywords
+        and punctuations are written small, and many pairs differ in
+        nothing else: <code class="literal">Private</code> is the syntax,
+        <code class="literal">private</code> the keyword it begins with. A
+        <code class="tag">link</code> finds the right one only
+        because <code class="filename">scaly.dcl</code> says
+        <code class="literal">NAMECASE GENERAL NO</code>, as XML does. Read
+        with a declaration that folds names, the two IDs are one and
+        the document is invalid. This is why the grammar has a
+        declaration of its own, and why the catalog beside it names
+        that declaration.</p>
+<p class="para">The generators lean on the same convention:
+        <code class="filename">codegen/<wbr>grammar-<wbr>doc.scm</code> asks whether a
+        syntax writes the keyword that is its own ID in small letters,
+        to file the two under one line of the index.</p>
+</section>
+<section id="dev-grammar-property" class="section">
+<h3 class="title"><span class="label">5.9.7. </span>A Property Is a Name in Scaly</h3>
+<p class="para"><span id="dev-grammar-property-indexterm-1" class="indexterm"></span>The value of <code class="tag">property</code> becomes
+        a field of the node's type and a local variable of the
+        procedure that parses it, as it is written. It must therefore
+        be a name Scaly takes, and a keyword is none: the properties
+        <code class="literal">pending_</code>, <code class="literal">returns_</code>,
+        <code class="literal">throws_</code> and <code class="literal">lazy_</code> end in
+        an underscore because the plain words are keywords
+        (<code class="literal">export_</code> and <code class="literal">concept_</code>
+        are written the same way, though those words are none). A
+        property named like a keyword gives a generated parser that
+        declares a variable by a keyword, which the parser reading it
+        refuses. A word that
+        becomes a keyword later (<a class="xref" href="dev-grammar.htm#dev-grammar-keywords">Section 5.9.13</a>)
+        has to be looked for among the properties too.</p>
+<p class="para">The property is also the name the Modeler reads the field
+        by, so renaming one is a change to
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Modeler<wbr>.scaly</code>
+        in the same commit.</p>
+</section>
+<section id="dev-grammar-first" class="section">
+<h3 class="title"><span class="label">5.9.8. </span>The First Content of a Syntax Says Whether It Is This Syntax</h3>
+<p class="para"><span id="dev-grammar-first-indexterm-1" class="indexterm"></span>The first content of a concrete syntax is the one that answers
+        <code class="literal">Different</code>. A required keyword, sign,
+        separator, name or syntax behind it that is missing is
+        <code class="literal">Invalid</code>, an error of the
+        program. A syntax is therefore written so that its first
+        content tells it from everything else that may stand at the
+        same place — in most cases its keyword. Two things follow for
+        an abstract syntax, whose alternatives are tried in the order
+        they are written:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">If two alternatives begin alike, the earlier one
+            commits, and what it then misses is an error. The later
+            one is never tried. An alternative that begins with
+            something general — an identifier, an operand — stands
+            behind those that begin with a keyword.</p>
+</li>
+<li class="listitem"><p class="para">A syntax whose first content is optional has, in
+            effect, no first content: when the optional piece is
+            absent, the second content is the first thing looked at,
+            and it answers <code class="literal">Invalid</code>. The generator
+            knows one such shape and treats it: an identifier in
+            second place behind one optional link answers
+            <code class="literal">Different</code> when the link was not seen
+            (the name of a parameter behind its optional
+            <code class="code">mutable</code>, and the name of a property behind its
+            optional <code class="code">let</code> or <code class="code">var</code>). Any other syntax that begins with
+            an optional content commits at once.</p>
+</li>
+<li class="listitem"><p class="para">A literal is the one content that does not follow the
+            rule: <code class="filename">codegen/<wbr>parser.scm</code> hands on the
+            <code class="literal">Different</code> of
+            <code class="function">parse_<wbr>literal_<wbr>token</code> wherever the
+            literal stands. A syntax with a literal behind its first
+            content therefore answers <code class="literal">Different</code>
+            after it has taken tokens, and what it took is gone. Such
+            a syntax belongs in a required place, where the caller
+            makes an error of the answer. The grammar has one,
+            <code class="literal">Version</code> — a literal, a dot, a literal
+            — and it stands in an optional place of
+            <code class="literal">Package</code>: a version that ends behind its
+            dot is read as no version at all.</p>
+</li>
+</ul>
+</div>
+<p class="para">What goes wrong otherwise is of two kinds. A syntax that
+        commits too early reports a fault in a correct program. A
+        syntax that answers <code class="literal">Different</code> after it has
+        taken tokens drops text silently, and the program that is
+        compiled is not the one that was written; to make that
+        impossible is the reason for the strict rule.</p>
+<p class="para">A change to the grammar is held by everything that is
+        compiled afterwards — the compiler compiles itself with the
+        parser it generates — and in particular by the programs of
+        <code class="filename">tests/<wbr>selfhosted/</code> and the fixtures of
+        <code class="filename">tests/<wbr>regress/</code>, whose names beginning
+        with <code class="literal">xfail_</code> must fail with a given
+        message.</p>
+</section>
+<section id="dev-grammar-optional" class="section">
+<h3 class="title"><span class="label">5.9.9. </span>An Optional Content Passes On an Error Inside It</h3>
+<p class="para"><span id="dev-grammar-optional-indexterm-1" class="indexterm"></span>For an optional content and for a list,
+        <code class="literal">Different</code> means "not there" or "no further
+        item", and the parse goes on behind it. An
+        <code class="literal">Invalid</code> from inside is passed on. It is
+        tempting to treat both alike, and wrong: an optional body
+        whose inner error is taken for "no body" leaves the tokens of
+        the body standing, and the error that is finally reported is a
+        missing brace somewhere outside, or none at all.</p>
+<p class="para">There is one exception, and
+        <code class="function">colon-<wbr>opened?</code> in
+        <code class="filename">codegen/<wbr>helpers.scm</code> computes it: an
+        optional single content whose syntax begins with a separator.
+        A separator is also what ends a statement, so such a syntax
+        commits on a line feed that belongs to nobody, and its
+        <code class="literal">Invalid</code> then means "not there" after all.
+        The grammar has one such syntax in an optional place,
+        <code class="literal">Value</code>. A new syntax should not begin with a
+        separator if it can begin with anything else.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>binding_<wbr>colon_<wbr>value<wbr>.scaly</code>:
+        an error inside an annotation is reported, not swallowed.</p>
+</section>
+<section id="dev-grammar-colon" class="section">
+<h3 class="title"><span class="label">5.9.10. </span>A Separator and the Sign of a Colon Are Two Contents</h3>
+<p class="para"><span id="dev-grammar-colon-indexterm-1" class="indexterm"></span><span id="dev-grammar-colon-indexterm-2" class="indexterm"></span>The lexer hands out one kind of token, <code class="literal">Colon</code>,
+        for three things a source may hold: a line feed, a colon, and
+        <code class="literal">:=</code>. The grammar asks for them in three
+        ways, and they are not interchangeable.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;content colon</code></dt>
+<dd class="listitem"><p class="para">A separator:
+            <code class="methodname">Lexer<wbr>.parse_<wbr>colon</code> takes a line
+            feed or a colon written in the source, and not
+            <code class="literal">:=</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;content link = colon_sign</code></dt>
+<dd class="listitem"><p class="para">The sign:
+            <code class="methodname">Lexer<wbr>.parse_<wbr>punctuation</code> takes
+            only a colon that was written, never a line feed. This is
+            what opens the annotation of a type.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;content link = becomes</code></dt>
+<dd class="listitem"><p class="para">The assignment sign. The punctuation's value
+            is <code class="literal">=</code>, and
+            <code class="methodname">Lexer<wbr>.parse_<wbr>punctuation</code> answers
+            it for a <code class="classname">ColonToken</code> whose
+            <code class="property">becomes</code> is
+            true.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A place where a type may be announced is written with the
+        sign. Written with the separator, the name of one line and the
+        name and type of the next are read as one annotated name: in a
+        union whose variants stand a line each, a variant without a
+        payload took the following variant for its type, and every
+        variant behind it was shifted by one, without an error.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>union_<wbr>unit_<wbr>variant_<wbr>line_<wbr>feed<wbr>.scaly</code>
+        and <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>binding_<wbr>colon_<wbr>value<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-grammar-peek" class="section">
+<h3 class="title"><span class="label">5.9.11. </span>What Continues a Statement Reads the Separator in Front of Itself</h3>
+<p class="para"><span id="dev-grammar-peek-indexterm-1" class="indexterm"></span><span id="dev-grammar-peek-indexterm-2" class="indexterm"></span>An <code class="code">else</code>, a <code class="code">case</code> and a
+        <code class="code">when</code> usually stand on a line of their own, behind
+        the separator that ends the statement before them. That
+        separator must belong to the statement when nothing follows,
+        and must be passed over when one of these words follows. The
+        three syntaxes say <code class="literal">peek</code> for this: their
+        procedures take a <code class="classname">LexerState</code> first, read
+        a separator if there is one, and ask for their keyword; if it
+        is not there they restore the state and answer
+        <code class="literal">Different</code>, and the separator is again the
+        end of the statement.</p>
+<p class="para">The other way round — an arm that takes the separator
+        <em class="emphasis">behind</em> its statement — reads well in the
+        grammar and is wrong: after the last arm the enclosing
+        statement finds no end, and the next line becomes part of it.
+        The line behind an <code class="code">if</code> whose body, written without
+        braces, ended in a <code class="code">choose</code> became a part of that
+        body, and the value a function was to answer there was
+        answered only where the condition held. A syntax that continues a
+        statement on a new line is a <code class="literal">peek</code> syntax
+        that begins with its keyword, and an arm does not end with a
+        separator of its own.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>absorbed_<wbr>after_<wbr>choose<wbr>.scaly</code>
+        and its control <code class="filename">tests/<wbr>regress/<wbr>absorbed_<wbr>after_<wbr>choose_<wbr>ok<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-grammar-end" class="section">
+<h3 class="title"><span class="label">5.9.12. </span>Nothing Is Left Over After a Program</h3>
+<p class="para"><span id="dev-grammar-end-indexterm-1" class="indexterm"></span>A parser of this kind ends when its top syntax has no further
+        item, and an item that answers <code class="literal">Different</code>
+        ends a list quietly. Without a last check, a token nothing
+        takes — a stray closing parenthesis, a character the lexer
+        calls invalid — would end the program at that place, and
+        everything behind it would not be compiled, with status 0.
+        <code class="filename">codegen/<wbr>parser.scm</code> therefore writes one
+        thing into <code class="function">parse_<wbr>program</code> that it writes
+        into no other procedure: behind the last statement it skips
+        separators and demands the end of the text, or throws
+        <code class="literal">unexpected trailing input - the construct before this
+        point did not parse</code>.</p>
+<p class="para">This is also how an invalid token becomes an error. The
+        message names the place where the parse stopped, which is
+        where the fault is or shortly behind it.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>trailing_<wbr>tokens<wbr>.scaly</code>
+        and <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dollar_<wbr>sigil<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-grammar-keywords" class="section">
+<h3 class="title"><span class="label">5.9.13. </span>A Keyword Is an Identifier the Parser Does Not Take for a Name</h3>
+<p class="para"><span id="dev-grammar-keywords-indexterm-1" class="indexterm"></span><span id="dev-grammar-keywords-indexterm-2" class="indexterm"></span>The lexer has no keywords.
+        <code class="methodname">Lexer<wbr>.parse_<wbr>keyword</code> takes an
+        identifier token whose text is the word asked for, and
+        <code class="methodname">Lexer<wbr>.parse_<wbr>identifier</code> refuses an
+        identifier that is in the parser's set of keywords. A word is
+        a keyword because it is a <code class="tag">keyword</code> element of the
+        grammar, and for no other reason.</p>
+<p class="para">So a new <code class="tag">keyword</code> element does two things at
+        once. It lets a syntax link to the word; and it takes the
+        word away as a name from every program, every package and the
+        compiler's own source, in the moment the generated parser is
+        built. Before a keyword is added, the tree is searched for the
+        word used as a name. The language server, the two editor files
+        and the book's pages take their lists from the same elements
+        and need no further change.</p>
+<p class="para">Four keywords — <code class="code">trait</code>, <code class="code">implement</code>,
+        <code class="code">extends</code>, <code class="code">macro</code> — are linked from no
+        syntax. They are kept as keywords so that no program uses them
+        as names. The parser can only say what it expected at such a line,
+        so <code class="methodname">Modeler<wbr>.reserved_<wbr>word_note</code> looks
+        at the line of a parse error and answers a sentence that says
+        the word is reserved; and
+        <code class="filename">codegen/<wbr>highlight.scm</code> has the same four
+        words as <code class="literal">reserved-<wbr>words</code>, to leave them out
+        of what completion offers. The three lists are kept alike by
+        hand.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>reserved_<wbr>trait<wbr>.scaly</code>;
+        the lists of the language server by
+        <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>.</p>
+</section>
+<section id="dev-grammar-opchars" class="section">
+<h3 class="title"><span class="label">5.9.14. </span>The Operator Characters Are Said Twice in the Lexer and Once Beside It</h3>
+<p class="para"><span id="dev-grammar-opchars-indexterm-1" class="indexterm"></span><span id="dev-grammar-opchars-indexterm-2" class="indexterm"></span>There is no token for an operator.
+        <code class="methodname">Lexer<wbr>.scan_<wbr>operator</code> answers an
+        <code class="literal">Identifier</code> for a run of the eleven operator
+        characters <code class="literal">+ - * / = % &#38; | ~ &#60; &#62;</code>,
+        and an operator is nothing but an identifier made of these
+        alone. The set stands in three places: where
+        <code class="methodname">Lexer<wbr>.advance</code> decides that an
+        operator begins, where
+        <code class="methodname">Lexer<wbr>.scan_<wbr>operator</code> decides that it
+        goes on, and in the table <code class="literal">op<span class="nb">-c</span>hars</code> of
+        <code class="filename">codegen/<wbr>highlight.scm</code>, from which the
+        language server's <code class="function">is_op_char</code> and the
+        character classes of the two editor files are generated. A
+        change to one is made in all three.</p>
+<p class="para">The caret is not among them, and that is on purpose: it is
+        the sign in front of a lifetime, and
+        <code class="code">&#38;^this v</code> has to be the operator
+        <code class="code">&#38;</code> followed by <code class="code">^this</code>. As an
+        operator character it would join the run. The exclamation mark
+        and the question mark are punctuation too. The operators written as words — <code class="code">and</code>,
+        <code class="code">or</code>, <code class="code">not</code>, <code class="code">xor</code>, and
+        <code class="code">div</code> and <code class="code">mod</code>, which the grammar's
+        level <code class="literal">product</code> names — are
+        ordinary identifiers to the lexer and to the parser; they are
+        operators by their names, later.
+        <code class="filename">codegen/<wbr>highlight.scm</code> lists the first four
+        (<code class="literal">word<span class="nb">-o</span>perators</code>) so that the language server
+        and the editors can colour them and completion can offer
+        them.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, whose
+        checks of the semantic tokens include that a caret is no
+        operator.</p>
+</section>
+<section id="dev-grammar-payload" class="section">
+<h3 class="title"><span class="label">5.9.15. </span>What a Token Holds Is Copied Before the Lexer Scans On</h3>
+<p class="para"><span id="dev-grammar-payload-indexterm-1" class="indexterm"></span><span id="dev-grammar-payload-indexterm-2" class="indexterm"></span>The lexer makes the text of an identifier, an attribute or a
+        literal as a <code class="code">String^this</code>: on the page the lexer
+        itself lives on. That text belongs to the token, and the token
+        is replaced by the next scan. So nothing hands a token's
+        string out as it is.
+        <code class="methodname">Lexer<wbr>.parse_<wbr>identifier</code> and
+        <code class="methodname">Lexer<wbr>.parse_<wbr>attribute</code> answer a new
+        string made from the token's characters, and
+        <code class="function">parse_<wbr>literal_<wbr>token</code> in the parser copies
+        the text of every kind of literal that has one before it
+        empties the token.
+        A new procedure that hands out what a token holds copies it in
+        the same way: a node that kept the token's own string would
+        keep memory of the lexer, which, as the comment beside the
+        copy in <code class="filename">codegen/<wbr>parser.scm</code> says, a later
+        token may use again.</p>
+<p class="para">The other half of the rule is where the lexer lives. The
+        initializer of <code class="classname">Parser</code> makes it with
+        <code class="code">Lexer^this(text)</code>, and the comment beside that line
+        in <code class="filename">codegen/<wbr>parser.scm</code> says why the mark is
+        no decoration: with it the parser is an object on a page, and
+        the lexer and the keyword tables are built on that page;
+        without it a parser on the stack asks for the page of an
+        address that has none. How regions and pages work is the
+        subject of <a class="xref" href="dev-memory.htm">Chapter 8</a>. No test is written
+        for this rule alone; every compilation runs through it.</p>
+</section>
+<section id="dev-grammar-comment" class="section">
+<h3 class="title"><span class="label">5.9.16. </span>A Comment Leaves the Line Feed That Ends It</h3>
+<p class="para"><span id="dev-grammar-comment-indexterm-1" class="indexterm"></span>A comment from a semicolon to the end of its line is skipped
+        up to the line feed and not beyond: the line feed is the
+        separator of the statement the comment stands behind.
+        <code class="methodname">Lexer<wbr>.handle_<wbr>single_<wbr>line_<wbr>comment</code>
+        stops at it, and the code that finds the semicolon reads no
+        character past it before it knows that no asterisk follows. A
+        scan that reads one character too many takes the line feed of
+        a comment that is nothing but its semicolon, and the comment
+        then runs through the next line: an <code class="code">if</code> on that
+        line disappears, and its block runs for every value. A comment
+        between <code class="literal">;*</code> and <code class="literal">*;</code> may
+        hold another such comment;
+        <code class="methodname">Lexer<wbr>.handle_<wbr>multi_<wbr>line_<wbr>comment</code> calls
+        itself.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>empty_<wbr>comment_<wbr>line<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-grammar-folded" class="section">
+<h3 class="title"><span class="label">5.9.17. </span>A Colon That Ends Its Line and the Line Feed Are One Separator</h3>
+<p class="para"><span id="dev-grammar-folded-indexterm-1" class="indexterm"></span>Several line feeds in a row are one separator, and so is a
+        colon followed by the end of its line: where
+        <code class="methodname">Lexer<wbr>.advance</code> has read a colon and
+        finds a line feed behind it, it reads the line feeds too and
+        answers one token. As two separators, <code class="code">case 1:</code>
+        with its statement on the next line had an empty statement
+        between them; the arm took that, and the line below ran for
+        every value. The folded token is still a colon that was
+        written (<code class="property">line_feed</code> is false), because the
+        colon of an annotation may end its line as well.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>case_<wbr>colon_<wbr>next_<wbr>line<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-grammar-invalid" class="section">
+<h3 class="title"><span class="label">5.9.18. </span>What No Token Begins With Is an Invalid Token, Not a Sign</h3>
+<p class="para"><span id="dev-grammar-invalid-indexterm-1" class="indexterm"></span><code class="methodname">Lexer<wbr>.advance</code> lists the characters a
+        token begins with, and its last branch answers
+        <code class="literal">Invalid</code> for every other. The list of
+        punctuation there is the list of the grammar's
+        <code class="tag">punctuation</code> elements without
+        <code class="literal">colon_sign</code> and <code class="literal">becomes</code>,
+        which a <code class="literal">Colon</code> token answers for
+        (<a class="xref" href="dev-grammar.htm#dev-grammar-colon">Section 5.9.10</a>): a character that is taken
+        out of the grammar is taken out of that list in the same
+        change. A character that still lexes as punctuation and that
+        no syntax asks for is not an error where it stands — it ends
+        the list it stands in, quietly — and it is only the check at
+        the end of the program (<a class="xref" href="dev-grammar.htm#dev-grammar-end">Section 5.9.12</a>)
+        that makes a fault of it. An underscore begins no token
+        either: a name begins with a letter, so
+        <code class="code">let _a 1</code> fails in the parser, which reports that it
+        expected a binding behind <code class="code">let</code>.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dollar_<wbr>sigil<wbr>.scaly</code>.</p>
+</section>
+</section>
+<section id="dev-grammar-tests" class="section">
+<h2 class="title"><span class="label">5.10. </span>What Holds the Front End</h2>
+<p class="para"><span id="dev-grammar-tests-indexterm-1" class="indexterm"></span><span id="dev-grammar-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> is the test of
+      the generators. It takes a compiler as its argument, builds the
+      engine with it from the dazzle checkout beside the tree (or takes
+      the engine <code class="envar">DAZZLE_<wbr>PREBUILT</code> names), runs each of
+      the five stylesheets in a scratch directory and compares every
+      output it lists with the committed file. Without a checkout of
+      dazzle it says <samp class="computeroutput">dazzle-<wbr>codegen: SKIP</samp>
+      and ends well. <code class="filename">tools/<wbr>bar.sh</code> runs it in its
+      lane for dazzle, behind that repository's own suite.</p>
+<p class="para">The lexer and the parser each end with a function
+      <code class="function">test</code> that scans or parses a few small
+      texts and answers the number of the first check that failed.
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler<wbr>.scaly</code>
+      calls them with those of the later stages, and the program
+      <code class="filename">tests/<wbr>aot/<wbr>scalyc_<wbr>test_<wbr>exit<wbr>.scaly</code> ends with
+      the answer as its status. The text of the parser's function is
+      part of <code class="filename">codegen/<wbr>parser.scm</code>, like the rest
+      of that file.</p>
+<p class="para">Beyond these, the front end is held by what is compiled
+      through it. Every suite parses; the ones that are about syntax
+      are the literate tests — the programs under
+      <code class="filename">tests/<wbr>selfhosted/</code>, run by
+      <code class="filename">tests/<wbr>selfhosted/<wbr>run.sh</code> — and the fixtures
+      of <code class="filename">tests/<wbr>regress/</code> named in the sections
+      above, each of which is a shape the lexer or the parser once
+      read wrongly. A new rule of the grammar gets a fixture there: a
+      program that must print <code class="literal">PASS</code>, or one whose
+      name begins with <code class="literal">xfail_</code> and that must fail
+      with the message its comment gives. How these suites are run is said in
+      <a class="xref" href="dev-testing.htm">Chapter 4</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-compiler.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. The Compiler</span></a><a rel="next" class="next" href="dev-modeler.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. From the Syntax to the Model</span></a></nav>
+</footer>
+</body>
+</html>

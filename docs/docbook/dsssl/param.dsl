@@ -197,8 +197,10 @@
 ;; line, and a command with a blank in it: is no line ended at a blank
 ;; of an option or a command, unless the thing is wider than its line?
 ;; The pages of HTML do it. The printed page asks the engine for it
-;; (inhibit-line-breaks?:), which no dazzle does yet: there a line may
-;; still end at such a blank.
+;; (inhibit-line-breaks?:): a dazzle of 2026-12-25 that lays out one
+;; page sequence for a key does it, an older one takes the
+;; characteristic and does nothing -- there a line may still end at
+;; such a blank.
 (define %name-keep-blanks% #t)
 
 ;; The sign at the end of a line that ends in a name by force -- the
@@ -339,6 +341,28 @@
 
 ;; The level of heading a simplesect has where it stands in no section.
 (define %default-simplesect-level% 4)
+
+;; ==== A set of books
+
+;; Of a set of books: the book that is set, by its xml:id -- its title
+;; page, its contents, its pages, and nothing of the set or of its other
+;; books. So one document gives a file for each of its books, each by a
+;; run of its own (-V '(define %set-book% "guide")'), numbered as they
+;; are in the set. A reference that leads into another book is then
+;; text and no link, and what it says names the book
+;; (%xref-other-book%). An ID no book has stops the engine. For the
+;; printed pages alone: the pages of HTML are those of the whole set.
+;; #f: the set, book behind book.
+(define %set-book% #f)
+
+;; Does a reference that leads into ANOTHER book of a set say the book,
+;; and behind a number the title too -- "Chapter 2, "Tides", in The
+;; Coast" where it says "Chapter 2" in its own book? Every book of a set
+;; has its Chapter 1, and a reader of one has the other as another file
+;; or another volume. The words are those of the language
+;; ("xref-other-book"). #f: a reference says what it says in its own
+;; book.
+(define %xref-other-book% #t)
 
 ;; ==== Title pages
 
@@ -617,11 +641,13 @@
 (define %index-balance-columns% #t)
 
 ;; Does an index that stands in a flow of pages -- in a book set as one
-;; flow (%component-pages% #f), in an article -- begin a page? The
-;; engine keeps a heading with the block behind it and not with columns
-;; that begin behind it: without the new page the heading of an index
-;; may stand alone at the foot of a page, its columns on the next. (An
-;; index with pages of its own begins one in any case.)
+;; flow (%component-pages% #f), in an article -- begin a page? An
+;; engine before the one of 2026-12-25 that keeps a heading with the
+;; columns behind it kept it only with a block: without the new page
+;; the heading of an index may stand alone there at the foot of a page,
+;; its columns on the next. With the newer engine #f lets the index run
+;; on in its flow. (An index with pages of its own begins one in any
+;; case.)
 (define %index-new-page% #t)
 
 ;; Is the word of an entry of the index said again where its lines go on,

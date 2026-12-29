@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. How the File Is Written – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of">
+<link rel="next" href="dev-fonts.html" title="Chapter 3. Fonts">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 2. How the File Is Written</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-fonts.html" title="Chapter 3. Fonts"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-file" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>How the File Is Written</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-file.html#dev-file-example"><span class="label">2.1. </span>A Whole File</a></li>
+<li class="section"><a href="dev-file.html#dev-file-content"><span class="label">2.2. </span>The Content of a Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-state"><span class="label">2.3. </span>What the Document Keeps of an Open Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-values"><span class="label">2.4. </span>How Values Are Spelled</a></li>
+<li class="section"><a href="dev-file.html#dev-file-finish"><span class="label">2.5. </span>Finishing: Numbers First, Then the Objects</a></li>
+<li class="section"><a href="dev-file.html#dev-file-outline"><span class="label">2.6. </span>The Outline and Its Counts</a></li>
+<li class="section"><a href="dev-file.html#dev-file-must"><span class="label">2.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-file.html#dev-file-same-bytes"><span class="label">2.7.1. </span>The Same Calls Write the Same Bytes</a></li>
+<li class="section"><a href="dev-file.html#dev-file-numbered-first"><span class="label">2.7.2. </span>Every Object Has Its Number Before the First Is Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-order"><span class="label">2.7.3. </span>Objects Are Written in the Order of Their Numbers, Each Once</a></li>
+<li class="section"><a href="dev-file.html#dev-file-height"><span class="label">2.7.4. </span>A Position Is Turned Round With the Height of Its Own Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-integers"><span class="label">2.7.5. </span>Lengths Are Whole Numbers Until They Are Spelled</a></li>
+<li class="section"><a href="dev-file.html#dev-file-restore"><span class="label">2.7.6. </span>What the Document Remembers of the State Is Forgotten at a Restore</a></li>
+<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.8. </span>Edges the Code Does Not Guard</a></li>
+<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.9. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-file-indexterm-1" class="indexterm"></span>All of the file is written by one module,
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code>, in two
+    steps. While a program places its marks, each call appends a few
+    bytes of a page's content to one buffer and notes what does not
+    belong to a page's content in flat lists. When the program asks for
+    the file, <code class="function">finish</code> gives every object its
+    number and then writes the objects one after the other. This
+    chapter follows both steps; fonts and images, which have chapters
+    of their own (<a class="xref" href="dev-fonts.html">Chapter 3</a>,
+    <a class="xref" href="dev-images.html">Chapter 4</a>), come in only as far as the file's
+    structure needs them.</p>
+<section id="dev-file-example" class="section">
+<h2 class="title"><span class="label">2.1. </span>A Whole File</h2>
+<p class="para"><span id="dev-file-example-indexterm-1" class="indexterm"></span>A small program that has a little of everything:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.set_title(<span class="s">"Small"</span>)
+doc.begin_page(<span class="n">200000</span>, <span class="n">100000</span>)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">40000</span>, <span class="s">"Tide (high)"</span>)
+doc.line(<span class="n">20000</span>, <span class="n">45500</span>, <span class="n">180000</span>, <span class="n">45500</span>, <span class="n">500</span>)
+doc.add_destination(<span class="s">"top"</span>, <span class="n">0</span>)
+doc.add_link(<span class="n">20000</span>, <span class="n">28000</span>, <span class="n">60000</span>, <span class="n">16000</span>, <span class="s">"https://scaly.io/"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"dev-file-small.pdf"</span>))</code></pre>
+<p class="para">And the file it writes, all of it. The content of a page is
+      not compressed, so the file is text but for four bytes of its
+      second line, which are shown as full stops here; three long lines, those of
+      the font, the page and the link, are folded.</p>
+<pre class="screen">
+%PDF-1.4
+%....
+1 0 obj
+&#60;&#60; /Type /Catalog /Pages 2 0 R /Dests 7 0 R &#62;&#62;
+endobj
+2 0 obj
+&#60;&#60; /Type /Pages /Count 1 /Kids [ 4 0 R ] &#62;&#62;
+endobj
+3 0 obj
+&#60;&#60; /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding
+    &#62;&#62;
+endobj
+4 0 obj
+&#60;&#60; /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Resources &#60;&#60; /ProcSet
+    [/PDF /Text /ImageB /ImageC /ImageI] /Font &#60;&#60; /F1 3 0 R &#62;&#62; &#62;&#62; /Contents 5
+    0 R /Annots [ 6 0 R ] &#62;&#62;
+endobj
+5 0 obj
+&#60;&#60; /Length 99 &#62;&#62;
+stream
+0 0 0.784 rg 0 0 0.784 RG
+BT /F1 12 Tf 20 60 Td (Tide \(high\)) Tj ET
+0.5 w 20 54.5 m 180 54.5 l S
+endstream
+endobj
+6 0 obj
+&#60;&#60; /Type /Annot /Subtype /Link /Rect [20 56 80 72] /Border [0 0 0] /A &#60;&#60; /S
+    /URI /URI (https://scaly.io/) &#62;&#62; &#62;&#62;
+endobj
+7 0 obj
+&#60;&#60;
+/top [4 0 R /XYZ 0 100 null]
+&#62;&#62;
+endobj
+8 0 obj
+&#60;&#60; /Title (Small) /Producer (Scaly pdf) &#62;&#62;
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000077 00000 n 
+0000000136 00000 n 
+0000000233 00000 n 
+0000000423 00000 n 
+0000000571 00000 n 
+0000000698 00000 n 
+0000000748 00000 n 
+trailer
+&#60;&#60; /Size 9 /Root 1 0 R /Info 8 0 R &#62;&#62;
+startxref
+806
+%%EOF</pre>
+<p class="para">From the top: the head with the version; object 1, the
+      catalog, from which a reader finds everything else; object 2,
+      the list of the pages; object 3, the one font the page uses, by
+      name; object 4, the page, with its size, the fonts and images
+      its content may name, its content and its link; object 5, the
+      content, three lines for three calls; object 6, the link; object
+      7, the named destinations; object 8, what the file says of
+      itself; then the table that says at which byte each object
+      begins, and the trailer that names the catalog and the
+      information and says where the table is.</p>
+<p class="para">Every number of the program went through two changes. It was
+      divided by a thousand, since a PDF counts in points: 12000
+      became <code class="literal">12</code>, 500 became <code class="literal">0.5</code>.
+      And every y was taken from the height of the page, since a PDF
+      counts from the bottom: the baseline at 40000 on a page 100000
+      high is at <code class="literal">60</code>.</p>
+</section>
+<section id="dev-file-content" class="section">
+<h2 class="title"><span class="label">2.2. </span>The Content of a Page</h2>
+<p class="para"><span id="dev-file-content-indexterm-1" class="indexterm"></span><span id="dev-file-content-indexterm-2" class="indexterm"></span>The field <code class="property">content</code> of a document is the
+      content of all its pages, one after the other, as the bytes that
+      go into the file. A page is a range of it:
+      <code class="function">begin_page</code> notes in
+      <code class="property">page_start</code> where the buffer ends at that
+      moment, and beside it the page's width and height. Every
+      procedure that places a mark appends the operators of PDF for it,
+      one line a mark:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">the call</th>
+<th class="entry" scope="col">what it appends</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">set_color</code></td>
+<td class="entry">the colour twice, for filling and for lines:
+              <code class="literal">r g b rg r g b RG</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">text</code> and its kin, through
+              <code class="function">show_text</code></td>
+<td class="entry"><code class="literal">BT <span class="nb">/F</span></code><var class="replaceable">n</var>
+              <var class="replaceable">size</var> <code class="literal">Tf</code>,
+              the spacing with <code class="literal">Tc</code> where it
+              changed, <var class="replaceable">x y</var>
+              <code class="literal">Td</code>, the run with
+              <code class="literal">Tj</code> or <code class="literal">TJ</code>,
+              <code class="literal">ET</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">line</code></td>
+<td class="entry"><var class="replaceable">thickness</var>
+              <code class="literal">w</code>, <code class="literal">m</code>,
+              <code class="literal">l</code>, <code class="literal">S</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dashed_line</code></td>
+<td class="entry"><code class="literal">q</code>, the pattern and the phase
+              with <code class="literal">d</code>, the line as above,
+              <code class="literal">Q</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">fill_rectangle</code></td>
+<td class="entry"><code class="literal">q</code>, the colour with
+              <code class="literal">rg</code>, <code class="literal">re f</code>,
+              <code class="literal">Q</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">circle</code>,
+              <code class="function">fill_circle</code></td>
+<td class="entry">the thickness and four curves closed, then
+              <code class="literal">S</code>; or <code class="literal">q</code>, the
+              colour, the four curves and <code class="literal">f Q</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">begin_path</code> to
+              <code class="function">end_path</code></td>
+<td class="entry"><code class="literal">q</code>, the colours with
+              <code class="literal">rg</code> and <code class="literal">RG</code>, the
+              thickness, <code class="literal">J</code>, <code class="literal">j</code>
+              and for pointed corners <code class="literal">4 M</code>; the
+              points with <code class="literal">m</code>, <code class="literal">l</code>,
+              <code class="literal">c</code>, <code class="literal">h</code>; then
+              <code class="literal">B</code>, <code class="literal">f</code>,
+              <code class="literal">S</code> or <code class="literal">n</code>, with a
+              star for the even-odd rule, and
+              <code class="literal">Q</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">save</code>,
+              <code class="function">restore</code></td>
+<td class="entry"><code class="literal">q</code>, <code class="literal">Q</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">clip</code></td>
+<td class="entry"><code class="literal">re W n</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">turn</code></td>
+<td class="entry">six numbers and <code class="literal">cm</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">image</code></td>
+<td class="entry"><code class="literal">q</code>, a matrix with
+              <code class="literal">cm</code>, <code class="literal"><span class="nb">/I</span>m</code><var class="replaceable">n</var>
+              <code class="literal">Do</code>, <code class="literal">Q</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A font is named <code class="literal"><span class="nb">/F</span></code> and its number plus
+      one, an image <code class="literal"><span class="nb">/I</span>m</code> and its number plus one; the
+      page object later says which objects those names stand for. A
+      run in a standard font is a string of one byte a character, in
+      parentheses; a run in a font given is the numbers of its glyphs
+      in hexadecimal digits, and where pairs of it kern, an array of
+      such pieces with the kerning between them
+      (<a class="xref" href="dev-fonts.html">Chapter 3</a>).</p>
+<p class="para"><span id="dev-file-content-indexterm-3" class="indexterm"></span>A circle is four cubic curves, a quarter each. Their control
+      points lie 0.5522847 of the radius from the ends along the
+      tangents, which makes the curve meet the circle in the middle of
+      each quarter; <code class="function">circle_path</code> computes that
+      length in whole numbers, the radius times 5522847 divided by ten
+      million.</p>
+<p class="para"><span id="dev-file-content-indexterm-4" class="indexterm"></span><code class="function">turn</code> writes one matrix for scaling about
+      a point and turning about it. With the point in the file's
+      coordinates, (px, py), cos and sin of the quarter turn -- each 0,
+      1 or -1 -- and the two scales in thousandths, its six numbers
+      are a = cos sx, b = sin sx, c = -sin sy, d = cos sy, and the two
+      that keep the point where it is: e = px - (a px + c py) / 1000
+      and f = py - (b px + d py) / 1000. The first four are written as
+      lengths are, which divides them by the thousand the scales were
+      given in. <code class="function">image</code> writes the matrix that maps
+      the unit square, in which a PDF draws every image, onto the
+      rectangle: its width, 0, 0, its height, and its lower left
+      corner.</p>
+</section>
+<section id="dev-file-state" class="section">
+<h2 class="title"><span class="label">2.3. </span>What the Document Keeps of an Open Page</h2>
+<p class="para"><span id="dev-file-state-indexterm-1" class="indexterm"></span><span id="dev-file-state-indexterm-2" class="indexterm"></span><span id="dev-file-state-indexterm-3" class="indexterm"></span>Three fields follow the page that is being written.
+      <code class="property">cur_height</code> is its height, from which every
+      y is taken. <code class="property">cur_color</code> is the colour last
+      written by <code class="function">set_color</code>, as one number, so
+      that a call with the same colour writes nothing; -1 is
+      <span class="quote">“not known”</span>. <code class="property">cur_spacing</code> is the
+      spacing of characters last written, for the same reason.
+      <code class="function">begin_page</code> sets the three anew: the
+      height, the colour to <span class="quote">“not known”</span>, so that the first
+      colour of a page is written whatever it is, and the spacing to
+      0, which is what a page of a PDF begins with. The field
+      <code class="property">open</code> is set and never asked.</p>
+<p class="para">The colours of <code class="function">fill_rectangle</code>,
+      <code class="function">fill_circle</code> and of a path are written
+      between <code class="literal">q</code> and <code class="literal">Q</code>, so the
+      state of the page is afterwards what it was, and
+      <code class="property">cur_color</code> stays true without being
+      touched. For a path that holds only as long as no colour is set
+      and no spaced text is placed between
+      <code class="function">begin_path</code> and
+      <code class="function">end_path</code>: the <code class="literal">Q</code> of
+      <code class="function">end_path</code> takes such a colour back in the
+      file, and unlike <code class="function">restore</code> it resets nothing
+      the document remembers.</p>
+</section>
+<section id="dev-file-values" class="section">
+<h2 class="title"><span class="label">2.4. </span>How Values Are Spelled</h2>
+<p class="para"><span id="dev-file-values-indexterm-1" class="indexterm"></span>The last part of the module is a handful of procedures that
+      append one value to a buffer, the content or the file. Every value
+      that is written goes through them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_int</code>, <code class="function">put_padded</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-2" class="indexterm"></span><span id="dev-file-values-indexterm-3" class="indexterm"></span>a whole number in decimal digits; and one in exactly ten
+            digits, for the table of offsets.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_length</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-4" class="indexterm"></span>a number of thousandths as a decimal number: the whole
+            part, and, if anything is left, a point and up to three
+            digits without zeros at the end. 72000 is
+            <code class="literal">72</code>, 54500 is <code class="literal">54.5</code>,
+            -40000 is <code class="literal"><span class="nb">-4</span>0</code>. Lengths, the numbers of
+            a matrix and the parts of a colour all go this way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_fraction</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-5" class="indexterm"></span>a quotient of two numbers with up to six places, cut off
+            and not rounded: the kerning between two pieces of a run,
+            and the matrix of a form, which needs more than three
+            places.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">color_<wbr>operands</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-6" class="indexterm"></span>three parts of a colour, each from 0 to 255, as numbers
+            from 0 to 1: the part times 1000 divided by 255, spelled
+            as a length is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_string</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-7" class="indexterm"></span>a string in parentheses. A parenthesis and a backslash in
+            it get a backslash before them; a byte below 32 and the
+            byte 127 are written as a backslash and three octal
+            digits; every other byte goes as it is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_name</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-8" class="indexterm"></span>a name, without its slash: ASCII letters, digits, the
+            underscore, the hyphen and the full stop as they are, every
+            other byte as a number sign and two hexadecimal
+            digits.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_text</code>, <code class="function">put_utf16</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-9" class="indexterm"></span><span id="dev-file-values-indexterm-10" class="indexterm"></span>a text a reader shows, the title and the titles of the
+            outline: as a string while every byte of it is ASCII, else
+            in hexadecimal digits as UTF-16 behind the mark
+            <code class="literal">FEFF</code>, a character beyond the basic
+            plane as two units.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_hex</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-11" class="indexterm"></span>a byte as two hexadecimal digits, in capitals.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-file-finish" class="section">
+<h2 class="title"><span class="label">2.5. </span>Finishing: Numbers First, Then the Objects</h2>
+<p class="para"><span id="dev-file-finish-indexterm-1" class="indexterm"></span><span id="dev-file-finish-indexterm-2" class="indexterm"></span><code class="function">finish</code> answers the file it built before,
+      if there is one. Otherwise it first has the images decoded that
+      wait for it (<a class="xref" href="dev-images.html">Chapter 4</a>) and then counts
+      through what the document holds to give every object its number,
+      in the order the objects will be written:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">number</th>
+<th class="entry" scope="col">object</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">1</td>
+<td class="entry">the catalog</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">the page tree</td>
+</tr>
+<tr class="row"><td class="entry">from 3</td>
+<td class="entry">one for each standard font a page uses, in the
+              order of their numbers</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">five for each font given that a page uses: the
+              font, its descendant, its descriptor, its file, its map
+              back to characters</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">one for each image taken, and one more behind it
+              for an image with a soft mask</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">two for each page: the page and its content</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">one for each link</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">one for the destinations, if there are any</td>
+</tr>
+<tr class="row"><td class="entry">then</td>
+<td class="entry">one for the root of the outline and one for each of
+              its entries, if there are any</td>
+</tr>
+<tr class="row"><td class="entry">last</td>
+<td class="entry">the information</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Then the file is written from its first byte to its
+      last:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The head</dt>
+<dd class="listitem"><p class="para"><span id="dev-file-finish-indexterm-3" class="indexterm"></span><code class="literal">%PDF<span class="nb">-1</span>.4</code>, or
+            <code class="literal">%PDF<span class="nb">-1</span>.6</code> if one of the fonts given has
+            PostScript outlines -- the loop looks at every font given,
+            used or not --, and a second comment line of four bytes
+            above 127, which tells a program that looks at the
+            beginning of a file that this is not text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The catalog</dt>
+<dd class="listitem"><p class="para">names the page tree and, where there are any, the
+            destinations (<code class="literal"><span class="nb">/D</span>ests</code>), the outline
+            (<code class="literal"><span class="nb">/O</span>utlines</code>, with
+            <code class="literal"><span class="nb">/P</span>ageMode <span class="nb">/U</span>seOutlines</code>, which makes a
+            reader show it) and, written out in place, the page labels
+            (<code class="literal"><span class="nb">/P</span>ageLabels</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The page tree</dt>
+<dd class="listitem"><p class="para">is flat: one object that counts the pages and lists
+            them all.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A page</dt>
+<dd class="listitem"><p class="para">has its size as <code class="literal"><span class="nb">/M</span>ediaBox</code>, its
+            resources, its content and, if links lie on it, their
+            objects as <code class="literal"><span class="nb">/A</span>nnots</code>. The resources are
+            the same on every page: every font some page uses and
+            every image the document took, whether this page names
+            them or not. That is why a font is noted per document and
+            not per page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The content of a page</dt>
+<dd class="listitem"><p class="para">is its range of <code class="property">content</code>, from its
+            own <code class="property">page_start</code> to the next page's or
+            to the end of the buffer, with its length before it. That
+            is all <code class="function">end_page</code> would have to do, and
+            why it does nothing: what is appended after it lies before
+            the next page's start and so in this page's range, and
+            what was appended before the first page's start lies in no
+            range.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A link</dt>
+<dd class="listitem"><p class="para"><span id="dev-file-finish-indexterm-4" class="indexterm"></span>is an annotation with its rectangle, no border, and
+            either an action that opens its address or the name of its
+            destination. Its record holds the page it lies on, and its
+            rectangle is turned round with the height of that
+            page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The destinations</dt>
+<dd class="listitem"><p class="para">are one dictionary from each name to a page object and
+            a height, <code class="literal"><span class="nb">/X</span>YZ 0</code>
+            <var class="replaceable">y</var> <code class="literal">null</code>: the
+            left edge, that height at the top of the window, the zoom
+            left as it is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The outline</dt>
+<dd class="listitem"><p class="para">is written by <code class="function">write_<wbr>outline</code>,
+            below.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The information</dt>
+<dd class="listitem"><p class="para">holds the title, if one was set, and
+            <code class="literal"><span class="nb">/P</span>roducer (Scaly pdf)</code>. Nothing
+            else.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The table and the trailer</dt>
+<dd class="listitem"><p class="para"><span id="dev-file-finish-indexterm-5" class="indexterm"></span><span id="dev-file-finish-indexterm-6" class="indexterm"></span><span id="dev-file-finish-indexterm-7" class="indexterm"></span>Every object is begun by
+            <code class="function">begin_<wbr>object</code>, which notes in
+            <code class="property">offsets</code> how long the file is at that
+            moment and writes the object's head. The table is that
+            list, twenty bytes an entry, behind an entry for the
+            object 0 that no file has. The trailer names the catalog
+            and the information, and the last lines say at which byte
+            the table begins.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-file-finish-indexterm-8" class="indexterm"></span><code class="function">write</code> is <code class="function">finish</code> and
+      the bytes handed to the C library: <code class="literal">fopen</code>,
+      <code class="literal">fwrite</code>, <code class="literal">fclose</code>.</p>
+</section>
+<section id="dev-file-outline" class="section">
+<h2 class="title"><span class="label">2.6. </span>The Outline and Its Counts</h2>
+<p class="para"><span id="dev-file-outline-indexterm-1" class="indexterm"></span><span id="dev-file-outline-indexterm-2" class="indexterm"></span>An entry of the outline is a record of five numbers: the
+      entry it is under, and where its title and the name of its
+      destination lie in <code class="property">outline_<wbr>texts</code>. A PDF
+      wants more of each entry: its parent, the entry before and after
+      it under the same parent, its first and last child, and a count.
+      <code class="function">write_<wbr>outline</code> derives all of that in two
+      passes over the records, one forward and one backward, which
+      works because an entry is always added after the one it is
+      under.</p>
+<p class="para">The count of an entry is the number of entries a reader
+      shows under it when it is unfolded, and it is negative when the
+      entry is to be shown folded. An entry is unfolded when its level
+      -- 0 at the top -- is below what
+      <code class="function">set_outline_open</code> said. The counts are summed
+      from the last entry to the first, so that every entry is counted
+      before the one it is under: an entry adds 1 to its parent, and
+      if it is unfolded itself, what is shown under it as well.</p>
+<p class="para">The test <code class="filename">tests/<wbr>outline<wbr>.scaly</code> has four
+      entries, <span class="quote">“One”</span> with <span class="quote">“One.a”</span> under it
+      and <span class="quote">“One.a.i”</span> under that, and a fourth at the top
+      that goes to the destination <code class="literal">two</code>,
+      unfolded one level deep. <span class="quote">“One.a.i”</span> adds 1 to
+      <span class="quote">“One.a”</span>, which is on level 1 and folded: its count
+      is -1, and it adds only itself to <span class="quote">“One”</span>.
+      <span class="quote">“One”</span> is on level 0 and unfolded: its count is 1,
+      and it adds itself and that 1 to the root. With
+      the fourth entry the root counts 3, the three entries a reader
+      shows when it opens the file.</p>
+</section>
+<section id="dev-file-must" class="section">
+<h2 class="title"><span class="label">2.7. </span>What Must Hold</h2>
+<section id="dev-file-same-bytes" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>The Same Calls Write the Same Bytes</h3>
+<p class="para"><span id="dev-file-same-bytes-indexterm-1" class="indexterm"></span><span id="dev-file-same-bytes-indexterm-2" class="indexterm"></span>A file depends on the calls that made it and on nothing
+        else: not on the day, not on the machine, not on the order in
+        which memory was handed out. The information holds no date and
+        the trailer no identifier; nothing is drawn at random; every
+        list is written in the order it was filled.</p>
+<p class="para">This is what the users of the package lean on. The engine
+        dazzle writes its PDF files through it, and the tests of its
+        PDF backend compare every file they write, byte for byte,
+        with one kept in its repository: a change here that alters
+        one byte for calls that were made before fails them
+        all. And whoever keeps PDF files under
+        version control, or compares two runs to see what a change to
+        a document did, needs the rest of the file to stay as it
+        was.</p>
+<p class="para">So the bytes of a file for given calls are a contract, and
+        a change to them is a change of the package's behaviour that
+        must be meant, said in the commit and, by the rules of
+        <a class="xref" href="dev-change.html">Chapter 6</a>, counted in the version. It is
+        held by the tests themselves: nine of the twelve print the
+        length of the file they built and the sum of its bytes, and
+        one more the length (<a class="xref" href="dev-testing.html#dev-testing-bytes">Section 5.5.1</a>). A
+        change that moves a byte fails them, and the number in the
+        test is changed in the same commit, on purpose.</p>
+</section>
+<section id="dev-file-numbered-first" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>Every Object Has Its Number Before the First Is Written</h3>
+<p class="para">The catalog is object 1 and names the destinations and the
+        outline, which are written near the end; the page tree names
+        the pages; a page names the fonts. Since the file is written
+        from front to back in one pass, <code class="function">finish</code>
+        must know every number before it writes the first object. The
+        first part of it does nothing but count.</p>
+<p class="para">A new kind of object therefore comes in twice, at the same
+        place in both parts: where the numbers are given and where the
+        objects are written. One without the other shifts every number
+        behind it. What decides how many objects something takes must
+        be settled before the counting: that is why the images that
+        wait to be decoded are decoded first, since only then is it
+        known which of them has a soft mask and with it a second
+        object. Every test that builds a file would show a
+        mistake here by another length and sum;
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code>, which the
+        examples of these books run, says exactly which object does
+        not begin where the table says.</p>
+</section>
+<section id="dev-file-order" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>Objects Are Written in the Order of Their Numbers, Each Once</h3>
+<p class="para">The table of offsets has no numbers in it: its n-th entry
+        is the object n. <code class="function">begin_<wbr>object</code> only
+        appends to <code class="property">offsets</code>, so the n-th object
+        begun must be the one that calls itself n. An object written
+        out of turn, left out, or written twice gives a table whose
+        entries point at the wrong objects from there on. Readers
+        often repair such a file without a word, which hides the
+        mistake; <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> does
+        not.</p>
+</section>
+<section id="dev-file-height" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>A Position Is Turned Round With the Height of Its Own Page</h3>
+<p class="para">The y a caller gives counts from the top, the y in the
+        file from the bottom, and the difference is the height of the
+        page the mark is on. In the content that is
+        <code class="property">cur_height</code>, at the moment of the call.
+        Links and destinations are written at the end, when
+        <code class="property">cur_height</code> is that of the last page: they
+        keep their page in their record and are turned round with
+        <code class="property">page_height</code> of that page. A new thing
+        that has a place on a page and is not part of its content does
+        the same. A document whose pages all have one size would never
+        show the mistake; <code class="filename">tests/<wbr>links<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>outline<wbr>.scaly</code> have pages of one
+        size, so no test of the package holds this for pages of
+        different sizes.</p>
+</section>
+<section id="dev-file-integers" class="section">
+<h3 class="title"><span class="label">2.7.5. </span>Lengths Are Whole Numbers Until They Are Spelled</h3>
+<p class="para">Nothing in the package computes with fractions. A length
+        is an integer of thousandths from the caller to the last
+        moment, when <code class="function">put_length</code> spells it. That
+        is what makes the output the same on every machine: there is
+        no rounding of a floating-point number that a compiler or a
+        processor could do differently, and no way a number could be
+        written with an exponent or with a comma for a decimal point.
+        Where three places are not enough,
+        <code class="function">put_fraction</code> divides two integers. A new
+        procedure takes its lengths as integers and writes them with
+        these two.</p>
+</section>
+<section id="dev-file-restore" class="section">
+<h3 class="title"><span class="label">2.7.6. </span>What the Document Remembers of the State Is Forgotten at a Restore</h3>
+<p class="para">The document leaves out a colour and a spacing it has
+        already written. A <code class="literal">Q</code> in the content brings
+        back the colour and the spacing of before its
+        <code class="literal">q</code>, behind the document's back. So
+        <code class="function">restore</code> sets
+        <code class="property">cur_color</code> to -1 and
+        <code class="property">cur_spacing</code> to a number no caller gives,
+        and the next colour and spacing are written whatever they
+        are. Anything else the document comes to remember about the
+        state of a page is reset there as well, and in
+        <code class="function">begin_page</code>.
+        <code class="filename">tests/<wbr>states<wbr>.scaly</code> sets a colour after a
+        save and the same colour again after the restore, and counts
+        that it is written both times. The <code class="literal">Q</code> that
+        <code class="function">end_path</code> writes is the one that does
+        not follow this rule (<a class="xref" href="dev-file.html#dev-file-edges">Section 2.8</a>).</p>
+</section>
+<section id="dev-file-escaped" class="section">
+<h3 class="title"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</h3>
+<p class="para">A text a caller hands over may hold any byte: a
+        parenthesis in a run of text or in an address, a blank in the
+        name of a destination. Written as it is, it would end its
+        string or its name early and the rest of it would be read as
+        operators. So no text a caller gave is appended with
+        <code class="function">put</code>, which is for the fixed words of the
+        format alone: it goes through
+        <code class="function">put_string</code>, <code class="function">put_name</code>
+        or <code class="function">put_text</code>. The code has one exception
+        today: the style of a page label is one byte, written as it
+        was given (<a class="xref" href="dev-file.html#dev-file-edges">Section 2.8</a>). A line of text of
+        <code class="filename">tests/<wbr>hello<wbr>.scaly</code> has parentheses and a
+        backslash, and <code class="filename">tests/<wbr>links<wbr>.scaly</code> an
+        address with parentheses, which it looks for escaped in the
+        file.</p>
+</section>
+<section id="dev-file-once" class="section">
+<h3 class="title"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</h3>
+<p class="para"><code class="function">finish</code> keeps the file in the field
+        <code class="property">out</code> and answers it again when asked
+        again. Building is not free of effects: it decodes images and
+        marks, in the fonts given, the parts of composed glyphs as
+        used. So the rule is one building, and
+        <code class="function">clear</code> empties <code class="property">out</code>
+        and <code class="property">offsets</code> with the pages. A caller that
+        adds pages after <code class="function">finish</code> without clearing
+        gets the old bytes.</p>
+</section>
+</section>
+<section id="dev-file-edges" class="section">
+<h2 class="title"><span class="label">2.8. </span>Edges the Code Does Not Guard</h2>
+<p class="para"><span id="dev-file-edges-indexterm-1" class="indexterm"></span>The package checks what it reads from a file and little of
+      what a caller hands it. Whoever changes the module should know
+      where it stands today; the reference of the
+      <cite class="citetitle">User's Guide</cite> tells callers the same
+      (<a class="xref" href="ref-document.html">Chapter 9, “PdfDocument” in <cite>User's Guide</cite></a>).</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A destination or a link added before the first page has
+          the page -1 in its record.
+          <code class="function">destination_page</code> then answers -1 for
+          its name as for an unknown one, and
+          <code class="function">finish</code> stops the program when it asks
+          for the height of that page.</p>
+</li>
+<li class="listitem"><p class="para">A font number is tested against
+          <code class="constant">PDF_FONT_<wbr>COUNT</code> to tell a standard font
+          from a font given, and a font given against the length of
+          the records. A negative number passes as a standard font:
+          <code class="function">show_text</code> writes
+          <code class="literal"><span class="nb">/F</span>0</code>, and the width table is read outside
+          its rows. <code class="function">has_math</code> and
+          <code class="function">math_value</code> leave out the test against
+          the records, and stop the program for a number beyond the
+          fonts given.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">image</code> tests the number of an image;
+          <code class="function">image_<wbr>width</code>,
+          <code class="function">image_<wbr>height</code>, <code class="function">form_x</code>,
+          <code class="function">form_y</code> and
+          <code class="function">form_content</code> index the records with it
+          as it is.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">clear</code> empties the lists of the
+          pages, images, destinations, links and labels, and leaves
+          <code class="property">outlines</code>,
+          <code class="property">outline_<wbr>texts</code>,
+          <code class="property">outline_open</code> and
+          <code class="property">title</code> as they are.</p>
+</li>
+<li class="listitem"><p class="para">Colours, the style of a page label, the degrees of
+          <code class="function">turn</code> and the order of the calls of a
+          path are not looked at. A style that is no letter is written
+          into the catalog as the byte it is, and a parenthesis there
+          leaves a file a reader cannot read.</p>
+</li>
+<li class="listitem"><p class="para">A colour set between <code class="function">begin_path</code> and
+          <code class="function">end_path</code> is taken back in the file by
+          the path's <code class="literal">Q</code> and stays in
+          <code class="property">cur_color</code>: the same colour set again
+          after the path is not written.</p>
+</li>
+</ul>
+</div>
+<p class="para">Guarding one of these changes no byte of a file that was
+      right before, and is a change like any other
+      (<a class="xref" href="dev-change.html">Chapter 6</a>).</p>
+</section>
+<section id="dev-file-tests" class="section">
+<h2 class="title"><span class="label">2.9. </span>The Tests That Hold It</h2>
+<p class="para">Every test that builds a file holds this chapter's subject
+      as a whole, by the bytes. In particular:
+      <code class="filename">tests/<wbr>hello<wbr>.scaly</code> the smallest file, with
+      escapes, a destination and a page label;
+      <code class="filename">tests/<wbr>circles<wbr>.scaly</code> the curves of a circle;
+      <code class="filename">tests/<wbr>paths<wbr>.scaly</code> a path's operators and
+      its coordinates turned round;
+      <code class="filename">tests/<wbr>states<wbr>.scaly</code> save, clip, turn with
+      its matrix, and the colour after a restore;
+      <code class="filename">tests/<wbr>links<wbr>.scaly</code> links to an address and to
+      a destination set later, on two pages;
+      <code class="filename">tests/<wbr>outline<wbr>.scaly</code> the outline with its
+      counts and a title in UTF-16. How they are run is in
+      <a class="xref" href="dev-testing.html">Chapter 5</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What the Package Is Made Of</span></a><a rel="next" class="next" href="dev-fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Fonts</span></a></nav>
+</footer>
+</body>
+</html>

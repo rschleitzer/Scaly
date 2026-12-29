@@ -353,8 +353,8 @@
              (if empty?
                  (let ((end (target-of (attr "endterm"))))
                    (if (node-list-empty? end)
-                       (reference-text to)
-                       (with-mode again (process-node-list (children end)))))
+                       (reference-to to)
+                       (in-other-book to (with-mode again (process-node-list (children end))))))
                  (process-children))))
           (else (el "span" (process-children))))))
 
@@ -386,7 +386,7 @@
 (define (reference-or-content attribute)
   (let ((to (target-of (attr attribute))))
     (if (and (not (node-list-empty? to)) (empty-element? (current-node)))
-        (link-to-node to (reference-text to))
+        (link-to-node to (reference-to to))
         (process-children))))
 
 (element biblioref

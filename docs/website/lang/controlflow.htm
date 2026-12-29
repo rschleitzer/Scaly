@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 15. Control Flow – The Scaly Programming Language</title>
+<title>Chapter 20. Control Flow – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="reference.htm" title="Part III. Language Reference">
-<link rel="prev" href="expressions.htm" title="Chapter 14. Expressions">
-<link rel="next" href="modules.htm" title="Chapter 16. Modules and Packages">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="reference.htm" title="Part IV. Language Reference">
+<link rel="prev" href="expressions.htm" title="Chapter 19. Expressions">
+<link rel="next" href="modules.htm" title="Chapter 21. Modules and Packages">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
@@ -21,55 +21,55 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 15. Control Flow</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="expressions.htm" title="Chapter 14. Expressions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="modules.htm" title="Chapter 16. Modules and Packages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 20. Control Flow</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="expressions.htm" title="Chapter 19. Expressions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="modules.htm" title="Chapter 21. Modules and Packages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="controlflow" class="chapter">
-<h1 class="title"><span class="label">Chapter 15. </span>Control Flow</h1>
+<h1 class="title"><span class="label">Chapter 20. </span>Control Flow</h1>
 <nav class="toc page-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ol>
-<li class="section"><a href="controlflow.htm#cf-overview"><span class="label">15.1. </span>Overview</a></li>
-<li class="section"><a href="controlflow.htm#category-IF-EXPRESSIONS"><span class="label">15.2. </span>If Expressions</a><ol>
-<li class="section"><a href="controlflow.htm#tests-IF-BASIC"><span class="label">15.2.1. </span>Basic If</a></li>
-<li class="section"><a href="controlflow.htm#tests-IF-WITH-BINDINGS"><span class="label">15.2.2. </span>If with Bindings</a></li>
-<li class="section"><a href="controlflow.htm#tests-IF-ELSE-IF-STATEMENT"><span class="label">15.2.3. </span>Else-If Chains without a Final Else</a></li>
+<li class="section"><a href="controlflow.htm#cf-overview"><span class="label">20.1. </span>Overview</a></li>
+<li class="section"><a href="controlflow.htm#category-IF-EXPRESSIONS"><span class="label">20.2. </span>If Expressions</a><ol>
+<li class="section"><a href="controlflow.htm#tests-IF-BASIC"><span class="label">20.2.1. </span>Basic If</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-WITH-BINDINGS"><span class="label">20.2.2. </span>If with Bindings</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-ELSE-IF-STATEMENT"><span class="label">20.2.3. </span>Else-If Chains without a Final Else</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#category-WHILE-LOOPS"><span class="label">15.3. </span>While Loops</a><ol>
-<li class="section"><a href="controlflow.htm#tests-WHILE-BASIC"><span class="label">15.3.1. </span>Basic While</a></li>
-<li class="section"><a href="controlflow.htm#tests-WHILE-ACCUMULATION"><span class="label">15.3.2. </span>While with Accumulation</a></li>
+<li class="section"><a href="controlflow.htm#category-WHILE-LOOPS"><span class="label">20.3. </span>While Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-WHILE-BASIC"><span class="label">20.3.1. </span>Basic While</a></li>
+<li class="section"><a href="controlflow.htm#tests-WHILE-ACCUMULATION"><span class="label">20.3.2. </span>While with Accumulation</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#category-FOR-LOOPS"><span class="label">15.4. </span>For Loops</a><ol>
-<li class="section"><a href="controlflow.htm#tests-FOR-BASIC"><span class="label">15.4.1. </span>Basic For</a></li>
-<li class="section"><a href="controlflow.htm#tests-FOR-ACCUMULATION"><span class="label">15.4.2. </span>For with Accumulation</a></li>
+<li class="section"><a href="controlflow.htm#category-FOR-LOOPS"><span class="label">20.4. </span>For Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-FOR-BASIC"><span class="label">20.4.1. </span>Basic For</a></li>
+<li class="section"><a href="controlflow.htm#tests-FOR-ACCUMULATION"><span class="label">20.4.2. </span>For with Accumulation</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#category-BREAK-CONTINUE"><span class="label">15.5. </span>Break and Continue</a><ol>
-<li class="section"><a href="controlflow.htm#tests-BREAK-STATEMENTS"><span class="label">15.5.1. </span>Break Statements</a></li>
-<li class="section"><a href="controlflow.htm#tests-CONTINUE-STATEMENTS"><span class="label">15.5.2. </span>Continue Statements</a></li>
-<li class="section"><a href="controlflow.htm#tests-NESTED-LOOPS"><span class="label">15.5.3. </span>Nested Loops</a></li>
-<li class="section"><a href="controlflow.htm#tests-LABELED-LOOPS"><span class="label">15.5.4. </span>Labeled Break and Continue</a></li>
+<li class="section"><a href="controlflow.htm#category-BREAK-CONTINUE"><span class="label">20.5. </span>Break and Continue</a><ol>
+<li class="section"><a href="controlflow.htm#tests-BREAK-STATEMENTS"><span class="label">20.5.1. </span>Break Statements</a></li>
+<li class="section"><a href="controlflow.htm#tests-CONTINUE-STATEMENTS"><span class="label">20.5.2. </span>Continue Statements</a></li>
+<li class="section"><a href="controlflow.htm#tests-NESTED-LOOPS"><span class="label">20.5.3. </span>Nested Loops</a></li>
+<li class="section"><a href="controlflow.htm#tests-LABELED-LOOPS"><span class="label">20.5.4. </span>Labeled Break and Continue</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#category-REPEAT-LOOPS"><span class="label">15.6. </span>Repeat Loops</a><ol>
-<li class="section"><a href="controlflow.htm#tests-REPEAT-BASIC"><span class="label">15.6.1. </span>Repeat and Break Value</a></li>
+<li class="section"><a href="controlflow.htm#category-REPEAT-LOOPS"><span class="label">20.6. </span>Repeat Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-REPEAT-BASIC"><span class="label">20.6.1. </span>Repeat and Break Value</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#category-VAR-SET"><span class="label">15.7. </span>Mutable Variables</a><ol>
-<li class="section"><a href="controlflow.htm#tests-VAR-BASIC"><span class="label">15.7.1. </span>Var and Assignment</a></li>
+<li class="section"><a href="controlflow.htm#category-VAR-SET"><span class="label">20.7. </span>Mutable Variables</a><ol>
+<li class="section"><a href="controlflow.htm#tests-VAR-BASIC"><span class="label">20.7.1. </span>Var and Assignment</a></li>
 </ol>
 </li>
-<li class="section"><a href="controlflow.htm#cf-match"><span class="label">15.8. </span>Match</a></li>
+<li class="section"><a href="controlflow.htm#cf-match"><span class="label">20.8. </span>Match</a></li>
 </ol>
 </nav>
 <section id="cf-overview" class="section">
-<h2 class="title"><span class="label">15.1. </span>Overview</h2>
+<h2 class="title"><span class="label">20.1. </span>Overview</h2>
 <p class="para"><span id="cf-overview-indexterm-1" class="indexterm"></span><span id="cf-overview-indexterm-2" class="indexterm"></span><span id="cf-overview-indexterm-3" class="indexterm"></span><span id="cf-overview-indexterm-4" class="indexterm"></span><span id="cf-overview-indexterm-5" class="indexterm"></span>Conditions and loops are expressions like every other construct: an
       <code class="literal">if</code> with both branches has a value, and a
       <code class="literal">repeat</code> loop answers the operand of the
@@ -95,13 +95,18 @@
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
 
-let b other.unwrap()   ; the option's: the Box, or a trap</code></pre>
+let b other.unwrap()   ; the option's: the Box, without a test</code></pre>
+<p class="para">The option's <code class="literal">unwrap</code> tests nothing. On a value
+      that is nothing it answers all the same, and what the program reads
+      from the answer is without meaning, or ends the program without a
+      message (<a class="xref" href="failures.htm#failures-unnoticed">Section 14.8</a>,
+      <a class="xref" href="failures.htm#failures-not-caught">Section 14.7</a>).</p>
 </section>
 <section id="category-IF-EXPRESSIONS" class="section">
-<h2 class="title"><span class="label">15.2. </span>If Expressions</h2>
+<h2 class="title"><span class="label">20.2. </span>If Expressions</h2>
 <p class="para">If expressions evaluate a condition and return one of two values.</p>
 <section id="tests-IF-BASIC" class="section">
-<h3 class="title"><span class="label">15.2.1. </span>Basic If</h3>
+<h3 class="title"><span class="label">20.2.1. </span>Basic If</h3>
 <p class="para">The if expression takes a boolean condition and two branches.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -131,7 +136,7 @@ let b other.unwrap()   ; the option's: the Box, or a trap</code></pre>
 </div>
 </section>
 <section id="tests-IF-WITH-BINDINGS" class="section">
-<h3 class="title"><span class="label">15.2.2. </span>If with Bindings</h3>
+<h3 class="title"><span class="label">20.2.2. </span>If with Bindings</h3>
 <p class="para">If expressions can use values from let bindings.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -164,7 +169,7 @@ if a &#62; b : a else b</code></pre>
 </div>
 </section>
 <section id="tests-IF-ELSE-IF-STATEMENT" class="section">
-<h3 class="title"><span class="label">15.2.3. </span>Else-If Chains without a Final Else</h3>
+<h3 class="title"><span class="label">20.2.3. </span>Else-If Chains without a Final Else</h3>
 <p class="para">An if statement may chain an else if without a final else. Such a
         chain yields no value; when no condition holds, the statement falls
         through and any bindings keep their prior values. (Regression: the
@@ -202,10 +207,10 @@ clamp(200) * 10000 + clamp(60) * 100 + clamp(10)</code></pre>
 </section>
 </section>
 <section id="category-WHILE-LOOPS" class="section">
-<h2 class="title"><span class="label">15.3. </span>While Loops</h2>
+<h2 class="title"><span class="label">20.3. </span>While Loops</h2>
 <p class="para">While loops repeat as long as a condition is true.</p>
 <section id="tests-WHILE-BASIC" class="section">
-<h3 class="title"><span class="label">15.3.1. </span>Basic While</h3>
+<h3 class="title"><span class="label">20.3.1. </span>Basic While</h3>
 <p class="para">A while loop evaluates its body repeatedly while the condition is true.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -239,7 +244,7 @@ x</code></pre>
 </div>
 </section>
 <section id="tests-WHILE-ACCUMULATION" class="section">
-<h3 class="title"><span class="label">15.3.2. </span>While with Accumulation</h3>
+<h3 class="title"><span class="label">20.3.2. </span>While with Accumulation</h3>
 <p class="para">While loops can accumulate values across iterations.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -275,10 +280,10 @@ result</code></pre>
 </section>
 </section>
 <section id="category-FOR-LOOPS" class="section">
-<h2 class="title"><span class="label">15.4. </span>For Loops</h2>
+<h2 class="title"><span class="label">20.4. </span>For Loops</h2>
 <p class="para">For loops iterate over a range of integers.</p>
 <section id="tests-FOR-BASIC" class="section">
-<h3 class="title"><span class="label">15.4.1. </span>Basic For</h3>
+<h3 class="title"><span class="label">20.4.1. </span>Basic For</h3>
 <p class="para">A for loop iterates from 0 to n-1 where n is the range expression.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -312,7 +317,7 @@ x</code></pre>
 </div>
 </section>
 <section id="tests-FOR-ACCUMULATION" class="section">
-<h3 class="title"><span class="label">15.4.2. </span>For with Accumulation</h3>
+<h3 class="title"><span class="label">20.4.2. </span>For with Accumulation</h3>
 <p class="para">For loops can accumulate values using the loop variable.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -346,10 +351,10 @@ prod</code></pre>
 </section>
 </section>
 <section id="category-BREAK-CONTINUE" class="section">
-<h2 class="title"><span class="label">15.5. </span>Break and Continue</h2>
+<h2 class="title"><span class="label">20.5. </span>Break and Continue</h2>
 <p class="para">Break exits a loop early, continue skips to the next iteration.</p>
 <section id="tests-BREAK-STATEMENTS" class="section">
-<h3 class="title"><span class="label">15.5.1. </span>Break Statements</h3>
+<h3 class="title"><span class="label">20.5.1. </span>Break Statements</h3>
 <p class="para">Break exits the innermost enclosing loop.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -383,7 +388,7 @@ x</code></pre>
 </div>
 </section>
 <section id="tests-CONTINUE-STATEMENTS" class="section">
-<h3 class="title"><span class="label">15.5.2. </span>Continue Statements</h3>
+<h3 class="title"><span class="label">20.5.2. </span>Continue Statements</h3>
 <p class="para">Continue skips the rest of the current iteration and continues with the next.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -418,7 +423,7 @@ sum</code></pre>
 </div>
 </section>
 <section id="tests-NESTED-LOOPS" class="section">
-<h3 class="title"><span class="label">15.5.3. </span>Nested Loops</h3>
+<h3 class="title"><span class="label">20.5.3. </span>Nested Loops</h3>
 <p class="para">By default break and continue affect only the innermost loop.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -452,7 +457,7 @@ count</code></pre>
 </div>
 </section>
 <section id="tests-LABELED-LOOPS" class="section">
-<h3 class="title"><span class="label">15.5.4. </span>Labeled Break and Continue</h3>
+<h3 class="title"><span class="label">20.5.4. </span>Labeled Break and Continue</h3>
 <p class="para">A loop may carry a label written <code class="literal">label NAME</code> after its colon.
         From within a nested loop, <code class="literal">break loop NAME</code> exits the named loop and
         <code class="literal">continue loop NAME</code> jumps to its next iteration, rather than acting on
@@ -489,12 +494,12 @@ count</code></pre>
 </section>
 </section>
 <section id="category-REPEAT-LOOPS" class="section">
-<h2 class="title"><span class="label">15.6. </span>Repeat Loops</h2>
+<h2 class="title"><span class="label">20.6. </span>Repeat Loops</h2>
 <p class="para">A repeat loop runs its body forever and exits only through break (or
     return). Because break is the only way out, a break carrying a value
     (<code class="literal">break v</code>) makes the repeat an expression that yields that value.</p>
 <section id="tests-REPEAT-BASIC" class="section">
-<h3 class="title"><span class="label">15.6.1. </span>Repeat and Break Value</h3>
+<h3 class="title"><span class="label">20.6.1. </span>Repeat and Break Value</h3>
 <p class="para">The value of a repeat expression is the operand of the break
         that exits it.</p>
 <div class="informaltable">
@@ -529,10 +534,10 @@ i</code></pre>
 </section>
 </section>
 <section id="category-VAR-SET" class="section">
-<h2 class="title"><span class="label">15.7. </span>Mutable Variables</h2>
+<h2 class="title"><span class="label">20.7. </span>Mutable Variables</h2>
 <p class="para">A binding introduced with var may be assigned a new value; one introduced with let may not. The assignment is written <code class="literal">target := source</code>, in the Algol tradition, and is a statement of its own: it introduces no name and is never part of a condition. The equals sign always compares.</p>
 <section id="tests-VAR-BASIC" class="section">
-<h3 class="title"><span class="label">15.7.1. </span>Var and Assignment</h3>
+<h3 class="title"><span class="label">20.7.1. </span>Var and Assignment</h3>
 <p class="para">Var creates a mutable variable, and <code class="literal">:=</code> assigns it.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -582,7 +587,7 @@ a</code></pre>
 </section>
 </section>
 <section id="cf-match" class="section">
-<h2 class="title"><span class="label">15.8. </span>Match</h2>
+<h2 class="title"><span class="label">20.8. </span>Match</h2>
 <p class="para"><code class="literal">match</code> <span id="cf-match-indexterm-1" class="indexterm"></span><span id="cf-match-indexterm-2" class="indexterm"></span>compares one value against a list of
       <code class="literal">case</code> alternatives and takes the first that is equal;
       one case may name several values, and <code class="literal">else</code> takes the
@@ -603,12 +608,12 @@ match word
     else print "?"
 </code></pre>
 <p class="para">A union is matched by its variants with <code class="literal">choose</code>,
-      described under <a class="xref" href="types.htm#types-unions">Section 11.12</a>.</p>
+      described under <a class="xref" href="types.htm#types-unions">Section 16.12</a>.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="expressions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. Expressions</span></a><a rel="next" class="next" href="modules.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. Modules and Packages</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="expressions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Expressions</span></a><a rel="next" class="next" href="modules.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. Modules and Packages</span></a></nav>
 </footer>
 </body>
 </html>

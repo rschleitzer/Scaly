@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix A. What Is Not Here – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="ref-beneath.html" title="Chapter 14. The Modules Beneath">
+<link rel="next" href="index-index.html" title="Index">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Appendix A. What Is Not Here</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-beneath.html" title="Chapter 14. The Modules Beneath"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="not-here" class="appendix">
+<h1 class="title"><span class="label">Appendix A. </span>What Is Not Here</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="not-here.html#not-here-layout"><span class="label">A.1. </span>Layout</a></li>
+<li class="section"><a href="not-here.html#not-here-fonts"><span class="label">A.2. </span>Fonts</a></li>
+<li class="section"><a href="not-here.html#not-here-drawing"><span class="label">A.3. </span>Drawing</a></li>
+<li class="section"><a href="not-here.html#not-here-images"><span class="label">A.4. </span>Images</a></li>
+<li class="section"><a href="not-here.html#not-here-file"><span class="label">A.5. </span>The File</a></li>
+<li class="section"><a href="not-here.html#not-here-checks"><span class="label">A.6. </span>Checks</a></li>
+</ol>
+</nav>
+<p class="para"><span id="not-here-indexterm-1" class="indexterm"></span>The package is small on purpose. This appendix lists what one
+    might look for in it and does not find, so that nobody looks
+    twice. Much of it is what a program built on the package does
+    itself; some of it a PDF can do and these files do not.</p>
+<section id="not-here-layout" class="section">
+<h2 class="title"><span class="label">A.1. </span>Layout</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-layout-indexterm-1" class="indexterm"></span><span id="not-here-layout-indexterm-2" class="indexterm"></span>No line breaking and no page breaking. A run of text is
+          one line, wherever it ends; a page ends when the program
+          begins the next. There are no paragraphs, no alignment, no
+          hyphenation, no tables, no lists, no headers and footers:
+          the package measures, and the program decides. The PDF
+          backend of the engine dazzle is such a program.</p>
+</li>
+<li class="listitem"><p class="para">No shaping of text: no ligatures, no contextual forms,
+          no combining of marks, no text from right to left and none
+          set vertically (<a class="xref" href="ref-fonts.html#ref-fonts-text">Section 12.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">No spacing between words as such, only after every
+          character; no raising or lowering of text other than by its
+          position; no text drawn as an outline.</p>
+</li>
+<li class="listitem"><p class="para">No underlining or striking through: the fonts say where
+          such a line goes, and the program draws it.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-fonts" class="section">
+<h2 class="title"><span class="label">A.2. </span>Fonts</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No characters outside Windows code page 1252 in a
+          standard font, and no other encoding for those fonts. The
+          two standard fonts Symbol and ZapfDingbats are not
+          offered.</p>
+</li>
+<li class="listitem"><p class="para">No Type 1 font files, no WOFF, no bitmap fonts; of a
+          collection only the first font; of a variable font no
+          instance but the one its plain tables hold, and none at all
+          where its outlines are of the PostScript kind.</p>
+</li>
+<li class="listitem"><p class="para">No subset of a font with PostScript outlines: it is
+          embedded whole.</p>
+</li>
+<li class="listitem"><p class="para">No fallback from one font to another for a character a
+          font lacks: <code class="function">has_character</code> answers, and
+          the program chooses.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-drawing" class="section">
+<h2 class="title"><span class="label">A.3. </span>Drawing</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No turning by an angle other than a quarter turn or
+          several, and no shearing.</p>
+</li>
+<li class="listitem"><p class="para">No colours but red, green and blue for what is drawn:
+          no grey as such, no printing colours, no spot colours, no
+          colour profiles.</p>
+</li>
+<li class="listitem"><p class="para">No transparency of what is drawn: a mark covers what
+          lies under it. Only an image may bring transparency
+          along.</p>
+</li>
+<li class="listitem"><p class="para">No gradients, no patterns, no clipping to a shape other
+          than a rectangle, no dashes for a circle or a path.</p>
+</li>
+<li class="listitem"><p class="para">No ellipses, arcs or rounded rectangles ready made: they
+          are paths of curves.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-images" class="section">
+<h2 class="title"><span class="label">A.4. </span>Images</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No GIF, TIFF, WebP, BMP or SVG. No interlaced PNG, no
+          PNG of sixteen bits with an alpha channel, no transparency
+          of a palette's colours.</p>
+</li>
+<li class="listitem"><p class="para">No change to an image: it is not scaled down, not
+          compressed again, not cropped other than by
+          <code class="function">clip</code>.</p>
+</li>
+<li class="listitem"><p class="para">Of a PDF only its first page, and only of a file the
+          package reads (<a class="xref" href="ref-images.html#ref-images-pdf">Section 13.3</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-file" class="section">
+<h2 class="title"><span class="label">A.5. </span>The File</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-file-indexterm-1" class="indexterm"></span>No compression: the pages and the fonts are in the file as
+          they are, and an image as its own file compressed it; only
+          the two images made of a PNG with an alpha channel are
+          packed by the package, by run lengths. A file
+          with much text is several times larger than a program that
+          compresses would write it; a tool that rewrites PDF files
+          can pack it afterwards.</p>
+</li>
+<li class="listitem"><p class="para">No encryption, no password, no signature.</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-file-indexterm-2" class="indexterm"></span>No date, no author, no subject, no keywords, no
+          identifier: the file says its title, if it was given one,
+          and that the package produced it. That is on purpose: the
+          same calls write the same bytes.</p>
+</li>
+<li class="listitem"><p class="para">No annotations other than the two kinds of links, no
+          form fields to fill in, no attachments, no sound, no
+          script.</p>
+</li>
+<li class="listitem"><p class="para">No tags that say what the text is -- a heading, a
+          paragraph, a table -- and so none of the standards built on
+          them: no PDF/UA, no PDF/A.</p>
+</li>
+<li class="listitem"><p class="para">No box of a page other than its size, no rotation of a
+          page as a whole, no word to the reader about how to show
+          the file beyond opening the outline where there is
+          one.</p>
+</li>
+<li class="listitem"><p class="para">No reading of a PDF beyond the first page taken as an
+          image: an existing file is not changed, merged or added
+          to.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-checks" class="section">
+<h2 class="title"><span class="label">A.6. </span>Checks</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-checks-indexterm-1" class="indexterm"></span>No error reports. A procedure that takes a file answers -1
+          for one it cannot use; nearly everything else is taken as
+          given. Colours outside their range, a page label in a style
+          that is none, a path ended that was not begun are written
+          into the file as they come, and it is a reader that
+          complains.</p>
+</li>
+<li class="listitem"><p class="para">No watch over the order of calls: a destination or a
+          link before the first page, and a question about an image or
+          about a font's formula table with a number that is none,
+          stop the program (<a class="xref" href="ref-document.html">Chapter 9</a> names each
+          case).</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-beneath.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. The Modules Beneath</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

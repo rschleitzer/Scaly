@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What the Package Is Made Of – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="book-developer.html" title="Developer's Guide">
+<link rel="next" href="dev-file.html" title="Chapter 2. How the File Is Written">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 1. What the Package Is Made Of</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-file.html" title="Chapter 2. How the File Is Written"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What the Package Is Made Of</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>The Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-modules"><span class="label">1.2. </span>The Modules</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-data"><span class="label">1.3. </span>One Buffer, Flat Records</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-call"><span class="label">1.4. </span>How a Call Travels</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-library"><span class="label">1.5.1. </span>The Package Needs No Library</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-root"><span class="label">1.5.2. </span>A Module Is Named in the Root File, After the Modules It Needs</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-stride"><span class="label">1.5.3. </span>A Record Is Read by Its Constant and Its Comment</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-places"><span class="label">1.5.4. </span>A Place in a Buffer Is Kept as a Number</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-utf8"><span class="label">1.5.5. </span>Text Is UTF-8, and One Decoder Reads It</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-machine"><span class="label">1.5.6. </span>Nothing Depends on the Day or the Machine</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">This book is for whoever changes the package: mends it, adds
+    to it, or wants to know why it is built as it is. It assumes a
+    reader who can program, has seen the <cite class="citetitle">User's
+    Guide</cite>, and knows roughly what a PDF file is; it does
+    not assume that the reader has ever looked into a font file or a
+    PNG. This first chapter is the map: where everything lies, what
+    the modules are, and the one way data is kept throughout.</p>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.1. </span>The Repository</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>The repository holds one package, its tests, the tools that
+      generate two kinds of its files, and these books:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>the package, in the directory of its version. The root
+            file <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf<wbr>.scaly</code>
+            names the modules, which lie in
+            <code class="filename">packages/<wbr>pdf/<wbr>0.2.0<span class="nb">/p</span>df/</code>. The tree
+            holds one version directory; the next version is this
+            directory renamed (<a class="xref" href="dev-change.html">Chapter 6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>pdf/<wbr>published</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>the record of the versions that were published: a line
+            for each with its number, the commit it was published at
+            and the git tree of its directory. The tool writes it; a
+            line in it does not change.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/</code></dt>
+<dd class="listitem"><p class="para">twelve test programs, the script that runs them,
+            <code class="filename">tests/<wbr>run.sh</code>, and in
+            <code class="filename">tests<span class="nb">/d</span>ata/</code> the fonts, images and PDF
+            files they read (<a class="xref" href="dev-testing.html">Chapter 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>metrics.py</code>, which generates
+            the width table of the standard fonts from Adobe's font
+            metrics files in <code class="filename">tools<span class="nb">/a</span>fm/</code>, and
+            <code class="filename">tools/<wbr>tinyfont.py</code>, which writes the
+            fonts of the tests.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book/</code></dt>
+<dd class="listitem"><p class="para">these books, their examples and the scripts that check
+            and set them (<a class="xref" href="dev-books.html">Chapter 7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">README.md</code>, <code class="filename">LICENSE</code></dt>
+<dd class="listitem"><p class="para">what the package does, in short, and the licence. The
+            file <code class="filename">.gitattributes</code> tells git never
+            to change a line end: files here are compared byte for
+            byte.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-modules" class="section">
+<h2 class="title"><span class="label">1.2. </span>The Modules</h2>
+<p class="para"><span id="dev-overview-modules-indexterm-1" class="indexterm"></span><span id="dev-overview-modules-indexterm-2" class="indexterm"></span>The root file declares that the package needs the standard
+      library of Scaly and nothing else, and names seven modules in
+      the order in which each needs the ones before it:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">module</th>
+<th class="entry" scope="col">its type</th>
+<th class="entry" scope="col">what it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code></td>
+<td class="entry">none: two tables</td>
+<td class="entry">the widths of the standard fonts and the characters
+              at the upper codes of their encoding; generated</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Font<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfFont</code></td>
+<td class="entry">the standard fonts: choosing one, its encoding, its
+              widths; and the reading of UTF-8 for the whole
+              package</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Inflate<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfInflate</code></td>
+<td class="entry">decoding DEFLATE, and writing the run-length
+              coding of PDF</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfTrueType</code></td>
+<td class="entry">reading a TrueType or OpenType font file: glyphs,
+              widths, kerning, the line; and writing a font again with
+              only the glyphs used</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>FontFiles<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfFontFiles</code></td>
+<td class="entry">the font files of a directory by family and
+              style</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Objects<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfObjects</code></td>
+<td class="entry">reading the objects of a PDF file, as far as taking
+              its first page as an image needs it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfDocument</code></td>
+<td class="entry">the document: everything a caller places, and the
+              writing of the file</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The document is the largest by far, some 2450 lines of the
+      6400 the repository has in Scaly and Python, tests and tools
+      included and the books' own scripts aside; the font module
+      is about 1070, the module that reads PDF objects and the decoder about
+      500 and 430, and the rest are small.</p>
+<p class="para"><span id="dev-overview-modules-indexterm-3" class="indexterm"></span>The six types are of two kinds.
+      <code class="classname">PdfDocument</code>,
+      <code class="classname">PdfFontFiles</code> and
+      <code class="classname">PdfInflate</code> are values with fields. A
+      program makes the first two and calls them; a decoder is made
+      inside the package, for one stream each. <code class="classname">PdfFont</code>,
+      <code class="classname">PdfTrueType</code> and
+      <code class="classname">PdfObjects</code> are only names under which
+      functions are gathered; their one field, where they have one,
+      is never used, and everything they work on is handed to them.
+      That is how the font module can answer every question about
+      a font without a font object: the font is a record in a list of
+      its caller.</p>
+</section>
+<section id="dev-overview-data" class="section">
+<h2 class="title"><span class="label">1.3. </span>One Buffer, Flat Records</h2>
+<p class="para"><span id="dev-overview-data-indexterm-1" class="indexterm"></span><span id="dev-overview-data-indexterm-2" class="indexterm"></span>There is no object for a page, a font, an image or a link.
+      A document keeps everything in arrays of two kinds: buffers of
+      bytes, and lists of whole numbers in which a thing is a run of a
+      fixed length, a record. A record holds numbers and, for anything
+      longer, the place and the length of its bytes in one of the
+      buffers.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">what</th>
+<th class="entry" scope="col">the list</th>
+<th class="entry" scope="col">numbers a record</th>
+<th class="entry" scope="col">its bytes lie in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a page</td>
+<td class="entry"><code class="property">page_start</code>,
+              <code class="property">page_width</code>,
+              <code class="property">page_height</code></td>
+<td class="entry">one in each</td>
+<td class="entry"><code class="property">content</code></td>
+</tr>
+<tr class="row"><td class="entry">an image</td>
+<td class="entry"><code class="property">images</code></td>
+<td class="entry"><code class="constant">PDF_IMAGE_REC</code>, 11</td>
+<td class="entry"><code class="property">image_data</code></td>
+</tr>
+<tr class="row"><td class="entry">a destination</td>
+<td class="entry"><code class="property">dests</code></td>
+<td class="entry"><code class="constant">PDF_DEST_REC</code>, 4</td>
+<td class="entry"><code class="property">dest_names</code></td>
+</tr>
+<tr class="row"><td class="entry">a link</td>
+<td class="entry"><code class="property">links</code></td>
+<td class="entry"><code class="constant">PDF_LINK_REC</code>, 8</td>
+<td class="entry"><code class="property">link_uris</code></td>
+</tr>
+<tr class="row"><td class="entry">a page label</td>
+<td class="entry"><code class="property">labels</code></td>
+<td class="entry"><code class="constant">PDF_LABEL_REC</code>, 3</td>
+<td class="entry">none</td>
+</tr>
+<tr class="row"><td class="entry">an entry of the outline</td>
+<td class="entry"><code class="property">outlines</code></td>
+<td class="entry"><code class="constant">PDF_OUTLINE_REC</code>, 5</td>
+<td class="entry"><code class="property">outline_<wbr>texts</code></td>
+</tr>
+<tr class="row"><td class="entry">a font given</td>
+<td class="entry"><code class="property">font_records</code>, and
+              <code class="property">font_state</code> for what the document
+              itself notes of it</td>
+<td class="entry"><code class="constant">PTT_SIZE</code>, 47, and
+              <code class="constant">PDF_FONT_REC</code>, 3</td>
+<td class="entry"><code class="property">font_data</code>,
+              <code class="property">font_names</code></td>
+</tr>
+<tr class="row"><td class="entry">a glyph used</td>
+<td class="entry"><code class="property">glyph_<wbr>characters</code></td>
+<td class="entry">3</td>
+<td class="entry">a bit in <code class="property">glyphs_used</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The number a caller holds for an image or an entry of the
+      outline is the number of its record, and for a font given it is
+      that plus <code class="constant">PDF_FONT_<wbr>COUNT</code>, the twelve
+      standard fonts. The comments over the lists and at the
+      constants, in
+      <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> and
+      at the head of
+      <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code>,
+      say what each number of a record is; the one over
+      <code class="property">links</code> leaves out its eighth, which says
+      whether the link goes to an address or to a destination and is
+      explained at <code class="function">add_link_of</code>.</p>
+<p class="para">This costs some reading -- a field is
+      <code class="literal">images[rec + 3]</code>, not a name -- and buys three
+      things. A document is a handful of arrays, all made in the
+      document's own memory (<code class="literal">Array[u8]^this()</code>), so
+      nothing has to be freed piece by piece and
+      <code class="function">clear</code> is a few lines. Whatever is written
+      comes out in the order it went in, which keeps the file the
+      same from run to run. And the modules that read fonts and PDF objects work on bytes where
+      they lie: a font file is copied once, into
+      <code class="property">font_data</code>, and never taken apart.</p>
+</section>
+<section id="dev-overview-call" class="section">
+<h2 class="title"><span class="label">1.4. </span>How a Call Travels</h2>
+<p class="para"><span id="dev-overview-call-indexterm-1" class="indexterm"></span>Take <code class="literal">doc.text(font, 12000, 20000, 40000,
+      "Tide")</code>. <code class="function">text</code> calls
+      <code class="function">show_text</code>, which appends to
+      <code class="property">content</code> the operators that choose the font
+      and the size, move to the place and show the run. For a standard
+      font it turns each character into its code with
+      <code class="function">PdfFont<wbr>.encode</code> and notes in
+      <code class="property">fonts_used</code> that the font is used. For a
+      font given it asks <code class="function">PdfTrueType<wbr>.glyph</code> for
+      each character's glyph and
+      <code class="function">PdfTrueType.kern</code> for each pair, and notes
+      each glyph in <code class="property">glyphs_used</code>. Then it
+      returns. Nothing else happens until the program asks for the
+      file.</p>
+<p class="para">Then <code class="function">finish</code> decodes the images that
+      waited for it, gives every object of the file its number, and
+      writes them: the standard fonts by name, each font given through
+      <code class="function">write_font</code>, which calls
+      <code class="function">PdfTrueType<wbr>.subset</code>; each image through
+      <code class="function">write_<wbr>image</code>; each page with its range of
+      <code class="property">content</code>; the links, the destinations, the
+      outline, the table. <a class="xref" href="dev-file.html">Chapter 2</a> follows that
+      step by step.</p>
+<p class="para">Measuring is apart from both. <code class="function">text_width</code>
+      and its kin change nothing in the document; for a standard font
+      they need no document at all.</p>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.5. </span>What Must Hold</h2>
+<section id="dev-overview-no-library" class="section">
+<h3 class="title"><span class="label">1.5.1. </span>The Package Needs No Library</h3>
+<p class="para"><span id="dev-overview-no-library-indexterm-1" class="indexterm"></span>The package declares one dependency, the standard library
+        of Scaly, which lists a directory for it, and calls the C
+        library itself only to read and write a file:
+        <code class="literal">fopen</code>, <code class="literal">fread</code>,
+        <code class="literal">fwrite</code>, <code class="literal">fclose</code>. There is
+        no zlib, no library for images, none for fonts. That is why it
+        builds wherever Scaly builds, with nothing to install and no
+        version of a library to match, and why what it writes cannot
+        differ with the library of a machine.</p>
+<p class="para">It is also why it has the shape it has. An image goes in
+        as its file holds it, because that needs no decoder; the one
+        kind that cannot, a PNG with an alpha channel, got a decoder
+        of 430 lines of its own; nothing is deflated, because that
+        would need the other half of zlib. A change that would be
+        short with a library is a change of this decision, not a
+        detail. <code class="filename">tests/<wbr>run.sh</code> builds every test
+        with <b class="command">scal<span class="nb">y b</span>uild</b> and no word about a
+        library; a package that needed one would not link
+        there.</p>
+</section>
+<section id="dev-overview-root" class="section">
+<h3 class="title"><span class="label">1.5.2. </span>A Module Is Named in the Root File, After the Modules It Needs</h3>
+<p class="para">A file in the package's directory is part of the package
+        only if <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf<wbr>.scaly</code>
+        names it; a module that is not named there cannot be used,
+        and a build fails where another file names it. The seven
+        stand in dependency order, and a new one takes the place that
+        keeps that order. The head comment of the root file says what
+        the package is and lists the modules; it is changed with
+        them.</p>
+</section>
+<section id="dev-overview-stride" class="section">
+<h3 class="title"><span class="label">1.5.3. </span>A Record Is Read by Its Constant and Its Comment</h3>
+<p class="para">The number of fields of a record is a constant, and every
+        loop over a list steps by it. A new field is added at the end
+        of its record, the constant is raised, and every place that
+        appends a record appends the new field too: a record that is
+        one number short shifts every record behind it, and nothing
+        says so. For images there are four such places,
+        <code class="function">add_jpeg</code>, <code class="function">add_png</code>,
+        <code class="function">add_png_<wbr>alpha</code> and
+        <code class="function">add_pdf</code>. The comment over the list, or at
+        its constant, says what each field is, and is the only place
+        that does; it is changed in the same commit. The tests that build a file
+        with the kind of thing in question fail by their bytes when a
+        record is misread.</p>
+</section>
+<section id="dev-overview-places" class="section">
+<h3 class="title"><span class="label">1.5.4. </span>A Place in a Buffer Is Kept as a Number</h3>
+<p class="para">A record names its bytes by where they begin in their
+        buffer and how long they are, never by a pointer or a slice
+        that is kept. The buffers grow while a document is filled, and
+        an array that grows may be moved: a number stays good, an
+        address does not. For the same reason the places in a font's record
+        count from the beginning of <code class="property">font_data</code>,
+        the one buffer of all font files, and not from the beginning
+        of the font's own file. A slice of a buffer is taken to be
+        used at once, as <code class="function">finish</code> does when it
+        writes an image's bytes. Two slices are handed to the caller
+        and are good only for a while, which their descriptions say:
+        that of <code class="function">form_content</code> until the next
+        image is taken, that of <code class="function">finish</code> until the
+        document is cleared.</p>
+</section>
+<section id="dev-overview-utf8" class="section">
+<h3 class="title"><span class="label">1.5.5. </span>Text Is UTF-8, and One Decoder Reads It</h3>
+<p class="para">Wherever the package takes text -- a run to set or to
+        measure, a title -- it is UTF-8, and it is read character by
+        character with <code class="function">PdfFont<wbr>.decode</code> and
+        <code class="function">PdfFont<wbr>.decoded</code>. No procedure reads the
+        characters of a text in another way. The two answer U+FFFD and one byte for
+        a byte that begins no character and for a sequence that is
+        cut short, so no text, however damaged, makes a
+        loop stand still or read past its end. A new procedure that
+        takes text walks it the same way. What is measured and what is
+        set then agree about what the characters are.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> sets a run with
+        characters of one to four bytes and measures runs of one, two
+        and four.</p>
+</section>
+<section id="dev-overview-machine" class="section">
+<h3 class="title"><span class="label">1.5.6. </span>Nothing Depends on the Day or the Machine</h3>
+<p class="para">The package asks for no time, no name, no random number
+        and no setting of the system, and it computes in whole numbers
+        only. All it takes from its surroundings is what a
+        caller hands it and the files a
+        <code class="classname">PdfFontFiles</code> is pointed at -- and,
+        where two files of a directory are one family and style,
+        which of them the system lists first. What
+        follows from that for the file is the first rule of
+        <a class="xref" href="dev-file.html#dev-file-must">Section 2.7</a>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-developer.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Developer's Guide</span></a><a rel="next" class="next" href="dev-file.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. How the File Is Written</span></a></nav>
+</footer>
+</body>
+</html>

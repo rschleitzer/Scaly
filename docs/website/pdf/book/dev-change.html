@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. How a Change Is Made, and a Version Published – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-testing.html" title="Chapter 5. Tests and Tools">
+<link rel="next" href="dev-books.html" title="Chapter 7. How These Books Are Made">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 6. How a Change Is Made, and a Version Published</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html" title="Chapter 5. Tests and Tools"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 7. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>How a Change Is Made, and a Version Published</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-users"><span class="label">6.1. </span>What the Users of the Package Lean On</a></li>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">6.2. </span>The Way of a Change</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">6.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-versions"><span class="label">6.3.1. </span>A Version Is a Directory, and a Published One Does Not Change</a></li>
+<li class="section"><a href="dev-change.html#dev-change-number"><span class="label">6.3.2. </span>The Number of a Version Says What It Changed</a></li>
+<li class="section"><a href="dev-change.html#dev-change-said"><span class="label">6.3.3. </span>A Change Is Said Where Users Read</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">6.3.4. </span>A Commit Says What the Package Does Now</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">6.3.5. </span>The Tree Is Public and Carries Nobody Else's Files</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-publishing"><span class="label">6.4. </span>Publishing a Version</a></li>
+</ol>
+</nav>
+<p class="para">The package is small, and it is built on: a change is easy to
+    make and reaches every program that uses the package. This chapter
+    says what those programs rely on, the way a change takes from the
+    first line to the commit, and how a version gets its number and is
+    published.</p>
+<section id="dev-change-users" class="section">
+<h2 class="title"><span class="label">6.1. </span>What the Users of the Package Lean On</h2>
+<p class="para"><span id="dev-change-users-indexterm-1" class="indexterm"></span>A program that uses the package, and above all one that is
+      built on it as the engine dazzle is, relies on four things. Each
+      can be broken by a change that passes for an improvement.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The declarations</dt>
+<dd class="listitem"><p class="para">The procedures it calls, with their names, their
+            arguments in their order and what they answer.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The meaning of the numbers</dt>
+<dd class="listitem"><p class="para">Lengths in thousandths of a point from the top left
+            corner; the fonts given numbered from 12 and the images
+            from 0, in the order they came; -1 for what was
+            refused.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is measured</dt>
+<dd class="listitem"><p class="para">A program that breaks lines does so by what
+            <code class="function">text_width</code> and
+            <code class="function">line_height</code> answer. A width that
+            comes out one unit larger moves a word to the next line
+            somewhere, and with it every page behind it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The bytes</dt>
+<dd class="listitem"><p class="para">The file that a given sequence of calls writes
+            (<a class="xref" href="dev-file.html#dev-file-same-bytes">Section 2.7.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">None of this forbids a change. It says which changes are
+      seen by others, and those are made knowingly: with the tests
+      changed on purpose, the version counted, and the commit saying
+      it.</p>
+</section>
+<section id="dev-change-way" class="section">
+<h2 class="title"><span class="label">6.2. </span>The Way of a Change</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Read the section <span class="quote">“What Must Hold”</span> of the
+          chapter the change belongs to:
+          <a class="xref" href="dev-file.html#dev-file-must">Section 2.7</a> for the file,
+          <a class="xref" href="dev-fonts.html">Chapter 3</a> and
+          <a class="xref" href="dev-images.html">Chapter 4</a> for those, and
+          <a class="xref" href="dev-overview.html#dev-overview-must">Section 1.5</a> for the structure.</p>
+</li>
+<li class="listitem"><p class="para">Make the change in the version directory the tree holds
+          (<a class="xref" href="dev-change.html#dev-change-versions">Section 6.3.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Give it its test, or its part of one
+          (<a class="xref" href="dev-testing.html#dev-testing-new">Section 5.5.6</a>), and run
+          <code class="filename">tests/<wbr>run.sh</code>. Where an expected line
+          changes, know why (<a class="xref" href="dev-testing.html#dev-testing-bytes">Section 5.5.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Run <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>. A program
+          of the books that prints something else now, or writes
+          another file, says that the books tell users something that
+          is no longer so.</p>
+</li>
+<li class="listitem"><p class="para">Say it where users read: the
+          <code class="filename">README.md</code> and the books
+          (<a class="xref" href="dev-change.html#dev-change-said">Section 6.3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Commit, with a subject that says what the package does
+          now (<a class="xref" href="dev-change.html#dev-change-commit">Section 6.3.4</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-change-way-indexterm-1" class="indexterm"></span>A change that moves bytes or widths is tried against the
+      engine before it is pushed. The engine declares the package
+      with its address, and the tool takes a directory
+      <code class="filename made">packages<span class="nb">/p</span>df</code> in the engine's own
+      tree before anything it fetched: with a link there to
+      <code class="filename">packages<span class="nb">/p</span>df/</code> of this tree, the engine's
+      tests run against the package as it is changed.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">6.3. </span>What Must Hold</h2>
+<section id="dev-change-versions" class="section">
+<h3 class="title"><span class="label">6.3.1. </span>A Version Is a Directory, and a Published One Does Not Change</h3>
+<p class="para"><span id="dev-change-versions-indexterm-1" class="indexterm"></span><span id="dev-change-versions-indexterm-2" class="indexterm"></span><span id="dev-change-versions-indexterm-3" class="indexterm"></span>The package lies in
+        <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, the directory of its
+        version, and a program names the version it wants. Which
+        versions are published is said by
+        <code class="filename">packages/<wbr>pdf/<wbr>published</code>: a line for each,
+        with the commit it was published at and the git tree of its
+        directory there. A build that asks for a published version is
+        given exactly those files, from that commit, today and in ten
+        years; the tool refuses a fetched copy whose tree is another.
+        So nothing in a published version's files is ever changed, not
+        a comment.</p>
+<p class="para">The tree holds one directory. While its version has no
+        line in the record it is the version being written, and
+        changes go into it. Once it is published, the first change
+        after that begins the next version:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly next pdf <var class="replaceable">new-version</var></code></pre>
+<p class="para"><span id="dev-change-versions-indexterm-4" class="indexterm"></span>That renames the directory and rewrites every file under
+        version control that names it: the
+        <code class="filename">README.md</code>,
+        <code class="filename">tools/<wbr>metrics.py</code>, and the chapters of
+        these books with their templates, which name the modules by
+        their paths. <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> says
+        afterwards whether a path was missed. The declarations
+        <code class="literal">package pdf 0.2.0</code> in the tests, the
+        examples and the <code class="filename">README.md</code> do not
+        follow, and need not within a line of versions; nor does the
+        version on the title pages of the books.</p>
+<p class="para">A version that is not published yet can still be asked
+        for: a build takes it from the head of the default branch, and
+        keeps what it fetched until its user asks for an update. Every
+        commit that is pushed is therefore one that somebody may
+        build against, and the tests pass at every one of them.</p>
+</section>
+<section id="dev-change-number" class="section">
+<h3 class="title"><span class="label">6.3.2. </span>The Number of a Version Says What It Changed</h3>
+<p class="para"><span id="dev-change-number-indexterm-1" class="indexterm"></span>A version is compared with the one before it by its
+        declarations. Below 1.0, a version in which a declaration of
+        the one before is gone or reads differently takes a new second
+        number; one that changes anything else -- a body, or a
+        declaration added -- takes a new third number. The first two
+        numbers together are a line. Within a line a program written
+        for an older version builds with a newer one, and the tool
+        relies on that: where the package lies in a directory
+        <code class="filename made">packages</code> of a project, a
+        declaration of 0.2.0 takes a directory 0.2.1 that is there,
+        and never one of another line. A version that is fetched is
+        the one the declaration names. So the number tells a user
+        what asking for the newer version costs: nothing within a
+        line, a look at their calls across lines.</p>
+<p class="para">The tool checks the first half of this, the declarations,
+        and cannot check the second: a procedure that keeps its
+        declaration and answers something else, or writes other bytes,
+        looks to it like a change of a body. That is for the person
+        who changes it to count. A change to what is measured or to
+        the bytes of files that were written before is one that
+        callers see (<a class="xref" href="dev-change.html#dev-change-users">Section 6.1</a>), and is given
+        the second number although no declaration moved.</p>
+</section>
+<section id="dev-change-said" class="section">
+<h3 class="title"><span class="label">6.3.3. </span>A Change Is Said Where Users Read</h3>
+<p class="para"><span id="dev-change-said-indexterm-1" class="indexterm"></span>The <code class="filename">README.md</code> says in a page what the
+        package does and what it does not: which fonts and images it
+        takes, what is embedded, what is refused. A change that adds a
+        capability, takes one away or moves one of those limits
+        changes those sentences in the same commit. The same change
+        has its place in the books: a procedure in
+        <a class="xref" href="ref-document.html">Chapter 9, “PdfDocument” in <cite>User's Guide</cite></a> under its declaration, a limit
+        in <a class="xref" href="not-here.html">Appendix A, “What Is Not Here” in <cite>User's Guide</cite></a>, a new invariant in the chapter
+        of this book it belongs to, as a section with an ID and a
+        title that says the rule. The declarations the reference
+        quotes are held against the source by
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>, so a declaration
+        that changed fails the books' check until the reference says
+        the new one.</p>
+<p class="para">The comments in the code are read as well: the head of
+        each module says what the module is, and the comment over a
+        list says what its records hold
+        (<a class="xref" href="dev-overview.html#dev-overview-stride">Section 1.5.3</a>).</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h3 class="title"><span class="label">6.3.4. </span>A Commit Says What the Package Does Now</h3>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>The subject of a commit is a sentence about the package,
+        not about the work: the thing it is about, a colon, and what
+        is true of it from this commit on, in the words a user knows
+        from the <code class="filename">README.md</code>. It may be long;
+        where it says everything, there is no body. Whoever reads the
+        log reads what changed for a caller, and a commit that moves
+        bytes or widths says so there.</p>
+</section>
+<section id="dev-change-public" class="section">
+<h3 class="title"><span class="label">6.3.5. </span>The Tree Is Public and Carries Nobody Else's Files</h3>
+<p class="para">Everything in the repository is under its licence and can
+        be passed on. Test data is written by a script of the tree or
+        made for it: no font of a foundry, no photograph of somebody,
+        no document of a customer. The only files that are not the
+        author's are Adobe's metrics files, which come with a notice
+        that lets them be passed on with it and stays beside them. A
+        file a test needs is made, not found.</p>
+</section>
+</section>
+<section id="dev-change-publishing" class="section">
+<h2 class="title"><span class="label">6.4. </span>Publishing a Version</h2>
+<p class="para"><span id="dev-change-publishing-indexterm-1" class="indexterm"></span><span id="dev-change-publishing-indexterm-2" class="indexterm"></span>Publishing is one line in a file and a promise: from then on
+      that version is those files. The steps:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Everything is committed, and
+          <code class="filename">tests/<wbr>run.sh</code> and
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> pass. Among the
+          tests is the check itself,</p>
+<pre class="programlisting">
+<code class="language-sh">scaly publish --check</code></pre>
+<p class="para">which asks the repository's remote, <code class="literal">origin</code>
+          unless another is named, what is published there and says whether a published
+          directory or a line of the record is not what it was, and
+          whether the number of the new version understates what its
+          declarations changed.</p>
+</li>
+<li class="listitem"><p class="para">The <code class="filename">README.md</code> and the books say
+          what the version has. The books name the version they are
+          written for on their title pages; that is the four lines
+          <code class="tag">releaseinfo</code> of
+          <code class="filename">book<span class="nb">/p</span>df-<wbr>book.xml</code>, one for the set and
+          one for each book.</p>
+</li>
+<li class="listitem"><p class="para">At the root of the repository:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly publish</code></pre>
+<p class="para">The tool writes the line of the new version into
+          <code class="filename">packages/<wbr>pdf/<wbr>published</code> -- the version,
+          the commit at the head, the tree of the directory --,
+          commits the record and pushes both commits.</p>
+</li>
+</ol>
+</div>
+<p class="para">There is no archive to build and nothing to upload: a
+      package is fetched from its repository with git, and the record
+      is what makes a version of it one that stays. The directory of a
+      published version may leave the tree when the next one begins;
+      the commit the record names still has it.</p>
+<p class="para">The handbooks on the site of Scaly are set from what is
+      committed in this repository, by a script of the Scaly
+      repository; after a version is published they are set again, so
+      that they describe what a new user gets.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Tests and Tools</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. How These Books Are Made</span></a></nav>
+</footer>
+</body>
+</html>

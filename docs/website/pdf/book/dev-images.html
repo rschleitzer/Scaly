@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Images and Forms – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-fonts.html" title="Chapter 3. Fonts">
+<link rel="next" href="dev-testing.html" title="Chapter 5. Tests and Tools">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 4. Images and Forms</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-fonts.html" title="Chapter 3. Fonts"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 5. Tests and Tools"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-images" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Images and Forms</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-images.html#dev-images-record"><span class="label">4.1. </span>The Record of an Image</a></li>
+<li class="section"><a href="dev-images.html#dev-images-jpeg"><span class="label">4.2. </span>A JPEG: Only Its Head Is Read</a></li>
+<li class="section"><a href="dev-images.html#dev-images-png"><span class="label">4.3. </span>A PNG Without an Alpha Channel: Its Rows as They Are</a></li>
+<li class="section"><a href="dev-images.html#dev-images-alpha"><span class="label">4.4. </span>A PNG With an Alpha Channel: Decoded, Taken Apart, Coded Again</a></li>
+<li class="section"><a href="dev-images.html#dev-images-inflate"><span class="label">4.5. </span>The Decoder</a></li>
+<li class="section"><a href="dev-images.html#dev-images-write"><span class="label">4.6. </span>The Objects of an Image</a></li>
+<li class="section"><a href="dev-images.html#dev-images-pdf"><span class="label">4.7. </span>The First Page of a PDF</a><ol>
+<li class="section"><a href="dev-images.html#dev-images-objects"><span class="label">4.7.1. </span>Finding Objects and Reading Values</a></li>
+<li class="section"><a href="dev-images.html#dev-images-first-page"><span class="label">4.7.2. </span>The Way to the First Page</a></li>
+<li class="section"><a href="dev-images.html#dev-images-content"><span class="label">4.7.3. </span>The Content and the Resources</a></li>
+<li class="section"><a href="dev-images.html#dev-images-form"><span class="label">4.7.4. </span>The Form and Its Matrix</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-images.html#dev-images-probe"><span class="label">4.8. </span>Looking Without Taking</a></li>
+<li class="section"><a href="dev-images.html#dev-images-must"><span class="label">4.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-images.html#dev-images-as-is"><span class="label">4.9.1. </span>Nothing Is Decoded That Can Go In as It Is</a></li>
+<li class="section"><a href="dev-images.html#dev-images-late"><span class="label">4.9.2. </span>An Image With an Alpha Channel Is Decoded When the File Is Written, Not When It Is Taken</a></li>
+<li class="section"><a href="dev-images.html#dev-images-mask-first"><span class="label">4.9.3. </span>The Images Are Decoded Before the Objects Are Numbered</a></li>
+<li class="section"><a href="dev-images.html#dev-images-damaged"><span class="label">4.9.4. </span>A Damaged Image Does Not Stop a Document</a></li>
+<li class="section"><a href="dev-images.html#dev-images-refused"><span class="label">4.9.5. </span>A Refused Image Leaves No Record</a></li>
+<li class="section"><a href="dev-images.html#dev-images-kind-first"><span class="label">4.9.6. </span>Whoever Reads a Record Asks Its Kind First</a></li>
+<li class="section"><a href="dev-images.html#dev-images-direct"><span class="label">4.9.7. </span>A Form Is One Object, and Its Resources Are Written Out in It</a></li>
+<li class="section"><a href="dev-images.html#dev-images-bounded"><span class="label">4.9.8. </span>The Reader of PDF Objects Follows a Chain 32 Deep and No Further</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-images.html#dev-images-tests"><span class="label">4.10. </span>The Tests That Hold the Images</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-images-indexterm-1" class="indexterm"></span>Three procedures of
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> take a
+    picture -- <code class="function">add_jpeg</code>,
+    <code class="function">add_png</code>, <code class="function">add_pdf</code> --,
+    and one, <code class="function">image</code>, places what was taken.
+    Behind them stand two small modules:
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Inflate<wbr>.scaly</code>, which
+    undoes the compression of a PNG's rows and of a PDF's content
+    where that cannot be avoided, and
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Objects<wbr>.scaly</code>, which
+    reads as much of a PDF file as it takes to find its first page.
+    What a program gets is said in <a class="xref" href="ref-images.html">Chapter 13, “Images in the File” in <cite>User's Guide</cite></a>; this
+    chapter says how it is made. How objects get their numbers and
+    how a value is spelled in the file is the subject of
+    <a class="xref" href="dev-file.html">Chapter 2</a>.</p>
+<section id="dev-images-record" class="section">
+<h2 class="title"><span class="label">4.1. </span>The Record of an Image</h2>
+<p class="para"><span id="dev-images-record-indexterm-1" class="indexterm"></span><span id="dev-images-record-indexterm-2" class="indexterm"></span>An image taken is
+      <code class="constant">PDF_IMAGE_REC</code> 11 integers appended to the
+      document's list <code class="property">images</code>, and bytes appended
+      to its buffer <code class="property">image_data</code>, where the data of
+      all images lie one after the other. The number a program gets is
+      the count of records before this one, and image
+      <code class="literal">n</code> is found at <code class="literal">n</code> times
+      11.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 11%"><col style="width: 44%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">field</th>
+<th class="entry" scope="col">of an image</th>
+<th class="entry" scope="col">of a form</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">the kind, see below</td>
+<td class="entry"><code class="constant">PDF_IMAGE_FORM</code></td>
+</tr>
+<tr class="row"><td class="entry">1, 2</td>
+<td class="entry">where the data begin in
+              <code class="property">image_data</code>, and their
+              length</td>
+<td class="entry">the same, of the page's content, decoded</td>
+</tr>
+<tr class="row"><td class="entry">3, 4</td>
+<td class="entry">width and height in pixels</td>
+<td class="entry">width and height of the page in thousandths of a
+              point</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">the colour components of a pixel: 1, 3 or 4</td>
+<td class="entry">x of the page's lower left corner</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">the bits of a component</td>
+<td class="entry">y of the page's lower left corner</td>
+</tr>
+<tr class="row"><td class="entry">7, 8</td>
+<td class="entry">where the palette begins in
+              <code class="property">image_data</code>, and its length; 0 0
+              without one</td>
+<td class="entry">the same, of the page's resources, written out as
+              a dictionary</td>
+</tr>
+<tr class="row"><td class="entry">9, 10</td>
+<td class="entry">where the soft mask begins, and its length; a
+              length of 0: none</td>
+<td class="entry">0 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A form is not an image, but it is taken, numbered and placed
+      like one, so it lives in the same list and uses the fields an
+      image has no need of in its case. The five kinds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PDF_IMAGE_JPEG</code> 0</dt>
+<dd class="listitem"><p class="para">The data are a JPEG file, whole.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PDF_IMAGE_PNG</code> 1</dt>
+<dd class="listitem"><p class="para">The data are the compressed rows of a PNG without an
+            alpha channel, as its file has them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PDF_IMAGE_ROWS</code> 4</dt>
+<dd class="listitem"><p class="para">The same of a PNG with an alpha channel, waiting to
+            be decoded. No record is of this kind any more when the
+            objects are written.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PDF_IMAGE_RUNS</code> 2</dt>
+<dd class="listitem"><p class="para">What a record of the kind before becomes: the colours
+            of the pixels, run-length coded, and in the soft mask
+            their alpha values, coded likewise.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PDF_IMAGE_FORM</code> 3</dt>
+<dd class="listitem"><p class="para">The first page of a PDF.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-images-jpeg" class="section">
+<h2 class="title"><span class="label">4.2. </span>A JPEG: Only Its Head Is Read</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_jpeg(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-images-jpeg-indexterm-1" class="indexterm"></span><span id="dev-images-jpeg-indexterm-2" class="indexterm"></span>A PDF reader decodes a JPEG itself: the file goes into the
+      PDF as a stream with the filter <code class="literal"><span class="nb">/D</span>CTDecode</code>.
+      All the package must know is what it has to write beside the
+      stream: the pixels, the components, the bits. They stand in the
+      segment that begins the frame.</p>
+<p class="para">A JPEG file begins with the two bytes FF D8 and is then a
+      row of segments: FF, a byte that says what the segment is (its
+      marker), and two bytes with the segment's length, which counts
+      itself. <code class="function">add_jpeg</code> goes from segment to
+      segment by the lengths. A place where no FF stands ends the walk
+      with -1; a second FF in the marker's place is filling and is
+      stepped over. The markers C0 to CF begin a frame, in one of the
+      ways a JPEG can be coded, except three that share the range and
+      are none: C4 and CC, which are tables, and C8, which the format
+      keeps to itself. At the first frame the walk ends. The
+      byte behind the length is the bits of a component, then come two
+      bytes of height, two of width and one with the count of
+      components. A width or a height of 0 is refused, and so is a
+      count of components other than 1, 3 and 4. Then the record is
+      written and the whole file appended to
+      <code class="property">image_data</code>. A file in which no frame is
+      found that leaves room for its head answers -1.</p>
+<p class="para">Which marker began the frame is not kept: a file coded in a
+      way few readers know is taken like any other. What is written
+      for four components is said in
+      <a class="xref" href="dev-images.html#dev-images-write">Section 4.6</a>.</p>
+</section>
+<section id="dev-images-png" class="section">
+<h2 class="title"><span class="label">4.3. </span>A PNG Without an Alpha Channel: Its Rows as They Are</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_png(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-images-png-indexterm-1" class="indexterm"></span><span id="dev-images-png-indexterm-2" class="indexterm"></span>A PNG file is eight bytes that say so and then chunks: four
+      bytes of length, four characters of a name, the data, four bytes
+      of a checksum. The first chunk is the head and has a fixed
+      shape, so <code class="function">add_png</code> reads it at fixed places
+      of the file: the width at byte 16, the height at 20, the bits of
+      a component at 24, the colour type at 25, and at 28 whether the
+      image is interlaced. A file shorter than those 33 bytes, one
+      whose width or height is not above 0, and an interlaced one
+      answer -1. The colour type decides the rest:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 83%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">type</th>
+<th class="entry" scope="col">what is done</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">grey: one component</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">red, green and blue: three components</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">a palette: one component, an index into the
+              palette, which must be there</td>
+</tr>
+<tr class="row"><td class="entry">4, 6</td>
+<td class="entry">grey or colour with an alpha channel: handed to
+              <code class="function">add_png_<wbr>alpha</code> if a component has
+              eight bits, refused else</td>
+</tr>
+<tr class="row"><td class="entry">any other</td>
+<td class="entry">refused</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Then the chunks are walked from byte 8 on. A chunk that
+      would reach beyond the file answers -1. The data of every chunk
+      named <code class="literal">IDAT</code> are appended to
+      <code class="property">image_data</code>, one behind the other: together
+      they are the rows, one compressed stream that a file may cut
+      into chunks wherever it likes. The place of the chunk
+      <code class="literal">PLTE</code>, the palette, is noted, and its bytes
+      -- three for a colour -- are appended behind the rows when the
+      walk is done, so that the rows stay in one piece. No rows at
+      all, and no palette for an image of type 3, answer -1. Nothing
+      else is read: not the checksums, not the names of other chunks,
+      and so not the chunk that gives single colours of a palette a
+      transparency.</p>
+<p class="para"><span id="dev-images-png-indexterm-3" class="indexterm"></span><span id="dev-images-png-indexterm-4" class="indexterm"></span>That these bytes can go into a PDF unchanged is no accident
+      of the two formats. The rows of a PNG are compressed with the
+      method a PDF calls <code class="literal"><span class="nb">/F</span>lateDecode</code>, in the same
+      wrapping: two bytes of a header, the compressed data, four bytes
+      of a checksum. And before they are compressed, each row of a PNG
+      is filtered -- every byte is replaced by its difference to a
+      neighbour, in one of five ways the row's first byte names --,
+      which a PDF knows as well: a stream that says
+      <code class="literal"><span class="nb">/P</span>redictor 15</code> is one whose rows begin with
+      that byte and are filtered in the PNG's five ways. So
+      <code class="function">write_<wbr>image</code> writes the rows as they came,
+      header and checksum included, and says beside them what the
+      reader needs to undo the filters: the components of a pixel, the
+      bits of a component and the pixels of a row. The package never
+      learns what the picture shows.</p>
+</section>
+<section id="dev-images-alpha" class="section">
+<h2 class="title"><span class="label">4.4. </span>A PNG With an Alpha Channel: Decoded, Taken Apart, Coded Again</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_png_alpha(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8], width: int, height: int, colors: int) <span class="k">returns</span> int
+<span class="k">procedure</span> decode_images(<span class="k">mutable</span> <span class="n">this</span>)
+<span class="k">procedure</span> decode_alpha(<span class="k">mutable</span> <span class="n">this</span>, rec: size_t)</code></pre>
+<p class="para"><span id="dev-images-alpha-indexterm-1" class="indexterm"></span><span id="dev-images-alpha-indexterm-2" class="indexterm"></span><span id="dev-images-alpha-indexterm-3" class="indexterm"></span>With an alpha channel the trick of the section before does
+      not work. In the PNG a pixel is its colours and its alpha value
+      side by side; in a PDF the alpha values are an image of their
+      own, the soft mask, that the image points to. The rows must be
+      decoded to take the two apart
+      (<a class="xref" href="ref-images.html#ref-images-alpha">Section 13.2, “Transparency” in <cite>User's Guide</cite></a> says what a program sees of
+      it).</p>
+<p class="para"><code class="function">add_png_<wbr>alpha</code> does none of that. It
+      collects the <code class="literal">IDAT</code> chunks as
+      <code class="function">add_png</code> does, refuses rows shorter than six
+      bytes -- less than a header and a checksum --, and writes a
+      record of the kind <code class="constant">PDF_IMAGE_ROWS</code> with the
+      count of colour components, 1 or 3. The work waits until
+      <code class="function">finish</code> calls
+      <code class="function">decode_<wbr>images</code>, which hands every record of
+      that kind to <code class="function">decode_<wbr>alpha</code>. A program that
+      lays its pages out, measures, clears and lays them out again
+      takes its images in every round, and decoding is nearly all an
+      image with an alpha channel costs: this way it is paid for once,
+      for the round that is written.</p>
+<p class="para"><code class="function">decode_<wbr>alpha</code> works in four
+      steps.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It decodes the rows with
+          <code class="classname">PdfInflate</code>, from behind the two bytes
+          of the header; the checksum at the end is never reached.
+          What comes out must be at least the height times one more
+          than the bytes of a row -- each row has its filter byte
+          before it --, or the rows count as damaged.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-images-alpha-indexterm-4" class="indexterm"></span><span id="dev-images-alpha-indexterm-5" class="indexterm"></span>It undoes the filters, row by row and in place. A byte
+          has three neighbours: the same byte of the pixel to its
+          left, the byte above it in the row before, and the byte
+          above its left neighbour; each is 0 where the image ends.
+          Filter 0 leaves the row as it is. Filter 1 adds the left
+          neighbour to each byte, 2 the upper, 3 half the sum of the
+          two. Any other is taken as filter 4, Paeth's: of the three
+          neighbours the one that lies nearest to left plus upper less
+          upper left is added, the left before the upper before the
+          third where two are equally near. Since a row is undone in
+          place from left to right, the neighbours a byte needs are
+          already the true values.</p>
+</li>
+<li class="listitem"><p class="para">It writes the pixels apart: the colour bytes into one
+          array, the alpha bytes into another, and notes whether any
+          alpha value is not 255. If the rows were damaged, every
+          colour byte and every alpha value is 0 instead: an image of
+          the right size that shows nothing.</p>
+</li>
+<li class="listitem"><p class="para">It appends the colours, run-length coded, to
+          <code class="property">image_data</code>, and behind them the alpha
+          values, coded likewise -- but only if one of them was not
+          255. An image that is opaque in every pixel has a soft mask
+          of length 0, which is none. Then it rewrites the record: the
+          kind is <code class="constant">PDF_IMAGE_RUNS</code>, the data are the
+          colours, the soft mask is the alpha values. The compressed
+          rows stay in the buffer with nothing pointing at
+          them.</p>
+</li>
+</ol>
+</div>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> run_lengths(data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><span id="dev-images-alpha-indexterm-6" class="indexterm"></span><span id="dev-images-alpha-indexterm-7" class="indexterm"></span><code class="function">run_lengths</code> writes the coding a PDF
+      reader undoes with <code class="literal"><span class="nb">/R</span>unLengthDecode</code>. Two to
+      128 equal bytes become two bytes: 257 less their count, and the
+      byte. What does not repeat is copied in pieces of up to 128
+      bytes, each behind a byte with its length less one; a piece ends
+      early where three equal bytes follow, so that those become a
+      run. A byte 128 ends the data.</p>
+</section>
+<section id="dev-images-inflate" class="section">
+<h2 class="title"><span class="label">4.5. </span>The Decoder</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> run(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="dev-images-inflate-indexterm-1" class="indexterm"></span><span id="dev-images-inflate-indexterm-2" class="indexterm"></span><code class="classname">PdfInflate</code> decodes the compression
+      both a PNG and a PDF use. Two callers need it: the rows of a
+      PNG with an alpha channel, and the content of a PDF page that is
+      taken as a form. <code class="function">run</code> gets the compressed
+      data without the two bytes of their header, appends what they
+      hold to <code class="literal">out</code>, and answers false when the data
+      are damaged or end early; what it appended before it noticed
+      stays in <code class="literal">out</code>.</p>
+<p class="para"><span id="dev-images-inflate-indexterm-3" class="indexterm"></span>The data are a stream of bits, read from the lowest bit
+      of each byte upward; <code class="function">bits</code> answers the next
+      <code class="literal">n</code> of them as a number and sets
+      <code class="property">failed</code> where the bytes are used up. They
+      come in blocks. Each begins with one bit that says whether it is
+      the last and two that say its kind:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">0, stored</dt>
+<dd class="listitem"><p class="para">The rest of the byte is dropped; four bytes follow,
+            the length in the first two, the lower first, and then
+            that many bytes to copy
+            (<code class="function">stored</code>). The second two bytes
+            repeat the length inverted and are not compared.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">1, fixed codes</dt>
+<dd class="listitem"><p class="para">The block is coded with the two codes the format lays
+            down (<code class="function">fixed_<wbr>codes</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">2, dynamic codes</dt>
+<dd class="listitem"><p class="para">The block brings its two codes along
+            (<code class="function">dynamic_<wbr>codes</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">3</dt>
+<dd class="listitem"><p class="para">There is no such kind: the data are damaged.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-images-inflate-indexterm-4" class="indexterm"></span><span id="dev-images-inflate-indexterm-5" class="indexterm"></span>A code here gives every symbol a row of bits, short rows
+      for frequent symbols, and the format fixes which rows: once it
+      is known how many bits each symbol has, the codes follow --
+      among codes of one length the symbols are in their order, and
+      the codes of a length come behind those of the shorter ones. So
+      a code is fully said by a list of lengths, and
+      <code class="function">build</code> keeps of it just two things: how many
+      symbols have each length from 1 to 15, and the symbols sorted by
+      length and then by themselves. <code class="function">symbol</code>
+      decodes with these and no table. It reads a bit at a time and
+      carries three numbers: the code read so far, the first code of
+      the present length, and the place of that code's symbol in the
+      sorted list.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">if</span> code - count &#60; first
+{
+    <span class="k">if</span> distance
+        <span class="k">return</span> distance_symbols[(index + code - first) <span class="k">as</span> size_t]
+    <span class="k">return</span> length_symbols[(index + code - first) <span class="k">as</span> size_t]
+}
+index := index + count
+first := (first + count) &#60;&#60; <span class="n">1</span>
+code := code &#60;&#60; <span class="n">1</span></code></pre>
+<p class="para">If the code read is less than the count of this length
+      beyond the first, it is one of them, and its symbol is that far
+      into the list. Else all three move on to the next length. Fifteen
+      bits without a symbol are a failure. This is slower than a table
+      and much shorter.</p>
+<p class="para"><span id="dev-images-inflate-indexterm-6" class="indexterm"></span><code class="function">dynamic_<wbr>codes</code> reads how many lengths
+      follow for the code of literals and lengths (257 to 286) and
+      for the code of distances (1 to 30). The lengths are themselves
+      coded, with a third small code of 19 symbols whose own lengths
+      come first, three bits each, in the fixed order of
+      <code class="constant">PDF_CODE_<wbr>ORDER</code>. Its symbols 0 to 15 are a
+      length; 16 repeats the length before three to six times, 17 and
+      18 write three to ten and eleven to 138 zeros. The lengths of
+      both codes come in one run, and while they are read the third
+      code is in use, so they wait in <code class="property">kept</code>;
+      then the two codes are built from there.</p>
+<p class="para"><span id="dev-images-inflate-indexterm-7" class="indexterm"></span><code class="function">block</code> decodes the data of a block with
+      the two codes. A symbol below 256 is a byte. 256 ends the block.
+      A higher one is a length: its base in
+      <code class="constant">PDF_LENGTH_BASE</code> plus as many further bits
+      as <code class="constant">PDF_LENGTH_<wbr>EXTRA</code> says. A symbol of the
+      distance code follows, read the same way with
+      <code class="constant">PDF_DISTANCE_BASE</code> and
+      <code class="constant">PDF_DISTANCE_<wbr>EXTRA</code>, and then that many
+      bytes are copied from that far back in the output, one at a
+      time, since the two ranges may overlap.</p>
+<p class="para">The decoder fails where the bytes end inside a block, at a
+      block of kind 3, at counts of lengths above 286 or 30, at a
+      repeat with no length before it or one that runs over the count,
+      at fifteen bits that are no code, at a symbol for a length or a
+      distance the format does not have, and at a distance that
+      reaches back beyond the beginning of <code class="literal">out</code>.
+      <code class="function">run</code> takes all of <code class="literal">out</code> for
+      what was written: <code class="function">decode_<wbr>alpha</code> gives it an
+      empty array, <code class="function">stream_data</code> gives it
+      <code class="property">image_data</code>, so that a damaged content
+      stream of a PDF can copy bytes of an image taken before where it
+      should fail. It does not ask whether a
+      list of lengths makes a complete code, and it reads no
+      checksum.</p>
+</section>
+<section id="dev-images-write" class="section">
+<h2 class="title"><span class="label">4.6. </span>The Objects of an Image</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> write_image(<span class="k">mutable</span> <span class="n">this</span>, number: size_t, rec: size_t)
+<span class="k">function</span> image_object(<span class="n">this</span>, first: size_t, i: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="dev-images-write-indexterm-1" class="indexterm"></span><span id="dev-images-write-indexterm-2" class="indexterm"></span>Every image taken is one object of the file, and one with a
+      soft mask is two, the mask right behind the image.
+      <code class="function">write_<wbr>image</code> writes the dictionary from the
+      record and then the data as they lie in
+      <code class="property">image_data</code>. The dictionary says the width,
+      the height and the bits of a component, and then, case by
+      case:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">the colours</dt>
+<dd class="listitem"><p class="para">With a palette: <code class="literal">[<span class="nb">/I</span>ndexed <span class="nb">/D</span>eviceRGB</code>,
+            the count of its colours less one, and the palette itself
+            as one string of hexadecimal digits. Else by the
+            components: <code class="literal"><span class="nb">/D</span>eviceGray</code> for one,
+            <code class="literal"><span class="nb">/D</span>eviceRGB</code> for three. For four --
+            which only a JPEG has -- <code class="literal"><span class="nb">/D</span>eviceCMYK</code>
+            with <code class="literal"><span class="nb">/D</span>ecode [1 0 1 0 1 0 1 0]</code>, which
+            turns every value around: the programs that write such
+            files usually store the four inks inverted, and the package
+            takes that for granted -- it does not look for the marker
+            that says so, and a file that stores them the plain way
+            comes out inverted.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">the soft mask</dt>
+<dd class="listitem"><p class="para">Where the record has one: <code class="literal"><span class="nb">/S</span>Mask</code>
+            and a reference to the next object.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">the filter</dt>
+<dd class="listitem"><p class="para"><code class="literal"><span class="nb">/D</span>CTDecode</code> for a JPEG,
+            <code class="literal"><span class="nb">/R</span>unLengthDecode</code> for decoded rows, and
+            for a PNG's own rows <code class="literal"><span class="nb">/F</span>lateDecode</code> with
+            <code class="literal"><span class="nb">/D</span>ecodeParms</code>: <code class="literal"><span class="nb">/P</span>redictor
+            15</code>, the components as
+            <code class="literal"><span class="nb">/C</span>olors</code>, the bits, and the width as
+            <code class="literal"><span class="nb">/C</span>olumns</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The soft mask is an image of the same size in
+      <code class="literal"><span class="nb">/D</span>eviceGray</code> with eight bits, run-length
+      coded. A form is written by the same procedure, in a branch of
+      its own (<a class="xref" href="dev-images.html#dev-images-form">Section 4.7.4</a>).</p>
+<p class="para"><span id="dev-images-write-indexterm-3" class="indexterm"></span><span id="dev-images-write-indexterm-4" class="indexterm"></span>Because an image is one object or two, the number of image
+      <code class="literal">i</code> is not the first image's number plus
+      <code class="literal">i</code>. <code class="function">image_<wbr>object</code> counts
+      from the first: one for every image before, and one more for
+      each of those that has a soft mask. Every page names all images
+      in its resources, as <code class="literal"><span class="nb">/I</span>m</code> and the image's
+      number plus one, through this function; and
+      <code class="function">image</code> writes the same name into the
+      content, behind a matrix that maps the square from 0 to 1, which
+      is where a PDF draws every image, onto the rectangle the
+      program gave.</p>
+</section>
+<section id="dev-images-pdf" class="section">
+<h2 class="title"><span class="label">4.7. </span>The First Page of a PDF</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_pdf(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-images-pdf-indexterm-1" class="indexterm"></span><span id="dev-images-pdf-indexterm-2" class="indexterm"></span><span id="dev-images-pdf-indexterm-3" class="indexterm"></span>A PDF can hold a drawing as an object of its own, a form: a
+      content stream like a page's, with a box and the resources its
+      operators name. <code class="function">add_pdf</code> turns the first
+      page of a PDF file into one. For that it needs three things of
+      the file -- the page's box, its content, its resources --, and
+      <code class="classname">PdfObjects</code> reads just enough of a PDF to
+      find them. It is no PDF reader and keeps nothing: it is a set
+      of functions that take the file's bytes and a place in them and
+      answer another place. What kinds of file come through is
+      said for a program in
+      <a class="xref" href="ref-images.html#ref-images-pdf">Section 13.3, “A PDF as an Image” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-images-objects" class="section">
+<h3 class="title"><span class="label">4.7.1. </span>Finding Objects and Reading Values</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> object_at(data: Slice[u8], number: int) <span class="k">returns</span> size_t
+<span class="k">procedure</span> resolve(data: Slice[u8], from: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="dev-images-objects-indexterm-1" class="indexterm"></span><span id="dev-images-objects-indexterm-2" class="indexterm"></span>An object stands in a PDF file as its number, a second
+        number, the word <code class="literal">obj</code>, and its value. A file
+        has a table at its end that says where each object begins;
+        <code class="function">object_at</code> does not read it. It goes
+        through the file from the beginning and looks at every digit
+        that begins a line for the number wanted, a second number and
+        the word, and answers the place behind the word, 0 where it
+        finds none. Of two objects with one number it finds the first: in a file
+        that was changed and saved by appending, that is the object as
+        it was before the change, and such a file gives its old
+        page.
+        That is slow for a large file and short in code,
+        and it needs nothing of the file to be right but the objects
+        themselves. What it cannot find are objects packed into a
+        compressed stream of objects, which have no such line.</p>
+<p class="para"><span id="dev-images-objects-indexterm-3" class="indexterm"></span>The small readers all take a place and are careful about
+        the end of the file. <code class="function">skip_space</code> goes past
+        white space and comments. <code class="function">token_end</code>
+        answers where a word ends. <code class="function">integer</code> reads
+        digits; <code class="function">number</code> reads a number with a sign
+        and a fraction and answers it in thousandths, so that 13.8 is
+        13800 and further places are dropped.
+        <code class="function">reference</code> says whether two numbers and
+        the letter R stand at a place, a reference to an object, and
+        which. <code class="function">resolve</code> follows references until a
+        value stands there that is none, at most 32 times, and answers
+        0 for a reference to an object that is not in the file.
+        <code class="function">skip_value</code> answers where a value ends,
+        whatever it is -- a dictionary, an array, a string of either
+        kind, a name, a reference, a word --, going into dictionaries
+        and arrays by calling itself. <code class="function">lookup</code>
+        goes through the keys of a dictionary with it and answers the
+        place of a key's value, 0 where the dictionary has no such
+        key. <code class="function">is_name</code> compares a value with a
+        name.</p>
+</section>
+<section id="dev-images-first-page" class="section">
+<h3 class="title"><span class="label">4.7.2. </span>The Way to the First Page</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> first_page(data: Slice[u8]) <span class="k">returns</span> size_t
+<span class="k">procedure</span> media_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="dev-images-first-page-indexterm-1" class="indexterm"></span><span id="dev-images-first-page-indexterm-2" class="indexterm"></span><code class="function">first_page</code> looks for the word
+        <code class="literal">trailer</code> and takes the last one in the
+        file, since a file that was changed and saved again has
+        several and the last is the valid one. The dictionary behind
+        it names the catalog as <code class="literal"><span class="nb">/R</span>oot</code>, the catalog
+        names the tree of pages as <code class="literal"><span class="nb">/P</span>ages</code>, and from
+        there the function goes down: a node whose
+        <code class="literal"><span class="nb">/T</span>ype</code> is <code class="literal"><span class="nb">/P</span>age</code> is the
+        page; any other must have an array <code class="literal"><span class="nb">/K</span>ids</code>,
+        and its first entry is the next node. After 32 nodes it gives
+        up. A file without the word -- one that has its table as a
+        stream, which is also the kind that packs its objects -- has
+        no first page here.</p>
+<p class="para"><span id="dev-images-first-page-indexterm-3" class="indexterm"></span>A page need not say its box or its resources itself: a
+        node above it may say them for all pages below.
+        <code class="function">inherited</code> looks in the page and then up
+        along <code class="literal"><span class="nb">/P</span>arent</code>, again at most 32 nodes.
+        <code class="function">media_box</code> reads the four numbers of
+        <code class="literal"><span class="nb">/M</span>ediaBox</code>, each of which may be a
+        reference, and answers the lower left corner and the size in
+        thousandths of a point; a box without a width or a height is
+        none.</p>
+</section>
+<section id="dev-images-content" class="section">
+<h3 class="title"><span class="label">4.7.3. </span>The Content and the Resources</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> stream_data(data: Slice[u8], dict: size_t, <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">procedure</span> copy_direct(data: Slice[u8], from: size_t, <span class="k">mutable</span> out: ref[Array[u8]], depth: int) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="dev-images-content-indexterm-1" class="indexterm"></span>The page's <code class="literal"><span class="nb">/C</span>ontents</code> is a stream or an
+        array of streams that count as one, each of which may be
+        compressed. <code class="function">add_pdf</code> appends them all to
+        <code class="property">image_data</code>, decoded, with a line end
+        behind each stream of an array; a page without content is an
+        empty form. <code class="function">stream_data</code> reads one stream:
+        it steps over the dictionary, expects the word
+        <code class="literal">stream</code>, steps over it and over a line end
+        if one follows, reads
+        <code class="literal"><span class="nb">/L</span>ength</code>, which may be a reference, and
+        takes that many bytes. Without a <code class="literal"><span class="nb">/F</span>ilter</code>
+        they are the data. With the name
+        <code class="literal"><span class="nb">/F</span>lateDecode</code> they are decoded by
+        <code class="classname">PdfInflate</code> from behind their two bytes
+        of header. Any other filter, and an array of filters, is
+        refused; parameters of the filter are not read.</p>
+<p class="para"><span id="dev-images-content-indexterm-2" class="indexterm"></span><span id="dev-images-content-indexterm-3" class="indexterm"></span>The resources are a dictionary that names what the
+        content uses: fonts, colour spaces, graphics states. In the
+        file they are usually spread over several objects that refer
+        to each other. The form here is <em class="emphasis">one</em> object, so
+        <code class="function">copy_direct</code> writes the dictionary out
+        with everything in its place: wherever a reference stands, it
+        copies the value of the object instead, and goes on inside
+        that value. A reference to an object the file does not have
+        becomes <code class="literal">null</code>. Two things it cannot write
+        out end it with false, and the file is refused: a reference to
+        a stream, since a stream can only be an object of its own, and
+        a nesting deeper than 32, which is what a dictionary that
+        refers back to itself comes to. A page without resources gets
+        an empty dictionary.</p>
+</section>
+<section id="dev-images-form" class="section">
+<h3 class="title"><span class="label">4.7.4. </span>The Form and Its Matrix</h3>
+<p class="para"><span id="dev-images-form-indexterm-1" class="indexterm"></span><span id="dev-images-form-indexterm-2" class="indexterm"></span><code class="function">write_<wbr>image</code> writes a record of the
+        kind <code class="constant">PDF_IMAGE_FORM</code> as a stream with
+        <code class="literal"><span class="nb">/S</span>ubtype <span class="nb">/F</span>orm</code>, the resources as they were
+        written out, and the content. Its <code class="literal"><span class="nb">/B</span>Box</code> is
+        the page's box, in points: the corner
+        <code class="literal">x</code>, <code class="literal">y</code> and the corner
+        <code class="literal">x + w</code>, <code class="literal">y + h</code>.</p>
+<p class="para"><code class="function">image</code> places everything alike: it
+        maps the square from 0 to 1 onto the rectangle wanted. An
+        image fills that square by definition. A form does not: it
+        draws in the coordinates of its page, from
+        <code class="literal">x</code> to <code class="literal">x + w</code> points
+        across. So the form carries a matrix of its own that brings
+        its box onto the square first. A point at
+        <code class="literal">X</code> across must come to <code class="literal">(X - x) /
+        w</code>, that is to <code class="literal">X</code> times
+        <code class="literal">1 / w</code> plus <code class="literal"><span class="nb">-x</span> / w</code>, and
+        likewise upward with <code class="literal">y</code> and
+        <code class="literal">h</code>. The six numbers of the
+        <code class="literal"><span class="nb">/M</span>atrix</code> are therefore <code class="literal">1 /
+        w</code>, 0, 0, <code class="literal">1 / h</code>, <code class="literal"><span class="nb">-x</span> /
+        w</code>, <code class="literal"><span class="nb">-y</span> / h</code>, with the lengths in
+        points. The record has them in thousandths of a point, so the
+        code writes 1000 divided by the width or the height, and the
+        corner, its sign turned, divided by the same, as they stand,
+        with at most six places behind the point and what follows
+        dropped: a page of 20 by 14 points gets <code class="literal">[0.05 0 0 0.071428 0
+        0]</code>.</p>
+<p class="para"><span id="dev-images-form-indexterm-3" class="indexterm"></span>A program that draws the pages by other means than a PDF
+        reader can ask for the same things:
+        <code class="function">is_form</code>, <code class="function">form_x</code>,
+        <code class="function">form_y</code> and
+        <code class="function">form_content</code> answer the record's
+        fields and the decoded content.</p>
+</section>
+</section>
+<section id="dev-images-probe" class="section">
+<h2 class="title"><span class="label">4.8. </span>Looking Without Taking</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> probe(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> pdf_size(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> resolution(data: Slice[u8], <span class="k">mutable</span> across: ref[int], <span class="k">mutable</span> down: ref[int])</code></pre>
+<p class="para"><span id="dev-images-probe-indexterm-1" class="indexterm"></span><span id="dev-images-probe-indexterm-2" class="indexterm"></span>Three procedures need no document and are called by the
+      type's name. <code class="function">probe</code> tells the kind of a
+      file by its first bytes and answers its size: of a PDF the
+      first page's, through <code class="function">media_box</code>, rounded
+      to whole points; of a PNG the two numbers of its head; of a JPEG
+      those of its first frame, found by the walk of
+      <code class="function">add_jpeg</code>. It asks less than taking does: an
+      interlaced PNG has a size here. <code class="function">pdf_size</code>
+      answers a PDF's first page in thousandths of a point.</p>
+<p class="para"><code class="function">resolution</code> begins with 72 pixels to
+      the inch in both directions and changes that where the file
+      says otherwise. In a PNG it walks the chunks up to the first
+      <code class="literal">IDAT</code> and reads a chunk
+      <code class="literal">pHYs</code> of nine bytes: two numbers of pixels
+      and a unit, and if the unit is 1, the metre, each number times
+      25.4 is the answer in thousandths of a pixel to the inch. In a
+      JPEG it reads the segment that follows the first two bytes if
+      that is a JFIF head: a unit and two numbers, which are pixels
+      to the inch for unit 1 and to the centimetre for unit 2, and
+      only a proportion for unit 0, which changes nothing.</p>
+</section>
+<section id="dev-images-must" class="section">
+<h2 class="title"><span class="label">4.9. </span>What Must Hold</h2>
+<section id="dev-images-as-is" class="section">
+<h3 class="title"><span class="label">4.9.1. </span>Nothing Is Decoded That Can Go In as It Is</h3>
+<p class="para"><span id="dev-images-as-is-indexterm-1" class="indexterm"></span>A JPEG goes into the file whole and a PNG without an alpha
+        channel as its compressed rows. The package looks at their
+        heads and never at their pixels. That is why it needs no
+        decoder for either, why an image costs the file what it cost
+        on disk, and why nothing of it is lost. It also means that the
+        dictionary must say exactly what the file's head says: the
+        components, the bits and the width go to the reader, who
+        undoes the filters by them. Support for a further kind of
+        PNG is therefore first a question to the PDF format -- can a
+        reader take these rows as they are? -- and only where the
+        answer is no a matter of decoding. A number wrong in the
+        dictionary gives an image of skewed stripes, and no error
+        anywhere. <code class="filename">tests/<wbr>images<wbr>.scaly</code> holds the
+        bytes of a file with a JPEG and a PNG of each of the three
+        kinds without alpha; that a reader shows the pictures is seen
+        in a reader.</p>
+</section>
+<section id="dev-images-late" class="section">
+<h3 class="title"><span class="label">4.9.2. </span>An Image With an Alpha Channel Is Decoded When the File Is Written, Not When It Is Taken</h3>
+<p class="para"><span id="dev-images-late-indexterm-1" class="indexterm"></span><span id="dev-images-late-indexterm-2" class="indexterm"></span><code class="function">add_png</code> only collects the rows of such
+        an image; <code class="function">finish</code> has them decoded. Code
+        that needs something of the decoded image before
+        <code class="function">finish</code> does not move the decoding
+        forward: it would make every round of a program that lays its
+        pages out more than once pay for it. What is known before is
+        what the head says -- the size, the components. Whether the
+        image has a soft mask is not known before.
+        <code class="filename">tests/<wbr>images<wbr>.scaly</code> holds the consequence
+        that can be seen from outside: an image whose rows cannot be
+        decoded is taken by <code class="function">add_png</code> all the
+        same, with its number, because nothing looked at the rows
+        yet.</p>
+</section>
+<section id="dev-images-mask-first" class="section">
+<h3 class="title"><span class="label">4.9.3. </span>The Images Are Decoded Before the Objects Are Numbered</h3>
+<p class="para"><span id="dev-images-mask-first-indexterm-1" class="indexterm"></span>An image with a soft mask is two objects, and only the
+        decoding says whether an image has one: an image that is
+        opaque throughout has none. So
+        <code class="function">decode_<wbr>images</code> is the first thing
+        <code class="function">finish</code> does, before it gives any object
+        its number (<a class="xref" href="dev-file.html#dev-file-numbered-first">Section 2.7.2</a>), and
+        the two places that count the objects of the images -- the
+        loop in <code class="function">finish</code> and
+        <code class="function">image_<wbr>object</code> -- ask the same field of
+        the record, the soft mask's length. Decoding later, or
+        counting by the kind in one place and by the length in the
+        other, gives every object behind the first such image a number
+        that is not its place in the file.
+        <code class="filename">tests/<wbr>images<wbr>.scaly</code> holds it with an image
+        with a soft mask before the page's objects.</p>
+</section>
+<section id="dev-images-damaged" class="section">
+<h3 class="title"><span class="label">4.9.4. </span>A Damaged Image Does Not Stop a Document</h3>
+<p class="para"><span id="dev-images-damaged-indexterm-1" class="indexterm"></span>A file that is not what the procedure takes, or whose head
+        or chunks do not fit into its bytes, is found out when it is
+        taken, by the lengths every walk compares with the end of the
+        file, and answers -1. What is only found out later must not
+        fail later: when
+        <code class="function">finish</code> runs, the pages are laid out and
+        there is nobody to hand a refusal to. So
+        <code class="function">decode_<wbr>alpha</code> turns rows it cannot decode
+        into an image that is transparent throughout, and
+        <code class="function">finish</code> goes on. That image has the
+        pixels the head says, whatever the file holds: its zeros are
+        written out one by one before they are coded, so its cost in
+        memory goes by the head and not by the file. The other kinds have
+        nothing that could fail then, since their data are not looked
+        at; a JPEG or a PNG whose data are damaged behind a good head
+        is a matter between the file and its reader.
+        <code class="filename">tests/<wbr>images<wbr>.scaly</code> overwrites the rows
+        of an image with an alpha channel and holds that it is taken
+        and that the document is written.</p>
+</section>
+<section id="dev-images-refused" class="section">
+<h3 class="title"><span class="label">4.9.5. </span>A Refused Image Leaves No Record</h3>
+<p class="para"><span id="dev-images-refused-indexterm-1" class="indexterm"></span>The number of an image is the count of records before it,
+        and <code class="function">image</code> draws nothing for a number that
+        has no record. Both hold only if an image that is refused adds
+        nothing to <code class="property">images</code>: in each of the
+        procedures that take an image, every answer of -1 stands
+        before the first number of the record is appended, and a new
+        reason to refuse goes there too. What a refusal may leave
+        behind is bytes in <code class="property">image_data</code> -- the rows
+        of a PNG that turned out to have no palette, the content of a
+        PDF whose resources were then refused. They are harmless:
+        nothing is written from that buffer but what a record points
+        to, and <code class="function">clear</code> empties it.
+        <code class="filename">tests/<wbr>images<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>forms<wbr>.scaly</code> hold the answers -1; in
+        both the refused files come last, so no test takes an image
+        after a refused one.</p>
+</section>
+<section id="dev-images-kind-first" class="section">
+<h3 class="title"><span class="label">4.9.6. </span>Whoever Reads a Record Asks Its Kind First</h3>
+<p class="para"><span id="dev-images-kind-first-indexterm-1" class="indexterm"></span>Fields 5 to 8 of a record mean one thing for an image and
+        another for a form: components and bits, or a corner; a
+        palette, or resources. <code class="function">write_<wbr>image</code> ends
+        its branch for a form before it reads any of them as an
+        image's. Code that reads these fields -- a new kind of colour
+        space, a check of the palette -- does the same, or it takes the
+        corner of a page for a count of components. Fields 9 and 10 are 0 for a form on purpose: the count
+        of objects asks them for every record without asking the
+        kind. <code class="filename">tests/<wbr>forms<wbr>.scaly</code> holds what is
+        written for a form.</p>
+</section>
+<section id="dev-images-direct" class="section">
+<h3 class="title"><span class="label">4.9.7. </span>A Form Is One Object, and Its Resources Are Written Out in It</h3>
+<p class="para"><span id="dev-images-direct-indexterm-1" class="indexterm"></span>Whatever is taken as an image becomes one object, or two
+        with a soft mask, and the numbering rests on that. A PDF's
+        page hangs on any number of objects. Bringing them over as
+        objects would mean giving each a new number, rewriting every
+        reference to it, and knowing their count before the numbering
+        -- a copier of PDF objects, which the package is not. Writing
+        the resources out inside the form keeps it one object. The
+        price is the page that cannot be written so: one whose
+        resources hold a stream, an image of its own or an embedded
+        font. Such a page is refused whole. Setting it without the
+        stream would give a drawing with a hole in it or text in a
+        wrong font, and nothing would say so.
+        <code class="filename">tests/<wbr>forms<wbr>.scaly</code> holds both: the form of
+        <code class="filename">tests/<wbr>data/<wbr>box.pdf</code> with its matrix, and
+        the refusal of
+        <code class="filename">tests/<wbr>data/<wbr>stream-<wbr>resource.pdf</code>.</p>
+</section>
+<section id="dev-images-bounded" class="section">
+<h3 class="title"><span class="label">4.9.8. </span>The Reader of PDF Objects Follows a Chain 32 Deep and No Further</h3>
+<p class="para"><span id="dev-images-bounded-indexterm-1" class="indexterm"></span>A PDF that comes from outside may refer in circles: an
+        object that is a reference to itself, a node that is its own
+        parent, a dictionary that holds itself. Every loop of
+        <code class="classname">PdfObjects</code> that follows the file has a
+        count for that: <code class="function">resolve</code> follows 32
+        references, <code class="function">first_page</code> and
+        <code class="function">inherited</code> visit 32 nodes,
+        <code class="function">copy_direct</code> goes 32 levels deep. A new
+        function that follows references gets a count as well. And
+        every reader compares its place with the length of the file
+        before it reads a byte, so a file that ends in the middle of a
+        value ends the reading there.</p>
+<p class="para">Two places read the byte at a place that
+        <code class="function">resolve</code> answered without that comparison:
+        <code class="function">media_box</code>, which looks for the bracket of
+        the box, and <code class="function">add_pdf</code>, which looks whether
+        the content is an array. A file whose trailer stands before its first page and
+        that ends right behind the key
+        <code class="literal"><span class="nb">/M</span>ediaBox</code> or <code class="literal"><span class="nb">/C</span>ontents</code>
+        of that page stops the program there with an index out of
+        bounds; a file that is cut off with no trailer behind the cut,
+        as an ordinary file is, is refused. <code class="filename">tests/<wbr>forms<wbr>.scaly</code> gives the
+        reader one good file, one it must refuse and one that is no
+        PDF; no test gives it a damaged one.</p>
+</section>
+</section>
+<section id="dev-images-tests" class="section">
+<h2 class="title"><span class="label">4.10. </span>The Tests That Hold the Images</h2>
+<p class="para">Two test programs hold this chapter's code; how they are
+      run is said in <a class="xref" href="dev-testing.html">Chapter 5</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>images<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-images-tests-indexterm-1" class="indexterm"></span>Takes a JPEG, a PNG in colour, one in grey, one with a
+            palette and one with an alpha channel, and is refused for
+            an interlaced PNG and for a text; reads the size of the
+            JPEG without taking it; places the five and holds the
+            length and the sum of the bytes of the file. Then the
+            image with an alpha channel once more with its rows
+            overwritten, in a document of its own that must still be
+            written. The decoder is held here by the bytes that come
+            of the one image it decodes, whose rows are a block with
+            dynamic codes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>forms<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-images-tests-indexterm-2" class="indexterm"></span>Takes the first page of a PDF, is refused for one whose
+            resources hold a stream and for a file that is no PDF;
+            reads the size of the page without taking it; and holds
+            that the file has the form with its box and its matrix,
+            and its bytes. The content of the page taken is
+            compressed, a block with fixed codes, so this test holds
+            that part of the decoder.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Neither test has a JPEG with four components, a PNG of
+      sixteen bits, a PDF whose content lies in several streams, or a
+      stored block for the decoder. The rows of the one PNG with an
+      alpha channel use two of the five filters, Sub and Up; it is in
+      colour, its data is one chunk, and it is not opaque: grey with
+      an alpha channel, rows in several chunks and an alpha channel
+      that is opaque throughout -- the case of one object where two
+      were possible -- are held by no test.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Fonts</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Tests and Tools</span></a></nav>
+</footer>
+</body>
+</html>

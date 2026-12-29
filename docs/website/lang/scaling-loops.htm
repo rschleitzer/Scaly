@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4. Loops on All Cores – The Scaly Programming Language</title>
+<title>Chapter 4. Loops on All Cores – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="home" href="index.html" title="The Scaly Book">
 <link rel="up" href="scaling.htm" title="Part II. Scaling">
 <link rel="prev" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale">
 <link rel="next" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks">
@@ -21,10 +21,10 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 4. Loops on All Cores</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 4. Loops on All Cores</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
@@ -215,10 +215,13 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</pre>
 <p class="para"><span id="scaling-loops-reductions-indexterm-1" class="indexterm"></span>A loop that folds its rounds into one variable writes something
       it did not make, and still runs in parallel when the fold is one the
       compiler knows: <code class="code">v := v + e</code> and the same with
-      <code class="code">-</code> and <code class="code">*</code>, the bitwise <code class="code">|</code>,
+      <code class="code">-</code>, with <code class="code">*</code> on floating-point numbers, the
+      bitwise <code class="code">|</code>,
       <code class="code">&#38;</code> and <code class="code">xor</code> on integers, and
       <code class="code">if e &#62; v</code> followed by <code class="code">v := e</code> for a maximum
-      (<code class="code">&#60;</code> for a minimum) of integers. Each part of the range
+      (<code class="code">&#60;</code> for a minimum) of integers. A product of integers
+      is not among them, and its loop stays in order
+      (<code class="code">writes loop<span class="nb">-e</span>xternal</code> and the variable's name). Each part of the range
       folds its own rounds, and the parts are folded together at the end.
       The rectangles of perimeter 40, their areas summed and the largest
       one found:</p>

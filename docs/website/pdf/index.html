@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>pdf — a Scaly package that writes PDF files — scaly.io</title>
+    <meta name="description" content="pdf is a package for Scaly that writes PDF files: pages with text in the standard fonts or in TrueType and OpenType fonts it embeds, lines, paths, images, links and an outline. No library, and the same bytes for the same calls.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../dazy/site.css">
+    <style>
+        .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+        .first { max-width: 760px; margin-top: 28px; }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="pdf">
+            <a class="product" href="./" aria-current="page">pdf</a>
+            <a href="#install">Use it</a>
+            <a href="book/">Handbooks</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../dazzle/">dazzle</a>
+            <a href="../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>A PDF file, from a program.</h1>
+        <p class="lead">pdf is a package for <a href="../scaly/">Scaly</a> that writes PDF files. A program makes a document, begins a page, and places text, lines and images where it says. <strong>The package needs no library, and the same calls write the same bytes on every machine.</strong></p>
+    </div>
+    <div class="first">
+<pre class="code"><code><span class="k">package</span> scaly 0.2.0
+<span class="k">package</span> pdf 0.2.0 <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(595276, 841890)                  <span class="c">; A4</span>
+<span class="k">let</span> font PdfFont.select(<span class="s">"Times"</span>, true, false)   <span class="c">; bold, upright</span>
+doc.text(font, 24000, 72000, 100000, <span class="s">"Hello"</span>)
+doc.line(72000, 110000, 523276, 110000, 500)
+doc.end_page()
+<span class="k">if</span> doc.write(String(<span class="s">"first.pdf"</span>))
+    <span class="k">print</span> <span class="s">"first.pdf: `doc.page_count()` page"</span></code></pre>
+        <p class="muted">The first program of the User's Guide. Lengths are whole numbers, thousandths of a point, counted from the top left corner of the page. The file it writes has 784 bytes.</p>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What it does</p>
+        <div class="points">
+            <div>
+                <h2>Text in two kinds of font</h2>
+                <p>Twelve of the standard fonts every PDF reader brings, with the characters of Windows code page 1252 and nothing embedded. Or a TrueType or OpenType font file you give it: any character the font has, kerned by the font's own tables, embedded (a font with TrueType outlines with only the glyphs the document uses, one with PostScript outlines whole), and still text a reader can search and copy.</p>
+            </div>
+            <div>
+                <h2>Measured before it is placed</h2>
+                <p>The width of a run, the height and the descent of a line, where an underline belongs: a program asks first and places then. What is measured is what is set.</p>
+            </div>
+            <div>
+                <h2>Lines, paths, images</h2>
+                <p>Lines, dashed lines, filled rectangles and circles; paths of straight lines and curves, filled and drawn; clipping, quarter turns and scaling. JPEG and PNG images, with transparency, and the first page of another PDF.</p>
+            </div>
+            <div>
+                <h2>A document to find one's way in</h2>
+                <p>Links to an address and to a named place in the document, an outline a reader shows beside the pages, page labels in arabic or roman numbers or in letters, a title.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="install">
+        <p class="section-label" id="install">Use it</p>
+        <p>There is nothing to install but <a href="../">Scaly</a>. A program names the package and where it comes from, and the first build fetches it with git:</p>
+<pre class="code"><code><span class="k">package</span> pdf 0.2.0 <span class="s">"github.com/rschleitzer/pdf"</span></code></pre>
+        <p class="muted">Version 0.2.0 is not published yet: a build takes it from the head of the repository and stays at that commit until <code>scaly update</code> moves it. <a href="book/install-project.html">Into a Project</a> in the Installation handbook says all of it.</p>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">In numbers</p>
+        <div class="facts">
+            <div class="fact"><b>0</b><span>libraries: no zlib, none for images, none for fonts. It builds wherever Scaly builds.</span></div>
+            <div class="fact"><b>5000</b><span>lines of Scaly, about, are the whole package, a reader of font files and a DEFLATE decoder among them.</span></div>
+            <div class="fact"><b>12</b><span>fonts without a file: Helvetica, Times and Courier, each upright and italic, medium and bold.</span></div>
+            <div class="fact"><b>1</b><span>file for one sequence of calls: no date, no identifier, nothing a machine decides. A test holds the sum of its bytes.</span></div>
+        </div>
+    </section>
+
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The pdf Book</h2>
+        <p>The handbooks of pdf are one DocBook document, a set of three books. Every program they show is compiled and run when the package changes, and the PDF it writes is read again. The PDFs of the books are set by <a href="../dazzle/">dazzle</a>, which writes them through this package. All of it is a first draft.</p>
+        <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Getting the package into a Scaly program</p>
+                <p>How the package pdf gets into a program: what it needs, the one line that declares it, where the tool fetches it from and keeps it, which version a program gets and how it gets a newer one, a copy of the package inside a project, and the repository with its tests.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/pdf-install.pdf">PDF</a><span class="handbook-size">9 pages, 500 kB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">Pages, text, shapes, images and links from a Scaly program</p>
+                <p>The manual of the package pdf, in two parts. The tour goes from the first document to pages with fonts of your own, shapes, images, links, an outline and page labels; each of its programs was compiled and run. The reference lists every procedure a program calls, with what it takes and what it answers: units and coordinates, the document, the standard fonts, the font files of a directory, what of a font and of an image goes into the file, the modules beneath the document, and at the end what is not here.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-index.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/pdf-user.pdf">PDF</a><span class="handbook-size">62 pages, 2.4 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How the package is made, for whoever changes it</p>
+                <p>How the package pdf is built, and why it is built so: its modules, how the file is written object by object, how a font is read, cut down and embedded, how an image goes in, the tests and the tools, a change and a published version, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/pdf-developer.pdf">PDF</a><span class="handbook-size">54 pages, 2.4 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a></p>
+        <!-- /handbooks -->
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <p>The package places marks where it is told to. It is small on purpose, and the User's Guide collects what it does not do in an appendix. What you would meet first:</p>
+        <ul class="plain not-here" style="margin-top:14px">
+            <li>It breaks no lines and no pages. <a href="../dazzle/">dazzle</a> is built on it and does.</li>
+            <li>Text runs from left to right. No ligatures are formed, and no script is shaped.</li>
+            <li>It reads no PDF but the first page of one, to place it as an image.</li>
+            <li>It compresses next to nothing: the content of a page is text in the file, and an image keeps the compression of its own file. Only a PNG with an alpha channel is decoded and packed again, by run lengths.</li>
+            <li>No encryption, no forms to fill in, no tagged structure, no PDF/A.</li>
+            <li>An interlaced PNG is refused, and so is a PNG with sixteen bits and an alpha channel.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The whole list: <a href="book/not-here.html">What Is Not Here</a> in the User's Guide.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>pdf is written in <a href="../scaly/">Scaly</a> and is free software under the MIT License. The PDF backend of <a href="../dazzle/">dazzle</a>, the DSSSL engine, is built on it, and so is every PDF that <a href="../dazy/">dazy</a> writes.</p>
+        <p>How the file is written, how a font is read and subset, and what must hold when the package is changed is the subject of the <a href="book/book-developer.html">Developer's Guide</a>, from <a href="book/dev-file.html">the file</a> to <a href="book/dev-change.html">a change</a>.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/pdf">Source on GitHub</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../dazzle/">dazzle</a>
+    <a href="../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/pdf">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../dazy/site.js"></script>
+</body>
+</html>

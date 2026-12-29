@@ -1,0 +1,5 @@
+function down(n: int) returns int
+    1 + down(n + 1)
+
+print "going down"
+print "`down(0)`"

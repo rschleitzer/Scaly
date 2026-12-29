@@ -1,0 +1,17 @@
+define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n > 9
+        throw Problem.TooLong(n)
+    n
+}
+
+try let v check(12)
+    when e: TooLong
+        print "too long"
+    else
+        print "something else"
+print "going on"

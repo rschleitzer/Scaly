@@ -4,7 +4,11 @@
 ;; ---------------------------------------------------------------- equations
 
 ;; An equation on a line of its own, in the middle; with a number at its
-;; end where it has a title or equations are numbered.
+;; end where it has a title or equations are numbered. The line is the
+;; equation's paragraph and holds what stands in a line -- the formula and
+;; the number. A caption is paragraphs of its own and is set under that
+;; line, not in it: in it they were set in the middle as the formula is,
+;; and the number stood behind them on a line by itself.
 (define (displayed-equation number)
   (let ((nd (current-node)))
     (make display-group
@@ -16,11 +20,12 @@
       (if (node-list-empty? (children-in nd '("mediaobject")))
           (make paragraph
             quadding: 'center
-            (process-node-list (children-except nd '("title" "titleabbrev" "info" "alt")))
+            (process-node-list (children-except nd '("title" "titleabbrev" "info" "alt" "caption")))
             (if number
                 (literal "\U-2003;\U-2003;(" number ")")
                 (empty-sosofo)))
-          (process-node-list (children-except nd '("title" "titleabbrev" "info" "alt"))))
+          (process-node-list (children-except nd '("title" "titleabbrev" "info" "alt" "caption"))))
+      (process-node-list (children-in nd '("caption")))
       (object-rule nd #f)))))
 
 (element equation (displayed-equation (label-of (current-node))))

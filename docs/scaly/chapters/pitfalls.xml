@@ -1,0 +1,1194 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="pitfalls">
+  <title>What Trips You Up</title>
+  <para>Scaly reads like languages you know, and differs from them in
+    places where your hands write what they always wrote. This chapter
+    collects those places. Each section's title says the rule; under it
+    stand what one writes naturally, what happens then, what to write
+    instead, and why the language is so. Most of the traps are caught by
+    the compiler, whose message names the line and usually the fix, and
+    the program does not run: <command>scaly run</command> and
+    <command>scaly build</command> end with status 4 for a program the
+    compiler refuses and with status 2 for one it cannot parse
+    (<xref linkend="failures"/> has the statuses of a program that
+    runs). The traps to know best are those that are <emphasis>not</emphasis>
+    caught: the program runs and answers something else than was meant.
+    Their sections say <emphasis>Not caught</emphasis>, most of them in
+    the first sentence.</para>
+  <para>Every program of this chapter was run as it stands; a screen that
+    begins with a command shows what that command printed, and the status
+    the program or the compiler ended with.</para>
+
+  <section xml:id="pitfalls-signs">
+    <title>Signs, Operators and Lines</title>
+
+    <section xml:id="pitfalls-assign">
+      <title><code>=</code> Compares, <code>:=</code> Assigns</title>
+      <para><indexterm><primary>assignment</primary></indexterm>The equals sign never assigns
+        (<xref linkend="lex-equals"/>). Written where an assignment was
+        meant, it is a comparison whose answer nobody uses, and the
+        compiler refuses that:</para>
+      <programlisting>var total 0
+total = 5
+print "total is `total`"</programlisting>
+<screen>$ scaly run total.scaly || echo "exit status $?"
+total.scaly:2:1: error: the result of operator '=' is discarded - this statement has no effect ('=' compares, it does not assign - write 'target := value')
+exit status 4</screen>
+      <para>Write <code>total := 5</code>. The same message answers
+        <code>v[0] = 111</code>. A colon does not assign either: in
+        <code>total: 5</code> the colon ends a statement, as a line break
+        does, and the compiler reports two statements that are only
+        values. At the <emphasis>beginning</emphasis> of an operation,
+        though, <code>=</code> is a prefix that does nothing, so
+        <code>let a = 42</code> binds 42 — the one place where the habit
+        is harmless.</para>
+      <para>There is no <code>==</code> for numbers. The name is free for
+        an operator of your own, and until a type declares it the compiler
+        says so:</para>
+      <programlisting>let a 1
+if a == 1
+    print "one"</programlisting>
+<screen>$ scaly run equal.scaly || echo "exit status $?"
+equal.scaly:2:1: error: no operator == between int and int - an assignment is written x := x + 1
+exit status 4</screen>
+    </section>
+
+    <section xml:id="pitfalls-not">
+      <title>Negation Is <code>not</code>, and <code>!</code> Is Something Else</title>
+      <para><indexterm><primary><code>not</code> (operator)</primary></indexterm>The exclamation mark marks a thrown value
+        (<xref linkend="types-errors-lifetime"/>); it negates nothing:</para>
+      <programlisting>let done false
+if !done
+    print "still working"</programlisting>
+<screen>$ scaly run working.scaly || echo "exit status $?"
+working.scaly:2:1: error: '!' is the thrown-lifetime sigil, not negation - it applies to nothing here; write 'not'
+exit status 4</screen>
+      <para>Write <code>if not done</code>. The logical operators are the
+        words <code>and</code>, <code>or</code> and <code>not</code>;
+        <code>&amp;&amp;</code> and <code>||</code> are taken for the
+        first two as well.</para>
+    </section>
+
+    <section xml:id="pitfalls-caret">
+      <title><code>^</code> Is No Operator: Exclusive Or Is the Word <code>xor</code></title>
+      <para><indexterm><primary><code>xor</code> (operator)</primary></indexterm><emphasis>Not caught.</emphasis> An operator's name is made of the
+        characters <code>+ - * / = % &amp; | ~ &lt; &gt;</code>, and the
+        caret is not among them: with a name behind it, it is the mark
+        that says in which region a value is built
+        (<xref linkend="types-lifetime-explicit"/>). Between two names
+        the caret and the second name are read as that mark on the
+        first. The compiler as it is today takes the mark there without
+        a word, though nothing is built: nothing is computed, and the
+        program runs:</para>
+      <programlisting>let a 6
+let b 3
+print "a ^ b is `a ^ b`, a xor b is `a xor b`"</programlisting>
+<screen>a ^ b is 6, a xor b is 5</screen>
+      <para><code>a ^ b</code> answered <code>a</code>. That is what the
+        compiler does today and nothing to build on: the line is a
+        mistake whatever it answers. Not every caret gets this far.
+        Before a number, as in <code>a ^ 2</code>, the parser stops with
+        <computeroutput>expected identifier</computeroutput>, and a name
+        the program does not know is refused as an <computeroutput>unknown
+        page name</computeroutput>. The exclusive or of two integers is
+        <code>a xor b</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-compare-bits">
+      <title>A Comparison Binds Tighter Than <code>xor</code>, <code>&amp;</code> and <code>|</code></title>
+      <para><indexterm><primary>operators</primary><secondary>what trips you up</secondary></indexterm><emphasis>Not caught.</emphasis> Arithmetic combines before a
+        comparison does, so <code>a + b = 5</code> needs no parentheses.
+        <code>&amp;</code>, <code>xor</code> and <code>|</code> are
+        weaker than the comparisons, as their kin are in C
+        (<xref linkend="expr-overview"/> leads to the levels), so here
+        the comparison comes first and its answer is what
+        <code>xor</code> gets:</para>
+      <programlisting>let a 6
+let b 3
+if a xor b = 3
+    print "taken, though a xor b is `a xor b`"
+if (a xor b) = 5
+    print "with parentheses: 5"</programlisting>
+<screen>taken, though a xor b is 5
+with parentheses: 5</screen>
+      <para><code>a xor b = 3</code> is <code>a xor (b = 3)</code>, and
+        since <code>b</code> is 3, that is 6 <code>xor</code> true: not
+        zero, and so the branch is taken. Put the operation on bits in
+        parentheses when its result is compared.</para>
+    </section>
+
+    <section xml:id="pitfalls-as">
+      <title><code>as</code> Casts Everything That Stands Before It</title>
+      <para><indexterm><primary>casts</primary></indexterm><emphasis>Not caught.</emphasis> <code>as</code> takes the whole
+        operation so far (<xref linkend="expr-overview"/>), not the name
+        directly before it. Whoever wants a share of two integers as a
+        floating-point number and casts the divisor gets the integer
+        quotient, cast:</para>
+      <programlisting>let done 3
+let all 4
+let wrong done / all as double
+let right (done as double) / (all as double)
+print "`wrong` and `right`"</programlisting>
+<screen>0 and 0.75</screen>
+      <para><code>done / all as double</code> is
+        <code>(done / all) as double</code>: 3 divided by 4 among
+        integers is 0. Cast each operand in parentheses, as the second
+        binding does.</para>
+    </section>
+
+    <section xml:id="pitfalls-mixed">
+      <title>An Integer Does Not Become a Floating-Point Number by Itself</title>
+      <para><indexterm><primary>integers</primary></indexterm>No operator takes an integer beside a floating-point number,
+        and a literal is no exception:</para>
+      <programlisting>let price 1.5
+let twice price * 2
+print "`twice`"</programlisting>
+<screen>$ scaly run mixed.scaly || echo "exit status $?"
+mixed.scaly:2:11: error: no operator * between f64 and int - an integer is not converted to a floating-point number by itself: write the conversion (n as f64), or a literal with a point (2.0)
+exit status 4</screen>
+      <para>Write <code>price * 2.0</code>, or cast the integer:
+        <code>(n as double) * price</code>. Among integers of different
+        widths a value widens by itself where it is read, and a write
+        into a narrower type takes its cast, because it may lose
+        bits:</para>
+      <programlisting>let big 300
+let small: u8 big
+print "`small`"</programlisting>
+<screen>$ scaly run narrow.scaly || echo "exit status $?"
+narrow.scaly:2:1: error: the initializer narrows int into u8: a narrowing write is spelled with its cast (as u8)
+exit status 4</screen>
+      <para>A literal that fits its target needs no cast, and one that
+        does not fit is an error (<xref linkend="types-literals"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-unsigned">
+      <title>A Length Is Unsigned: One Less Than Nothing Is Very Much</title>
+      <para><indexterm><primary><code>size_t</code> (type)</primary></indexterm><emphasis>Not caught.</emphasis> The length of a container is a
+        <code>size_t</code>, which has no negative values. The index of
+        the last element of an empty array is not -1:</para>
+      <programlisting>var names Array[String]()
+let last names.length - 1
+print "the last index is `last`"</programlisting>
+<screen>the last index is 18446744073709551615</screen>
+      <para>The subtraction wraps around. Test the length before
+        subtracting from it, or count with an <code>int</code>:
+        <code>(names.length as int) - 1</code> is -1.</para>
+    </section>
+
+    <section xml:id="pitfalls-nan">
+      <title><code>&lt;&gt;</code> Does Not Find a NaN</title>
+      <para><indexterm><primary>floating-point numbers</primary></indexterm><emphasis>Not caught.</emphasis> In many languages a value that
+        differs from itself is the test for <quote>not a number</quote>.
+        As the compiler compares floating-point numbers today,
+        <code>&lt;&gt;</code> answers false whenever one of its sides is
+        a NaN: a NaN differs neither from itself nor from any other
+        number. It is not equal to itself either, and that is the test
+        that works:</para>
+      <programlisting>let zero 0.0
+let n zero / zero
+if n &lt;&gt; n
+    print "differs from itself"
+else
+    print "does not differ from itself"
+if n &lt;&gt; 1.0
+    print "differs from 1.0"
+else
+    print "does not differ from 1.0"
+if not (n = n)
+    print "and is not equal to itself either"</programlisting>
+<screen>does not differ from itself
+does not differ from 1.0
+and is not equal to itself either</screen>
+      <para>Write <code>not (x = x)</code> to ask whether <code>x</code>
+        is a NaN.</para>
+    </section>
+
+    <section xml:id="pitfalls-indent">
+      <title>Indentation Is Not a Block</title>
+      <para><indexterm><primary>blocks</primary></indexterm><emphasis>Not caught.</emphasis> A body without braces is one
+        statement (<xref linkend="cf-overview"/>). A second line indented
+        like the first looks as if it belonged to the
+        <code>if</code>, and does not:</para>
+      <programlisting>let n 1
+if n &gt; 2
+    print "n is large"
+    print "and that is all we know"
+print "done"</programlisting>
+<screen>and that is all we know
+done</screen>
+      <para><code>n</code> is 1, and the second line was printed all the
+        same: it is the statement after the <code>if</code>. The same
+        happens under a <code>for</code> and a <code>while</code>, where
+        the second line then runs once, behind the loop. A body of more
+        than one statement takes braces:</para>
+      <programlisting>let n 1
+if n &gt; 2
+{
+    print "n is large"
+    print "and that is all we know"
+}
+print "done"</programlisting>
+<screen>done</screen>
+    </section>
+
+    <section xml:id="pitfalls-brace">
+      <title>A Block Begins on a Line of Its Own</title>
+      <para><indexterm><primary>blocks</primary></indexterm>A brace on the line of a condition is the condition's last
+        operand, since a block is a value like any other
+        (<xref linkend="cf-overview"/>). The compiler knows the
+        habit:</para>
+      <programlisting>let n 3
+if n &gt; 5 {
+    print "big"
+}
+print "done"</programlisting>
+<screen>$ scaly run brace.scaly || echo "exit status $?"
+brace.scaly:2:10: error: a block on the same line as the if condition is read as part of the condition, and the next statement as its body; begin the block on a line of its own
+brace.scaly:2:10: error: unexpected operand - missing operator, or a ':'/newline separator before this statement
+exit status 4</screen>
+      <para>Where nothing follows the block, there is no statement left to
+        be the body, and the message comes from the parser instead, at the
+        end of the file:</para>
+      <programlisting>let n 3
+if n &gt; 5 {
+    print "big"
+}</programlisting>
+<screen>$ scaly run braceend.scaly || echo "exit status $?"
+braceend.scaly:5:1: expected Then
+exit status 2</screen>
+      <para>Either way: begin the block on the next line. The same holds
+        for <code>while</code> and <code>for</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-separator">
+      <title>A Condition and Its Statement Are Parted by a Line Break or a Colon</title>
+      <para><indexterm><primary>statements</primary></indexterm>A condition needs no parentheses, so nothing but the end of the
+        line says where it ends:</para>
+      <programlisting>function sign(n: int) returns int
+{
+    if n &lt; 0 return 0 - 1
+    1
+}
+
+print "`sign(3)`"</programlisting>
+<screen>$ scaly run sign.scaly || echo "exit status $?"
+sign.scaly:3:14: expected colon or newline
+exit status 2</screen>
+      <para>Write <code>if n &lt; 0: return 0 - 1</code>, or put the
+        statement on the next line. A colon stands wherever a line break
+        may stand (<xref linkend="lex-whitespace"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-names">
+      <title>Some Words Are Taken, and No Name Begins with an Underscore</title>
+      <para><indexterm><primary>identifiers</primary></indexterm>A keyword cannot be a name, and some keywords are words one
+        reaches for: <code>label</code>, <code>loop</code>,
+        <code>init</code>, <code>shared</code>, <code>operator</code>. The
+        parser does not say that the word is taken; it says what it
+        expected in its place:</para>
+      <programlisting>let label "a name"
+print label</programlisting>
+<screen>$ scaly run label.scaly || echo "exit status $?"
+label.scaly:1:5: expected LetBinding
+exit status 2</screen>
+      <para>An underscore may stand inside a name, not at its beginning,
+        and the message is the same:</para>
+      <programlisting>let _count 3
+print "`_count`"</programlisting>
+<screen>$ scaly run underscore.scaly || echo "exit status $?"
+underscore.scaly:1:5: expected LetBinding
+exit status 2</screen>
+      <para>When a message of the parser points at a name that looks
+        innocent, try another name first. Four more words —
+        <code>trait</code>, <code>implement</code>, <code>extends</code>
+        and <code>macro</code> — mean nothing yet and are kept back. As a
+        name they get the message above; where one of them begins a
+        statement, the message is plain:</para>
+      <programlisting>trait Shape
+print "a shape"</programlisting>
+<screen>$ scaly run trait.scaly || echo "exit status $?"
+trait.scaly:1:1: 'trait' is reserved for a later version of the language - it is no part of this one
+exit status 2</screen>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-calls">
+    <title>Calls and Operands</title>
+
+    <section xml:id="pitfalls-one-thing">
+      <title>A Call Without Parentheses Takes Exactly One Plain Thing</title>
+      <para><indexterm><primary>calls</primary><secondary>what trips you up</secondary></indexterm><code>print "hi"</code> needs no parentheses, and neither does
+        <code>twice 4</code>. But an operation is read from left to
+        right (<xref linkend="expr-overview"/>), so the function takes
+        the one thing that follows it, and whatever comes after that is
+        applied to the call's result:</para>
+      <programlisting>function twice(n: int) returns int
+    n * 2
+
+let n twice 4
+let m twice n + 1
+print "`n`"</programlisting>
+<screen>$ scaly run twice.scaly || echo "exit status $?"
+twice.scaly:5:7: error: a call without parentheses takes exactly one thing, and more follows here - an operation reads left to right, so 'f x.m()' is '(f x.m)()' and 'f v[i]' is '(f v)[i]': an argument that is a call, an indexing or a construction takes its parentheses, 'f(x.m())', 'f(v[i])'
+exit status 4</screen>
+      <para><code>twice n + 1</code> is not <code>twice(n + 1)</code>,
+        and <code>print name(4)</code> is not
+        <code>print(name(4))</code>: the compiler refuses both with this
+        message. An argument that is itself a call, an indexing, a
+        construction or an operation takes its parentheses.</para>
+    </section>
+
+    <section xml:id="pitfalls-print">
+      <title><code>print</code> Takes a Text</title>
+      <para><indexterm><primary><code>print</code> (routine)</primary></indexterm>A number is not printed by handing it to
+        <code>print</code>:</para>
+      <programlisting>let answer 42
+print answer</programlisting>
+<screen>$ scaly run answer.scaly || echo "exit status $?"
+answer.scaly:2:1: error: no 'print' takes (int) - declared: print(msg: pointer[i8]) - a value becomes text in an interpolated string: print "`x`"
+exit status 4</screen>
+      <para>The message says what to write: <code>print "`answer`"</code>.
+        A value becomes text inside the backticks of a string
+        (<xref linkend="lex-strings"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-method-tuple">
+      <title>A Method Is Called with Its Tuple, and a String's Length Is a Method</title>
+      <para><indexterm><primary>methods</primary></indexterm>A method named without parentheses is the method itself, a
+        value (<xref linkend="types-closures-delegates"/>), not its
+        call:</para>
+      <programlisting>let name "Ada"
+print "`name.length` letters"</programlisting>
+<screen>$ scaly run length.scaly || echo "exit status $?"
+length.scaly:2:8: error: 'length' is a method and stands here without its tuple - a call takes it: 'length()'
+exit status 4</screen>
+      <para>What makes this a trap is that the containers do it the other
+        way: the length of an <code>Array</code>, a <code>Vector</code>
+        or a <code>Slice</code> is a field, read without
+        parentheses.</para>
+      <programlisting>let name "Ada"
+var names Array[String]()
+names.add(name)
+print "`name.length()` letters, `names.length` name"</programlisting>
+<screen>3 letters, 1 name</screen>
+    </section>
+
+    <section xml:id="pitfalls-generic">
+      <title>A Generic Type Is Constructed with Its Arguments</title>
+      <para><indexterm><primary>generics</primary></indexterm>The type arguments are not worked out from the values
+        (<xref linkend="types-generics"/>):</para>
+      <programlisting>define Pair[T](first: T, second: T)
+
+let p Pair(20, 22)
+print "made"</programlisting>
+<screen>$ scaly run pair.scaly || echo "exit status $?"
+pair.scaly:3:7: error: Pair is generic: write its type arguments, Pair[...](...) - they are not inferred from the values
+exit status 4</screen>
+      <para>Write <code>Pair[int](20, 22)</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-let">
+      <title>A <code>let</code> and a Parameter Are Not Assigned To</title>
+      <para><indexterm><primary>parameters</primary></indexterm>Only a <code>var</code> can be given another value. A
+        parameter is the caller's value, lent for reading
+        (<xref linkend="types-parameters"/>), so the habit of clamping
+        it in place does not work:</para>
+      <programlisting>function clamp(n: int) returns int
+{
+    if n &gt; 10
+        n := 10
+    n
+}
+
+print "`clamp(12)`"</programlisting>
+<screen>$ scaly run clamp.scaly || echo "exit status $?"
+clamp.scaly:4:9: error: cannot assign to n: it is a let binding or a parameter, and neither can be rebound - declare a var local (var name2 name) and assign that
+exit status 4</screen>
+      <para>Bind what changes to a <code>var</code> of its own,
+        <code>var m n</code>, or answer the value without storing it:
+        <code>if n &gt; 10: 10 else n</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-copy">
+      <title>A Record Bound to a New Name Is a Copy</title>
+      <para><indexterm><primary>structures</primary></indexterm><emphasis>Not caught</emphasis>, because nothing is wrong —
+        unless a second name for the same object was meant. A structure
+        is a value. Binding it copies it, and a change to the copy stays
+        in the copy:</para>
+      <programlisting>define Point(var x: int, var y: int)
+
+var p Point(1, 2)
+var q p
+q.x := 10
+print "p.x is `p.x`, q.x is `q.x`"</programlisting>
+<screen>p.x is 1, q.x is 10</screen>
+      <para>To change an object somewhere else, hand it to a procedure
+        that marks the parameter <code>mutable</code>
+        (<xref linkend="types-params-mutation"/>);
+        <xref linkend="pitfalls-spellings"/> has the choices.</para>
+    </section>
+
+    <section xml:id="pitfalls-when-copy">
+      <title>The Binding of a <code>when</code> Is a Copy, Too</title>
+      <para><indexterm><primary><code>choose</code> (keyword)</primary></indexterm>Inside a <code>when</code> arm the binding holds the variant's
+        payload (<xref linkend="types-unions-choose"/>) by value. A store into it would change nothing, and the
+        compiler refuses it:</para>
+      <programlisting>define Circle(var radius: int)
+define Shape union(Round: Circle, Empty)
+
+var s Shape.Round(Circle(1))
+choose s
+    when c: Round
+        c.radius := 5
+    else
+        print "empty"</programlisting>
+<screen>$ scaly run radius.scaly || echo "exit status $?"
+radius.scaly:7:9: error: the when binding c is a copy of the union arm, and a store into it changes nothing; copy the arm out, change the copy and write the arm back
+exit status 4</screen>
+      <para>Do what the message says: copy the payload out, change the
+        copy, and write the whole variant back.</para>
+      <programlisting>define Circle(var radius: int)
+define Shape union(Round: Circle, Empty)
+
+var s Shape.Round(Circle(1))
+choose s
+    when c: Round
+    {
+        var grown c
+        grown.radius := 5
+        s := Shape.Round(grown)
+    }
+    else
+        print "empty"
+choose s
+    when c: Round
+        print "the radius is `c.radius`"
+    else
+        print "empty"</programlisting>
+<screen>the radius is 5</screen>
+    </section>
+
+    <section xml:id="pitfalls-return">
+      <title>A Value in the Middle of a Body Answers Nothing</title>
+      <para><indexterm><primary><code>return</code> (keyword)</primary></indexterm><emphasis>Not caught</emphasis> in a branch. The value of a body is its
+        <emphasis>last</emphasis> expression
+        (<xref linkend="tut-functions"/>); a value that stands alone
+        further up answers nothing. Directly among the statements of a
+        body the compiler refuses such a value — <computeroutput>the
+        result of operator '-' is discarded - this statement has no
+        effect</computeroutput> for a line <code>0 - 1</code> there. In
+        the branch of an <code>if</code> the compiler as it is today
+        takes it without a word: the value is computed and dropped, and
+        the body goes on:</para>
+      <programlisting>function sign(n: int) returns int
+{
+    if n &lt; 0
+        0 - 1
+    1
+}
+
+print "the sign of -5 is `sign(0 - 5)`"</programlisting>
+<screen>the sign of -5 is 1</screen>
+      <para>An answer before the end takes <code>return</code>:</para>
+      <programlisting>function sign(n: int) returns int
+{
+    if n &lt; 0
+        return 0 - 1
+    1
+}
+
+print "the sign of -5 is `sign(0 - 5)`"</programlisting>
+<screen>the sign of -5 is -1</screen>
+      <para>Or make the <code>if</code> itself the last expression, with
+        both branches: <code>if n &lt; 0: 0 - 1 else 1</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-mutable">
+      <title>What Is Written Is Marked, Twice</title>
+      <para><indexterm><primary><code>mutable</code> (keyword)</primary></indexterm>A procedure may change what it is handed, and says which of
+        its parameters it changes
+        (<xref linkend="types-params-mutation"/>). Leave the mark out,
+        and the compiler names the parameter and the line that writes
+        it:</para>
+      <programlisting>define Counter(var value: int)
+
+procedure bump(c: Counter)
+    c.value := c.value + 1
+
+var c Counter(0)
+bump(c)
+print "`c.value`"</programlisting>
+<screen>$ scaly run bump.scaly || echo "exit status $?"
+bump.scaly:3:1: error: procedure bump writes c:Counter, which its signature does not declare `mutable`
+bump.scaly:4:5: note: writes c:Counter
+exit status 4</screen>
+      <para>The second mark is on the field. A field is fixed once its
+        object is built unless its declaration says <code>var</code>,
+        and that is a different message:</para>
+      <programlisting>define Counter(value: int)
+
+procedure bump(mutable c: Counter)
+    c.value := c.value + 1
+
+var c Counter(0)
+bump(c)
+print "`c.value`"</programlisting>
+<screen>$ scaly run fixedfield.scaly || echo "exit status $?"
+fixedfield.scaly:4:5: error: procedure bump writes let field Counter.value through c:Counter; a let field is set in init or before its object is published - write var before the field, or build the object here
+exit status 4</screen>
+      <para>With both marks it runs:</para>
+      <programlisting>define Counter(var value: int)
+
+procedure bump(mutable c: Counter)
+    c.value := c.value + 1
+
+var c Counter(0)
+bump(c)
+print "`c.value`"</programlisting>
+<screen>1</screen>
+    </section>
+
+    <section xml:id="pitfalls-pure">
+      <title>A Function Cannot Print, and Reads Nothing That Changes</title>
+      <para><indexterm><primary>functions</primary><secondary>what trips you up</secondary></indexterm>A line of output put into a function to see what it does is
+        the first thing most people try, and it is refused: a
+        <code>function</code> reads its arguments and answers a value,
+        and that is what lets the compiler run it in parallel
+        (<xref linkend="scaling-why-functions"/>).</para>
+      <programlisting>function square(n: int) returns int
+{
+    print "squaring `n`"
+    n * n
+}
+
+print "`square(3)`"</programlisting>
+<screen>$ scaly run square.scaly || echo "exit status $?"
+square.scaly:1:1: error: function square performs I/O; a function performs none - make it a procedure and declare `io` after its signature
+square.scaly:3:5: note: performs I/O -&gt; print
+exit status 4</screen>
+      <para>Make it a <code>procedure</code>. Nothing more needs to be
+        declared for it to print:</para>
+      <programlisting>procedure square(n: int) returns int
+{
+    print "squaring `n`"
+    n * n
+}
+
+print "`square(3)`"</programlisting>
+<screen>squaring 3
+9</screen>
+      <para>For the same reason a function reads no global that can
+        change — the compiler says <computeroutput>a function reads no
+        global that can change - pass the value in, or make it a
+        procedure</computeroutput> —, and a procedure that writes one
+        names it after its signature:</para>
+      <programlisting>mutable calls: int 0
+
+procedure count()
+    calls := calls + 1
+
+count()
+count()
+print "`calls` calls"</programlisting>
+<screen>$ scaly run calls.scaly || echo "exit status $?"
+calls.scaly:3:1: error: procedure count writes global calls, which its signature does not name: add `mutable calls` after it
+calls.scaly:4:5: note: writes global calls
+exit status 4</screen>
+      <programlisting>mutable calls: int 0
+
+procedure count() mutable calls
+    calls := calls + 1
+
+count()
+count()
+print "`calls` calls"</programlisting>
+<screen>2 calls</screen>
+    </section>
+
+    <section xml:id="pitfalls-order">
+      <title>Definitions Come First, and a Routine Does Not See the Program's Bindings</title>
+      <para><indexterm><primary>programs</primary><secondary>what trips you up</secondary></indexterm>A program is definitions and then statements. A function or a
+        type that follows the first statement is not parsed, and the
+        message does not say why:</para>
+      <programlisting>let a 1
+
+function twice(n: int) returns int
+    n * 2
+
+print "`twice(a)`"</programlisting>
+<screen>$ scaly run order.scaly || echo "exit status $?"
+order.scaly:3:1: unexpected trailing input - the construct before this point did not parse
+exit status 2</screen>
+      <para>Move the <code>let</code> below the function. The bindings of
+        a program's statements are the program's locals; a routine does
+        not see them, wherever they stand:</para>
+      <programlisting>function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+let limit 10
+print "`capped(12)`"</programlisting>
+<screen>$ scaly run limit.scaly || echo "exit status $?"
+limit.scaly:2:12: error: unknown identifier: limit
+limit.scaly:2:19: error: unknown identifier: limit
+exit status 4</screen>
+      <para>Hand the value in as an argument. A value that never changes
+        is a constant, which is a definition and is seen
+        everywhere:</para>
+      <programlisting>define limit: int 10
+
+function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+print "`capped(12)`"</programlisting>
+<screen>10</screen>
+    </section>
+
+    <section xml:id="pitfalls-if-value">
+      <title>An <code>if</code> Used as a Value Has Both Branches, of One Type</title>
+      <para><indexterm><primary><code>if</code> (keyword)</primary></indexterm>The branches of a value answer one type. An integer in one and
+        a floating-point number in the other are refused, like the two
+        beside an operator:</para>
+      <programlisting>let n 3
+let size if n &gt; 2: 1 else 2.5
+print "`size`"</programlisting>
+<screen>$ scaly run size.scaly || echo "exit status $?"
+size.scaly:2:27: error: the arms of this value are int and f64: every arm answers one type, another width or kind is spelled with its cast
+exit status 4</screen>
+      <para>And an <code>if</code> without <code>else</code> has no value
+        where its condition is false
+        (<xref linkend="cf-overview"/>). Today the compiler notices that
+        late: the message names the routine as the linker spells it
+        (<code>main</code> is the program's statements) and no line, and
+        the status is 14, not 4:</para>
+      <programlisting>let n 3
+let size if n &gt; 2: 1
+print "`size`"</programlisting>
+<screen>$ scaly run noelse.scaly || echo "exit status $?"
+Emitter: the arms of a binding's value do not all answer a value of one type in main
+exit status 14</screen>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-lifetimes">
+    <title>Where a Value Lives</title>
+    <para>Scaly frees memory by regions, and the compiler works out which
+      region a value belongs to (<xref linkend="types-lifetimes"/>). Most
+      programs never say a word about it. The traps are at the two places
+      where a program does say something: when it chooses between a
+      value and a reference, and when a routine builds something that is
+      to stay behind after it returns.</para>
+
+    <section xml:id="pitfalls-spellings">
+      <title>Three Spellings: a Value, a Reference, a Reference That May Be Nothing</title>
+      <para><indexterm><primary>references</primary></indexterm>There are three ways to write that a routine takes or a field
+        holds a <code>Point</code>:</para>
+      <variablelist>
+        <varlistentry>
+          <term><code>Point</code></term>
+          <listitem><para>the value. A function reads the caller's
+            without copying it; a procedure that marks the parameter
+            <code>mutable</code> changes the caller's. A field of this
+            type holds the point itself, and a binding copies it. This
+            is the spelling to begin with, and usually the one to stay
+            with.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><code>ref[Point]</code></term>
+          <listitem><para>a borrowed reference to a point that lives
+            somewhere else and is certain to be there. For a field or a
+            binding that must name an object without holding it.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><code>ref[Point]?</code></term>
+          <listitem><para>a reference that may be nothing: an optional
+            argument, a slot that is filled later, the answer of a lookup
+            that may miss. It is tested against <code>null</code> before
+            it is read.</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <para>A fourth, <code>pointer[Point]</code>, is the address as C
+        sees it. It belongs in the declaration of a C routine
+        (<xref linkend="def-extern"/>) and in what is handed to one, and
+        hardly anywhere else in a program
+        (<xref linkend="types-pointers"/>).</para>
+      <programlisting>define Point(var x: int, var y: int)
+
+function moved(p: Point, dx: int) returns Point
+    Point(p.x + dx, p.y)
+
+procedure move(mutable p: Point, dx: int)
+    p.x := p.x + dx
+
+function x_or_zero(p: ref[Point]?) returns int
+{
+    if p = null
+        return 0
+    p.x
+}
+
+var a Point(1, 2)
+let b moved(a, 10)
+move(a, 5)
+print "a.x is `a.x`, b.x is `b.x`"
+print "`x_or_zero(&amp;a)` and `x_or_zero(null)`"</programlisting>
+<screen>a.x is 6, b.x is 11
+6 and 0</screen>
+      <para><code>moved</code> answers a new point and leaves
+        <code>a</code> alone; <code>move</code> changes <code>a</code>;
+        <code>x_or_zero</code> takes a point or nothing. Behind the test
+        <code>if p = null</code> the compiler knows that <code>p</code>
+        is there, and <code>p.x</code> reads it.</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-address">
+      <title>A Reference Is Taken with <code>&amp;</code></title>
+      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (reference to a value)</primary></indexterm>A parameter of type <code>Point</code> takes a point as it
+        stands. A parameter of type <code>ref[Point]</code> takes a
+        reference, and a value is not turned into one by itself:</para>
+      <programlisting>define Point(var x: int)
+
+procedure nudge(mutable p: ref[Point])
+    p.x := p.x + 1
+
+var pt Point(1)
+nudge(pt)
+print "`pt.x`"</programlisting>
+<screen>$ scaly run nudge.scaly || echo "exit status $?"
+nudge.scaly:7:1: error: no 'nudge' takes (Point) - declared: nudge(p: ref[Point])
+exit status 4</screen>
+      <para>Write <code>nudge(&amp;pt)</code> — or declare the parameter
+        as the value, which a <code>mutable</code> parameter changes just
+        as well:</para>
+      <programlisting>define Point(var x: int)
+
+procedure nudge(mutable p: ref[Point])
+    p.x := p.x + 1
+
+procedure push(mutable p: Point)
+    p.x := p.x + 1
+
+var pt Point(1)
+nudge(&amp;pt)
+push(pt)
+print "`pt.x`"</programlisting>
+<screen>3</screen>
+    </section>
+
+    <section xml:id="pitfalls-ref-star">
+      <title>A Reference Reads and Writes as What It Refers To</title>
+      <para><indexterm><primary><code>ref[T]</code></primary></indexterm>There is no star to write on a <code>ref[T]</code>, and the
+        one a C programmer writes is refused:</para>
+      <programlisting>define Point(var x: int)
+
+function x_of(p: ref[Point]) returns int
+    (*p).x
+
+var pt Point(3)
+print "`x_of(&amp;pt)`"</programlisting>
+<screen>$ scaly run star.scaly || echo "exit status $?"
+star.scaly:4:7: error: dereferencing a reference: a ref already reads and writes as its pointee, so drop the star. A nullable ref[T]? is an Option and still needs one
+exit status 4</screen>
+      <para><code>p.x</code> is all it takes. The optional form is
+        different, as the message says: a <code>ref[T]?</code> is an
+        option, and <code>*r</code> reads through one that was tested
+        (<xref linkend="pitfalls-get"/> does it).</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-null">
+      <title>Only <code>ref[T]?</code> Can Be Nothing — and It Is Tested Before It Is Read</title>
+      <para><indexterm><primary><code>null</code></primary></indexterm>A <code>ref[T]</code> always refers to something, so
+        <code>null</code> is neither assigned to one nor compared with
+        one:</para>
+      <programlisting>define Point(var x: int)
+
+var kept: ref[Point] null
+print "nothing kept yet"</programlisting>
+<screen>$ scaly run kept.scaly || echo "exit status $?"
+kept.scaly:3:1: error: null assigned to a non-optional reference: ref[Point] is a borrowed reference and must refer to something. Declare the nullable form (ref[Point]?) for a slot that may hold nothing, or a pointer when it is a raw address
+exit status 4</screen>
+      <para>Declare <code>var kept: ref[Point]? null</code>. Then the
+        other half of the bargain is yours, and it is <emphasis>not
+        caught</emphasis>: the compiler lets a
+        <code>ref[T]?</code> be read without a test, and if it is nothing
+        at that moment, the program is not stopped by Scaly with a
+        message but killed by the system. This program was ended by a
+        segmentation fault, status 139, without a word from Scaly:</para>
+      <programlisting role="fragment">define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+    p.x
+
+print "reading"
+print "`x_of(null)`"</programlisting>
+      <para>Test before reading, as <code>x_or_zero</code> does in
+        <xref linkend="pitfalls-spellings"/>, or say that the reference
+        is there with <code>p as ref[Point]</code>: that conversion is
+        checked, and a null ends the program with a message that names
+        the routine (<xref linkend="failures"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-escape">
+      <title>What a Routine Builds Does Not Outlive It by Itself</title>
+      <para><indexterm><primary>escape checking</primary></indexterm>A value a routine builds and returns is built where the caller
+        keeps it; that is worked out for you
+        (<xref linkend="types-lifetime-inference"/>). A
+        <emphasis>reference</emphasis> to something the routine built
+        for itself is another matter: the thing is gone when the routine
+        returns, and the compiler refuses to let the reference out
+        (<xref linkend="types-escape"/>):</para>
+      <programlisting>define Point(var x: int)
+define Cursor(at: ref[Point])
+
+function cursor() returns Cursor
+{
+    var p Point(1)
+    Cursor(&amp;p)
+}
+
+let c cursor()
+print "`c.at.x`"</programlisting>
+<screen>$ scaly run cursor.scaly || echo "exit status $?"
+cursor.scaly:5:1: error: reference into a local page escapes via return - allocate the target with '#' (caller page) or '^name' (region) so it outlives the use
+exit status 4</screen>
+      <para>The same check meets a store. A procedure that builds a
+        string and puts it into a field of its parameter has built the
+        string in its own region, which ends with the procedure, while
+        the holder lives on:</para>
+      <programlisting>define Holder(var text: String)
+
+procedure keep(mutable h: Holder, n: int)
+    h.text := "item `n`"
+
+var h Holder("")
+keep(h, 1)
+print h.text</programlisting>
+<screen>$ scaly run holder.scaly || echo "exit status $?"
+holder.scaly:4:12: error: reference into a local page escapes via store - allocate the target with '#' (caller page) or '^name' (region) so it outlives the use
+exit status 4</screen>
+      <para>A view of such a string is refused the same way, with the
+        same message: <code>h.view := s.as_slice()</code> for a string
+        <code>s</code> the procedure built would leave the holder a view
+        of memory that is gone. A view owns nothing; what is to stay is
+        the string.</para>
+      <para>The message names the two marks that say where a value is
+        built (<xref linkend="types-lifetime-explicit"/>).
+        <code>#</code> builds it where the caller's values live:</para>
+      <programlisting>define Holder(var text: String)
+
+procedure keep(mutable h: Holder, n: int)
+    h.text := String#("item `n`")
+
+var h Holder("")
+keep(h, 1)
+print h.text</programlisting>
+<screen>item 1</screen>
+      <para>Often no mark is needed, because the value can come another
+        way: let the caller build the string and hand it in, or let a
+        function return it and store the result in the caller. Adding to
+        a container the parameter holds, <code>h.texts.add("item
+        `n`")</code>, needs no mark either.</para>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-strings">
+    <title>Strings</title>
+
+    <section xml:id="pitfalls-string-plus">
+      <title>Strings Are Joined in a String, Not with <code>+</code></title>
+      <para><indexterm><primary>strings</primary></indexterm>Two strings are compared with <code>=</code> and
+        <code>&lt;&gt;</code>, by their content. A <code>String</code>
+        declares no <code>+</code>:</para>
+      <programlisting>let a "Hello, "
+let b "World"
+let c a + b
+print "done"</programlisting>
+<screen>$ scaly run hello.scaly || echo "exit status $?"
+hello.scaly:3:7: error: String declares no operator '+'
+exit status 4</screen>
+      <para>Text is put together inside a string, with backticks
+        (<xref linkend="lex-strings"/>), also to make a string
+        longer:</para>
+      <programlisting>let a "Hello, "
+let b "World"
+var line "`a``b`"
+line := "`line`!"
+print line</programlisting>
+<screen>Hello, World!</screen>
+    </section>
+
+    <section xml:id="pitfalls-interpolation">
+      <title>Backticks Take Text and Numbers, and a String Inside Them Escapes Its Quotes</title>
+      <para><indexterm><primary>string interpolation</primary></indexterm>What stands between backticks is appended to the string by one
+        of a fixed set of conversions (<xref linkend="lex-strings"/>). A
+        record has none, and the message speaks of the machinery, not of
+        the string:</para>
+      <programlisting>define Point(x: int, y: int)
+
+let p Point(1, 2)
+print "p is `p`"</programlisting>
+<screen>$ scaly run point.scaly || echo "exit status $?"
+point.scaly:5:1: error: argument type mismatch for StringBuilder.append: argument 1 is Point, expected char
+exit status 4</screen>
+      <para>Name the fields: <code>"p is `p.x`, `p.y`"</code>. The other
+        trap is a string inside the backticks. Its first quote would end
+        the string around it, and what the compiler then sees is two
+        strings with half an embedding each:</para>
+      <programlisting>function twice(text: String) returns String
+    "`text``text`"
+
+print "twice: `twice("ab")`"</programlisting>
+<screen>$ scaly run quotes.scaly || echo "exit status $?"
+string interpolation: unterminated embedded expression in "twice: `twice(" - a string inside an embedding writes its quotes escaped, `f(\"x\")`, and a literal backtick is \`
+string interpolation: unterminated embedded expression in ")`" - a string inside an embedding writes its quotes escaped, `f(\"x\")`, and a literal backtick is \`
+exit status 2</screen>
+      <para>Escaped, it works:</para>
+      <programlisting>function twice(text: String) returns String
+    "`text``text`"
+
+print "twice: `twice(\"ab\")`"</programlisting>
+<screen>twice: abab</screen>
+    </section>
+
+    <section xml:id="pitfalls-text-parameter">
+      <title>A Parameter for Text Is a <code>Slice[u8]</code></title>
+      <para><indexterm><primary><code>Slice[T]</code></primary></indexterm>A string literal becomes whatever view its parameter
+        declares, a <code>Slice[char]</code> included. A
+        <code>String</code> does not — and a literal bound without a
+        type is a <code>String</code>:</para>
+      <programlisting>function count(text: Slice[char]) returns int
+    text.length as int
+
+let name "Ada"
+let a count("Ada")
+let b count(name)
+print "`a` `b`"</programlisting>
+<screen>$ scaly run count.scaly || echo "exit status $?"
+count.scaly:6:7: error: no 'count' takes (String) - declared: count(text: Slice[char])
+exit status 4</screen>
+      <para>A parameter of type <code>Slice[u8]</code> takes both, the
+        literal and the string (<xref linkend="lex-strings"/>):</para>
+      <programlisting>function count(text: Slice[u8]) returns int
+    text.length as int
+
+let name "Ada"
+let a count("Ada")
+let b count(name)
+print "`a` `b`"</programlisting>
+<screen>3 3</screen>
+    </section>
+
+    <section xml:id="pitfalls-char">
+      <title>A Number Appended to a Text Is Its Digits</title>
+      <para><indexterm><primary>characters</primary></indexterm><emphasis>Not caught.</emphasis> A character is written as a
+        string of one character where a <code>char</code> is expected
+        (<xref linkend="lex-characters"/>). Its code is a number, and a
+        number appended to a <code>StringBuilder</code> is written out
+        as one:</para>
+      <programlisting>var sb StringBuilder()
+sb.append(91)
+sb.append(" and ")
+sb.append("[" as char)
+print(sb.to_string())</programlisting>
+<screen>91 and [</screen>
+    </section>
+
+    <section xml:id="pitfalls-match-bound">
+      <title>A Computed String Is Bound Before It Is Matched</title>
+      <para><indexterm><primary><code>match</code> (keyword)</primary></indexterm><code>match</code> compares strings by their content
+        (<xref linkend="cf-match"/>), once for each case. What it
+        compares must therefore be a name — not a call, and not a field
+        of something either:</para>
+      <programlisting>function name(n: int) returns String
+    "number `n`"
+
+match name(1)
+    case "number 1": print "one"
+    else print "another"</programlisting>
+<screen>$ scaly run matched.scaly || echo "exit status $?"
+matched.scaly:4:1: error: a match on a value that is no number, character, flag or reference compares by content, and its scrutinee is evaluated once per case - bind it to a name first ('let x ...' then 'match x')
+exit status 4</screen>
+      <programlisting>function name(n: int) returns String
+    "number `n`"
+
+let text name(1)
+match text
+    case "number 1": print "one"
+    else print "another"</programlisting>
+<screen>one</screen>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-containers">
+    <title>Containers</title>
+
+    <section xml:id="pitfalls-put">
+      <title>An Element Is Written with <code>put</code></title>
+      <para><indexterm><primary><code>put</code> (method)</primary></indexterm>Indexing answers the element by value, so there is nothing an
+        assignment could store into:</para>
+      <programlisting>var v Vector[int](3)
+v[0] := 111
+print "`v[0]`"</programlisting>
+<screen>$ scaly run slot.scaly || echo "exit status $?"
+slot.scaly:2:1: error: cannot assign through a subscript: int is answered by value, so a subscript store lands nowhere -- use put(index, value)
+exit status 4</screen>
+      <programlisting>var v Vector[int](3)
+v.put(0, 111)
+print "`v[0]`"</programlisting>
+<screen>111</screen>
+    </section>
+
+    <section xml:id="pitfalls-get">
+      <title><code>a[i]</code> Must Be There; <code>get(i)</code> May Miss</title>
+      <para><indexterm><primary>index out of bounds</primary></indexterm>An index outside an <code>Array</code>, a <code>Vector</code>
+        or a <code>Slice</code> ends the program
+        (<xref linkend="failures"/>): <code>a[i]</code> says that the
+        element is there. Where it may not be, ask with
+        <code>get</code>, which answers a reference that may be
+        nothing:</para>
+      <programlisting>var a Array[int]()
+a.add(7)
+let hit a.get(0)
+if hit &lt;&gt; null
+    print "slot 0 holds `*hit`"
+let miss a.get(2)
+if miss = null
+    print "slot 2 is not there"</programlisting>
+<screen>slot 0 holds 7
+slot 2 is not there</screen>
+      <para>The star reads through the tested reference. Without it the
+        backticks are handed the reference itself: the program runs, and
+        what it prints is not the number.</para>
+    </section>
+
+    <section xml:id="pitfalls-vector">
+      <title>A <code>Vector</code> Does Not Grow</title>
+      <para><indexterm><primary><code>Vector[T]</code></primary></indexterm>A <code>Vector</code> has the length it was made with; its
+        slots are written with <code>put</code>. There is no
+        <code>add</code>:</para>
+      <programlisting>var v Vector[int](2)
+v.add(1)
+print "`v.length`"</programlisting>
+<screen>$ scaly run fixed.scaly || echo "exit status $?"
+fixed.scaly:2:6: error: method not found: add in type Vector
+exit status 4</screen>
+      <para>What grows is an <code>Array</code>. A vector is made of one
+        when the growing is over:</para>
+      <programlisting>var a Array[int]()
+a.add(1)
+a.add(2)
+a.add(3)
+let v Vector[int](a)
+print "`a.length` in the array, `v.length` in the vector"</programlisting>
+<screen>3 in the array, 3 in the vector</screen>
+    </section>
+
+    <section xml:id="pitfalls-hashmap">
+      <title>A <code>HashMap</code> Is Made by Its Builder, and Looking Up May Find Nothing</title>
+      <para><indexterm><primary><code>HashMap[K, V]</code></primary></indexterm>A <code>HashMap</code> is not added to:</para>
+      <programlisting>var ages HashMap[String, int]()
+ages.add("Ada", 36)
+print "added"</programlisting>
+<screen>$ scaly run notags.scaly || echo "exit status $?"
+notags.scaly:2:9: error: method not found: add in type HashMap
+exit status 4</screen>
+      <para>The entries go into a <code>HashMapBuilder</code>, and the
+        map is made of it. Indexing a map answers a reference that may be
+        nothing — a key that is missing is an ordinary answer, unlike an
+        index outside an array:</para>
+      <programlisting>var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+b.add("Grace", 85)
+let ages HashMap[String, int](b)
+
+let a ages["Ada"]
+if a &lt;&gt; null
+    print "Ada is `*a`"
+if ages["Nobody"] = null
+    print "Nobody is not in the map"</programlisting>
+<screen>Ada is 36
+Nobody is not in the map</screen>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-modules">
+    <title>Modules</title>
+
+    <section xml:id="pitfalls-use">
+      <title>A Type of Another Module Needs Its <code>use</code>, and the Path Begins with the Program</title>
+      <para><indexterm><primary><code>use</code> (keyword)</primary></indexterm><code>module shapes</code> loads the file
+        <filename>shapes.scaly</filename>, but the types it defines stay
+        hidden until a <code>use</code> names them
+        (<xref linkend="tut-modules"/>). With <code>Box</code> defined in
+        <filename>shapes.scaly</filename> as there, this is
+        <filename>myprog.scaly</filename>:</para>
+      <programlisting role="fragment">module shapes
+
+let b Box(3, 4)
+print "area is `b.area()`"</programlisting>
+      <para><userinput>scaly run myprog.scaly</userinput> ends with status
+        4 and this message:</para>
+      <programlisting role="fragment">myprog.scaly:3:7: error: function not found: Box - defined in myprog.shapes but not visible here; add: use myprog.shapes.Box</programlisting>
+      <para>The message has the line to add, and it shows the second
+        half of the trap: the path does not begin with the module but
+        with the program, named after its file —
+        <code>use myprog.shapes.Box</code>.</para>
+    </section>
+  </section>
+
+  <section xml:id="pitfalls-loops">
+    <title>Loops That Scale</title>
+
+    <section xml:id="pitfalls-loop-silent">
+      <title>A Loop That Stays in Order Says Nothing</title>
+      <para><indexterm><primary><option>--task-plan</option></primary></indexterm><emphasis>Not caught</emphasis>, by design: a
+        <code>for</code> whose rounds cannot run side by side runs them
+        one after the other, and that is never an error
+        (<xref linkend="scaling-loops-order"/>). So a loop that was meant
+        to use all cores may use one, and the program is right and
+        slow. Two loops that look alike, of which one scales:</para>
+      <programlisting>function cube(x: int) returns int
+    x * x * x
+
+var cubes Vector[int](4)
+for i in 4
+    cubes.put(i, cube(i))
+
+var sums Vector[int](4)
+for i in 4
+    sums.put(i, cubes[i] + sums[0])
+print "`cubes[3]` and `sums[3]`"</programlisting>
+<screen>$ scaly run loops.scaly
+27 and 27
+$ scalyc --task-plan loops.scaly
+task-plan: 2 for-loops, 1 parallelizable
+task-plan: loops.scaly:5:1: parallel
+task-plan: loops.scaly:9:1: blocked: reads beside the slot it puts into: sums</screen>
+      <para>The second reads a slot of the vector it writes, and another
+        round may have written that slot. The line most often added to a
+        loop does the same to it: a round that prints has its place in
+        an order.</para>
+      <programlisting>function cube(x: int) returns int
+    x * x * x
+
+var cubes Vector[int](4)
+for i in 4
+{
+    print "round `i`"
+    cubes.put(i, cube(i))
+}
+print "the last is `cubes[3]`"</programlisting>
+<screen>$ scaly run progress.scaly
+round 0
+round 1
+round 2
+round 3
+the last is 27
+$ scalyc --task-plan progress.scaly | head -1
+task-plan: 1 for-loops, 0 parallelizable</screen>
+      <para>Ask <option>--task-plan</option> about every loop that
+        matters; its lines after the first name each loop and the reason
+        that keeps it in order. Where a round of a loop that scales
+        fails, <xref linkend="failures"/> says what happens.</para>
+    </section>
+  </section>
+
+</chapter>

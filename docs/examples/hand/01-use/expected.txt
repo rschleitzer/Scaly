@@ -1,0 +1,2 @@
+myprog.scaly:3:7: error: function not found: Box - defined in myprog.shapes but not visible here; add: use myprog.shapes.Box
+status 4

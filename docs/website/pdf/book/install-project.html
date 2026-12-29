@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Into a Project – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Chapter 1. What Is Installed">
+<link rel="next" href="install-tests.html" title="Chapter 3. The Repository and Its Tests">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 2. Into a Project</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html" title="Chapter 1. What Is Installed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-tests.html" title="Chapter 3. The Repository and Its Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="install-project" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Into a Project</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-project.html#install-project-line"><span class="label">2.1. </span>The Line That Declares the Package</a></li>
+<li class="section"><a href="install-project.html#install-project-fetch"><span class="label">2.2. </span>The First Build Fetches It</a></li>
+<li class="section"><a href="install-project.html#install-project-newer"><span class="label">2.3. </span>Which Files a Version Is, and a Newer State</a></li>
+<li class="section"><a href="install-project.html#install-project-copy"><span class="label">2.4. </span>A Copy Inside the Project</a></li>
+<li class="section"><a href="install-project.html#install-project-away"><span class="label">2.5. </span>Taking It Away</a></li>
+</ol>
+</nav>
+<section id="install-project-line" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Line That Declares the Package</h2>
+<p class="para"><span id="install-project-line-indexterm-1" class="indexterm"></span><span id="install-project-line-indexterm-2" class="indexterm"></span>A program says at its top which packages it is made of. For
+      pdf that is the second line here: the name, the version, and the
+      address the package is fetched from.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">595276</span>, <span class="n">841890</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">72000</span>, <span class="n">100000</span>, <span class="s">"The package is here."</span>)
+doc.end_page()
+<span class="k">if</span> doc.write(String(<span class="s">"install-hello.pdf"</span>))
+    print <span class="s">"install-hello.pdf is written"</span></code></pre>
+<p class="para">The lines that begin with <code class="literal">use</code> name the
+      types of the package the program speaks of.
+      <code class="classname">PdfDocument</code> is the document;
+      <code class="classname">PdfFont</code> knows the standard fonts. A
+      program that looks for font files names a third,
+      <code class="literal">pdf.FontFiles<wbr>.PdfFontFiles</code>.</p>
+<p class="para">With the file saved as
+      <code class="filename made">hello<wbr>.scaly</code>, the program is
+      built and run:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build hello.scaly -o hello
+./hello</code></pre>
+<p class="para"><b class="command">scal<span class="nb">y r</span>u<span class="nb">n h</span>ello<wbr>.scaly</b> does both at
+      once.</p>
+</section>
+<section id="install-project-fetch" class="section">
+<h2 class="title"><span class="label">2.2. </span>The First Build Fetches It</h2>
+<p class="para"><span id="install-project-fetch-indexterm-1" class="indexterm"></span>The first time a program that declares the package is built
+      on a machine, the tool fetches it, and says so. Here is that
+      first build, the program run, a look at what was fetched, and a
+      second build:</p>
+<pre class="screen">
+scaly: fetching pdf 0.2.0 from github.com/rschleitzer/pdf
+install-hello.pdf is written
+kept: pdf pdf.scaly 
+published: no
+built again</pre>
+<p class="para">(This run is one of the examples that are kept with these
+      books and run again when the package changes. So that it asks
+      nothing of the network, it fetches from a copy of the repository
+      on the machine and shows the address in its place, and it keeps
+      what it fetches in a directory of its own.)</p>
+<p class="para">The first line is the tool's. Then the program runs. What
+      was fetched is the one directory of the version, with the root
+      file <code class="filename made">pdf.scaly</code> and the directory
+      of the modules; no other file of the repository is laid down. (Beside it the
+      tool keeps a small git store of its own,
+      <code class="filename made">.git<span class="nb">-s</span>tore</code>.)
+      The second build fetches nothing and says nothing.</p>
+<p class="para"><span id="install-project-fetch-indexterm-2" class="indexterm"></span><span id="install-project-fetch-indexterm-3" class="indexterm"></span>Fetched packages are kept for all the programs of a user, in
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>packages</code>, or in the
+      directory the variable <code class="envar scaly">SCALY_<wbr>PACKAGES</code>
+      names. pdf lies there as
+      <code class="filename made">github<wbr>.com/<wbr>rschleitzer/<wbr>pdf/<wbr>packages/<wbr>pdf<span class="nb">/0</span>.2.0</code>.
+      Beside the directory the tool writes a small file,
+      <code class="filename made">0.2.0.fetched</code>, with the commit
+      and the git tree of what it fetched, the address, and whether
+      the version was published; the line <code class="literal">published:
+      no</code> above is from it. The files are yours to read, and are
+      laid down read-only: a change to the package is made in a copy
+      inside a project (<a class="xref" href="install-project.html#install-project-copy">Section 2.4</a>), not
+      here.</p>
+</section>
+<section id="install-project-newer" class="section">
+<h2 class="title"><span class="label">2.3. </span>Which Files a Version Is, and a Newer State</h2>
+<p class="para"><span id="install-project-newer-indexterm-1" class="indexterm"></span>For a version that is published, a build gets the files of
+      the commit it was published at, whenever it asks, and the tool
+      refuses, when it fetches, what is not those files.</p>
+<p class="para"><span id="install-project-newer-indexterm-2" class="indexterm"></span>For a version that is not published yet, as 0.2.0 is while
+      these books are written, the first build takes the head of the
+      repository's main branch, and the machine stays at that commit:
+      nothing changes under a program by itself. To move on to what
+      the repository has by now:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly update hello.scaly</code></pre>
+<p class="para">That fetches again the packages of the program whose version
+      is not published, and says for each whether its head moved --
+      <samp class="computeroutput">pdf 0.2.0: the head is still</samp>
+      and the commit, where it did not. A published version is not
+      touched by it.</p>
+</section>
+<section id="install-project-copy" class="section">
+<h2 class="title"><span class="label">2.4. </span>A Copy Inside the Project</h2>
+<p class="para"><span id="install-project-copy-indexterm-1" class="indexterm"></span><span id="install-project-copy-indexterm-2" class="indexterm"></span>The tool looks for a package in three places, in this order:
+      among the packages of the Scaly installation; in the directory
+      <code class="filename made">packages</code> of the directory it is
+      started in; and, where the declaration names an address, among
+      what was fetched from there. So a project that has
+      <code class="filename made">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code> at its top
+      builds with that copy and fetches nothing, with or without the
+      address in its declaration. That is the way to work without a
+      network, to pin a project to the files it was tested with, and
+      to try a change to the package:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf.git
+mkdir -p <var class="replaceable">project</var>/packages
+cp -R pdf/packages/pdf <var class="replaceable">project</var>/packages/</code></pre>
+<p class="para">A link in place of the copy does as well. The tool is then
+      started in <var class="replaceable">project</var>; a build started
+      elsewhere does not see the directory, unless the variable
+      <code class="envar scaly">SCALY_<wbr>PROJECT</code> names the
+      project.</p>
+<p class="para">A declaration without an address,
+      <code class="literal">package pdf 0.2.0</code>, is satisfied only by such
+      a copy or by the installation. The tests of the package declare
+      it so, because they are built in the repository itself.</p>
+</section>
+<section id="install-project-away" class="section">
+<h2 class="title"><span class="label">2.5. </span>Taking It Away</h2>
+<p class="para">A program stops using the package when the line is gone
+      from it. What was fetched stays under
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>packages</code> until the
+      directory <code class="filename made">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>
+      there is deleted; the tool fetches it again when a build asks
+      for it.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What Is Installed</span></a><a rel="next" class="next" href="install-tests.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Repository and Its Tests</span></a></nav>
+</footer>
+</body>
+</html>

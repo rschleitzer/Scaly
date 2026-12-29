@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. The Compiler – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-developer.htm" title="Developer's Guide">
+<link rel="prev" href="dev-testing.htm" title="Chapter 4. The Bar and the Suites">
+<link rel="next" href="dev-grammar.htm" title="Chapter 5. The Grammar, the Lexer and the Parser">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><span aria-current="page">Part II. The Compiler</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.htm" title="Chapter 4. The Bar and the Suites"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.htm" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-grammar.htm" title="Chapter 5. The Grammar, the Lexer and the Parser"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-compiler" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>The Compiler</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-grammar.htm"><span class="label">Chapter 5. </span>The Grammar, the Lexer and the Parser</a><ol>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-document"><span class="label">5.1. </span>The Grammar Is a Document</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-generators"><span class="label">5.2. </span>The Generators</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-mkp"><span class="label">5.3. </span>What <b class="command">.<span class="nb">/m</span>kp</b> Does</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-lexer"><span class="label">5.4. </span>The Lexer</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-parser"><span class="label">5.5. </span>The Generated Parser</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-syntax"><span class="label">5.6. </span>The Syntax Tree</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-operation"><span class="label">5.7. </span>The Levels of an Operation</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-stages"><span class="label">5.8. </span>Asking the Compiler How Far a Text Gets</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-must"><span class="label">5.9. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-tests"><span class="label">5.10. </span>What Holds the Front End</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-modeler.htm"><span class="label">Chapter 6. </span>From the Syntax to the Model</a><ol>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-model"><span class="label">6.1. </span>The Model</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-walk"><span class="label">6.2. </span>How the Modeler Walks the Syntax</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-modules"><span class="label">6.3. </span>Files and Modules</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-packages"><span class="label">6.4. </span>Packages: Where One Is Found and Which Version Is Taken</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface"><span class="label">6.5. </span>The Interface of a Package</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-use"><span class="label">6.6. </span><code class="code">use</code> and What a File May Name</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-indexes"><span class="label">6.7. </span>How the Planner Finds What the Model Defines</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-stage"><span class="label">6.8. </span>Looking at the Stage</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-must"><span class="label">6.9. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-suites"><span class="label">6.10. </span>Which Suites Hold the Piece</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-planner.htm"><span class="label">Chapter 7. </span>The Planner</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-place"><span class="label">7.1. </span>Where the Pass Lies and How It Is Run</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-given"><span class="label">7.2. </span>What the Planner Is Given</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-gives"><span class="label">7.3. </span>What the Planner Gives: the Plan</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>The Walk</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-types"><span class="label">7.5. </span>Types and What Is Inferred</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-generics"><span class="label">7.6. </span>Generics, Instantiated</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-names"><span class="label">7.7. </span>How a Symbol Is Named</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation"><span class="label">7.8. </span>How an Operation Is Read</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-calls"><span class="label">7.9. </span>Calls and the Choice Among Overloads</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-diagnostics"><span class="label">7.10. </span>Diagnostics and Exit Statuses</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must"><span class="label">7.11. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-tests"><span class="label">7.12. </span>The Tests That Hold the Pass</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-parts"><span class="label">7.13. </span>The File Named for Parts Is Not About the Plan</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-memory.htm"><span class="label">Chapter 8. </span>Memory by Regions</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-runtime"><span class="label">8.1. </span>The Run Time: Pages, Regions, Buckets</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-compiler"><span class="label">8.2. </span>The Compiler: Where a Value Lives</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must"><span class="label">8.3. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-tests"><span class="label">8.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-scaling.htm"><span class="label">Chapter 9. </span>What Scales by Itself</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-parts"><span class="label">9.1. </span>The Parts and Where They Meet</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-planner"><span class="label">9.2. </span>The Verdict: <code class="classname">TaskPlanner</code></a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-reports"><span class="label">9.3. </span>The Reports of the Compiler</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver"><span class="label">9.4. </span>The Driver the Compiler Emits</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-pool"><span class="label">9.5. </span>The Pool of Workers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-forks"><span class="label">9.6. </span>Recursion That Forks</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-fibers"><span class="label">9.7. </span>Fibers, the Scheduler and Channels</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-card"><span class="label">9.8. </span>A Loop as a Kernel for the Card</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines"><span class="label">9.9. </span>Rounds on Other Machines</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-environment"><span class="label">9.10. </span>The Variables That Decide</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must"><span class="label">9.11. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>The Suites</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-emitter.htm"><span class="label">Chapter 10. </span>From the Plan to a Program</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-parts"><span class="label">10.1. </span>The Files</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-llvm"><span class="label">10.2. </span>How LLVM Is Called</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-module"><span class="label">10.3. </span>How a Module Is Made</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-output"><span class="label">10.4. </span>After Emission: Text, Object, Program</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-jit"><span class="label">10.5. </span>Running Without Writing: the JIT</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-targets"><span class="label">10.6. </span>Targets</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi"><span class="label">10.7. </span>The C Functions a Program Declares</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug"><span class="label">10.8. </span>Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-cpp"><span class="label">10.9. </span>The Second Emitter: the Plan as C++</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must"><span class="label">10.10. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-cli.htm"><span class="label">Chapter 11. </span>The Front Ends</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-roots"><span class="label">11.1. </span>Three Programs, Three Roots</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-options"><span class="label">11.2. </span>The Options</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>One Compilation</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-tool"><span class="label">11.4. </span>The Commands of <b class="command">scaly</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-repl"><span class="label">11.5. </span>The Interactive Session</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-env"><span class="label">11.6. </span>The Variables the Front Ends Read</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-must"><span class="label">11.7. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-tests"><span class="label">11.8. </span>The Suite</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. The Bar and the Suites</span></a><a rel="next" class="next" href="dev-grammar.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Grammar, the Lexer and the Parser</span></a></nav>
+</footer>
+</body>
+</html>

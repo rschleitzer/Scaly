@@ -94,10 +94,13 @@ declarations break.
    uploads and sends nothing. It says so when the run's commit and this
    tree's differ.
 7. **The documentation.** `docs/books.sh` sets the books anew -- the
-   pages and the PDF of the language book from `docs/scaly/`, those of
-   the ML book, and from their checkouts the three handbooks of dazy,
-   whose cards it writes onto `docs/website/dazy/index.html`, and the
-   book of dazzle; commit the pages; `docs/deploy.sh` puts the website up. After a release of
+   pages and the PDFs of Scaly's own three handbooks from the set
+   `docs/scaly-book.xml`, whose cards it writes onto
+   `docs/website/scaly/index.html`, those of the ML book, and from their
+   checkouts the books of the other projects its table names -- the
+   handbooks of dazy and of pdf, whose cards it writes onto each
+   project's page under `docs/website/`, and the book of dazzle; commit
+   the pages; `docs/deploy.sh` puts the website up. After a release of
    dazzle, `tools/publish-dsssl-vscode.sh` goes before it: it lays that
    release's seven packages of the DSSSL extension under `downloads/`, under
    names that stay.

@@ -17,11 +17,67 @@
 (define (reference-said to)
   (let ((end (target-of (attr "endterm"))))
     (cond ((node-list-empty? to) (literal (gentext "xref-missing")))
-          ((attr-text "xreflabel" to) (literal (attr-text "xreflabel" to)))
+          ((attr-text "xreflabel" to) (in-other-book to (literal (attr-text "xreflabel" to))))
           ((not (node-list-empty? end))
-           (with-mode again (process-node-list (children end))))
-          ((styled-reference to (attr-text "xrefstyle")) (styled-reference to (attr-text "xrefstyle")))
-          (else (reference-text to)))))
+           (in-other-book to (with-mode again (process-node-list (children end)))))
+          ((styled-reference to (attr-text "xrefstyle"))
+           (in-other-book to (styled-reference to (attr-text "xrefstyle"))))
+          (else (reference-to to)))))
+
+;; ------------------------------------------- a reference into another book
+
+;; The book of a set an element is in, itself where it is one; an empty
+;; list in a document that is no set, and for what stands in no book.
+(define (book-around nd)
+  (if (equal? (gi (document-element nd)) "set")
+      (if (equal? (gi nd) "book") nd (ancestor-named nd '("book")))
+      (empty-node-list)))
+
+;; Does a reference from where the current node stands to this element
+;; lead into ANOTHER book of the set?
+(define (other-book? to)
+  (let ((there (book-around to))
+        (here (book-around (current-node))))
+    (and (not (node-list-empty? there))
+         (not (node-list-empty? here))
+         (not (node-list=? there here)))))
+
+;; What a reference to an element says, the book said where it is
+;; another: a number alone would be looked for in the book it is read
+;; in, where every book of a set has its Chapter 1 -- so behind the
+;; number stands the title ("Chapter 2, "Tides""), and behind both the
+;; book.
+(define (reference-to to)
+  (in-other-book to
+    (if (and %xref-other-book%
+             (other-book? to)
+             (label-of to)
+             (not (member (gi to) '("biblioentry" "bibliomixed" "refentry")))
+             (not (node-list-empty? (title-of to))))
+        (sosofo-append (reference-text to) (literal ", ") (titled-reference to))
+        (reference-text to))))
+
+;; What is said of an element, and behind it the book where the element
+;; is in another book of the set than the reference: as the words of
+;; the language have it ("xref-other-book": %r what is said, %b the
+;; title of the book, set as a title that is cited). A reference to the
+;; other book itself is what it is.
+(define (in-other-book to said)
+  (if (and %xref-other-book% (other-book? to) (not (equal? (gi to) "book")))
+      (let* ((template (gentext "xref-other-book" to))
+             (book (reference-posture #t (title-again (book-around to))))
+             (n (string-length template)))
+        (let loop ((i 0) (from 0) (out (empty-sosofo)))
+          (cond ((>= (+ i 1) n)
+                 (sosofo-append out (literal (substring template from n))))
+                ((and (equal? (string-ref template i) #\%)
+                      (member (string-ref template (+ i 1)) '(#\r #\b)))
+                 (loop (+ i 2) (+ i 2)
+                       (sosofo-append out
+                         (literal (substring template from i))
+                         (if (equal? (string-ref template (+ i 1)) #\r) said book))))
+                (else (loop (+ i 1) from out)))))
+      said))
 
 ;; What a reference says where it says how (xrefstyle), as the
 ;; stylesheets for XSL read it:

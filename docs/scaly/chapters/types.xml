@@ -537,12 +537,30 @@ function process(x: int) returns int throws E
 
     <section xml:id="types-errors-lifetime">
       <title>Error Lifetime</title>
-      <para><indexterm class="endofrange" startref="ix.errors"/><indexterm><primary sortas="!"><code>!</code> (thrown value)</primary></indexterm>Thrown values live in an exception region the caller provides. The
+      <para><indexterm class="endofrange" startref="ix.errors"/><indexterm><primary sortas="!"><code>!</code> (thrown value)</primary></indexterm>Thrown values are handed to the caller in place of the result. The
         compiler infers this from throw position; the explicit thrown-lifetime
         suffix <literal>!</literal> may also be written on the thrown
-        construction:</para>
+        construction, between its type and its arguments:</para>
       <programlisting>
-throw ParseError.InvalidSyntax(msg)!   ; explicit thrown lifetime</programlisting>
+throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</programlisting>
+      <para>What a thrown value holds must outlive the routine as well, and
+        the compiler does not see to that everywhere yet. Where the
+        routine's own result is a plain value such as a number, and where
+        the string is bound to a name before it is thrown, a string that
+        the routine builds for the error stays in the routine's region,
+        with the suffix or without it, and is gone when the caller reads
+        it. Build such a string in the caller's region with
+        <literal>#</literal>
+        (<xref linkend="types-lifetime-explicit"/>):</para>
+      <programlisting>
+throw ParseError.InvalidSyntax(String#("expected `n`"))</programlisting>
+      <para>That is long enough for a caller that handles the error itself.
+        It is not long enough for one that throws the error on
+        (<xref linkend="types-errors-propagate"/>): the string lies in that
+        caller's region and is gone where the next caller reads it. A text
+        that is a plain literal, as in
+        <literal>ParseError.InvalidSyntax("expected a number")</literal>,
+        needs no <literal>#</literal> and may be thrown on.</para>
     </section>
   </section>
 
@@ -713,16 +731,18 @@ HashMap[String, int] → _ZN7HashMapI6StringiE...
         <listitem><para><indexterm><primary>results</primary><secondary>in the caller's region</secondary></indexterm>A value returned from a function is placed in the
           <emphasis>caller's</emphasis> region, so it survives the
           return.</para></listitem>
-        <listitem><para>A thrown error value is placed in the exception region
-          the caller provides.</para></listitem>
+        <listitem><para>A thrown error value is handed to the caller in place
+          of the result.</para></listitem>
       </itemizedlist>
       <para>The standard library and the Scaly compiler itself are written in
-        exactly this annotation-free style.</para>
+        this style: most of their code carries no annotation, and a suffix
+        (<xref linkend="types-lifetime-explicit"/>) stands where a value is
+        built to stay in a longer-lived object.</para>
     </section>
 
     <section xml:id="types-escape">
       <title>Escape Checking</title>
-      <para><indexterm significance="preferred"><primary>escape checking</primary></indexterm>The compiler proves that no reference outlives the memory it points
+      <para><indexterm significance="preferred"><primary>escape checking</primary></indexterm>The compiler checks that no reference outlives the memory it points
         into. A reference to a local that would escape the frame — through a
         return, through a store into an object that outlives the frame, or by
         being passed to a callee that stores it — is a hard compile-time
@@ -736,9 +756,13 @@ function dangling() returns pointer[int]
 ; error: reference into a local page escapes via return - allocate the
 ; target with '#' (caller page) or '^name' (region) so it outlives the use
       </programlisting>
-      <para>The check is interprocedural (it follows the value through calls
-        into callees that store their parameters, and through closures) and
-        conservative: code it accepts is safe.</para>
+      <para>The check is interprocedural: it follows the value through calls
+        into callees that store their parameters, and through closures. It
+        does not yet follow a reference that a callee hands back. Where a
+        function returns a reference it was given and is called with the
+        address of a local, returning its answer is accepted, and the
+        caller is left with a reference to memory that is gone: do not
+        return what such a call answers for a local.</para>
     </section>
 
     <section xml:id="types-lifetime-explicit">
@@ -756,16 +780,22 @@ function dangling() returns pointer[int]
         </varlistentry>
         <varlistentry>
           <term>Reference (<literal>^name</literal>)</term>
-          <listitem><para><indexterm><primary sortas="^"><code>^</code> (region of a named value)</primary></indexterm>The value is allocated in the same region as the
-            named value — for tying an allocation's lifetime to a specific
+          <listitem><para><indexterm><primary sortas="^"><code>^</code> (region of a named value)</primary></indexterm>The value is allocated in the region the name
+            stands for — for tying an allocation's lifetime to a specific
             longer-lived object, such as a collection it is stored
-            into.</para></listitem>
+            into. In a method, <literal>^this</literal> is the region the
+            receiver lives in. Any other name must hold a page: a name
+            bound with <literal>let</literal>, a parameter or a field of
+            the receiver, of type <literal>ref[Page]</literal> or
+            <literal>pointer[Page]</literal>.</para></listitem>
         </varlistentry>
         <varlistentry>
           <term>Thrown (<literal>!</literal>)</term>
-          <listitem><para><indexterm><primary sortas="!"><code>!</code> (thrown value)</primary></indexterm>The value is allocated in the exception region. The
-            compiler infers this for values in throw position, so writing it is
-            rarely necessary.</para></listitem>
+          <listitem><para><indexterm><primary sortas="!"><code>!</code> (thrown value)</primary></indexterm>The mark of a thrown value, which is handed to the
+            caller in place of the result. The
+            compiler infers this for values in throw position, so there is
+            no need to write it
+            (<xref linkend="types-errors-lifetime"/>).</para></listitem>
         </varlistentry>
       </variablelist>
       <programlisting>
@@ -777,6 +807,45 @@ function create_node(data: int) returns pointer[Node]
 let n create_node(7)
 (*n).data                    ; 7 — valid in the caller's scope
       </programlisting>
+      <para>A value that is to live as long as a collection it is stored
+        into is built with <literal>^this</literal> in a method of the
+        object that holds the collection, or on the page the collection
+        lives on, which <literal>Page.get</literal> answers for a reference
+        to it:</para>
+      <programlisting>
+define Box (var v: int)
+
+define Shelf (var boxes: Array[ref[Box]?])
+{
+    procedure put(mutable this: Shelf, v: int)
+        boxes.add(&amp;Box^this(v))        ; lives as long as the shelf
+}
+
+procedure fill(mutable list: ref[Array[ref[Box]?]])
+{
+    let page Page.get(list)            ; the page the array lives on
+    list.add(&amp;Box^page(3))
+}
+
+var shelf Shelf(Array[ref[Box]?]())
+shelf.put(1)
+shelf.put(2)
+fill(&amp;shelf.boxes)
+var sum 0
+for b in shelf.boxes
+    sum := sum + b.v
+print "`sum`"                          ; 6
+      </programlisting>
+      <para>The collection itself is not a page. The compiler does not
+        refuse <literal>Box^boxes(v)</literal> today, but the program is
+        wrong: when it runs, it is ended by the system or goes on with
+        numbers without meaning. Today the same happens to
+        <literal>Box^page(3)</literal> where <literal>page</literal> was
+        bound with <literal>var</literal>: bind a page with
+        <literal>let</literal>. Nor does every value live on a page: an
+        <literal>Array</literal> does, and so does a record that holds
+        one, but a local record of plain values lives on the stack and has
+        no page to ask for.</para>
     </section>
 
     <section xml:id="types-lifetime-byvalue">
@@ -789,8 +858,13 @@ function create_point(x: int, y: int) returns Point
     Point(x, y)    ; constructed and returned by value
 }
       </programlisting>
-      <para>By-value return avoids region allocation entirely. The value is
-        constructed directly in the caller's stack frame or register.</para>
+      <para>A value of plain numbers, as this <literal>Point</literal> is,
+        avoids region allocation entirely: it is handed back as it stands.
+        What a returned value holds on the heap — the text of a
+        <literal>String</literal>, the elements of an
+        <literal>Array</literal> — is allocated in the caller's region
+        (<xref linkend="types-lifetime-inference"/>), and needs no suffix
+        either.</para>
     </section>
   </section>
 

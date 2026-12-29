@@ -1,0 +1,1 @@
+scaly build both.scaly > /dev/null 2>&1 && ./both

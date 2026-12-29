@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. Scaly in the Browser – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="working.htm" title="Part III. Working with Scaly">
+<link rel="prev" href="editors.htm" title="Chapter 11. Scaly in an Editor">
+<link rel="next" href="pitfalls.htm" title="Chapter 13. What Trips You Up">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="working.htm">Part III. Working with Scaly</a></li><li><span aria-current="page">Chapter 12. Scaly in the Browser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="editors.htm" title="Chapter 11. Scaly in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="working.htm" title="Part III. Working with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="pitfalls.htm" title="Chapter 13. What Trips You Up"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="playground" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>Scaly in the Browser</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="playground.htm#playground-steps"><span class="label">12.1. </span>The Playground, Step by Step</a></li>
+<li class="section"><a href="playground.htm#playground-tasks"><span class="label">12.2. </span>Tasks, Drawings, Cores and the Card</a></li>
+<li class="section"><a href="playground.htm#playground-repl"><span class="label">12.3. </span>The Interactive Session in the Page</a></li>
+<li class="section"><a href="playground.htm#playground-limits"><span class="label">12.4. </span>What Runs There, and What Does Not</a></li>
+<li class="section"><a href="playground.htm#playground-build"><span class="label">12.5. </span>Building a Program for the Browser</a></li>
+</ol>
+</nav>
+<p class="para">Scaly runs in a browser without anything installed. The Scaly
+    Playground at
+    <a href="https://scaly.io/play/playground.html"><code class="uri">scaly<wbr>.io/<wbr>play/<wbr>playground.html</code></a>
+    leads through the language step by step, each step a program to change
+    and run; the page at
+    <a href="https://scaly.io/play/"><code class="uri">scaly<wbr>.io<span class="nb">/p</span>lay</code></a> is the
+    interactive session. Both hold the compiler itself, built for
+    WebAssembly: what is typed there is compiled and run in the browser
+    tab, and nothing of it leaves the page. This chapter says what the
+    pages offer, what a program can do there and what it cannot, and how a
+    program of your own is built for a browser.</p>
+<section id="playground-steps" class="section">
+<h2 class="title"><span class="label">12.1. </span>The Playground, Step by Step</h2>
+<p class="para"><span id="playground-steps-indexterm-1" class="indexterm"></span><span id="playground-steps-indexterm-2" class="indexterm"></span><span id="playground-steps-indexterm-3" class="indexterm"></span>The playground is a sequence of steps. A step is a short text and,
+      beside it on a wide screen, an editor that holds the step's
+      program.
+      Its first chapter is the tour of this book
+      (<a class="xref" href="tutorial.htm#tut-tour">Section 2.4</a>), section by section and program by
+      program; its own chapters follow: <em class="emphasis">Your Turn</em>,
+      which sets tasks, <em class="emphasis">Drawing</em>, and <em class="emphasis">Many
+      Cores, and the Card</em>. The address
+      <code class="uri">scaly<wbr>.io/<wbr>play/<wbr>tour.html</code>, under which the tour was first
+      published, leads to the playground.</p>
+<p class="para"><span class="guibutton">Next ›</span> and <span class="guibutton">‹ Back</span>
+      under the text go from step to step, as the two arrows at the head of
+      the page do; the list between the arrows names every step and jumps
+      to one. Between the buttons stands where you are, as
+      <samp class="computeroutput">3 / 40</samp> would say for the third of
+      forty steps. The address of the page ends in the number of the step
+      (<code class="literal">#3</code>), so a step can be bookmarked and passed on.
+      At the last step, the button leads on to the interactive
+      session.</p>
+<p class="para"><span id="playground-steps-indexterm-4" class="indexterm"></span><span class="guibutton">Run</span> compiles the program in the editor and
+      runs it; <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Enter</kbd>, or
+      <kbd class="keycap">⌘</kbd>+<kbd class="keycap">Enter</kbd>, does the same from the
+      keyboard. While the program runs, the button reads
+      <span class="guibutton">Stop</span> and ends it. What the program prints
+      appears under the editor, and so does what the compiler has to say
+      where the program does not compile, with the line numbers of the
+      program. The line beside the buttons says how the run went.
+      <span class="guibutton">Reset</span> brings back the program the step came
+      with.</p>
+<p class="para">After a run of a program that the page runs directly — every
+      step but those about the cores and the card —, the values of the
+      program stand beside its code:
+      next to each line that binds or assigns at the top level of the
+      program, the value it bound — where that is a number, a text, a
+      character or <code class="code">true</code> or <code class="code">false</code>; a value of
+      another type gets no note —; for a line in a loop the last value,
+      how many there were, and a small curve of them where they are
+      numbers. As soon as the program is changed these values are marked
+      as stale, until the next run.</p>
+<p class="para">A program you changed stays as you left it: the page keeps it in
+      the browser's own storage for that address, step by step, and shows
+      it again at the next visit. Nothing of it is kept anywhere else:
+      another browser starts with the programs as they were
+      written.</p>
+<p class="para"><span id="playground-steps-indexterm-5" class="indexterm"></span>The pages are in English and in German. They take the first of
+      the two that the browser prefers; the switch at the head of the page
+      chooses the other, and the choice is kept. In German the steps of the
+      tour are a translation of this book's section.</p>
+</section>
+<section id="playground-tasks" class="section">
+<h2 class="title"><span class="label">12.2. </span>Tasks, Drawings, Cores and the Card</h2>
+<p class="para"><span id="playground-tasks-indexterm-1" class="indexterm"></span>A step of <em class="emphasis">Your Turn</em> sets a task: change the
+      program so that it prints what the task asks. After a run the page
+      compares what the program printed with what the task expects and
+      says how it went. <span class="guibutton">Show a hint</span> gives a hint,
+      then another; after the last hint <span class="guibutton">Show a
+      solution</span> shows one way to do it. A task that was solved
+      keeps a check mark in the list of steps.</p>
+<p class="para"><span id="playground-tasks-indexterm-2" class="indexterm"></span>The steps of <em class="emphasis">Drawing</em> use the standard
+      library's <code class="code">Drawing</code> and <code class="code">Chart</code>: a sheet of
+      a width and a height on which a program draws rectangles, circles,
+      lines and text, and a chart of numbers. <code class="code">show()</code> puts the
+      sheet beside the program. The same program runs outside the browser:
+      there <code class="code">show()</code> writes the sheet as a file,
+      <code class="filename">drawing<span class="nb">-1</span>.svg</code> for the first, into the directory
+      the program runs in.</p>
+<pre class="programlisting fragment">
+<code>var sheet Drawing(400, 300)
+sheet.rect(0, 0, 400, 300, "midnightblue")     ; the sky
+sheet.circle(300, 80, 40, "gold")              ; the sun
+sheet.show()</code></pre>
+<p class="para"><span id="playground-tasks-indexterm-3" class="indexterm"></span>The steps of <em class="emphasis">Many Cores, and the Card</em> are
+      about the loops of <a class="xref" href="scaling-loops.htm">Chapter 4</a> and
+      <a class="xref" href="scaling-gpu.htm">Chapter 8</a>. Such a step has a choice beside its
+      buttons — <span class="guimenuitem">On one core</span>, <span class="guimenuitem">On all
+      cores</span>, <span class="guimenuitem">On the graphics card</span>,
+      <span class="guimenuitem">Where it pays</span> — and each run adds a bar as
+      long as the program took, so that the same program on one core, on
+      all of them and on the card can be compared at a glance. Two steps
+      have an experiment of their own: a race of the program on 1, 2, 4
+      and more cores and on the card, and a comparison over growing sizes
+      that shows from where on the card is the faster one. The card is the
+      one the browser gives the page through WebGPU; where the browser
+      gives none, the page says so and the cores do the work.</p>
+</section>
+<section id="playground-repl" class="section">
+<h2 class="title"><span class="label">12.3. </span>The Interactive Session in the Page</h2>
+<p class="para"><span id="playground-repl-indexterm-1" class="indexterm"></span>The page at <code class="uri">scaly<wbr>.io<span class="nb">/p</span>lay</code> is the session that
+      <b class="command">scaly</b> without arguments starts at a terminal
+      (<a class="xref" href="tutorial.htm#tut-repl">Section 2.1.3</a>): a prompt, an entry, its value and its
+      type, and what an entry binds is there for the entries that follow.
+      <kbd class="keycap">Enter</kbd> sends a line; an open brace continues the
+      entry on the next line. The up and down arrows walk through the
+      lines sent before, which the browser keeps for the next visit.
+      <kbd class="userinput">:help</kbd> lists the session's commands. A row of
+      examples above the prompt sends each with a click.
+      <span class="guibutton">Restart</span> ends the session and begins a new
+      one, with nothing bound; <span class="guibutton">Clear</span> empties what
+      is shown and leaves the session as it is.</p>
+<p class="para">The pages of this book on scaly.io use the same compiler: a
+      listing there that is a whole program has a
+      <span class="guibutton">Run</span> button, which runs it in the page.</p>
+</section>
+<section id="playground-limits" class="section">
+<h2 class="title"><span class="label">12.4. </span>What Runs There, and What Does Not</h2>
+<p class="para"><span id="playground-limits-indexterm-1" class="indexterm"></span>A program in a page lives in the sandbox of the browser, and the
+      standard library reaches the world through what that sandbox
+      offers. So in the playground and in the session:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the language is all there — it is the same compiler
+        —, and so is the standard library where it computes: strings,
+        containers, numbers, time;</p>
+</li>
+<li class="listitem"><p class="para">files exist in the memory of the page only: a
+        program can write a file and read it again, and nothing of it
+        reaches a disk;</p>
+</li>
+<li class="listitem"><p class="para">a program of the playground gets no input: nothing
+        can be typed to it while it runs. The interactive session reads
+        what is typed;</p>
+</li>
+<li class="listitem"><p class="para">there is no network and no other program to start:
+        a socket, a child process, a C library to load are refused, as a
+        system refuses what it does not have;</p>
+</li>
+<li class="listitem"><p class="para">a program that is run directly — every step of the
+        tour, every entry of the session — runs on one core. A parallel
+        <code class="code">for</code> does its rounds one after the other there and
+        gives the same result. Only the steps about the cores and the
+        card are built to use more: they run on as many cores as are
+        chosen, and on the card.</p>
+</li>
+</ul>
+</div>
+<p class="para">A program that ends with a status other than 0, or that is
+      stopped by a failure (<a class="xref" href="failures.htm">Chapter 14</a>), ends as it would
+      at a terminal: the page shows what it wrote and says how it
+      ended.</p>
+</section>
+<section id="playground-build" class="section">
+<h2 class="title"><span class="label">12.5. </span>Building a Program for the Browser</h2>
+<p class="para"><span id="playground-build-indexterm-1" class="indexterm"></span><span id="playground-build-indexterm-2" class="indexterm"></span><span id="playground-build-indexterm-3" class="indexterm"></span>A program of your own is built for WebAssembly as it is
+      written. Take this one, <code class="filename">squares<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code>function square(n: int) returns int
+    n * n
+
+let n 1000
+var squares Vector[int](n as size_t)
+for i in n
+    squares.put(i as size_t, square(i))
+var total 0
+for s in squares
+    total := total + s
+print "the squares below `n` add up to `total`"</code></pre>
+<pre class="screen">
+the squares below 1000 add up to 332833500</pre>
+<p class="para"><code class="option"><span class="nb">--t</span>arget</code> builds it for the browser:</p>
+<pre class="programlisting fragment">
+<code>SCALY_CC=<var class="replaceable">wasi-sdk</var>/bin/clang scaly build --target wasm32-wasip1 squares.scaly -o squares.wasm</code></pre>
+<p class="para"><span id="playground-build-indexterm-4" class="indexterm"></span>The target <code class="literal">wasm32-<wbr>wasip1</code> is WebAssembly with
+      WASI, the interface through which such a program reads files, writes
+      its output and asks for the time. The build needs one thing an
+      installation of Scaly does not bring: the WASI SDK, a clang with
+      the C library for that target. <code class="envar">SCALY_CC</code> names its
+      clang (<a class="xref" href="tools.htm#tools-environment">Section A.4</a>); the standard library
+      is compiled for the target the first time, into the cache, as for
+      any other. Without the SDK's clang the build stops at the first C
+      file of the standard library, which a C compiler without that C
+      library cannot compile for WebAssembly.</p>
+<p class="para">What comes out is one file, a WASI module, and it runs wherever
+      WASI does. The standard library brings a host for it in JavaScript,
+      in the directory <code class="filename">web</code> of the package
+      <code class="literal">scaly</code>:
+      <code class="filename">run.mjs</code> runs a module at the command line under
+      node, with the directory it is started in as the program's, and
+      hands on the arguments. In an installation the package lies under
+      <code class="filename">~<span class="nb">/.</span>scaly/<wbr>toolchain</code>:</p>
+<pre class="programlisting fragment">
+<code>$ node ~/.scaly/toolchain/packages/scaly/0.2.1/web/run.mjs squares.wasm
+the squares below 1000 add up to 332833500</code></pre>
+<p class="para"><span id="playground-build-indexterm-5" class="indexterm"></span>In a page the same host is <code class="filename">wasi.mjs</code>. The
+      page compiles the module, says which files the program shall find —
+      they are held in memory —, starts it and reads what it wrote:</p>
+<pre class="programlisting fragment">
+<code>import { MemoryFiles, Wasi } from './wasi.mjs';
+
+const module = await WebAssembly.compileStreaming(fetch('squares.wasm'));
+const files = new MemoryFiles({ '/work/input.txt': 'some text' });
+const wasi = new Wasi({ args: ['squares'], cwd: '/work', files });
+const instance = await WebAssembly.instantiate(module, wasi.imports());
+const status = wasi.start(instance);       // the program's exit status
+const printed = wasi.stdout_text();        // what it printed
+const written = files.written;             // the paths it wrote</code></pre>
+<p class="para">One instance runs once; for the next run the module is
+      instantiated again. A module that is to stay in the page and be
+      called again and again is not a program but a library, built with
+      <code class="option"><span class="nb">--l</span>ibrary</code> (<a class="xref" href="definitions.htm#def-library">Section 18.3.1</a>).</p>
+<p class="para">Built for <code class="literal">wasm32-<wbr>wasip1</code>, a program has one
+      core, and what the list above says of the playground holds for it. A
+      second target, <code class="literal">wasm32-<wbr>wasip1-<wbr>threads</code>, is the same
+      with threads: built for it, the loops of a program run on the cores
+      the host gives it, which <code class="filename">run.mjs</code> does under
+      node. Built with <code class="option"><span class="nb">--g</span>pu</code>, a program for either target
+      asks the page it runs in for its graphics card
+      (<a class="xref" href="scaling-gpu.htm">Chapter 8</a>). How the playground
+      itself is built — the compiler as a WebAssembly module, the steps
+      set from this book — is told in <a class="xref" href="dev-web.htm">Chapter 16, “Scaly in the Browser” in <cite>Developer's Guide</cite></a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="editors.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. Scaly in an Editor</span></a><a rel="next" class="next" href="pitfalls.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. What Trips You Up</span></a></nav>
+</footer>
+</body>
+</html>

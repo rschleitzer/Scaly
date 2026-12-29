@@ -1,0 +1,3 @@
+let nothing: Option[int] Option[int].None
+let n nothing.unwrap()
+print "went on with `n`"

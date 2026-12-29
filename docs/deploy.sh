@@ -27,8 +27,9 @@ case "${1:-}" in
   '') ;;
   *) echo "usage: docs/deploy.sh [--build <dir>]" >&2; exit 2 ;;
 esac
-# The PDFs of the books of other repositories -- the three handbooks of
-# dazy, The dazzle Book -- are set by docs/books.sh and are not in the
+# The PDFs of the books of other repositories -- the handbooks of dazy
+# and of pdf, The dazzle Book, every project of docs/books.sh's table --
+# are set by docs/books.sh and are not in the
 # repository (megabytes that would come again with every change to a
 # book): without them this sync would take them off the site. Which they
 # are, the pages say: every PDF a link of the site names must lie there
@@ -46,7 +47,7 @@ DAZZLE="${DAZZLE:-../scalyc/build/dazzle}"
 if [ -x "$DAZZLE" ]; then
   T="$(mktemp -d)"
   rm -f tour-steps.htm
-  if SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-tour.dsl scaly-spec.xml && [ -s tour-steps.htm ]; then
+  if SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-tour.dsl docbook/xml.dcl scaly-book.xml && [ -s tour-steps.htm ]; then
     mv tour-steps.htm "$T/new.htm"
     if [ -n "$BUILD" ]; then
       mkdir -p "$BUILD/play" && cp "$T/new.htm" "$BUILD/play/tour-steps.htm"

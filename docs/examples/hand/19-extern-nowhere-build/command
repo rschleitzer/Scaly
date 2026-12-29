@@ -1,0 +1,1 @@
+scaly build nowhere.scaly > /dev/null 2>&1

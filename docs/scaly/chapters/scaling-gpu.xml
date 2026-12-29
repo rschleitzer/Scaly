@@ -104,8 +104,11 @@ mandelbrot 2000: 1588044 points inside</screen>
       <listitem><para>they compute with <code>bool</code>,
         <code>i32</code>, <code>u32</code> and <code>f32</code>
         — and with 64-bit integers on a card that has them
-        (<xref linkend="scaling-gpu-numbers"/>);</para></listitem>
-      <listitem><para>they read numbers bound outside the loop, and
+        (<xref linkend="scaling-gpu-numbers"/>) —, and with records
+        and tuples made of such numbers, or of such
+        records;</para></listitem>
+      <listitem><para>they read numbers, and records of such numbers,
+        bound outside the loop, and
         elements of a <code>Vector</code>, <code>Slice</code> or
         <code>Array</code> of such numbers, at any index;</para></listitem>
       <listitem><para>they write with <code>put</code>, at exactly the
@@ -114,9 +117,11 @@ mandelbrot 2000: 1588044 points inside</screen>
         (<xref linkend="scaling-loops-reductions"/>), and write nothing
         else;</para></listitem>
       <listitem><para>the functions they call take and answer such numbers,
+        or records and tuples of them,
         do not call themselves, and are made of the same
         stuff;</para></listitem>
-      <listitem><para>nothing in them builds a record or a string, and
+      <listitem><para>nothing in them builds a string or a record of
+        any other kind, and
         nothing leaves the loop early.</para></listitem>
     </itemizedlist>
     <para>Inside a round almost everything else is allowed: bindings,

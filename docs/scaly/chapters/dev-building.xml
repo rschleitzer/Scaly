@@ -1,0 +1,1202 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-building">
+  <title>Building It</title>
+  <para><indexterm><primary>building</primary><secondary>from a checkout</secondary></indexterm>A checkout builds the three programs from the seed with
+    LLVM's tools and a C compiler; no build system is involved, only
+    shell scripts that call one another. This chapter says what must
+    be on the machine, what each script does and leaves behind, how
+    the runtime archive and the native objects come about, and what a
+    build on Windows does differently. What the seed is, how a new
+    compiler proves itself against it and how the seed is made anew is
+    <xref linkend="dev-seed"/>.</para>
+
+  <section xml:id="dev-building-needs">
+    <title>What a Build Needs</title>
+    <variablelist>
+      <varlistentry>
+        <term>LLVM 21: its tools, its library, its headers</term>
+        <listitem>
+          <para><indexterm><primary>LLVM</primary><secondary>what a build needs of it</secondary></indexterm>Three things of the same major version
+            (<xref linkend="dev-building-llvm-major"/>). The tool
+            <command>llc</command> turns the seed's IR into objects.
+            The library <literal>libLLVM</literal> is what the three
+            programs call to generate code, and they are linked
+            against it. The C++ headers are needed for one file
+            (below). With <command>opt</command> and
+            <command>llvm-link</command> the build optimises each
+            program as a whole; without them it compiles the seed
+            file by file. With <command>llvm-split</command> the code
+            of a program is generated in parts side by side.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>A C compiler, and a C++ compiler for one file</term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/wasm_eh.cpp</filename></primary></indexterm><indexterm><primary>C++, the one file of</primary></indexterm>The scripts call <command>clang</command> by that name
+            to compile the native files of the runtime and to link;
+            <envar>CLANG</envar> names another. The compiler, when it
+            links a program on macOS or Linux, calls
+            <command>clang</command> by that name too, unless
+            <envar>SCALY_CC</envar> or <envar>CC</envar> names another
+            (<xref linkend="dev-overview-pipeline"/>); a program for
+            Windows it links with the linker of the Build Tools, which
+            it finds itself, unless one of the two variables names a
+            compiler. A system on
+            which the C compiler is installed only under a name with
+            its version, such as <command>clang-21</command>,
+            therefore needs the plain name as well, or the variables
+            set. One file of the
+            compiler is C++,
+            <filename>packages/scalyc/0.2.1/scalyc/compiler/wasm_eh.cpp</filename>:
+            it sets the exception model of a target machine for
+            WebAssembly, which the C API of LLVM 21 has no function
+            for, and in a second function two settings of the object
+            layer of the JIT that the C API cannot say either. It is
+            compiled by <command>clang++</command>
+            (<envar>CLANGXX</envar> names another) against LLVM's C++
+            headers, and its object is on the link of each of the
+            three programs. It calls nothing of LLVM's C++ library, so
+            no program is linked against that.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>ar</command>, and on Linux <command>lld</command></term>
+        <listitem>
+          <para>The runtime archive is made with
+            <command>ar</command>. On Linux
+            <filename>tools/build-from-seed.sh</filename> looks for
+            <command>ld.lld</command> in LLVM's directory and on the
+            <envar>PATH</envar> and links with it where it finds one,
+            because the linker of GNU's binutils does not link
+            against <literal>libLLVM</literal>. Where it finds none
+            it says nothing and links with the system's
+            linker.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>shasum</command> or <command>sha256sum</command></term>
+        <listitem>
+          <para>For the checksums of the seed. Where neither is
+            found the build says that the checksums were not checked
+            and goes on.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>A DSSSL engine, only to generate</term>
+        <listitem>
+          <para>The generated sources are committed, so a build needs
+            no engine. Whoever changes the grammar or a literate test
+            needs one (<xref linkend="dev-building-mkp"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>What that is called where, as the installer
+      <filename>docs/website/install.sh</filename> says it for the
+      case that it builds from the source:</para>
+    <programlisting language="sh">brew install llvm@21                                   # macOS
+sudo apt install llvm-21 llvm-21-dev lld-21 clang      # Ubuntu</programlisting>
+    <para>On Windows the build runs in Git Bash with the LLVM
+      installer's programs and the Build Tools for Visual Studio
+      (<xref linkend="dev-building-windows"/>).</para>
+  </section>
+
+  <section xml:id="dev-building-llvm-env">
+    <title>How LLVM Is Found</title>
+    <para><indexterm><primary><filename>tools/llvm-env.sh</filename></primary></indexterm>Every script that needs LLVM reads
+      <filename>tools/llvm-env.sh</filename> into itself
+      (<command>source</command>). It looks for the directory LLVM 21
+      is installed in, in this order, and takes the first that
+      answers:</para>
+    <orderedlist>
+      <listitem><para><indexterm><primary><envar>LLVM21</envar></primary></indexterm>the variable <envar>LLVM_PREFIX</envar>, then
+        <envar>LLVM21</envar>, if one is set;</para></listitem>
+      <listitem><para>what <command>brew --prefix llvm@21</command>
+        says;</para></listitem>
+      <listitem><para>the directory
+        <filename role="made">/usr/lib/llvm-21</filename>;</para></listitem>
+      <listitem><para>what <command>llvm-config-21 --prefix</command>
+        says;</para></listitem>
+      <listitem><para>what <command>llvm-config --prefix</command>
+        says, if that program's version begins with 21.</para></listitem>
+    </orderedlist>
+    <para>In that directory, then by a name with the version on the
+      <envar>PATH</envar> (<command>llc-21</command>), it looks for
+      <command>llc</command>, and the same way for
+      <command>opt</command>, <command>llvm-link</command> and
+      <command>llvm-split</command>. The library is expected in the
+      directory's <filename role="made">lib</filename>; where that
+      holds no <literal>libLLVM</literal> — some systems have
+      it in <filename role="made">lib64</filename> — the
+      directory's own <command>llvm-config --libdir</command> is
+      asked. Each result is a variable a caller may set beforehand
+      instead: <envar>LLC</envar>, <envar>OPT</envar>,
+      <envar>LLVM_LINK</envar>, <envar>LLVM_SPLIT</envar>,
+      <envar>LLVM_LIBDIR</envar>, <envar>LLVM_LIBNAME</envar>. The
+      version is one number in the script,
+      <envar>LLVM_MAJOR</envar>.</para>
+    <para>With a directory and an <command>llc</command> the script
+      prints one line and sets <literal>llvm_env_ok</literal> to 1; on
+      a Mac with Homebrew's LLVM the line is</para>
+    <screen>llvm-env: prefix=/opt/homebrew/opt/llvm@21  llc=/opt/homebrew/opt/llvm@21/bin/llc  lib=/opt/homebrew/opt/llvm@21/lib (-lLLVM-21)</screen>
+    <para>Without one of the two it says which is missing and sets
+      <literal>llvm_env_ok</literal> to 0;
+      <filename>tools/build-from-seed.sh</filename> and
+      <filename>tools/bootstrap.sh</filename> end then. The other three tools are optional and their absence is
+      not said. The message
+      <computeroutput>llc (LLVM 21) not found</computeroutput> reads
+      like a matter of the <envar>PATH</envar> and is as often a
+      package that is not installed: a distribution may have the
+      tools and the library in two packages, and the library alone
+      may be there because something else needed it.</para>
+  </section>
+
+  <section xml:id="dev-building-build">
+    <title>The Script <filename>build.sh</filename></title>
+    <para><indexterm><primary><filename>build.sh</filename></primary></indexterm>The script at the root does three things, one after the
+      other, and stops at the first that fails:</para>
+    <orderedlist>
+      <listitem><para><filename>mkp</filename> generates the sources
+        that are generated
+        (<xref linkend="dev-building-mkp"/>);</para></listitem>
+      <listitem><para><filename>tools/build-from-seed.sh</filename>
+        builds the three programs from the seed, the compiler as
+        <filename role="made">scalyc/build/scalyc</filename>
+        (<xref linkend="dev-building-from-seed"/>);</para></listitem>
+      <listitem><para><filename>tools/interfaces.sh</filename> writes
+        the interfaces of the packages into the cache with that
+        compiler
+        (<xref linkend="dev-building-interfaces"/>).</para></listitem>
+    </orderedlist>
+    <para>Called as <command>./build.sh test</command> it then runs
+      four suites on the compiler it built:
+      <filename>tests/regress/run.sh</filename>,
+      <filename>tests/selfhosted/run.sh</filename>,
+      <filename>tests/target/run.sh</filename> and
+      <filename>tests/fiber/run.sh</filename>
+      (<xref linkend="dev-testing"/>).</para>
+    <para>What it builds is the compiler <emphasis>of the
+      seed</emphasis>: the sources under
+      <filename>packages/scalyc/</filename> are not compiled by it.
+      A change to the compiler is compiled by
+      <filename>tools/bootstrap.sh</filename>
+      (<xref linkend="dev-building-bootstrap"/>).</para>
+  </section>
+
+  <section xml:id="dev-building-from-seed">
+    <title>From the Seed to Three Programs</title>
+    <para><indexterm><primary><filename>tools/build-from-seed.sh</filename></primary></indexterm><indexterm><primary>building</primary><secondary>from the seed</secondary></indexterm><indexterm><primary><command>scalyc</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scalyls</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scaly</command></primary><secondary>built from the seed</secondary></indexterm><filename>tools/build-from-seed.sh</filename> takes the place
+      of the compiler as its one argument, by default
+      <filename role="made">scalyc/build/scalyc</filename>, and puts
+      the tool and the language server beside it. Each program is its
+      own root over the files the three share:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="1*"/>
+        <colspec colwidth="4*"/>
+        <thead>
+          <row>
+            <entry>program</entry>
+            <entry>the files of <filename>seed/</filename> it is made of</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><command>scalyc</command></entry>
+            <entry><filename>seed/main.ll</filename>, <filename>seed/scalyc.ll</filename>, <filename>seed/scaly.ll</filename></entry>
+          </row>
+          <row>
+            <entry><command>scaly</command></entry>
+            <entry><filename>seed/scaly_main.ll</filename>, <filename>seed/scalyc.ll</filename>, <filename>seed/scaly.ll</filename></entry>
+          </row>
+          <row>
+            <entry><command>scalyls</command></entry>
+            <entry><filename>seed/scalyls_main.ll</filename>, <filename>seed/scalyls.ll</filename>, <filename>seed/json.ll</filename>, <filename>seed/scalyc.ll</filename>, <filename>seed/scaly.ll</filename></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>The script does this:</para>
+    <orderedlist>
+      <listitem>
+        <para>It finds LLVM
+          (<xref linkend="dev-building-llvm-env"/>) and checks the
+          files of the seed against
+          <filename>seed/SHA256SUMS</filename>. A file that does not
+          match ends the build.</para>
+      </listitem>
+      <listitem>
+        <para>It makes the five objects that are not in the seed: the
+          four native objects of the runtime and the object of the
+          one C++ file
+          (<xref linkend="dev-building-native"/>).</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary>whole-program optimisation of the seed</primary><secondary>how it is done</secondary></indexterm>It turns the IR of a program into objects. Where
+          <command>opt</command> and <command>llvm-link</command> were
+          found, the program's files are joined into one module by
+          <command>llvm-link</command>, optimised by
+          <command>opt -O2</command> and given to
+          <command>llc</command> — through
+          <filename>tools/llc-split.sh</filename>, which, where
+          <command>llvm-split</command> was found, cuts the
+          optimised module into as many parts as the machine has
+          processors and runs one <command>llc</command> for each at
+          once. For the compiler
+          and the tool two changes to the text of the IR stand around
+          that, so that a program run inside them finds the runtime
+          (<xref linkend="dev-building-weak-before-link"/>). Where
+          one of the two tools is missing, each file of the seed goes
+          through <command>llc</command> by itself and nothing is
+          optimised.</para>
+      </listitem>
+      <listitem>
+        <para>It links: the objects of the program, the five objects
+          of step 2, <literal>libLLVM</literal>, and the mathematics
+          library last (<xref linkend="dev-building-lm-last"/>). On
+          Linux the line also says <option>-rdynamic</option>, which
+          puts the functions of the runtime into the table a program
+          run inside the compiler looks them up in.</para>
+      </listitem>
+      <listitem>
+        <para>It copies the compiler to
+          <filename role="made">/tmp/scalyc_seed_root</filename> and
+          writes a key beside it, so that the next bootstrap does not
+          build the same compiler again
+          (<xref linkend="dev-building-bootstrap"/>).</para>
+      </listitem>
+      <listitem>
+        <para>With the compiler it has just built it makes the
+          runtime archive,
+          <filename role="made">/tmp/libscaly.a</filename>
+          (<xref linkend="dev-building-archive"/>).</para>
+      </listitem>
+    </orderedlist>
+    <para>In the route through <command>opt</command> the tool and
+      the language server are built beside the compiler, each in the
+      background, and what they printed is shown when they are done;
+      a failure of either is the script's status. What changes the
+      build:</para>
+    <variablelist>
+      <varlistentry>
+        <term><envar>SCALYC_NO_OPT</envar><literal>=1</literal></term>
+        <listitem><para><indexterm><primary><envar>SCALYC_NO_OPT</envar></primary></indexterm>No optimisation of the whole program, although the
+          tools are there; the runtime archive is not optimised
+          either.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALYC_SEED_NO_SCALYLS</envar><literal>=1</literal>, <envar>SCALYC_SEED_NO_TOOL</envar><literal>=1</literal></term>
+        <listitem><para><indexterm><primary><envar>SCALYC_SEED_NO_SCALYLS</envar></primary></indexterm><indexterm><primary><envar>SCALYC_SEED_NO_TOOL</envar></primary></indexterm>Leave the language server or the tool out.
+          <filename>tools/bootstrap.sh</filename> sets both when it
+          builds its first compiler, which needs neither.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALYC_LLC_SPLIT</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALYC_LLC_SPLIT</envar></primary></indexterm>The number of parts the code is generated in; 1 is
+          one <command>llc</command> over the whole module. The
+          default is the number of the machine's
+          processors.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_STATIC_LLVM</envar><literal>=1</literal></term>
+        <listitem><para><indexterm><primary><envar>SCALY_STATIC_LLVM</envar></primary></indexterm>LLVM is linked into the programs instead of loaded
+          from its shared library, as the programs of a release are
+          (<xref linkend="dev-release"/>). The link then needs
+          <command>llvm-config</command>, which names the static
+          libraries, and is driven by the C++ compiler, which brings
+          the C++ library LLVM is written against.</para></listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-building-mkp">
+    <title>Generating: <filename>mkp</filename> and <filename>mkt</filename></title>
+    <para><indexterm><primary><filename>mkp</filename></primary><secondary>how it chooses its engine</secondary></indexterm><indexterm><primary>DSSSL engine</primary><secondary>the one <filename>mkp</filename> takes</secondary></indexterm><filename>mkp</filename> writes the files of
+      <xref linkend="dev-overview-generated"/> with five runs of a
+      DSSSL engine, one over the grammar and one over each of the four
+      test documents. <filename>mkt</filename> is the same script
+      under a second name: it starts <filename>mkp</filename> with its
+      arguments.</para>
+    <para>The engine is dazzle, which is a repository of its own. The
+      script takes the program <envar>DAZZLE</envar> names, by
+      default <filename role="made">scalyc/build/dazzle</filename>.
+      Where a checkout of dazzle lies beside this one
+      (<filename role="made">../dazzle</filename>, or where
+      <envar>DAZZLE_REPO</envar> says) and a compiler is built
+      (<envar>SCALYC</envar>, by default
+      <filename role="made">scalyc/build/scalyc</filename>), the
+      script builds the engine there first, with this tree's compiler
+      and standard package — if there is no engine yet, or if
+      a source file of that checkout or of
+      <filename>packages/scaly/</filename> is newer than it. What that
+      build says goes into
+      <filename role="made">/tmp/mkp-dazzle-build.log</filename>; if
+      it fails, the script says so, shows the log's last lines and
+      goes on with what it has.</para>
+    <para>Then it says in one line what it will do, and there are
+      three cases. With an engine at its place:</para>
+    <screen>mkp: codegen via scalyc/build/dazzle (dazzle)</screen>
+    <para>Without one, but with an <command>openjade</command> on the
+      <envar>PATH</envar>, the script asks that program for its name
+      and version and takes it only if it is the build the committed
+      files were made with
+      (<xref linkend="dev-building-engine-named"/>); another one is
+      refused, with the name and version it gave in the brackets
+      — here those of the program one machine had:</para>
+    <screen>mkp: skipping codegen — openjade on PATH is [openjade 1.3.2], not the porting-source build the committed goldens came from (the generated files stay valid)</screen>
+    <para>And with neither:</para>
+    <screen>mkp: skipping codegen — no DSSSL engine (the committed generated files stay valid)</screen>
+    <para>In the last two cases the script ends with status 0 and has
+      changed nothing; a fresh checkout, which has no compiler to
+      build an engine with, is in one of them. That is why
+      <filename>build.sh</filename> may begin with it.</para>
+    <para><indexterm><primary>generated files</primary><secondary>keep their time when unchanged</secondary></indexterm>The engine writes every file anew whether its content
+      changed or not. The script therefore copies eleven of the
+      generated files aside before the runs and, after them, puts
+      back each copy whose content is what the engine wrote again, so
+      that an unchanged file keeps the time it was last modified at
+      and whatever goes by those times — the script's own
+      question whether the engine is older than its sources among
+      them — sees only what changed. On Windows it also takes
+      the carriage return from the end of every line of every file
+      the runs wrote, because the engine ends a line there as that
+      system does and the repository keeps line feeds alone.</para>
+  </section>
+
+  <section xml:id="dev-building-bootstrap">
+    <title>Compiling the Compiler: <filename>tools/bootstrap.sh</filename></title>
+    <para><indexterm><primary><filename>tools/bootstrap.sh</filename></primary><secondary>what it leaves</secondary></indexterm><indexterm><primary>stage compilers of the bootstrap</primary></indexterm>The compiler of the seed is not the compiler of the
+      sources as soon as one line of
+      <filename>packages/scalyc/</filename> is changed.
+      <filename>tools/bootstrap.sh</filename> compiles the sources:
+      the compiler built from the seed, the root, compiles the
+      package into a first compiler, stage 1, and that one compiles
+      the package again into stage 2. Why there are two, and what
+      their comparison proves, is <xref linkend="dev-seed"/>. For
+      whoever builds, this is what the script leaves:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="3*"/>
+        <thead>
+          <row>
+            <entry>file</entry>
+            <entry>what it is</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">/tmp/scalyc_seed_root</filename></entry>
+            <entry>the compiler of the seed, kept with its key and used again while the compiler's three files of the seed, the script that builds it and the one C++ file are unchanged (<filename>tools/seed-root-key.sh</filename>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">/tmp/scalyc_stage1</filename>, <filename role="made">/tmp/scaly_stage1</filename></entry>
+            <entry>the compiler of the sources and its tool, built by the root</entry>
+          </row>
+          <row>
+            <entry><filename role="made">/tmp/scalyc_stage2</filename>, <filename role="made">/tmp/scaly_stage2</filename></entry>
+            <entry>the same, built by stage 1; what the suites take when they are given no compiler</entry>
+          </row>
+          <row>
+            <entry><filename role="made">/tmp/libscaly.a</filename></entry>
+            <entry>the runtime archive, compiled by stage 1</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>A stage is made in two steps: the package
+      <filename>packages/scalyc/0.2.1/scalyc.scaly</filename> is
+      compiled into one object and put into an archive with the
+      object of the C++ file, and then each of the two roots,
+      <filename>packages/scalyc/0.2.1/main.scaly</filename> and
+      <filename>packages/scalyc/0.2.1/scaly_main.scaly</filename>, is
+      compiled and linked against that archive and
+      <literal>libLLVM</literal>. No stage is optimised; a stage
+      compiler is slower than
+      <filename role="made">scalyc/build/scalyc</filename> and needs
+      more stack (<xref linkend="dev-building-stack"/>).</para>
+    <para><command>tools/bootstrap.sh --stage1</command> ends when
+      stage 1 and its runtime archive are there. It removes stage 2,
+      so that no suite takes a compiler that is older than the
+      sources (<xref linkend="dev-building-no-old-product"/>); a
+      suite is then given
+      <filename role="made">/tmp/scalyc_stage1</filename> by
+      name.</para>
+  </section>
+
+  <section xml:id="dev-building-archive">
+    <title>The Runtime Archive</title>
+    <para><indexterm significance="preferred"><primary>runtime archive</primary></indexterm><indexterm><primary><filename role="made">libscaly.a</filename></primary><see>runtime archive</see></indexterm>When <command>scalyc</command> links a program, it puts
+      one archive on the line that holds the standard package and the
+      runtime: <filename role="made">libscaly.a</filename>. It
+      holds</para>
+    <itemizedlist>
+      <listitem><para>the standard package as one object, compiled
+        from <filename>packages/scaly/0.2.1/scaly.scaly</filename>
+        with <option>--no-prelude</option> and
+        <option>--no-tests</option>
+        (<xref linkend="dev-building-archive-flags"/>);</para></listitem>
+      <listitem><para>the native objects of the runtime: the switch
+        between fibers, evented input and output, civil time, the
+        catch point of a failure, on macOS the host of the
+        graphics card, and on Windows the functions of POSIX that
+        system lacks
+        (<xref linkend="dev-building-native"/>).</para></listitem>
+    </itemizedlist>
+    <para><indexterm><primary><methodname>cli.runtime_archive_path</methodname></primary></indexterm><indexterm><primary><envar>SCALY_HOME</envar></primary><secondary>and the runtime archive</secondary></indexterm>Where the compiler looks for it is decided by
+      <methodname>cli.runtime_archive_path</methodname>: with
+      <envar>SCALY_HOME</envar> set, at
+      <filename role="made">$SCALY_HOME/lib/libscaly.a</filename>;
+      without, at <filename role="made">/tmp/libscaly.a</filename>.
+      For a target of Windows the file is
+      <filename role="made">libscaly.lib</filename>, and without
+      <envar>SCALY_HOME</envar> it lies in the directory
+      <envar>TMP</envar> names, else <envar>TEMP</envar>. The compiler does not make the
+      archive; scripts do, and these four are the ones of a
+      build:</para>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec colwidth="3*"/>
+        <colspec colwidth="3*"/>
+        <colspec colwidth="3*"/>
+        <thead>
+          <row>
+            <entry>script</entry>
+            <entry>the archive</entry>
+            <entry>the standard package in it</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename>tools/build-from-seed.sh</filename></entry>
+            <entry><filename role="made">/tmp/libscaly.a</filename></entry>
+            <entry>optimised, where <command>opt</command> was found</entry>
+          </row>
+          <row>
+            <entry><filename>tools/bootstrap.sh</filename></entry>
+            <entry><filename role="made">/tmp/libscaly.a</filename></entry>
+            <entry>not optimised</entry>
+          </row>
+          <row>
+            <entry><filename>tools/install.sh</filename></entry>
+            <entry><filename role="made">lib/libscaly.a</filename> in the checkout</entry>
+            <entry>not optimised</entry>
+          </row>
+          <row>
+            <entry><filename>tools/win-archive.sh</filename></entry>
+            <entry><filename role="made">libscaly.lib</filename> in <envar>TMP</envar></entry>
+            <entry>optimised</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para><filename>tools/cycle.sh</filename>
+      (<xref linkend="dev-seed"/>) makes one more at the place and in
+      the way of the bootstrap, and the installer
+      <filename>docs/website/install.sh</filename>, where it builds
+      from the seed, an optimised one in the installation's
+      <filename role="made">lib</filename>.</para>
+    <para>The optimised one is made in four commands, because the
+      compiler's own <option>-O2</option> cannot be used for a library
+      (<xref linkend="dev-building-library-not-o2"/>):</para>
+    <programlisting language="sh">scalyc/build/scalyc -S --no-prelude --no-tests -o libscaly.ll packages/scaly/0.2.1/scaly.scaly
+sed 's/^define linkonce_odr /define weak_odr /' libscaly.ll > libscaly_weak.ll
+opt -O2 libscaly_weak.ll -o libscaly_opt.bc
+llc -relocation-model=pic -O2 -filetype=obj libscaly_opt.bc -o /tmp/libscaly.o</programlisting>
+    <para>and then the native objects and the archive:</para>
+    <programlisting language="sh">tools/fcontext.sh /tmp/fcontext.o
+tools/eio.sh /tmp/eio.o
+tools/ctime.sh /tmp/ctime.o
+tools/panic.sh /tmp/panic.o
+GPU_O=$(tools/gpu.sh /tmp/gpu.o)
+rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /tmp/eio.o /tmp/ctime.o /tmp/panic.o $GPU_O</programlisting>
+    <para>How the archive was compiled matters to every program
+      linked with it: a function of the standard package that is not
+      generic is compiled once, into the archive, and the
+      optimisation level a program is compiled with does not reach
+      it.</para>
+    <para>The tool does not link the archive.
+      <command>scaly build</command> compiles each package a program
+      uses into an object of its cache, the native files of the
+      package with it, and links those
+      (<xref linkend="dev-cli"/>). The archive is what a program
+      compiled by <command>scalyc</command> itself is linked with:
+      the stages of the bootstrap, and the programs of the suites
+      that take a compiler.</para>
+  </section>
+
+  <section xml:id="dev-building-native">
+    <title>The Native Objects</title>
+    <para><indexterm><primary>native objects</primary><secondary>the scripts that make them</secondary></indexterm>What the runtime has in C or assembly for the system a
+      build runs on is compiled by one script a file. Each takes the
+      object to write as its argument and has a default under
+      <filename role="made">/tmp</filename>; each compiles with
+      <command>clang</command> or what <envar>CLANG</envar>
+      names. (The files beside them whose names end in
+      <literal>_wasm</literal> are for a program in a browser and
+      are no matter of these scripts:
+      <xref linkend="dev-web"/>.)</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>script</entry>
+            <entry>what it compiles</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename>tools/fcontext.sh</filename></entry>
+            <entry>the switch from one fiber's stack to another's, in assembly: one file for each calling convention under <filename>packages/scaly/0.2.1/scaly/fiber/</filename>, chosen by the machine (<filename role="made">fcontext_arm64.S</filename>, <filename role="made">fcontext_x86_64.S</filename>) and on Windows by the target of the installed <command>clang</command> (<filename role="made">fcontext_arm64_windows.S</filename>, <filename role="made">fcontext_x86_64_windows.S</filename>)</entry>
+          </row>
+          <row>
+            <entry><filename>tools/eio.sh</filename></entry>
+            <entry>evented input and output: <filename>packages/scaly/0.2.1/scaly/fiber/eio.c</filename>, in which the preprocessor chooses between the system's two ways on macOS and on Linux; on Windows another file, <filename>packages/scaly/0.2.1/scaly/fiber/eio_windows.c</filename></entry>
+          </row>
+          <row>
+            <entry><filename>tools/ctime.sh</filename></entry>
+            <entry>civil time: <filename>packages/scaly/0.2.1/scaly/time/ctime.c</filename></entry>
+          </row>
+          <row>
+            <entry><filename>tools/panic.sh</filename></entry>
+            <entry>the catch point of a failure at run time: <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename></entry>
+          </row>
+          <row>
+            <entry><filename>tools/gpu.sh</filename></entry>
+            <entry>the host of the graphics card, on macOS only: <filename>packages/scaly/0.2.1/scaly/gpu/gpu_darwin.c</filename>. The script prints the path of the object it wrote; on another system it writes nothing and prints nothing, so that a caller archives what it printed</entry>
+          </row>
+          <row>
+            <entry><filename>tools/posixcompat.sh</filename></entry>
+            <entry>on Windows only, and refused elsewhere: <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>, the functions of POSIX the runtime calls and the C library of that system lacks or has differently</entry>
+          </row>
+          <row>
+            <entry><filename>tools/wasmeh.sh</filename></entry>
+            <entry>the one C++ file of the compiler (<xref linkend="dev-building-needs"/>), with <command>clang++</command> or what <envar>CLANGXX</envar> names. It ends with a message where LLVM's C++ headers are not found. Its object is no part of the runtime archive: a program does not need it, the three programs that hold the compiler do</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Why each of these is not written in Scaly is
+      <xref linkend="dev-runtime"/>.</para>
+    <para><indexterm><primary><envar>SCALY_ARCH</envar></primary></indexterm>On a Mac the scripts take <envar>SCALY_ARCH</envar>: with
+      <literal>SCALY_ARCH=x86_64</literal> a machine with Apple's
+      processor writes the objects for Intel's, which
+      <filename>tests/target/rosetta.sh</filename> uses to link and
+      run a program for that target. It is
+      <command>clang</command>'s option <option>-arch</option> and
+      nothing more; on another system the scripts refuse the variable
+      and end, because there it would do nothing and the archive
+      would be the machine's own under another name.</para>
+    <para><indexterm><primary><filename>tools/native-objects.sh</filename></primary></indexterm><indexterm><primary>native objects</primary><secondary>ready-made, in what is handed out</secondary></indexterm>A second script makes native objects for another purpose.
+      What a release for Windows hands out has, for its
+      architecture, the object of every native file of the standard
+      package ready-made, so that <command>scaly build</command>
+      needs no C compiler for them there
+      (<filename>tools/make-bindist-windows.sh</filename> calls the
+      script; <xref linkend="dev-release"/>).
+      <command>tools/native-objects.sh
+      <replaceable>compiler</replaceable>
+      <replaceable>home</replaceable></command> makes them: it builds
+      one small program with the tool beside that compiler into a
+      fresh cache, with <envar>SCALY_HOME</envar> set to the
+      directory to fill, and copies every native object the cache
+      then holds to
+      <filename role="made"><replaceable>home</replaceable>/packages/<replaceable>package</replaceable>/<replaceable>version</replaceable>/_native/<replaceable>system</replaceable>-<replaceable>architecture</replaceable>/</filename>.
+      Which files a target takes is thereby decided in one place, the
+      tool's <methodname>tool.select_native</methodname>; and
+      <methodname>tool.native_objects</methodname> links an object it
+      finds in that directory as it is instead of compiling the
+      source (<xref linkend="dev-building-no-objects-in-tree"/>).</para>
+  </section>
+
+  <section xml:id="dev-building-install">
+    <title>A Checkout on the <envar>PATH</envar>: <filename>tools/install.sh</filename></title>
+    <para><indexterm><primary><filename>tools/install.sh</filename></primary></indexterm><indexterm><primary><filename>tools/uninstall.sh</filename></primary></indexterm><indexterm><primary><envar>BINDIR</envar></primary></indexterm>A compiler of the tree finds the packages in the directory
+      it is started in
+      (<xref linkend="dev-building-from-root"/>).
+      <filename>tools/install.sh</filename> makes the programs of a
+      checkout usable from anywhere without copying them: it writes
+      a small script named <command>scalyc</command> and, where the
+      two programs are built, one each named
+      <command>scaly</command> and <command>scalyls</command> into
+      <filename role="made">/usr/local/bin</filename>, or into the
+      directory <envar>BINDIR</envar> names. Each sets
+      <envar>SCALY_HOME</envar> to the checkout, unless the variable
+      is set already, and starts the program of that name in
+      <filename role="made">scalyc/build/</filename>. So a later
+      build is what runs, without a second installation.</para>
+    <para>Before that the script builds from the seed if
+      <filename role="made">scalyc/build/scalyc</filename> is not
+      there, and makes a runtime archive in the checkout,
+      <filename role="made">lib/libscaly.a</filename>, where a
+      compiler that has <envar>SCALY_HOME</envar> looks for it. The
+      script for <command>scalyc</command> makes that archive again
+      when it is missing. Where the directory cannot be written, the
+      files are moved there with <command>sudo</command>.</para>
+    <para><filename>tools/uninstall.sh</filename> takes the three
+      scripts away — only those that say in their text that
+      <filename>tools/install.sh</filename> wrote them, unless
+      <literal>FORCE=1</literal> is given — and the runtime
+      archives, the checkout's and the one under
+      <filename role="made">/tmp</filename>. The build in
+      <filename role="made">scalyc/build/</filename> stays.</para>
+    <para>This is not the installer a user runs. That one is
+      <filename>docs/website/install.sh</filename>, which lays
+      ready-made programs under the user's home directory; the book
+      <xref linkend="book-install"/> is about it, and
+      <xref linkend="dev-release"/> about how it is made.</para>
+  </section>
+
+  <section xml:id="dev-building-interfaces">
+    <title>The Interfaces of the Packages</title>
+    <para><indexterm><primary><filename>tools/interfaces.sh</filename></primary></indexterm><indexterm><primary>packages</primary><secondary>their interfaces in the cache</secondary></indexterm><indexterm><primary>compiler</primary><secondary>reads a package through its interface</secondary></indexterm>A package that a program uses is read by the compiler
+      through its interface where there is one: the package's
+      modules with every body that is not generic left out, and what
+      a caller must know
+      that the compiler derives from the bodies written down
+      (<xref linkend="dev-modeler"/>). An interface is not in the
+      tree. It lies in the cache — the directory
+      <envar>SCALY_CACHE</envar> names, else
+      <filename role="made">~/.scaly/cache</filename> — under
+      a key made of the compiler that wrote it, of the package's
+      directory and every file in it, and of what the package
+      declares, so that none can be out of date.</para>
+    <para>The tool writes a package's interface when it compiles a
+      package whose interface the cache lacks. The suites compile with <command>scalyc</command>
+      and no tool, and for them
+      <filename>tools/interfaces.sh</filename> writes the interfaces
+      of the packages of the tree: it calls the compiler it is given
+      (by default
+      <filename role="made">scalyc/build/scalyc</filename>) with
+      <option>--emit-interface</option> for the root file of each
+      package, <envar>SCALY_HOME</envar> set to the tree, and says a
+      line for each of the form
+      <computeroutput>interfaces: <replaceable>package</replaceable>: interface: <replaceable>n</replaceable> files -> <replaceable>place</replaceable></computeroutput>.
+      The packages are named in the script, in an order in which
+      each comes after those it declares: the key of an interface
+      holds the interfaces of what its package declares, so one
+      written before those would lie under a key nobody asks for. A
+      package that declares one behind it in the list is refused,
+      and a new package is given its place there. The status is 1
+      if a package failed.
+      <filename>build.sh</filename>, <filename>tools/bar.sh</filename>
+      and <filename>tools/seed.sh</filename> run it.</para>
+    <para>Without the interfaces everything compiles all the same,
+      each package read from its sources. The one place that insists
+      on them is the making of the seed
+      (<envar>SCALY_REQUIRE_INTERFACES</envar> in
+      <filename>tools/seed.sh</filename>,
+      <xref linkend="dev-seed"/>).</para>
+  </section>
+
+  <section xml:id="dev-building-windows">
+    <title>Windows</title>
+    <para><indexterm><primary>Windows</primary><secondary>building on</secondary></indexterm>The same scripts run on Windows in Git Bash. What is
+      installed there is the LLVM project's installer, a Visual Studio
+      or its Build Tools, and a Windows SDK. The scripts are written for an installer that has
+      <command>clang</command>, <command>lld-link</command>,
+      <command>llvm-ar</command> and the library of the C API with
+      its DLL, and has neither <command>llc</command> nor
+      <command>opt</command> nor <command>llvm-link</command>. The
+      scripts under <filename>tools/</filename> whose names begin
+      with <literal>win</literal> make up for the difference:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tools/win-env.sh</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>tools/win-env.sh</filename></primary></indexterm>Read into the scripts that compile or link; on
+            another system it does nothing. It derives what a
+            developer prompt of Visual Studio would have set, each
+            thing only where it is missing: <command>clang</command>
+            on the <envar>PATH</envar>; the triple that is built for,
+            <envar>SCALY_WIN_TRIPLE</envar>, which is what the
+            installed <command>clang</command> targets and not what
+            the machine says it is; the directories of the libraries
+            and headers of the newest toolset and SDK, appended to
+            <envar>LIB</envar> and <envar>INCLUDE</envar>
+            (<xref linkend="dev-building-windows-names"/>); the
+            directory <filename>tools/win/</filename> at the end of
+            the <envar>PATH</envar>; a Python that runs. It sets
+            <envar>SCALY_COFF</envar> to 1 and
+            <envar>SCALY_EXE</envar> to <literal>.exe</literal>,
+            which the other scripts ask.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/win/ar</filename>, <filename>tools/win/llc</filename>, <filename>tools/win/opt</filename></term>
+        <listitem>
+          <para>Three programs the scripts call by name and the
+            installer does not have, each a few lines over one it
+            has: <command>llvm-ar</command>,
+            <command>clang -c</command> and
+            <command>clang -emit-llvm</command>. The last two accept
+            only the arguments the scripts of this tree give them and
+            refuse any other with a message.
+            <filename>tools/llvm-env.sh</filename> points
+            <envar>LLC</envar> and <envar>OPT</envar> at them, unless
+            they are set, and has no stand-in for
+            <command>llvm-link</command>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/win-lto.sh</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>tools/win-lto.sh</filename></primary></indexterm>Builds a program from files of IR, and is what
+            <filename>tools/build-from-seed.sh</filename> calls there
+            for each of the three programs. Each file is compiled by
+            <command>clang -flto=full</command> into an object of
+            bitcode, and the linker joins, optimises and generates
+            the code
+            (<xref linkend="dev-building-windows-lto"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/win-link.sh</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>tools/win-link.sh</filename></primary></indexterm><indexterm><primary>stack</primary><secondary>of a program linked on Windows</secondary></indexterm>The one place a program is linked by a script there.
+            Always on its line: the socket library of the system,
+            the resource that makes UTF-8 the program's code page
+            (<filename>packages/scaly/0.2.1/scaly/win32/utf8.res</filename>),
+            the option that makes two links of the same input the
+            same bytes, and a stack of 64 MB for the program
+            (<xref linkend="dev-building-stack"/>). With
+            <option>--runtime</option> it adds the runtime archive;
+            with <option>--llvm</option> the library of the C API,
+            and copies its DLL beside the program, so that the DLL
+            that answers is the one that was linked against and not
+            one found on the <envar>PATH</envar>; with
+            <option>--lto</option> its inputs are bitcode. A program
+            linked with <option>--llvm</option> and
+            <option>--runtime</option> exports the functions of the
+            runtime it carries, through a file of definitions the
+            script writes, because a program that is run inside it
+            finds the runtime only there.</para>
+          <para><indexterm><primary><envar>SCALY_STATIC_LLVM_DIR</envar></primary></indexterm>With <envar>SCALY_STATIC_LLVM_DIR</envar> naming an
+            unpacked release of LLVM with its static libraries, a
+            link with <option>--llvm</option> takes those and copies
+            no DLL. <filename>tests/win32/static-llvm.sh</filename>
+            tries that out step by step.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/win-archive.sh</filename></term>
+        <listitem>
+          <para>Makes the runtime archive
+            <filename role="made">libscaly.lib</filename>
+            (<xref linkend="dev-building-archive"/>): the standard
+            package optimised, the four C files and the assembly for
+            the triple. The C files are compiled with
+            <option>-Wall</option>, <option>-Wextra</option> and
+            <option>-Werror</option>: a warning is an error.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/win-undef.sh</filename></term>
+        <listitem>
+          <para>No part of a build: an instrument that says, for a
+            triple of Windows, which symbols a link of the runtime
+            must find and whether something in the tree provides
+            each.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>In <filename>tools/bootstrap.sh</filename> two things differ
+      beyond that: the root is built anew at every run, and the stage
+      compilers are not linked by the compiler
+      itself, as elsewhere, but compiled with <option>-c</option> and
+      linked through <filename>tools/win-link.sh</filename>, which
+      gives them the stack a compiler needs.</para>
+  </section>
+
+  <section xml:id="dev-building-must">
+    <title>What Must Hold</title>
+
+    <section xml:id="dev-building-llvm-major">
+      <title>LLVM Is Version 21, Not 21 or Newer</title>
+      <para><indexterm><primary>LLVM</primary><secondary>the version is exact</secondary></indexterm>The tools, the library and the headers are of the major
+        version <filename>tools/llvm-env.sh</filename> names in
+        <envar>LLVM_MAJOR</envar>, and of no other.</para>
+      <para>The library is the binding part. The compiler calls its
+        C API by the functions' names, which are declared in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/LLVM.scaly</filename>
+        and, with that, in the seed; a function that another major
+        version names differently or no longer has does not link.
+        The library also prints the IR, so its version decides what
+        the seed looks like, byte for byte. The tools only read that
+        text, but a tool of another major version may not read what
+        this library wrote. Whoever moves the tree to another version
+        moves all three at once, mends what no longer links, and
+        makes the seed anew (<xref linkend="dev-seed"/>).</para>
+      <para>What goes wrong otherwise shows at the first step: the
+        script finds no LLVM of that version and says so, or
+        <command>llc</command> stops at the first line of the seed it
+        cannot read, or the link ends with a symbol nobody
+        defines.</para>
+    </section>
+
+    <section xml:id="dev-building-library-not-o2">
+      <title>A Library Is Not Compiled with <option>-c -O2</option></title>
+      <para><indexterm><primary>runtime archive</primary><secondary>how it is optimised</secondary></indexterm><indexterm><primary><option>-O2</option> on a library</primary></indexterm>A package compiled into an object by
+        <command>scalyc</command> with its own <option>-O2</option>
+        comes out empty. An optimised library is made from its IR
+        instead: written with <option>-S</option>, every
+        <literal>define linkonce_odr</literal> changed to
+        <literal>define weak_odr</literal>, then
+        <command>opt</command> and <command>llc</command>
+        (<xref linkend="dev-building-archive"/>).</para>
+      <para>The reason is how the compiler emits a function. A
+        program's <function>main</function> is emitted so that it
+        must stay; a function written in a package is emitted
+        <literal>linkonce_odr</literal>, which lets the optimiser
+        drop it when nothing in the module refers to it. A library
+        has no <function>main</function>, and so nothing in it is
+        referred to from a function that must stay. Compiled once
+        without and once with <option>-O2</option>, the standard
+        package gives an object with all its functions and one a
+        hundredth its size with next to none of them. The compiler
+        ends with status 0 both times; nothing says that the second
+        object is empty until a program is linked against
+        it.</para>
+      <para>The same holds on Windows for the seed's files, where it
+        costs the compiler its own entry
+        (<xref linkend="dev-building-windows-lto"/>).</para>
+    </section>
+
+    <section xml:id="dev-building-archive-flags">
+      <title>The Runtime Archive Is Compiled with <option>--no-prelude</option> and <option>--no-tests</option></title>
+      <para><indexterm><primary>runtime archive</primary><secondary>the two options it is compiled with</secondary></indexterm><indexterm><primary><option>--no-prelude</option></primary></indexterm><indexterm><primary><option>--no-tests</option></primary></indexterm>Every script that compiles
+        <filename>packages/scaly/0.2.1/scaly.scaly</filename> for the
+        archive gives both options. Without
+        <option>--no-prelude</option> the archive would define what
+        the prelude brings into every program,
+        <function>print</function> and <function>println</function>
+        among it, a second time beside the program's own. Without
+        <option>--no-tests</option> the functions that run the
+        package's tests would be in it; they refer to generic
+        functions that are made for no types in a library, and the
+        one object of the archive would then have symbols nobody
+        defines, in every link.</para>
+    </section>
+
+    <section xml:id="dev-building-archive-own">
+      <title>The Runtime Archive Is Made by the Compiler That Links with It</title>
+      <para><indexterm><primary>runtime archive</primary><secondary>belongs to one compiler</secondary></indexterm>There is one place for the archive,
+        <filename role="made">/tmp/libscaly.a</filename>, and whichever
+        build ran last left its own there. A compiler that links against the
+        archive of an older or a newer compiler links a runtime that
+        does not fit what it emits; where both define the same
+        generic function, the linker keeps one of the two copies,
+        which may be the archive's, and a fault that is mended in the
+        sources is then back in the program without a message.</para>
+      <para>That is why <filename>tools/bootstrap.sh</filename> makes
+        the archive anew with stage 1 before stage 1 links
+        stage 2, and why a root that is taken from an earlier run
+        gets an archive of its own before it links stage 1. Whoever
+        calls a compiler by hand after another build has run makes
+        the archive with that compiler first.</para>
+    </section>
+
+    <section xml:id="dev-building-one-at-a-time">
+      <title>One Build at a Time: the Scripts Share Fixed Paths</title>
+      <para><indexterm><primary>building</primary><secondary>one at a time</secondary></indexterm>The scripts write to names that are the same for every
+        run: the runtime archive and the objects beside it, the
+        objects and archives of the stages
+        (<filename role="made">/tmp/sc0.o</filename>,
+        <filename role="made">/tmp/sc1.o</filename>,
+        <filename role="made">/tmp/libscalyc0.a</filename>,
+        <filename role="made">/tmp/libscalyc1.a</filename>), the
+        stage compilers and the root. Two bootstraps at the same
+        time, from two checkouts or from one, write into each other's
+        files, and what comes out may be a compiler made of both. So one
+        build runs at a time on a machine, and a second checkout
+        waits. The object a single compilation writes on its way to
+        a program is another matter: its name has the number of the
+        compiler's process in it.</para>
+    </section>
+
+    <section xml:id="dev-building-no-old-product">
+      <title>A Build That Fails Leaves No Older Product Behind</title>
+      <para><indexterm><primary><filename>tools/bootstrap.sh</filename></primary><secondary>removes what it is about to build</secondary></indexterm>Before <filename>tools/bootstrap.sh</filename> builds a
+        stage it removes what it is about to build — for
+        stage 1 the object of the package and the two programs, for
+        stage 2 the two programs — and afterwards it asks
+        whether they are there. The suites
+        take <filename role="made">/tmp/scalyc_stage2</filename>
+        when they are given no compiler, and the status of the
+        commands that build a stage is lost in the pipe that filters
+        the linker's warnings: without the removal, sources that do
+        not compile would leave the last run's compiler where the
+        suites look, and every suite would pass on a compiler that
+        knows nothing of the change. A new step in a build script
+        that writes a product keeps to this: remove first, check
+        after.</para>
+    </section>
+
+    <section xml:id="dev-building-weak-before-link">
+      <title>What a Program Run inside the Compiler Needs Stays in the Compiler</title>
+      <para><indexterm><primary>whole-program optimisation of the seed</primary><secondary>keeps the runtime</secondary></indexterm>A program that <command>scalyc --run</command>,
+        <command>scaly run</command> or the REPL runs inside the
+        process is not linked: where it calls the runtime or the
+        standard package, the call is resolved to the function of
+        that name in the running compiler itself. So the compiler
+        must still have every function of the standard package as a
+        function of its own, under its name, after it was optimised
+        as a whole — also those the compiler itself never
+        calls.</para>
+      <para><filename>tools/build-from-seed.sh</filename> sees to it
+        with two changes to the text of the IR, and both are needed.
+        Before <command>llvm-link</command>, in each file by itself,
+        <literal>define linkonce_odr</literal> becomes
+        <literal>define weak_odr</literal>: a function that may be
+        dropped becomes one that must stay. It has to happen before
+        the files are joined, because joining already drops what
+        nothing refers to. After <command>opt</command>, the
+        attribute <literal>unnamed_addr</literal> is taken from every
+        definition, because with it the linker of macOS makes the
+        symbol local and it is not found by its name any more. The
+        language server gets neither change.</para>
+      <para>Left out, the build is green and the compiler compiles;
+        only a run inside it fails, at the first function that is
+        missing. <filename>tests/jit/run.sh</filename> runs programs
+        that allocate memory through
+        <command>scalyc --jit</command>, and holds it when it is
+        given <filename role="made">scalyc/build/scalyc</filename>:
+        the compiler it takes by itself is stage 2, which is linked
+        from objects and, as the suite says of it, keeps those
+        functions without either change. <filename>tools/bar.sh</filename> does not run that
+        suite; whoever changes this part of
+        <filename>tools/build-from-seed.sh</filename> runs it by
+        hand.</para>
+    </section>
+
+    <section xml:id="dev-building-lm-last">
+      <title>The Mathematics Library Stands Last on a Link</title>
+      <para><indexterm><primary><option>-lm</option></primary></indexterm>Every link that takes in the standard package ends with
+        <option>-lm</option>, behind the objects and archives. The
+        standard package calls functions of C's mathematics library;
+        on Linux those are in a library of their own, and a linker
+        that reads its line from left to right takes from a library
+        only what is still undefined when it comes to it. Because the
+        standard package is one object in the archive, every program
+        that needs anything of it needs all of it. With
+        <option>-lm</option> left out the link fails on Linux with
+        those functions undefined, and before the objects it stands
+        where such a linker may take nothing from it; on macOS,
+        where the functions are in the system's library, nothing is
+        seen. The compiler's own link ends with
+        <option>-lm</option> as well, behind every
+        <option>-l</option> it was given.</para>
+    </section>
+
+    <section xml:id="dev-building-from-root">
+      <title>A Compiler of the Tree Runs at the Root of the Tree, and <envar>SCALY_HOME</envar> Is Not Exported</title>
+      <para><indexterm><primary><envar>SCALY_HOME</envar></primary><secondary>in the build scripts</secondary></indexterm>The compiler looks for
+        <filename role="made">packages/</filename> under the
+        directory <envar>SCALY_HOME</envar> names, and without the
+        variable in the directory it was started in. An installed
+        compiler sets the variable itself from where it lies
+        (<methodname>cli.adopt_home</methodname>); one in
+        <filename role="made">scalyc/build/</filename> or
+        <filename role="made">/tmp</filename> has no installation
+        around it and does not. The scripts under
+        <filename>tools/</filename> therefore change to the root of
+        the tree first and name every path from there;
+        <filename>build.sh</filename> and <filename>mkp</filename>
+        do not, and are started at the root.</para>
+      <para>The variable decides a second thing: with it, the runtime
+        archive is expected under
+        <filename role="made">$SCALY_HOME/lib</filename>
+        (<xref linkend="dev-building-archive"/>), where neither the
+        build from the seed nor the bootstrap puts it. So a script that needs the variable for one program
+        sets it for that call alone —
+        <filename>tools/interfaces.sh</filename> does so for the
+        compiler, <filename>mkp</filename> for the engine — and
+        never exports it: every compiler started afterwards would
+        look for an archive that is not there, or find the one
+        <filename>tools/install.sh</filename> left in the checkout
+        some time ago
+        (<xref linkend="dev-building-archive-own"/>).</para>
+    </section>
+
+    <section xml:id="dev-building-engine-named">
+      <title>Only the Engine the Committed Files Came from Generates</title>
+      <para><indexterm><primary>DSSSL engine</primary><secondary>which one may generate</secondary></indexterm><indexterm><primary><envar>MKP_OPENJADE_VERSION</envar></primary></indexterm><filename>mkp</filename> writes committed sources, the
+        parser among them. It generates with the dazzle at its place, or with an
+        <command>openjade</command> that, asked with
+        <option>-v</option>, gives the name
+        <literal>dazzle</literal> or the version
+        <literal>1.3.3-pre1</literal>, the build dazzle was ported
+        from; any other
+        <command>openjade</command>, a distribution's for one, is
+        refused by its name and version and the script generates
+        nothing. <envar>MKP_OPENJADE_VERSION</envar> admits one
+        further version on purpose.</para>
+      <para>An engine that is merely similar would write the same
+        files a little differently, and the difference would show
+        up later as a change to sources nobody touched. To generate
+        nothing is the safe side, because what is committed stays
+        valid. <filename>tests/dazzle/codegen/run.sh</filename> holds
+        the other half, that the engine reproduces every committed
+        file byte for byte
+        (<xref linkend="dev-overview-generated-edit"/>).</para>
+    </section>
+
+    <section xml:id="dev-building-no-objects-in-tree">
+      <title>No Ready-Made Native Object Lies in the Source Tree</title>
+      <para><indexterm><primary>native objects</primary><secondary>never in a checkout</secondary></indexterm>The directories
+        <filename role="made">_native/</filename> exist only in what
+        is handed out. The tool links an object it finds there in
+        place of compiling the source file of that name, and asks no
+        further; in a checkout, a changed C file would then be
+        ignored for as long as the object lies there, without a
+        message. <filename>tools/native-objects.sh</filename>
+        refuses a directory that is a checkout of git. The suite
+        <filename>tests/tool/run.sh</filename> holds the other side
+        on Windows: with the objects laid into a copy of the standard
+        package, a program builds with no C compiler on the
+        <envar>PATH</envar>, and the cache then holds no native
+        object that was compiled.</para>
+    </section>
+
+    <section xml:id="dev-building-stack">
+      <title>The Compiler Is Compiled with a Stack of 64 MB</title>
+      <para><indexterm><primary>stack</primary><secondary>what a large compilation needs</secondary></indexterm><indexterm><primary><envar>SCALYC_STACK_BUDGET</envar></primary></indexterm>The planner calls itself once for every level a
+        construct is nested in, and a long chain of
+        <literal>else if</literal> is a level for each of its arms.
+        A large package needs more stack for that than a shell gives
+        a program by default, and the stage compilers, which are not
+        optimised, need several times what an optimised compiler
+        needs. <filename>tools/bootstrap.sh</filename> therefore says
+        <command>ulimit -s 65520</command> in every shell in which it
+        starts the root or a stage compiler on the compiler's package
+        or on the standard package,
+        <filename>tools/interfaces.sh</filename> says it for every
+        package, and whoever calls a stage compiler by hand does the
+        same.</para>
+      <para>The compiler does not run into the end of its stack
+        blindly. The planner asks at every level how much it has
+        used, and past four fifths of the limit it ends the
+        compilation with status 17 and says what to do. The variable
+        <envar>SCALYC_STACK_BUDGET</envar> sets that threshold in
+        bytes; with the one that a file of the suite
+        <filename>tests/regress/</filename> asks for, which exists
+        to hold this, the compiler says:</para>
+      <programlisting language="sh">SCALYC_STACK_BUDGET=262144 scalyc -c -o deep.o tests/regress/xfail_nesting_too_deep.scaly</programlisting>
+      <screen>scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte offset 1248
+  The planner recurses once per NESTING level of a construct. Planning this
+  one used 264 KB of stack, past the guard's budget of 256 KB.
+  What to do, in this order:
+    1. Give this run more stack:   ulimit -s 65520
+    2. Or reduce the nesting in that function. An else-if chain nests ONE level
+       per arm (about 15 KB of stack each, ~180 KB under the unoptimized
+       bootstrap compilers) - split it up or dispatch through a table.
+    3. If you are using /tmp/scalyc_stage1 or /tmp/scalyc_stage2 from
+       tools/bootstrap.sh: those are UNOPTIMIZED and need roughly 12x more
+       stack per level than scalyc/build/scalyc. Try the same command with
+       scalyc/build/scalyc before changing any source.
+  (SCALYC_STACK_BUDGET=&lt;bytes&gt; overrides the guard's budget.)</screen>
+      <para>The offset and the two numbers of kilobytes are those of
+        one compiler on one machine: how much stack a level takes
+        depends on how the compiler that plans was built.</para>
+      <para>On Windows there is no <command>ulimit</command>: the
+        size of a program's stack is written into the program when it
+        is linked. <filename>tools/win-link.sh</filename> gives every
+        program it links 64 MB, where the compiler's own link gives
+        a program 8 MB, and that is why the stage compilers
+        are linked through it there.</para>
+    </section>
+
+    <section xml:id="dev-building-windows-lto">
+      <title>On Windows the Seed Is Linked as One Module, Optimised at the Link</title>
+      <para><indexterm><primary>Windows</primary><secondary>the seed is built through the linker</secondary></indexterm>The files of the seed are not compiled into objects one
+        by one and linked for Windows. The reason the scripts give:
+        one text of the seed serves
+        every target, so its functions carry nothing that tells a
+        linker of that system how to merge a function two objects
+        both have, and such a link ends with symbols defined twice.
+        <filename>tools/win-lto.sh</filename> therefore hands the
+        linker bitcode, and the linker sees one module.</para>
+      <para>Two things in that script are there on purpose, each with
+        its reason written over it. The
+        files are compiled into bitcode with no optimisation, and
+        <option>-O2</option> is said on the link: an optimiser that
+        sees one file drops what only another file refers to, and
+        the compiler's entry is such a function
+        (<xref linkend="dev-building-library-not-o2"/>). And before
+        a file is compiled, every declaration of a function whose
+        name occurs nowhere else in the file is taken out: in an
+        object such a declaration is nothing, in a module of bitcode
+        it is a symbol the linker wants defined.</para>
+    </section>
+
+    <section xml:id="dev-building-windows-names">
+      <title>A Script Appends to <envar>LIB</envar> and <envar>INCLUDE</envar>, and Gives a Native Program No Argument That Begins with a Slash</title>
+      <para><indexterm><primary>Windows</primary><secondary>names and arguments a script must not use</secondary></indexterm><indexterm><primary>Git Bash</primary></indexterm>Two rules for whoever writes a script that runs in Git
+        Bash.</para>
+      <para>The variables <envar>LIB</envar>,
+        <envar>INCLUDE</envar>, <envar>PATH</envar> and
+        <envar>TMP</envar> are the system's and the toolchain's
+        there, and exported. A script that assigns to
+        <envar>LIB</envar> takes the linker's directories away, and
+        the first thing missing is a library of the system.
+        <filename>tools/win-env.sh</filename> only appends, and only
+        where no directory of the SDK is in the two variables yet;
+        testing for an empty variable is not enough, because another
+        product's installation may have left a directory of its own
+        there. A script that uses <envar>TMP</envar> for a scratch
+        directory of its own hands that directory to every compiler
+        it starts, which then looks there for the runtime archive;
+        <filename>tests/platform.sh</filename>, which the runners
+        of the suites read, takes the export from the variable for
+        that reason.</para>
+      <para>Git Bash rewrites an argument that begins with a slash
+        into a path of Windows before a native program sees it. An
+        option of the linker is therefore written with a hyphen
+        (<option>-stack:</option>, not the form with the slash),
+        as <filename>tools/win-link.sh</filename> does
+        throughout.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-building-tests">
+    <title>What Holds the Build</title>
+    <para>A build has no suite of its own; it is held by what is done
+      with its products. The run of all suites,
+      <filename>tools/bar.sh</filename>, begins with four of the
+      scripts in a row — <filename>mkp</filename>,
+      <filename>tools/bootstrap.sh</filename>,
+      <filename>tools/seed.sh</filename>,
+      <filename>tools/build-from-seed.sh</filename> — before
+      any suite runs
+      (<xref linkend="dev-testing"/>, <xref linkend="dev-seed"/>): a
+      script of this chapter that is broken stops it there. Beyond
+      that:</para>
+    <itemizedlist>
+      <listitem><para><filename>tests/dazzle/codegen/run.sh</filename>
+        holds that <filename>mkp</filename>'s engine writes the
+        committed files;</para></listitem>
+      <listitem><para><filename>tests/jit/run.sh</filename>, given
+        the compiler built from the seed, holds that it still carries
+        the runtime for a program run inside it; that suite is run by
+        hand
+        (<xref linkend="dev-building-weak-before-link"/>);</para></listitem>
+      <listitem><para><filename>tests/target/rosetta.sh</filename>
+        builds the native objects with <envar>SCALY_ARCH</envar> and
+        links and runs a program for the other architecture of a
+        Mac, and says that it skips where that cannot
+        run;</para></listitem>
+      <listitem><para><filename>tests/tool/run.sh</filename> holds
+        the ready-made native objects, on Windows;</para></listitem>
+      <listitem><para><filename>tests/install/run.sh</filename>
+        holds the installer a user runs and, among much else, that an
+        installed <command>scalyc</command> links a program against
+        the installed runtime archive
+        (<xref linkend="dev-release"/>).</para></listitem>
+    </itemizedlist>
+    <para>Of these five, <filename>tools/bar.sh</filename> runs
+      <filename>tests/dazzle/codegen/run.sh</filename>, where a
+      checkout of dazzle is found, and
+      <filename>tests/tool/run.sh</filename>; the other three are no
+      steps of it.</para>
+  </section>
+</chapter>

@@ -1,0 +1,16 @@
+function down(n: int) returns int
+    1 + down(n + 1)
+
+procedure worker()
+{
+    try let d down(0)
+    else
+        print "caught"
+    print "not reached"
+}
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+Scheduler.spawn(&worker)
+Scheduler.run()
+print "not reached either"

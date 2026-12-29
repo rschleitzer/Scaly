@@ -1,0 +1,21 @@
+define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(77)
+    if n > 9
+        throw Problem.TooLong(n)
+    n
+}
+
+procedure look(n: int)
+{
+    try let v check(n)
+        when e: TooLong
+            print "the TooLong arm ran with `e`"
+    print "behind the try"
+}
+
+look(0)
+look(12)

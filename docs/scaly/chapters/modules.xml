@@ -17,8 +17,8 @@
           package.</para>
       </listitem>
       <listitem>
-        <para><code>use</code> makes types defined in another module visible
-          in the current file.</para>
+        <para><code>use</code> imports a type defined in another module:
+          the current file can then construct it by its name.</para>
       </listitem>
     </itemizedlist>
   </section>
@@ -96,13 +96,11 @@ if b.area() = 12
       solver, the versions follow from the declarations alone, and adding a
       dependency can raise a version but never lower one. A package's root
       file declares the packages it uses itself, so a program names only the
-      packages it calls directly; circular package dependencies are
-      forbidden.</para>
+      packages it calls directly.</para>
     <para>The standard library package <code>scaly</code> <indexterm significance="preferred"><primary>prelude</primary></indexterm><indexterm><primary><option>--no-prelude</option></primary></indexterm>is the implicit
       <emphasis>prelude</emphasis>: every program depends on it automatically,
       and its types are visible everywhere without any <code>use</code>
-      statement. Pass <option>--no-prelude</option> to compile without it, for
-      bare-metal or embedded targets. See <xref linkend="stdlib"/> for
+      statement. Pass <option>--no-prelude</option> to compile without it. See <xref linkend="stdlib"/> for
       what the standard library provides.</para>
     <para><indexterm significance="preferred"><primary><code>print</code> (routine)</primary></indexterm><indexterm><primary><code>println</code> (routine)</primary></indexterm>With it come the routines <code>print</code> and
       <code>println</code>, which need no <code>use</code> either. They
@@ -169,8 +167,10 @@ if b.area() = 12
         before another package's of the same name; written where two
         packages in reach both declare it and neither is the writer's own,
         it is refused, since nothing says which is meant.</para>
-      <para>A <code>use</code> makes a name writable — as a type, in a
-        construction, before a static call. A value brings its type along:
+      <para>A <code>use</code> makes a package's type writable in a
+        construction; as the type of a binding and before a static call
+        the compiler of today takes the name without one
+        (<xref linkend="mod-use"/>). A value brings its type along:
         its methods and fields are reached without naming the type, so
         <code>let a make_alpha(1)</code> and <code>a.grown()</code> need no
         <code>use</code> of what <code>make_alpha</code> returns.</para>
@@ -182,7 +182,8 @@ if b.area() = 12
         (<envar>SCALY_CACHE</envar> names another place); every later build
         links what lies there. Beside the compiled package lies its
         <emphasis>interface</emphasis> <indexterm><primary>interface of a package</primary></indexterm>— the package as a caller sees it,
-        every declaration and no body — and that is what the compiler reads
+        every declaration, and of the bodies those of generic types and
+        routines alone — and that is what the compiler reads
         from then on instead of the sources. Nothing of this is written into
         a project or a package, and nothing of it is ever committed.</para>
       <para>Each entry is kept under a key over everything that went into
@@ -215,7 +216,9 @@ if b.area() = 12
         to. A version directory <emphasis>without</emphasis> a line is a
         version being written: it may change from commit to commit, on the
         default branch too, and a program that declares it gets it as it
-        stands — and is told when it has changed since.</para>
+        stood when it was fetched, until <command>scaly update</command>
+        fetches it again and says what moved
+        (<xref linkend="mod-package-source"/>).</para>
       <para><emphasis>A published version does not change.</emphasis> Its
         line stays as it is, and its directory, while it is in the tree,
         stays the tree the line names. A correction, however small, is a new
@@ -257,8 +260,9 @@ if b.area() = 12
         the highest version asked for stands in for the lower ones where the
         table says nothing was taken away — within one first number from 1.0
         on, within one second number below it. <literal>0.2.0</literal> does
-        not stand in for <literal>0.1.5</literal>, and a program that reaches
-        both is told so.</para>
+        not stand in for <literal>0.1.5</literal>: a program that reaches
+        both through two packages is built with both, as two lines
+        (<xref linkend="mod-package"/>).</para>
       <para>The comparison is deliberately strict. Declarations are compared
         as they are written, comments and line breaks apart: a renamed
         parameter, a constant's new value, a field added to a record all
@@ -324,7 +328,8 @@ scaly publish</programlisting>
       <para>creates <filename>shapes/packages/shapes/0.1.0/shapes.scaly</filename>:
         <indexterm><primary>packages</primary><secondary>starting one</secondary></indexterm><indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary><option>--lib</option></primary></indexterm>a package with one function and its test. Its root file declares the
         packages it uses — the standard library too, which only a program gets
-        without saying so:</para>
+        without saying so. Below a comment that says how it is tested and
+        used, the file reads:</para>
       <programlisting>package scaly 0.2.0
 
 define shapes
@@ -339,8 +344,10 @@ define shapes
         0
     }
 }</programlisting>
-      <para><userinput>scaly test packages/shapes/0.1.0/shapes.scaly</userinput>
-        runs its tests. A program in the directory that holds
+      <para><userinput>scaly test packages/shapes/0.1.0/shapes.scaly</userinput>,
+        in the directory <filename>shapes</filename>, runs its tests
+        (<xref linkend="testing-packages"/>). A program in the directory
+        that holds
         <filename>packages/</filename> uses it with
         <code>package shapes 0.1.0</code>; once the directory is a git
         repository somewhere, any program does, by naming that repository as
@@ -386,16 +393,25 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlistin
 
   <section xml:id="mod-use">
     <title>Imports and Visibility</title>
-    <para><indexterm class="startofrange" xml:id="ix.imports"><primary>imports</primary></indexterm><indexterm><primary>visibility</primary><see>imports</see></indexterm><indexterm significance="preferred"><primary><code>use</code> (keyword)</primary></indexterm>Type definitions are private to their module by default. A type
-      defined in another module — even one loaded into the same program with
-      <code>module</code> — is hidden until the current file imports it with a
-      <code>use</code> statement. This keeps every file's dependencies
-      explicit: the list of <code>use</code> statements at the top of a file
-      is a complete inventory of the outside types the file relies on.</para>
+    <para><indexterm class="startofrange" xml:id="ix.imports"><primary>imports</primary></indexterm><indexterm><primary>visibility</primary><see>imports</see></indexterm><indexterm significance="preferred"><primary><code>use</code> (keyword)</primary></indexterm>A type defined in another module — even one loaded into the same
+      program with <code>module</code> — cannot be constructed by its bare
+      name until the current file imports it with a <code>use</code>
+      statement at its top level. The <code>use</code> statements at the
+      top of a file are meant as the inventory of the outside types the file
+      relies on, so write one for every such type. The compiler of today
+      asks for the import at a construction alone: a type that is only
+      named — as the type of a binding, a parameter, a result or a field, as
+      a generic argument, after <code>sizeof</code>, or before the dot of a
+      call such as <code>Box.unit()</code> — is found without one, and
+      nothing says that a line is missing
+      (<option>--use-vis</option> lists such names,
+      <xref linkend="mod-use-diagnostic"/>). A <code>use</code> written
+      inside a <code>define</code> is accepted and imports nothing.</para>
 
     <section xml:id="mod-use-default">
       <title>What Is Visible Without an Import</title>
-      <para>Three kinds of types need no <code>use</code> statement:</para>
+      <para>Three kinds of names need no <code>use</code> statement,
+        wherever they are written:</para>
       <itemizedlist>
         <listitem>
           <para>Types defined <emphasis>in the same file</emphasis>.</para>
@@ -410,7 +426,8 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlistin
             <indexterm><primary>namespaces</primary></indexterm>When a file declares <code>module geometry</code> and
             <filename>geometry.scaly</filename> defines a namespace of the
             same name, that namespace is visible in the declaring file, so its
-            members can be reached qualified:</para>
+            members can be reached qualified (a type among them is
+            constructed only once it is imported):</para>
           <programlisting>; geometry.scaly
 define geometry
 {
@@ -425,7 +442,10 @@ let a geometry.unit_area()   ; qualified access, no use needed</programlisting>
         </listitem>
       </itemizedlist>
       <para>Visibility applies to named type definitions. Free functions are
-        resolved through their namespaces and are not gated separately.</para>
+        not gated: a function at the top level of a loaded module is called
+        by its name without a <code>use</code>, and a function of a
+        namespace through the namespace — or by its bare name once a
+        <code>use</code> names it.</para>
     </section>
 
     <section xml:id="mod-use-explicit">
@@ -438,7 +458,11 @@ use scalyc.compiler.Modeler      ; Modeler from package scalyc</programlisting>
       <para>A module that is named after the single type it defines — the
         file <filename>Modeler.scaly</filename> defining
         <code>Modeler</code> — is addressed once, as the path spells it; the
-        module and the type do not appear as two separate path segments.</para>
+        module and the type need not appear as two separate path segments.
+        A path that begins with a module the program has and leads to
+        nothing there is refused as an unknown <code>use</code> path; a
+        single name without a dot, and a path whose first name is no module
+        of the program, are not looked at.</para>
     </section>
 
     <section xml:id="mod-use-glob">
@@ -459,7 +483,7 @@ if b.area() = 12
 
     <section xml:id="mod-use-diagnostic">
       <title>When a Type Is Not Visible</title>
-      <para>Referencing a type that exists in the program but has not been
+      <para>Constructing a type that exists in the program but has not been
         imported fails the compile. The error names the module that defines
         the type and states the exact <code>use</code> line that would import
         it:</para>
@@ -469,9 +493,14 @@ if b.area() = 12
         <option>--no-use-vis</option> disables enforcement entirely (every
         type in the program is visible everywhere, the pre-visibility
         behavior), and <option>--use-vis</option> prints an advisory report of
-        every reference that strict visibility would reject — useful when
-        migrating an existing codebase, to collect the needed
-        <code>use</code> lines before turning enforcement on.</para>
+        the names reached without an import — those a file only
+        mentions, which compile today, as well as those it constructs —:
+        after a line of counts, a line for each file and name with the
+        module that defines the name. A file may be listed for a name that
+        is written in a routine it calls. The two go together when an
+        existing codebase is migrated: with both, the program compiles and
+        the report collects the <code>use</code> lines it still needs
+        before enforcement is turned on again.</para>
     </section>
   </section>
 

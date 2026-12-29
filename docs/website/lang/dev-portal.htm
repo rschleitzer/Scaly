@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18. The Site, scaly.io – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books">
+<link rel="prev" href="dev-release.htm" title="Chapter 17. A Release">
+<link rel="next" href="dev-books.htm" title="Chapter 19. How These Books Are Made">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-release.htm">Part V. Releases, the Site and the Books</a></li><li><span aria-current="page">Chapter 18. The Site, scaly.io</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.htm" title="Chapter 17. A Release"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.htm" title="Chapter 19. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-portal" class="chapter">
+<h1 class="title"><span class="label">Chapter 18. </span>The Site, scaly.io</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-site"><span class="label">18.1. </span>What Lies in the Website's Directory, and Who Writes It</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-books"><span class="label">18.2. </span>The Books of the Site</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-books-projects"><span class="label">18.2.1. </span>A Project Is a Line of a Table</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-books-ml"><span class="label">18.2.2. </span>The Book in Two Languages</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-cards"><span class="label">18.3. </span>The Cards of a Project's Handbooks</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own"><span class="label">18.4. </span>What the Books of This Repository Are Set With</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-outfit"><span class="label">18.4.1. </span>The Copy of the Outfit for DocBook</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-sheets"><span class="label">18.4.2. </span>The Stylesheets</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-look"><span class="label">18.4.3. </span>The Look and the Script of the Pages</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-runnable"><span class="label">18.4.4. </span>Which Listings Get a Run Button</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-figures"><span class="label">18.4.5. </span>The Pictures Are Drawn by Programs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-deploy"><span class="label">18.5. </span>Putting the Site Up</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-must"><span class="label">18.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-addresses"><span class="label">18.6.1. </span>An Address the Site Has Had Is Written Again</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-committed"><span class="label">18.6.2. </span>The Books of Another Repository Are Set From What Is Committed There</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-typed"><span class="label">18.6.3. </span>Nothing of a Card Is Typed</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-pdfs"><span class="label">18.6.4. </span>The Site Is Not Put Up While a PDF a Page Leads To Is Missing</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-leaves"><span class="label">18.6.5. </span>The Synchronisation Leaves Out What Another Script Publishes</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-engine"><span class="label">18.6.6. </span>The Engine Is Asked for Its Output Option Before It Sets a Book</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-outfit"><span class="label">18.6.7. </span>The Copy of the Outfit Is Not Edited Here</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>The Two Readers of a Listing Hash the Same Text</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-media"><span class="label">18.6.9. </span>The Engine Copies No Picture of These Books</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-host"><span class="label">18.6.10. </span>No Page Asks Another Host</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-twice"><span class="label">18.6.11. </span>The Portal's Look Is One File, and a Copy of It Is Held Equal</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-license"><span class="label">18.6.12. </span>The Licence Page and the Installers Show the Text of the Licence</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-agents"><span class="label">18.6.13. </span>Every Program of the File for Coding Assistants Runs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-tests"><span class="label">18.7. </span>What Holds the Site</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-portal-indexterm-1" class="indexterm"></span><span id="dev-portal-indexterm-2" class="indexterm"></span>scaly.io is the site of Scaly and of the projects written in it:
+    a start page, a page for each project, the books as pages of HTML and
+    as PDF, the installers, and the pages on which things are tried in a
+    browser. This chapter says how the part of it that lies under
+    <code class="filename">docs/</code> is made: which file is written by hand and
+    which by a script, how the books get onto the site, what the script
+    that puts the site up sends and what it leaves alone, and what must
+    hold when any of it is changed. The pages under <code class="literal">play/</code>
+    are made elsewhere in the tree and are the subject of
+    <a class="xref" href="dev-web.htm">Chapter 16</a>; the installers and the archives they fetch
+    are the subject of <a class="xref" href="dev-release.htm">Chapter 17</a>.</p>
+<section id="dev-portal-site" class="section">
+<h2 class="title"><span class="label">18.1. </span>What Lies in the Website's Directory, and Who Writes It</h2>
+<p class="para"><span id="dev-portal-site-indexterm-1" class="indexterm"></span><code class="filename">docs<span class="nb">/w</span>ebsite/</code> is the site as it is sent: a file
+      there has the address its path gives it, and nothing is built
+      between the directory and the site. The pages are plain HTML with
+      their style in the page or in a style sheet beside it; there is no
+      generator of the site and no template. What
+      a script writes there is committed with what is written by hand,
+      with one exception, the PDFs of the books of other repositories
+      (<a class="xref" href="dev-portal.htm#dev-portal-pdfs">Section 18.6.4</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 40%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">path under <code class="filename">docs<span class="nb">/w</span>ebsite/</code></th>
+<th class="entry" scope="col">what it is</th>
+<th class="entry" scope="col">written by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>index.html</code></td>
+<td class="entry">the start page: Scaly, the install line, the
+              projects. A script in the page names the visitor's system
+              and shows that system's install command</td>
+<td class="entry">hand</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>scaly/</code></td>
+<td class="entry">the page of Scaly itself, with the cards of its
+              handbooks</td>
+<td class="entry">hand; the cards by
+              <code class="filename">docs<span class="nb">/h</span>andbooks.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>download/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>trust/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/h</span>ttp/</code></td>
+<td class="entry">installing Scaly; why the compiler can be trusted;
+              the HTTP stack</td>
+<td class="entry">hand</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>license/</code></td>
+<td class="entry">the licence, with the text of
+              <code class="filename">LICENSE</code> in the page</td>
+<td class="entry">hand; held against <code class="filename">LICENSE</code>
+              (<a class="xref" href="dev-portal.htm#dev-portal-license">Section 18.6.12</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/d</span>azy/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/p</span>df/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/</code></td>
+<td class="entry">a project's pages: <code class="filename made">index.html</code>
+              with the place for the cards of its handbooks, and where a
+              project has them a page below it for
+              installing and for each larger subject, pictures in
+              <code class="filename made">img/</code>, and the files of
+              the example that runs in the first screen
+              (<code class="filename made">live.mjs</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>letter/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/<wbr>sample/</code>)</td>
+<td class="entry">hand; the cards by
+              <code class="filename">docs<span class="nb">/h</span>andbooks.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>site.css</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>site.js</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>book-<wbr>look.css</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>book-<wbr>look.js</code></td>
+<td class="entry">the look and the script of a project's page, and the
+              portal's look and way back for the pages of its books:
+              the portal's files, which the pages of every project
+              from another repository name, here or as a copy</td>
+<td class="entry">hand; a copy in another project's directory is held
+              equal (<a class="xref" href="dev-portal.htm#dev-portal-twice">Section 18.6.11</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>pdf<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">/b</span>ook/</code></td>
+<td class="entry">the books of a project from another repository: the
+              pages of all its books in one directory, the PDFs beside
+              them</td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code>; the pages are
+              committed, the PDFs are not</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code></td>
+<td class="entry">the books of Scaly: the pages of the set and its
+              PDFs</td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code>; committed</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/m</span>l/</code></td>
+<td class="entry">Machine Learning with Scaly, English and German in
+              one directory, with its pictures in
+              <code class="filename made">fig/</code>, its fonts and its
+              two PDFs</td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code>; committed</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/</code></td>
+<td class="entry">the two faces of the site as font files, the style
+              sheet <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/<wbr>fonts.css</code>
+              that names them, and their two licences</td>
+<td class="entry">hand (<a class="xref" href="dev-portal.htm#dev-portal-host">Section 18.6.10</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code></td>
+<td class="entry">the installers a user fetches from the top of the
+              site</td>
+<td class="entry">hand; published by another script
+              (<a class="xref" href="dev-release.htm">Chapter 17</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>favicon.svg</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>favicon.ico</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>apple-<wbr>touch-<wbr>icon.png</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>scaly-<wbr>lizard.svg</code></td>
+<td class="entry">the site's icon in three forms, and the picture at the
+              head of the start page</td>
+<td class="entry">hand</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code></td>
+<td class="entry">Scaly taught to a coding assistant by example, to be
+              put into a project or read from the site</td>
+<td class="entry">hand; every program in it is run
+              (<a class="xref" href="dev-portal.htm#dev-portal-agents">Section 18.6.13</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Three things reach the site by another way. The
+      archives and the extensions for editors lie under
+      <code class="literal">downloads/</code> and are put there by
+      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> and
+      <code class="filename">tools/<wbr>publish-<wbr>dsssl-<wbr>vscode.sh</code>. The pages under
+      <code class="literal">play/</code>, among them the pieces the examples on the
+      pages of dazy and dazzle load when a reader asks for them, are
+      built and published by the scripts under
+      <code class="filename">web/</code>. And the two installers, though they lie
+      here, go up with <code class="filename">tools/<wbr>publish-<wbr>install.sh</code>,
+      which gives each its content type. The script that puts this
+      directory up leaves all three alone
+      (<a class="xref" href="dev-portal.htm#dev-portal-leaves">Section 18.6.5</a>).</p>
+</section>
+<section id="dev-portal-books" class="section">
+<h2 class="title"><span class="label">18.2. </span>The Books of the Site</h2>
+<p class="para"><span id="dev-portal-books-indexterm-1" class="indexterm"></span><span id="dev-portal-books-indexterm-2" class="indexterm"></span>One script sets every book the site has,
+      <code class="filename">docs<span class="nb">/b</span>ooks.sh</code>: as pages of HTML, a page for
+      each book, part, chapter and appendix with the index as a page and
+      a search over it, and as PDF beside the pages. It is called with
+      one word, or with none for everything:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 83%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">word</th>
+<th class="entry" scope="col">what is set</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">lang</code></td>
+<td class="entry">the books of Scaly, the set
+              <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, into
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code>, and their cards
+              onto the page of Scaly</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ml</code></td>
+<td class="entry">Machine Learning with Scaly in English and German
+              (<code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml.xml</code>,
+              <code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml<wbr>.de.xml</code>) into
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/m</span>l/</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scaly</code></td>
+<td class="entry">those two, the books of this repository</td>
+</tr>
+<tr class="row"><td class="entry">the name of a project</td>
+<td class="entry">the books of that project, from its checkout, into
+              its directory of the site, and their cards onto its
+              page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">others</code></td>
+<td class="entry">the books of every project that has a repository of
+              its own</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">all</code>, or no word</td>
+<td class="entry">all of them</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">What the script needs is said in variables of the
+      environment:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">DAZZLE</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-portal-books-indexterm-3" class="indexterm"></span>the engine that sets the books. Without it the script takes
+            <code class="filename made">scalyc/<wbr>build/<wbr>dazzle</code>, which
+            <code class="filename">mkp</code> builds out of the dazzle checkout
+            beside this one. It must be an engine with the output option
+            <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, and the script asks it before
+            it sets anything
+            (<a class="xref" href="dev-portal.htm#dev-portal-engine">Section 18.6.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY</code></dt>
+<dd class="listitem"><p class="para">the tool of this tree, for the books of this repository:
+            it runs the listings and the programs that draw the pictures.
+            Without it the script takes
+            <code class="filename made">scalyc/<wbr>build/<wbr>scaly</code>, which
+            <code class="filename">build.sh</code> builds.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">DAZY_REPO</code>, <code class="envar">DAZZLE_REPO</code></dt>
+<dd class="listitem"><p class="para">the checkout of a project, where it is not the one the
+            script's table names; and so a variable of the project's
+            name in capitals with <code class="literal">_REPO</code> behind it for
+            every project of the table that has a repository of its
+            own.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">BOOKS_PDF</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">no</code>, the pages alone.
+            The PDFs that lie in the directory of a project's set stay,
+            and so do its cards, whose numbers are those of the
+            PDFs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">BOOKS_TREE</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">working</code>, the checkout
+            of another repository is set as it stands, not as it is
+            committed (<a class="xref" href="dev-portal.htm#dev-portal-committed">Section 18.6.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">BOOKS_<wbr>ADDRESSES</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">free</code>, a page that the
+            site has had may go
+            (<a class="xref" href="dev-portal.htm#dev-portal-addresses">Section 18.6.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="dev-portal-books-projects" class="section">
+<h3 class="title"><span class="label">18.2.1. </span>A Project Is a Line of a Table</h3>
+<p class="para"><span id="dev-portal-books-projects-indexterm-1" class="indexterm"></span>Every project has, or is to have, a set of three handbooks:
+        Installation, a User's Guide and a Developer's Guide. A project
+        that has one sets its books itself, with a script of its own
+        repository, and <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> only says
+        where the pages go and which look they get. The script holds a
+        table at its head, a line for each project: its name, which is
+        also the name of its directory under
+        <code class="filename">docs<span class="nb">/w</span>ebsite/</code>; where its checkout is
+        expected; the directory of its set in that checkout; the
+        directory of the site its pages and PDFs are laid in; and the
+        look. Scaly itself is a line of that table, with this repository
+        as its checkout.</p>
+<p class="para">What the script relies on of a project is little, and is
+        what the script of dazy does:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the set is a document named after the project,
+            <code class="filename made">dazy<span class="nb">-b</span>ook.xml</code> for dazy, in
+            the directory the table names; the same set in another
+            language has the language before the extension,
+            <code class="filename made">dazy<span class="nb">-b</span>ook<wbr>.de.xml</code>;</p>
+</li>
+<li class="listitem"><p class="para">beside it <code class="filename made">tools/<wbr>set.sh</code>
+            takes <code class="literal">html</code> or <code class="literal">pdf</code>, a
+            directory to write into, a language, and definitions for the
+            stylesheets behind <code class="option"><span class="nb">-V</span></code>; it writes the pages
+            of all books flat into the directory, those of another
+            language into a directory of that language below it;</p>
+</li>
+<li class="listitem"><p class="para">the first page of the set is
+            <code class="filename made">index.html</code>, the first page
+            of a book is named after the book's
+            <code class="tag">xml:id</code>, which begins with
+            <code class="literal">book-</code>, and the PDF of the book
+            <code class="literal">book<span class="nb">-u</span>ser</code> of dazy is
+            <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>;</p>
+</li>
+<li class="listitem"><p class="para">it sets with the engine <code class="envar">DAZZLE</code> names, and
+            with <code class="envar">SET_PDFS</code> its pages lead to the PDFs
+            beside them;</p>
+</li>
+<li class="listitem"><p class="para">it sets with the outfit for DocBook that
+            <code class="envar">OUTFIT</code> names, the script
+            <code class="filename made">docbook/<wbr>outfit.py</code> of the
+            dazy checkout with the outfit beside it. A project need keep
+            no copy of the outfit in its repository, and what is set is an
+            export of its commit, so its script is told where the outfit
+            is. The two that are not told: dazy, whose own the outfit
+            is, and this repository, whose copy is
+            <code class="filename">docs<span class="nb">/d</span>ocbook/</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">For Scaly that script is
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code>
+        (<a class="xref" href="dev-books.htm">Chapter 19</a>).</p>
+<p class="para">The function <code class="function">handbooks</code> of the script
+        does the rest, in an order that is the point of it. Before
+        anything is set it asks whether the project's page has the
+        place for the cards
+        (<a class="xref" href="dev-portal.htm#dev-portal-cards">Section 18.3</a>). It has the pages and the
+        PDFs of every language written into a directory of its own, and
+        looks whether the first page, the style sheet, the script of the
+        search and the file it searches are there. It holds the pages
+        the site had against the pages just written
+        (<a class="xref" href="dev-portal.htm#dev-portal-addresses">Section 18.6.1</a>). Only then is the
+        directory of the site replaced, so a run that fails leaves the
+        site as it was. Last it has the cards written, from what now
+        lies there.</p>
+<p class="para">The look is one of two. A project's set that brings the look
+        of its own pages is taken as it is; that is so for Scaly, whose
+        stylesheet names <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.css</code>. For
+        the others the script defines two parameters of the stylesheets
+        for the run, so that every page names, behind the stylesheets'
+        own style sheet and script, three files of the portal:
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/<wbr>fonts.css</code> at the top of
+        the site, and <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>book-<wbr>look.css</code> and
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>book-<wbr>look.js</code>, which say
+        the colours and faces of the site over
+        those of the stylesheets and add the way back from a book to the
+        project's page. The two lie once, in the directory the script's
+        <code class="literal">LOOK</code> names; where a project's own directory
+        has copies of them from before, as dazzle's has, its pages name
+        those (<a class="xref" href="dev-portal.htm#dev-portal-twice">Section 18.6.11</a>). The script then looks into the first page of
+        the set for the three names: a project whose script does not
+        hand the two definitions to the engine would otherwise go up in
+        another look without a word.</p>
+<p class="para">A new project gets its handbooks onto the site with three
+        things: its line in the table; a page
+        <code class="filename made">index.html</code> in a directory of
+        its name, with the two comments where the cards are to stand,
+        which names the portal's style sheet and script where they lie
+        (<code class="filename made">..<span class="nb">/d</span>azy<span class="nb">/s</span>ite.css</code>,
+        <code class="filename made">..<span class="nb">/d</span>azy<span class="nb">/s</span>ite.js</code>: the style
+        sheet has the rules for the cards); and a run of the script
+        with the project's name. Nothing is copied into the project's
+        directory, and nothing else is changed for it: one line of
+        <code class="filename">.gitignore</code> keeps the PDFs of every
+        project's book directory out of the repository
+        (<a class="xref" href="dev-portal.htm#dev-portal-pdfs">Section 18.6.4</a>). The page of pdf,
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>pdf/<wbr>index.html</code>, came so. The
+        card of a project on the start page,
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>index.html</code>, is written by
+        hand.</p>
+<p class="para">A project of the table whose repository has no such script
+        yet has one book, set with the stylesheets for HTML of the
+        outfit in the dazy checkout and, for its PDF, with the
+        stylesheet its own repository has. That way is refused for a
+        project whose page already has cards: the commit that is being
+        set is then older than the project's handbooks, and one book
+        would replace three.</p>
+</section>
+<section id="dev-portal-books-ml" class="section">
+<h3 class="title"><span class="label">18.2.2. </span>The Book in Two Languages</h3>
+<p class="para">Machine Learning with Scaly is a document of its own in each
+        language, and is set by <code class="filename">docs<span class="nb">/b</span>ooks.sh</code>
+        itself, as the working tree has it. Both languages go into one
+        directory: the German pages have <code class="literal">.de</code> before
+        their extension, so <code class="filename made">field.htm</code>
+        and <code class="filename made">field<wbr>.de.htm</code> lie side by
+        side, each language with a first page, an index page and a
+        search file of its own. The script gives the engine the suffix
+        on the command line, as the parameter
+        <code class="literal">%html<span class="nb">-n</span>ame-<wbr>suffix%</code>.</p>
+<p class="para">The pages of this book are written into the directory of the
+        site directly, after the pages of the last run are taken away;
+        the pages that lay there are remembered first and held against
+        the new ones. Then the look and the scripts of
+        <code class="filename">docs<span class="nb">/b</span>ook/</code> are laid beside the pages, the
+        programs of <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/f</span>ig/</code> draw the pictures
+        (<a class="xref" href="dev-portal.htm#dev-portal-own-figures">Section 18.4.5</a>), the pictures of
+        pages are copied from <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/s</span>hot/</code>, and
+        the listings are run
+        (<a class="xref" href="dev-portal.htm#dev-portal-own-runnable">Section 18.4.4</a>). The two PDFs are
+        set last, in the directory of the pages, because the pictures
+        they show are the ones just drawn there. Of each PDF the script
+        asks two things: that it is a PDF, and that the name of the text
+        face of <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code> occurs in it. An
+        engine that is not given the fonts sets the text in a face of
+        the machine, and the check is what says so.</p>
+</section>
+</section>
+<section id="dev-portal-cards" class="section">
+<h2 class="title"><span class="label">18.3. </span>The Cards of a Project's Handbooks</h2>
+<p class="para"><span id="dev-portal-cards-indexterm-1" class="indexterm"></span><span id="dev-portal-cards-indexterm-2" class="indexterm"></span>On the page of a project each of its books has a card: the
+      title, a line under it, a paragraph that says what the book is for,
+      and links to its pages, its index and its PDF with the number of
+      pages and the size of the file.
+      <code class="filename">docs<span class="nb">/h</span>andbooks.py</code> writes the cards, into the
+      project's page, between two comments that mark the place:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="c">&#60;!-- handbooks: written by docs/books.sh --&#62;</span>
+<span class="c">&#60;!-- /handbooks --&#62;</span></code></pre>
+<p class="para">Each stands in the page exactly once, the first before the
+      second. What is between them is replaced; the rest of the page,
+      its indentation and its line ends stay, and a page whose cards
+      come out as they were is not written at all. The script has three
+      commands:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">place</code></dt>
+<dd class="listitem"><p class="para">says whether a page has the place, and nothing else. A
+            page without it fails with a line that shows the two
+            comments. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> asks this
+            before it sets a project's books, so the minutes of setting
+            are not spent on a page that cannot take the result.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">block</code></dt>
+<dd class="listitem"><p class="para">writes the cards. The title, the subtitle and the first
+            paragraph of the abstract of each book are read from the
+            <code class="tag">info</code> of that book in the set's document
+            (<code class="function">books_of</code>); the chapters, which are
+            entities with files of their own, are passed over. The page
+            of the index is read from the book's first page, where the
+            contents name it (<code class="function">index_of</code>), because
+            its name is not derivable: it is the
+            <code class="tag">xml:id</code> the book gave its index.
+            The number of pages is counted in the PDF
+            (<code class="function">pages_of</code>), and the size is the file's.
+            Every file a card leads to must lie there and not be empty,
+            or the script fails and writes nothing.</p>
+<p class="para">A set in another language is a second line in every
+            card, marked with its language, with what lies in the
+            directory of that language. Its books must be the books of
+            the first set, by their IDs and in their order; the few
+            words a card says besides what the books say are in the
+            table <code class="constant">WORDS</code>, in the language of the
+            books the line leads to.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">pdfs</code></dt>
+<dd class="listitem"><p class="para">reads every page under a directory and says each PDF
+            that a link names and that is not there, with a page that
+            leads to it. An address that begins with the site's own name
+            is looked up in the directory; an address of another site is
+            passed over. This is the question
+            <code class="filename">docs<span class="nb">/d</span>eploy.sh</code> asks before it sends
+            anything (<a class="xref" href="dev-portal.htm#dev-portal-pdfs">Section 18.6.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The status is 0, or 1 with what is wrong on the standard
+      error, or 2 with the three forms of the command where it was
+      called otherwise.</p>
+<p class="para">The rules of the style sheet for the cards are in
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy/<wbr>site.css</code>, which is the
+      portal's style sheet for the page of every project; the page of
+      Scaly, which has its style in the page, has
+      them there in its own colours.</p>
+</section>
+<section id="dev-portal-own" class="section">
+<h2 class="title"><span class="label">18.4. </span>What the Books of This Repository Are Set With</h2>
+<p class="para">Three directories under <code class="filename">docs/</code> and two
+      scripts make the pages and the PDFs of Scaly's own books. How the
+      set itself is put together and checked is in
+      <a class="xref" href="dev-books.htm">Chapter 19</a>; here is what each piece is.</p>
+<section id="dev-portal-own-outfit" class="section">
+<h3 class="title"><span class="label">18.4.1. </span>The Copy of the Outfit for DocBook</h3>
+<p class="para"><span id="dev-portal-own-outfit-indexterm-1" class="indexterm"></span><span id="dev-portal-own-outfit-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>ocbook/</code> is a copy of the outfit for
+        DocBook that the dazy project makes: DocBook as a document type
+        (<code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy.dtd</code>), the SGML
+        declaration for XML (<code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>xml.dcl</code>),
+        and the DSSSL stylesheets for print and for HTML in
+        <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/</code>, whose
+        <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>README.md</code> names their
+        parameters. <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code> is its
+        stamp: the version, the day, and every file with the SHA-256 of
+        its text. The copy is laid, and a newer version taken, by the
+        script of the dazy checkout:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 ../dazy/docbook/outfit.py docs/docbook</code></pre>
+<p class="para">The books name the document type by the path
+        <code class="filename made">docbook/<wbr>dazy.dtd</code> from where
+        they lie, and <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> refuses to set
+        the books of this repository when the copy is not there, and
+        says which version it found.</p>
+</section>
+<section id="dev-portal-own-sheets" class="section">
+<h3 class="title"><span class="label">18.4.2. </span>The Stylesheets</h3>
+<p class="para"><span id="dev-portal-own-sheets-indexterm-1" class="indexterm"></span><span id="dev-portal-own-sheets-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>sssl/</code> has four stylesheets, and two
+        of them are the books'.
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> is a stylesheet
+        over the outfit's for HTML and says only what these books want
+        otherwise, each thing through a parameter or a place the outfit
+        has for it. The names of the files: a chapter is its
+        <code class="tag">xml:id</code> with
+        <code class="filename made">.htm</code> behind it and the first
+        page is <code class="filename made">index.html</code>
+        (<code class="literal">%html<span class="nb">-e</span>xt%</code>,
+        <code class="literal">%html<span class="nb">-r</span>oot<span class="nb">-e</span>xt%</code>), with a suffix for a second
+        language (<code class="literal">%html<span class="nb">-n</span>ame-<wbr>suffix%</code>). The files a
+        page names behind the outfit's own: the fonts of the site and
+        the books' style sheet (<code class="literal">%html<span class="nb">-c</span>ss<span class="nb">-m</span>ore%</code>),
+        the words of the language, the list of listings that run, and
+        the books' script (<code class="literal">%html<span class="nb">-s</span>cript<span class="nb">-m</span>ore%</code>). And
+        three places: the links at the head of every page that lead out
+        of the book, to its PDF, its other language, the tour and the
+        site (<code class="literal">$html<span class="nb">-p</span>age<span class="nb">-t</span>op$</code>); the buttons under
+        the title of the first page
+        (<code class="literal">$html<span class="nb">-u</span>nder-<wbr>title$</code>); and a picture, where
+        a drawing in SVG is made an <code class="tag">object</code>, because only an
+        object loads the font its letters ask for
+        (<code class="literal">$html<span class="nb">-p</span>icture$</code>).</p>
+<p class="para"><code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>print.dsl</code> is the same
+        for the PDFs, over the outfit's stylesheet for print: one flow
+        of chapters instead of a new page for each, the text in the
+        Latin Modern of <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>, links in
+        the green of the pages, a limit for the height of a picture, the
+        box that asks a reader to try something, and a picture beside a
+        formula.</p>
+<p class="para">The two others,
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>tour.dsl</code> and
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>playground.dsl</code>, set no
+        book. They write the steps of the tour and of the playground, a
+        file of HTML for each document, from the tutorial's section
+        <a class="xref" href="tutorial.htm#tut-tour">Section 2.4, “A Tour of Scaly” in <cite>User's Guide</cite></a> and from the two documents of the
+        playground, <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground.xml</code> and
+        <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground<wbr>.de.xml</code>
+        (<a class="xref" href="dev-web.htm">Chapter 16</a>). All of them are read with the
+        document type and the declaration of the copy of the
+        outfit.</p>
+</section>
+<section id="dev-portal-own-look" class="section">
+<h3 class="title"><span class="label">18.4.3. </span>The Look and the Script of the Pages</h3>
+<p class="para"><span id="dev-portal-own-look-indexterm-1" class="indexterm"></span><span id="dev-portal-own-look-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/b</span>ook/</code> holds what the pages of these
+        books have beside what the outfit writes for every book.
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.css</code> says the colours and the
+        two faces of the site over those of the outfit's style sheet,
+        and then what these books have of their own: the buttons of the
+        first page, a listing with its tools, the box that sends a
+        reader to a page, a picture beside a formula, the grammar.
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> gives a listing a
+        button that copies it, colours a listing of Scaly, and gives a
+        listing that runs a button that runs it in the page, with the
+        compiler the pages under <code class="literal">play/</code> have; it
+        names the site's icon, lets the arrow keys turn the page, and
+        follows an address whose section stands in another chapter by
+        now (<a class="xref" href="dev-portal.htm#dev-portal-addresses">Section 18.6.1</a>).</p>
+<p class="para">The listings of the User's Guide and of the book on machine
+        learning say no language, so the outfit colours none of them,
+        and the script colours Scaly with the words of
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>: the keywords, the
+        operators that are words and the values. That file is generated
+        from the grammar, <code class="filename">scaly.sgm</code>, by
+        <code class="filename">mkp</code>, and is not edited
+        (<a class="xref" href="dev-grammar.htm">Chapter 5</a>). A listing that does say a
+        language, as those of this guide do, is coloured by the
+        stylesheets, and the script leaves it as they made it.</p>
+<p class="para"><code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code> has the fonts the PDFs
+        are set in and the formulas of the pages are drawn with, Latin
+        Modern Roman in four faces and Latin Modern Math, with their
+        licence beside them. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> and
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> lay this directory
+        before the fonts of the machine when they set a PDF
+        (<code class="envar">DAZZLE_<wbr>FONTS</code>).</p>
+</section>
+<section id="dev-portal-own-runnable" class="section">
+<h3 class="title"><span class="label">18.4.4. </span>Which Listings Get a Run Button</h3>
+<p class="para"><span id="dev-portal-own-runnable-indexterm-1" class="indexterm"></span><code class="filename">docs<span class="nb">/r</span>unnable.py</code> is given a directory of
+        pages and the tool. It reads every listing out of the pages as
+        they were written, a <code class="tag">pre</code> of the class
+        <code class="literal">programlisting</code> that is not marked a fragment,
+        and runs each as a program with <b class="command">scal<span class="nb">y r</span>un</b>, in
+        a scratch directory, many at once, with
+        <code class="envar">SCALY_HOME</code> set to the tree the script lies in.
+        The ones that end with status 0 go into
+        <code class="filename made">runnable.js</code> beside the pages:
+        not their text but a hash of it, and the script of the pages
+        gives a listing a Run button when the hash of its text is in
+        that list (<a class="xref" href="dev-portal.htm#dev-portal-hash">Section 18.6.8</a>). A piece of a
+        program, a command line, a listing that shows an error: none
+        runs, so none gets a button. The button is only where it
+        works.</p>
+</section>
+<section id="dev-portal-own-figures" class="section">
+<h3 class="title"><span class="label">18.4.5. </span>The Pictures Are Drawn by Programs</h3>
+<p class="para"><span id="dev-portal-own-figures-indexterm-1" class="indexterm"></span>Most pictures of the book on machine learning are not files
+        somebody keeps: each is drawn by a program in Scaly, one of
+        <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/f</span>ig/</code>.
+        <code class="filename">docs<span class="nb">/f</span>igures.py</code> runs each with
+        <b class="command">scal<span class="nb">y r</span>un</b> in a directory of its own. A
+        program writes its picture as raw points, four bytes a point, in
+        a file whose name says its width and height, and the script
+        writes it as a PNG named after the program into
+        <code class="filename made">fig/</code> beside the pages; or the
+        program draws with the drawing module of the standard package,
+        and the SVG it shows is taken as it is, told where the font of
+        the formulas lies. A program that ends with another status than
+        0, or leaves neither one picture of the size its name says nor a
+        drawing, is an error, and the script ends with status 1. The
+        pictures in the book are therefore always what the programs of
+        this tree draw.</p>
+<p class="para">Both scripts start <b class="command">scal<span class="nb">y r</span>un</b> and so fill
+        the build cache of whoever runs them, the directory
+        <code class="envar">SCALY_<wbr>CACHE</code> names.</p>
+</section>
+</section>
+<section id="dev-portal-deploy" class="section">
+<h2 class="title"><span class="label">18.5. </span>Putting the Site Up</h2>
+<p class="para"><span id="dev-portal-deploy-indexterm-1" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>eploy.sh</code> puts
+      <code class="filename">docs<span class="nb">/w</span>ebsite/</code> up. It does four things in
+      order.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It asks <code class="filename">docs<span class="nb">/h</span>andbooks.py</code> whether
+          every PDF a page leads to is there, and stops when one is not
+          (<a class="xref" href="dev-portal.htm#dev-portal-pdfs">Section 18.6.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">It synchronises the directory with the site's store, and
+          deletes there what the directory no longer has, with four
+          things left out on both sides: <code class="literal">downloads/</code>,
+          <code class="literal">play/</code> and the two installers
+          (<a class="xref" href="dev-portal.htm#dev-portal-leaves">Section 18.6.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">It sets the steps of the tour anew from the tutorial, with
+          <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>tour.dsl</code>, compares them
+          with what is published under <code class="literal">play/</code>, and
+          sends them only when they differ. So a change to the tour in
+          the book reaches the tour in the browser with the next run.
+          Without an engine, or when the steps do not set, a line says
+          so and the tour is left as it was; the rest of the run is not
+          stopped by it.</p>
+</li>
+<li class="listitem"><p class="para">It tells the network that serves the site to forget what
+          it kept, for every path.</p>
+</li>
+</ol>
+</div>
+<p class="para">With <code class="option"><span class="nb">--b</span>uild</code> and a directory, new or empty,
+      the script uploads nothing. It lays into the directory what the
+      synchronisation would send, the website without what it leaves
+      out, and the steps of the tour as they would be set, and says how
+      many files that is. This is the way to look at a change before it
+      goes up: a static server over that directory shows the site as it
+      would be.</p>
+<p class="para">The script takes the engine from <code class="envar">DAZZLE</code>, as
+      <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> does, and needs the command
+      line program of the store's provider with an account that may
+      write there. It is run by whoever publishes the site, after the
+      books were set and the pages committed
+      (<code class="filename">RELEASING.md</code>); nothing in the repository
+      runs it by itself.</p>
+</section>
+<section id="dev-portal-must" class="section">
+<h2 class="title"><span class="label">18.6. </span>What Must Hold</h2>
+<section id="dev-portal-addresses" class="section">
+<h3 class="title"><span class="label">18.6.1. </span>An Address the Site Has Had Is Written Again</h3>
+<p class="para"><span id="dev-portal-addresses-indexterm-1" class="indexterm"></span>A page of a book is a file named after the
+        <code class="tag">xml:id</code> of its chapter, and that
+        name is its address. Other sites link to it, a search engine has
+        it, a reader has it in a bookmark. So every page that lay in a
+        book's directory before a run must be among the pages the run
+        writes. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> holds it for a
+        project's set and for the book on machine learning: it lists
+        the pages before, and after the engine has written it says
+        each that is missing and ends with a status other than 0. For
+        a project's set that is before the directory of the site is
+        touched; the book it sets in place has its pages changed by
+        then, and git shows which went. The one book of a project
+        without a set is not held so: its directory is made anew with
+        every run.</p>
+<pre class="screen">
+books.sh: dazy/book/gone-chapter.html was a page of the site and is not written any more
+books.sh: an address that goes breaks links -- give the chapter its xml:id back, or set BOOKS_ADDRESSES=free and leave a page there that forwards</pre>
+<p class="para">What follows for whoever writes a book: a chapter keeps its
+        ID when its title changes, and when it moves to another part or
+        another book of the set, since the pages of a set lie flat in
+        one directory. A chapter that really goes is let go with
+        <code class="envar">BOOKS_<wbr>ADDRESSES</code> set to <code class="literal">free</code>:
+        the run then goes on though a page is missing. The message
+        asks for a page at the old address that leads on. No script
+        writes or keeps such a page: one laid there by hand is named
+        by the next run as a page that is not written any more, and
+        goes with that run, so it is laid again after each.
+        Every section has an ID of its own for the same reason: the
+        outfit names a section without one after its place in the
+        chapter, and that name moves when a section is put before
+        it.</p>
+<p class="para">A PDF has an address too. The User's Guide is the book the
+        site has had as <code class="filename made">scaly-<wbr>spec.pdf</code>,
+        and when the PDFs of the set are written the script lays that
+        book's PDF a second time under the old name
+        (<code class="function">laid_scaly</code>).</p>
+<p class="para">A section that moves to another chapter keeps its ID but
+        not its page, and an old address then names a place the page no
+        longer has. The script of Scaly's books catches that in the
+        browser: where a page has no element of the name behind the
+        <code class="literal">#</code>, it looks the name up among the titles of
+        the search file and goes to the page that has it. That holds for
+        the books set with <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code>, not
+        for those of the other projects.</p>
+<p class="para">The suite of the book on machine learning holds the same for
+        that book without a run of <code class="filename">docs<span class="nb">/b</span>ooks.sh</code>:
+        <code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> sets the pages of both
+        languages in a scratch directory and asks that every page git
+        has under <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/m</span>l/</code> is among
+        them.</p>
+</section>
+<section id="dev-portal-committed" class="section">
+<h3 class="title"><span class="label">18.6.2. </span>The Books of Another Repository Are Set From What Is Committed There</h3>
+<p class="para"><span id="dev-portal-committed-indexterm-1" class="indexterm"></span>The books of dazy and dazzle are written in their own
+        repositories, and somebody may be writing on a chapter while the
+        site is set. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> therefore does
+        not read the checkout of a project. It exports the commit the
+        checkout stands at into a scratch directory
+        (<code class="function">checkout</code>), says which commit that is, and
+        sets the books from the export. A half-written chapter does not
+        go up, and the line the script prints says exactly which state
+        of the project the site now shows.</p>
+<p class="para">Two things follow. A change to a book reaches the site only
+        when it is committed in its repository; and since the export has
+        only what git has, a book cannot depend on a file its repository
+        ignores. <code class="envar">BOOKS_TREE</code> with the value
+        <code class="literal">working</code> sets a checkout as it stands, for
+        looking at a change before it is committed, and the script says
+        so in a line; what such a run wrote is not what goes up.</p>
+<p class="para">The books of this repository are the other case: they are
+        set as the working tree has them, because the run is part of
+        the same change as the chapters, and its pages are committed
+        with them.</p>
+</section>
+<section id="dev-portal-typed" class="section">
+<h3 class="title"><span class="label">18.6.3. </span>Nothing of a Card Is Typed</h3>
+<p class="para">What stands between the two comments of a project's page is
+        written by <code class="filename">docs<span class="nb">/h</span>andbooks.py</code> and by nobody
+        else. A title, a subtitle or the sentence that says what a book
+        is for is changed in the set's document, in the
+        <code class="tag">info</code> of the book, in the project's repository; the
+        number of pages and the size of a PDF are those of the file that
+        was just set; a second language appears when the project has a
+        set in it. A card that was edited in the page is written over
+        with the next run, and until then it says something of a book
+        that the book does not say of itself.</p>
+<p class="para">The same holds in the other direction: a number of pages
+        typed anywhere else on a page of the site is not kept by any
+        script, and is wrong after the next change to the book. Where a
+        page must say such a number outside the cards, it is measured
+        when the page is changed, not copied from an older page.</p>
+</section>
+<section id="dev-portal-pdfs" class="section">
+<h3 class="title"><span class="label">18.6.4. </span>The Site Is Not Put Up While a PDF a Page Leads To Is Missing</h3>
+<p class="para"><span id="dev-portal-pdfs-indexterm-1" class="indexterm"></span>The pages of the books of other repositories are committed
+        here; their PDFs are not. They are megabytes that would come
+        into the history again with every change to a book, and
+        <code class="filename">.gitignore</code> keeps them out. A fresh checkout
+        therefore has pages that lead to PDFs it does not have, and the
+        synchronisation deletes on the site what the directory lacks: a
+        run from such a checkout would take the PDFs off the site.</p>
+<p class="para"><code class="filename">docs<span class="nb">/d</span>eploy.sh</code> does not list the PDFs
+        it expects. It asks the pages: <code class="filename">docs<span class="nb">/h</span>andbooks.py</code>
+        with <code class="literal">pdfs</code> reads every link of every page and
+        fails when a PDF one of them names is not in the directory, and
+        the script stops before anything is sent. The way out is always
+        the same, a run of <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> first. The
+        PDFs of this repository's own books are not kept out: they are
+        committed with their pages and are found in any
+        checkout.</p>
+</section>
+<section id="dev-portal-leaves" class="section">
+<h3 class="title"><span class="label">18.6.5. </span>The Synchronisation Leaves Out What Another Script Publishes</h3>
+<p class="para">The synchronisation of <code class="filename">docs<span class="nb">/d</span>eploy.sh</code>
+        deletes on the site what the directory does not have. Two
+        parts of the site are not in the directory and are named in the
+        script as left out: <code class="literal">downloads/</code>, which
+        <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> and
+        <code class="filename">tools/<wbr>publish-<wbr>dsssl-<wbr>vscode.sh</code> fill, and
+        <code class="literal">play/</code>, which the scripts under
+        <code class="filename">web/</code> fill. Without the two exclusions a routine
+        change to a page would remove every archive a user installs
+        from. The installers are left out for another reason: they lie
+        in the directory, but the synchronisation would send them with
+        the content type of their extension, and
+        <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> sends them as
+        text, after the archives they fetch.</p>
+<p class="para">A new part of the site that some other script publishes gets
+        its line in both places of <code class="filename">docs<span class="nb">/d</span>eploy.sh</code>,
+        the synchronisation and the copy that
+        <code class="option"><span class="nb">--b</span>uild</code> makes, in the same change that adds the
+        script.</p>
+</section>
+<section id="dev-portal-engine" class="section">
+<h3 class="title"><span class="label">18.6.6. </span>The Engine Is Asked for Its Output Option Before It Sets a Book</h3>
+<p class="para">The stylesheets for HTML are written for the output option
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>. An engine that does not know it
+        takes it for <code class="option"><span class="nb">-t s</span>gml</code> and writes pages all the
+        same, other pages, and says nothing.
+        <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> therefore gives the engine a
+        stylesheet of two lines and a document of one, and goes on only
+        when the answer is the one the option gives.
+        <code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> asks the same question
+        and skips its part on the pages by name with an engine that
+        fails it. Whatever else sets pages with these stylesheets asks
+        first too.</p>
+</section>
+<section id="dev-portal-outfit" class="section">
+<h3 class="title"><span class="label">18.6.7. </span>The Copy of the Outfit Is Not Edited Here</h3>
+<p class="para">No file of <code class="filename">docs<span class="nb">/d</span>ocbook/</code> is changed in
+        this repository. What a book of Scaly wants otherwise stands in
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> or
+        <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>print.dsl</code>, as a parameter
+        defined again or in one of the places the outfit has for what
+        is a book's own; a rule of the outfit is not written a second
+        time there. A fault of the outfit is mended in the dazy
+        repository and comes here with the next version. The reason is
+        the stamp: the script that lays a newer version does not write
+        over a copy whose files are no longer what the stamp says, so
+        one edited line keeps every later version out; and a rule
+        copied into a stylesheet of ours stays as it was when the
+        outfit's own is mended.</p>
+<p class="para">After a newer version is laid, the books are set again and
+        the suites that set them are run
+        (<a class="xref" href="dev-portal.htm#dev-portal-tests">Section 18.7</a>); the pages that changed
+        show in the diff, since they are committed.</p>
+</section>
+<section id="dev-portal-hash" class="section">
+<h3 class="title"><span class="label">18.6.8. </span>The Two Readers of a Listing Hash the Same Text</h3>
+<p class="para">A Run button depends on two programs agreeing on what the
+        text of a listing is. <code class="filename">docs<span class="nb">/r</span>unnable.py</code>
+        reads the listing out of the file of the page: the content of
+        the <code class="tag">code</code> element with every tag in it taken out and
+        the entities resolved, no line ends before it, no white space
+        behind it (<code class="function">text_of</code>).
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> reads the same listing
+        in the browser. Both hash the bytes of that text in UTF-8 with
+        the same function (<code class="function">fnv1a</code>, in both files),
+        and the button appears where the two hashes meet.</p>
+<p class="para">A change to how one of them reads a listing, or to what the
+        stylesheets write into a listing, is made in the other. What
+        goes wrong otherwise is quiet: no listing fails, the buttons are
+        simply gone from every listing the two read differently. The
+        line the script prints, how many of how many listings run, is
+        the first place to see it, and a page in a browser the
+        second.</p>
+</section>
+<section id="dev-portal-media" class="section">
+<h3 class="title"><span class="label">18.6.9. </span>The Engine Copies No Picture of These Books</h3>
+<p class="para">The outfit copies the pictures a document names to where the
+        pages are written. <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code>
+        switches that off (<code class="literal">%html<span class="nb">-c</span>opy-<wbr>media%</code>), on
+        purpose: the pictures of these books do not lie beside the
+        document, they are drawn into the directory of the pages, and a
+        page names a picture as the document does. A book of this
+        repository that gets a picture which is a file somebody keeps
+        has it copied by the script that sets the book, as
+        <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> copies the pictures of
+        pages in <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/s</span>hot/</code>.</p>
+</section>
+<section id="dev-portal-host" class="section">
+<h3 class="title"><span class="label">18.6.10. </span>No Page Asks Another Host</h3>
+<p class="para"><span id="dev-portal-host-indexterm-1" class="indexterm"></span>The site serves everything a page needs itself. The two
+        faces, DM Sans for text and JetBrains Mono for code, are files
+        in <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/</code>, cut into ranges of
+        characters so that a browser fetches only those a page has, each
+        face upright and italic. Every page names
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/<wbr>fonts.css</code> by a relative
+        address, and the addresses in that file are relative to it, so
+        the site can be read under any path. No page loads a script, a
+        style sheet or a font from elsewhere; a link to another site is
+        a link, nothing a page fetches.</p>
+<p class="para">What goes wrong where the rule slips is visible only on
+        somebody else's machine. A style no file has is made up by the
+        browser, by slanting the face it has; a character
+        outside every range is drawn with whatever the reader's machine
+        has for it, a different arrow on every system; and code without
+        a rule that names the face is the browser's own monospace. The
+        comment at the head of
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/<wbr>fonts.css</code> says which
+        signs have a file of their own for that reason. No suite holds
+        this; a page that is changed is looked at in a browser, with an
+        eye on the requests it makes
+        (<a class="xref" href="dev-portal.htm#dev-portal-tests">Section 18.7</a>).</p>
+</section>
+<section id="dev-portal-twice" class="section">
+<h3 class="title"><span class="label">18.6.11. </span>The Portal's Look Is One File, and a Copy of It Is Held Equal</h3>
+<p class="para"><code class="filename made">site.css</code>,
+        <code class="filename made">site.js</code>,
+        <code class="filename made">book<span class="nb">-l</span>ook.css</code> and
+        <code class="filename made">book<span class="nb">-l</span>ook.js</code> are the portal's,
+        one file each, in <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/d</span>azy/</code>, the
+        directory the script's <code class="literal">LOOK</code> names. The page
+        of a project from another repository and the pages of its books
+        name them there, and a new project copies none of them. The directory of dazzle holds
+        copies from before, which its pages name by a relative address;
+        such a copy is the same file kept twice, and a change to the
+        one under <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/d</span>azy/</code> is made in
+        every copy. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> compares them
+        before it sets the books of another repository
+        (<code class="function">twice</code>) and stops, naming the two files,
+        where a copy differs.</p>
+</section>
+<section id="dev-portal-license" class="section">
+<h3 class="title"><span class="label">18.6.12. </span>The Licence Page and the Installers Show the Text of the Licence</h3>
+<p class="para">The page <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>license/<wbr>index.html</code>
+        shows the text of <code class="filename">LICENSE</code>, and both
+        installers show it before they ask a user to accept it. These
+        are three copies of a text that has one source.
+        <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> compares each with
+        the file at the root and refuses to publish a release where one
+        differs. A change to <code class="filename">LICENSE</code>, the year in
+        it included, is made in all four places in one commit.</p>
+</section>
+<section id="dev-portal-agents" class="section">
+<h3 class="title"><span class="label">18.6.13. </span>Every Program of the File for Coding Assistants Runs</h3>
+<p class="para"><span id="dev-portal-agents-indexterm-1" class="indexterm"></span><span id="dev-portal-agents-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code> teaches a coding
+        assistant the language by example, so an example that no longer
+        compiles teaches it wrong. Each block of the file marked as
+        Scaly is a whole program. <code class="filename">tests/<wbr>agents/<wbr>run.sh</code>
+        runs every one with <b class="command">scal<span class="nb">y r</span>un</b> and asks for
+        status 0, or for the status a line in the program names; where a
+        block marked as output follows, the program must print exactly
+        that. The suite takes the tool as its argument and, without one,
+        the <b class="command">scaly</b> on the path, because the file
+        describes the toolchain a user has installed; it says in its
+        first paragraph which version that is. The suite is not a step
+        of the bar: a change to the file, and a release that changes
+        what a program of it prints, owes a run of it.</p>
+</section>
+</section>
+<section id="dev-portal-tests" class="section">
+<h2 class="title"><span class="label">18.7. </span>What Holds the Site</h2>
+<p class="para">The books are held by suites; the pages written by hand are
+      not.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code> runs every program
+          of the tour and of the playground's chapters, and
+          <code class="filename">tests/<wbr>book/<wbr>run.sh</code> every program of the
+          chapters it is given, against the output the book shows
+          (<a class="xref" href="dev-testing.htm">Chapter 4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> holds the book on
+          machine learning: the German book is the English one
+          translated, section by section and program by program; the
+          pages set without a word of the engine and every address of
+          the site is among them; every picture's program draws its
+          picture; both PDFs set, with the fonts of
+          <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>. Its parts that need the
+          engine are skipped by name without one.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code> checks its own result
+          as it goes, as this chapter says, and ends with a status other
+          than 0 at the first thing that is not there.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>agents/<wbr>run.sh</code> holds
+          <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code>, and
+          <code class="filename">tests/<wbr>install/<wbr>run.sh</code> and
+          <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> hold the
+          two installers (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">For a page written by hand the instrument is a browser. The
+      directory <code class="option"><span class="nb">--b</span>uild</code> lays out is served by a static
+      server, and the page is looked at there: that it asks no other
+      host, that its text is drawn in the site's faces, that its links
+      lead to pages that exist. A link into <code class="literal">downloads/</code>
+      or <code class="literal">play/</code> leads out of that directory and is
+      asked of the site as it is published.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 17. A Release</span></a><a rel="next" class="next" href="dev-books.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. How These Books Are Made</span></a></nav>
+</footer>
+</body>
+</html>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 14. Expressions – The Scaly Programming Language</title>
+<title>Chapter 19. Expressions – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="reference.htm" title="Part III. Language Reference">
-<link rel="prev" href="definitions.htm" title="Chapter 13. Definitions">
-<link rel="next" href="controlflow.htm" title="Chapter 15. Control Flow">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="reference.htm" title="Part IV. Language Reference">
+<link rel="prev" href="definitions.htm" title="Chapter 18. Definitions">
+<link rel="next" href="controlflow.htm" title="Chapter 20. Control Flow">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
@@ -21,88 +21,88 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 14. Expressions</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm" title="Chapter 13. Definitions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 19. Expressions</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm" title="Chapter 18. Definitions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="controlflow.htm" title="Chapter 20. Control Flow"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="expressions" class="chapter">
-<h1 class="title"><span class="label">Chapter 14. </span>Expressions</h1>
+<h1 class="title"><span class="label">Chapter 19. </span>Expressions</h1>
 <nav class="toc page-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ol>
-<li class="section"><a href="expressions.htm#expr-overview"><span class="label">14.1. </span>Overview</a></li>
-<li class="section"><a href="expressions.htm#category-LITERALS"><span class="label">14.2. </span>Literals</a><ol>
-<li class="section"><a href="expressions.htm#tests-BOOLEAN-LITERALS"><span class="label">14.2.1. </span>Boolean Literals</a></li>
-<li class="section"><a href="expressions.htm#tests-INTEGER-LITERALS"><span class="label">14.2.2. </span>Integer Literals</a></li>
-<li class="section"><a href="expressions.htm#tests-HEX-LITERALS"><span class="label">14.2.3. </span>Hexadecimal Literals</a></li>
-<li class="section"><a href="expressions.htm#tests-FLOAT-LITERALS"><span class="label">14.2.4. </span>Floating-Point Literals</a></li>
-<li class="section"><a href="expressions.htm#tests-STRING-LITERALS"><span class="label">14.2.5. </span>String Literals</a></li>
-<li class="section"><a href="expressions.htm#tests-CHARACTER-LITERALS"><span class="label">14.2.6. </span>Character Literals</a></li>
+<li class="section"><a href="expressions.htm#expr-overview"><span class="label">19.1. </span>Overview</a></li>
+<li class="section"><a href="expressions.htm#category-LITERALS"><span class="label">19.2. </span>Literals</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-LITERALS"><span class="label">19.2.1. </span>Boolean Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-INTEGER-LITERALS"><span class="label">19.2.2. </span>Integer Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-HEX-LITERALS"><span class="label">19.2.3. </span>Hexadecimal Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-FLOAT-LITERALS"><span class="label">19.2.4. </span>Floating-Point Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-STRING-LITERALS"><span class="label">19.2.5. </span>String Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-CHARACTER-LITERALS"><span class="label">19.2.6. </span>Character Literals</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-OPERATIONS"><span class="label">14.3. </span>Operations</a><ol>
-<li class="section"><a href="expressions.htm#tests-PREFIX-FUNCTIONS"><span class="label">14.3.1. </span>Prefix Operators</a></li>
-<li class="section"><a href="expressions.htm#tests-OPERATOR-CHAINS"><span class="label">14.3.2. </span>Operator Chains</a></li>
-<li class="section"><a href="expressions.htm#tests-APPLICATION"><span class="label">14.3.3. </span>Application Before Operators</a></li>
-<li class="section"><a href="expressions.htm#tests-PARENTHESES-GROUPING"><span class="label">14.3.4. </span>Parentheses and Grouping</a></li>
-<li class="section"><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION"><span class="label">14.3.5. </span>Casts Take the Whole Operation</a></li>
-<li class="section"><a href="expressions.htm#tests-IDENTIFIER-SHAPES"><span class="label">14.3.6. </span>Identifier Shapes</a></li>
-<li class="section"><a href="expressions.htm#tests-LET-BINDINGS"><span class="label">14.3.7. </span>Let Bindings</a></li>
+<li class="section"><a href="expressions.htm#category-OPERATIONS"><span class="label">19.3. </span>Operations</a><ol>
+<li class="section"><a href="expressions.htm#tests-PREFIX-FUNCTIONS"><span class="label">19.3.1. </span>Prefix Operators</a></li>
+<li class="section"><a href="expressions.htm#tests-OPERATOR-CHAINS"><span class="label">19.3.2. </span>Operator Chains</a></li>
+<li class="section"><a href="expressions.htm#tests-APPLICATION"><span class="label">19.3.3. </span>Application Before Operators</a></li>
+<li class="section"><a href="expressions.htm#tests-PARENTHESES-GROUPING"><span class="label">19.3.4. </span>Parentheses and Grouping</a></li>
+<li class="section"><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION"><span class="label">19.3.5. </span>Casts Take the Whole Operation</a></li>
+<li class="section"><a href="expressions.htm#tests-IDENTIFIER-SHAPES"><span class="label">19.3.6. </span>Identifier Shapes</a></li>
+<li class="section"><a href="expressions.htm#tests-LET-BINDINGS"><span class="label">19.3.7. </span>Let Bindings</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-TUPLES"><span class="label">14.4. </span>Tuples and Function Values</a><ol>
-<li class="section"><a href="expressions.htm#tests-TUPLE-VALUES"><span class="label">14.4.1. </span>Tuples</a></li>
-<li class="section"><a href="expressions.htm#tests-TUPLE-APPLICATION"><span class="label">14.4.2. </span>Applying a Bound Tuple</a></li>
-<li class="section"><a href="expressions.htm#tests-FUNCTION-VALUES"><span class="label">14.4.3. </span>Functions as Values</a></li>
+<li class="section"><a href="expressions.htm#category-TUPLES"><span class="label">19.4. </span>Tuples and Function Values</a><ol>
+<li class="section"><a href="expressions.htm#tests-TUPLE-VALUES"><span class="label">19.4.1. </span>Tuples</a></li>
+<li class="section"><a href="expressions.htm#tests-TUPLE-APPLICATION"><span class="label">19.4.2. </span>Applying a Bound Tuple</a></li>
+<li class="section"><a href="expressions.htm#tests-FUNCTION-VALUES"><span class="label">19.4.3. </span>Functions as Values</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-COMPARISON-OPERATORS"><span class="label">14.5. </span>Comparison Operators</a><ol>
-<li class="section"><a href="expressions.htm#tests-EQUALITY"><span class="label">14.5.1. </span>Equality</a></li>
-<li class="section"><a href="expressions.htm#tests-RELATIONAL"><span class="label">14.5.2. </span>Relational Operators</a></li>
+<li class="section"><a href="expressions.htm#category-COMPARISON-OPERATORS"><span class="label">19.5. </span>Comparison Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-EQUALITY"><span class="label">19.5.1. </span>Equality</a></li>
+<li class="section"><a href="expressions.htm#tests-RELATIONAL"><span class="label">19.5.2. </span>Relational Operators</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-BOOLEAN-OPERATORS"><span class="label">14.6. </span>Boolean Operators</a><ol>
-<li class="section"><a href="expressions.htm#tests-BOOLEAN-NEGATION"><span class="label">14.6.1. </span>Boolean Negation</a></li>
-<li class="section"><a href="expressions.htm#tests-BOOLEAN-AND-OR"><span class="label">14.6.2. </span>Boolean And/Or</a></li>
+<li class="section"><a href="expressions.htm#category-BOOLEAN-OPERATORS"><span class="label">19.6. </span>Boolean Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-NEGATION"><span class="label">19.6.1. </span>Boolean Negation</a></li>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-AND-OR"><span class="label">19.6.2. </span>Boolean And/Or</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-BITWISE-OPERATORS"><span class="label">14.7. </span>Bitwise Operators</a><ol>
-<li class="section"><a href="expressions.htm#tests-BIT-SHIFTS"><span class="label">14.7.1. </span>Bit Shifts</a></li>
+<li class="section"><a href="expressions.htm#category-BITWISE-OPERATORS"><span class="label">19.7. </span>Bitwise Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-BIT-SHIFTS"><span class="label">19.7.1. </span>Bit Shifts</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-LAMBDAS"><span class="label">14.8. </span>Lambdas</a><ol>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-APPLICATION"><span class="label">14.8.1. </span>Lambda Application</a></li>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-CAPTURES"><span class="label">14.8.2. </span>Captures</a></li>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-BLOCK-CAPTURES"><span class="label">14.8.3. </span>Captures in Braced Bodies</a></li>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-EMBEDDED"><span class="label">14.8.4. </span>Embedded Calls</a></li>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-DELEGATES"><span class="label">14.8.5. </span>Delegate Values</a></li>
-<li class="section"><a href="expressions.htm#tests-LAMBDA-CLOSURES"><span class="label">14.8.6. </span>Closures</a></li>
+<li class="section"><a href="expressions.htm#category-LAMBDAS"><span class="label">19.8. </span>Lambdas</a><ol>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-APPLICATION"><span class="label">19.8.1. </span>Lambda Application</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CAPTURES"><span class="label">19.8.2. </span>Captures</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-BLOCK-CAPTURES"><span class="label">19.8.3. </span>Captures in Braced Bodies</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-EMBEDDED"><span class="label">19.8.4. </span>Embedded Calls</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-DELEGATES"><span class="label">19.8.5. </span>Delegate Values</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CLOSURES"><span class="label">19.8.6. </span>Closures</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-CHOOSE-EXPRESSIONS"><span class="label">14.9. </span>Choose Expressions</a><ol>
-<li class="section"><a href="expressions.htm#tests-CHOOSE-ON-VARIANTS"><span class="label">14.9.1. </span>Choose on Variant Construction</a></li>
-<li class="section"><a href="expressions.htm#tests-CHOOSE-BINDING"><span class="label">14.9.2. </span>Choose with Binding</a></li>
-<li class="section"><a href="expressions.htm#tests-CHOOSE-MULTIPLE-WHEN"><span class="label">14.9.3. </span>Multiple When Clauses</a></li>
+<li class="section"><a href="expressions.htm#category-CHOOSE-EXPRESSIONS"><span class="label">19.9. </span>Choose Expressions</a><ol>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-ON-VARIANTS"><span class="label">19.9.1. </span>Choose on Variant Construction</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-BINDING"><span class="label">19.9.2. </span>Choose with Binding</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-MULTIPLE-WHEN"><span class="label">19.9.3. </span>Multiple When Clauses</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-OPTIONAL-TYPES"><span class="label">14.10. </span>Optional Types</a><ol>
-<li class="section"><a href="expressions.htm#tests-IS-NULL-CHECK"><span class="label">14.10.1. </span>Is Null Check</a></li>
-<li class="section"><a href="expressions.htm#tests-OPTIONAL-SUGAR"><span class="label">14.10.2. </span>Optional Type Sugar</a></li>
-<li class="section"><a href="expressions.htm#tests-GENERIC-OPTION"><span class="label">14.10.3. </span>Generic Option Types</a></li>
+<li class="section"><a href="expressions.htm#category-OPTIONAL-TYPES"><span class="label">19.10. </span>Optional Types</a><ol>
+<li class="section"><a href="expressions.htm#tests-IS-NULL-CHECK"><span class="label">19.10.1. </span>Is Null Check</a></li>
+<li class="section"><a href="expressions.htm#tests-OPTIONAL-SUGAR"><span class="label">19.10.2. </span>Optional Type Sugar</a></li>
+<li class="section"><a href="expressions.htm#tests-GENERIC-OPTION"><span class="label">19.10.3. </span>Generic Option Types</a></li>
 </ol>
 </li>
-<li class="section"><a href="expressions.htm#category-VARIANT-CONSTRUCTION"><span class="label">14.11. </span>Variant Construction</a><ol>
-<li class="section"><a href="expressions.htm#tests-VARIANT-CONSTRUCT"><span class="label">14.11.1. </span>Construct Variants</a></li>
-<li class="section"><a href="expressions.htm#tests-VARIANT-IS"><span class="label">14.11.2. </span>Variant Is Expression</a></li>
+<li class="section"><a href="expressions.htm#category-VARIANT-CONSTRUCTION"><span class="label">19.11. </span>Variant Construction</a><ol>
+<li class="section"><a href="expressions.htm#tests-VARIANT-CONSTRUCT"><span class="label">19.11.1. </span>Construct Variants</a></li>
+<li class="section"><a href="expressions.htm#tests-VARIANT-IS"><span class="label">19.11.2. </span>Variant Is Expression</a></li>
 </ol>
 </li>
 </ol>
 </nav>
 <section id="expr-overview" class="section">
-<h2 class="title"><span class="label">14.1. </span>Overview</h2>
+<h2 class="title"><span class="label">19.1. </span>Overview</h2>
 <p class="para"><span id="expr-overview-indexterm-1" class="indexterm"></span>Expressions are the core computational units of Scaly. <span id="expr-overview-indexterm-2" class="indexterm"></span>Every
       expression evaluates to a value; one that answers nothing answers the
       empty tuple <code class="literal">()</code>. An expression is an
@@ -163,7 +163,7 @@
       standard library, as a protocol of <em class="emphasis">pending</em> types:
       <code class="literal">a +</code> answers a value that waits for its right operand,
       and the protocol decides what an operator after it means. <span id="expr-overview-indexterm-14" class="indexterm"></span><span id="expr-overview-indexterm-15" class="indexterm"></span><span id="expr-overview-indexterm-16" class="indexterm"></span><span id="expr-overview-indexterm-17" class="indexterm"></span><span id="expr-overview-indexterm-18" class="indexterm"></span>The levels,
-      strongest first, are listed under <a class="xref" href="expressions.htm#category-OPERATIONS">Section 14.3</a>.</p>
+      strongest first, are listed under <a class="xref" href="expressions.htm#category-OPERATIONS">Section 19.3</a>.</p>
 <p class="para">Two consequences are worth knowing before reading the rest of this
       chapter:</p>
 <div class="itemizedlist">
@@ -183,10 +183,10 @@
 </div>
 </section>
 <section id="category-LITERALS" class="section">
-<h2 class="title"><span class="label">14.2. </span>Literals</h2>
+<h2 class="title"><span class="label">19.2. </span>Literals</h2>
 <p class="para">Expressions are the core computational units of Scaly. Every expression evaluates to a value.</p>
 <section id="tests-BOOLEAN-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.1. </span>Boolean Literals</h3>
+<h3 class="title"><span class="label">19.2.1. </span>Boolean Literals</h3>
 <p class="para">The boolean literals are true and false.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -212,7 +212,7 @@
 </div>
 </section>
 <section id="tests-INTEGER-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.2. </span>Integer Literals</h3>
+<h3 class="title"><span class="label">19.2.2. </span>Integer Literals</h3>
 <p class="para">Integer literals are sequences of decimal digits, optionally preceded by a minus sign for negative numbers.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -242,7 +242,7 @@
 </div>
 </section>
 <section id="tests-HEX-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.3. </span>Hexadecimal Literals</h3>
+<h3 class="title"><span class="label">19.2.3. </span>Hexadecimal Literals</h3>
 <p class="para">Hexadecimal literals start with 0x or 0X followed by hexadecimal digits (0-9, a-f, A-F).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -272,7 +272,7 @@
 </div>
 </section>
 <section id="tests-FLOAT-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.4. </span>Floating-Point Literals</h3>
+<h3 class="title"><span class="label">19.2.4. </span>Floating-Point Literals</h3>
 <p class="para">Floating-point literals contain a decimal point separating the integer and fractional parts.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -302,7 +302,7 @@
 </div>
 </section>
 <section id="tests-STRING-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.5. </span>String Literals</h3>
+<h3 class="title"><span class="label">19.2.5. </span>String Literals</h3>
 <p class="para">String literals are enclosed in double quotes. They may span multiple lines, with line breaks preserved in the resulting string.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -327,7 +327,7 @@
 </div>
 </section>
 <section id="tests-CHARACTER-LITERALS" class="section">
-<h3 class="title"><span class="label">14.2.6. </span>Character Literals</h3>
+<h3 class="title"><span class="label">19.2.6. </span>Character Literals</h3>
 <p class="para">A character is written as a string literal of one character wherever a char is expected: a char parameter, a typed binding, or the cast <code class="literal">as char</code>.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -353,10 +353,10 @@
 </section>
 </section>
 <section id="category-OPERATIONS" class="section">
-<h2 class="title"><span class="label">14.3. </span>Operations</h2>
+<h2 class="title"><span class="label">19.3. </span>Operations</h2>
 <p class="para">An operation is a sequence of things: values, names, operator names, tuples in parentheses, vector literals in brackets and blocks in braces, each perhaps followed by a member access with a dot. The compiler reads the sequence from left to right and holds one current value; the TYPE of that value says what the next thing means. A tuple after a function is the call, a tuple after a type the construction, a vector literal after a value the indexing, an operator name after a value one of the operators its type declares. Parentheses, brackets, braces and the dot are what structure a sequence, and nothing else does. An operation ends with a colon, a line break, or anything that is not part of it.</p>
 <section id="tests-PREFIX-FUNCTIONS" class="section">
-<h3 class="title"><span class="label">14.3.1. </span>Prefix Operators</h3>
+<h3 class="title"><span class="label">19.3.1. </span>Prefix Operators</h3>
 <p class="para">Where a value is expected an operator name is a prefix: it takes the next value as its operand. A value is expected at the start of an operation, after an operator, after a function, and after another prefix, so <code class="literal">a - <span class="nb">-2</span></code> subtracts minus two, <code class="literal">twice <span class="nb">-5</span></code> is <code class="literal">twice(<span class="nb">-5</span>)</code>, and <code class="literal">not not a</code> reads as written. An <code class="literal">=</code> at the start of an operation does nothing, so <code class="literal">let a = 42</code> reads as <code class="literal">let a 42</code>.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -410,7 +410,7 @@ twice -5</code></pre>
 </div>
 </section>
 <section id="tests-OPERATOR-CHAINS" class="section">
-<h3 class="title"><span class="label">14.3.2. </span>Operator Chains</h3>
+<h3 class="title"><span class="label">19.3.2. </span>Operator Chains</h3>
 <p class="para">Several operators in a row combine by their binding strength, which the standard library states as a protocol of pending types: the compiler itself has no precedence table. Strongest first, the levels are <code class="literal">*</code> <code class="literal">/</code> <code class="literal">%</code> <code class="literal">div</code> <code class="literal">mod</code>; <code class="literal">+</code> <code class="literal">-</code>; <code class="literal">&#60;&#60;</code> <code class="literal">&#62;&#62;</code>; <code class="literal">&#60;</code> <code class="literal">&#62;</code> <code class="literal">&#60;=</code> <code class="literal">&#62;=</code>; <code class="literal">=</code> <code class="literal">&#60;&#62;</code>; <code class="literal">&#38;</code>; <code class="literal">xor</code>; <code class="literal">|</code>; <code class="literal">and</code> <code class="literal">&#38;&#38;</code>; <code class="literal">or</code> <code class="literal">||</code>. An operator a type declares that no level names, such as <code class="literal">==</code> or a text name, binds most weakly of all. Operators of one level combine from left to right.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -468,7 +468,7 @@ twice -5</code></pre>
 </div>
 </section>
 <section id="tests-APPLICATION" class="section">
-<h3 class="title"><span class="label">14.3.3. </span>Application Before Operators</h3>
+<h3 class="title"><span class="label">19.3.3. </span>Application Before Operators</h3>
 <p class="para">Before an operator takes the thing that follows it, that thing takes what is applied to it: a function its tuple, a value its vector literal, anything its members. So <code class="literal">a + f(1)</code> adds the call's result, and <code class="literal">a + v[i]</code> the element. A function called without parentheses takes exactly one thing; an argument that is itself a call, an indexing or a construction takes its parentheses, <code class="literal">print(f(x))</code>.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -502,7 +502,7 @@ twice 21</code></pre>
 </div>
 </section>
 <section id="tests-PARENTHESES-GROUPING" class="section">
-<h3 class="title"><span class="label">14.3.4. </span>Parentheses and Grouping</h3>
+<h3 class="title"><span class="label">19.3.4. </span>Parentheses and Grouping</h3>
 <p class="para">Parentheses around a single value group it: <code class="literal">(a)</code> is <code class="literal">a</code>. The group is read as an operation of its own, so a prefix may begin it inside a longer chain, and it combines first.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -532,7 +532,7 @@ twice 21</code></pre>
 </div>
 </section>
 <section id="tests-CASTS-WHOLE-OPERATION" class="section">
-<h3 class="title"><span class="label">14.3.5. </span>Casts Take the Whole Operation</h3>
+<h3 class="title"><span class="label">19.3.5. </span>Casts Take the Whole Operation</h3>
 <p class="para">A cast <code class="literal">as T</code> and a test <code class="literal">is T</code> apply to the whole operation before them: <code class="literal">a + b as T</code> is <code class="literal">(a + b) as T</code>. A cast of the right side alone takes parentheses.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -566,7 +566,7 @@ a + (b as int)</code></pre>
 </div>
 </section>
 <section id="tests-IDENTIFIER-SHAPES" class="section">
-<h3 class="title"><span class="label">14.3.6. </span>Identifier Shapes</h3>
+<h3 class="title"><span class="label">19.3.6. </span>Identifier Shapes</h3>
 <p class="para">Identifiers can have name shape (alphanumeric) or operator shape (symbols). The shape is purely lexical and does not determine behavior: what a name means depends on its declaration and on what the operation holds when it is reached.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -592,7 +592,7 @@ a + (b as int)</code></pre>
 </div>
 </section>
 <section id="tests-LET-BINDINGS" class="section">
-<h3 class="title"><span class="label">14.3.7. </span>Let Bindings</h3>
+<h3 class="title"><span class="label">19.3.7. </span>Let Bindings</h3>
 <p class="para">Let bindings introduce local variables. The syntax is let followed by a name and a value expression (no equals sign). Multiple statements are separated by colons or newlines.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -639,10 +639,10 @@ x * 2</code></pre>
 </section>
 </section>
 <section id="category-TUPLES" class="section">
-<h2 class="title"><span class="label">14.4. </span>Tuples and Function Values</h2>
+<h2 class="title"><span class="label">19.4. </span>Tuples and Function Values</h2>
 <p class="para">A tuple is a value: an anonymous record written in parentheses. Its components may carry labels, and its type is written the same way, <code class="literal">(int, String)</code>. The empty tuple <code class="literal">()</code> is the type of no value, which a routine without a result answers. Functions are values too: a name bound to a function, or a method bound to its receiver, is called later like the function itself.</p>
 <section id="tests-TUPLE-VALUES" class="section">
-<h3 class="title"><span class="label">14.4.1. </span>Tuples</h3>
+<h3 class="title"><span class="label">19.4.1. </span>Tuples</h3>
 <p class="para">A labelled component is read by its label. Unlabelled components are reached by decomposition, <code class="literal">let (a, b) t</code>; a tuple is not an array and has no indexing. A routine returns several values as a tuple.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -683,7 +683,7 @@ p + q</code></pre>
 </div>
 </section>
 <section id="tests-TUPLE-APPLICATION" class="section">
-<h3 class="title"><span class="label">14.4.2. </span>Applying a Bound Tuple</h3>
+<h3 class="title"><span class="label">19.4.2. </span>Applying a Bound Tuple</h3>
 <p class="para">A tuple bound to a name stands for its components where it is applied: <code class="literal">f args</code> calls f with them, and <code class="literal">Point(args)</code> builds the record from them. Its components are evaluated once, when it is bound.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -719,7 +719,7 @@ p.y</code></pre>
 </div>
 </section>
 <section id="tests-FUNCTION-VALUES" class="section">
-<h3 class="title"><span class="label">14.4.3. </span>Functions as Values</h3>
+<h3 class="title"><span class="label">19.4.3. </span>Functions as Values</h3>
 <p class="para"><code class="literal">let g twice</code> binds the function at compile time and costs nothing; <code class="literal">g(21)</code> is a direct call. <code class="literal">x.m</code> without a tuple is the method bound to its receiver. Where a delegate type is declared, a named function becomes a closure value, chosen by the delegate's signature.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -770,10 +770,10 @@ apply(twice, 21)</code></pre>
 </section>
 </section>
 <section id="category-COMPARISON-OPERATORS" class="section">
-<h2 class="title"><span class="label">14.5. </span>Comparison Operators</h2>
+<h2 class="title"><span class="label">19.5. </span>Comparison Operators</h2>
 <p class="para">Comparison operators compare two values and return a boolean result.</p>
 <section id="tests-EQUALITY" class="section">
-<h3 class="title"><span class="label">14.5.1. </span>Equality</h3>
+<h3 class="title"><span class="label">19.5.1. </span>Equality</h3>
 <p class="para">The equality operator (=) tests if two values are equal. The inequality operator (not equal to) tests if two values are different.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -807,7 +807,7 @@ apply(twice, 21)</code></pre>
 </div>
 </section>
 <section id="tests-RELATIONAL" class="section">
-<h3 class="title"><span class="label">14.5.2. </span>Relational Operators</h3>
+<h3 class="title"><span class="label">19.5.2. </span>Relational Operators</h3>
 <p class="para">Relational operators compare the ordering of values.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -857,10 +857,10 @@ apply(twice, 21)</code></pre>
 </section>
 </section>
 <section id="category-BOOLEAN-OPERATORS" class="section">
-<h2 class="title"><span class="label">14.6. </span>Boolean Operators</h2>
+<h2 class="title"><span class="label">19.6. </span>Boolean Operators</h2>
 <p class="para">Boolean operators combine boolean values.</p>
 <section id="tests-BOOLEAN-NEGATION" class="section">
-<h3 class="title"><span class="label">14.6.1. </span>Boolean Negation</h3>
+<h3 class="title"><span class="label">19.6.1. </span>Boolean Negation</h3>
 <p class="para">The word operator <code class="literal">not</code> negates a boolean value. The tilde is the bitwise complement, which on a bool is the same. The exclamation mark is not negation in Scaly: it is the sigil of the thrown lifetime.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -894,7 +894,7 @@ apply(twice, 21)</code></pre>
 </div>
 </section>
 <section id="tests-BOOLEAN-AND-OR" class="section">
-<h3 class="title"><span class="label">14.6.2. </span>Boolean And/Or</h3>
+<h3 class="title"><span class="label">19.6.2. </span>Boolean And/Or</h3>
 <p class="para">The operators <code class="literal">and</code> and <code class="literal">or</code> (also spelled <code class="literal">&#38;&#38;</code> and <code class="literal">||</code>) are declared by the standard library with a lazy right operand: the right side is evaluated only where the left one does not decide. The bitwise operators <code class="literal">&#38;</code>, <code class="literal">|</code> and <code class="literal">xor</code> combine two bools as well, and evaluate both sides.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -962,10 +962,10 @@ true or noisy()</code></pre>
 </section>
 </section>
 <section id="category-BITWISE-OPERATORS" class="section">
-<h2 class="title"><span class="label">14.7. </span>Bitwise Operators</h2>
+<h2 class="title"><span class="label">19.7. </span>Bitwise Operators</h2>
 <p class="para">Bitwise operators manipulate integer values at the bit level.</p>
 <section id="tests-BIT-SHIFTS" class="section">
-<h3 class="title"><span class="label">14.7.1. </span>Bit Shifts</h3>
+<h3 class="title"><span class="label">19.7.1. </span>Bit Shifts</h3>
 <p class="para">The left shift operator shifts bits to the left, effectively multiplying by powers of two. The right shift operator shifts bits to the right, effectively dividing by powers of two.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -999,13 +999,13 @@ true or noisy()</code></pre>
 </section>
 </section>
 <section id="category-LAMBDAS" class="section">
-<h2 class="title"><span class="label">14.8. </span>Lambdas</h2>
+<h2 class="title"><span class="label">19.8. </span>Lambdas</h2>
 <p class="para">A lambda is an anonymous function written with a backslash:
     <code class="literal">\params: body</code>. Parameters are space-separated. A lambda bound to a name
     and applied to arguments is monomorphized at the call site for those
     argument types, so the same lambda works at any argument type.</p>
 <section id="tests-LAMBDA-APPLICATION" class="section">
-<h3 class="title"><span class="label">14.8.1. </span>Lambda Application</h3>
+<h3 class="title"><span class="label">19.8.1. </span>Lambda Application</h3>
 <p class="para">A lambda bound to a name can be called like a function.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1046,7 +1046,7 @@ a + b</code></pre>
 </div>
 </section>
 <section id="tests-LAMBDA-CAPTURES" class="section">
-<h3 class="title"><span class="label">14.8.2. </span>Captures</h3>
+<h3 class="title"><span class="label">19.8.2. </span>Captures</h3>
 <p class="para">A lambda captures enclosing variables by value. The captured
         value is fixed when the lambda is applied.</p>
 <div class="informaltable">
@@ -1082,7 +1082,7 @@ g(10)</code></pre>
 </div>
 </section>
 <section id="tests-LAMBDA-BLOCK-CAPTURES" class="section">
-<h3 class="title"><span class="label">14.8.3. </span>Captures in Braced Bodies</h3>
+<h3 class="title"><span class="label">19.8.3. </span>Captures in Braced Bodies</h3>
 <p class="para">Capture discovery reaches inside a braced body, and a body-local
         binding that shadows an enclosing name is the local, not a capture.</p>
 <div class="informaltable">
@@ -1118,7 +1118,7 @@ shade(5)</code></pre>
 </div>
 </section>
 <section id="tests-LAMBDA-EMBEDDED" class="section">
-<h3 class="title"><span class="label">14.8.4. </span>Embedded Calls</h3>
+<h3 class="title"><span class="label">19.8.4. </span>Embedded Calls</h3>
 <p class="para">A lambda call may appear anywhere inside a larger expression, not
         only as the whole right-hand side of a binding. Like every application,
         each call takes its arguments before the operators around it combine.</p>
@@ -1162,7 +1162,7 @@ cap(1) + cap(2)</code></pre>
 </div>
 </section>
 <section id="tests-LAMBDA-DELEGATES" class="section">
-<h3 class="title"><span class="label">14.8.5. </span>Delegate Values</h3>
+<h3 class="title"><span class="label">19.8.5. </span>Delegate Values</h3>
 <p class="para">A <code class="literal">delegate</code> names a function type. A non-capturing lambda assigned
         to a delegate-typed binding is a function-pointer value that can be passed
         to a function and called indirectly. A lambda literal may also be passed
@@ -1203,7 +1203,7 @@ twice(dbl, 20)</code></pre>
 </div>
 </section>
 <section id="tests-LAMBDA-CLOSURES" class="section">
-<h3 class="title"><span class="label">14.8.6. </span>Closures</h3>
+<h3 class="title"><span class="label">19.8.6. </span>Closures</h3>
 <p class="para">A capturing lambda assigned to a delegate type is a true closure
         value carrying the captured variables. (Closures returned from a
         function escape onto the caller's region -- see the escaping-closure AOT
@@ -1235,10 +1235,10 @@ apply(add, 5)</code></pre>
 </section>
 </section>
 <section id="category-CHOOSE-EXPRESSIONS" class="section">
-<h2 class="title"><span class="label">14.9. </span>Choose Expressions</h2>
+<h2 class="title"><span class="label">19.9. </span>Choose Expressions</h2>
 <p class="para">Choose expressions pattern match on union types, allowing different code paths based on which variant is present.</p>
 <section id="tests-CHOOSE-ON-VARIANTS" class="section">
-<h3 class="title"><span class="label">14.9.1. </span>Choose on Variant Construction</h3>
+<h3 class="title"><span class="label">19.9.1. </span>Choose on Variant Construction</h3>
 <p class="para">Choose can match directly on constructed variants.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1270,7 +1270,7 @@ choose Option.None: when v: Some: v else 0</code></pre>
 </div>
 </section>
 <section id="tests-CHOOSE-BINDING" class="section">
-<h3 class="title"><span class="label">14.9.2. </span>Choose with Binding</h3>
+<h3 class="title"><span class="label">19.9.2. </span>Choose with Binding</h3>
 <p class="para">When a variant carries a value, the value can be bound to a name.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1295,7 +1295,7 @@ choose Result.Ok(42): when x: Ok: x + 1 else 0</code></pre>
 </div>
 </section>
 <section id="tests-CHOOSE-MULTIPLE-WHEN" class="section">
-<h3 class="title"><span class="label">14.9.3. </span>Multiple When Clauses</h3>
+<h3 class="title"><span class="label">19.9.3. </span>Multiple When Clauses</h3>
 <p class="para">Choose can have multiple when clauses to match different variants.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1327,10 +1327,10 @@ choose Result.Err(5): when x: Ok: x when e: Err: e + 100</code></pre>
 </section>
 </section>
 <section id="category-OPTIONAL-TYPES" class="section">
-<h2 class="title"><span class="label">14.10. </span>Optional Types</h2>
+<h2 class="title"><span class="label">19.10. </span>Optional Types</h2>
 <p class="para">Optional types use null pointer optimization (NPO) for efficient representation.</p>
 <section id="tests-IS-NULL-CHECK" class="section">
-<h3 class="title"><span class="label">14.10.1. </span>Is Null Check</h3>
+<h3 class="title"><span class="label">19.10.1. </span>Is Null Check</h3>
 <p class="para">The is null expression checks if an optional value is None.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1364,7 +1364,7 @@ check(Option[int].Some(42))</code></pre>
 </div>
 </section>
 <section id="tests-OPTIONAL-SUGAR" class="section">
-<h3 class="title"><span class="label">14.10.2. </span>Optional Type Sugar</h3>
+<h3 class="title"><span class="label">19.10.2. </span>Optional Type Sugar</h3>
 <p class="para">T? is syntactic sugar for Option[T].</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1390,7 +1390,7 @@ unwrap(Option[int].Some(42))</code></pre>
 </div>
 </section>
 <section id="tests-GENERIC-OPTION" class="section">
-<h3 class="title"><span class="label">14.10.3. </span>Generic Option Types</h3>
+<h3 class="title"><span class="label">19.10.3. </span>Generic Option Types</h3>
 <p class="para">Generic unions like Option[T] work with choose for pattern matching.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1422,10 +1422,10 @@ choose Option[int].None: when v: Some: v else -1</code></pre>
 </section>
 </section>
 <section id="category-VARIANT-CONSTRUCTION" class="section">
-<h2 class="title"><span class="label">14.11. </span>Variant Construction</h2>
+<h2 class="title"><span class="label">19.11. </span>Variant Construction</h2>
 <p class="para">Union variants can be constructed explicitly using Type.Variant syntax.</p>
 <section id="tests-VARIANT-CONSTRUCT" class="section">
-<h3 class="title"><span class="label">14.11.1. </span>Construct Variants</h3>
+<h3 class="title"><span class="label">19.11.1. </span>Construct Variants</h3>
 <p class="para">Variants are constructed with Type.Variant(value) syntax.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1457,7 +1457,7 @@ choose Result.Error(100): when e: Error: e else 0</code></pre>
 </div>
 </section>
 <section id="tests-VARIANT-IS" class="section">
-<h3 class="title"><span class="label">14.11.2. </span>Variant Is Expression</h3>
+<h3 class="title"><span class="label">19.11.2. </span>Variant Is Expression</h3>
 <p class="para">The is expression tests if a union value matches a variant.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -1491,7 +1491,7 @@ if Result.Error(33) is Ok : 1 else 0</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Definitions</span></a><a rel="next" class="next" href="controlflow.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Control Flow</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. Definitions</span></a><a rel="next" class="next" href="controlflow.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Control Flow</span></a></nav>
 </footer>
 </body>
 </html>

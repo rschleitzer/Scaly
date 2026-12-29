@@ -27,7 +27,12 @@
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
 
-let b other.unwrap()   ; the option's: the Box, or a trap</programlisting>
+let b other.unwrap()   ; the option's: the Box, without a test</programlisting>
+    <para>The option's <literal>unwrap</literal> tests nothing. On a value
+      that is nothing it answers all the same, and what the program reads
+      from the answer is without meaning, or ends the program without a
+      message (<xref linkend="failures-unnoticed"/>,
+      <xref linkend="failures-not-caught"/>).</para>
   </section>
 
   &generated-controlflow;

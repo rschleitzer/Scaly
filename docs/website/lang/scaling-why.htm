@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 3. Why Scaly Can Scale – The Scaly Programming Language</title>
+<title>Chapter 3. Why Scaly Can Scale – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="home" href="index.html" title="The Scaly Book">
 <link rel="up" href="scaling.htm" title="Part II. Scaling">
 <link rel="prev" href="scaling.htm" title="Part II. Scaling">
 <link rel="next" href="scaling-loops.htm" title="Chapter 4. Loops on All Cores">
@@ -21,10 +21,10 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 3. Why Scaly Can Scale</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-loops.htm" title="Chapter 4. Loops on All Cores"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 3. Why Scaly Can Scale</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-loops.htm" title="Chapter 4. Loops on All Cores"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
@@ -120,7 +120,7 @@ sum of squares below 1000: 332833500</pre>
       says which: each parameter it writes is marked <code class="code">mutable</code>,
       the receiver <code class="code">this</code> included, <span id="scaling-why-mutable-indexterm-3" class="indexterm"></span>and each global it writes is
       named after its signature. The compiler checks the marks against the
-      body, so they cannot lie (<a class="xref" href="types.htm#types-params-mutation">Section 11.8.2</a>).
+      body, so they cannot lie (<a class="xref" href="types.htm#types-params-mutation">Section 16.8.2</a>).
       A loop that hands its own state to a procedure that writes it keeps its
       order — here every round adds to the one <code class="code">log</code>:</p>
 <pre class="programlisting">
@@ -160,7 +160,7 @@ round 2</pre>
       longer — and a region is released as a whole. The compiler works out
       which region each value belongs to, and an escape checker refuses a
       program in which a value would outlive its region
-      (<a class="xref" href="types.htm#types-lifetimes">Section 11.14</a>; <a class="xref" href="appendix-heritage.htm#heritage-memory">Section D.5</a>
+      (<a class="xref" href="types.htm#types-lifetimes">Section 16.14</a>; <a class="xref" href="appendix-heritage.htm#heritage-memory">Section D.5</a>
       tells where the idea comes from).</p>
 <p class="para">For a loop on many cores that means there is nothing to take turns
       at. A worker allocates from pages of its own, so the rounds do not

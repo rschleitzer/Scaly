@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. Fonts – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-file.html" title="Chapter 2. How the File Is Written">
+<link rel="next" href="dev-images.html" title="Chapter 4. Images and Forms">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 3. Fonts</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-file.html" title="Chapter 2. How the File Is Written"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-images.html" title="Chapter 4. Images and Forms"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="dev-fonts" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>Fonts</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard"><span class="label">3.1. </span>The Standard Fonts</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-encode"><span class="label">3.1.1. </span>From a Character to a Code</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-metrics"><span class="label">3.1.2. </span>The Table of Widths</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-decode"><span class="label">3.1.3. </span>Reading UTF-8</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard-object"><span class="label">3.1.4. </span>What Is Written for One</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record"><span class="label">3.2. </span>A Font Given Is a Record of Numbers</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-parse"><span class="label">3.3. </span>Reading a Font File</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-name"><span class="label">3.3.1. </span>The Name</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-line"><span class="label">3.3.2. </span>The Scores and the Line</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-glyph"><span class="label">3.4. </span>From a Character to Its Glyph and Its Advance</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-kerning"><span class="label">3.5. </span>Kerning</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-math"><span class="label">3.6. </span>The Constants for Formulas</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-text"><span class="label">3.7. </span>Text in a Font Given</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset"><span class="label">3.8. </span>The Subset</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-objects"><span class="label">3.9. </span>The Five Objects of a Font Given</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-files"><span class="label">3.10. </span>The Font Files of a Directory</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-must"><span class="label">3.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-generated"><span class="label">3.11.1. </span>The Table of Widths Is Generated, Never Edited</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-measured"><span class="label">3.11.2. </span>What Is Measured Is What Is Set</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-numbers"><span class="label">3.11.3. </span>A Subset Keeps Every Glyph's Number</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record-whole"><span class="label">3.11.4. </span>A Font Is a Whole Record or No Record</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-reads"><span class="label">3.11.5. </span>A Font's Bytes Are Read Through Functions That Answer 0 Beyond the End</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-buffer"><span class="label">3.11.6. </span>The Bytes of a Font Given Are Never Moved</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-bit-entry"><span class="label">3.11.7. </span>A Glyph's Bit and Its Entry in the List Go Together</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-gpos-alone"><span class="label">3.11.8. </span>A Font With the Feature Is Kerned by It Alone</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset-order"><span class="label">3.11.9. </span>A Table of the Subset Is Counted and Stands in the Order of the Names</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tiny"><span class="label">3.11.10. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tests"><span class="label">3.12. </span>The Tests That Hold the Fonts</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-fonts-indexterm-1" class="indexterm"></span>A document sets text in two kinds of fonts, and the package
+    treats them in two ways that share nothing but the calls a program
+    makes. A standard font is a number and a row of a table of widths:
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Font<wbr>.scaly</code> and
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code>. A font
+    given is a file that is read where it lies:
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code> finds
+    its tables, answers which glyph a character has and how wide it
+    is, and writes the font again with the glyphs a document used.
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> holds
+    both together: it measures, sets the text, and writes the font
+    objects. <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>FontFiles<wbr>.scaly</code>
+    stands beside all of it and finds font files by the names they
+    carry. What a program gets of all this is said in
+    <a class="xref" href="ref-fonts.html">Chapter 12, “Fonts in the File” in <cite>User's Guide</cite></a>; this chapter says how it is
+    made.</p>
+<p class="para">A font file is a directory of tables, each named by four
+    characters: <code class="literal">head</code> with the font's units and its
+    box, <code class="literal">cmap</code> with the map from characters to
+    glyphs, <code class="literal">hmtx</code> with the widths,
+    <code class="literal">glyf</code> with the outlines, and so on. All numbers
+    in it have their highest byte first. That is all a reader of this
+    chapter needs to know of the inside of a font beforehand; the
+    tables are explained where they are read.</p>
+<section id="dev-fonts-standard" class="section">
+<h2 class="title"><span class="label">3.1. </span>The Standard Fonts</h2>
+<p class="para"><span id="dev-fonts-standard-indexterm-1" class="indexterm"></span><span id="dev-fonts-standard-indexterm-2" class="indexterm"></span>A standard font is its number, 0 to 11: a family --
+      <code class="constant">PDF_HELVETICA</code> 0,
+      <code class="constant">PDF_TIMES</code> 4, <code class="constant">PDF_COURIER</code>
+      8 -- plus <code class="constant">PDF_BOLD</code> 1 plus
+      <code class="constant">PDF_ITALIC</code> 2. Nothing is kept for one; every
+      function of <code class="classname">PdfFont</code> takes the number and
+      computes. <code class="constant">PDF_FONT_<wbr>COUNT</code>, 12, is where the
+      numbers of the fonts given begin, and every procedure of the
+      document that takes a font asks first on which side of it the
+      number lies.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> select(family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-standard-indexterm-3" class="indexterm"></span><code class="function">select</code> looks for words in the family
+      name, the letters A to Z in either case
+      (<code class="function">names</code>), in this order: a name with
+      <code class="literal">courier</code>, <code class="literal">mono</code> or
+      <code class="literal">typewriter</code> in it is Courier; else one with
+      <code class="literal">sans</code>, <code class="literal">helvetica</code> or
+      <code class="literal">arial</code> is Helvetica; else one with
+      <code class="literal">times</code>, <code class="literal">serif</code>,
+      <code class="literal">roman</code>, <code class="literal">palatino</code>,
+      <code class="literal">georgia</code>, <code class="literal">schoolbook</code>,
+      <code class="literal">bookman</code> or <code class="literal">garamond</code> is
+      Times; any other is Helvetica. The order matters: "Sans Serif"
+      holds both <code class="literal">sans</code> and <code class="literal">serif</code>
+      and is Helvetica because the second test comes first.</p>
+<section id="dev-fonts-encode" class="section">
+<h3 class="title"><span class="label">3.1.1. </span>From a Character to a Code</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> encode(ch: u32) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="dev-fonts-encode-indexterm-1" class="indexterm"></span><span id="dev-fonts-encode-indexterm-2" class="indexterm"></span><span id="dev-fonts-encode-indexterm-3" class="indexterm"></span>The standard fonts are written with the encoding a PDF
+        calls WinAnsiEncoding, Windows code page 1252, one byte a
+        character. <code class="function">encode</code> answers the code of a
+        character, 0 for one the encoding lacks. The characters from
+        U+0020 to U+007E and from U+00A0 to U+00FF are their own
+        codes. The codes 128 to 159 hold characters from elsewhere in
+        Unicode -- the euro sign, the dashes, the typographic quotes
+        --, and the table <code class="constant">PDF_WINANSI_HIGH</code> has
+        the character of each, 0 for the five codes the encoding
+        leaves undefined; <code class="function">encode</code> searches it.
+        Last come a few characters the encoding lacks and another
+        stands in for: the hyphens U+2010 and U+2011 and the minus
+        sign U+2212 become the hyphen-minus, the spaces of fixed
+        width U+2000 to U+200A the space, the horizontal bar U+2015
+        the em dash. <code class="function">has_character</code> asks
+        <code class="function">encode</code> and takes a 0 for no. Whoever sets
+        or measures with it puts
+        the code of the question mark, 0x3F, in place of a 0:
+        <code class="function">PdfFont<wbr>.text_<wbr>width</code>,
+        <code class="function">PdfDocument<wbr>.advance</code> and
+        <code class="function">show_text</code> do so alike
+        (<a class="xref" href="dev-fonts.html#dev-fonts-measured">Section 3.11.2</a>).</p>
+</section>
+<section id="dev-fonts-metrics" class="section">
+<h3 class="title"><span class="label">3.1.2. </span>The Table of Widths</h3>
+<p class="para"><span id="dev-fonts-metrics-indexterm-1" class="indexterm"></span><span id="dev-fonts-metrics-indexterm-2" class="indexterm"></span><span id="dev-fonts-metrics-indexterm-3" class="indexterm"></span><code class="constant">PDF_METRICS</code> is one array of integers:
+        for each of the eight proportional fonts, in the order of
+        their numbers, a row of <code class="constant">PDF_METRICS_ROW</code>
+        224 widths, those of the codes 32 to 255 in thousandths of
+        the font size. <code class="function">width</code> answers 600 for a
+        font from <code class="constant">PDF_COURIER</code> on, whatever the
+        code -- the four Courier fonts have no row --, 0 for a code
+        below 32, and else the entry at the font's number times 224
+        plus the code less 32. A code the encoding leaves undefined
+        has the width 0.</p>
+<p class="para">The file is generated.
+        <code class="filename">tools/<wbr>metrics.py</code> reads the Adobe Font
+        Metrics files of the eight fonts in
+        <code class="filename">tools<span class="nb">/a</span>fm/</code>. Such a file has a line for
+        every glyph of the font with its width
+        (<code class="literal">WX</code>) and its name (<code class="literal">N</code>),
+        and it is the name that counts: the script has the glyph name
+        of every code of the encoding -- <code class="literal">space</code> to
+        <code class="literal">asciitilde</code> for 32 to 126,
+        <code class="literal">Euro</code> and its neighbours for 128 to 159,
+        <code class="literal">exclamdown</code> to
+        <code class="literal">ydieresis</code> from 161 on, with
+        <code class="literal">space</code> at 160 and <code class="literal">hyphen</code>
+        at 173 -- and writes for each code the width of the glyph of
+        that name, 0 where the code has none. It writes the table
+        <code class="constant">PDF_WINANSI_HIGH</code> too, from what Python's
+        own code page 1252 says of the codes 128 to 159. With
+        <code class="option"><span class="nb">--c</span>heck</code> it writes nothing and compares the
+        file in the tree with what it would write.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tools/metrics.py --check</code></pre>
+</section>
+<section id="dev-fonts-decode" class="section">
+<h3 class="title"><span class="label">3.1.3. </span>Reading UTF-8</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decode(text: Slice[u8], at: size_t) <span class="k">returns</span> u32
+<span class="k">function</span> decoded(text: Slice[u8], at: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="dev-fonts-decode-indexterm-1" class="indexterm"></span><span id="dev-fonts-decode-indexterm-2" class="indexterm"></span><span id="dev-fonts-decode-indexterm-3" class="indexterm"></span>Every walk over a text in the package is the same two
+        calls: <code class="function">decode</code> answers the character that
+        begins at a place, <code class="function">decoded</code> how many
+        bytes it takes. <code class="function">decoded</code> reads the first
+        byte for the length -- two, three or four bytes -- and
+        answers 1 where that many bytes are not there, where one of
+        them is not a continuation byte, and for a byte that begins
+        no character at all. For such a byte
+        <code class="function">decode</code> answers U+FFFD. So a text that is
+        no UTF-8 never stops a walk and never reads behind its end:
+        each byte that fits nowhere is one U+FFFD, which a standard
+        font sets as a question mark and a font given looks up like
+        any character. Only the form is looked at; a character
+        written with more bytes than it needs is taken as it
+        is.</p>
+</section>
+<section id="dev-fonts-standard-object" class="section">
+<h3 class="title"><span class="label">3.1.4. </span>What Is Written for One</h3>
+<p class="para"><span id="dev-fonts-standard-object-indexterm-1" class="indexterm"></span><code class="function">show_text</code> sets the font's bit in
+        <code class="property">fonts_used</code>, turns the text into codes
+        and writes them as a string. For every bit set
+        <code class="function">finish</code> writes one object: a dictionary
+        with <code class="literal"><span class="nb">/S</span>ubtype <span class="nb">/T</span>ype1</code>, the name
+        <code class="function">base_name</code> answers as
+        <code class="literal"><span class="nb">/B</span>aseFont</code>, and <code class="literal"><span class="nb">/E</span>ncoding
+        <span class="nb">/W</span>inAnsiEncoding</code>. On a page the font is called
+        <code class="literal"><span class="nb">/F</span></code> and its number plus one. The functions
+        <code class="function">ascender</code> and
+        <code class="function">descender</code> answer three fixed pairs of
+        numbers, one a family, in thousandths of the size;
+        <code class="function">PdfDocument<wbr>.descent</code> uses the
+        second.</p>
+</section>
+</section>
+<section id="dev-fonts-record" class="section">
+<h2 class="title"><span class="label">3.2. </span>A Font Given Is a Record of Numbers</h2>
+<p class="para"><span id="dev-fonts-record-indexterm-1" class="indexterm"></span><span id="dev-fonts-record-indexterm-2" class="indexterm"></span><span id="dev-fonts-record-indexterm-3" class="indexterm"></span><span id="dev-fonts-record-indexterm-4" class="indexterm"></span><span id="dev-fonts-record-indexterm-5" class="indexterm"></span>Nothing is built up from a font file: no list of glyphs, no
+      map of characters, no table of pairs.
+      <code class="function">add_font</code> appends the file's bytes to the
+      document's buffer <code class="property">font_data</code>, where the
+      files of all fonts given lie one after the other, and
+      <code class="function">PdfTrueType<wbr>.parse</code> appends a record of
+      <code class="constant">PTT_SIZE</code> 47 integers to
+      <code class="property">font_records</code> and the font's PostScript name
+      to <code class="property">font_names</code>. The record says where the
+      font's tables are in the buffer and holds the few values a PDF
+      asks for. Every question -- which glyph, how wide, what kerning
+      -- is answered from the tables as they stand, by a function that
+      is handed the buffer, the list of records and the place
+      <code class="literal">r</code> where the font's record begins. The type
+      <code class="classname">PdfTrueType</code> itself holds nothing; its
+      procedures are called by its name.</p>
+<p class="para">The number <code class="function">add_font</code> answers is
+      <code class="constant">PDF_FONT_<wbr>COUNT</code> plus the count of records
+      before this one, and every procedure of the document finds the
+      record back as the number less 12, times
+      <code class="constant">PTT_SIZE</code>. Beside the record the document
+      keeps three numbers of its own for each font in
+      <code class="property">font_state</code>
+      (<code class="constant">PDF_FONT_REC</code>): where the font's bits begin
+      in <code class="property">glyphs_used</code>, which has one bit for every
+      glyph of every font; whether a page set text in it; and the
+      number of its first object, given by
+      <code class="function">finish</code>.</p>
+<p class="para">The fields of a record, by the constants that name their
+      places. An offset is counted from the beginning of
+      <code class="property">font_data</code>; a value "of the font" is in the
+      font's own units.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 40%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">field</th>
+<th class="entry" scope="col">what it holds</th>
+<th class="entry" scope="col">read from</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PTT_UNITS</code> 0</td>
+<td class="entry">how many of the font's units make its size</td>
+<td class="entry"><code class="literal">head</code>, byte 18</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_GLYPHS</code> 1</td>
+<td class="entry">the count of glyphs</td>
+<td class="entry"><code class="literal">maxp</code>, byte 4</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_METRICS</code> 2</td>
+<td class="entry">how many glyphs have an advance of their own</td>
+<td class="entry"><code class="literal">hhea</code>, byte 34</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_ASCENDER</code> 3,
+              <code class="constant">PTT_DESCENDER</code> 4</td>
+<td class="entry">ascender and descender, the second negative</td>
+<td class="entry"><code class="literal">hhea</code>, bytes 4 and 6</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_BOX</code> 5 to 8</td>
+<td class="entry">the box of all glyphs: least x, least y, greatest
+              x, greatest y</td>
+<td class="entry"><code class="literal">head</code>, bytes 36 to 43</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_ITALIC</code> 9</td>
+<td class="entry">the italic angle in whole degrees</td>
+<td class="entry"><code class="literal">post</code>, byte 4 (the whole part of
+              a fraction); 0 without the table</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_MAP</code> 10,
+              <code class="constant">PTT_MAP_<wbr>FORMAT</code> 11</td>
+<td class="entry">the offset of the character map taken and its
+              format, 4 or 12</td>
+<td class="entry"><code class="literal">cmap</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_LONG</code> 12</td>
+<td class="entry">1: the places of the glyphs are four bytes each;
+              0: two, counting pairs of bytes</td>
+<td class="entry"><code class="literal">head</code>, byte 50</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_HEAD</code> 13,
+              <code class="constant">PTT_HHEA</code> 15,
+              <code class="constant">PTT_HMTX</code> 17,
+              <code class="constant">PTT_MAXP</code> 19,
+              <code class="constant">PTT_LOCA</code> 21,
+              <code class="constant">PTT_GLYF</code> 23,
+              <code class="constant">PTT_CVT</code> 25,
+              <code class="constant">PTT_FPGM</code> 27,
+              <code class="constant">PTT_PREP</code> 29</td>
+<td class="entry">two numbers each: the offset of the table and its
+              length; two zeros for a table the font does not have, and for
+              one that would reach beyond the buffer</td>
+<td class="entry">the directory (<code class="function">add_table</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_NAME</code> 31, 32</td>
+<td class="entry">where the PostScript name begins in
+              <code class="property">font_names</code>, and its length</td>
+<td class="entry"><code class="literal">name</code>, name 6</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_STYLE</code> 33</td>
+<td class="entry">bit 0 bold, bit 1 italic</td>
+<td class="entry"><code class="literal">head</code>, byte 44</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_UNDERLINE</code> 34,
+              <code class="constant">PTT_UNDERLINE_<wbr>THICKNESS</code> 35</td>
+<td class="entry">where the underline lies (negative: below the
+              baseline) and how thick it is; 0: not said</td>
+<td class="entry"><code class="literal">post</code>, bytes 8 and 10</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_STRIKE</code> 36,
+              <code class="constant">PTT_CAP_<wbr>HEIGHT</code> 37</td>
+<td class="entry">where the line through lies above the baseline,
+              and the height of the capitals; 0: not said</td>
+<td class="entry"><code class="literal">OS<span class="nb">/2</span></code>, byte 28, and byte 88 of a
+              table of version 2 or later</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_FILE</code> 38,
+              <code class="constant">PTT_FILE_<wbr>LENGTH</code> 39</td>
+<td class="entry">where the whole file begins and how long it
+              is</td>
+<td class="entry">the buffer as it is when the font is taken</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_MATH</code> 40, 41</td>
+<td class="entry">the offset and the length of the table for
+              formulas; 0: none</td>
+<td class="entry">the directory</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_KERN</code> 42,
+              <code class="constant">PTT_LOOKUPS</code> 43</td>
+<td class="entry">the kerning: see
+              <a class="xref" href="dev-fonts.html#dev-fonts-kerning">Section 3.5</a></td>
+<td class="entry"><code class="literal">GPOS</code> or <code class="literal">kern</code>
+              (<code class="function">add_kerning</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_LINE_<wbr>ASCENT</code> 44,
+              <code class="constant">PTT_LINE_<wbr>DESCENT</code> 45,
+              <code class="constant">PTT_LINE_GAP</code> 46</td>
+<td class="entry">the line: above the baseline, below it (counted
+              downward) and the gap between two lines</td>
+<td class="entry"><code class="literal">hhea</code> or <code class="literal">OS<span class="nb">/2</span></code>
+              (<code class="function">add_line</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-fonts-parse" class="section">
+<h2 class="title"><span class="label">3.3. </span>Reading a Font File</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> parse(data: Slice[u8], file: size_t, <span class="k">mutable</span> records: ref[Array[int]], <span class="k">mutable</span> names: ref[Array[u8]]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="dev-fonts-parse-indexterm-1" class="indexterm"></span><code class="function">parse</code> reads the file that begins at
+      <code class="literal">file</code> in <code class="literal">data</code> and answers
+      whether it is a font the package can use. Its steps:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A file shorter than twelve bytes is none.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-parse-indexterm-2" class="indexterm"></span>A file that begins with <code class="literal">ttcf</code> is a
+          collection: the four bytes at 12 are the offset of its first
+          font's directory, and that directory is read. The offsets of
+          the tables in it count from the beginning of the file, as
+          they do in every font, so nothing else changes for a font
+          with TrueType outlines. One with PostScript outlines is
+          embedded as its whole file, and here that is the whole
+          collection, which is no OpenType font file: a reader says
+          that the font and its file do not agree.</p>
+</li>
+<li class="listitem"><p class="para">The directory begins with a version. Three are taken:
+          0x00010000 and the characters <code class="literal">true</code> for
+          TrueType outlines, <code class="literal">OTTO</code> for PostScript
+          outlines.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">entry</code> looks a table up by its
+          name: the count of tables is at byte 4 of the directory,
+          and the entries of sixteen bytes -- name, checksum, offset,
+          length -- follow from byte 12. Needed are
+          <code class="literal">head</code>, <code class="literal">hhea</code>,
+          <code class="literal">hmtx</code>, <code class="literal">maxp</code> and
+          <code class="literal">cmap</code>; with TrueType outlines
+          <code class="literal">loca</code> and <code class="literal">glyf</code> as well,
+          with PostScript outlines the table named
+          <code class="literal">CFF</code> and a blank.</p>
+</li>
+<li class="listitem"><p class="para">The three tables with fixed fields must lie in the
+          buffer as far as they are read: 54 bytes of
+          <code class="literal">head</code>, 36 of <code class="literal">hhea</code>, 6
+          of <code class="literal">maxp</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-parse-indexterm-3" class="indexterm"></span>The table <code class="literal">cmap</code> lists character maps,
+          each for a platform and an encoding and each in a format.
+          Every one gets a rank, and the highest is taken: 4 for
+          format 12 on platform 3, encoding 10 (all of Unicode, made
+          for Windows); 3 for format 12 on platform 0; 2 for format 4
+          on platform 3, encoding 1 (the basic plane, for Windows); 1
+          for format 4 on platform 0. Of two with the same rank the
+          first stays. A font none of whose maps has a rank is
+          refused.</p>
+</li>
+<li class="listitem"><p class="para">A font whose units are 0 is refused: every measure is
+          divided by them.</p>
+</li>
+<li class="listitem"><p class="para">The record is appended, field by field.</p>
+</li>
+</ol>
+</div>
+<p class="para">Every <code class="literal">return false</code> of
+      <code class="function">parse</code> stands before its first
+      <code class="literal">records.add</code>. That is what
+      <a class="xref" href="dev-fonts.html#dev-fonts-record-whole">Section 3.11.4</a> rests on.
+      <code class="function">add_table</code> writes the two numbers of a table
+      from its directory entry and writes two zeros where the table
+      would reach beyond the buffer; a font whose
+      <code class="literal">glyf</code> pair is 0 counts as one with PostScript
+      outlines (<code class="function">is_postscript</code>).</p>
+<section id="dev-fonts-name" class="section">
+<h3 class="title"><span class="label">3.3.1. </span>The Name</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> name(data: Slice[u8], table: size_t, which: int, <span class="k">mutable</span> to: ref[Array[u8]])</code></pre>
+<p class="para"><span id="dev-fonts-name-indexterm-1" class="indexterm"></span><span id="dev-fonts-name-indexterm-2" class="indexterm"></span>The table <code class="literal">name</code> holds the font's names
+        several times over, for platforms and languages.
+        <code class="function">name</code> appends one of them --
+        <code class="literal">which</code> is 6 for the PostScript name, 1 for
+        the family -- as plain characters. Among the records of that
+        name the highest rank wins: 4 for a Windows record
+        (platform 3) in American English (language 1033), 3 for any
+        other Windows record, 2 for a Macintosh record (platform 1),
+        1 for the rest. A Macintosh record is one byte a character;
+        all others are read as two bytes a character, the higher
+        first. Whatever is not a character from U+0020 to U+007E
+        becomes a question mark. A font without the name has an
+        empty one, and its objects are then called
+        <code class="literal">Font</code>.</p>
+</section>
+<section id="dev-fonts-line" class="section">
+<h3 class="title"><span class="label">3.3.2. </span>The Scores and the Line</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_line(data: Slice[u8], file: size_t, hhea_at: size_t, entry: size_t, <span class="k">mutable</span> records: ref[Array[int]])</code></pre>
+<p class="para"><span id="dev-fonts-line-indexterm-1" class="indexterm"></span><span id="dev-fonts-line-indexterm-2" class="indexterm"></span>The underline comes from the table
+        <code class="literal">post</code>, the line through and the height of
+        the capitals from <code class="literal">OS<span class="nb">/2</span></code>; a font without the
+        table has zeros, and the functions of the document that
+        answer them put a share of the size in their place.</p>
+<p class="para">The line is three numbers that
+        <code class="function">add_line</code> appends last. It starts from
+        <code class="literal">hhea</code>: the ascender, the descender with its
+        sign turned so that it counts downward, the line gap. If the
+        font has a table <code class="literal">OS<span class="nb">/2</span></code> whose directory entry
+        gives it at least 78 bytes -- as far as the oldest form of the
+        table reaches, and far enough for all that is read here --,
+        the three typographic values at bytes 68, 70 and 72 are
+        looked at. If all three are 0 the table counts as saying
+        nothing, and the values of <code class="literal">hhea</code> stay. Else
+        bit 7 of the field at byte 62 decides: set, the typographic
+        values are the line; not set, the ascent and the descent are
+        the two Windows values at bytes 74 and 76, and the gap is
+        what the line of <code class="literal">hhea</code> -- ascender,
+        descender and a gap above 0 together -- is higher than
+        those two, never less than 0. What a program sees of this is
+        said in <a class="xref" href="ref-fonts.html#ref-fonts-line">Section 12.6, “The Line of a Font” in <cite>User's Guide</cite></a>.</p>
+</section>
+</section>
+<section id="dev-fonts-glyph" class="section">
+<h2 class="title"><span class="label">3.4. </span>From a Character to Its Glyph and Its Advance</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> glyph(data: Slice[u8], records: ref[Array[int]], r: size_t, ch: u32) <span class="k">returns</span> int
+<span class="k">function</span> advance(data: Slice[u8], records: ref[Array[int]], r: size_t, glyph: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-glyph-indexterm-1" class="indexterm"></span><span id="dev-fonts-glyph-indexterm-2" class="indexterm"></span><code class="function">glyph</code> answers the number of a
+      character's glyph, 0 where the font has none: glyph 0 is the
+      one every font has for what it lacks. The two formats are
+      searched differently.</p>
+<p class="para">A map of format 12 is a list of groups, sorted, twelve bytes
+      each: a first character, a last character, the glyph of the
+      first. Their count is at byte 12 of the map and the groups begin
+      at 16. A binary search finds the group a character lies in, and
+      its glyph is the group's first glyph plus what the character is
+      beyond the group's first.</p>
+<p class="para">A map of format 4 covers the basic plane only -- a character
+      above U+FFFF has no glyph in it -- and is built of segments.
+      Byte 6 holds twice their count, and from byte 14 four arrays
+      follow one behind the other, each with two bytes a segment: the
+      last character of every segment, then, behind two bytes that
+      mean nothing, the first characters, the deltas, and the range
+      offsets. A binary search over the ends finds the first segment
+      that does not end before the character; a character below that
+      segment's first has no glyph. Where the segment's range offset
+      is 0, the glyph is the character plus the delta, cut to sixteen
+      bits. Else the range offset is a distance in bytes from its own
+      place to a list of glyphs for the segment's characters: the
+      entry of this character is read there, a 0 means no glyph, and
+      anything else has the delta added.</p>
+<p class="para"><span id="dev-fonts-glyph-indexterm-3" class="indexterm"></span>The table <code class="literal">hmtx</code> has four bytes for a
+      glyph, its advance and its left side bearing, for the first
+      <code class="constant">PTT_METRICS</code> glyphs. A font whose last
+      glyphs are all as wide as each other leaves them out, so
+      <code class="function">advance</code> reads the last entry for every
+      glyph from that count on.</p>
+</section>
+<section id="dev-fonts-kerning" class="section">
+<h2 class="title"><span class="label">3.5. </span>Kerning</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_kerning(data: Slice[u8], file: size_t, entry: size_t, old: size_t, <span class="k">mutable</span> records: ref[Array[int]])
+<span class="k">function</span> kern(data: Slice[u8], records: ref[Array[int]], r: size_t, first: int, second: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-kerning-indexterm-1" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-2" class="indexterm"></span>A font says in one of two places how much closer a pair of
+      glyphs stands. <code class="function">add_kerning</code> decides once,
+      when the font is taken, which of them counts, and leaves two
+      numbers in the record; <code class="function">kern</code> answers a pair
+      from there. What a program gets is said in
+      <a class="xref" href="ref-fonts.html#ref-fonts-kerning">Section 12.5, “Kerning” in <cite>User's Guide</cite></a>.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-3" class="indexterm"></span>The table <code class="literal">GPOS</code> has three lists: scripts,
+      features, lookups. A script names language systems, a language
+      system names features by their place in the list, and a feature
+      names lookups, which do the work.
+      <code class="function">add_kerning</code> takes the default language
+      system of the script <code class="literal">latn</code>, else that of
+      <code class="literal">DFLT</code>, and of its features the first that is
+      called <code class="literal">kern</code>. Where that finds none -- no such
+      script, or none of its features is the one -- it takes the first
+      feature <code class="literal">kern</code> of the whole list. With a
+      feature found, <code class="constant">PTT_KERN</code> is the offset of
+      the feature and <code class="constant">PTT_LOOKUPS</code> that of the
+      list of lookups.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-4" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-5" class="indexterm"></span><code class="function">kern</code> then goes through the lookups the
+      feature names and adds up what each gives the pair.
+      <code class="function">pair_lookup</code> reads a lookup of type 2,
+      adjustments of pairs, or of type 9, an extension, whose
+      subtables only say the true type and a longer offset to the true
+      subtable; any other type gives 0. Of a lookup's subtables the
+      first that holds the pair answers.
+      <code class="function">pair_value</code> reads one subtable. It asks
+      <code class="function">coverage</code> whether the first glyph is in the
+      subtable at all, and if not answers
+      <code class="constant">PTT_NO_PAIR</code>, a number no font kerns by,
+      which sends <code class="function">pair_lookup</code> on to the next
+      subtable. Then, by the subtable's format:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Format 1 has for every covered first glyph a sorted list
+          of second glyphs, each with its values; a binary search
+          finds the second glyph, and a pair that is not listed is
+          <code class="constant">PTT_NO_PAIR</code>.</p>
+</li>
+<li class="listitem"><p class="para">Format 2 puts the glyphs into classes
+          (<code class="function">class_of</code>; a glyph in no class is in
+          class 0) and has a value for every pair of classes. It
+          always answers for a covered first glyph, with 0 where the
+          classes say nothing.</p>
+</li>
+</ul>
+</div>
+<p class="para">A value in such a table is a record of up to eight numbers
+      of two bytes, and a format word says which of the eight are
+      there, a bit each (<code class="function">value_size</code> counts
+      them). The one that is wanted is the advance along the line of
+      the first glyph of the pair, bit 2; it stands behind the two
+      placements, bits 0 and 1, where the record has them. A record
+      without it kerns by 0. Nothing else of a record is read.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-6" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-7" class="indexterm"></span>Where the font has no feature,
+      <code class="function">add_kerning</code> looks for the table
+      <code class="literal">kern</code> and takes it if its version is 0, the
+      form fonts for Windows have. Then
+      <code class="constant">PTT_KERN</code> is the offset of that table and
+      <code class="constant">PTT_LOOKUPS</code> is 0, which is how
+      <code class="function">kern</code> tells the two apart.
+      <code class="function">old_kern</code> goes through the table's
+      subtables. One counts if it is of format 0 and kerns along the
+      line: of the low bits of its coverage word, bit 0 (horizontal)
+      set, bit 1 (a minimum, not a kerning) and bit 2 (across the
+      line) not set. Its pairs are sorted by both glyphs and found by
+      binary search. The values of all subtables that hold the pair
+      are added, and a subtable with bit 3 set, an override, puts its
+      value in place of the sum so far.</p>
+</section>
+<section id="dev-fonts-math" class="section">
+<h2 class="title"><span class="label">3.6. </span>The Constants for Formulas</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> math_value(data: Slice[u8], records: ref[Array[int]], r: size_t, k: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-math-indexterm-1" class="indexterm"></span>The table <code class="literal">MATH</code> begins with a header
+      whose byte 4 is the offset of its constants. Those are two
+      percents of two bytes each, two heights of two bytes, 51
+      measures of four bytes -- the value in the first two -- and one
+      more percent. <code class="function">math_value</code> computes the place
+      from <code class="literal">k</code>: -2 and -1 are the two percents at the
+      beginning, 0 to 50 the measures from byte 8 on, 51 the percent
+      behind them. The numbers a program asks with are listed in
+      <a class="xref" href="ref-fonts.html#ref-fonts-math">Section 12.8, “Fonts Made for Formulas” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-fonts-text" class="section">
+<h2 class="title"><span class="label">3.7. </span>Text in a Font Given</h2>
+<p class="para"><span id="dev-fonts-text-indexterm-1" class="indexterm"></span><span id="dev-fonts-text-indexterm-2" class="indexterm"></span><span id="dev-fonts-text-indexterm-3" class="indexterm"></span>On the page, text in a font given is not characters but
+      numbers of glyphs: <code class="function">show_text</code> writes each
+      glyph as four hexadecimal digits inside
+      <code class="literal">&#60;</code> and <code class="literal">&#62;</code>, and the
+      font objects say that a code of two bytes is a glyph's number
+      (<a class="xref" href="dev-fonts.html#dev-fonts-objects">Section 3.9</a>). It sets the font's flag
+      in <code class="property">font_state</code>, and for every glyph it
+      does two things beside writing it: it sets the glyph's bit in
+      <code class="property">glyphs_used</code>, and where that bit was not
+      set before, it appends three numbers to
+      <code class="property">glyph_<wbr>characters</code> -- the font, the glyph,
+      the character. So a glyph is listed once, with the first
+      character that was set with it. All characters a font lacks
+      share glyph 0, so in the file they copy and are searched as the
+      first of them. The list is what the widths and
+      the map back to characters are written from.</p>
+<p class="para"><span id="dev-fonts-text-indexterm-4" class="indexterm"></span>A run none of whose pairs kerns is one string and the
+      operator <code class="literal">Tj</code>. To know which it is,
+      <code class="function">show_text</code> walks the text once before it
+      writes the glyphs and stops at the first pair that kerns. For
+      such a run it writes an array and the operator
+      <code class="literal">TJ</code>: the string is closed before a glyph
+      whose pair with the one before it kerns, a number follows, and
+      the string opens again. The number is in thousandths of the
+      font size and moves the next glyph back by that much, so a
+      kerning of -80 in a font of 1000 units is written as 80: the
+      number is 0 less the kerning times 1000, divided by the units,
+      with up to six places.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">let</span> k PdfTrueType.kern(data, &#38;font_records, r, previous, glyph)
+<span class="k">if</span> k &#60;&#62; <span class="n">0</span>
+{
+    <span class="n">this</span>.put(content, <span class="s">"&#62; "</span>)
+    <span class="n">this</span>.put_fraction(content, <span class="n">0</span> - k * <span class="n">1000</span>, units)
+    <span class="n">this</span>.put(content, <span class="s">" &#60;"</span>)
+}</code></pre>
+<p class="para"><code class="function">unkerned_text</code> is the same procedure
+      with its last argument false: the first walk is left out and
+      the run is always one string.</p>
+</section>
+<section id="dev-fonts-subset" class="section">
+<h2 class="title"><span class="label">3.8. </span>The Subset</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> subset(data: Slice[u8], records: ref[Array[int]], r: size_t, <span class="k">mutable</span> used: ref[Array[u8]], used_at: size_t, <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><span id="dev-fonts-subset-indexterm-1" class="indexterm"></span><span id="dev-fonts-subset-indexterm-2" class="indexterm"></span>For a font with TrueType outlines,
+      <code class="function">subset</code> writes a new font file into
+      <code class="literal">out</code> that has the outlines of the glyphs used
+      and no others. It never renumbers: every glyph keeps its number
+      and an unused glyph becomes an empty one
+      (<a class="xref" href="dev-fonts.html#dev-fonts-numbers">Section 3.11.3</a>).</p>
+<p class="para"><span id="dev-fonts-subset-indexterm-3" class="indexterm"></span>First the set of glyphs is closed. Glyph 0 is always in
+      it. A composed glyph -- its outline begins with a negative
+      count of contours -- is a list of other glyphs with places:
+      each part is four bytes of flags and glyph number, then
+      arguments whose length the flags say (two words instead of two
+      bytes with bit 0; a scale of one, two or four numbers with
+      bit 3, 6 or 7), and bit 5 says that another part follows.
+      <code class="function">subset</code> sets the bit of every part of
+      every glyph used and goes over all glyphs again until a round
+      adds none, since a part may be composed itself. These bits are
+      set in the document's <code class="property">glyphs_used</code>; the
+      parts do not enter <code class="property">glyph_<wbr>characters</code>,
+      because no code on a page names them.</p>
+<p class="para">Then the file is written: the version 0x00010000, the count
+      of tables, the three numbers a font's directory carries for a
+      binary search of it, and an empty directory. The tables follow
+      in the order of their names, which is the order a directory
+      must have: <code class="literal">cvt</code>, <code class="literal">fpgm</code>,
+      <code class="literal">glyf</code>, <code class="literal">head</code>,
+      <code class="literal">hhea</code>, <code class="literal">hmtx</code>,
+      <code class="literal">loca</code>, <code class="literal">maxp</code>,
+      <code class="literal">prep</code>. The first two and the last hold what
+      the font's hinting needs and are written only where the font
+      has them; the other six always.
+      <code class="function">begin_<wbr>table</code> writes a table's name and its
+      place into the next entry of the directory,
+      <code class="function">end_table</code> its length and its checksum,
+      and fills up to a multiple of four bytes.
+      <code class="function">checksum</code> is the sum of a run of bytes
+      taken as numbers of four bytes.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">glyf</code>: the outline of every glyph
+          used, copied as it is and filled up to a multiple of four
+          bytes.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">loca</code>: for every glyph of the font,
+          used or not, where it begins in the new
+          <code class="literal">glyf</code>, and one more entry for where the
+          last ends -- always in the long form of four bytes. An
+          unused glyph begins where the next one begins, which makes
+          it empty.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">head</code>: copied, with two fields
+          changed. Bytes 50 and 51 say that the places are long. Bytes
+          8 to 11, the checksum adjustment, are 0 while the tables
+          are written and are set at the very end to 0xB1B0AFBA less
+          the checksum of the whole file, as the format asks.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">hhea</code>, <code class="literal">hmtx</code>,
+          <code class="literal">maxp</code> and the hinting tables: copied
+          whole. The count of glyphs and all widths stay.</p>
+</li>
+</ul>
+</div>
+<p class="para">The subset has no character map, no names and no
+      <code class="literal">post</code> table: an embedded font whose codes are
+      glyph numbers needs none of them.</p>
+<p class="para"><span id="dev-fonts-subset-indexterm-4" class="indexterm"></span>A font with PostScript outlines is not cut down. Its
+      outlines are programs in one table, <code class="literal">CFF</code>,
+      with a structure of its own, and writing that table again with
+      fewer glyphs is a program of its own size. Such a font goes into
+      the file whole, from <code class="constant">PTT_FILE</code> for
+      <code class="constant">PTT_FILE_<wbr>LENGTH</code> bytes.</p>
+</section>
+<section id="dev-fonts-objects" class="section">
+<h2 class="title"><span class="label">3.9. </span>The Five Objects of a Font Given</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> write_font(<span class="k">mutable</span> <span class="n">this</span>, index: size_t)</code></pre>
+<p class="para"><span id="dev-fonts-objects-indexterm-1" class="indexterm"></span><span id="dev-fonts-objects-indexterm-2" class="indexterm"></span><code class="function">finish</code> gives five numbers in a row to
+      every font whose flag in <code class="property">font_state</code> is
+      set, and <code class="function">write_font</code> writes the five
+      objects. A font no page set text in gets no number and is not
+      written.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The font a page names, of <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/T</span>ype0</code>: a composite font. Its encoding is
+          <code class="literal"><span class="nb">/I</span>dentity<span class="nb">-H</span></code>, which says that a code is
+          two bytes and is the number it spells. It points to the
+          second object and to the fifth.</p>
+</li>
+<li class="listitem"><p class="para">The descendant, which says what the numbers mean. For
+          TrueType outlines it is of <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/C</span>IDFontType2</code> with <code class="literal"><span class="nb">/C</span>IDToGIDMap
+          <span class="nb">/I</span>dentity</code>: the number is the glyph's number in the
+          font file. For PostScript outlines it is of
+          <code class="literal"><span class="nb">/S</span>ubtype <span class="nb">/C</span>IDFontType0</code> and has no such
+          map. Its array <code class="literal"><span class="nb">/W</span></code> has an entry for every
+          glyph of <code class="property">glyph_<wbr>characters</code> that is this
+          font's: the glyph's number and, in brackets, its advance
+          times 1000 divided by the font's units. Other glyphs have
+          the default <code class="literal"><span class="nb">/D</span>W 1000</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-objects-indexterm-3" class="indexterm"></span>The descriptor. Its numbers are those of the record
+          brought to thousandths: <code class="literal"><span class="nb">/F</span>ontBBox</code> from
+          <code class="constant">PTT_BOX</code>,
+          <code class="literal"><span class="nb">/I</span>talicAngle</code> from
+          <code class="constant">PTT_ITALIC</code> as it is,
+          <code class="literal"><span class="nb">/A</span>scent</code> and <code class="literal"><span class="nb">/D</span>escent</code>
+          from <code class="constant">PTT_ASCENDER</code> and
+          <code class="constant">PTT_DESCENDER</code>.
+          <code class="literal"><span class="nb">/C</span>apHeight</code> is written from
+          <code class="constant">PTT_ASCENDER</code> too, not from the
+          capitals' height of the record.
+          <code class="literal"><span class="nb">/F</span>lags</code> is 4, a font whose codes are not
+          the standard characters, plus 64 where the italic angle is
+          not 0. <code class="literal"><span class="nb">/S</span>temV</code> is 80 for every
+          font.</p>
+</li>
+<li class="listitem"><p class="para">The font file, a stream: the subset as
+          <code class="literal"><span class="nb">/F</span>ontFile2</code> with its length said twice,
+          as <code class="literal"><span class="nb">/L</span>ength</code> and
+          <code class="literal"><span class="nb">/L</span>ength1</code>; or the whole OpenType file as
+          <code class="literal"><span class="nb">/F</span>ontFile3</code> with <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/O</span>penType</code>. A PDF knows that last kind from version
+          1.6 on, so <code class="function">finish</code> writes that version
+          into the first line whenever one of the fonts given has
+          PostScript outlines, used or not.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-objects-indexterm-4" class="indexterm"></span><span id="dev-fonts-objects-indexterm-5" class="indexterm"></span>The map from codes back to characters,
+          <code class="literal"><span class="nb">/T</span>oUnicode</code>, a stream of text: for every
+          glyph of <code class="property">glyph_<wbr>characters</code> that is this
+          font's a line with the glyph's number and its character in
+          UTF-16, both in hexadecimal digits, a character above
+          U+FFFF as its two surrogates
+          (<code class="function">put_utf16</code>). The lines stand in blocks
+          of at most a hundred, each begun by its count and
+          <code class="literal">beginbfchar</code>, since the format allows no
+          more in one. Without this object the pages would show the
+          same and no reader could search or copy their text.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-fonts-objects-indexterm-6" class="indexterm"></span>The first three objects name the font, through
+      <code class="function">put_font_name</code>: for a subset six letters,
+      a plus sign and the PostScript name; for a font embedded whole
+      the name alone. The six letters are the font's place among the
+      fonts given, written with the letters A to Z as digits, the
+      lowest first, so that two fonts never share them. A character
+      of the name that is not a letter, a digit, an underscore, a
+      hyphen or a full stop is written as a number sign and its two
+      hexadecimal digits.</p>
+<p class="para"><span id="dev-fonts-objects-indexterm-7" class="indexterm"></span><code class="function">clear</code> forgets what the pages did with
+      the fonts and keeps the fonts: it empties
+      <code class="property">glyph_<wbr>characters</code>, sets every bit of
+      <code class="property">glyphs_used</code> and every flag of
+      <code class="property">font_state</code> to 0 and
+      <code class="property">fonts_used</code> with them, and leaves
+      <code class="property">font_data</code>,
+      <code class="property">font_records</code> and
+      <code class="property">font_names</code> alone. The numbers
+      <code class="function">add_font</code> answered stay good.</p>
+</section>
+<section id="dev-fonts-files" class="section">
+<h2 class="title"><span class="label">3.10. </span>The Font Files of a Directory</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> scan(<span class="k">mutable</span> <span class="n">this</span>, directory: String, depth: int)
+<span class="k">function</span> find(<span class="n">this</span>, family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> String</code></pre>
+<p class="para"><span id="dev-fonts-files-indexterm-1" class="indexterm"></span><span id="dev-fonts-files-indexterm-2" class="indexterm"></span><span id="dev-fonts-files-indexterm-3" class="indexterm"></span><code class="classname">PdfFontFiles</code> is a list of what font
+      files say they are: for each file five integers in
+      <code class="property">entries</code> (<code class="constant">PFF_SIZE</code>)
+      -- where its family name is in <code class="property">text</code> and
+      how long, its style, where its path is and how long.
+      <code class="function">scan</code> lists a directory, goes into the
+      directories in it while <code class="literal">depth</code> is above 0,
+      and hands every file whose name ends in
+      <code class="literal">.ttf</code>, <code class="literal">.TTF</code>,
+      <code class="literal">.otf</code> or <code class="literal">.OTF</code> to
+      <code class="function">add_file</code>, which opens it for
+      <code class="function">read_file</code>.</p>
+<p class="para"><code class="function">read_file</code> reads four pieces of the
+      file and no more: the first twelve bytes, for the version and
+      the count of tables; the directory, sixteen bytes a table; 54
+      bytes of the table <code class="literal">head</code>, whose byte 44 has
+      the style in its two lowest bits; and the table
+      <code class="literal">name</code>, which
+      <code class="function">PdfTrueType.name</code> reads the family from,
+      name 1. A file is passed over when it is too short for one of
+      these, when its version is none of the three
+      <code class="function">parse</code> takes -- a collection therefore --,
+      when it says it has no table or more than 256, when it has no
+      <code class="literal">head</code> or no <code class="literal">name</code>, when it
+      lacks the table of its outlines, when its table of names is
+      longer than 1048576 bytes, or when it has no family name. A
+      font with PostScript outlines is listed like any other.</p>
+<p class="para"><span id="dev-fonts-files-indexterm-4" class="indexterm"></span><code class="function">find</code> answers the path of the first
+      entry whose style is exactly the one asked for and whose family
+      name is the one asked for, the letters A to Z compared without
+      their case; an empty path where there is none. No entry is ever
+      taken for another: a family without a bold file has no bold
+      font here.</p>
+</section>
+<section id="dev-fonts-must" class="section">
+<h2 class="title"><span class="label">3.11. </span>What Must Hold</h2>
+<section id="dev-fonts-generated" class="section">
+<h3 class="title"><span class="label">3.11.1. </span>The Table of Widths Is Generated, Never Edited</h3>
+<p class="para"><span id="dev-fonts-generated-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code> is
+        what <code class="filename">tools/<wbr>metrics.py</code> writes, byte for
+        byte. A change to the table -- another font, another code, a
+        comment -- is a change to the script, which is then run. The
+        table is 1792 numbers nobody can check by reading them; what
+        can be checked is that they are Adobe's, and that is true
+        only while the script made them. A number corrected by hand
+        would also be lost the next time the script runs.
+        <code class="filename">tests/<wbr>run.sh</code> runs the script with
+        <code class="option"><span class="nb">--c</span>heck</code> after the test programs and counts a
+        difference as a failure.</p>
+</section>
+<section id="dev-fonts-measured" class="section">
+<h3 class="title"><span class="label">3.11.2. </span>What Is Measured Is What Is Set</h3>
+<p class="para"><span id="dev-fonts-measured-indexterm-1" class="indexterm"></span>A program breaks its lines by
+        <code class="function">text_width</code> and sets them with
+        <code class="function">text</code>. The two walk a text in the same
+        way: the same <code class="function">decode</code>, the same
+        <code class="function">glyph</code> or <code class="function">encode</code>,
+        the same question mark for what a standard font lacks, and
+        the same <code class="function">kern</code> between the same two
+        glyphs. <code class="function">unkerned_<wbr>width</code> belongs to
+        <code class="function">unkerned_text</code> in the same way. A change
+        to one of a pair that is not made in the other gives lines
+        that are measured to fit and run over, or stop short, by an
+        amount too small to notice in a test by eye.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> holds both sides
+        for a font given: the widths of runs with kerning and
+        without, and that a run on the page carries the kerning of
+        its pairs between its glyphs.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> holds the width of a
+        run in a standard font with a character it lacks.</p>
+</section>
+<section id="dev-fonts-numbers" class="section">
+<h3 class="title"><span class="label">3.11.3. </span>A Subset Keeps Every Glyph's Number</h3>
+<p class="para"><span id="dev-fonts-numbers-indexterm-1" class="indexterm"></span><span id="dev-fonts-numbers-indexterm-2" class="indexterm"></span>The codes on a page are glyph numbers of the font as it
+        was given. They are written while the pages are set, long
+        before anybody knows which glyphs the document will use, and
+        the widths and the map back to characters go by the same
+        numbers. So the font that is embedded must have glyph
+        <code class="literal">n</code> where the original has it:
+        <code class="function">subset</code> writes a place for every glyph
+        into <code class="literal">loca</code> and copies
+        <code class="literal">maxp</code> and <code class="literal">hmtx</code> whole. A
+        subset that packed its glyphs closer would need every page
+        written again with new codes; one that only dropped the
+        places of unused glyphs would show other glyphs than were
+        set, with nothing in the file to say so.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> holds the length and
+        the sum of the bytes of a file with two subsets, one with a
+        composed glyph. That a reader shows the glyphs that were
+        set is held by no test of the package: it is seen by opening
+        the file in a reader.</p>
+</section>
+<section id="dev-fonts-record-whole" class="section">
+<h3 class="title"><span class="label">3.11.4. </span>A Font Is a Whole Record or No Record</h3>
+<p class="para"><span id="dev-fonts-record-whole-indexterm-1" class="indexterm"></span><span id="dev-fonts-record-whole-indexterm-2" class="indexterm"></span>The record of font <code class="literal">n</code> begins at
+        <code class="literal">n</code> times <code class="constant">PTT_SIZE</code>,
+        and the number of a new font is 12 plus the length of
+        <code class="property">font_records</code> divided by it. Both hold
+        only while every font taken has appended exactly
+        <code class="constant">PTT_SIZE</code> numbers and every font refused
+        none. So <code class="function">parse</code> decides everything that
+        can refuse a font before it appends the first number, and
+        each helper that appends for it --
+        <code class="function">add_table</code>,
+        <code class="function">add_kerning</code>,
+        <code class="function">add_line</code> -- appends the same count on
+        every path through it. A new field goes to the end of the
+        record, gets its constant, and raises
+        <code class="constant">PTT_SIZE</code>; a new reason to refuse goes
+        before the first <code class="literal">records.add</code>. A record
+        that is one number short moves every font behind it by one:
+        their units become their counts of glyphs, and nothing fails
+        until a text is measured. Every test with more than one font
+        holds the size of the record:
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> reads the last three
+        fields of four fonts in one document.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> holds that bytes which
+        are no font answer -1; no test takes a font after one that
+        was refused.</p>
+</section>
+<section id="dev-fonts-reads" class="section">
+<h3 class="title"><span class="label">3.11.5. </span>A Font's Bytes Are Read Through Functions That Answer 0 Beyond the End</h3>
+<p class="para"><span id="dev-fonts-reads-indexterm-1" class="indexterm"></span><span id="dev-fonts-reads-indexterm-2" class="indexterm"></span>A font file comes from outside, and its offsets may
+        point anywhere. Indexing a slice beyond its end stops a
+        program (a part taken with <code class="literal">subslice</code> is
+        cut to the end without a word), so the bytes of a font are
+        read through three functions that look first:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> u16(data: Slice[u8], at: size_t) <span class="k">returns</span> int
+{
+    <span class="k">if</span> at + <span class="n">2</span> &#62; data.length
+        <span class="k">return</span> <span class="n">0</span>
+    ((data[at] <span class="k">as</span> int) &#60;&#60; <span class="n">8</span>) | (data[at + <span class="n">1</span>] <span class="k">as</span> int)
+}</code></pre>
+<p class="para"><code class="function">i16</code> and <code class="function">u32</code> do
+        the same. The few places that read
+        <code class="literal">data[...]</code> themselves have compared with
+        the length just before: <code class="function">entry</code>,
+        <code class="function">is_tag</code>, the first lines of
+        <code class="function">parse</code>, and <code class="function">name</code>
+        before it copies. The copies of <code class="function">subset</code>
+        rest on <code class="function">add_table</code>, which keeps no table
+        that reaches beyond the buffer, and on its own comparison of
+        a glyph's end with the length of <code class="literal">glyf</code>.
+        New code that reads a font goes through the three functions
+        or compares first. A wrong offset then reads zeros beyond
+        the buffer and other bytes inside it -- a table that was kept
+        as two zeros is read from the beginning of the buffer, since
+        <code class="function">advance</code> and
+        <code class="function">location</code> do not ask --, and a
+        font that is damaged measures wrongly or kerns nothing; the
+        reading itself stops nothing. The searches end for the same
+        reason: each is a binary search or runs over a count of
+        sixteen bits.</p>
+<p class="para">The rule is about reading the font. Two things a font
+        says are taken as they are: a glyph number its character map
+        answers is used to find the glyph's bit in
+        <code class="property">glyphs_used</code>, which has as many bits as
+        <code class="literal">maxp</code> counts glyphs, and
+        <code class="function">subset</code> writes into the copy of
+        <code class="literal">head</code> at fixed places. A font whose directory gives
+        <code class="literal">head</code> a length that reaches beyond the
+        file is taken by <code class="function">add_font</code> and stops the
+        program later, in <code class="function">finish</code>, with an index
+        out of bounds. A font whose map names a glyph beyond its count
+        is taken as well, and the bit of such a glyph lies behind the
+        font's own bits: among the bits of the font taken after it,
+        which then embeds a glyph nobody set, or, for the last font,
+        beyond the array, which stops the program with an index out
+        of bounds. No test of the package gives it a damaged
+        font.</p>
+<p class="para"><code class="property">font_state</code> and
+        <code class="property">glyphs_used</code> are lists beside
+        <code class="property">font_records</code>, a font's part of each at
+        the same place: <code class="function">add_font</code> appends to them
+        only after <code class="function">parse</code> answered true, and
+        fills each font's bits up to whole bytes.</p>
+</section>
+<section id="dev-fonts-buffer" class="section">
+<h3 class="title"><span class="label">3.11.6. </span>The Bytes of a Font Given Are Never Moved</h3>
+<p class="para"><span id="dev-fonts-buffer-indexterm-1" class="indexterm"></span>Every offset in a record counts from the beginning of
+        <code class="property">font_data</code>, the one buffer of all font
+        files: <code class="function">parse</code> adds
+        <code class="literal">file</code>, the place where this font's file
+        begins, to every offset it reads from the font, and the
+        functions that answer later add nothing. So the buffer only
+        grows. Nothing in it is taken away or put elsewhere, not by
+        <code class="function">clear</code> and not for a file that was
+        refused, whose bytes stay where
+        <code class="function">add_font</code> appended them. Code that freed
+        the bytes of one font would leave the records of all fonts
+        behind it pointing into other tables.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> read the tables of a
+        second, third and fourth font of one document;
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> sets its pages, clears
+        the document and sets them again with the same fonts.</p>
+</section>
+<section id="dev-fonts-bit-entry" class="section">
+<h3 class="title"><span class="label">3.11.7. </span>A Glyph's Bit and Its Entry in the List Go Together</h3>
+<p class="para"><span id="dev-fonts-bit-entry-indexterm-1" class="indexterm"></span>The bit of a glyph in
+        <code class="property">glyphs_used</code> is how
+        <code class="function">show_text</code> knows that
+        <code class="property">glyph_<wbr>characters</code> already has the glyph.
+        Whatever sets a bit for a glyph that a page names appends
+        the entry, and whatever empties the list sets the bits to 0:
+        <code class="function">clear</code> does both. A bit without an entry
+        is a glyph that is embedded and has neither a width in
+        <code class="literal"><span class="nb">/W</span></code> nor a character in the map: it is set
+        1000 wide and cannot be found by a search. (The parts of
+        composed glyphs are the one case meant to be so: their bits
+        are set by <code class="function">subset</code>, when the pages are
+        done.) <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> holds it: it
+        compares the bytes of a file whose pages were set, cleared
+        and set again.</p>
+</section>
+<section id="dev-fonts-gpos-alone" class="section">
+<h3 class="title"><span class="label">3.11.8. </span>A Font With the Feature Is Kerned by It Alone</h3>
+<p class="para"><span id="dev-fonts-gpos-alone-indexterm-1" class="indexterm"></span>Many fonts carry both a feature <code class="literal">kern</code>
+        and a table <code class="literal">kern</code>, the second for old
+        programs and often with fewer pairs or other values. They are
+        two statements of one thing, not two things to add.
+        <code class="function">add_kerning</code> therefore returns as soon as
+        it has a feature and looks at the table only without one, and
+        <code class="function">kern</code> reads one of the two by whether
+        <code class="constant">PTT_LOOKUPS</code> is 0. Reading both would
+        kern such fonts twice.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> holds it with
+        <code class="filename">tests/<wbr>data/<wbr>tiny-<wbr>kern.ttf</code>, whose two
+        tables say different values for the same pair, and holds the
+        other way with
+        <code class="filename">tests/<wbr>data/<wbr>tiny-<wbr>kern-<wbr>old.ttf</code>, which has
+        the table alone.</p>
+</section>
+<section id="dev-fonts-subset-order" class="section">
+<h3 class="title"><span class="label">3.11.9. </span>A Table of the Subset Is Counted and Stands in the Order of the Names</h3>
+<p class="para"><span id="dev-fonts-subset-order-indexterm-1" class="indexterm"></span>The directory of the subset is laid out before the tables
+        are written, from a count: six, and one more for each hinting
+        table the font has. A table added to the subset is added to
+        that count under the same condition it is written under, and
+        is written at its place in the order of the names. A count
+        that is one too small lets the last table's entry overwrite
+        the beginning of the first table; an order that is not the
+        names' gives a font some readers do not find their tables in.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> holds the bytes of two
+        subsets; none of the tiny fonts has a hinting table, so the
+        three conditional tables are held by no test.</p>
+</section>
+<section id="dev-fonts-tiny" class="section">
+<h3 class="title"><span class="label">3.11.10. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</h3>
+<p class="para"><span id="dev-fonts-tiny-indexterm-1" class="indexterm"></span><span id="dev-fonts-tiny-indexterm-2" class="indexterm"></span>The fonts in <code class="filename">tests<span class="nb">/d</span>ata/</code> are written
+        by <code class="filename">tools/<wbr>tinyfont.py</code>: fonts in form
+        only, whose glyphs are rectangles, a few kilobytes each. Each
+        is there for one thing this chapter describes: a map of
+        format 12 and one of format 4, a composed glyph, PostScript
+        outlines with a table for formulas, kerning in a feature by
+        pairs, by classes and behind an extension, kerning in the old
+        table, and the three ways a line is read. A new case of a
+        font is a new font written by that script, or a new table in
+        one of its fonts, with the numbers the test expects said
+        beside it. A font file of somebody's put into the repository
+        would bring its licence with it and say nothing of what it
+        was chosen to hold. How the fonts are written again is said
+        in <a class="xref" href="dev-testing.html#dev-testing-fonts-written">Section 5.5.3</a>.</p>
+</section>
+</section>
+<section id="dev-fonts-tests" class="section">
+<h2 class="title"><span class="label">3.12. </span>The Tests That Hold the Fonts</h2>
+<p class="para">Four test programs and one check hold this chapter's
+      code; how they are run is said in
+      <a class="xref" href="dev-testing.html">Chapter 5</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fonts<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-1" class="indexterm"></span>Finds two fonts among the files of a directory by family
+            and style and misses a third; takes them and is refused
+            for bytes that are no font; measures in a map of format 12
+            and one of format 4, a character beyond the basic plane, a
+            composed glyph, and a standard font; and holds the bytes
+            of the file after the pages were set twice.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>opentype<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-2" class="indexterm"></span>A font with PostScript outlines: found, measured,
+            embedded whole under its name alone in a file of version
+            1.6, and three constants of its table for formulas.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>kerning<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-3" class="indexterm"></span>Kerning by the feature -- pairs, classes, an extension,
+            the choice of the script -- and by the old table with two
+            subtables; widths with and without it; and what a kerned
+            and an unkerned run look like on the page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lines<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-4" class="indexterm"></span>The height and the descent of the line for a font
+            without the table <code class="literal">OS<span class="nb">/2</span></code>, one that asks
+            for its typographic values, and two that are read by their
+            Windows values, with and without a gap.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">the check of the widths</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>run.sh</code> runs
+            <code class="filename">tools/<wbr>metrics.py</code> with
+            <code class="option"><span class="nb">--c</span>heck</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What no test holds: every character map of the eight fonts
+      is of the Windows platform, so the two lower ranks of the choice
+      are not taken by any of them; none of the fonts is a collection;
+      none has more than one name to choose among; and no test takes a
+      font after one that was refused.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-file.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. How the File Is Written</span></a><a rel="next" class="next" href="dev-images.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Images and Forms</span></a></nav>
+</footer>
+</body>
+</html>

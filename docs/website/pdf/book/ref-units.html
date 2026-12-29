@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. Units, Coordinates and Colours – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="part-reference.html" title="Part II. Reference">
+<link rel="next" href="ref-document.html" title="Chapter 9. PdfDocument">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 8. Units, Coordinates and Colours</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-document.html" title="Chapter 9. PdfDocument"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-units" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>Units, Coordinates and Colours</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-units.html#ref-units-lengths"><span class="label">8.1. </span>A Length Is a Whole Number of Thousandths of a Point</a></li>
+<li class="section"><a href="ref-units.html#ref-units-coordinates"><span class="label">8.2. </span>A Position Is Measured From the Top Left Corner</a></li>
+<li class="section"><a href="ref-units.html#ref-units-fonts"><span class="label">8.3. </span>Sizes, Widths and a Font's Own Units</a></li>
+<li class="section"><a href="ref-units.html#ref-units-colours"><span class="label">8.4. </span>Colours</a></li>
+<li class="section"><a href="ref-units.html#ref-units-numbers"><span class="label">8.5. </span>The Numbers a Document Hands Out</a></li>
+<li class="section"><a href="ref-units.html#ref-units-text"><span class="label">8.6. </span>Text, Bytes and Paths</a></li>
+</ol>
+</nav>
+<p class="para">This part is the reference: what every procedure takes and
+    answers. Its first chapter says what the numbers mean that all of
+    them share.</p>
+<section id="ref-units-lengths" class="section">
+<h2 class="title"><span class="label">8.1. </span>A Length Is a Whole Number of Thousandths of a Point</h2>
+<p class="para"><span id="ref-units-lengths-indexterm-1" class="indexterm"></span><span id="ref-units-lengths-indexterm-2" class="indexterm"></span>Every length -- a size of a page, a position, a font size, a
+      thickness, a radius, a spacing -- is an <code class="literal">int</code> in
+      thousandths of a point. There are 72 points to the inch, so:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">a length</th>
+<th class="entry" scope="col">in thousandths of a point</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a point</td>
+<td class="entry">1000</td>
+</tr>
+<tr class="row"><td class="entry">an inch</td>
+<td class="entry">72000</td>
+</tr>
+<tr class="row"><td class="entry">a millimetre</td>
+<td class="entry">72000 / 25.4, about 2835</td>
+</tr>
+<tr class="row"><td class="entry">a centimetre</td>
+<td class="entry">about 28346</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-units-lengths-indexterm-3" class="indexterm"></span><span id="ref-units-lengths-indexterm-4" class="indexterm"></span><span id="ref-units-lengths-indexterm-5" class="indexterm"></span>The usual sheets, upright, rounded to the unit:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">sheet</th>
+<th class="entry" scope="col">width</th>
+<th class="entry" scope="col">height</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">A3 (297 by 420 mm)</td>
+<td class="entry">841890</td>
+<td class="entry">1190551</td>
+</tr>
+<tr class="row"><td class="entry">A4 (210 by 297 mm)</td>
+<td class="entry">595276</td>
+<td class="entry">841890</td>
+</tr>
+<tr class="row"><td class="entry">A5 (148 by 210 mm)</td>
+<td class="entry">419528</td>
+<td class="entry">595276</td>
+</tr>
+<tr class="row"><td class="entry">Letter (8.5 by 11 inches)</td>
+<td class="entry">612000</td>
+<td class="entry">792000</td>
+</tr>
+<tr class="row"><td class="entry">Legal (8.5 by 14 inches)</td>
+<td class="entry">612000</td>
+<td class="entry">1008000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A sheet on its side has the two numbers the other way
+      round. The program <code class="literal">first-<wbr>units</code> of
+      <a class="xref" href="first.html">Chapter 1</a> shows a function that converts
+      millimetres.</p>
+<p class="para">In the file a length stands in points, with as many of its
+      three decimals as are not zero: 72000 is written
+      <code class="literal">72</code>, 500 is <code class="literal">0.5</code>, 595276 is
+      <code class="literal">595.276</code>. Nothing is rounded on the way.</p>
+</section>
+<section id="ref-units-coordinates" class="section">
+<h2 class="title"><span class="label">8.2. </span>A Position Is Measured From the Top Left Corner</h2>
+<p class="para"><span id="ref-units-coordinates-indexterm-1" class="indexterm"></span>x grows to the right and y grows downwards, both from the
+      top left corner of the page that is open. The file itself counts
+      from the bottom left corner; the package turns every y round
+      with the height of the open page.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Text</dt>
+<dd class="listitem"><p class="para"><span id="ref-units-coordinates-indexterm-2" class="indexterm"></span>is placed by the left end of its baseline.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A rectangle, an image, a link</dt>
+<dd class="listitem"><p class="para">is given by its top left corner, its width and its
+            height.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A circle</dt>
+<dd class="listitem"><p class="para">is given by its centre and its radius.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A line, a point of a path</dt>
+<dd class="listitem"><p class="para">is given by its points. A line of a thickness lies
+            half on each side of them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A destination</dt>
+<dd class="listitem"><p class="para">is a height on its page, a y alone.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nothing keeps a mark on the page: a position may be
+      negative or beyond the page's size, and what lies outside is in
+      the file and is not shown.</p>
+</section>
+<section id="ref-units-fonts" class="section">
+<h2 class="title"><span class="label">8.3. </span>Sizes, Widths and a Font's Own Units</h2>
+<p class="para"><span id="ref-units-fonts-indexterm-1" class="indexterm"></span><span id="ref-units-fonts-indexterm-2" class="indexterm"></span>A font size is a length like any other: 12000 is twelve
+      points. What is measured at a size -- by
+      <code class="function">text_width</code>,
+      <code class="function">unkerned_<wbr>width</code>,
+      <code class="function">line_height</code>, <code class="function">descent</code>,
+      <code class="function">underline</code>,
+      <code class="function">score_<wbr>thickness</code>, <code class="function">strike</code>
+      and <code class="function">cap_height</code> -- is answered in the unit
+      the size was given in. Whoever hands in thousandths of a point
+      gets thousandths of a point.</p>
+<p class="para">Three functions answer in the font's own units instead,
+      because they say what the font says and take no size:
+      <code class="function">advance</code>, the width of one character;
+      <code class="function">kern</code>, what a pair is moved by; and
+      <code class="function">math_value</code>. <code class="function">units</code> says
+      how many of these units make the size of the font: 1000 for a
+      standard font, and for a font given what its file says, often
+      1000 or 2048. A width at a size is the advance times the size
+      divided by the units.</p>
+<p class="para">Divisions are whole-number divisions and drop what is left
+      over. A width is computed from the sum of the advances and
+      kernings of a run, divided once at the end, so a long run is as
+      exact as a short one.</p>
+</section>
+<section id="ref-units-colours" class="section">
+<h2 class="title"><span class="label">8.4. </span>Colours</h2>
+<p class="para"><span id="ref-units-colours-indexterm-1" class="indexterm"></span>Colours are red, green and blue. They are given in two
+      ways:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">set_color</code>,
+          <code class="function">fill_rectangle</code> and
+          <code class="function">fill_circle</code> take three numbers, each
+          from 0 to 255.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">begin_path</code> takes a colour as one
+          number, <code class="literal">0xRRGGBB</code>: red in the highest of
+          its three bytes. Here -1 means no colour: the path is not
+          filled, or its line is not drawn.</p>
+</li>
+</ul>
+</div>
+<p class="para">The file has a colour as three numbers from 0 to 1 with three
+      decimals; a part of 200 is written as
+      <code class="literal">0.784</code>. Each of the 256 values comes out as a
+      number of its own. The package does not look at the numbers it
+      is given: one outside 0 to 255 is written as it computes, and a
+      reader makes of it what it will. Marks are in the colour space
+      of screens, DeviceRGB; there is no other.</p>
+</section>
+<section id="ref-units-numbers" class="section">
+<h2 class="title"><span class="label">8.5. </span>The Numbers a Document Hands Out</h2>
+<p class="para"><span id="ref-units-numbers-indexterm-1" class="indexterm"></span><span id="ref-units-numbers-indexterm-2" class="indexterm"></span>Fonts, images and entries of the outline are known by
+      numbers, each an <code class="literal">int</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A font</dt>
+<dd class="listitem"><p class="para">0 to 11 are the standard fonts
+            (<a class="xref" href="ref-font.html">Chapter 10</a>). The fonts given to a document
+            are 12, 13 and so on, in the order they were given; these
+            numbers are good in that document only.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An image</dt>
+<dd class="listitem"><p class="para">0, 1 and so on, in the order a document took them,
+            whatever kind they are. <code class="function">clear</code> forgets
+            the images, and the count begins again.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An entry of the outline</dt>
+<dd class="listitem"><p class="para">0, 1 and so on, in the order they were added.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A page</dt>
+<dd class="listitem"><p class="para">has no number a program holds. Where a page is named
+            -- in <code class="function">add_page_<wbr>label</code>, in what
+            <code class="function">destination_page</code> answers -- the first
+            page is 0.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="ref-units-numbers-indexterm-3" class="indexterm"></span>-1 is the answer for what could not be taken or is not
+      there: a file that is no font or no image, a name no destination
+      has. It is an answer to look at, never a number to hand on: see
+      <a class="xref" href="ref-document.html#ref-document-add-font">Section 9.3.1</a> and
+      <a class="xref" href="ref-document.html#ref-document-image-width">Section 9.7.6</a> for what happens
+      otherwise.</p>
+</section>
+<section id="ref-units-text" class="section">
+<h2 class="title"><span class="label">8.6. </span>Text, Bytes and Paths</h2>
+<p class="para"><span id="ref-units-text-indexterm-1" class="indexterm"></span><span id="ref-units-text-indexterm-2" class="indexterm"></span>Text is UTF-8 wherever the package takes any: what is set,
+      a title, the title of an outline entry. It is handed over as a
+      <code class="literal">Slice[u8]</code>, a run of bytes; a string literal
+      of a program is one. A byte that begins no character of UTF-8 is
+      taken as U+FFFD, the replacement character, which a standard font
+      does not have. The names of destinations and the addresses of
+      links are bytes too; a name is best kept to ASCII letters,
+      digits, hyphens, underscores and full stops, which a file takes
+      as they are.</p>
+<p class="para">The bytes of a font file or an image file are a
+      <code class="literal">Slice[u8]</code> as well:
+      <code class="literal">File.read_<wbr>to_<wbr>string(path).as_<wbr>slice()</code> reads a
+      file. The path <code class="function">write</code> takes and the paths
+      <code class="classname">PdfFontFiles</code> takes and answers are values
+      of the type <code class="literal">String</code>.</p>
+<p class="para">A single character is a <code class="literal">u32</code>, its number
+      in Unicode: <code class="literal">0x20AC</code> for the euro.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Reference</span></a><a rel="next" class="next" href="ref-document.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. PdfDocument</span></a></nav>
+</footer>
+</body>
+</html>

@@ -163,9 +163,12 @@ TCP.
 Learn Scaly
 -----------
 
-The [tutorial and language specification](https://scaly.io/lang/) cover the
-language end to end, including the VS Code debugging setup; its examples are
-executed by the test suite.
+Scaly has three [handbooks](https://scaly.io/lang/), each also as a PDF.
+*Installation* says how Scaly gets onto a machine and off it again. The
+*User's Guide* is the tutorial and the reference of the language end to end,
+including the VS Code debugging setup; its examples are executed by the test
+suite. The *Developer's Guide* says how Scaly is made and what must hold when
+it is changed. The three are one DocBook document, `docs/scaly-book.xml`.
 
 Building from source
 --------------------

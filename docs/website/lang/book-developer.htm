@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer's Guide – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="index.html" title="The Scaly Book">
+<link rel="prev" href="index-index.htm" title="Index">
+<link rel="next" href="part-dev-work.htm" title="Part I. Getting to Work">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><span aria-current="page">Developer's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-index.htm" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="part-dev-work.htm" title="Part I. Getting to Work"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Developer's Guide</h1>
+<p class="subtitle" role="doc-subtitle">How Scaly is made, for whoever changes it</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">How Scaly is built, and why it is built so: the compiler
+          and its passes, the seed it builds itself from, memory by
+          regions, the run time and the standard packages, the language
+          server, the editors' extensions, Scaly in the browser, a
+          release, the site and these books. Each chapter says what its
+          piece is for, how its parts work together, and what must hold
+          in it: the rules that break when the obvious is done, each
+          with the test that holds it.</p>
+<p class="para">This is the third of the three books of
+          <cite class="citetitle">The Scaly Book</cite>. What Scaly does for
+          whoever writes programs in it is in the
+          <cite class="citetitle">User's Guide</cite>, and getting it onto a
+          machine in <cite class="citetitle">Installation</cite>.</p>
+</div>
+</div>
+<p class="actions"><a class="button primary" href="dev-overview.htm">Start reading</a><a class="button" href="scaly-developer.pdf">The PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="part-dev-work.htm"><span class="label">Part I. </span>Getting to Work</a><ol>
+<li class="chapter"><a href="dev-overview.htm"><span class="label">Chapter 1. </span>What Scaly Is Made Of</a><ol>
+<li class="section"><a href="dev-overview.htm#dev-overview-programs"><span class="label">1.1. </span>Three Programs out of Two Packages</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-layout"><span class="label">1.2. </span>The Repository, Directory by Directory</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-compiler"><span class="label">1.3. </span>The Modules of the Compiler</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-pipeline"><span class="label">1.4. </span>The Way of a Program from Source to a Binary</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-generated"><span class="label">1.5. </span>What Is Generated from the Grammar</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-must"><span class="label">1.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.htm#dev-overview-generated-edit"><span class="label">1.6.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-sibling"><span class="label">1.6.2. </span>The Tool Lies beside Its Compiler, Named Alike but for the c</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-overview.htm#dev-overview-where"><span class="label">1.7. </span>Where a Reader with a Task Goes</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-building.htm"><span class="label">Chapter 2. </span>Building It</a><ol>
+<li class="section"><a href="dev-building.htm#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-llvm-env"><span class="label">2.2. </span>How LLVM Is Found</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build"><span class="label">2.3. </span>The Script <code class="filename">build.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-from-seed"><span class="label">2.4. </span>From the Seed to Three Programs</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-mkp"><span class="label">2.5. </span>Generating: <code class="filename">mkp</code> and <code class="filename">mkt</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-bootstrap"><span class="label">2.6. </span>Compiling the Compiler: <code class="filename">tools/<wbr>bootstrap.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive"><span class="label">2.7. </span>The Runtime Archive</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-native"><span class="label">2.8. </span>The Native Objects</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-install"><span class="label">2.9. </span>A Checkout on the <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-interfaces"><span class="label">2.10. </span>The Interfaces of the Packages</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows"><span class="label">2.11. </span>Windows</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-must"><span class="label">2.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.htm#dev-building-llvm-major"><span class="label">2.12.1. </span>LLVM Is Version 21, Not 21 or Newer</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-library-not-o2"><span class="label">2.12.2. </span>A Library Is Not Compiled with <code class="option"><span class="nb">-c -O</span>2</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive-flags"><span class="label">2.12.3. </span>The Runtime Archive Is Compiled with <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> and <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive-own"><span class="label">2.12.4. </span>The Runtime Archive Is Made by the Compiler That Links with It</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-one-at-a-time"><span class="label">2.12.5. </span>One Build at a Time: the Scripts Share Fixed Paths</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-old-product"><span class="label">2.12.6. </span>A Build That Fails Leaves No Older Product Behind</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-weak-before-link"><span class="label">2.12.7. </span>What a Program Run inside the Compiler Needs Stays in the Compiler</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-lm-last"><span class="label">2.12.8. </span>The Mathematics Library Stands Last on a Link</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-from-root"><span class="label">2.12.9. </span>A Compiler of the Tree Runs at the Root of the Tree, and <code class="envar">SCALY_HOME</code> Is Not Exported</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-engine-named"><span class="label">2.12.10. </span>Only the Engine the Committed Files Came from Generates</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.11. </span>No Ready-Made Native Object Lies in the Source Tree</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.12. </span>The Compiler Is Compiled with a Stack of 64 MB</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.13. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.14. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>What Holds the Build</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-seed.htm"><span class="label">Chapter 3. </span>The Seed and the Bootstrap</a><ol>
+<li class="section"><a href="dev-seed.htm#dev-seed-files"><span class="label">3.1. </span>What the Seed Is</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-build"><span class="label">3.2. </span>From the Seed to Three Programs</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-stages"><span class="label">3.3. </span>The Stages of the Bootstrap</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-fixpoint"><span class="label">3.4. </span>The Fixed Point</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-refresh"><span class="label">3.5. </span>Writing the Seed Anew</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-trust"><span class="label">3.6. </span>The Compiler as C++</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-verify"><span class="label">3.7. </span>Verifying a Seed</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must"><span class="label">3.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-bootstrap"><span class="label">3.8.1. </span>A Change to the Compiler Reaches a Program Only through the Bootstrap</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-refresh"><span class="label">3.8.2. </span>An Emission That Moved Is Committed as a New Seed, with the C++</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-learns"><span class="label">3.8.3. </span>The Seed Learns a Feature before the Tree Uses It</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-target"><span class="label">3.8.4. </span>The Seed Is Emitted for a Named Target, in the Target-Neutral Form</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-arbiter"><span class="label">3.8.5. </span><code class="filename">tools/<wbr>seed.sh</code> Decides the Fixed Point, Not <code class="filename">tools/<wbr>cycle.sh</code></a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.6. </span>A Stage That Was Not Built Is Not There to Be Tested</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.7. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.8. </span>A Native Object the Programs Gain Is Added to Every Link of Them</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.9. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.11. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.12. </span>The Major Version of libLLVM Is the Seed's</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>What Holds It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.htm"><span class="label">Chapter 4. </span>The Bar and the Suites</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar"><span class="label">4.1. </span>The Bar</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-step"><span class="label">4.1.1. </span>A Step</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-phase1"><span class="label">4.1.2. </span>Phase 1: The Compiler</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-lanes"><span class="label">4.1.3. </span>Phase 2: The Lanes</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-tail"><span class="label">4.1.4. </span>What Runs Alone at the End</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-bar-smaller"><span class="label">4.1.5. </span>Less Than the Bar</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.htm#dev-testing-suites"><span class="label">4.2. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-shape"><span class="label">4.3. </span>How a Suite Is Made</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-literate"><span class="label">4.4. </span>Literate Tests</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-regress"><span class="label">4.5. </span>The Regression Corpus and Its Markers</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-regress-hand"><span class="label">4.5.1. </span>One Fixture by Hand</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.htm#dev-testing-aot"><span class="label">4.6. </span>The AOT Corpus</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-escape"><span class="label">4.7. </span>The Escape Suite</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-fiber"><span class="label">4.8. </span>Fixtures That End Otherwise, and Fixtures That Measure</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-reports"><span class="label">4.9. </span>The Gates of the Reports</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-poison"><span class="label">4.10. </span><code class="envar">SCALY_<wbr>POISON</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-platform"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-packages"><span class="label">4.12. </span>The Suites of the Packages</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-books"><span class="label">4.13. </span>The Programs of the Books</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-outside"><span class="label">4.14. </span>The Suites the Bar Does Not Run</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-choosing"><span class="label">4.15. </span>Choosing a Test for a New Thing</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must"><span class="label">4.16. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-compiler"><span class="label">4.16.1. </span>A Suite Tests the Compiler It Is Handed, and a Change to the Compiler Reaches One Only through the Bootstrap</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-runtime"><span class="label">4.16.2. </span>How a Fixture Is Built Decides Which Runtime It Runs With</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-tree"><span class="label">4.16.3. </span>A Suite Does Not Write into the Tree</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-skip"><span class="label">4.16.4. </span>What Cannot Run Is Skipped by Name, Never Passed Quietly</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>A Fixture Carries Its Own Truth</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>A Runner's Status Is Its Verdict</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>A Program's Output Is Captured, Then Filtered</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.12. </span>A Failure Is Not Run Again</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-compiler.htm"><span class="label">Part II. </span>The Compiler</a><ol>
+<li class="chapter"><a href="dev-grammar.htm"><span class="label">Chapter 5. </span>The Grammar, the Lexer and the Parser</a><ol>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-document"><span class="label">5.1. </span>The Grammar Is a Document</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-generators"><span class="label">5.2. </span>The Generators</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-mkp"><span class="label">5.3. </span>What <b class="command">.<span class="nb">/m</span>kp</b> Does</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-lexer"><span class="label">5.4. </span>The Lexer</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-parser"><span class="label">5.5. </span>The Generated Parser</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-syntax"><span class="label">5.6. </span>The Syntax Tree</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-operation"><span class="label">5.7. </span>The Levels of an Operation</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-stages"><span class="label">5.8. </span>Asking the Compiler How Far a Text Gets</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-must"><span class="label">5.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-generated"><span class="label">5.9.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-outputs"><span class="label">5.9.2. </span>A New Output Is Named in Every List of Outputs</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-engine"><span class="label">5.9.3. </span>Only an Engine That Writes the Same Bytes Writes the Files Again</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-directory"><span class="label">5.9.4. </span>The Engine Writes Where It Stands, and Makes No Directory</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-sgml"><span class="label">5.9.5. </span>A Generator Is Read as SGML Before It Is Read as Scheme</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-case"><span class="label">5.9.6. </span>A Syntax and Its Keyword Differ Only by a Capital</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-property"><span class="label">5.9.7. </span>A Property Is a Name in Scaly</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-first"><span class="label">5.9.8. </span>The First Content of a Syntax Says Whether It Is This Syntax</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-optional"><span class="label">5.9.9. </span>An Optional Content Passes On an Error Inside It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-colon"><span class="label">5.9.10. </span>A Separator and the Sign of a Colon Are Two Contents</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-peek"><span class="label">5.9.11. </span>What Continues a Statement Reads the Separator in Front of Itself</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-end"><span class="label">5.9.12. </span>Nothing Is Left Over After a Program</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-keywords"><span class="label">5.9.13. </span>A Keyword Is an Identifier the Parser Does Not Take for a Name</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-opchars"><span class="label">5.9.14. </span>The Operator Characters Are Said Twice in the Lexer and Once Beside It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-payload"><span class="label">5.9.15. </span>What a Token Holds Is Copied Before the Lexer Scans On</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-comment"><span class="label">5.9.16. </span>A Comment Leaves the Line Feed That Ends It</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-folded"><span class="label">5.9.17. </span>A Colon That Ends Its Line and the Line Feed Are One Separator</a></li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-invalid"><span class="label">5.9.18. </span>What No Token Begins With Is an Invalid Token, Not a Sign</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-grammar.htm#dev-grammar-tests"><span class="label">5.10. </span>What Holds the Front End</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-modeler.htm"><span class="label">Chapter 6. </span>From the Syntax to the Model</a><ol>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-model"><span class="label">6.1. </span>The Model</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-walk"><span class="label">6.2. </span>How the Modeler Walks the Syntax</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-modules"><span class="label">6.3. </span>Files and Modules</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-packages"><span class="label">6.4. </span>Packages: Where One Is Found and Which Version Is Taken</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface"><span class="label">6.5. </span>The Interface of a Package</a><ol>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface-where"><span class="label">6.5.1. </span>Where an Interface Lies</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-use"><span class="label">6.6. </span><code class="code">use</code> and What a File May Name</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-indexes"><span class="label">6.7. </span>How the Planner Finds What the Model Defines</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-stage"><span class="label">6.8. </span>Looking at the Stage</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-must"><span class="label">6.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-errors"><span class="label">6.9.1. </span>A File That Is Missing or Does Not Parse Is an Error at Its Own Place, Never an Empty Module</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-cut"><span class="label">6.9.2. </span>A Vector Sized Before the Walk Is Cut Back to What Was Written</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-installed-first"><span class="label">6.9.3. </span>The Installation's Packages Come Before the Project's</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-minimum"><span class="label">6.9.4. </span>A Declared Version Is a Minimum, and the Choice Is Made From the Sources Alone</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-packages-segment"><span class="label">6.9.5. </span>A Package Lies in a Directory Named <code class="filename">packages</code>, Fetched or Not</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface-key"><span class="label">6.9.6. </span>An Interface Is Found by a Key Over All It Is Made Of, and Is Never Read From a Tree</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface-order"><span class="label">6.9.7. </span>The Interfaces of Packages Are Written in the Order of Their Dependencies</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-interface-same"><span class="label">6.9.8. </span>A Root Is Emitted the Same Against an Interface and Against the Sources</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-use-path"><span class="label">6.9.9. </span>A <code class="code">use</code> Line That Names Nothing Is an Error</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-use-strict"><span class="label">6.9.10. </span>A Concept That Is Not Visible Is Not Found, and the Message Says Which Line Is Missing</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-use-more"><span class="label">6.9.11. </span>A <code class="code">use</code> Line May Carry More Than Visibility</a></li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-last-wins"><span class="label">6.9.12. </span>The Concept Registered Last Under a Name Is the One a Lookup Answers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-modeler.htm#dev-modeler-suites"><span class="label">6.10. </span>Which Suites Hold the Piece</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-planner.htm"><span class="label">Chapter 7. </span>The Planner</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-place"><span class="label">7.1. </span>Where the Pass Lies and How It Is Run</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-given"><span class="label">7.2. </span>What the Planner Is Given</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-gives"><span class="label">7.3. </span>What the Planner Gives: the Plan</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>The Walk</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-types"><span class="label">7.5. </span>Types and What Is Inferred</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-generics"><span class="label">7.6. </span>Generics, Instantiated</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-generics-types"><span class="label">7.6.1. </span>A Generic Type</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-generics-functions"><span class="label">7.6.2. </span>A Generic Function</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-planner.htm#dev-planner-names"><span class="label">7.7. </span>How a Symbol Is Named</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation"><span class="label">7.8. </span>How an Operation Is Read</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-things"><span class="label">7.8.1. </span>The Seven Things</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-read"><span class="label">7.8.2. </span>Read First, Then Planned</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-terms"><span class="label">7.8.3. </span>Terms, Prefixes, Postfixes</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-protocol"><span class="label">7.8.4. </span>Operators: the Protocol, Not a Table</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-lazy"><span class="label">7.8.5. </span>Operators With a Lazy Operand</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-operation-census"><span class="label">7.8.6. </span>Counting What Is Read</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-planner.htm#dev-planner-calls"><span class="label">7.9. </span>Calls and the Choice Among Overloads</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-calls-free"><span class="label">7.9.1. </span>A Free Function</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-calls-methods"><span class="label">7.9.2. </span>Methods, Operators, Initializers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-planner.htm#dev-planner-diagnostics"><span class="label">7.10. </span>Diagnostics and Exit Statuses</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must"><span class="label">7.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-diagnostic"><span class="label">7.11.1. </span>What Would Be Dropped Is a Diagnostic With Its Place</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-unknown"><span class="label">7.11.2. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-tuple"><span class="label">7.11.3. </span>A Method Named Without Its Tuple Is Not a Call</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-narrowing"><span class="label">7.11.4. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.5. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.6. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.7. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.8. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.9. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.10. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.11. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.12. </span>An Instance a Match Names Is Planned</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.13. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.14. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.15. </span>One Symbol Has One Declaration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.16. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.17. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.18. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-planner.htm#dev-planner-tests"><span class="label">7.12. </span>The Tests That Hold the Pass</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-parts"><span class="label">7.13. </span>The File Named for Parts Is Not About the Plan</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-memory.htm"><span class="label">Chapter 8. </span>Memory by Regions</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-runtime"><span class="label">8.1. </span>The Run Time: Pages, Regions, Buckets</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-page"><span class="label">8.1.1. </span>A Page</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-region"><span class="label">8.1.2. </span>A Region</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-buckets"><span class="label">8.1.3. </span>Where Pages Come From</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-frames"><span class="label">8.1.4. </span>Frames: A Region Only When It Is Used</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-leaving"><span class="label">8.1.5. </span>Regions That Leave Their Routine</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-counts"><span class="label">8.1.6. </span>Counting and Tracing</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-compiler"><span class="label">8.2. </span>The Compiler: Where a Value Lives</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-marks"><span class="label">8.2.1. </span>The Marks, from the Grammar to the Plan</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-caller-page"><span class="label">8.2.2. </span>Which Routine Is Handed Its Caller's Frame</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-placement"><span class="label">8.2.3. </span>What Is Built Where</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-residence"><span class="label">8.2.4. </span>Where the Result of a Call Lives</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-escape"><span class="label">8.2.5. </span>The Escape Check</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-reports"><span class="label">8.2.6. </span>The Reports</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-poison"><span class="label">8.2.7. </span><code class="envar">SCALY_<wbr>POISON</code>: The Witness of a Use After Release</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must"><span class="label">8.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-allocator-free"><span class="label">8.3.1. </span>A Routine on the Allocator's Path Allocates Nothing</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-lifo"><span class="label">8.3.2. </span>Root Pages Go Back in the Order Opposite to Their Coming</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-mangled"><span class="label">8.3.3. </span>A Routine the Emitter Names by Its Symbol Keeps Its Parameters</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-layout"><span class="label">8.3.4. </span>The Layout of the Allocator's Records Is Written Twice</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-oversized"><span class="label">8.3.5. </span>Nothing Is Allocated on a Page Found Inside an Oversized Block</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-fits"><span class="label">8.3.6. </span>Whether a Request Fits a Page Is Asked with Its Alignment</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-received"><span class="label">8.3.7. </span>A Received Region That Fails While It Is Built Goes Back Through Its Table</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-poison-routes"><span class="label">8.3.8. </span>Every Way a Page Goes Back Overwrites It Under Poison</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-poison-proof"><span class="label">8.3.9. </span>A Fault of Lifetime Is Proved, and Its Mending, Under Poison</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.10. </span>What the Page Rules Cannot Read Keeps the Page</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.11. </span>A Cast Does Not Answer for the Value Under It</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.12. </span>The Caller's Page Is Never a Parameter, and Main Has None</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.13. </span>A Type That Asks for the Page of Its Own Address Is Never Built on the Stack</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.14. </span>An Interface Says of Memory What the Sources Say</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.15. </span>A Rule of the Escape Check Has a Program It Refuses and One It Accepts</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-tests"><span class="label">8.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-scaling.htm"><span class="label">Chapter 9. </span>What Scales by Itself</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-parts"><span class="label">9.1. </span>The Parts and Where They Meet</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-planner"><span class="label">9.2. </span>The Verdict: <code class="classname">TaskPlanner</code></a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-reports"><span class="label">9.3. </span>The Reports of the Compiler</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver"><span class="label">9.4. </span>The Driver the Compiler Emits</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-task"><span class="label">9.4.1. </span>The Task Function and Its Cell</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-gates"><span class="label">9.4.2. </span>The Gates</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-sites"><span class="label">9.4.3. </span>What a Loop Remembers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-faults"><span class="label">9.4.4. </span>Reductions and Faults</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-pool"><span class="label">9.5. </span>The Pool of Workers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-forks"><span class="label">9.6. </span>Recursion That Forks</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-fibers"><span class="label">9.7. </span>Fibers, the Scheduler and Channels</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-card"><span class="label">9.8. </span>A Loop as a Kernel for the Card</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines"><span class="label">9.9. </span>Rounds on Other Machines</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-nodes"><span class="label">9.9.1. </span>Nodes</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-helpers"><span class="label">9.9.2. </span>Helpers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-environment"><span class="label">9.10. </span>The Variables That Decide</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must"><span class="label">9.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-unknown-blocks"><span class="label">9.11.1. </span>What the Classifier Does Not Know Blocks the Loop</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keyword"><span class="label">9.11.2. </span>A C Function Declared <code class="code">function</code> Is Trusted Only Where It Reaches Nothing Outside</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-foundation"><span class="label">9.11.3. </span>The Engine Drives No Loop of Its Own Foundation</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-words"><span class="label">9.11.4. </span>The Words of a Verdict Are Printed in the Book</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-two-windows"><span class="label">9.11.5. </span>A Cold Loop Forks Only After Two Windows in a Row Over the Gate</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-remeasure"><span class="label">9.11.6. </span>A Promoted Loop Is Measured Again</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-poll"><span class="label">9.11.7. </span>The Cancel Word Is Read With a Load LLVM May Not Move</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guarded"><span class="label">9.11.8. </span>A Program That Catches Nothing Sees No Change From a Fault on a Worker</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-fp-order"><span class="label">9.11.9. </span>A Floating-Point Reduction Is Folded Round by Round, in the Rounds' Order</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> Answers 1 on a Worker</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>The Suites</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-emitter.htm"><span class="label">Chapter 10. </span>From the Plan to a Program</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-parts"><span class="label">10.1. </span>The Files</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-llvm"><span class="label">10.2. </span>How LLVM Is Called</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-llvm-cpp"><span class="label">10.2.1. </span>The One C++ File</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-module"><span class="label">10.3. </span>How a Module Is Made</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-types"><span class="label">10.3.1. </span>Types</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-calls"><span class="label">10.3.2. </span>Routines and Calls</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-bodies"><span class="label">10.3.3. </span>Bodies</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-stamp"><span class="label">10.3.4. </span>The Stamp of a Program</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-output"><span class="label">10.4. </span>After Emission: Text, Object, Program</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-optimisation"><span class="label">10.4.1. </span>Optimisation and the Processor</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-output-parts"><span class="label">10.4.2. </span>A Large Package Object Is Generated in Parts</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-link"><span class="label">10.4.3. </span>The Link</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-jit"><span class="label">10.5. </span>Running Without Writing: the JIT</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-wasm-compiler"><span class="label">10.5.1. </span>The Compiler Built for WebAssembly Has No JIT</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-targets"><span class="label">10.6. </span>Targets</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-coff"><span class="label">10.6.1. </span>Windows: What COFF Changes</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-wasm"><span class="label">10.6.2. </span>WebAssembly: 32 Bits and Exact Signatures</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi"><span class="label">10.7. </span>The C Functions a Program Declares</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi-widths"><span class="label">10.7.1. </span>Which Widths Go Wrong, and How</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi-suite"><span class="label">10.7.2. </span>The Suite That Reads the Headers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug"><span class="label">10.8. </span>Debug Information</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug-views"><span class="label">10.8.1. </span>The Views of the Standard Library's Types</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug-suite"><span class="label">10.8.2. </span>The Suite</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-cpp"><span class="label">10.9. </span>The Second Emitter: the Plan as C++</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must"><span class="label">10.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-datalayout"><span class="label">10.10.1. </span>Every Module Carries the Data Layout of Its Target</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-triple"><span class="label">10.10.2. </span>The Triple Is Resolved in One Place, and the Object Format Is Asked, Not the Host</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-comdat"><span class="label">10.10.3. </span>A linkonce_odr Definition Has a Comdat on COFF and Nowhere Else</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-stamp"><span class="label">10.10.4. </span>The Stamp of a Program Is the Same on Every 64-Bit Target</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-text"><span class="label">10.10.5. </span>The Text of a Module Is Written by the Compiler's Own File Routine</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-memory"><span class="label">10.10.6. </span>A Module Is Right in Memory, Not Only as Text</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-wasm-types"><span class="label">10.10.7. </span>On WebAssembly Every Declaration Has Its Callee's Exact Type</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-extern"><span class="label">10.10.8. </span>An extern Declaration Says the Widths of the C Function</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-templates"><span class="label">10.10.9. </span>The Routines of a Generic Template Get a Stub, Never a Body</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-symbols"><span class="label">10.10.10. </span>A Symbol Written Out in the Emitter Freezes the Routine It Names</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-layouts"><span class="label">10.10.11. </span>A Layout the Emitter Spells Out Is the Standard Library's</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.12. </span>A main Without a Result Answers 0</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.22. </span>The C++ Says What the IR Says</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-cli.htm"><span class="label">Chapter 11. </span>The Front Ends</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-roots"><span class="label">11.1. </span>Three Programs, Three Roots</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-options"><span class="label">11.2. </span>The Options</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>One Compilation</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-link"><span class="label">11.3.1. </span>The link</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-home"><span class="label">11.3.2. </span>Where a program finds its installation</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-cli.htm#dev-cli-tool"><span class="label">11.4. </span>The Commands of <b class="command">scaly</b></a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-find"><span class="label">11.4.1. </span>How a package is found</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-fetch"><span class="label">11.4.2. </span>Fetching</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-cache"><span class="label">11.4.3. </span>The build cache</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-test"><span class="label">11.4.4. </span><b class="command">scal<span class="nb">y t</span>est</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-new"><span class="label">11.4.5. </span><b class="command">scal<span class="nb">y n</span>ew</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-install"><span class="label">11.4.6. </span><b class="command">scal<span class="nb">y i</span>nstall</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-next"><span class="label">11.4.7. </span><b class="command">scal<span class="nb">y n</span>ext</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-publish"><span class="label">11.4.8. </span><b class="command">scal<span class="nb">y p</span>ublish</b></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-cli.htm#dev-cli-repl"><span class="label">11.5. </span>The Interactive Session</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-lineedit"><span class="label">11.5.1. </span>The line editor</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-cli.htm#dev-cli-env"><span class="label">11.6. </span>The Variables the Front Ends Read</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-must"><span class="label">11.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-door"><span class="label">11.7.1. </span>Every compilation goes through <code class="function">cli.run</code> with an <code class="classname">Options</code></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-build-options"><span class="label">11.7.2. </span>An option of <b class="command">scalyc</b> is an option of <b class="command">scal<span class="nb">y b</span>uild</b></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-key-all"><span class="label">11.7.3. </span>Whatever changes what a package compiles to is in its cache key</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-moved-whole"><span class="label">11.7.4. </span>A file of the cache is written beside its place and moved there whole</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-definitions"><span class="label">11.7.5. </span>Two packages that define one symbol are refused, on every route</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-no-network"><span class="label">11.7.6. </span>The compiler only looks; the tool's commands fetch</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-source-safe"><span class="label">11.7.7. </span>A source goes into a shell command only as an address</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-fetched-same"><span class="label">11.7.8. </span>A version fetched again is the tree it was</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-clean-only"><span class="label">11.7.9. </span><b class="command">scal<span class="nb">y c</span>lean</b> removes only what can be a cache</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-uninstall-record"><span class="label">11.7.10. </span><b class="command">scal<span class="nb">y u</span>ninstall</b> goes by its own record</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-next-frozen"><span class="label">11.7.11. </span><b class="command">scal<span class="nb">y n</span>ext</b> rewrites no published record and no published directory of another package</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-test-names"><span class="label">11.7.12. </span>A function named like a test and taking nothing is left out of every package object of a build</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-home-wins"><span class="label">11.7.13. </span>A program finds its installation beside itself, and a home that is set wins</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-windows-line"><span class="label">11.7.14. </span>A flag of the link line is written twice, and a quoted line takes a pair of quotes on a Windows host</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.15. </span>Input that is no terminal is read as it comes, and writes no history</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-cli.htm#dev-cli-tests"><span class="label">11.8. </span>The Suite</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-runtime.htm"><span class="label">Part III. </span>The Run Time and the Packages</a><ol>
+<li class="chapter"><a href="dev-runtime.htm"><span class="label">Chapter 12. </span>The Standard Package and the Run Time</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-package"><span class="label">12.1. </span>What Every Program Gets</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-modules"><span class="label">12.2. </span>The Modules</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-native"><span class="label">12.3. </span>The Native Files and Why Each Exists</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-native-link"><span class="label">12.3.1. </span>How a Native File Gets Into a Program</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure"><span class="label">12.4. </span>How a Failure at Run Time Ends a Program or Is Caught</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-checks"><span class="label">12.4.1. </span>Where the Checks Come From</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-place"><span class="label">12.4.2. </span>The One Place a Failure Goes Through</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-kinds"><span class="label">12.4.3. </span>The Kinds, Their Statuses and What Stays Deadly</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-catch"><span class="label">12.4.4. </span>The Catch Point</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-try"><span class="label">12.4.5. </span>What <code class="code">try</code> and <code class="code">throws</code> Have to Do With It</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-fiber"><span class="label">12.4.6. </span>A Fiber Catches Only Its Own</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-loop"><span class="label">12.4.7. </span>A Failure in a Parallel Loop Arrives at the Caller</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-windows"><span class="label">12.4.8. </span>On Windows the Jump Is the Run Time's Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must"><span class="label">12.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-order"><span class="label">12.5.1. </span>A Kind of Failure Has the Same Place in <code class="filename">runtime<wbr>.scaly</code> and in <code class="filename">panic.c</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-mangled"><span class="label">12.5.2. </span>A Helper Whose Mangled Name the Emitter Writes Keeps Its Parameters</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-count"><span class="label">12.5.3. </span>A Helper Counts, Then Jumps, Then Speaks, Then Exits</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-scalars"><span class="label">12.5.4. </span>What a Failure Carries Is Two Numbers and a Static String</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.5. </span>A Jump Gives Back Root Pages and Nothing Else</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.6. </span>The <code class="code">setjmp</code> of a <code class="code">try</code> Stands in the Catcher's Frame, Before the Work, and Returns Twice</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.7. </span><code class="filename">panic.c</code> Is Linked Into the Compiler Itself</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.8. </span>No <code class="code">long</code> Crosses Between Scaly and C</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.9. </span>A Scaly File of the Package Names Nothing That Only One System Has</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.10. </span>One Condition Has One Status, and a New One Takes a Status Nothing Else Has</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.11. </span>The Chain of Catch Points Goes With the Fiber at Every Crossing</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.12. </span>A Check Has a Fixture That Makes It Fail</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.13. </span>A <code class="code">try</code> Over a Call That Throws Is No Catch Point</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.14. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.15. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-tests"><span class="label">12.6. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-packages.htm"><span class="label">Chapter 13. </span>Packages</a><ol>
+<li class="section"><a href="dev-packages.htm#dev-packages-layout"><span class="label">13.1. </span>How a Package Lies in the Tree</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-published"><span class="label">13.2. </span>The Record of Published Versions</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-versions"><span class="label">13.3. </span>Versions, and Beginning the Next One</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-interfaces"><span class="label">13.4. </span>The Interfaces of the Tree's Packages</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-native"><span class="label">13.5. </span>A Package With C Beside It</a><ol>
+<li class="section"><a href="dev-packages.htm#dev-packages-native-files"><span class="label">13.5.1. </span>C and Assembly Files of the Package</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-native-libraries"><span class="label">13.5.2. </span>C Libraries the Package Names</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-packages.htm#dev-packages-list"><span class="label">13.6. </span>The Packages There Are</a><ol>
+<li class="section"><a href="dev-packages.htm#dev-packages-suites"><span class="label">13.6.1. </span>How the Suites of the Packages Work</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-json"><span class="label">13.6.2. </span><code class="literal">json</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-http"><span class="label">13.6.3. </span><code class="literal">http</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-tls"><span class="label">13.6.4. </span><code class="literal">tls</code> and <code class="literal">https</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-compress"><span class="label">13.6.5. </span><code class="literal">compress</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-h3"><span class="label">13.6.6. </span><code class="literal">h3</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-pg"><span class="label">13.6.7. </span><code class="literal">pg</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-redis"><span class="label">13.6.8. </span><code class="literal">redis</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-sqlite"><span class="label">13.6.9. </span><code class="literal">sqlite</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-tds"><span class="label">13.6.10. </span><code class="literal">tds</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-scalygpu"><span class="label">13.6.11. </span><code class="literal">scalygpu</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-packages.htm#dev-packages-must"><span class="label">13.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-packages.htm#dev-packages-frozen"><span class="label">13.7.1. </span>A Published Version Directory Does Not Change</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-record"><span class="label">13.7.2. </span>A Line of a Record Is Written Once, by the Tool</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-next-first"><span class="label">13.7.3. </span>The Next Version Begins Before the First Edit, in a Commit of Its Own</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-paths"><span class="label">13.7.4. </span>A Path Into a Package Is Written Out, With Its Version Directory</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-declarations"><span class="label">13.7.5. </span>A Declaration Is Not Raised With the Directory</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-order"><span class="label">13.7.6. </span>A Package Stands Behind What It Declares in the List of <code class="filename">tools/<wbr>interfaces.sh</code></a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-handed-out"><span class="label">13.7.7. </span>A Package of the Tree Is in the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code>, or Is Left Out There by Name</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-native-tags"><span class="label">13.7.8. </span>A Native File for One Target Says So in Its Name</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-one-line"><span class="label">13.7.9. </span>A Package With Native Files Stands in a Program in One Line</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-skip"><span class="label">13.7.10. </span>A Suite Without What It Needs Skips by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-packages.htm#dev-packages-tests"><span class="label">13.8. </span>What Holds the Packages</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-around.htm"><span class="label">Part IV. </span>Around the Compiler</a><ol>
+<li class="chapter"><a href="dev-lsp.htm"><span class="label">Chapter 14. </span>The Language Server</a><ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-processes"><span class="label">14.1. </span>Two Processes: The Server and Its Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-exchange"><span class="label">14.2. </span>An Exchange</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-modules"><span class="label">14.3. </span>The Modules</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-requests"><span class="label">14.4. </span>Which Request Is Answered from What</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-adding"><span class="label">14.5. </span>The Way of a Request Through the Code</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-compiler"><span class="label">14.6. </span>What It Shares with the Compiler, and Where It Reads on Its Own</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-limits"><span class="label">14.7. </span>What It Answers Wrongly or Not at All</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must"><span class="label">14.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-answer"><span class="label">14.8.1. </span>Every Request Is Answered, and a Notification Never</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-worker"><span class="label">14.8.2. </span>What Reads a Document Runs in the Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-budget"><span class="label">14.8.3. </span>A Kind of Request Has a Budget That Fits What It May Walk</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-fixture"><span class="label">14.8.4. </span>A Check Writes into a Directory of Its Own</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-stack"><span class="label">14.8.5. </span>The Worker's Loop Runs on a Stack of Its Own Size</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-root"><span class="label">14.8.6. </span>A Module of a Package Is Planned Through Its Root, Under the Root's Name</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-saved"><span class="label">14.8.7. </span>A Place from a Root's Plan Is a Place in the Saved File</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-sibling"><span class="label">14.8.8. </span>An Analysis Says Something of Every Module of Its Root, but Not of One That Is Open</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-repair"><span class="label">14.8.9. </span>A Request That Only Reads Repairs the Text; One That Writes or Reports It Does Not</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-memory"><span class="label">14.8.10. </span>What Outlives a Request Is Not on a Page</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-scoped"><span class="label">14.8.11. </span>A Member Is Looked Up in Its Receiver's Concept Before It Is Looked Up by Name</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-order"><span class="label">14.8.12. </span>An Answer Across Files Does Not Depend on Which File Is Listed First</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-generated"><span class="label">14.8.13. </span>The Keyword Tables Are Generated, and the List of Generated Files Follows <b class="command">.<span class="nb">/m</span>kp</b></a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-messages"><span class="label">14.8.14. </span>A Quick Fix Is Read off the Planner's Message</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-version"><span class="label">14.8.15. </span>The Server Says the Version of Its Package's Directory</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-stdout"><span class="label">14.8.16. </span>The Standard Output Carries Frames and Nothing Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editors.htm"><span class="label">Chapter 15. </span>The Editors' Extensions and the Debugger's Helpers</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode"><span class="label">15.1. </span>The Extension for VS Code</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode-manifest"><span class="label">15.1.1. </span>What the Manifest Contributes</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode-server"><span class="label">15.1.2. </span>How the Server Is Found and Started</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode-tasks"><span class="label">15.1.3. </span>Tasks</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode-debug"><span class="label">15.1.4. </span>Debugging</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode-build"><span class="label">15.1.5. </span>Building and Packing It</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editors.htm#dev-editors-highlight"><span class="label">15.2. </span>The Generated Grammar</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs"><span class="label">15.3. </span>The Extension for Visual Studio</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-projects"><span class="label">15.3.1. </span>Two Projects, One Archive</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-programs"><span class="label">15.3.2. </span>Settings, and How the Programs Are Found</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-server"><span class="label">15.3.3. </span>The Language Server's Client</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-build"><span class="label">15.3.4. </span>Build, Launch and Launch Settings</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-tests"><span class="label">15.3.5. </span>Tests: The Containers and the Adapter</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs-scripts"><span class="label">15.3.6. </span>The Two Scripts</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editors.htm#dev-editors-debugger"><span class="label">15.4. </span>The Debugger's Helpers</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-lldb"><span class="label">15.4.1. </span>The Formatters for lldb</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-natvis"><span class="label">15.4.2. </span>The Views for the Visual Studio Debugger</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editors.htm#dev-editors-must"><span class="label">15.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-generated"><span class="label">15.5.1. </span>The Grammar and the Language Configuration Are Changed in Their Generator</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-one-table"><span class="label">15.5.2. </span>Both Highlighters Read One Table, and the Caret Is Not in It</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-one-grammar"><span class="label">15.5.3. </span>Visual Studio Colours with the VS Code Extension's Files</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-launch-keys"><span class="label">15.5.4. </span>A Launch Attribute Is One the Debug Adapter Knows</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-lens-commands"><span class="label">15.5.5. </span>A Command a Code Lens Names Is Registered, and Not Contributed</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-layouts"><span class="label">15.5.6. </span>The Formatters and the Views Follow the Fields of the Runtime's Types</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-type-names"><span class="label">15.5.7. </span>The Helpers Find a Type by the Name the Compiler Gives It</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-formatter-copy"><span class="label">15.5.8. </span>The Formatters in the Packed Extension Are a Copy Made at Packing</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-diagnostic-line"><span class="label">15.5.9. </span>The Form of a Diagnostic's Line Is Said Three Times</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-test-output"><span class="label">15.5.10. </span>The Test Adapter Reads What <b class="command">scal<span class="nb">y t</span>est</b> Prints</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-modules-rule"><span class="label">15.5.11. </span>Where a Module's File Lies Is the Compiler's Rule, Read Again from the Text</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-install-places"><span class="label">15.5.12. </span>Where the Installer Puts the Programs Is Said in Three Files</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-stable-names"><span class="label">15.5.13. </span>The Two Archives Are Published under Names That Stay</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-pack-first"><span class="label">15.5.14. </span>The VS Code Archive That Is Published Is the Newest File That Lies There</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editors.htm#dev-editors-tests"><span class="label">15.6. </span>Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-web.htm"><span class="label">Chapter 16. </span>Scaly in the Browser</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-target"><span class="label">16.1. </span>The Target, in Two Profiles</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-target-compiler"><span class="label">16.1.1. </span>What the Compiler Does Differently</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-target-tool"><span class="label">16.1.2. </span>What the Tool Does Differently</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-runtime"><span class="label">16.2. </span>The Run Time on WebAssembly</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host"><span class="label">16.3. </span>The Host a Page Gives a Program</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-host-wasi"><span class="label">16.3.1. </span><code class="literal">wasi.mjs</code>: Files in Memory, Streams as Callbacks</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-run"><span class="label">16.3.2. </span><code class="literal">run.mjs</code>: The Same Host on a Command Line</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-library"><span class="label">16.3.3. </span><code class="literal">library.mjs</code>: A Module That Stays</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-threads"><span class="label">16.3.4. </span><code class="literal">threads.mjs</code> and <code class="literal">thread.mjs</code>: Threads on Workers</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-net"><span class="label">16.3.5. </span><code class="literal">net.mjs</code>: A Network Between Workers</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host-card"><span class="label">16.3.6. </span>The Card: Two Hosts, Each with a Worker of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-compiler"><span class="label">16.4. </span>The Compiler Built for WebAssembly</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-compiler-side"><span class="label">16.4.1. </span>No JIT: An Entry Is a Side Module</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-playground"><span class="label">16.5. </span>The Playground and the Tour</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-playground-modules"><span class="label">16.5.1. </span>The Modules of the Page</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground-build"><span class="label">16.5.2. </span>Building and Serving It</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground-steps"><span class="label">16.5.3. </span>The Steps Are Set from the Books</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-pages"><span class="label">16.6. </span>The Other Pages</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-deploy"><span class="label">16.7. </span>How the Pages Are Published</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must"><span class="label">16.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-must-signatures"><span class="label">16.8.1. </span>A Call Has Its Callee's Exact Type</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-sizes"><span class="label">16.8.2. </span>No Size of a 64-Bit Layout Is Written as a Number</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-eio"><span class="label">16.8.3. </span>Every Function of <code class="literal">eio.c</code> Is in <code class="literal">eio_wasm.c</code></a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-coordinator"><span class="label">16.8.4. </span>Only the Coordinator Makes a Worker, and It Never Blocks</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-thread-files"><span class="label">16.8.5. </span>A Thread That Names a File Ends the Program</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-thread-status"><span class="label">16.8.6. </span>A Thread That Ends the Program Says Its Status First</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-memory"><span class="label">16.8.7. </span>A Page That Runs a Program Again Keeps Its Memory</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-unsigned"><span class="label">16.8.8. </span>An Address from the Module Is Read as Unsigned</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-isolated"><span class="label">16.8.9. </span>A Page with a Shared Buffer Is Served Cross-Origin Isolated</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-relay"><span class="label">16.8.10. </span>The Card's Worker Is Reached Through the Page, Not Through a Port</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-pays"><span class="label">16.8.11. </span>Whether the Card Pays Is Decided Alike in Two Languages</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-exports"><span class="label">16.8.12. </span>What an Entry Imports, the Compiler's Module Exports</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-cache"><span class="label">16.8.13. </span>The Page's Build Cache Is Made by the Page's Compiler</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-one-text"><span class="label">16.8.14. </span>The Tour Is the Book's Text, and Every Listing of It Runs</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-step-keys"><span class="label">16.8.15. </span>A Step Is Known by Its Section's ID and Its Place in It</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-two-lists"><span class="label">16.8.16. </span>A File the Page Needs Is Named Twice</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Which Tests Hold It</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-release.htm"><span class="label">Part V. </span>Releases, the Site and the Books</a><ol>
+<li class="chapter"><a href="dev-release.htm"><span class="label">Chapter 17. </span>A Release</a><ol>
+<li class="section"><a href="dev-release.htm#dev-release-what"><span class="label">17.1. </span>What a Release Is Made Of</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-version"><span class="label">17.2. </span>The Version</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-dist"><span class="label">17.3. </span>The Archive of Packages and Seed</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-bindist"><span class="label">17.4. </span>The Archives of Programs</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-repro"><span class="label">17.5. </span>The Same Bytes Again</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-workflow"><span class="label">17.6. </span>The Workflow</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-upload"><span class="label">17.7. </span>The Upload</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-installers"><span class="label">17.8. </span>The Installers, Seen from a Release</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-gate"><span class="label">17.9. </span>The Installer's Suite</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-pins"><span class="label">17.10. </span>The Pins</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-steps"><span class="label">17.11. </span>The Steps in Order</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must"><span class="label">17.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-release.htm#dev-release-must-version"><span class="label">17.12.1. </span>A Published Version Does Not Change: a Release Begins with Raising <code class="filename">VERSION</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-trust"><span class="label">17.12.2. </span>No Archive Is Built of a Seed That Does Not Come Out of the C++</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-oldest"><span class="label">17.12.3. </span>An Archive Is Built on the Oldest System It Is Promised For</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-load"><span class="label">17.12.4. </span>The Programs Handed Out Load Nothing but the System's Own Libraries</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>A Profiled Program Replaces the Seed's Only If It Emits the Same and Runs a Program in Process</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>The Profile Is an Input of a Release and Is Kept beside the Archive</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.8. </span>The Archive of Packages and the Programs Are of One Commit</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.9. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.10. </span>The Installers and the License Page Show <code class="filename">LICENSE</code> Word for Word</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.11. </span>A New Standard Package Goes into the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.12. </span>A Container Is Held to a Point Release</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>What Holds It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-portal.htm"><span class="label">Chapter 18. </span>The Site, scaly.io</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-site"><span class="label">18.1. </span>What Lies in the Website's Directory, and Who Writes It</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-books"><span class="label">18.2. </span>The Books of the Site</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-books-projects"><span class="label">18.2.1. </span>A Project Is a Line of a Table</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-books-ml"><span class="label">18.2.2. </span>The Book in Two Languages</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-cards"><span class="label">18.3. </span>The Cards of a Project's Handbooks</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own"><span class="label">18.4. </span>What the Books of This Repository Are Set With</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-outfit"><span class="label">18.4.1. </span>The Copy of the Outfit for DocBook</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-sheets"><span class="label">18.4.2. </span>The Stylesheets</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-look"><span class="label">18.4.3. </span>The Look and the Script of the Pages</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-runnable"><span class="label">18.4.4. </span>Which Listings Get a Run Button</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own-figures"><span class="label">18.4.5. </span>The Pictures Are Drawn by Programs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-deploy"><span class="label">18.5. </span>Putting the Site Up</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-must"><span class="label">18.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-addresses"><span class="label">18.6.1. </span>An Address the Site Has Had Is Written Again</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-committed"><span class="label">18.6.2. </span>The Books of Another Repository Are Set From What Is Committed There</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-typed"><span class="label">18.6.3. </span>Nothing of a Card Is Typed</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-pdfs"><span class="label">18.6.4. </span>The Site Is Not Put Up While a PDF a Page Leads To Is Missing</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-leaves"><span class="label">18.6.5. </span>The Synchronisation Leaves Out What Another Script Publishes</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-engine"><span class="label">18.6.6. </span>The Engine Is Asked for Its Output Option Before It Sets a Book</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-outfit"><span class="label">18.6.7. </span>The Copy of the Outfit Is Not Edited Here</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>The Two Readers of a Listing Hash the Same Text</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-media"><span class="label">18.6.9. </span>The Engine Copies No Picture of These Books</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-host"><span class="label">18.6.10. </span>No Page Asks Another Host</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-twice"><span class="label">18.6.11. </span>The Portal's Look Is One File, and a Copy of It Is Held Equal</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-license"><span class="label">18.6.12. </span>The Licence Page and the Installers Show the Text of the Licence</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-agents"><span class="label">18.6.13. </span>Every Program of the File for Coding Assistants Runs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-portal.htm#dev-portal-tests"><span class="label">18.7. </span>What Holds the Site</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.htm"><span class="label">Chapter 19. </span>How These Books Are Made</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-set"><span class="label">19.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated"><span class="label">19.2. </span>The Chapters a Generator Writes</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-programs"><span class="label">19.3. </span>Programs That Are Run Again</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-examples"><span class="label">19.3.1. </span>The Examples Beside the Books</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-checks"><span class="label">19.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-setting"><span class="label">19.5. </span>Setting the Books: One Command</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-set-book"><span class="label">19.5.1. </span>One Book of the Set by Itself</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-fonts"><span class="label">19.5.2. </span>The Fonts of the PDFs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit"><span class="label">19.6. </span>The Copy of the Outfit</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-adding"><span class="label">19.7. </span>Adding a Chapter, and a Book</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>A Set in Another Language</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-must"><span class="label">19.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-ids"><span class="label">19.9.1. </span>An ID Is Said Once in the Set, and One the Site Has Stays</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated-rule"><span class="label">19.9.2. </span>A Generated Chapter Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-listings"><span class="label">19.9.3. </span>A Listing of the User's Guide Is a Whole Program With What It Prints, or Says It Is a Fragment</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-names"><span class="label">19.9.4. </span>What the Developer's Guide Marks Up as a Name Is One</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-next"><span class="label">19.9.5. </span>A Path Below a Package Says the Version, and <b class="command">scal<span class="nb">y n</span>ext</b> Rewrites It</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-sgml"><span class="label">19.9.6. </span>A Stylesheet Is Read as SGML: No Two Hyphens in Its Comment</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit-copy"><span class="label">19.9.7. </span>The Copy of the Outfit Is Not Changed Here</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-tree"><span class="label">19.9.8. </span>Setting the Books Writes Nothing Into the Tree</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages-step"><span class="label">19.9.9. </span>Two Sets Stay in Step by Their IDs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-tests"><span class="label">19.10. </span>What Holds the Books</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.htm"><span class="label">Chapter 20. </span>How a Change Is Made</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-generated"><span class="label">20.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-published"><span class="label">20.2. </span>A Published Version Does Not Change</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-owes"><span class="label">20.3. </span>What a Change Owes</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>A Push Proves Nothing</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>A Change Owes the Bar Where It Can Go Wrong</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>A Change to the Compiler Is Done When Its Seed Is Committed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>What May Come Into This Tree</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>The Two Records at the Root</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>What a Commit Says</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.htm">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-index.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="part-dev-work.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. Getting to Work</span></a></nav>
+</footer>
+</body>
+</html>

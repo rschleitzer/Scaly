@@ -1,0 +1,264 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-verifying">
+  <title>Checking What You Got</title>
+  <para>An installer that is piped into a shell asks for trust. This
+    chapter says what can be checked instead of trusted, from the
+    cheapest check to the most thorough: what the installers check by
+    themselves, how a download is checked by hand before anything is
+    run, how an installation is looked at afterwards, how the seed —
+    the compiler as LLVM IR, from which everything is built — is
+    checked against the sources with a C++ compiler of your choice, and
+    how an archive of programs is made again from its commit and
+    compared byte for byte.</para>
+
+  <section xml:id="install-verifying-installer">
+    <title>What the Installers Check Themselves</title>
+    <para><indexterm><primary>checksums</primary><secondary>checked by the installers</secondary></indexterm><indexterm><primary><filename role="made">SHA256SUMS</filename></primary></indexterm>Beside the archives of a version lies a file with the
+      SHA-256 of each,
+      <filename role="made">SHA256SUMS-<replaceable>version</replaceable></filename>.
+      Both installers fetch it and hold every archive against its line
+      before they unpack it:</para>
+    <itemizedlist>
+      <listitem>
+        <para>an archive whose bytes are not the ones its line names is
+          not unpacked, and the installer ends: the download is damaged,
+          or not the one published;</para>
+      </listitem>
+      <listitem>
+        <para>an archive that has no line in the file is not unpacked
+          either;</para>
+      </listitem>
+      <listitem>
+        <para>where no such file is published for the version, the
+          installer says that the archives are not checked, and
+          installs;</para>
+      </listitem>
+      <listitem>
+        <para>on macOS and Linux the check needs
+          <command>sha256sum</command> or <command>shasum</command>;
+          on a machine with neither, the installer says that the
+          archives are not checked, and installs. On Windows the check
+          is PowerShell's own.</para>
+      </listitem>
+    </itemizedlist>
+    <para>So read the first lines of a run: an installation that was
+      not checked says so there.</para>
+    <para>Three more checks follow. Where the programs are built from
+      the seed, the seed's seven files are held against the
+      <filename role="made">SHA256SUMS</filename> that came with them, and a
+      difference ends the installer; on a machine with neither of the
+      two programs this check is left out, and nothing says so. On
+      macOS and Linux, ready-made programs are taken only
+      if the compiler among them compiles a program on this machine.
+      And whichever route was taken, the new toolchain must run a
+      program, and build one where it can, before it replaces what was
+      installed (<xref linkend="install-installer-steps"/>).</para>
+    <para>What these checks are worth, plainly: the checksums come from
+      the same place as the archives, over the same HTTPS. They catch a
+      download that was cut short or damaged, and an archive that was
+      exchanged by itself. They do not tell you who made the archives.
+      Neither installer verifies a signature, and the release publishes
+      checksums, not signatures. What stands in for a signature is the
+      last two sections of this chapter: the seed can be derived from
+      sources you can read, and the programs from the seed.</para>
+  </section>
+
+  <section xml:id="install-verifying-hand">
+    <title>Checking a Download by Hand</title>
+    <para><indexterm><primary>checksums</primary><secondary>checked by hand</secondary></indexterm><indexterm><primary>downloads</primary></indexterm>Nothing has to be run to look at what an installer would
+      fetch. The archives and their checksums are plain files:</para>
+    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.38
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.38.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.38-darwin-arm64.tar.gz
+shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
+    <para>The last command holds each of the two archives against its
+      line in the list and prints its name with
+      <computeroutput>OK</computeroutput>, or with
+      <computeroutput>FAILED</computeroutput> and a status that is not
+      0. The list names more files than these two, the archives of the
+      other systems among them;
+      <option>--ignore-missing</option> passes over those that are not
+      there. On Linux the program is
+      <command>sha256sum</command>, with the same options; in
+      PowerShell,
+      <userinput>Get-FileHash -Algorithm SHA256</userinput> with the
+      name of a file prints its SHA-256 in capitals, to be compared
+      with the file's line in the list.</para>
+    <para>The archives are ordinary ones: <command>tar</command> lists
+      what is in them (<userinput>tar -tzf</userinput>) without
+      unpacking, and the packages in the first are sources to read. The
+      installer itself is the file
+      <uri>https://scaly.io/install.sh</uri>, and the same script lies
+      in the repository as
+      <filename>docs/website/install.sh</filename>.</para>
+    <para><indexterm><primary><envar>SCALY_INSTALL_BASE</envar></primary></indexterm>Files that were checked can be installed as they lie there,
+      without a second download. The installer fetches everything from
+      the address <envar>SCALY_INSTALL_BASE</envar> names, under
+      <filename role="made">downloads/</filename> of it, and that
+      address may be a directory of the machine. With the three files
+      in a directory <filename role="made">downloads</filename> and the
+      installer beside that directory:</para>
+    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.38 sh install.sh</programlisting>
+    <para>This is how the installer's own test installs, with
+      <command>curl</command>: from archives in a directory, checksums
+      included. Without
+      <envar>SCALY_VERSION</envar> the installer asks that directory
+      for a file <filename role="made">latest</filename> with the
+      version in it.</para>
+  </section>
+
+  <section xml:id="install-verifying-installed">
+    <title>Looking at What Is Installed</title>
+    <para><indexterm><primary>toolchain</primary></indexterm>An installation can be looked at without starting anything
+      of it: it is files in one directory
+      (<xref linkend="install-installer-layout"/>). The seed that came
+      with it carries its own checksums:</para>
+    <screen>$ cd ~/.scaly/toolchain/seed &amp;&amp; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</screen>
+    <para>And this is the installer's own last check, done by hand: a
+      program run inside the tool, then built and run by itself.</para>
+    <screen>$ printf 'print("Hello, World!")\n' > hello.scaly
+$ scaly run hello.scaly
+Hello, World!
+$ scaly build hello.scaly -o hello
+$ ./hello
+Hello, World!</screen>
+    <para>A <userinput>scaly build</userinput> that finds the cache
+      empty compiles the standard library and takes that much longer:
+      the first one after <userinput>scaly clean</userinput>, and on
+      Windows the first one after an installation, whose own check
+      uses a cache of its own. A build prints nothing
+      when it succeeds. Where <userinput>scaly run</userinput> works
+      and <userinput>scaly build</userinput> does not, look for the C
+      compiler first: running needs none, building does
+      (<xref linkend="install-installer-tools"/>).</para>
+  </section>
+
+  <section xml:id="install-verifying-seed">
+    <title>The Seed, and the Compiler as C++</title>
+    <para><indexterm><primary>seed</primary></indexterm><indexterm><primary>trusting the compiler</primary></indexterm><indexterm><primary><filename>trust/check.sh</filename></primary></indexterm>Scaly's compiler is written in Scaly and built by itself.
+      Every build starts from the seed, the compiler as LLVM IR, and
+      every new seed is made by the compiler the one before built. So a
+      seed could carry something its sources do not say and hand it on.
+      The question whether it does has an answer that needs no trust in
+      Scaly.</para>
+    <para>The repository holds the compiler a second time, as C++, in
+      <filename>trust/</filename>. Build that with a C++ compiler of
+      your choice, let the result compile the compiler's sources, and
+      compare what comes out with the committed seed. If the two are
+      the same byte for byte, the seed is what the sources say:
+      anything hidden in it would have had to come out of the C++ too,
+      where it can be read. In a checkout
+      (<xref linkend="install-source-needs"/>):</para>
+    <programlisting language="sh">trust/check.sh
+CXX=g++ CC=gcc trust/check.sh</programlisting>
+    <para>The first line builds from the C++, emits the seed and
+      compares; the second does the same with GCC and nothing of LLVM's
+      own compilers. The check needs a compiler for C++20, a C
+      compiler, and LLVM 21 with its headers; it needs no Scaly
+      compiler. It prints <computeroutput>OK</computeroutput> when all
+      seven files of the seed came out as they are committed.
+      <filename>trust/check-gcc.sh</filename> runs the second line in a
+      container of AlmaLinux 9 that has no <command>clang</command>,
+      and that is the check the release workflow runs before it builds
+      anything: a version whose seed does not come out of the C++ is
+      not released.</para>
+    <para>What stays trusted after this check is named in
+      <filename>trust/README.md</filename>: your C++ compiler, which is
+      the point; the library of LLVM 21, which both builds call to
+      write the IR; the few C and assembly files of the runtime and one
+      C++ file, which both builds compile as they are; and the C++
+      itself, which is the thing to read.</para>
+    <para>That the seed in a checkout is the one its manifest names is
+      a check of a moment:</para>
+    <screen>$ cd seed &amp;&amp; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</screen>
+    <para>The page <uri>https://scaly.io/trust/</uri> says the same
+      with an example of the C++; <xref linkend="dev-seed"/> says how
+      the seed and the C++ are made.</para>
+  </section>
+
+  <section xml:id="install-verifying-rebuild">
+    <title>The Programs, Made Again from Their Commit</title>
+    <para><indexterm><primary>archives of a version</primary></indexterm><indexterm><primary><filename>tools/verify-archive.sh</filename></primary></indexterm><indexterm><primary>buildinfo</primary></indexterm>The seed is what the sources say; the programs an installer
+      hands out are what the seed makes. That, too, can be checked: an
+      archive of programs is made so that three things make it again,
+      byte for byte — the commit, the profile its
+      compiler was optimised with, and the tools it was made with.
+      Beside an archive of programs in the downloads lie its buildinfo
+      and, unless the buildinfo says
+      <computeroutput>profile none</computeroutput>, the
+      profile:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename role="made"><replaceable>archive</replaceable>.buildinfo</filename></term>
+        <listitem>
+          <para>lines of text: the version and the system; the commit,
+            and its time; the versions of LLVM, of the C compiler and of
+            the linker; the system's SDK, or the packages and the image
+            of the container it was built in; the SHA-256 of the
+            profile; and the SHA-256 of every file in the
+            archive.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename role="made">scaly-<replaceable>version</replaceable>-<replaceable>system</replaceable>.profdata</filename></term>
+        <listitem>
+          <para>the profile. It is an input like the seed: it steers
+            which functions the optimiser puts in line and how code is
+            laid out, not what a program does. A profile made a second
+            time is not the same file, so it is published and taken,
+            not made again.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>In a checkout, one script does the whole comparison:</para>
+    <programlisting language="sh">tools/verify-archive.sh 0.2.38
+tools/verify-archive.sh 0.2.38 linux-x86_64</programlisting>
+    <para>The first line takes the archive of this machine's system,
+      the second names one. The script fetches the archive, its
+      <filename role="made">.buildinfo</filename> and the profile from
+      scaly.io — or takes them from a directory given with
+      <option>--from</option> —, holds the profile against the checksum
+      in the buildinfo, checks the commit out into a work tree of its
+      own, and builds the archive there from the seed of that commit;
+      no Scaly on the machine takes part. Then it says which tools of
+      the rebuild were not those the archive was made with, and
+      compares the bytes: <computeroutput>SAME</computeroutput>, or
+      <computeroutput>DIFFERENT</computeroutput> with the files that
+      differ. Its status is 0 where the bytes are the same, 1 where
+      they differ, and 2 where it could not rebuild.</para>
+    <para>An archive is the same bytes only where the tools are the
+      same, and the script does not bring the tools. A Mac rebuilds a
+      Mac's archive, with the LLVM its buildinfo names. A Linux archive
+      is rebuilt in the container it was made in, so the machine needs
+      <command>docker</command>. A Windows archive is rebuilt on
+      Windows. An archive made before version 0.2.36 has no buildinfo
+      and cannot be checked this way.</para>
+  </section>
+
+  <section xml:id="install-verifying-report">
+    <title>Reporting a Security Problem</title>
+    <para><indexterm><primary>security problems, reporting</primary></indexterm>A security problem is reported privately, not as a public
+      issue: on GitHub, under the <guilabel>Security</guilabel> tab of
+      the repository, <guibutton>Report a vulnerability</guibutton>.
+      <filename>SECURITY.md</filename> says what belongs there. The
+      installers and the archives they fetch are in its scope, with the
+      compiler, the tool, the language server, the runtime and the
+      standard packages. Fixes go into the newest release; older
+      versions are not patched, which is one more reason to take a
+      newer version from time to time
+      (<xref linkend="install-keeping-newer"/>).</para>
+  </section>
+</chapter>

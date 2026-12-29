@@ -1,0 +1,1 @@
+scaly run "$ROOT/tests/regress/trap_size_overflow.scaly"

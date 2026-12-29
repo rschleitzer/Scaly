@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 13. Definitions – The Scaly Programming Language</title>
+<title>Chapter 18. Definitions – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="reference.htm" title="Part III. Language Reference">
-<link rel="prev" href="grammar.htm" title="Chapter 12. Grammar">
-<link rel="next" href="expressions.htm" title="Chapter 14. Expressions">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="reference.htm" title="Part IV. Language Reference">
+<link rel="prev" href="grammar.htm" title="Chapter 17. Grammar">
+<link rel="next" href="expressions.htm" title="Chapter 19. Expressions">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
@@ -21,42 +21,42 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 13. Definitions</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm" title="Chapter 12. Grammar"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.htm" title="Chapter 14. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 18. Definitions</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm" title="Chapter 17. Grammar"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.htm" title="Chapter 19. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="definitions" class="chapter">
-<h1 class="title"><span class="label">Chapter 13. </span>Definitions</h1>
+<h1 class="title"><span class="label">Chapter 18. </span>Definitions</h1>
 <nav class="toc page-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ol>
-<li class="section"><a href="definitions.htm#def-overview"><span class="label">13.1. </span>Overview</a></li>
-<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">13.2. </span>Functions, Procedures, and Operators</a></li>
-<li class="section"><a href="definitions.htm#def-extern"><span class="label">13.3. </span>Routines of C and for C</a><ol>
-<li class="section"><a href="definitions.htm#def-library"><span class="label">13.3.1. </span>A library</a></li>
+<li class="section"><a href="definitions.htm#def-overview"><span class="label">18.1. </span>Overview</a></li>
+<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">18.2. </span>Functions, Procedures, and Operators</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.3. </span>Routines of C and for C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">18.3.1. </span>A library</a></li>
 </ol>
 </li>
-<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">13.4. </span>Definitions</a><ol>
-<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">13.4.1. </span>Structure Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">13.4.2. </span>Union Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">13.4.3. </span>Function Names</a></li>
-<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">13.4.4. </span>Routines of C and for C</a></li>
-<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">13.4.5. </span>Operator Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">13.4.6. </span>Lazy Parameters</a></li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.4. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.4.1. </span>Structure Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.4.2. </span>Union Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.4.3. </span>Function Names</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.4.4. </span>Routines of C and for C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.4.5. </span>Operator Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.4.6. </span>Lazy Parameters</a></li>
 </ol>
 </li>
 </ol>
 </nav>
 <section id="def-overview" class="section">
-<h2 class="title"><span class="label">13.1. </span>Overview</h2>
+<h2 class="title"><span class="label">18.1. </span>Overview</h2>
 <p class="para">Definitions declare new types that can be used throughout a program.
       Types can have properties, methods, and nested definitions.</p>
 </section>
 <section id="def-functions-operators" class="section">
-<h2 class="title"><span class="label">13.2. </span>Functions, Procedures, and Operators</h2>
+<h2 class="title"><span class="label">18.2. </span>Functions, Procedures, and Operators</h2>
 <p class="para"><span id="def-functions-operators-indexterm-1" class="indexterm"></span><span id="def-functions-operators-indexterm-2" class="indexterm"></span><span id="def-functions-operators-indexterm-3" class="indexterm"></span><span id="def-functions-operators-indexterm-4" class="indexterm"></span>A routine is introduced by one of three keywords, and that keyword —
       not the spelling of the name — decides how the routine behaves:</p>
 <div class="itemizedlist">
@@ -145,7 +145,7 @@ let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
     </code></pre>
 </section>
 <section id="def-extern" class="section">
-<h2 class="title"><span class="label">13.3. </span>Routines of C and for C</h2>
+<h2 class="title"><span class="label">18.3. </span>Routines of C and for C</h2>
 <p class="para"><span id="ix.croutines" class="indexterm"></span><span id="def-extern-indexterm-2" class="indexterm"></span><span id="def-extern-indexterm-3" class="indexterm"></span>A function or a procedure whose declaration ends in
       <code class="literal">extern</code> is a C routine. Its symbol is its own name,
       unmangled, whatever namespace declares it, and it is called the C way:
@@ -209,7 +209,7 @@ procedure bump(by: i32) returns i32 mutable counter extern {
 }
     </code></pre>
 <section id="def-library" class="section">
-<h3 class="title"><span class="label">13.3.1. </span>A library</h3>
+<h3 class="title"><span class="label">18.3.1. </span>A library</h3>
 <p class="para"><span id="ix.library" class="indexterm"></span><span id="def-library-indexterm-2" class="indexterm"></span><span id="def-library-indexterm-3" class="indexterm"></span>A file that holds such routines and nothing at its top level
         builds into a <em class="emphasis">library</em> instead of a program:</p>
 <pre class="programlisting">
@@ -223,7 +223,7 @@ scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
         web page and for node, beside <code class="filename">web<span class="nb">/w</span>asi.mjs</code>, the
         host of a program. A library is so far built for WebAssembly
         only. (A package without programs is called a library too
-        (<a class="xref" href="modules.htm#mod-package">Section 16.3</a>): that one is linked into a Scaly
+        (<a class="xref" href="modules.htm#mod-package">Section 21.3</a>): that one is linked into a Scaly
         program, this one is called by a host that is none.)</p>
 <p class="para"><span id="def-library-indexterm-6" class="indexterm"></span>Nothing starts a library, so it has no program: a statement at
         its top level is refused, and so is a <code class="literal">main</code>. What
@@ -270,10 +270,10 @@ procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes e
 </section>
 </section>
 <section id="category-DEFINITIONS" class="section">
-<h2 class="title"><span class="label">13.4. </span>Definitions</h2>
+<h2 class="title"><span class="label">18.4. </span>Definitions</h2>
 <p class="para">Definitions declare new types that can be used throughout a program.</p>
 <section id="tests-STRUCTURE-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">13.4.1. </span>Structure Definitions</h3>
+<h3 class="title"><span class="label">18.4.1. </span>Structure Definitions</h3>
 <p class="para">The define keyword creates a new structure type with named properties.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -321,7 +321,7 @@ Rectangle(Point(0, 0), 10, 5).width</code></pre>
 </div>
 </section>
 <section id="tests-UNION-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">13.4.2. </span>Union Definitions</h3>
+<h3 class="title"><span class="label">18.4.2. </span>Union Definitions</h3>
 <p class="para">Unions define types with multiple variants. Each variant can optionally carry a value.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -374,7 +374,7 @@ Option.Some(5).value</code></pre>
 </div>
 </section>
 <section id="tests-FUNCTION-NAMES" class="section">
-<h3 class="title"><span class="label">13.4.3. </span>Function Names</h3>
+<h3 class="title"><span class="label">18.4.3. </span>Function Names</h3>
 <p class="para">A routine's role is set by its declaration keyword, not by how its
         name is spelled. A function may be named with ordinary letters, with a
         single-quoted string identifier (which may contain spaces), or with
@@ -412,7 +412,7 @@ Option.Some(5).value</code></pre>
 </div>
 </section>
 <section id="tests-EXTERN-ROUTINES" class="section">
-<h3 class="title"><span class="label">13.4.4. </span>Routines of C and for C</h3>
+<h3 class="title"><span class="label">18.4.4. </span>Routines of C and for C</h3>
 <p class="para">A routine that ends in extern is a C routine: known by its own
         name, unmangled, and called the C way. Alone, the keyword declares one
         that is defined elsewhere, in the C library or in an object the program
@@ -459,7 +459,7 @@ area(6, 7)</code></pre>
 </div>
 </section>
 <section id="tests-OPERATOR-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">13.4.5. </span>Operator Definitions</h3>
+<h3 class="title"><span class="label">18.4.5. </span>Operator Definitions</h3>
 <p class="para">The operator keyword declares an operator, applied infix between
         its two operands. Like functions, operators may be named with operator
         characters or with a text or single-quoted name. Operators may be
@@ -514,7 +514,7 @@ area(6, 7)</code></pre>
 </div>
 </section>
 <section id="tests-LAZY-PARAMETERS" class="section">
-<h3 class="title"><span class="label">13.4.6. </span>Lazy Parameters</h3>
+<h3 class="title"><span class="label">18.4.6. </span>Lazy Parameters</h3>
 <p class="para">A parameter declared <code class="literal">lazy</code> before its type receives its argument
         unevaluated: the routine's body is put in where the call stands, and
         the argument runs where the body names it, and only there. This is how
@@ -559,7 +559,7 @@ or_else(0, 6 * 7)</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. Grammar</span></a><a rel="next" class="next" href="expressions.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. Expressions</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 17. Grammar</span></a><a rel="next" class="next" href="expressions.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. Expressions</span></a></nav>
 </footer>
 </body>
 </html>

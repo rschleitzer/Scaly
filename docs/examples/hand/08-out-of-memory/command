@@ -1,0 +1,1 @@
+scaly run "$ROOT/tests/regress/trap_out_of_memory.scaly"

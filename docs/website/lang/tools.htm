@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appendix A. The Tools – The Scaly Programming Language</title>
+<title>Appendix A. The Tools – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="index.html" title="The Scaly Programming Language">
-<link rel="prev" href="modules.htm" title="Chapter 16. Modules and Packages">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-user.htm" title="User's Guide">
+<link rel="prev" href="modules.htm" title="Chapter 21. Modules and Packages">
 <link rel="next" href="stdlib.htm" title="Appendix B. Standard Library and Packages">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
@@ -21,10 +21,10 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix A. The Tools</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="modules.htm" title="Chapter 16. Modules and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><span aria-current="page">Appendix A. The Tools</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="modules.htm" title="Chapter 21. Modules and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.htm" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
@@ -44,14 +44,17 @@
 </ol>
 </li>
 <li class="section"><a href="tools.htm#tools-scalyc"><span class="label">A.3. </span>scalyc</a></li>
-<li class="section"><a href="tools.htm#tools-scalyls"><span class="label">A.4. </span>scalyls</a></li>
+<li class="section"><a href="tools.htm#tools-environment"><span class="label">A.4. </span>The Environment</a></li>
+<li class="section"><a href="tools.htm#tools-scalyls"><span class="label">A.5. </span>scalyls</a></li>
 </ol>
 </nav>
 <p class="para">Scaly comes as three programs: <b class="command">scaly</b>, the tool
     that runs, builds and tests programs; <b class="command">scalyc</b>, the
     compiler by itself; and <b class="command">scalyls</b>, the language server
-    an editor talks to. This appendix says how they are installed and what
-    each of them takes.</p>
+    an editor talks to. This appendix says what an installation consists
+    of and what each of the programs takes; installing itself, step by
+    step and with everything that can be chosen, is the subject of
+    <a class="xref" href="book-install.htm">“Installation”</a>.</p>
 <section id="tools-install" class="section">
 <h2 class="title"><span class="label">A.1. </span>Installation</h2>
 <p class="para"><span id="ix.installing" class="indexterm"></span><span id="tools-install-indexterm-2" class="indexterm"></span><span id="tools-install-indexterm-3" class="indexterm"></span>The installer — <code class="filename">install.sh</code> on macOS and
@@ -63,7 +66,8 @@
       standard packages — <code class="literal">http</code>, <code class="literal">https</code>,
       <code class="literal">tls</code>, <code class="literal">json</code>,
       <code class="literal">compress</code>, <code class="literal">pg</code>,
-      <code class="literal">redis</code> and <code class="literal">h3</code> — come with it as
+      <code class="literal">redis</code>, <code class="literal">h3</code>,
+      <code class="literal">sqlite</code> and <code class="literal">tds</code> — come with it as
       sources; a package is compiled the first time a program uses it and
       kept in <code class="filename">~<span class="nb">/.</span>scaly/<wbr>cache</code>.</p>
 <p class="para"><span id="tools-install-indexterm-4" class="indexterm"></span><span id="tools-install-indexterm-5" class="indexterm"></span>Before it fetches anything, the installer shows Scaly's license
@@ -73,41 +77,36 @@
       it:</p>
 <pre class="programlisting">
 <code>curl -fsSL https://scaly.io/install.sh | SCALY_ACCEPT_LICENSE=1 sh</code></pre>
+<p class="para">What each step of the installer does, the variables it reads,
+      where every file lands and how a download is checked is told in
+      <a class="xref" href="book-install.htm">“Installation”</a>. The two sections here hold what a
+      reader of this book meets while working.</p>
 <section id="tools-install-ready" class="section">
 <h3 class="title"><span class="label">A.1.1. </span>Ready to run, or built on your machine</h3>
-<p class="para">For these systems the installer downloads the programs ready to
-        run, which takes a few seconds:</p>
-<div class="itemizedlist">
-<ul>
-<li class="listitem"><p class="para">macOS 26 on Apple silicon, macOS 15 and newer on
-          Intel</p>
-</li>
-<li class="listitem"><p class="para">Linux with glibc 2.35 or newer (RHEL 9,
-          Debian 12, Ubuntu 22.04 and later, Fedora, openSUSE, Arch, NixOS), on
-          arm64 and x86-64</p>
-</li>
-<li class="listitem"><p class="para">Windows 10 and 11, on x64 and arm64</p>
-</li>
-</ul>
-</div>
-<p class="para"><span id="tools-install-ready-indexterm-1" class="indexterm"></span>Building a program needs a C compiler, which links it: Apple's
-        Command Line Tools on macOS, clang on Linux, the Visual Studio Build
-        Tools on Windows. Where it is missing, the installer fetches it, and
-        the system asks for your password (on Windows, for administrator
-        rights) once. On macOS and Linux,
-        <kbd class="userinput">SCALY_<wbr>BUILD_<wbr>TOOLS=skip</kbd> leaves that out.</p>
-<p class="para"><span id="tools-install-ready-indexterm-2" class="indexterm"></span><span id="tools-install-ready-indexterm-3" class="indexterm"></span><span id="tools-install-ready-indexterm-4" class="indexterm"></span>On a macOS or a Linux that is not in the list — an older
-        version, another distribution, or one where the ready-made programs
-        do not start — the installer builds Scaly on your machine instead.
-        Scaly ships its compiler as LLVM IR, the <em class="emphasis">seed</em>
-        (<a class="xref" href="appendix-bootstrap.htm">Appendix C</a>), so that route needs LLVM 21
-        and takes about half a minute:</p>
-<pre class="programlisting">
-<code>brew install llvm@21                                   ; macOS
-sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code></pre>
-<p class="para">The installer says which of the two routes it takes;
-        <kbd class="userinput">SCALY_<wbr>FROM_<wbr>SEED=1</kbd> asks for the second one
-        anywhere.</p>
+<p class="para">For macOS on Apple silicon and on Intel, for Linux on arm64 and
+        x86-64 and for Windows on x64 and arm64 the installer downloads the
+        programs ready to run;
+        <a class="xref" href="install-what.htm">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a> names the versions of each system
+        they start on.</p>
+<p class="para"><span id="tools-install-ready-indexterm-1" class="indexterm"></span>Building a program needs something that links it: a C compiler on
+        macOS and Linux — Apple's Command Line Tools, clang —, the Visual
+        Studio Build Tools on Windows. Where it is missing, the installer
+        fetches it — on Linux where the system has
+        <b class="command">apt<span class="nb">-g</span>et</b> —, and the system asks for your
+        password (on Windows, for administrator rights) once.
+        <kbd class="userinput">SCALY_<wbr>BUILD_<wbr>TOOLS=skip</kbd> leaves that out.
+        <b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b> and the
+        interactive session need no C compiler; <b class="command">scal<span class="nb">y
+        b</span>uild</b> says so when it finds none.</p>
+<p class="para"><span id="tools-install-ready-indexterm-2" class="indexterm"></span><span id="tools-install-ready-indexterm-3" class="indexterm"></span><span id="tools-install-ready-indexterm-4" class="indexterm"></span>On a macOS or a Linux for which there are no ready-made programs,
+        or on which they do not start, the installer builds Scaly on your
+        machine instead. Scaly ships its compiler as LLVM IR, the
+        <em class="emphasis">seed</em> (<a class="xref" href="appendix-bootstrap.htm">Appendix C</a>), and
+        that route needs LLVM 21. The installer says which of the two routes
+        it takes; <kbd class="userinput">SCALY_<wbr>FROM_<wbr>SEED=1</kbd> asks for the
+        second one on any macOS or Linux. On Windows there is the first
+        route alone. <a class="xref" href="install-installer.htm">Chapter 2, “The Installers, Step by Step” in <cite>Installation</cite></a> has both
+        routes in full.</p>
 </section>
 <section id="tools-install-versions" class="section">
 <h3 class="title"><span class="label">A.1.2. </span>Versions, updates, removal</h3>
@@ -121,11 +120,12 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
         standard library among them — have theirs, and a program's
         <code class="code">package scaly 0.2.0</code> goes on meaning the standard
         library of whatever toolchain is installed, as long as that is of the
-        same line (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a>).</p>
+        same line (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a>).</p>
 <p class="para">Running the installer again replaces the toolchain with the
         current one. To remove Scaly, delete <code class="filename">~<span class="nb">/.</span>scaly</code>
         and the <code class="envar">PATH</code> line the installer added to your shell
-        profile.</p>
+        profile. <a class="xref" href="install-keeping.htm">Chapter 3, “A Newer Version, Another One, and Taking Scaly Away” in <cite>Installation</cite></a> says what a newer version
+        keeps and what goes with a removal.</p>
 </section>
 </section>
 <section id="tools-scaly" class="section">
@@ -138,7 +138,10 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <div class="varlistentry">
 <dt class="term"><kbd class="userinput">scaly run [<span class="nb">--g</span>pu] <var class="replaceable">file</var> [<var class="replaceable">arguments</var>]</kbd></dt>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-3" class="indexterm"></span><span id="tools-scaly-indexterm-4" class="indexterm"></span>Compiles the program in memory and runs it at once,
-          handing it the arguments. Nothing is left on disk.
+          handing it the arguments; the program's exit status is the
+          command's. No executable is written: all a run leaves behind lies
+          in the cache (<a class="xref" href="modules.htm#mod-package-cache">Section 21.3.2</a>). A file of
+          definitions alone has nothing to run, and the command says so.
           <code class="option"><span class="nb">--g</span>pu</code> lets its loops go to the graphics card
           where the tool has one to give: in a web page
           (<a class="xref" href="scaling-gpu.htm">Chapter 8</a>). Anywhere else the program runs
@@ -147,31 +150,44 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><kbd class="userinput">scaly build <var class="replaceable">file</var> [<span class="nb">-o</span> <var class="replaceable">out</var>]</kbd></dt>
-<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-5" class="indexterm"></span><span id="tools-scaly-indexterm-6" class="indexterm"></span><span id="tools-scaly-indexterm-7" class="indexterm"></span><span id="tools-scaly-indexterm-8" class="indexterm"></span><span id="tools-scaly-indexterm-9" class="indexterm"></span><span id="tools-scaly-indexterm-10" class="indexterm"></span><span id="tools-scaly-indexterm-11" class="indexterm"></span><span id="tools-scaly-indexterm-12" class="indexterm"></span><span id="tools-scaly-indexterm-13" class="indexterm"></span><span id="tools-scaly-indexterm-14" class="indexterm"></span>Builds an executable. <code class="option"><span class="nb">--r</span>elease</code>
+<dt class="term"><kbd class="userinput">scaly build <var class="replaceable">file</var> [<span class="nb">-o</span> <var class="replaceable">out</var>] [<var class="replaceable">options</var>]</kbd></dt>
+<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-5" class="indexterm"></span><span id="tools-scaly-indexterm-6" class="indexterm"></span><span id="tools-scaly-indexterm-7" class="indexterm"></span><span id="tools-scaly-indexterm-8" class="indexterm"></span><span id="tools-scaly-indexterm-9" class="indexterm"></span><span id="tools-scaly-indexterm-10" class="indexterm"></span><span id="tools-scaly-indexterm-11" class="indexterm"></span><span id="tools-scaly-indexterm-12" class="indexterm"></span><span id="tools-scaly-indexterm-13" class="indexterm"></span><span id="tools-scaly-indexterm-14" class="indexterm"></span>Builds an executable; without <code class="option"><span class="nb">-o</span></code> it is
+          named after the file, less its <code class="filename">.scaly</code>, and
+          written into the current directory. <code class="option"><span class="nb">--r</span>elease</code>
           optimises it, <code class="option"><span class="nb">-m</span>cpu=native</code> generates code for the
           processor at hand, <code class="option"><span class="nb">--p</span>go<span class="nb">-t</span>rain</code> and
           <code class="option"><span class="nb">--p</span>go</code> build with a profile
           (<a class="xref" href="tools.htm#tut-production">Section A.2.1</a>); <code class="option"><span class="nb">-g</span></code> adds debug
           information, <code class="option"><span class="nb">--g</span>pu</code> lets a loop run on the
           graphics card where that pays (<a class="xref" href="scaling-gpu.htm">Chapter 8</a>),
+          <code class="option"><span class="nb">--c</span>luster</code> lets one share its rounds with other
+          machines (<a class="xref" href="scaling-machines.htm">Chapter 9</a>),
           <code class="option"><span class="nb">--t</span>arget</code> builds for another system
-          (<code class="literal">wasm32-<wbr>wasip1</code>, for WebAssembly),
+          (<code class="literal">wasm32-<wbr>wasip1</code>, for WebAssembly:
+          <a class="xref" href="playground.htm">Chapter 12</a>),
           <code class="option"><span class="nb">-L</span></code> and <code class="option"><span class="nb">-l</span></code> link C
           libraries, and <code class="option"><span class="nb">--e</span>xport</code> keeps every definition
           visible, for a program that runs others in its own
           process. <code class="option"><span class="nb">--l</span>ibrary</code> builds a library instead of
           a program: the routines the file exports, for a host that calls
-          them (<a class="xref" href="definitions.htm#def-library">Section 13.3.1</a>; for
-          <code class="literal">wasm32-<wbr>wasip1</code>).</p>
+          them (<a class="xref" href="definitions.htm#def-library">Section 18.3.1</a>; for
+          <code class="literal">wasm32-<wbr>wasip1</code>). What follows
+          <kbd class="userinput">build</kbd> is read as <b class="command">scalyc</b>
+          reads its command line, so the other options of
+          <a class="xref" href="tools.htm#tools-scalyc">Section A.3</a> are taken as well. The link is
+          done by a C compiler; <b class="command">scal<span class="nb">y b</span>uild</b> names what
+          is missing where there is none.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><kbd class="userinput">scaly test <var class="replaceable">file</var> [<var class="replaceable">filter</var>]</kbd></dt>
-<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-15" class="indexterm"></span><span id="tools-scaly-indexterm-16" class="indexterm"></span>Runs the tests of the file: every function named
+<dt class="term"><kbd class="userinput">scaly test <var class="replaceable">file</var> [<span class="nb">--l</span>ist] [<var class="replaceable">filter</var>]</kbd></dt>
+<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-15" class="indexterm"></span><span id="tools-scaly-indexterm-16" class="indexterm"></span>Runs the tests of the file: every function or procedure named
           <code class="literal">test</code> or <code class="literal">test_</code>… that takes
           nothing and answers an <code class="code">int</code>, zero meaning passed; with
-          a filter, only those whose name contains it.</p>
+          a filter, only those whose name contains it. The status is 0
+          when all passed and 1 when one failed. <code class="option"><span class="nb">--l</span>ist</code>
+          names the tests and runs none. <a class="xref" href="testing.htm">Chapter 10</a> is the
+          chapter about it.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -179,11 +195,13 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-17" class="indexterm"></span><span id="tools-scaly-indexterm-18" class="indexterm"></span>Writes a start: a directory with a root file that
           holds a function, a test for it and a line that prints; with
           <code class="option"><span class="nb">--l</span>ib</code>, a package
-          (<a class="xref" href="modules.htm#mod-package-new">Section 16.3.4</a>).</p>
+          (<a class="xref" href="modules.htm#mod-package-new">Section 21.3.4</a>). A name is letters, digits
+          and <code class="literal">_</code>, a letter first; a directory that exists
+          already is left alone, and the command says so.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><kbd class="userinput">scaly install</kbd>, <kbd class="userinput">scaly uninstall</kbd></dt>
+<dt class="term"><kbd class="userinput">scaly install [<var class="replaceable">source</var> <var class="replaceable">package</var> <var class="replaceable">version</var> [<var class="replaceable">program</var>]]</kbd>, <kbd class="userinput">scaly uninstall <var class="replaceable">program</var></kbd></dt>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-19" class="indexterm"></span><span id="tools-scaly-indexterm-20" class="indexterm"></span>Install the programs a package in a git repository
           offers, list them, remove one
           (<a class="xref" href="tools.htm#tut-install-program">Section A.2.2</a>).</p>
@@ -194,21 +212,32 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-21" class="indexterm"></span>Fetches again the packages a program uses whose
           version is not published yet, from the head they came from, and
           says from which commit to which each moved
-          (<a class="xref" href="modules.htm#mod-package-source">Section 16.3.1</a>).</p>
+          (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1</a>). A program that uses no
+          package fetched from git is answered with that.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><kbd class="userinput">scaly clean</kbd></dt>
-<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-22" class="indexterm"></span>Empties the cache of compiled packages; they are
-          compiled again when a program needs them
-          (<a class="xref" href="modules.htm#mod-package-cache">Section 16.3.2</a>).</p>
+<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-22" class="indexterm"></span>Empties the cache of compiled packages and says how
+          many files went; they are compiled again when a program needs
+          them (<a class="xref" href="modules.htm#mod-package-cache">Section 21.3.2</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><kbd class="userinput">scaly publish</kbd>, <kbd class="userinput">scaly next</kbd></dt>
+<dt class="term"><kbd class="userinput">scaly publish [<span class="nb">--c</span>heck] [<var class="replaceable">remote</var>]</kbd>, <kbd class="userinput">scaly next <var class="replaceable">package</var> <var class="replaceable">version</var></kbd></dt>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-23" class="indexterm"></span><span id="tools-scaly-indexterm-24" class="indexterm"></span>For a package's author: record new versions as
-          published, and begin a package's next version
-          (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a>).</p>
+          published — with <code class="option"><span class="nb">--c</span>heck</code>, only say whether they
+          could be —, and begin a package's next version
+          (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="userinput">scaly help</kbd></dt>
+<dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-25" class="indexterm"></span>Lists the commands;
+          <code class="option"><span class="nb">--h</span>elp</code> and <code class="option"><span class="nb">-h</span></code> do the same. A
+          word that is no command is answered with that list and the status
+          1. A file or an option alone is not a command either: compiling
+          a file by itself is what <b class="command">scalyc</b> does.</p>
 </dd>
 </div>
 </dl>
@@ -216,8 +245,9 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <section id="tut-production" class="section">
 <h3 class="title"><span class="label">A.2.1. </span>Building for Production</h3>
 <p class="para"><span id="tut-production-indexterm-1" class="indexterm"></span><span id="tut-production-indexterm-2" class="indexterm"></span>A program meant to run in production is built in up to three
-          steps, each optional; the toolchain's own programs are built with all
-          three.</p>
+          steps, each optional; the ready-made <b class="command">scaly</b> and
+          <b class="command">scalyc</b> are built with the first and the
+          third.</p>
 <p class="para"><code class="option"><span class="nb">--r</span>elease</code> <span id="tut-production-indexterm-3" class="indexterm"></span>optimises the whole program as one
           piece: your code, the standard library and every package, linked and
           optimised together, with every definition the program does not export
@@ -234,16 +264,14 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
           again with the profile it wrote:</p>
 <pre class="programlisting">
 <code>scaly build server.scaly --pgo-train -o server-train
-  ./server-train                 ; under a typical load; writes default.profraw
-  scaly build server.scaly --pgo default.profraw -mcpu=native -o server</code></pre>
+./server-train                 ; under a typical load; writes default.profraw
+scaly build server.scaly --pgo default.profraw -mcpu=native -o server</code></pre>
 <p class="para">The instrumented build needs the profile runtime of clang and
           <b class="command">llvm<span class="nb">-p</span>rofdata</b> of LLVM 21 (Homebrew's
           <code class="literal">llvm@21</code> on macOS; <code class="literal">llvm<span class="nb">-2</span>1</code> and
           <code class="literal">libclang-<wbr>rt-<wbr>21<span class="nb">-d</span>ev</code> on Ubuntu). A profile belongs to
           the sources it was made from: make it again after they changed — a
-          stale one costs speed, never correctness. The Scaly compiler built
-          this way compiles about 30 percent faster than without its
-          profile.</p>
+          stale one costs speed, never correctness.</p>
 </section>
 <section id="tut-install-program" class="section">
 <h3 class="title"><span class="label">A.2.2. </span>Installing a Program</h3>
@@ -252,7 +280,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
           processor that turns a DocBook book into HTML or a typeset PDF, and
           the program this documentation is built with:</p>
 <pre class="programlisting">
-<code>scaly install github.com/rschleitzer/dazzle dazzle 0.1.0</code></pre>
+<code>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2</code></pre>
 <p class="para"><span id="tut-install-program-indexterm-2" class="indexterm"></span>The three arguments are the repository, the package in it and
           the package's version. <b class="command">scaly</b> fetches the package
           and the packages it uses, builds its programs optimised, and puts
@@ -262,8 +290,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
           several. This needs <b class="command">git</b>.</p>
 <pre class="programlisting">
 <code>scaly install               ; what has been installed so
-  scaly uninstall dazzle      ; remove one of them</code></pre>
-<p class="para"><a class="xref" href="modules.htm#mod-package-programs">Section 16.3.5</a> has the other side: how a
+scaly uninstall dazzle      ; remove one of them</code></pre>
+<p class="para"><a class="xref" href="modules.htm#mod-package-programs">Section 21.3.5</a> has the other side: how a
           package offers programs.</p>
 </section>
 </section>
@@ -272,14 +300,22 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <p class="para"><span id="tools-scalyc-indexterm-1" class="indexterm"></span><span id="tools-scalyc-indexterm-2" class="indexterm"></span>The compiler by itself, with the command line of a C compiler:
       what <kbd class="userinput">scaly build</kbd> does in one step,
       <b class="command">scalyc</b> does in the steps a build system asks
-      for.</p>
+      for. It takes one source file and options, and it never reaches the
+      network: a package a program declares with a source is fetched by
+      <b class="command">scaly</b> (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1</a>).
+      An error at a place of the source is written with that place before the message,
+      <samp class="computeroutput"><var class="replaceable">file</var>:<var class="replaceable">line</var>:<wbr><var class="replaceable">column</var>: error: <var class="replaceable">message</var></samp>
+      (an error of the syntax without the word
+      <samp class="computeroutput">error:</samp>), and the status is then
+      not 0.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="option">-o <var class="replaceable">file</var></code></dt>
 <dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-3" class="indexterm"></span>The output: an executable, or with
           <code class="option"><span class="nb">-c</span></code> an object file, with <code class="option"><span class="nb">-S</span></code>
-          LLVM IR.</p>
+          LLVM IR. <b class="command">scalyc</b> chooses no name itself: each
+          of the three asks for <code class="option"><span class="nb">-o</span></code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -297,7 +333,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <div class="varlistentry">
 <dt class="term"><code class="option"><span class="nb">-g</span></code></dt>
 <dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-6" class="indexterm"></span><span id="tools-scalyc-indexterm-7" class="indexterm"></span>Debug information, for a source-level debugger
-          (<a class="xref" href="tutorial.htm#tut-vscode">Section 2.2</a>, on Windows <a class="xref" href="tutorial.htm#tut-windows">Section 2.3</a>).</p>
+          (<a class="xref" href="editors.htm">Chapter 11</a>; step by step in
+          <a class="xref" href="tutorial.htm#tut-vscode">Section 2.2</a>, on Windows <a class="xref" href="tutorial.htm#tut-windows">Section 2.3</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -331,17 +368,142 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
           loops run on every core and why the others do not, which pairs of
           recursive calls may run on two (<a class="xref" href="scaling-loops.htm">Chapter 4</a>,
           <a class="xref" href="scaling-forks.htm">Chapter 5</a>), and which <code class="code">while</code>
-          loops could.</p>
+          loops could. A report alone needs no <code class="option"><span class="nb">-o</span></code>: the
+          compiler answers and writes nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--g</span>pu</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-16" class="indexterm"></span><span id="tools-scalyc-indexterm-17" class="indexterm"></span>The graphics card: let the program run a parallel
+          <code class="code">for</code> on it where that pays; report which loops a card
+          could run and for which kind of card; print the code a card would
+          be given for them (<a class="xref" href="scaling-gpu.htm">Chapter 8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--c</span>luster</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-18" class="indexterm"></span>Let the program hand rounds of a parallel
+          <code class="code">for</code> to helpers of its own build on other machines
+          (<a class="xref" href="scaling-machines.htm">Chapter 9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code>, <code class="option"><span class="nb">--n</span>o<span class="nb">-u</span>se<span class="nb">-v</span>is</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-19" class="indexterm"></span>Report every name a file uses without importing it;
+          compile without asking for imports
+          (<a class="xref" href="modules.htm#mod-use-diagnostic">Section 21.4.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--l</span>ex</code>, <code class="option"><span class="nb">--p</span>arse</code>, <code class="option"><span class="nb">--m</span>odel</code>, <code class="option"><span class="nb">--p</span>lan</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-20" class="indexterm"></span>Stop after one stage of the compiler: the lexer, the
+          parser, the model of the program, the plan with every type
+          resolved. The last three answer that the stage succeeded, or
+          with the errors it found.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">-v</span></code>, <code class="option"><span class="nb">--v</span>erbose</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-21" class="indexterm"></span>Say each stage as it completes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">-h</span></code>, <code class="option"><span class="nb">--h</span>elp</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-scalyc-indexterm-22" class="indexterm"></span>List the options. <b class="command">scalyc</b> without
+          arguments does the same and ends with the status 1.</p>
 </dd>
 </div>
 </dl>
 </div>
-<p class="para"><kbd class="userinput">scalyc <span class="nb">--h</span>elp</kbd> <span id="tools-scalyc-indexterm-16" class="indexterm"></span>lists the rest: the stages
-      of the compiler one by one, and the reports it writes about a
-      program.</p>
+<p class="para"><code class="option"><span class="nb">--r</span>elease</code>, <code class="option"><span class="nb">--p</span>go<span class="nb">-t</span>rain</code>,
+      <code class="option"><span class="nb">--p</span>go</code>, <code class="option"><span class="nb">--e</span>xport</code> and
+      <code class="option"><span class="nb">--l</span>ibrary</code> are read by the same command line and
+      belong to <kbd class="userinput">scaly build</kbd>, which builds a whole
+      program with its packages (<a class="xref" href="tools.htm#tools-scaly">Section A.2</a>).
+      <kbd class="userinput">scalyc <span class="nb">--h</span>elp</kbd> lists a few options more — reports
+      on the pointers and the writes of a program
+      (<code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>, <code class="option"><span class="nb">--w</span>rite-<wbr>report</code>,
+      <code class="option"><span class="nb">--p</span>urity-<wbr>check</code>) and what the toolchain's own build
+      and <b class="command">scal<span class="nb">y p</span>ublish</b> ask of the compiler
+      (<code class="option"><span class="nb">--e</span>mit<span class="nb">-i</span>nterface</code>, <code class="option"><span class="nb">--e</span>mit<span class="nb">-s</span>urface</code>,
+      <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>, <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code>). A
+      program is written without them; <a class="xref" href="dev-cli.htm">Chapter 11, “The Front Ends” in <cite>Developer's Guide</cite></a> has
+      them.</p>
+</section>
+<section id="tools-environment" class="section">
+<h2 class="title"><span class="label">A.4. </span>The Environment</h2>
+<p class="para"><span id="tools-environment-indexterm-1" class="indexterm"></span>A few variables of the environment say where the tools keep and
+      find things. None of them needs to be set: each has the default
+      named here.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_HOME</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-2" class="indexterm"></span>The installation whose packages a program is compiled
+          against. The installed programs find theirs beside themselves
+          and need no variable; one that is set wins
+          (<a class="xref" href="modules.htm#mod-package">Section 21.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>CACHE</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-3" class="indexterm"></span>Where compiled packages are kept, instead of
+          <code class="filename">~<span class="nb">/.</span>scaly/<wbr>cache</code>
+          (<a class="xref" href="modules.htm#mod-package-cache">Section 21.3.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>PACKAGES</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-4" class="indexterm"></span>Where packages fetched from git are kept, instead of
+          <code class="filename">~<span class="nb">/.</span>scaly/<wbr>packages</code>
+          (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_BIN</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-5" class="indexterm"></span>Where <b class="command">scal<span class="nb">y i</span>nstall</b> puts programs,
+          instead of the <code class="filename">bin</code> directory of the
+          installation (<a class="xref" href="modules.htm#mod-package-programs">Section 21.3.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_CC</code>, <code class="envar">CC</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-6" class="indexterm"></span><span id="tools-environment-indexterm-7" class="indexterm"></span>The C compiler that links a program and compiles the C
+          files a package brings: <code class="envar">SCALY_CC</code> where it is set,
+          else <code class="envar">CC</code>, else <b class="command">clang</b>. On
+          Windows a program is linked by the Visual Studio Build Tools
+          unless one of the two names a compiler; the C files a package
+          brings are compiled by a C compiler there as well, so a package
+          with C files of its own needs <b class="command">clang</b>, or the
+          compiler named here, beside the Build Tools. A program
+          for WebAssembly is built by naming the C compiler of a WASI
+          SDK here (<a class="xref" href="playground.htm">Chapter 12</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>LIBRARY_PATH</code></dt>
+<dd class="listitem"><p class="para"><span id="tools-environment-indexterm-8" class="indexterm"></span><span id="tools-environment-indexterm-9" class="indexterm"></span>Directories, separated by <code class="literal">:</code> or
+          <code class="literal">;</code>, in which a C library is looked for first
+          that a file names after <code class="code">extern</code>
+          (<a class="xref" href="definitions.htm#def-extern">Section 18.3</a>). After them come the directories
+          of Homebrew, where there are any; a library found in neither is
+          left to the linker's own search.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A program that was built reads variables of its own when it
+      runs: <code class="envar">SCALY_<wbr>WORKERS</code> caps the cores its loops use
+      (<a class="xref" href="scaling-why.htm">Chapter 3</a>), <code class="envar">SCALY_GPU</code> decides
+      whether they go to the graphics card
+      (<a class="xref" href="scaling-gpu.htm">Chapter 8</a>), and <code class="envar">SCALY_<wbr>CLUSTER</code>
+      whether they go to other machines
+      (<a class="xref" href="scaling-machines.htm">Chapter 9</a>). <code class="envar">SCALY_<wbr>WORKERS</code>
+      holds for a program under <b class="command">scal<span class="nb">y r</span>un</b> as
+      well.</p>
 </section>
 <section id="tools-scalyls" class="section">
-<h2 class="title"><span class="label">A.4. </span>scalyls</h2>
+<h2 class="title"><span class="label">A.5. </span>scalyls</h2>
 <p class="para"><span id="tools-scalyls-indexterm-1" class="indexterm"></span><span id="tools-scalyls-indexterm-2" class="indexterm"></span>The language server: an editor starts it and talks to it in the
       Language Server Protocol, over its standard input and output. It
       answers with the compiler's own reading of the program — the types
@@ -361,20 +523,27 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</code>
 <li class="listitem"><p class="para">completion, and the parameters of the call being
         written</p>
 </li>
-<li class="listitem"><p class="para">an outline of the file, folding, semantic
-        highlighting, formatting</p>
+<li class="listitem"><p class="para">an outline of the file, the symbols of the whole
+        workspace, folding, semantic highlighting, formatting</p>
+</li>
+<li class="listitem"><p class="para">quick fixes for some of the compiler's errors, and
+        notes above the code — code lenses — that say what the compiler
+        decided: whether a <code class="code">for</code> runs in parallel, how many
+        definitions of a generic routine it emitted</p>
 </li>
 </ul>
 </div>
-<p class="para">The Scaly extension for Visual Studio Code starts it
-      (<a class="xref" href="tutorial.htm#tut-vscode">Section 2.2</a>). Any other editor that speaks the
-      protocol can use it: start <b class="command">scalyls</b> for files
-      ending in <code class="filename">.scaly</code>.</p>
+<p class="para">The Scaly extensions for Visual Studio Code and for Visual Studio
+      start it (<a class="xref" href="tutorial.htm#tut-vscode">Section 2.2</a>,
+      <a class="xref" href="tutorial.htm#tut-windows-vs">Section 2.3.2</a>), and <a class="xref" href="editors.htm">Chapter 11</a> says
+      what each of these is and where its limits are. Any other editor that
+      speaks the protocol can use it: start <b class="command">scalyls</b> for
+      files ending in <code class="filename">.scaly</code>.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="modules.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 16. Modules and Packages</span></a><a rel="next" class="next" href="stdlib.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix B. Standard Library and Packages</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="modules.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 21. Modules and Packages</span></a><a rel="next" class="next" href="stdlib.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix B. Standard Library and Packages</span></a></nav>
 </footer>
 </body>
 </html>

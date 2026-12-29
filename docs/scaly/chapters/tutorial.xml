@@ -52,7 +52,7 @@
       <para>The program prints:</para>
       <screen>Hello, World!</screen>
       <para><userinput>scaly run</userinput> <indexterm><primary><command>scaly run</command></primary></indexterm>compiles the file in memory and
-        runs it at once; nothing is left on disk. <indexterm><primary><command>scaly build</command></primary></indexterm>To get a program you can keep
+        runs it at once; no program is written to disk. <indexterm><primary><command>scaly build</command></primary></indexterm>To get a program you can keep
         and hand to someone else, build it:</para>
       <programlisting>scaly build hello.scaly -o hello
 ./hello</programlisting>
@@ -62,8 +62,11 @@
       <para><userinput>scaly new hello</userinput> <indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary>tests</primary></indexterm><indexterm><primary><command>scaly test</command></primary></indexterm>writes such a start for
         you: a directory <filename>hello</filename> with
         <filename>hello.scaly</filename> in it — a function, a test for it
-        (<userinput>scaly test hello.scaly</userinput> runs every function
-        whose name begins with <literal>test</literal>) and the line that
+        (<userinput>scaly test hello.scaly</userinput> runs the tests of the
+        file: every function or procedure whose name is <literal>test</literal>
+        or begins with <literal>test_</literal>,
+        that takes nothing and answers an <code>int</code>, 0 for passed —
+        <xref linkend="testing"/>) and the line that
         prints.</para>
       <para>That is the whole edit-compile-run loop. Everything that follows is
         just more interesting things to put between the braces.</para>

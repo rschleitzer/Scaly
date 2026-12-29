@@ -1,0 +1,7 @@
+var buf int[2]
+buf[0] := 7
+buf[1] := 9
+var i 0
+i := i + 5
+let x buf[i]
+print "went on with `x`"

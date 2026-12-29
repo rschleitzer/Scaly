@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. The Extensions for the Editors – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-install.htm" title="Installation">
+<link rel="prev" href="install-keeping.htm" title="Chapter 3. A Newer Version, Another One, and Taking Scaly Away">
+<link rel="next" href="install-source.htm" title="Chapter 5. From a Checkout of the Sources">
+<link rel="index" href="index-install.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-install.htm">Installation</a></li><li><span aria-current="page">Chapter 4. The Extensions for the Editors</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Search the index"><a href="index-install.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-keeping.htm" title="Chapter 3. A Newer Version, Another One, and Taking Scaly Away"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-source.htm" title="Chapter 5. From a Checkout of the Sources"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-install.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="install-editors" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>The Extensions for the Editors</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-editors.htm#install-editors-first"><span class="label">4.1. </span>Scaly First</a></li>
+<li class="section"><a href="install-editors.htm#install-editors-vscode"><span class="label">4.2. </span>Visual Studio Code</a></li>
+<li class="section"><a href="install-editors.htm#install-editors-vs"><span class="label">4.3. </span>Visual Studio</a></li>
+</ol>
+</nav>
+<p class="para">Scaly's language server, <b class="command">scalyls</b>, is
+    installed with the toolchain; an editor has to be told of it. For
+    two editors there is an extension that does this and more:
+    Visual Studio Code, on every system, and Visual Studio, on Windows.
+    This chapter says where each comes from, how it is installed, what
+    it needs, and how it finds the programs. What the extensions do
+    once they are installed is the subject of
+    <a class="xref" href="editors.htm">Chapter 11, “Scaly in an Editor” in <cite>User's Guide</cite></a>.</p>
+<p class="para">Both extensions are files with the ending
+    <code class="filename made">.vsix</code>, handed out from
+    <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>downloads/</code> under names that stay. The
+    installers of Scaly install neither; no extension is needed to
+    write, run or build Scaly programs.</p>
+<section id="install-editors-first" class="section">
+<h2 class="title"><span class="label">4.1. </span>Scaly First</h2>
+<p class="para"><span id="install-editors-first-indexterm-1" class="indexterm"></span>An extension brings no compiler and no language server. It
+      starts the programs of the Scaly that is installed, and looks for
+      each one it starts in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">where its setting says, if you set one;</p>
+</li>
+<li class="listitem"><p class="para">on the <code class="envar">PATH</code> the editor was started
+          with;</p>
+</li>
+<li class="listitem"><p class="para">where the installer puts them: on macOS and Linux
+          <code class="filename made">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code>, on Windows
+          <code class="filename made">%USERPROFILE%\.scaly\toolchain\libexec</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para">The third place is there because an editor that was running
+      while Scaly was installed, or was started by something that was,
+      still has the <code class="envar">PATH</code> from before. So install Scaly
+      first (<a class="xref" href="install-installer.htm#install-installer-command">Section 2.1</a>); and if an
+      editor does not find it although it is installed, close every
+      window of the editor and start it again.</p>
+<p class="para">The installed language server finds its packages beside
+      itself, as the other two programs do
+      (<a class="xref" href="install-installer.htm#install-installer-layout">Section 2.4</a>), wherever your
+      sources lie.</p>
+</section>
+<section id="install-editors-vscode" class="section">
+<h2 class="title"><span class="label">4.2. </span>Visual Studio Code</h2>
+<p class="para"><span id="install-editors-vscode-indexterm-1" class="indexterm"></span>The extension is
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>downloads/<wbr>scaly-<wbr>vscode.vsix</code>. It asks
+      for Visual Studio Code 1.91 or newer. Fetch the file, then in
+      VS Code open the <span class="guilabel">Extensions</span> view, click the
+      <span class="guibutton">···</span> menu in the view's title bar, choose
+      <span class="guimenuitem">Install from VSIX…</span>, and pick the file.
+      From a terminal it is one line:</p>
+<pre class="programlisting">
+<code class="language-sh">code --install-extension scaly-vscode.vsix</code></pre>
+<p class="para">On macOS the command <b class="command">code</b> is on the
+      <code class="envar">PATH</code> only after VS Code's own command
+      <span class="guimenuitem">Shell Command: Install 'code' command in
+      PATH</span> has put it there.</p>
+<p class="para"><span id="install-editors-vscode-indexterm-2" class="indexterm"></span>The settings that say where the programs are, for a Scaly
+      that lies somewhere unusual, are
+      <code class="code">scaly<wbr>.server.path</code> for <b class="command">scalyls</b>,
+      <code class="code">scaly<wbr>.tool.path</code> for <b class="command">scaly</b> and
+      <code class="code">scaly<wbr>.compiler.path</code> for <b class="command">scalyc</b>.
+      A fourth, <code class="code">scaly.home</code>, gives the language server a
+      <code class="envar">SCALY_HOME</code>; left empty, a folder that is itself a
+      checkout of Scaly is taken for one, and otherwise the installed
+      server finds its own packages.</p>
+<p class="para"><span id="install-editors-vscode-indexterm-3" class="indexterm"></span>Debugging needs a debugger, which is not Scaly's:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">macOS and Linux</dt>
+<dd class="listitem"><p class="para"><span id="install-editors-vscode-indexterm-4" class="indexterm"></span><b class="command">lldb<span class="nb">-d</span>ap</b>, which comes with Apple's
+            Command Line Tools, with Xcode, and with LLVM. The
+            extension looks for it on the <code class="envar">PATH</code>, also
+            under the name <b class="command">lldb<span class="nb">-d</span>ap<span class="nb">-2</span>1</b>, then in
+            Homebrew's <code class="literal">llvm@21</code> under
+            <code class="filename made"><span class="nb">/o</span>pt<span class="nb">/h</span>omebrew</code> and in
+            <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ib/<wbr>llvm<span class="nb">-2</span>1</code>, then in
+            the Command Line Tools and in Xcode, and at last asks
+            <b class="command">xcrun</b>. The setting
+            <code class="code">scaly<wbr>.debugAdapter.path</code> names it outright. A
+            Mac whose Command Line Tools the installer fetched has
+            it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Windows</dt>
+<dd class="listitem"><p class="para">Microsoft's extension <span class="guilabel">C/C++</span>
+            (<code class="literal">ms<span class="nb">-v</span>scode<wbr>.cpptools</code>), which brings the
+            debugger of Visual Studio to VS Code. Without it the first
+            <kbd class="keycap">F5</kbd> says so and offers to install
+            it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The tutorial goes through all of it at the screen:
+      <a class="xref" href="tutorial.htm#tut-vscode">Section 2.2, “Using Scaly with Visual Studio Code on macOS and Linux” in <cite>User's Guide</cite></a>, and for Windows
+      <a class="xref" href="tutorial.htm#tut-windows-vscode">Section 2.3.1, “Using Scaly with Visual Studio Code on Windows” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="install-editors-vs" class="section">
+<h2 class="title"><span class="label">4.3. </span>Visual Studio</h2>
+<p class="para"><span id="install-editors-vs-indexterm-1" class="indexterm"></span>The extension is
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>downloads/<wbr>scaly-<wbr>visualstudio.vsix</code>,
+      one file for Visual Studio 2026 on x64 and on arm64. It is for
+      that version alone: its manifest names no other.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Install Visual Studio 2026 with the workload
+          <span class="guilabel">Desktop development with C++</span>. That
+          workload is also what <kbd class="userinput">scaly build</kbd>
+          links with, so the installer of Scaly, run afterwards, finds
+          the tools and fetches none. On a PC with an Arm processor
+          the installer looks for the C++ tools for Arm, which the
+          tutorial's steps, named below, have you tick in that
+          workload as well.</p>
+</li>
+<li class="listitem"><p class="para">Install Scaly
+          (<a class="xref" href="install-installer.htm#install-installer-windows">Section 2.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">Fetch the file, close every window of Visual Studio, and
+          double-click the file. The <span class="application">VSIX
+          Installer</span> does the rest.</p>
+</li>
+</ol>
+</div>
+<p class="para">The extension works on a folder of <code class="filename made">.scaly</code>
+      files, opened with <span class="guimenu">File</span> &#62;
+      <span class="guimenuitem">Open</span> &#62;
+      <span class="guimenuitem">Folder</span>; there is no project file. It
+      finds the programs as said above;
+      <span class="guimenu">Tools</span> &#62; <span class="guimenuitem">Options</span>
+      &#62; <span class="guimenuitem">Scaly</span> names them outright, and a
+      <code class="envar">SCALY_HOME</code> with them.</p>
+<p class="para"><a class="xref" href="tutorial.htm#tut-windows-vs-install">Section 2.3.2.1, “Installing Visual Studio, Scaly and the Extension” in <cite>User's Guide</cite></a> has every step at
+      the screen, the one for a PC with an Arm processor
+      included.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-keeping.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. A Newer Version, Another One, and Taking Scaly Away</span></a><a rel="next" class="next" href="install-source.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. From a Checkout of the Sources</span></a></nav>
+</footer>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 16. Modules and Packages – The Scaly Programming Language</title>
+<title>Chapter 21. Modules and Packages – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="reference.htm" title="Part III. Language Reference">
-<link rel="prev" href="controlflow.htm" title="Chapter 15. Control Flow">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="reference.htm" title="Part IV. Language Reference">
+<link rel="prev" href="controlflow.htm" title="Chapter 20. Control Flow">
 <link rel="next" href="tools.htm" title="Appendix A. The Tools">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
@@ -21,39 +21,39 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 16. Modules and Packages</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="tools.htm" title="Appendix A. The Tools"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 21. Modules and Packages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm" title="Chapter 20. Control Flow"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="tools.htm" title="Appendix A. The Tools"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="modules" class="chapter">
-<h1 class="title"><span class="label">Chapter 16. </span>Modules and Packages</h1>
+<h1 class="title"><span class="label">Chapter 21. </span>Modules and Packages</h1>
 <nav class="toc page-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ol>
-<li class="section"><a href="modules.htm#mod-overview"><span class="label">16.1. </span>Overview</a></li>
-<li class="section"><a href="modules.htm#mod-module"><span class="label">16.2. </span>Modules</a></li>
-<li class="section"><a href="modules.htm#mod-package"><span class="label">16.3. </span>Packages</a><ol>
-<li class="section"><a href="modules.htm#mod-package-source"><span class="label">16.3.1. </span>Packages from a git repository</a></li>
-<li class="section"><a href="modules.htm#mod-package-cache"><span class="label">16.3.2. </span>The cache</a></li>
-<li class="section"><a href="modules.htm#mod-package-versions"><span class="label">16.3.3. </span>Versions, and what publishing means</a></li>
-<li class="section"><a href="modules.htm#mod-package-new"><span class="label">16.3.4. </span>Starting a package</a></li>
-<li class="section"><a href="modules.htm#mod-package-programs"><span class="label">16.3.5. </span>The programs of a package</a></li>
+<li class="section"><a href="modules.htm#mod-overview"><span class="label">21.1. </span>Overview</a></li>
+<li class="section"><a href="modules.htm#mod-module"><span class="label">21.2. </span>Modules</a></li>
+<li class="section"><a href="modules.htm#mod-package"><span class="label">21.3. </span>Packages</a><ol>
+<li class="section"><a href="modules.htm#mod-package-source"><span class="label">21.3.1. </span>Packages from a git repository</a></li>
+<li class="section"><a href="modules.htm#mod-package-cache"><span class="label">21.3.2. </span>The cache</a></li>
+<li class="section"><a href="modules.htm#mod-package-versions"><span class="label">21.3.3. </span>Versions, and what publishing means</a></li>
+<li class="section"><a href="modules.htm#mod-package-new"><span class="label">21.3.4. </span>Starting a package</a></li>
+<li class="section"><a href="modules.htm#mod-package-programs"><span class="label">21.3.5. </span>The programs of a package</a></li>
 </ol>
 </li>
-<li class="section"><a href="modules.htm#mod-use"><span class="label">16.4. </span>Imports and Visibility</a><ol>
-<li class="section"><a href="modules.htm#mod-use-default"><span class="label">16.4.1. </span>What Is Visible Without an Import</a></li>
-<li class="section"><a href="modules.htm#mod-use-explicit"><span class="label">16.4.2. </span>Importing a Single Type</a></li>
-<li class="section"><a href="modules.htm#mod-use-glob"><span class="label">16.4.3. </span>Importing Everything from a Module</a></li>
-<li class="section"><a href="modules.htm#mod-use-diagnostic"><span class="label">16.4.4. </span>When a Type Is Not Visible</a></li>
+<li class="section"><a href="modules.htm#mod-use"><span class="label">21.4. </span>Imports and Visibility</a><ol>
+<li class="section"><a href="modules.htm#mod-use-default"><span class="label">21.4.1. </span>What Is Visible Without an Import</a></li>
+<li class="section"><a href="modules.htm#mod-use-explicit"><span class="label">21.4.2. </span>Importing a Single Type</a></li>
+<li class="section"><a href="modules.htm#mod-use-glob"><span class="label">21.4.3. </span>Importing Everything from a Module</a></li>
+<li class="section"><a href="modules.htm#mod-use-diagnostic"><span class="label">21.4.4. </span>When a Type Is Not Visible</a></li>
 </ol>
 </li>
 </ol>
 </nav>
 <section id="mod-overview" class="section">
-<h2 class="title"><span class="label">16.1. </span>Overview</h2>
+<h2 class="title"><span class="label">21.1. </span>Overview</h2>
 <p class="para">A Scaly program can be split across several source files, and it can
       depend on other packages. There are no build files, manifests, or
       configuration files — three statements inside the source itself organize
@@ -66,14 +66,14 @@
 <li class="listitem"><p class="para"><code class="code">package</code> declares a dependency on another
           package.</p>
 </li>
-<li class="listitem"><p class="para"><code class="code">use</code> makes types defined in another module visible
-          in the current file.</p>
+<li class="listitem"><p class="para"><code class="code">use</code> imports a type defined in another module:
+          the current file can then construct it by its name.</p>
 </li>
 </ul>
 </div>
 </section>
 <section id="mod-module" class="section">
-<h2 class="title"><span class="label">16.2. </span>Modules</h2>
+<h2 class="title"><span class="label">21.2. </span>Modules</h2>
 <p class="para"><span id="mod-module-indexterm-1" class="indexterm"></span><span id="mod-module-indexterm-2" class="indexterm"></span>Every source file is a module. The statement
       <code class="code">module shapes</code> loads the file
       <code class="filename">shapes<wbr>.scaly</code> from the directory of the file that
@@ -104,7 +104,7 @@ if b.area() = 12
       statements; libraries consist of definitions only.</p>
 </section>
 <section id="mod-package" class="section">
-<h2 class="title"><span class="label">16.3. </span>Packages</h2>
+<h2 class="title"><span class="label">21.3. </span>Packages</h2>
 <p class="para"><span id="mod-package-indexterm-1" class="indexterm"></span>A package is a source distribution. Its version is encoded in its
       filesystem path — <code class="filename">packages/<wbr>scaly<span class="nb">/0</span>.2.1/</code> — and that
       path is the single source of truth; there is no separate version
@@ -130,7 +130,7 @@ if b.area() = 12
       that asks for <code class="literal">json 0.1.2</code> is built, with
       <code class="literal">0.1.5</code> for both. That holds among versions that go
       together — within one major version, and below 1.0 within one second
-      number (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a> says why). Such versions
+      number (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a> says why). Such versions
       form a <em class="emphasis">line</em>. Two lines of one package — a package
       that asks for <code class="literal">json 0.1</code> beside one that asks for
       <code class="literal">json 0.2</code> — are two packages to the build: both are
@@ -146,13 +146,11 @@ if b.area() = 12
       solver, the versions follow from the declarations alone, and adding a
       dependency can raise a version but never lower one. A package's root
       file declares the packages it uses itself, so a program names only the
-      packages it calls directly; circular package dependencies are
-      forbidden.</p>
+      packages it calls directly.</p>
 <p class="para">The standard library package <code class="code">scaly</code> <span id="mod-package-indexterm-6" class="indexterm"></span><span id="mod-package-indexterm-7" class="indexterm"></span>is the implicit
       <em class="emphasis">prelude</em>: every program depends on it automatically,
       and its types are visible everywhere without any <code class="code">use</code>
-      statement. Pass <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> to compile without it, for
-      bare-metal or embedded targets. See <a class="xref" href="stdlib.htm">Appendix B</a> for
+      statement. Pass <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> to compile without it. See <a class="xref" href="stdlib.htm">Appendix B</a> for
       what the standard library provides.</p>
 <p class="para"><span id="mod-package-indexterm-8" class="indexterm"></span><span id="mod-package-indexterm-9" class="indexterm"></span>With it come the routines <code class="code">print</code> and
       <code class="code">println</code>, which need no <code class="code">use</code> either. They
@@ -160,7 +158,7 @@ if b.area() = 12
       that prints is compiled against their declarations, and the program
       it is built into has their bodies, once.</p>
 <section id="mod-package-source" class="section">
-<h3 class="title"><span class="label">16.3.1. </span>Packages from a git repository</h3>
+<h3 class="title"><span class="label">21.3.1. </span>Packages from a git repository</h3>
 <p class="para"><span id="mod-package-source-indexterm-1" class="indexterm"></span>A declaration may name where its package comes from, as a string
         after the version:</p>
 <pre class="programlisting">
@@ -168,7 +166,7 @@ if b.area() = 12
 <p class="para">The source is a git repository that holds the package at
         <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> — the layout a project's
         own packages have. One repository serves every version it has
-        published (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a>).
+        published (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a>).
         <code class="literal">"github<wbr>.com/<wbr>someone<span class="nb">/j</span>son"</code> stands for
         <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>someone/<wbr>json.git</code>; an address
         with a scheme, a <code class="literal">user@host:path</code> address and a local
@@ -191,7 +189,7 @@ if b.area() = 12
 <p class="para">A version the package's record names is taken from the commit
         named there, any other from the head of the default branch. A
         published version does not change
-        (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a>). The first fetch remembers
+        (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a>). The first fetch remembers
         the commit and the content of the version's directory beside it; a
         version that is fetched again and is no longer what it was is refused,
         with both commits named. A version taken from a head is a version
@@ -220,20 +218,23 @@ if b.area() = 12
         before another package's of the same name; written where two
         packages in reach both declare it and neither is the writer's own,
         it is refused, since nothing says which is meant.</p>
-<p class="para">A <code class="code">use</code> makes a name writable — as a type, in a
-        construction, before a static call. A value brings its type along:
+<p class="para">A <code class="code">use</code> makes a package's type writable in a
+        construction; as the type of a binding and before a static call
+        the compiler of today takes the name without one
+        (<a class="xref" href="modules.htm#mod-use">Section 21.4</a>). A value brings its type along:
         its methods and fields are reached without naming the type, so
         <code class="code">let a make_alpha(1)</code> and <code class="code">a.grown()</code> need no
         <code class="code">use</code> of what <code class="code">make_alpha</code> returns.</p>
 </section>
 <section id="mod-package-cache" class="section">
-<h3 class="title"><span class="label">16.3.2. </span>The cache</h3>
+<h3 class="title"><span class="label">21.3.2. </span>The cache</h3>
 <p class="para"><span id="mod-package-cache-indexterm-1" class="indexterm"></span><span id="mod-package-cache-indexterm-2" class="indexterm"></span>A package is compiled once. The first program that uses it has
         it compiled into the cache, <code class="filename">~<span class="nb">/.</span>scaly/<wbr>cache</code>
         (<code class="envar">SCALY_<wbr>CACHE</code> names another place); every later build
         links what lies there. Beside the compiled package lies its
         <em class="emphasis">interface</em> <span id="mod-package-cache-indexterm-3" class="indexterm"></span>— the package as a caller sees it,
-        every declaration and no body — and that is what the compiler reads
+        every declaration, and of the bodies those of generic types and
+        routines alone — and that is what the compiler reads
         from then on instead of the sources. Nothing of this is written into
         a project or a package, and nothing of it is ever committed.</p>
 <p class="para">Each entry is kept under a key over everything that went into
@@ -247,7 +248,7 @@ if b.area() = 12
         not the cache and stay.</p>
 </section>
 <section id="mod-package-versions" class="section">
-<h3 class="title"><span class="label">16.3.3. </span>Versions, and what publishing means</h3>
+<h3 class="title"><span class="label">21.3.3. </span>Versions, and what publishing means</h3>
 <p class="para"><span id="ix.pkgver" class="indexterm"></span>The rules of a package's versions are few, and the tool checks
         them.</p>
 <p class="para"><em class="emphasis">A version is a directory.</em>
@@ -267,7 +268,9 @@ if b.area() = 12
         to. A version directory <em class="emphasis">without</em> a line is a
         version being written: it may change from commit to commit, on the
         default branch too, and a program that declares it gets it as it
-        stands — and is told when it has changed since.</p>
+        stood when it was fetched, until <b class="command">scal<span class="nb">y u</span>pdate</b>
+        fetches it again and says what moved
+        (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1</a>).</p>
 <p class="para"><em class="emphasis">A published version does not change.</em> Its
         line stays as it is, and its directory, while it is in the tree,
         stays the tree the line names. A correction, however small, is a new
@@ -322,8 +325,9 @@ if b.area() = 12
         the highest version asked for stands in for the lower ones where the
         table says nothing was taken away — within one first number from 1.0
         on, within one second number below it. <code class="literal">0.2.0</code> does
-        not stand in for <code class="literal">0.1.5</code>, and a program that reaches
-        both is told so.</p>
+        not stand in for <code class="literal">0.1.5</code>: a program that reaches
+        both through two packages is built with both, as two lines
+        (<a class="xref" href="modules.htm#mod-package">Section 21.3</a>).</p>
 <p class="para">The comparison is deliberately strict. Declarations are compared
         as they are written, comments and line breaks apart: a renamed
         parameter, a constant's new value, a field added to a record all
@@ -385,13 +389,14 @@ scaly publish</code></pre>
         lower one.<span id="mod-package-versions-indexterm-8" class="indexterm"></span></p>
 </section>
 <section id="mod-package-new" class="section">
-<h3 class="title"><span class="label">16.3.4. </span>Starting a package</h3>
+<h3 class="title"><span class="label">21.3.4. </span>Starting a package</h3>
 <pre class="programlisting">
 <code>scaly new shapes --lib</code></pre>
 <p class="para">creates <code class="filename">shapes/<wbr>packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</code>:
         <span id="mod-package-new-indexterm-1" class="indexterm"></span><span id="mod-package-new-indexterm-2" class="indexterm"></span><span id="mod-package-new-indexterm-3" class="indexterm"></span>a package with one function and its test. Its root file declares the
         packages it uses — the standard library too, which only a program gets
-        without saying so:</p>
+        without saying so. Below a comment that says how it is tested and
+        used, the file reads:</p>
 <pre class="programlisting">
 <code>package scaly 0.2.0
 
@@ -407,15 +412,17 @@ define shapes
         0
     }
 }</code></pre>
-<p class="para"><kbd class="userinput">scaly test packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</kbd>
-        runs its tests. A program in the directory that holds
+<p class="para"><kbd class="userinput">scaly test packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</kbd>,
+        in the directory <code class="filename">shapes</code>, runs its tests
+        (<a class="xref" href="testing.htm#testing-packages">Section 10.6</a>). A program in the directory
+        that holds
         <code class="filename">packages/</code> uses it with
         <code class="code">package shapes 0.1.0</code>; once the directory is a git
         repository somewhere, any program does, by naming that repository as
         the source.</p>
 </section>
 <section id="mod-package-programs" class="section">
-<h3 class="title"><span class="label">16.3.5. </span>The programs of a package</h3>
+<h3 class="title"><span class="label">21.3.5. </span>The programs of a package</h3>
 <p class="para"><span id="mod-package-programs-indexterm-1" class="indexterm"></span><span id="mod-package-programs-indexterm-2" class="indexterm"></span><span id="mod-package-programs-indexterm-3" class="indexterm"></span>A package that is a library first may still bring programs — a
         parser its validator and its normalizer, say. The programs a package
         offers are the files of the directory <code class="filename">programs/</code>
@@ -455,16 +462,25 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</code></pre>
 </section>
 </section>
 <section id="mod-use" class="section">
-<h2 class="title"><span class="label">16.4. </span>Imports and Visibility</h2>
-<p class="para"><span id="ix.imports" class="indexterm"></span><span id="mod-use-indexterm-2" class="indexterm"></span><span id="mod-use-indexterm-3" class="indexterm"></span>Type definitions are private to their module by default. A type
-      defined in another module — even one loaded into the same program with
-      <code class="code">module</code> — is hidden until the current file imports it with a
-      <code class="code">use</code> statement. This keeps every file's dependencies
-      explicit: the list of <code class="code">use</code> statements at the top of a file
-      is a complete inventory of the outside types the file relies on.</p>
+<h2 class="title"><span class="label">21.4. </span>Imports and Visibility</h2>
+<p class="para"><span id="ix.imports" class="indexterm"></span><span id="mod-use-indexterm-2" class="indexterm"></span><span id="mod-use-indexterm-3" class="indexterm"></span>A type defined in another module — even one loaded into the same
+      program with <code class="code">module</code> — cannot be constructed by its bare
+      name until the current file imports it with a <code class="code">use</code>
+      statement at its top level. The <code class="code">use</code> statements at the
+      top of a file are meant as the inventory of the outside types the file
+      relies on, so write one for every such type. The compiler of today
+      asks for the import at a construction alone: a type that is only
+      named — as the type of a binding, a parameter, a result or a field, as
+      a generic argument, after <code class="code">sizeof</code>, or before the dot of a
+      call such as <code class="code">Box.unit()</code> — is found without one, and
+      nothing says that a line is missing
+      (<code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code> lists such names,
+      <a class="xref" href="modules.htm#mod-use-diagnostic">Section 21.4.4</a>). A <code class="code">use</code> written
+      inside a <code class="code">define</code> is accepted and imports nothing.</p>
 <section id="mod-use-default" class="section">
-<h3 class="title"><span class="label">16.4.1. </span>What Is Visible Without an Import</h3>
-<p class="para">Three kinds of types need no <code class="code">use</code> statement:</p>
+<h3 class="title"><span class="label">21.4.1. </span>What Is Visible Without an Import</h3>
+<p class="para">Three kinds of names need no <code class="code">use</code> statement,
+        wherever they are written:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Types defined <em class="emphasis">in the same file</em>.</p>
@@ -477,7 +493,8 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</code></pre>
             <span id="mod-use-default-indexterm-1" class="indexterm"></span>When a file declares <code class="code">module geometry</code> and
             <code class="filename">geometry<wbr>.scaly</code> defines a namespace of the
             same name, that namespace is visible in the declaring file, so its
-            members can be reached qualified:</p>
+            members can be reached qualified (a type among them is
+            constructed only once it is imported):</p>
 <pre class="programlisting">
 <code>; geometry.scaly
 define geometry
@@ -494,10 +511,13 @@ let a geometry.unit_area()   ; qualified access, no use needed</code></pre>
 </ul>
 </div>
 <p class="para">Visibility applies to named type definitions. Free functions are
-        resolved through their namespaces and are not gated separately.</p>
+        not gated: a function at the top level of a loaded module is called
+        by its name without a <code class="code">use</code>, and a function of a
+        namespace through the namespace — or by its bare name once a
+        <code class="code">use</code> names it.</p>
 </section>
 <section id="mod-use-explicit" class="section">
-<h3 class="title"><span class="label">16.4.2. </span>Importing a Single Type</h3>
+<h3 class="title"><span class="label">21.4.2. </span>Importing a Single Type</h3>
 <p class="para">A <code class="code">use</code> statement names a type by its full dotted path.
         The path starts with the program or package name, followed by the
         module path, ending in the type name:</p>
@@ -507,10 +527,14 @@ use scalyc.compiler.Modeler      ; Modeler from package scalyc</code></pre>
 <p class="para">A module that is named after the single type it defines — the
         file <code class="filename">Modeler<wbr>.scaly</code> defining
         <code class="code">Modeler</code> — is addressed once, as the path spells it; the
-        module and the type do not appear as two separate path segments.</p>
+        module and the type need not appear as two separate path segments.
+        A path that begins with a module the program has and leads to
+        nothing there is refused as an unknown <code class="code">use</code> path; a
+        single name without a dot, and a path whose first name is no module
+        of the program, are not looked at.</p>
 </section>
 <section id="mod-use-glob" class="section">
-<h3 class="title"><span class="label">16.4.3. </span>Importing Everything from a Module</h3>
+<h3 class="title"><span class="label">21.4.3. </span>Importing Everything from a Module</h3>
 <p class="para">A trailing <code class="code">*</code> imports every type a module
         defines:</p>
 <pre class="programlisting">
@@ -526,8 +550,8 @@ if b.area() = 12
         precisely.</p>
 </section>
 <section id="mod-use-diagnostic" class="section">
-<h3 class="title"><span class="label">16.4.4. </span>When a Type Is Not Visible</h3>
-<p class="para">Referencing a type that exists in the program but has not been
+<h3 class="title"><span class="label">21.4.4. </span>When a Type Is Not Visible</h3>
+<p class="para">Constructing a type that exists in the program but has not been
         imported fails the compile. The error names the module that defines
         the type and states the exact <code class="code">use</code> line that would import
         it:</p>
@@ -538,15 +562,20 @@ if b.area() = 12
         <code class="option"><span class="nb">--n</span>o<span class="nb">-u</span>se<span class="nb">-v</span>is</code> disables enforcement entirely (every
         type in the program is visible everywhere, the pre-visibility
         behavior), and <code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code> prints an advisory report of
-        every reference that strict visibility would reject — useful when
-        migrating an existing codebase, to collect the needed
-        <code class="code">use</code> lines before turning enforcement on.</p>
+        the names reached without an import — those a file only
+        mentions, which compile today, as well as those it constructs —:
+        after a line of counts, a line for each file and name with the
+        module that defines the name. A file may be listed for a name that
+        is written in a routine it calls. The two go together when an
+        existing codebase is migrated: with both, the program compiles and
+        the report collects the <code class="code">use</code> lines it still needs
+        before enforcement is turned on again.</p>
 </section>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Control Flow</span></a><a rel="next" class="next" href="tools.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Tools</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. Control Flow</span></a><a rel="next" class="next" href="tools.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Tools</span></a></nav>
 </footer>
 </body>
 </html>

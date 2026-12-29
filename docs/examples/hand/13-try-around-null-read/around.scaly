@@ -1,0 +1,9 @@
+define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+    p.x
+
+try let n x_of(null)
+else
+    print "caught"
+print "going on"

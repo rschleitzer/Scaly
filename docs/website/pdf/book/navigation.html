@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. Destinations, Links, the Outline and Page Labels – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-tour.html" title="Part I. A Tour">
+<link rel="prev" href="images.html" title="Chapter 5. Images">
+<link rel="next" href="twice.html" title="Chapter 7. Writing the File, and Setting Pages Twice">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-tour.html">Part I. A Tour</a></li><li><span aria-current="page">Chapter 6. Destinations, Links, the Outline and Page Labels</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="images.html" title="Chapter 5. Images"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="twice.html" title="Chapter 7. Writing the File, and Setting Pages Twice"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="navigation" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>Destinations, Links, the Outline and Page Labels</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="navigation.html#navigation-destinations"><span class="label">6.1. </span>Named Destinations</a></li>
+<li class="section"><a href="navigation.html#navigation-links"><span class="label">6.2. </span>Links</a></li>
+<li class="section"><a href="navigation.html#navigation-outline"><span class="label">6.3. </span>The Outline</a></li>
+<li class="section"><a href="navigation.html#navigation-labels"><span class="label">6.4. </span>Page Labels</a></li>
+<li class="section"><a href="navigation.html#navigation-file"><span class="label">6.5. </span>What Is in the File</a></li>
+</ol>
+</nav>
+<p class="para">A PDF is more than its pages: a reader can jump to a named
+    place, follow a link, show the structure of the document beside the
+    pages and number the pages as the document numbers them. None of
+    this draws anything. This chapter makes a document of three pages
+    that has all of it.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> heavy PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">true</span>, <span class="n">false</span>)
+<span class="k">var</span> doc PdfDocument()
+
+<span class="c">; page 0: the contents, each line a link to a destination set further on</span>
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"Contents"</span>)
+doc.add_destination(<span class="s">"contents"</span>, <span class="n">0</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">70000</span>, <span class="s">"1  Tides"</span>)
+<span class="k">let</span> first doc.text_width(font, <span class="n">11000</span>, <span class="s">"1  Tides"</span>)
+doc.add_goto(<span class="n">30000</span>, <span class="n">70000</span> - <span class="n">11000</span>, first, <span class="n">14000</span>, <span class="s">"tides"</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">90000</span>, <span class="s">"2  Currents"</span>)
+<span class="k">let</span> second doc.text_width(font, <span class="n">11000</span>, <span class="s">"2  Currents"</span>)
+doc.add_goto(<span class="n">30000</span>, <span class="n">90000</span> - <span class="n">11000</span>, second, <span class="n">14000</span>, <span class="s">"currents"</span>)
+
+<span class="c">; a link out of the document: the text is drawn blue and underlined by</span>
+<span class="c">; the program, the link itself is a rectangle that shows nothing</span>
+<span class="k">let</span> address <span class="s">"https://scaly.io/"</span>
+<span class="k">let</span> wide doc.text_width(font, <span class="n">11000</span>, address)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">130000</span>, address)
+doc.line(<span class="n">30000</span>, <span class="n">131500</span>, <span class="n">30000</span> + wide, <span class="n">131500</span>, <span class="n">500</span>)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)
+doc.add_link(<span class="n">30000</span>, <span class="n">130000</span> - <span class="n">11000</span>, wide, <span class="n">14000</span>, address)
+doc.end_page()
+
+<span class="c">; pages 1 and 2: the chapters, each with a destination at its heading</span>
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"1  Tides"</span>)
+doc.add_destination(<span class="s">"tides"</span>, <span class="n">20000</span>)
+doc.end_page()
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"2  Currents"</span>)
+doc.add_destination(<span class="s">"currents"</span>, <span class="n">20000</span>)
+doc.add_destination(<span class="s">"tides"</span>, <span class="n">90000</span>)        <span class="c">; the name is taken: nothing changes</span>
+doc.end_page()
+<span class="k">let</span> where doc.destination_page(<span class="s">"tides"</span>)
+print <span class="s">"tides is on page `where`, counted from 0"</span>
+
+<span class="c">; the outline beside the pages: two chapters under one entry</span>
+<span class="k">let</span> book doc.add_outline(<span class="n">0</span> - <span class="n">1</span>, <span class="s">"The Harbour"</span>, <span class="s">"contents"</span>)
+doc.add_outline(book, <span class="s">"Tides"</span>, <span class="s">"tides"</span>)
+doc.add_outline(book, <span class="s">"Currents"</span>, <span class="s">"currents"</span>)
+
+<span class="c">; the contents are page i, the chapters pages 1 and 2</span>
+doc.add_page_label(<span class="n">0</span>, <span class="n">0x72</span>, <span class="n">1</span>)
+doc.add_page_label(<span class="n">1</span>, <span class="n">0x44</span>, <span class="n">1</span>)
+doc.write(String(<span class="s">"navigation.pdf"</span>))</code></pre>
+<pre class="screen">
+tides is on page 1, counted from 0</pre>
+<p class="para">The first page reads <span class="quote">“Contents”</span>, two lines that
+    name the chapters, and an address in blue with a line under it.
+    The second and the third page each have the heading of a
+    chapter.</p>
+<section id="navigation-destinations" class="section">
+<h2 class="title"><span class="label">6.1. </span>Named Destinations</h2>
+<p class="para"><span id="navigation-destinations-indexterm-1" class="indexterm"></span><span id="navigation-destinations-indexterm-2" class="indexterm"></span><code class="function">add_destination</code> gives a place of the
+      open page a name: a height on the page, measured from the top
+      like everything else. A reader that goes there shows the page
+      with that height at the top of its window; 0 is the top of the
+      page, and a place a little above a heading shows the heading
+      with some room over it.</p>
+<p class="para">A name is good in the whole document, on whatever page it
+      is set. A name given a second time keeps its first place: the
+      second call does nothing. <code class="function">destination_page</code>
+      answers the page a name lies on, counted from 0, or -1 for a name
+      nobody gave.</p>
+</section>
+<section id="navigation-links" class="section">
+<h2 class="title"><span class="label">6.2. </span>Links</h2>
+<p class="para"><span id="navigation-links-indexterm-1" class="indexterm"></span><span id="navigation-links-indexterm-2" class="indexterm"></span><span id="navigation-links-indexterm-3" class="indexterm"></span>A link is a rectangle of the open page that does something
+      where it is clicked. <code class="function">add_goto</code> goes to a
+      named destination, <code class="function">add_link</code> opens an
+      address, a URI. Both take the rectangle as its top left corner,
+      its width and its height.</p>
+<p class="para">The rectangle is not the text. A link draws nothing, and the
+      text under it does not know that it is one: the program places
+      the text, measures it, and lays the rectangle over it. Here the
+      rectangle begins a font size above the baseline and is a little
+      higher than the size, so that it covers what reaches below the
+      baseline too. That an address looks like a link -- blue,
+      underlined -- is the program's doing as well.</p>
+<p class="para">A link may go to a destination that is set later, as the two
+      lines of the contents do: the link holds the name, and a reader
+      looks it up in the file's table of destinations when the link is
+      clicked. A link to a name that is never set leads nowhere.</p>
+</section>
+<section id="navigation-outline" class="section">
+<h2 class="title"><span class="label">6.3. </span>The Outline</h2>
+<p class="para"><span id="navigation-outline-indexterm-1" class="indexterm"></span><span id="navigation-outline-indexterm-2" class="indexterm"></span><span id="navigation-outline-indexterm-3" class="indexterm"></span>The outline is the list of headings a reader shows beside
+      the pages, often called bookmarks. An entry has a title and the
+      name of the destination it goes to.
+      <code class="function">add_outline</code> answers the number of the entry
+      it made, and takes as its first argument the number of the entry
+      the new one is under, or -1 for the top. So the program keeps
+      the number of <span class="quote">“The Harbour”</span> and puts the two
+      chapters under it.</p>
+<p class="para">The entries stand in the order they are added. They can be
+      added at any time, also before their destinations, and need no
+      open page. A title may be any text; one outside ASCII is written
+      in the way a PDF wants it.</p>
+<p class="para"><span id="navigation-outline-indexterm-4" class="indexterm"></span>A file that has an outline asks the reader to show it when
+      the file is opened. How much of it is unfolded then is said with
+      <code class="function">set_outline_open</code>: 1, which holds when
+      nothing is said, shows the top entries and those directly under
+      them; 0 shows the top entries alone; 2 one level more.</p>
+</section>
+<section id="navigation-labels" class="section">
+<h2 class="title"><span class="label">6.4. </span>Page Labels</h2>
+<p class="para"><span id="navigation-labels-indexterm-1" class="indexterm"></span><span id="navigation-labels-indexterm-2" class="indexterm"></span>A reader numbers the pages of a file 1, 2, 3 unless the file
+      says otherwise. A book whose contents have roman numbers and
+      whose text begins at 1 says so with page labels.
+      <code class="function">add_page_<wbr>label</code> takes the page from which a
+      numbering holds, counted from 0; the style of the numbers; and
+      the number it begins with. The style is one character, given as
+      its code: <code class="literal">0x44</code>, a D, for decimal numbers,
+      <code class="literal">0x72</code> and <code class="literal">0x52</code>, r and R, for
+      small and capital roman numbers, <code class="literal">0x61</code> and
+      <code class="literal">0x41</code>, a and A, for letters.</p>
+<p class="para">In the program the first page is i and the two chapters are
+      1 and 2. The labels are for a reader's page field, where a reader
+      that knows them shows them in place of the plain count; they are not
+      printed on the page, which is the program's to do with
+      <code class="function">text</code>.</p>
+</section>
+<section id="navigation-file" class="section">
+<h2 class="title"><span class="label">6.5. </span>What Is in the File</h2>
+<pre class="screen">
+version 1.4
+bytes 2852 sum 62419
+pages 3
+page 1: 300 x 200 points, 248 bytes of content, 3 links
+page 2: 300 x 200 points, 40 bytes of content, 0 links
+page 3: 300 x 200 points, 43 bytes of content, 0 links
+font Helvetica (standard)
+font Helvetica-Bold (standard)
+link at 30 127 69.127 141 goes to tides
+link at 30 107 84.406 121 goes to currents
+link at 30 67 102.754 81 opens https://scaly.io/
+outline entry "The Harbour" -&#62; contents (entries under it)
+outline entry "Tides" -&#62; tides
+outline entry "Currents" -&#62; currents
+destination contents: page 1, 200 points from the bottom
+destination tides: page 2, 180 points from the bottom
+destination currents: page 3, 180 points from the bottom
+page labels from page 1: style r, beginning at 1
+page labels from page 2: style D, beginning at 1</pre>
+<p class="para">The first page has three links, and their rectangles are
+      given as the file counts, from the bottom of the page. Each
+      destination is a page and a height, again from the bottom: the
+      200 of <code class="literal">contents</code> is the top of a page 200
+      points high. The second <code class="literal">tides</code> the program gave
+      on the third page is not there.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Images</span></a><a rel="next" class="next" href="twice.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Writing the File, and Setting Pages Twice</span></a></nav>
+</footer>
+</body>
+</html>

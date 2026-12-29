@@ -54,7 +54,8 @@ docs/scaly-spec.rtf
 /web/field/site/
 /web/model/site/
 
-# The books of dazy and dazzle as PDF beside their pages, those of another
-# language one directory further down: set by docs/books.sh
-docs/website/dazy/book/**/*.pdf
-docs/website/dazzle/book/**/*.pdf
+# The books of the other projects (dazy, pdf, dazzle, ...) as PDF beside
+# their pages, those of another language one directory further down: set
+# by docs/books.sh. (The PDFs of this repository's own books, in
+# website/lang and website/ml, are committed.)
+docs/website/*/book/**/*.pdf

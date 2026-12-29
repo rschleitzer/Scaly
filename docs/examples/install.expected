@@ -1,0 +1,79 @@
+== commands
+$ ls ~/.scaly/bin
+scaly
+scalyc
+scalyls
+(status 0)
+== link
+$ readlink ~/.scaly/bin/scaly
+../toolchain/libexec/scaly
+(status 0)
+== toolchain
+$ ls ~/.scaly/toolchain
+LICENSE
+THIRD-PARTY-LICENSES.txt
+VERSION
+lib
+libexec
+native
+packages
+seed
+(status 0)
+== programs
+$ ls ~/.scaly/toolchain/libexec
+scaly
+scalyc
+scalyls
+(status 0)
+== version
+$ cat ~/.scaly/toolchain/VERSION
+0.2.38
+(status 0)
+== packages
+$ ls ~/.scaly/toolchain/packages
+compress
+h3
+http
+https
+json
+pg
+redis
+scaly
+sqlite
+tds
+tls
+(status 0)
+== installed-seed
+$ cd ~/.scaly/toolchain/seed && shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK
+(status 0)
+== hello-write
+$ printf 'print("Hello, World!")\n' > hello.scaly
+(status 0)
+== hello-run
+$ scaly run hello.scaly
+Hello, World!
+(status 0)
+== hello-build
+$ scaly build hello.scaly -o hello
+(status 0)
+== hello-built
+$ ./hello
+Hello, World!
+(status 0)
+== tree-seed
+$ cd seed && shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK
+(status 0)

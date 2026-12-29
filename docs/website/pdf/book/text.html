@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Text in the Standard Fonts – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-tour.html" title="Part I. A Tour">
+<link rel="prev" href="first.html" title="Chapter 1. The First Document">
+<link rel="next" href="fonts.html" title="Chapter 3. Fonts of Your Own">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-tour.html">Part I. A Tour</a></li><li><span aria-current="page">Chapter 2. Text in the Standard Fonts</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="first.html" title="Chapter 1. The First Document"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="fonts.html" title="Chapter 3. Fonts of Your Own"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="text" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Text in the Standard Fonts</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="text.html#text-fonts"><span class="label">2.1. </span>The Twelve Standard Fonts</a></li>
+<li class="section"><a href="text.html#text-page"><span class="label">2.2. </span>Centred, Flush Right, Line by Line</a></li>
+<li class="section"><a href="text.html#text-characters"><span class="label">2.3. </span>The Characters a Standard Font Has</a></li>
+</ol>
+</nav>
+<p class="para">A run of text is placed where the program says. Where that is
+    -- centred, flush right, a line below the one before -- the program
+    works out from what the package measures for it. This chapter sets
+    a small page that way, in the fonts every reader has.</p>
+<section id="text-fonts" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Twelve Standard Fonts</h2>
+<p class="para"><span id="text-fonts-indexterm-1" class="indexterm"></span><span id="text-fonts-indexterm-2" class="indexterm"></span>There are three families, Helvetica, Times and Courier, each
+      upright and italic, medium and bold. Nothing of them goes into
+      the file but their names: a PDF reader brings these fonts along,
+      or faces that stand in for them.
+      <code class="function">PdfFont<wbr>.select</code> takes a family name and
+      answers the font:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a name with <code class="literal">courier</code>,
+          <code class="literal">mono</code> or <code class="literal">typewriter</code> in
+          it is Courier;</p>
+</li>
+<li class="listitem"><p class="para">one with <code class="literal">sans</code>,
+          <code class="literal">helvetica</code> or <code class="literal">arial</code> is
+          Helvetica;</p>
+</li>
+<li class="listitem"><p class="para">one with <code class="literal">times</code>,
+          <code class="literal">serif</code>, <code class="literal">roman</code> or the
+          name of one of a few other book faces is Times;</p>
+</li>
+<li class="listitem"><p class="para">any other name is Helvetica.</p>
+</li>
+</ul>
+</div>
+<p class="para">The words are looked for anywhere in the name, in small or
+      capital letters, and in this order, so <span class="quote">“Times New
+      Roman”</span>, <span class="quote">“Arial”</span> and <span class="quote">“Courier New”</span>
+      give what one expects, and <span class="quote">“Sans Serif”</span> is
+      Helvetica. A program that is handed the names of fonts by a
+      document can pass them on as they are.
+      <a class="xref" href="ref-font.html">Chapter 10</a> has the whole list.</p>
+</section>
+<section id="text-page" class="section">
+<h2 class="title"><span class="label">2.2. </span>Centred, Flush Right, Line by Line</h2>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">let</span> width <span class="n">595276</span>
+<span class="k">let</span> left <span class="n">72000</span>
+<span class="k">let</span> right width - <span class="n">72000</span>
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(width, <span class="n">841890</span>)
+
+<span class="c">; a heading, centred between the margins</span>
+<span class="k">let</span> heavy PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">true</span>, <span class="n">false</span>)
+<span class="k">let</span> title <span class="s">"Tides at the Harbour"</span>
+<span class="k">let</span> wide doc.text_width(heavy, <span class="n">18000</span>, title)
+doc.text(heavy, <span class="n">18000</span>, left + (right - left - wide) / <span class="n">2</span>, <span class="n">90000</span>, title)
+
+<span class="c">; three lines, each a line of the font below the one before</span>
+<span class="k">let</span> serif PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> step doc.line_height(serif, <span class="n">11000</span>)
+<span class="k">var</span> y <span class="n">130000</span>
+doc.text(serif, <span class="n">11000</span>, left, y, <span class="s">"High water is twice a day,"</span>)
+y := y + step
+doc.text(serif, <span class="n">11000</span>, left, y, <span class="s">"about fifty minutes later each day."</span>)
+y := y + step
+<span class="k">let</span> italic PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">true</span>)
+doc.text(italic, <span class="n">11000</span>, left, y, <span class="s">"Spring tides follow the moon."</span>)
+
+<span class="c">; a number set flush right, in red; then black again</span>
+<span class="k">let</span> mono PdfFont.select(<span class="s">"Courier"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> figure <span class="s">"4.20 m"</span>
+doc.set_color(<span class="n">200</span>, <span class="n">0</span>, <span class="n">0</span>)
+<span class="k">let</span> figure_wide doc.text_width(mono, <span class="n">11000</span>, figure)
+doc.text(mono, <span class="n">11000</span>, right - figure_wide, <span class="n">130000</span>, figure)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)
+
+<span class="c">; letters spaced out by a point and a half</span>
+doc.spaced_text(heavy, <span class="n">9000</span>, left, <span class="n">200000</span>, <span class="s">"TIDE TABLE"</span>, <span class="n">1500</span>)
+doc.end_page()
+doc.write(String(<span class="s">"text.pdf"</span>))
+print <span class="s">"the heading is `wide` wide, a line of Times at 11 points `step` high"</span></code></pre>
+<pre class="screen">
+the heading is 175032 wide, a line of Times at 11 points 12650 high</pre>
+<p class="para">The page has a bold heading in the middle of its width; three
+      lines of Times under it at the left margin, the last of them
+      italic; in the first of these lines, at the right margin, a
+      figure in red Courier; and further down a small bold line whose
+      capitals stand apart.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Measuring</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-1" class="indexterm"></span><span id="text-page-indexterm-2" class="indexterm"></span><code class="function">text_width</code> answers how wide a run is in
+            a font at a size, in the unit of the size: thousandths of a
+            point here. A centred run begins half of what is left over
+            behind the left margin; a run set flush right begins its
+            width before the right margin.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lines</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-3" class="indexterm"></span><code class="function">line_height</code> answers how high a line of
+            the font is at a size when lines are set without extra
+            room between them. For a standard font that is 1.15 times
+            the size. The program adds it to y for each line. How much
+            room a text has is the program's decision: any other step
+            does as well.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Colour</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-4" class="indexterm"></span><span id="text-page-indexterm-5" class="indexterm"></span><code class="function">set_color</code> takes red, green and blue, each
+            from 0 to 255, and holds for the text and the rules that
+            follow on this page. A new page begins in black. The
+            program sets the colour back itself when the red figure is
+            done.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Letters apart</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-6" class="indexterm"></span><code class="function">spaced_text</code> is <code class="function">text</code>
+            with one more number: room added after every character of
+            the run, the last one and a blank included, in thousandths
+            of a point. A negative number draws the letters together.
+            <code class="function">text_width</code> does not know of it: a run
+            of n characters set so is n times the spacing wider than it
+            measures.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What the file holds:</p>
+<pre class="screen">
+version 1.4
+bytes 1495 sum 38762
+pages 1
+page 1: 595.276 x 841.89 points, 396 bytes of content, 0 links
+font Helvetica-Bold (standard)
+font Times-Roman (standard)
+font Times-Italic (standard)
+font Courier (standard)</pre>
+<p class="para">Four fonts are named, since the page uses four; a font the
+      program selects and never sets text in is not in the file.</p>
+</section>
+<section id="text-characters" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Characters a Standard Font Has</h2>
+<p class="para"><span id="text-characters-indexterm-1" class="indexterm"></span><span id="text-characters-indexterm-2" class="indexterm"></span>Text is UTF-8 everywhere in the package. A standard font,
+      though, has only the characters of Windows code page 1252: the
+      letters of the western European languages, the euro, typographic
+      quotation marks and dashes, and a few signs. A few
+      characters that look like one of these are set as that one (a
+      minus sign as the hyphen, a thin space as the space). For any
+      other character a question mark is set, and measured.
+      <code class="function">has_character</code> says beforehand whether a font
+      has a character:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">300000</span>, <span class="n">100000</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">30000</span>, <span class="s">"Café, 20 €, “quoted” — and Ω"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"text-characters.pdf"</span>))
+<span class="k">if</span> doc.has_character(font, <span class="n">0x20AC</span>)
+    print <span class="s">"the euro sign is there"</span>
+<span class="k">if</span> doc.has_character(font, <span class="n">0x3A9</span>) = <span class="n">false</span>
+    print <span class="s">"the omega is not: a question mark is set for it"</span>
+<span class="k">let</span> known doc.text_width(font, <span class="n">12000</span>, <span class="s">"?"</span>)
+<span class="k">let</span> unknown doc.text_width(font, <span class="n">12000</span>, <span class="s">"Ω"</span>)
+print <span class="s">"a question mark is `known` wide, the omega `unknown`"</span></code></pre>
+<pre class="screen">
+the euro sign is there
+the omega is not: a question mark is set for it
+a question mark is 6672 wide, the omega 6672</pre>
+<p class="para">The page reads <span class="quote">“Café, 20 €, “quoted” — and ?”</span>:
+      everything is there but the Greek letter. A tab and a line end
+      are characters a standard font does not have either: a text with
+      a line end in it is one line with a question mark in it, not two
+      lines.</p>
+<p class="para">For Greek, Cyrillic, Chinese or a sign of mathematics a
+      document needs a font that has them. Giving it one is the next
+      chapter.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="first.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. The First Document</span></a><a rel="next" class="next" href="fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Fonts of Your Own</span></a></nav>
+</footer>
+</body>
+</html>

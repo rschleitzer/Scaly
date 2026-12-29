@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. PdfFontFiles: the Font Files of a Directory – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="ref-font.html" title="Chapter 10. PdfFont: the Standard Fonts">
+<link rel="next" href="ref-fonts.html" title="Chapter 12. Fonts in the File">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 11. PdfFontFiles: the Font Files of a Directory</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-font.html" title="Chapter 10. PdfFont: the Standard Fonts"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-fonts.html" title="Chapter 12. Fonts in the File"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-fontfiles" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>PdfFontFiles: the Font Files of a Directory</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-family"><span class="label">11.1. </span>What a Family Is</a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-procedures"><span class="label">11.2. </span>The Procedures</a><ol>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-scan"><span class="label">11.2.1. </span><code class="function">scan</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-add-file"><span class="label">11.2.2. </span><code class="function">add_file</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-count"><span class="label">11.2.3. </span><code class="function">count</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-find"><span class="label">11.2.4. </span><code class="function">find</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-lower"><span class="label">11.2.5. </span><code class="function">lower</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-others"><span class="label">11.3. </span>What a Program Does Not Call</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-fontfiles-indexterm-1" class="indexterm"></span><span id="ref-fontfiles-indexterm-2" class="indexterm"></span>A text asks for a font by the name of its family and its
+    style; a document wants the bytes of a file. A
+    <code class="classname">PdfFontFiles</code>, of the module
+    <code class="literal">pdf.FontFiles</code>, stands between the two: it reads
+    from every font file of a directory what the file calls its family
+    and which style it says it has, and answers the path of the file
+    for a family and a style. It reads files and knows nothing of
+    documents; one such value serves any number of them.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">use</span> pdf.FontFiles.PdfFontFiles</code></pre>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">var</span> files PdfFontFiles()</code></pre>
+<section id="ref-fontfiles-family" class="section">
+<h2 class="title"><span class="label">11.1. </span>What a Family Is</h2>
+<p class="para"><span id="ref-fontfiles-family-indexterm-1" class="indexterm"></span><span id="ref-fontfiles-family-indexterm-2" class="indexterm"></span>A family is what a font file calls its family in its table
+      of names: the name with the number 1, the one that the four
+      styles regular, bold, italic and bold italic of a typeface
+      share. A cut beyond those four -- a light one, a condensed one
+      -- usually has a family name of its own there, and is found
+      under that name. Where a file has the name in several languages
+      and forms, a Windows name in English is taken before any other.
+      A character of the name outside ASCII is kept as a question
+      mark.</p>
+<p class="para">The style is two bits of the file's head, which say whether
+      the font is bold and whether it is italic. The words in a file's
+      name -- <code class="filename made">Regular</code>,
+      <code class="filename made">BdIt</code> -- are not looked at, and
+      neither is the name of the file.</p>
+</section>
+<section id="ref-fontfiles-procedures" class="section">
+<h2 class="title"><span class="label">11.2. </span>The Procedures</h2>
+<section id="ref-fontfiles-scan" class="section">
+<h3 class="title"><span class="label">11.2.1. </span><code class="function">scan</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> scan(<span class="k">mutable</span> <span class="n">this</span>, directory: String, depth: int)</code></pre>
+<p class="para"><span id="ref-fontfiles-scan-indexterm-1" class="indexterm"></span>Takes the font files of a directory and of the directories
+        in it, as many levels down as <code class="literal">depth</code> says: 0
+        is the directory alone, 1 the directories in it as well. A
+        font file is one whose name ends in
+        <code class="filename made">.ttf</code> or
+        <code class="filename made">.otf</code>, all in small letters or
+        all in capitals, and that is a TrueType font or an OpenType font with
+        PostScript outlines with a family name. Anything else is
+        passed over without a word: a file of another kind under such
+        a name, a font collection
+        (<code class="filename made">.ttc</code>), a directory that is
+        not there.</p>
+<p class="para">Of each file only its head, the list of its tables and
+        its table of names are read, a small part of the file, so
+        that the fonts of a whole system are scanned quickly.</p>
+<p class="para">Several directories are taken by several calls. A
+        directory scanned twice has its files in the list twice,
+        which <code class="function">count</code> shows and
+        <code class="function">find</code> does not mind.</p>
+</section>
+<section id="ref-fontfiles-add-file" class="section">
+<h3 class="title"><span class="label">11.2.2. </span><code class="function">add_file</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_file(<span class="k">mutable</span> <span class="n">this</span>, path: String)</code></pre>
+<p class="para"><span id="ref-fontfiles-add-file-indexterm-1" class="indexterm"></span>Takes one font file by its path, whatever its name ends in,
+        under the same conditions; <code class="function">scan</code> calls it
+        for every file it finds.</p>
+</section>
+<section id="ref-fontfiles-count" class="section">
+<h3 class="title"><span class="label">11.2.3. </span><code class="function">count</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> count(<span class="n">this</span>) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-fontfiles-count-indexterm-1" class="indexterm"></span>Answers how many font files were taken.</p>
+</section>
+<section id="ref-fontfiles-find" class="section">
+<h3 class="title"><span class="label">11.2.4. </span><code class="function">find</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> find(<span class="n">this</span>, family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> String</code></pre>
+<p class="para"><span id="ref-fontfiles-find-indexterm-1" class="indexterm"></span>Answers the path of the file of a family in a style, as
+        <code class="function">scan</code> built it from the directory it was
+        given, or an empty <code class="literal">String</code> when there is
+        none. The family must be the whole name, with the ASCII
+        letters in any case: <span class="quote">“tiny”</span> finds the family
+        Tiny, and <span class="quote">“Tin”</span> finds nothing. A family's
+        name is kept in ASCII, with a question mark for every letter
+        outside it: such a family is found only when it is asked for
+        with the question mark in that letter's place. The style must be
+        the font's own: asked for a bold italic of a family that has
+        only a regular and a bold font, <code class="function">find</code>
+        answers the empty path and not the nearest font. Where
+        several files fit, the first one taken is answered.</p>
+<p class="para">A program looks at the length of the path before it reads
+        the file. If it does not, it reads nothing, hands no bytes to
+        <code class="function">add_font</code>, and gets -1 from there.</p>
+</section>
+<section id="ref-fontfiles-lower" class="section">
+<h3 class="title"><span class="label">11.2.5. </span><code class="function">lower</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> lower(c: u8) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="ref-fontfiles-lower-indexterm-1" class="indexterm"></span>What <code class="function">find</code> compares with: a capital
+        ASCII letter as its small one, any other byte as it
+        is.</p>
+</section>
+</section>
+<section id="ref-fontfiles-others" class="section">
+<h2 class="title"><span class="label">11.3. </span>What a Program Does Not Call</h2>
+<p class="para"><code class="function">read_file</code> and <code class="function">read</code>
+      are the pieces of <code class="function">add_file</code> that read a file
+      that is open; they are the type's own.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-font.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. PdfFont: the Standard Fonts</span></a><a rel="next" class="next" href="ref-fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. Fonts in the File</span></a></nav>
+</footer>
+</body>
+</html>

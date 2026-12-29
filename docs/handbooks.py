@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """docs/handbooks.py -- the handbooks of a project on its page of the portal.
 
-  handbooks.py block <name> <website/name> <set.xml> [<language> <set.xml>]...
+  handbooks.py block <name> <website/name> <pages> <set.xml> [<language> <set.xml>]...
   handbooks.py place <website/name>
   handbooks.py pdfs <website>
 
@@ -10,9 +10,11 @@ block   writes into <website/name>/index.html, between the two comments
         and subtitle and the first paragraph of its abstract, as the set's
         document says them; its pages, its index (the page the book's
         first page names in its contents) and its PDF with the number of
-        its pages and its size, as they lie under
-        <website/name>/book/. A set in another language is a second line
-        in every card, with what lies under book/<language>/. Nothing of
+        its pages and its size, as they lie in the directory <pages>
+        (website/dazy/book for dazy, website/lang for Scaly: the links
+        of the cards lead there from the project's page). A set in
+        another language is a second line in every card, with what lies
+        under <pages>/<language>/. Nothing of
         a card is typed: docs/books.sh calls this when it has set the
         books, so a size, a count of pages and a language are those of
         what was built.
@@ -26,12 +28,13 @@ block   writes into <website/name>/index.html, between the two comments
         fails: a project gets its handbooks onto its page by getting the
         two comments there.
 
-        What it expects of a set, which is what book/tools/set.sh of the
-        project's repository writes: a book of the set has an xml:id that
-        begins with "book-"; book-<x> is the page book/book-<x>.html and
-        the file book/<name>-<x>.pdf; the set's first page is
-        book/index.html; another language has the same names under
-        book/<language>/.
+        What it expects of a set, which is what tools/set.sh of the
+        project's set writes: a book of the set has an xml:id that
+        begins with "book-"; book-<x> is the page <pages>/book-<x>.html
+        (or .htm, where the pages are named so) and the file
+        <pages>/<name>-<x>.pdf; the set's first page is
+        <pages>/index.html; another language has the same names under
+        <pages>/<language>/.
 
 place   says whether the page has that place, and nothing else: asked
         before the books are set.
@@ -184,8 +187,10 @@ def place(site):
     return page, text
 
 
-def block(name, site, sets):
+def block(name, site, pages, sets):
     page, text = place(site)
+    # the way from the project's page to the directory of the books' pages
+    way = os.path.relpath(pages, site).replace(os.sep, '/')
 
     said = [(language, books_of(path)) for language, path in sets]
     first = said[0][1]
@@ -197,11 +202,20 @@ def block(name, site, sets):
     def there(language, file):
         """The address of a file of the books from the project's page, and
         where it lies; it must lie there."""
-        address = 'book/' + ('' if language == said[0][0] else language + '/') + file
-        path = os.path.join(site, *address.split('/'))
+        address = way + '/' + ('' if language == said[0][0] else language + '/') + file
+        path = os.path.normpath(os.path.join(site, *address.split('/')))
         if not os.path.isfile(path) or not os.path.getsize(path):
             fail('%s is not there' % path)
         return address, path
+
+    def home_of(language, book):
+        """The first page of a book: book-<x>.html, or book-<x>.htm where
+        the pages of the set are named so."""
+        for ending in ('.html', '.htm'):
+            file = 'book-%s%s' % (book, ending)
+            if os.path.isfile(os.path.normpath(os.path.join(site, *(way + '/' + ('' if language == said[0][0] else language + '/') + file).split('/')))):
+                return there(language, file)
+        return there(language, 'book-%s.html' % book)
 
     several = len(said) > 1
     e = html.escape
@@ -210,7 +224,7 @@ def block(name, site, sets):
     lines = ['<div class="handbooks">']
     for n, book in enumerate(first['books']):
         lines.append('    <article class="handbook">')
-        home, _ = there(said[0][0], 'book-%s.html' % book['id'])
+        home, _ = home_of(said[0][0], book['id'])
         lines.append('        <h3><a href="%s">%s</a></h3>' % (e(home), e(book['title'])))
         if book['subtitle']:
             lines.append('        <p class="handbook-sub">%s</p>' % e(book['subtitle']))
@@ -220,7 +234,7 @@ def block(name, site, sets):
         for language, the_set in said:
             words = WORDS.get(language, WORDS['en'])
             mine = the_set['books'][n]
-            read_at, _ = there(language, 'book-%s.html' % mine['id'])
+            read_at, read_file = home_of(language, mine['id'])
             pdf_at, pdf = there(language, '%s-%s.pdf' % (name, mine['id']))
             foreign = '' if language == said[0][0] else ' lang="%s"' % e(language)
             to = '' if language == said[0][0] else ' hreflang="%s"' % e(language)
@@ -230,7 +244,7 @@ def block(name, site, sets):
                 if mine['title'] != book['title']:
                     row += '<span class="handbook-title">%s</span>' % e(mine['title'])
             row += '<span class="handbook-get"><a class="tag" href="%s"%s>%s</a>' % (e(read_at), to, e(words['read']))
-            index = index_of(there(language, 'book-%s.html' % mine['id'])[1])
+            index = index_of(read_file)
             if index:
                 index_at, _ = there(language, index)
                 row += '<a class="tag" href="%s"%s>%s</a>' % (e(index_at), to, e(words['index']))
@@ -295,10 +309,10 @@ def main(arguments):
     if len(arguments) == 2 and arguments[0] == 'place':
         place(os.path.abspath(arguments[1]))
         return 0
-    if len(arguments) >= 4 and arguments[0] == 'block' and len(arguments) % 2 == 0:
-        name, site = arguments[1], arguments[2]
-        sets = [('en', arguments[3])] + [(arguments[i], arguments[i + 1]) for i in range(4, len(arguments), 2)]
-        block(name, os.path.abspath(site), sets)
+    if len(arguments) >= 5 and arguments[0] == 'block' and len(arguments) % 2 == 1:
+        name, site, pages = arguments[1], arguments[2], arguments[3]
+        sets = [('en', arguments[4])] + [(arguments[i], arguments[i + 1]) for i in range(5, len(arguments), 2)]
+        block(name, os.path.abspath(site), os.path.abspath(pages), sets)
         return 0
     sys.stderr.write(__doc__.split('\n\n')[1] + '\n')
     return 2

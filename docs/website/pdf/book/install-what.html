@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What Is Installed – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-project.html" title="Chapter 2. Into a Project">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 1. What Is Installed</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-project.html" title="Chapter 2. Into a Project"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What Is Installed</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-needs"><span class="label">1.1. </span>What a Machine Needs</a></li>
+<li class="section"><a href="install-what.html#install-what-versions"><span class="label">1.2. </span>The Versions</a></li>
+<li class="section"><a href="install-what.html#install-what-where"><span class="label">1.3. </span>Where It Comes From</a></li>
+</ol>
+</nav>
+<p class="para">pdf is a package for the Scaly programming language. There is
+    no program to install and nothing to build beforehand: a package
+    is a directory of source files that the tool
+    <b class="command">scaly</b> fetches, compiles and links into a program
+    that declares it. Installing pdf is one line in that program. This
+    chapter says what must be on the machine first and which versions
+    there are; the next one adds the line and builds a first program;
+    the last is about the repository and its tests, for whoever wants
+    to look inside.</p>
+<section id="install-what-needs" class="section">
+<h2 class="title"><span class="label">1.1. </span>What a Machine Needs</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly</dt>
+<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-1" class="indexterm"></span>The tool <b class="command">scaly</b> with its compiler and
+            its standard library, from
+            <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>. The package declares
+            the line 0.2 of the standard library. Every program and
+            command of these books was run with the toolchain
+            0.2.38.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">git</dt>
+<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-2" class="indexterm"></span>The tool fetches a package from its repository with git,
+            which must be on the <code class="envar system">PATH</code>
+            when a program that names the package's address is built
+            for the first time. Later builds of that program do not
+            need it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="install-what-needs-indexterm-3" class="indexterm"></span>That is all. The package needs no library: no zlib, nothing
+      for images, nothing for fonts. It reads and writes files and
+      asks nothing else of a system.</p>
+</section>
+<section id="install-what-versions" class="section">
+<h2 class="title"><span class="label">1.2. </span>The Versions</h2>
+<p class="para"><span id="install-what-versions-indexterm-1" class="indexterm"></span>A version of a package is a directory in its repository,
+      <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, and a program names
+      the version it is written for. There are two:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">0.2.0</dt>
+<dd class="listitem"><p class="para">The version these books describe, and the one the
+            repository holds. It is being written: it is not published
+            yet, and a build takes it from the head of the
+            repository's main branch as it is on the day of the first
+            build (<a class="xref" href="install-project.html#install-project-newer">Section 2.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">0.1.0</dt>
+<dd class="listitem"><p class="para">The first version, and so far the one that is
+            published: a build that asks for it gets exactly the
+            files it had on the day it was published, for good. It is
+            smaller -- pages with text in the standard fonts and in
+            TrueType fonts, rules, filled rectangles, JPEG and PNG
+            images, destinations and page labels -- and was written
+            for the line 0.1 of Scaly's standard library. These books
+            do not describe it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="install-what-versions-indexterm-2" class="indexterm"></span>Which versions are published is said by the file
+      <code class="filename">packages/<wbr>pdf/<wbr>published</code> of the repository: a
+      line for each, with the commit it was published at. A published
+      version does not change; that is the promise of the word.</p>
+</section>
+<section id="install-what-where" class="section">
+<h2 class="title"><span class="label">1.3. </span>Where It Comes From</h2>
+<p class="para"><span id="install-what-where-indexterm-1" class="indexterm"></span>The repository is
+      <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>, and the
+      address a program names is that without its beginning:
+      <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>. The package is
+      under the MIT licence; the widths of the standard fonts in it
+      are derived from Adobe's font metrics files, which may be used
+      and passed on with their notice. Both texts are in the
+      repository.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-project.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Into a Project</span></a></nav>
+</footer>
+</body>
+</html>

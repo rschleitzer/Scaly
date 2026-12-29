@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Repository and Its Tests – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-project.html" title="Chapter 2. Into a Project">
+<link rel="next" href="index-install.html" title="Index">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 3. The Repository and Its Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-project.html" title="Chapter 2. Into a Project"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-install.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="install-tests" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Repository and Its Tests</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-tests.html#install-tests-clone"><span class="label">3.1. </span>Getting It</a></li>
+<li class="section"><a href="install-tests.html#install-tests-run"><span class="label">3.2. </span>Running the Tests</a></li>
+<li class="section"><a href="install-tests.html#install-tests-examples"><span class="label">3.3. </span>The Programs of These Books</a></li>
+<li class="section"><a href="install-tests.html#install-tests-newer"><span class="label">3.4. </span>A Newer State, and Taking It Away</a></li>
+</ol>
+</nav>
+<p class="para">Nobody needs the repository to use the package: the tool
+    fetches what a program needs. It is for whoever wants to see that
+    the package works on their machine, read its sources beside these
+    books, or change it. This chapter gets it and runs what it brings;
+    the <cite class="citetitle">Developer's Guide</cite> takes it from
+    there.</p>
+<section id="install-tests-clone" class="section">
+<h2 class="title"><span class="label">3.1. </span>Getting It</h2>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf.git
+<span class="k">cd</span> pdf</code></pre>
+<p class="para"><span id="install-tests-clone-indexterm-1" class="indexterm"></span>A clone holds the package in
+      <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, its tests in
+      <code class="filename">tests/</code>, two tools in
+      <code class="filename">tools/</code> and these books in
+      <code class="filename">book/</code>. The package itself is some
+      five thousand lines.</p>
+</section>
+<section id="install-tests-run" class="section">
+<h2 class="title"><span class="label">3.2. </span>Running the Tests</h2>
+<p class="para"><span id="install-tests-run-indexterm-1" class="indexterm"></span><span id="install-tests-run-indexterm-2" class="indexterm"></span>One script builds and runs everything:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh</code></pre>
+<p class="para">It needs the tool <b class="command">scaly</b> on the
+      <code class="envar system">PATH</code> -- or named as its argument, or
+      in the variable <code class="envar">SCALY</code> --, a shell, and python3 for
+      one of its checks. It builds the twelve test programs, runs each
+      and compares the one line it prints with the line the program
+      expects, then checks that the width table of the standard fonts
+      is what its generator writes, and that no published version of
+      the package was changed. That takes a few seconds. One line
+      counts what passed and what failed:
+      <code class="literal">pdf:</code>, a number and <code class="literal">PASS</code>, a
+      number and <code class="literal">FAIL</code>; with no failure it is the
+      last line and the status is 0.</p>
+<p class="para"><span id="install-tests-run-indexterm-3" class="indexterm"></span>The last of the checks asks the repository on the network
+      what is published. Where it cannot -- no network, or a copy of
+      the files that is no git repository -- the script prints a line
+      that begins with <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> and
+      says why, and counts one check less. That is no failure.</p>
+<p class="para">A test that fails is named under the count with what it
+      printed in place of what was expected. Most of the tests print,
+      among other things, the length of the PDF they built and the
+      sum of its bytes: the package writes the same bytes for the same
+      calls on every machine, so a number that differs on yours is
+      worth a report to the repository, with the line.</p>
+</section>
+<section id="install-tests-examples" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Programs of These Books</h2>
+<p class="para"><span id="install-tests-examples-indexterm-1" class="indexterm"></span>Every program these books show lies under
+      <code class="filename">book<span class="nb">/e</span>xamples/</code>, a directory for a
+      chapter, and one script builds and runs them all and compares
+      what they print and the files they write with what the books
+      show:</p>
+<pre class="programlisting">
+<code class="language-sh">book/examples/run.sh</code></pre>
+<p class="para">It needs the tool and python3, and takes well under a
+      minute. It counts as the tests do, in a line that begins with
+      <code class="literal">examples:</code>. One of its
+      commands builds a program as a user's first build does and
+      needs the clone to be a git repository; in a copy without git
+      it is skipped, and named. The programs are a good place to begin
+      from: each is whole, and
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>02-<wbr>first/<wbr>first<wbr>.scaly</code> is the
+      first of the <cite class="citetitle">User's Guide</cite>.</p>
+</section>
+<section id="install-tests-newer" class="section">
+<h2 class="title"><span class="label">3.4. </span>A Newer State, and Taking It Away</h2>
+<p class="para"><b class="command">gi<span class="nb">t p</span>ull</b> in the clone brings what the
+      repository has by now; run the tests again after it. A program
+      of yours does not use the clone unless you put a copy or a link
+      into its project (<a class="xref" href="install-project.html#install-project-copy">Section 2.4</a>): what
+      the tool fetched for it is somewhere else and is renewed by
+      <b class="command">scal<span class="nb">y u</span>pdate</b>
+      (<a class="xref" href="install-project.html#install-project-newer">Section 2.3</a>). The clone is taken
+      away by deleting its directory; nothing of it lies anywhere
+      else.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-project.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Into a Project</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

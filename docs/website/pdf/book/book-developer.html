@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer's Guide – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="index.html" title="The pdf Book">
+<link rel="prev" href="index-index.html" title="Index">
+<link rel="next" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><span aria-current="page">Developer's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The pdf Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Developer's Guide</h1>
+<p class="subtitle" role="doc-subtitle">How the package is made, for whoever changes it</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">How the package pdf is built, and why it is built so:
+          its modules, how the file is written object by object, how a
+          font is read, cut down and embedded, how an image goes in,
+          the tests and the tools, a change and a published version,
+          and these books. Each chapter says what its piece is for, how
+          its parts work together, and what must hold in it: the rules
+          that break when the obvious is done, each with the test that
+          holds it.</p>
+<p class="para">This is the third of the three books of
+          <cite class="citetitle">The pdf Book</cite>. Getting the package into
+          a program is the subject of
+          <cite class="citetitle">Installation</cite>; using it is in the
+          <cite class="citetitle">User's Guide</cite>.</p>
+</div>
+<p class="releaseinfo">For version 0.2.0 of the package</p>
+</div>
+<p class="also"><a href="pdf-developer.pdf">This book as a PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-overview.html"><span class="label">Chapter 1. </span>What the Package Is Made Of</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>The Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-modules"><span class="label">1.2. </span>The Modules</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-data"><span class="label">1.3. </span>One Buffer, Flat Records</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-call"><span class="label">1.4. </span>How a Call Travels</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-library"><span class="label">1.5.1. </span>The Package Needs No Library</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-root"><span class="label">1.5.2. </span>A Module Is Named in the Root File, After the Modules It Needs</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-stride"><span class="label">1.5.3. </span>A Record Is Read by Its Constant and Its Comment</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-places"><span class="label">1.5.4. </span>A Place in a Buffer Is Kept as a Number</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-utf8"><span class="label">1.5.5. </span>Text Is UTF-8, and One Decoder Reads It</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-machine"><span class="label">1.5.6. </span>Nothing Depends on the Day or the Machine</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-file.html"><span class="label">Chapter 2. </span>How the File Is Written</a><ol>
+<li class="section"><a href="dev-file.html#dev-file-example"><span class="label">2.1. </span>A Whole File</a></li>
+<li class="section"><a href="dev-file.html#dev-file-content"><span class="label">2.2. </span>The Content of a Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-state"><span class="label">2.3. </span>What the Document Keeps of an Open Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-values"><span class="label">2.4. </span>How Values Are Spelled</a></li>
+<li class="section"><a href="dev-file.html#dev-file-finish"><span class="label">2.5. </span>Finishing: Numbers First, Then the Objects</a></li>
+<li class="section"><a href="dev-file.html#dev-file-outline"><span class="label">2.6. </span>The Outline and Its Counts</a></li>
+<li class="section"><a href="dev-file.html#dev-file-must"><span class="label">2.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-file.html#dev-file-same-bytes"><span class="label">2.7.1. </span>The Same Calls Write the Same Bytes</a></li>
+<li class="section"><a href="dev-file.html#dev-file-numbered-first"><span class="label">2.7.2. </span>Every Object Has Its Number Before the First Is Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-order"><span class="label">2.7.3. </span>Objects Are Written in the Order of Their Numbers, Each Once</a></li>
+<li class="section"><a href="dev-file.html#dev-file-height"><span class="label">2.7.4. </span>A Position Is Turned Round With the Height of Its Own Page</a></li>
+<li class="section"><a href="dev-file.html#dev-file-integers"><span class="label">2.7.5. </span>Lengths Are Whole Numbers Until They Are Spelled</a></li>
+<li class="section"><a href="dev-file.html#dev-file-restore"><span class="label">2.7.6. </span>What the Document Remembers of the State Is Forgotten at a Restore</a></li>
+<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.8. </span>Edges the Code Does Not Guard</a></li>
+<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.9. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-fonts.html"><span class="label">Chapter 3. </span>Fonts</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard"><span class="label">3.1. </span>The Standard Fonts</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-encode"><span class="label">3.1.1. </span>From a Character to a Code</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-metrics"><span class="label">3.1.2. </span>The Table of Widths</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-decode"><span class="label">3.1.3. </span>Reading UTF-8</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard-object"><span class="label">3.1.4. </span>What Is Written for One</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record"><span class="label">3.2. </span>A Font Given Is a Record of Numbers</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-parse"><span class="label">3.3. </span>Reading a Font File</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-name"><span class="label">3.3.1. </span>The Name</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-line"><span class="label">3.3.2. </span>The Scores and the Line</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-glyph"><span class="label">3.4. </span>From a Character to Its Glyph and Its Advance</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-kerning"><span class="label">3.5. </span>Kerning</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-math"><span class="label">3.6. </span>The Constants for Formulas</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-text"><span class="label">3.7. </span>Text in a Font Given</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset"><span class="label">3.8. </span>The Subset</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-objects"><span class="label">3.9. </span>The Five Objects of a Font Given</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-files"><span class="label">3.10. </span>The Font Files of a Directory</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-must"><span class="label">3.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-generated"><span class="label">3.11.1. </span>The Table of Widths Is Generated, Never Edited</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-measured"><span class="label">3.11.2. </span>What Is Measured Is What Is Set</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-numbers"><span class="label">3.11.3. </span>A Subset Keeps Every Glyph's Number</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record-whole"><span class="label">3.11.4. </span>A Font Is a Whole Record or No Record</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-reads"><span class="label">3.11.5. </span>A Font's Bytes Are Read Through Functions That Answer 0 Beyond the End</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-buffer"><span class="label">3.11.6. </span>The Bytes of a Font Given Are Never Moved</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-bit-entry"><span class="label">3.11.7. </span>A Glyph's Bit and Its Entry in the List Go Together</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-gpos-alone"><span class="label">3.11.8. </span>A Font With the Feature Is Kerned by It Alone</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset-order"><span class="label">3.11.9. </span>A Table of the Subset Is Counted and Stands in the Order of the Names</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tiny"><span class="label">3.11.10. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tests"><span class="label">3.12. </span>The Tests That Hold the Fonts</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-images.html"><span class="label">Chapter 4. </span>Images and Forms</a><ol>
+<li class="section"><a href="dev-images.html#dev-images-record"><span class="label">4.1. </span>The Record of an Image</a></li>
+<li class="section"><a href="dev-images.html#dev-images-jpeg"><span class="label">4.2. </span>A JPEG: Only Its Head Is Read</a></li>
+<li class="section"><a href="dev-images.html#dev-images-png"><span class="label">4.3. </span>A PNG Without an Alpha Channel: Its Rows as They Are</a></li>
+<li class="section"><a href="dev-images.html#dev-images-alpha"><span class="label">4.4. </span>A PNG With an Alpha Channel: Decoded, Taken Apart, Coded Again</a></li>
+<li class="section"><a href="dev-images.html#dev-images-inflate"><span class="label">4.5. </span>The Decoder</a></li>
+<li class="section"><a href="dev-images.html#dev-images-write"><span class="label">4.6. </span>The Objects of an Image</a></li>
+<li class="section"><a href="dev-images.html#dev-images-pdf"><span class="label">4.7. </span>The First Page of a PDF</a><ol>
+<li class="section"><a href="dev-images.html#dev-images-objects"><span class="label">4.7.1. </span>Finding Objects and Reading Values</a></li>
+<li class="section"><a href="dev-images.html#dev-images-first-page"><span class="label">4.7.2. </span>The Way to the First Page</a></li>
+<li class="section"><a href="dev-images.html#dev-images-content"><span class="label">4.7.3. </span>The Content and the Resources</a></li>
+<li class="section"><a href="dev-images.html#dev-images-form"><span class="label">4.7.4. </span>The Form and Its Matrix</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-images.html#dev-images-probe"><span class="label">4.8. </span>Looking Without Taking</a></li>
+<li class="section"><a href="dev-images.html#dev-images-must"><span class="label">4.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-images.html#dev-images-as-is"><span class="label">4.9.1. </span>Nothing Is Decoded That Can Go In as It Is</a></li>
+<li class="section"><a href="dev-images.html#dev-images-late"><span class="label">4.9.2. </span>An Image With an Alpha Channel Is Decoded When the File Is Written, Not When It Is Taken</a></li>
+<li class="section"><a href="dev-images.html#dev-images-mask-first"><span class="label">4.9.3. </span>The Images Are Decoded Before the Objects Are Numbered</a></li>
+<li class="section"><a href="dev-images.html#dev-images-damaged"><span class="label">4.9.4. </span>A Damaged Image Does Not Stop a Document</a></li>
+<li class="section"><a href="dev-images.html#dev-images-refused"><span class="label">4.9.5. </span>A Refused Image Leaves No Record</a></li>
+<li class="section"><a href="dev-images.html#dev-images-kind-first"><span class="label">4.9.6. </span>Whoever Reads a Record Asks Its Kind First</a></li>
+<li class="section"><a href="dev-images.html#dev-images-direct"><span class="label">4.9.7. </span>A Form Is One Object, and Its Resources Are Written Out in It</a></li>
+<li class="section"><a href="dev-images.html#dev-images-bounded"><span class="label">4.9.8. </span>The Reader of PDF Objects Follows a Chain 32 Deep and No Further</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-images.html#dev-images-tests"><span class="label">4.10. </span>The Tests That Hold the Images</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.html"><span class="label">Chapter 5. </span>Tests and Tools</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-run"><span class="label">5.1. </span>One Script</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-program"><span class="label">5.2. </span>A Test Program</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tools"><span class="label">5.3. </span>The Two Tools</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-examples"><span class="label">5.4. </span>The Programs of These Books</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">5.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-bytes"><span class="label">5.5.1. </span>A Test That Builds a File Prints Its Length and the Sum of Its Bytes</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-expected"><span class="label">5.5.2. </span>A Test Says in Its Head What Its Line Means</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fonts-written"><span class="label">5.5.3. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-generated"><span class="label">5.5.4. </span>The Width Table Is Generated, Never Edited</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip"><span class="label">5.5.5. </span>What Cannot Be Asked Is Skipped by Name, Never Passed</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-new"><span class="label">5.5.6. </span>A New Capability Comes With Its Test, and With What It Refuses</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Chapter 6. </span>How a Change Is Made, and a Version Published</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-users"><span class="label">6.1. </span>What the Users of the Package Lean On</a></li>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">6.2. </span>The Way of a Change</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">6.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-versions"><span class="label">6.3.1. </span>A Version Is a Directory, and a Published One Does Not Change</a></li>
+<li class="section"><a href="dev-change.html#dev-change-number"><span class="label">6.3.2. </span>The Number of a Version Says What It Changed</a></li>
+<li class="section"><a href="dev-change.html#dev-change-said"><span class="label">6.3.3. </span>A Change Is Said Where Users Read</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">6.3.4. </span>A Commit Says What the Package Does Now</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">6.3.5. </span>The Tree Is Public and Carries Nobody Else's Files</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-publishing"><span class="label">6.4. </span>Publishing a Version</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Chapter 7. </span>How These Books Are Made</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">7.1. </span>The Set and Its Files</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">7.1.1. </span>An ID Is One in the Set, and One That Is Published Stays</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">7.2. </span>Chapters From Templates</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">7.2.1. </span>A Chapter With a Template Is Changed in Its Template</a></li>
+<li class="section"><a href="dev-books.html#dev-books-shown"><span class="label">7.2.2. </span>A Program and an Output a Book Shows Are Files of the Examples</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">7.3. </span>Examples That Are Run Again</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-examples-one"><span class="label">7.3.1. </span>The Files of All Examples Lie Side by Side</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-machine"><span class="label">7.3.2. </span>What an Example Gives Is the Same on Every Machine</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">7.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">7.5. </span>Setting the Books</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">7.5.1. </span>The Outfit Is a Copy That Is Not in the Repository</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">7.5.2. </span>Setting Writes Nothing Into the Tree</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">7.6. </span>Adding a Chapter</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">7.7. </span>A Set in Another Language</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="dev-overview.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 1. What the Package Is Made Of</span></a></nav>
+</footer>
+</body>
+</html>

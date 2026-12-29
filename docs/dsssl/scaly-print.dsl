@@ -2,8 +2,10 @@
 <!ENTITY dazy.dsl SYSTEM "../docbook/dsssl/dazy.dsl" CDATA DSSSL>
 ]>
 <!--
-    scaly-print.dsl: the books of Scaly as PDF, The Scaly Programming
-    Language (scaly-spec.xml) and Machine Learning with Scaly in English
+    scaly-print.dsl: the books of Scaly as PDF, the three books of The
+    Scaly Book (scaly-book.xml: each set to a file of its own by naming
+    it for the run, %set-book%, which tools/set.sh does) and Machine
+    Learning with Scaly in English
     and in German (scaly-ml.xml, scaly-ml.de.xml), set by the Scaly
     DSSSL engine with the dazy stylesheets for DocBook, of which docbook/
     is a copy (docbook/dazy.outfit says its version):

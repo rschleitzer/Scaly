@@ -1,0 +1,1216 @@
+<chapter xml:id="dev-memory">
+  <title>Memory by Regions</title>
+  <para><indexterm significance="preferred"><primary>regions</primary><secondary>how they are built</secondary></indexterm><indexterm><primary>memory by regions</primary><see>regions</see></indexterm>A Scaly program has no garbage collector and frees nothing by
+    hand. What it allocates lies in regions, and a region goes back as a
+    whole when the scope that owns it ends. What a program may say about
+    that, and what the compiler answers, is in the User's Guide
+    (<xref linkend="types-lifetimes"/>). This chapter is about how it is
+    built, and it has two halves that meet in one calling convention. The
+    run time's half is the allocator: pages, the buckets pages come from,
+    the regions made of them, and the frames through which a routine
+    reaches its own region and its caller's. The compiler's half decides
+    where each value lives: it reads the marks a program wrote, infers the
+    rest, checks that no reference outlives what it points into, and emits
+    the calls into the allocator.</para>
+  <para>The allocator is Scaly, in
+    <filename>packages/scaly/0.2.1/scaly/memory/</filename>; the module
+    <filename>packages/scaly/0.2.1/scaly/memory.scaly</filename> lists its
+    parts and holds its tests. The compiler's half is in
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename>
+    and
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>,
+    with four passes of their own beside them:
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/PointerCensus.scaly</filename>,
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/WriteCensus.scaly</filename>,
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/StoreEffects.scaly</filename>
+    and
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/StackVectors.scaly</filename>.</para>
+
+  <section xml:id="dev-memory-runtime">
+    <title>The Run Time: Pages, Regions, Buckets</title>
+
+    <section xml:id="dev-memory-page">
+      <title>A Page</title>
+      <para><indexterm significance="preferred"><primary>pages</primary></indexterm><indexterm><primary><classname>Page</classname> (record)</primary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/memory/Page.scaly</filename></primary></indexterm>A page is <constant>PAGE_SIZE</constant> bytes, 4096, and
+        begins with its header, the record <classname>Page</classname> of
+        <filename>packages/scaly/0.2.1/scaly/memory/Page.scaly</filename>:</para>
+      <programlisting language="scaly">define Page
+(
+    var next_object: pointer[void]
+    var current_page: pointer[Page]
+    var next_page: pointer[Page]
+    exclusive_pages: PageList
+    var region: pointer[Page]
+)</programlisting>
+      <para><property>next_object</property> is the bump pointer: the
+        address the next object gets. <property>next_page</property>
+        chains the pages of a region, <property>region</property> names
+        the first page of that chain, and on that first page
+        <property>current_page</property> names the last (it is null
+        while the first page is the only one).
+        <property>exclusive_pages</property> is a list of pages this page
+        owns besides.</para>
+      <para><indexterm><primary><function>Page.allocate</function></primary></indexterm><function>Page.allocate</function> takes a size and an alignment.
+        It aligns the bump pointer, and where the rest of the page holds
+        the request it moves the pointer and answers the address: an
+        allocation is an addition and a comparison. Where the page is
+        full there are two ways on. A request that a fresh page holds
+        behind its header (<function>Page.fits_fresh_page</function>) is
+        served from the end of the region's chain, and a fresh page is
+        appended when that end is full too. A request that no page holds
+        goes to <function>Page.allocate_oversized</function>, which takes
+        a block of its own from the system, a multiple of the page size,
+        writes a page header at its beginning and answers the address
+        behind it, padded to the alignment
+        (<function>Page.object_start</function>).</para>
+      <para><indexterm><primary>oversized blocks</primary></indexterm>An oversized block is told from a page by its header:
+        <property>next_object</property> is null, because it holds one
+        object and has no bump pointer;
+        <property>current_page</property> holds the block's length, not a
+        pointer; <property>region</property> is null. The block is
+        entered into the <property>exclusive_pages</property> of the page
+        the request was made on, and that is how it is given back.</para>
+      <para><indexterm><primary><function>Page.get</function></primary></indexterm><function>Page.get</function> answers the page an address lies
+        on by masking the address down to a multiple of the page size.
+        It is how an object finds the region it is in: the containers of
+        the standard package ask it of their own address when they grow,
+        and a construction marked <literal>^this</literal> is lowered to
+        it. It holds for an address on a page and for nothing else; the
+        two cases where it does not are rules below
+        (<xref linkend="dev-memory-must-oversized"/>,
+        <xref linkend="dev-memory-must-resident"/>).</para>
+    </section>
+
+    <section xml:id="dev-memory-region">
+      <title>A Region</title>
+      <para><indexterm><primary>regions</primary><secondary>head, chain and exclusive pages</secondary></indexterm>A region is a head page, the chain of extension pages that
+        hangs off its <property>next_page</property>, and whatever pages
+        and blocks those own exclusively. A fresh page is its own region
+        (<function>reset_page</function> points
+        <property>region</property> at the page itself);
+        <function>Page.allocate</function> repoints the field on every
+        page it appends. Because every page names the head and the head
+        names the end of the chain, an allocation that begins on any page
+        of a region reaches the page that serves it in one step, however
+        long the chain is.</para>
+      <para><indexterm><primary>exclusive pages</primary></indexterm><indexterm><primary><classname>PageList</classname></primary></indexterm>An exclusive page is a region inside a region: a page with a
+        chain of its own that its owner can give back early.
+        <function>allocate_exclusive_page</function> makes one,
+        <function>allocate_exclusive_buffer</function> makes one for a
+        buffer or takes the oversized route for a buffer no page holds,
+        and <function>deallocate_exclusive_page</function> gives one back
+        with everything it owns. A container that outgrows its buffer
+        uses this, so that the old buffer does not stay until the region
+        dies. The list is a <classname>PageList</classname> of
+        <classname>PageNode</classname>, the allocator's own list; its
+        nodes are allocated on the page that owns the list.</para>
+      <para><indexterm><primary><function>deallocate_extensions</function></primary></indexterm>A region goes back through
+        <function>deallocate_extensions</function>, called on its head:
+        every exclusive page of the head, with its own extensions, then
+        every page of the chain with the exclusive pages that page owns.
+        The head itself is given back by whoever took it. Nothing in a
+        region is freed one object at a time, and nothing runs when an
+        object dies.</para>
+      <para><indexterm><primary><function>rewind</function></primary></indexterm>One operation gives back less than a region:
+        <function>rewind</function> takes a mark — the region's last
+        page and that page's bump pointer at some earlier moment, with
+        the heads of two exclusive lists as they stood then — and gives
+        back what was allocated since. It answers false and changes
+        nothing when it cannot honour the mark, for instance when an
+        oversized block was allocated in between. What it cannot know is
+        whether anything above the mark is still referred to; that is its
+        caller's to prove.</para>
+    </section>
+
+    <section xml:id="dev-memory-buckets">
+      <title>Where Pages Come From</title>
+      <para><indexterm significance="preferred"><primary>buckets</primary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename></primary></indexterm>Pages are taken from the system in buckets of
+        <constant>BUCKET_PAGES</constant>, 64, aligned to their own size,
+        so that the bucket of a page is found by masking the page's
+        address. The first page of a bucket holds its header; the other
+        63 are handed out. There are two kinds of bucket, for two kinds
+        of page, in
+        <filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>.</para>
+      <para><indexterm significance="preferred"><primary>root pages</primary></indexterm><indexterm><primary><function>Page.allocate_root_page</function></primary></indexterm>A <emphasis>root page</emphasis> is the head of a routine's
+        own region. Root pages are a stack:
+        <function>Page.allocate_root_page</function> takes the page
+        behind the current top, in the next bucket of the chain when the
+        bucket is used up, and
+        <function>scaly_release_root_page</function> gives the top back.
+        The buckets are a chain of
+        <classname>StackBucketHeader</classname>.
+        <function>scaly_release_root_page_full</function> is what a
+        routine's end calls: it runs
+        <function>deallocate_extensions</function> where the page was
+        used at all, then releases the page.</para>
+      <para><indexterm><primary><function>Page.allocate_page</function></primary></indexterm><indexterm><primary><function>Page.release_page</function></primary></indexterm>Every other page — an extension, an exclusive page, the
+        page of a message, of a fiber's record — comes from a heap bucket
+        through <function>Page.allocate_page</function> and goes back
+        through <function>Page.release_page</function>. A
+        <classname>HeapBucketHeader</classname> has a bitmap with a bit
+        for each free page; allocating clears the lowest set bit,
+        releasing sets the page's bit again. A bucket with no free page
+        is taken out of its chain and comes back in when a page of it is
+        released. <function>Page.release_page</function> also gives back
+        an oversized block, which it knows by its header.</para>
+      <para><indexterm><primary>threads and the allocator</primary></indexterm>The allocator's state — the chain of heap buckets, the stack
+        of root pages — is a set of <literal>mutable</literal> globals in
+        <filename>packages/scaly/0.2.1/scaly/memory/Page.scaly</filename>,
+        and a <literal>mutable</literal> global is a cell for each
+        thread: a thread allocates from buckets of its own without a
+        lock. A heap page may be released by another thread than the one
+        that took it — a message, a value kept from a parallel loop — so
+        the bitmap of a bucket and its going in and out of a chain are
+        guarded by a lock in the bucket's header
+        (<function>bucket_lock</function>). A full bucket belongs to no
+        chain, and the thread that releases the first page of it adopts
+        it. When a thread ends,
+        <function>scaly_thread_release_buckets</function> frees its
+        stack buckets and its empty heap buckets and marks the others
+        <constant>BUCKET_DEAD</constant>; the release that returns the
+        last page of a dead bucket frees the bucket, on whichever thread
+        it runs.</para>
+      <para>Three small stores keep a thread from asking the system
+        again and again: an empty heap bucket goes back only when
+        <constant>IDLE_BUCKETS_KEPT</constant> others of the chain are
+        empty too; up to <constant>OVERSIZED_KEPT</constant> oversized
+        blocks are kept for the next request of a fitting size; and the
+        stack buckets of fibers that ended are kept for fibers to come,
+        up to <constant>STACK_BUCKETS_KEPT</constant>. All are freed
+        when their thread ends.</para>
+    </section>
+
+    <section xml:id="dev-memory-frames">
+      <title>Frames: A Region Only When It Is Used</title>
+      <para><indexterm significance="preferred"><primary>frames</primary></indexterm><indexterm><primary><classname>Frame</classname> (record)</primary></indexterm><indexterm><primary><function>scaly_force_frame</function></primary></indexterm>Most routines that could allocate do not, on most calls. So a
+        routine does not take its root page when it begins. It has a
+        <classname>Frame</classname>, two words on the machine stack:</para>
+      <programlisting language="scaly">define Frame
+(
+    var page: pointer[Page]           ; null until forced
+    parent: ref[Frame]?       ; the frame this function received, or null
+)</programlisting>
+      <para>What a caller hands a callee as "the caller's page" is a
+        pointer to the caller's frame, not a page.
+        <function>scaly_force_frame</function> makes the page of a frame
+        when something is about to be allocated on it, and
+        <function>scaly_release_frame</function>, called where the
+        routine ends, releases the page if one was made and does nothing
+        otherwise. A routine in whose region nothing was allocated costs
+        a load and a comparison on its way out.</para>
+      <para>Forcing a frame forces the frames it descends from first.
+        That is what keeps the root pages a stack: a callee may be the
+        one that first allocates on its caller's page, after it made its
+        own, and without the rule the caller's page would lie above the
+        callee's and have to be released after it
+        (<xref linkend="dev-memory-must-lifo"/>).</para>
+      <para><indexterm><primary><methodname>Emitter.force_frame</methodname></primary></indexterm>In the Emitter the frame is
+        <methodname>Emitter.frame_struct_type</methodname>;
+        <methodname>Emitter.force_frame</methodname> emits the test for a
+        page already made inline and the call only for a frame not
+        forced yet; <methodname>Emitter.get_or_create_local_page</methodname>
+        is asked wherever a routine allocates in its own region; and
+        <methodname>Emitter.patch_prior_returns</methodname> gives the
+        returns emitted before the frame existed their release. After a
+        module is emitted,
+        <methodname>Emitter.elide_unused_pages</methodname> goes over it:
+        a routine that never uses the frame it is handed is called with
+        null instead, and a frame of which only its initialisation and
+        its release remain is taken out; the first step is repeated until
+        nothing changes, so that a routine which only hands its frame on
+        to such a callee loses it too.</para>
+    </section>
+
+    <section xml:id="dev-memory-leaving">
+      <title>Regions That Leave Their Routine</title>
+      <para><indexterm><primary>values kept from a parallel loop</primary></indexterm>Three things take a region out of the order of calls. The
+        first two use heap pages, because a heap page may be released
+        anywhere; the third gives back root pages that no routine's end
+        releases.</para>
+      <para>A parallel <literal>for</literal> whose body keeps a value
+        it builds cannot build it on a root page of the thread a chunk
+        runs on. Each chunk of such a loop runs with a heap page for its
+        region; at its end <function>scaly_region_adopt_push</function>
+        puts that region on a list of the loop — or gives it back at
+        once if nothing was allocated on it —, and when all chunks are
+        done <function>scaly_region_adopt_drain</function> makes every
+        region of the list an exclusive page of the page of the routine
+        that ran the loop. The kept values then live as long as they
+        would have without the cores. The calls are emitted by
+        <methodname>Emitter.emit_parallel_for</methodname>; the loops
+        themselves are the subject of
+        <xref linkend="dev-scaling"/>.</para>
+      <para><indexterm><primary><classname>Region</classname> (concept)</primary></indexterm><indexterm><primary><classname>ReceivedRegion</classname></primary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/memory/Region.scaly</filename></primary></indexterm>A region sent to another process travels as its pages.
+        <function>Region.serialize</function> of
+        <filename>packages/scaly/0.2.1/scaly/memory/Region.scaly</filename>
+        writes a header (a magic number,
+        <constant>REGION_WIRE_MAGIC</constant>, the length, the number of
+        pages, the address of the root object), a table of each page's
+        old address and length, and the bytes of the pages as they are.
+        <function>Region.deserialize</function> lands every page in a
+        real page or an oversized block of its own, so that a received
+        region dies like any other, and rewrites the pointers of the
+        page headers to the new addresses. It answers a
+        <classname>ReceivedRegion</classname>, whose
+        <function>map</function> translates an address of the sender
+        and whose <function>fix</function> rewrites one pointer in
+        place; the pointers inside the objects are rewritten by a walker
+        the compiler generates for the type of the message. A pointer
+        that leads out of the region is a failure of the kind
+        <literal>InvalidRegion</literal>
+        (<xref linkend="scaling-machines-messages"/> has the user's
+        side).</para>
+      <para><indexterm><primary>root pages</primary><secondary>released after a caught failure</secondary></indexterm>A failure that is caught leaves by a jump, and the routines
+        it jumps over never run their release. A frame cannot be reached
+        from the place that catches, but the root pages are a stack with
+        one top: the place that catches records the top
+        (<function>scaly_panic_mark</function>) before it runs what it
+        guards, and <function>scaly_panic_unwind_to</function> releases
+        root pages in full, one after the other, until that top is the
+        top again. How a failure is raised and caught is in
+        <xref linkend="dev-runtime"/>.</para>
+    </section>
+
+    <section xml:id="dev-memory-counts">
+      <title>Counting and Tracing</title>
+      <para><indexterm><primary><function>Page.enable_statistics</function></primary></indexterm><indexterm><primary><envar>SCALY_TRACE_HEAP</envar></primary></indexterm>The allocator counts only when asked.
+        <function>Page.enable_statistics</function>, called while the
+        process has one thread, allocates a record of counters that are
+        added to atomically from then on:
+        <function>Page.bytes_held</function> (the bytes of the pages and
+        blocks held), <function>Page.allocation_count</function>,
+        <function>Page.live_bytes</function> and
+        <function>Page.heap_bucket_count</function>. Until then each of
+        them answers 0 and an allocation pays one load and a
+        branch.</para>
+      <para>The pages that are not a region's — taken with
+        <function>Page.allocate_page</function> and given back by hand,
+        as the fibers do for their records — can be watched with
+        <envar>SCALY_TRACE_HEAP</envar>: the routines
+        <function>allocate_page_traced</function> and
+        <function>release_page_traced</function> take a label, the same
+        at both ends of a pair, and count under it while the variable is
+        set.
+        <filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>
+        also has counters for root pages by routine, read under
+        <envar>SCALY_TRACE_ROOT</envar>, but nothing the Emitter emits
+        calls them.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-memory-compiler">
+    <title>The Compiler: Where a Value Lives</title>
+
+    <section xml:id="dev-memory-marks">
+      <title>The Marks, from the Grammar to the Plan</title>
+      <para><indexterm significance="preferred"><primary>lifetime marks</primary></indexterm><indexterm><primary><classname>Lifetime</classname></primary></indexterm>The language has three marks
+        (<xref linkend="types-lifetime-explicit"/>), and the grammar
+        <filename>scaly.sgm</filename> has them as the three forms of the
+        syntax <literal>Lifetime</literal>: <literal>Call</literal> for
+        <literal>#</literal>, <literal>Reference</literal> for
+        <literal>^</literal> with a name, <literal>Thrown</literal> for
+        <literal>!</literal>. <methodname>Modeler.handle_lifetime</methodname>
+        turns the syntax into the model's union, which has two more
+        cases:</para>
+      <programlisting language="scaly">define Lifetime union (
+    Unspecified: Unspecified
+    Call: Call
+    Local: Local
+    Reference: Reference
+    Thrown: Thrown
+)</programlisting>
+      <para><literal>Unspecified</literal> is what a program that says
+        nothing has said. <literal>Local</literal> cannot be written; it
+        is the Planner's own stamp for "in the region of the routine
+        that is being planned". In the model a mark sits on a
+        <classname>Type</classname> (<property>lifetime</property>), for
+        the construction of a generic type on the
+        <classname>Matrix</classname> behind it
+        (<property>life</property>), and for a routine declared with
+        one on the <classname>Function</classname>. In the plan every node that can
+        allocate carries a <property>life</property>:
+        <classname>PlannedType</classname>,
+        <classname>PlannedCall</classname> (for a construction through an
+        initializer), <classname>PlannedTuple</classname> (which has
+        <property>is_region_alloc</property> and, for a named page,
+        <property>region_arg</property> beside it),
+        <classname>PlannedMatrix</classname> and
+        <classname>PlannedClosure</classname>.</para>
+      <para><indexterm><primary><methodname>Emitter.region_alloc_life</methodname></primary></indexterm>The Emitter reads the stamp in
+        <methodname>Emitter.region_alloc_life</methodname> and its kin.
+        <literal>Local</literal> forces the routine's own frame.
+        <literal>Call</literal> takes the slot named
+        <literal>_rp</literal>, which holds the frame the routine was
+        handed, and forces that. <literal>Reference</literal> looks its
+        name up among the routine's variables and, failing that, among
+        the fields of the receiver
+        (<methodname>Emitter.resolve_reference_page</methodname>); the
+        name <literal>this</literal> is not a page but an object, and is
+        wrapped in a call of <function>Page.get</function>. Every other
+        name is taken for a page as it stands: the value of the variable
+        is what <function>Page.allocate</function> is called on, and
+        nothing asks whether its type is a page's. Then
+        <function>Page.allocate</function> is called on the page with
+        the size and alignment of the type. A value with no region to go
+        to is an <literal>alloca</literal> on the machine stack.</para>
+    </section>
+
+    <section xml:id="dev-memory-caller-page">
+      <title>Which Routine Is Handed Its Caller's Frame</title>
+      <para><indexterm significance="preferred"><primary>caller's page</primary></indexterm><indexterm><primary><methodname>Planner.function_needs_caller_page</methodname></primary></indexterm>A routine that takes its caller's page has one parameter more
+        than its declaration shows, and the parameter is part of its
+        mangled name: a function <literal>plain(n: int)</literal> is the
+        symbol <literal>_Z5plaini</literal>, and the same function with
+        the page <literal>_Z6markedPN4scaly6memory4PageEi</literal>. A
+        declaration can say so itself, with the mark
+        <literal>#</literal> behind the routine's name
+        (<literal>function marked#(n: int)</literal>): the grammar has
+        an optional <literal>Lifetime</literal> in a
+        <literal>Routine</literal> and in an <literal>Init</literal>,
+        and the Modeler then sets the routine's
+        <property>page_parameter</property> to the slot
+        <literal>_rp</literal>. No routine of the packages in this
+        repository says it; some fixtures of the suites do. For every
+        routine that does not,
+        <methodname>Planner.function_needs_caller_page</methodname>
+        decides, and every place that plans a call or a definition asks
+        it, so that both agree. Eight rules are asked in order, and the
+        first that holds grants the page:</para>
+      <orderedlist>
+        <listitem><para><function>needs_implicit_return_page</function>:
+          the return type. A record or a union handed back needs storage
+          of the caller's for what it holds; a primitive type, a type
+          parameter and a tuple of plain values do not. A nullable
+          reference says nothing about its referent, and a
+          <literal>Slice</literal> is a view of something else, so
+          there the body is asked:
+          <function>body_may_allocate</function> (a nullable reference
+          to a type parameter needs no page without asking: such a
+          routine cannot construct its referent).</para></listitem>
+        <listitem><para><function>proc_needs_caller_page_for_storage</function>:
+          the routine calls <literal>add</literal> or
+          <literal>put</literal> on a parameter, other than
+          <literal>this</literal>, that is a reference or a pointer. A
+          routine that returns nothing is granted the page by that shape
+          alone where the call is one of the top statements of its
+          body; anywhere deeper, and in a routine that returns
+          something, the stored value must be built at the
+          store.</para></listitem>
+        <listitem><para><function>body_references_rp</function>: the
+          body builds something with the lifetime
+          <literal>^rp</literal>.</para></listitem>
+        <listitem><para><function>body_has_call_lifetime</function>: the
+          body has a construction marked
+          <literal>#</literal>.</para></listitem>
+        <listitem><para><function>body_returns_value_ctor_as_pointer</function>:
+          the routine returns a pointer or a reference and its last
+          expression constructs the referent by value, without a mark. The
+          construction is then planned as if it were marked
+          <literal>#</literal>.</para></listitem>
+        <listitem><para>The routine's name is in
+          <property>transitive_page_names</property>: it needs the page
+          only because it must hand it on.
+          <methodname>Planner.build_transitive_page_set</methodname>
+          begins the set with the routines that return nothing and
+          build with <literal>^rp</literal>, and adds every routine that
+          rules 1 to 3 do not grant and whose body names a routine of
+          the set, until nothing is added. The set is kept by name, and
+          a body that merely mentions such a name
+          counts.</para></listitem>
+        <listitem><para><methodname>Planner.return_page_has</methodname>:
+          the routine returns a pointer or a reference and hands out the
+          result of a call that needs the page. This set is kept by the
+          routine itself, not by its name, so that another routine of
+          the same name that returns a borrowed reference does not
+          inherit the page.</para></listitem>
+        <listitem><para>The routine is in
+          <property>store_page_names</property>
+          (<methodname>Planner.build_store_page_set</methodname>): it
+          puts a value it builds into the state of its receiver or of a
+          parameter, or hands that state to a routine that
+          does. Where a routine without a caller's page hands such
+          state to a callee that keeps what it builds, and the rule
+          could not follow the call, the call is refused
+          (<methodname>Planner.report_lost_store_page</methodname>).</para></listitem>
+      </orderedlist>
+      <para>A routine of another package is not asked the rules; its
+        interface carries the answer its own compilation reached
+        (<xref linkend="dev-memory-must-interface"/>).</para>
+      <para><indexterm><primary><envar>SCALYC_PAGE_PROBE</envar></primary></indexterm>Which rule granted a page is not visible in a count of pages
+        nor in a list of symbols. With
+        <envar>SCALYC_PAGE_PROBE</envar> set the compiler writes a line
+        for every grant, with the rule's number. For this program
+        —</para>
+      <programlisting language="scaly">define Pair (first: int, second: int)
+
+define Names
+(
+    var all: Array[String]
+)
+{
+    procedure note(mutable this, n: int)
+        all.add(String("n`n`"))
+}
+
+function twice(n: int) returns int
+    n * 2
+
+function greeting(name: String) returns String
+    String("hello `name`")
+
+function boxed(n: int) returns pointer[Pair]
+    Pair#(n, n)
+
+function relay(n: int) returns pointer[Pair]
+    boxed(n)
+
+var names Names(Array[String]())
+names.note(1)
+let p relay(twice(2))
+let g greeting(String("x"))
+print "`g` `(*p).first` `names.all.length as int`"</programlisting>
+      <para>— the lines that name its five routines are these (each is
+        written several times, once for every time the question was
+        asked; routines of the standard package are named too):</para>
+      <programlisting language="sh">SCALYC_PAGE_PROBE=1 scalyc --plan probe.scaly 2>&amp;1 | sort -u |
+    grep -E ' (twice|greeting|boxed|relay|note)$'</programlisting>
+      <screen>page R1 greeting
+page R4 boxed
+page R7 relay
+page R8 note</screen>
+      <para><function>twice</function> is not there: it returns a number
+        and builds nothing.</para>
+    </section>
+
+    <section xml:id="dev-memory-placement">
+      <title>What Is Built Where</title>
+      <para><indexterm><primary>regions</primary><secondary>inferred by the Planner</secondary></indexterm>With the page decided, the Planner stamps the constructions.
+        A plain value needs no region. A construction that allocates
+        and carries no mark is the routine's own,
+        <literal>Local</literal>, unless its use moves it: the last
+        expression of a routine that owns a caller's page is restamped
+        to that page
+        (<methodname>Planner.promote_tail_operand</methodname>), and a
+        value built for state that outlives the routine is moved to the
+        caller's page that rules 2 and 8 above grant, or, where it is
+        stored into a field of the receiver, to the receiver's page (it
+        is restamped <literal>^this</literal> where the assignment is
+        planned).</para>
+      <para><indexterm><primary>resident types</primary></indexterm>Some types must lie on a page whatever their use: a type
+        whose own routines ask <function>Page.get</function> of their
+        receiver, as the containers of the standard package do in order
+        to grow, would ask it of the machine stack if a value of it were
+        an <literal>alloca</literal>.
+        <methodname>Planner.structure_is_resident</methodname> finds
+        them — also a record that holds such a type by value in a field
+        — and the fact travels into the plan as
+        <property>resident</property> of
+        <classname>PlannedStructure</classname>.</para>
+      <para><indexterm><primary>stack vectors</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/StackVectors.scaly</filename></primary></indexterm>One case goes the other way.
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/StackVectors.scaly</filename>
+        looks, for each routine, for a local
+        <literal>Vector[T](n)</literal> that is the whole initializer of
+        a binding outside every loop, in a routine that does not call
+        itself in tail position, whose name is bound once and is used
+        only as the receiver of <literal>put</literal> and
+        <literal>[]</literal> and for its <literal>length</literal>.
+        Nothing can then hand out the vector's address, and
+        <methodname>Emitter.emit_stack_vector</methodname> builds the
+        record on the machine stack and its buffer in a slot of
+        <constant>SV_MAX_BYTES</constant>, 256 bytes, there too when the
+        elements fit; else the buffer goes to the frame's page as
+        before. The region and the machine stack frame of a routine die
+        together, which is why this is sound; the use list is that
+        narrow because the lowering replaces the one place where a
+        vector asks for the page of its own address.</para>
+      <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/StoreEffects.scaly</filename></primary></indexterm><filename>packages/scalyc/0.2.1/scalyc/compiler/StoreEffects.scaly</filename>
+        is not about where a value lives but about what may change it.
+        A record all of whose fields are <literal>let</literal>, down
+        through the records it holds by value, changes after its
+        construction only when a value of its type is stored over it
+        whole. The pass computes, for every routine with everything it
+        calls, which such types it may overwrite — a mask, folded over
+        the calls to a fixed point, with one bit for "cannot be
+        followed" — and
+        <methodname>Emitter.mark_noalias_params</methodname> marks a
+        parameter of a type the routine never overwrites
+        <literal>noalias</literal>. What that buys is the header of a
+        container: its length and its buffer need not be loaded again
+        after every store of an element.
+        <envar>SCALYC_SE_PROBE</envar> names the first reason a body was
+        given up on.</para>
+    </section>
+
+    <section xml:id="dev-memory-residence">
+      <title>Where the Result of a Call Lives</title>
+      <para><indexterm significance="preferred"><primary>return residence</primary></indexterm><indexterm><primary><methodname>Planner.build_return_residence_set</methodname></primary></indexterm>A call that hands its callee a page gets a result that may lie
+        on that page. Stamping every such result
+        <literal>Local</literal> is safe and far too coarse: a result
+        built on a page the caller named, or handed back from an
+        argument, is not local, and a check that takes it for local
+        refuses sound programs.
+        <methodname>Planner.build_return_residence_set</methodname>
+        therefore classifies every routine before bodies are planned,
+        from the model, by what stands in its return positions
+        (<methodname>Planner.rr_classify_function</methodname>). A
+        routine whose class depends on a callee's is asked again in the
+        next round, for at most eight rounds:</para>
+      <informaltable>
+        <tgroup cols="2">
+          <colspec colwidth="1*"/>
+          <colspec colwidth="7*"/>
+          <thead>
+            <row><entry>class</entry><entry>the result lies</entry></row>
+          </thead>
+          <tbody>
+            <row><entry>1</entry><entry>on the caller's page: stamped
+              <literal>Local</literal> at the call</entry></row>
+            <row><entry>2</entry><entry>on a page the routine was given
+              as a parameter: never local</entry></row>
+            <row><entry>3</entry><entry>where one of its arguments lies:
+              as local as that argument</entry></row>
+            <row><entry>4</entry><entry>nowhere local — null, a global,
+              a number</entry></row>
+            <row><entry>5</entry><entry>where one of a set of its
+              arguments lies</entry></row>
+            <row><entry>0</entry><entry>unknown: stamped
+              <literal>Local</literal></entry></row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>With classes 2, 3 and 5 goes the position of the parameter,
+        or the set
+        (<methodname>Planner.return_residence_arg</methodname>). The
+        verdict is applied where a call's result is stamped
+        (<methodname>Planner.rr_result_not_local</methodname>); which
+        page the call itself uses is not touched by it. A routine of
+        another package carries its class as an attribute of its
+        interface (<methodname>Planner.linked_return_class</methodname>).
+        <envar>SCALYC_RR_PROBE</envar> writes a line
+        <literal>rr</literal> with name, class and argument for every
+        routine — for the program above
+        <literal>rr twice 4 0</literal> and
+        <literal>rr relay 1 0</literal> — and
+        <envar>SCALYC_RR_OFF</envar> puts the flat stamp back, for
+        telling a fault of this pass from another.</para>
+    </section>
+
+    <section xml:id="dev-memory-escape">
+      <title>The Escape Check</title>
+      <para><indexterm significance="preferred"><primary>escape checking</primary><secondary>in the Planner</secondary></indexterm><indexterm><primary><methodname>Planner.region_of_operand</methodname></primary></indexterm>The check that the User's Guide describes
+        (<xref linkend="types-escape"/>) asks one question in several
+        places: does this operand refer into the region of the routine
+        being planned, and does it go somewhere that outlives the
+        routine? The first half is
+        <methodname>Planner.region_of_operand</methodname>, which
+        answers a rank: local, caller or static
+        (<function>region_rank_local</function>,
+        <function>region_rank_caller</function>,
+        <function>region_rank_static</function>). Whatever goes
+        somewhere must have at least the rank
+        <methodname>Planner.required_region_for_escape</methodname>
+        asks, which is caller's for every destination.</para>
+      <para>The destinations are these, each with the words of its
+        message:</para>
+      <variablelist>
+        <varlistentry>
+          <term>a return (<literal>escapes via return</literal>)</term>
+          <listitem><para>checked where a <literal>return</literal> is
+            planned (<methodname>Planner.plan_return</methodname>) and,
+            for the last expression of a body, by
+            <methodname>Planner.check_tail_ref_escape</methodname>,
+            which also looks into a returned construction whose
+            components hold such a reference. A returned construction
+            that can be moved to the caller's page is moved and not
+            refused.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>a store (<literal>escapes via store</literal>)</term>
+          <listitem><para>into a field of a parameter, a global, or
+            through a pointer; checked where the assignment is planned
+            (<methodname>Planner.plan_action</methodname>).</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>a throw (<literal>escapes via throw</literal>)</term>
+          <listitem><para>checked where the throw is planned
+            (<methodname>Planner.plan_throw</methodname>).</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>a call (<literal>escapes via call</literal>,
+            <literal>escapes via indirect call</literal>)</term>
+          <listitem><para>the callee stores the argument, or hands it to
+            one that does. This cannot be seen where the call is
+            planned, and is checked after all bodies are, by
+            <methodname>Planner.check_interprocedural_escapes</methodname>.</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <para><indexterm><primary><classname>EscapeRecord</classname></primary></indexterm>That pass walks the planned routines several times. The first
+        walk makes the summary: an
+        <classname>EscapeRecord</classname> says that a routine stores
+        its parameter of a certain position — the whole of it, or a
+        field of it, followed two fields deep — into a field of another
+        of its parameters or into memory outside every frame. Then the
+        summary is closed over the calls: a routine that only hands a
+        parameter on to a storing routine gets a record of its own, and
+        the walk is repeated until no record is added. The last walk
+        checks every call against the records of its callee
+        (<methodname>Planner.escape_check_call_record</methodname>). A
+        call through a function value has no callee to ask and is
+        judged argument by argument, as if it stored each
+        (<methodname>Planner.escape_check_indirect_call</methodname>).</para>
+      <para><indexterm><primary>escape checking</primary><secondary>the deep gate</secondary></indexterm>A second, sharper judgement rides on the same walk:
+        <methodname>Planner.escape_check_deep</methodname>, with the
+        message that the callee <literal>keeps this argument beyond its
+        frame</literal>. It reads facts gathered from the model together
+        with the return residence — which positions of a routine persist
+        what they are given, down into what a value holds.
+        <envar>SCALYC_DEEP_GATE_OFF</envar> turns it off and
+        leaves the summary's judgement.</para>
+      <para><indexterm><primary>use after send</primary></indexterm>A pass of another kind follows it,
+        <methodname>Planner.check_channel_moves</methodname>: a message
+        handed to <literal>Channel.send</literal> belongs to the
+        receiver from then on, and reading the binding afterwards, or
+        another name bound to the same message, is refused with
+        <literal>use after send</literal>.</para>
+      <para>Every refusal is a diagnostic of the Planner like any other:
+        the compiler says file, line and column and ends with status 4.
+        For one fixture of the suite:</para>
+      <programlisting language="sh">scalyc -c --no-prelude -o e1.o tests/escape/neg_return_local_ptr_nosig.scaly</programlisting>
+      <screen>tests/escape/neg_return_local_ptr_nosig.scaly:14:5: error: reference into a local page escapes via return - allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</screen>
+    </section>
+
+    <section xml:id="dev-memory-reports">
+      <title>The Reports</title>
+      <para><indexterm significance="preferred"><primary>reports about memory</primary></indexterm>Three options make <command>scalyc</command> write what it
+        knows about memory in a program instead of leaving it in the
+        plan. Each writes a head line of counts and then one line for
+        each site, with file, line and column. All three are written
+        before the diagnostics are, so that a program the compiler
+        refuses can still be measured. They are instruments for whoever
+        changes the compiler or converts code, not checks; each has a
+        suite that pins it.</para>
+      <variablelist>
+        <varlistentry>
+          <term><indexterm><primary><option>--host-report</option></primary></indexterm><option>--host-report</option></term>
+          <listitem><para>the constructions on a named page
+            (<literal>^name</literal>) whose value never leaves the
+            routine that builds it
+            (<methodname>Planner.host_census</methodname>). Such a value
+            could lie in the routine's own region and die with it; on
+            the named page it stays until that region dies. The verdict
+            is the escape check's own, asked as if the value were local:
+            <literal>local</literal> is a claim,
+            <literal>escapes</literal> may be caution.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><indexterm><primary><option>--pointer-report</option></primary></indexterm><option>--pointer-report</option></term>
+          <listitem><para>every use of a raw
+            <literal>pointer[T]</literal>, by class
+            (<filename>packages/scalyc/0.2.1/scalyc/compiler/PointerCensus.scaly</filename>;
+            the head of that file is the list of classes): in a
+            declaration, dereferenced, in arithmetic — with where the
+            walked pointer came from and which length is in reach —,
+            cast, tested against null, stored through, handed on. Four
+            classes whose names begin with <literal>h-</literal> are
+            hazards, such as a pointer that reaches a parameter declared
+            as a reference. The declarations are read from the model,
+            the bodies from the plan, so the body of a generic type is
+            listed once and not once for every instance.
+            <filename>tools/pointer-report.sh</filename> runs it over
+            the root of every package and joins the reports, each site
+            once.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><indexterm><primary><option>--write-report</option></primary></indexterm><option>--write-report</option></term>
+          <listitem><para>which routines write memory their parameters
+            reach, and how
+            (<filename>packages/scalyc/0.2.1/scalyc/compiler/WriteCensus.scaly</filename>):
+            a store into a field, through a pointer, into a global,
+            through a callee that writes, into a C routine, and a
+            construction on a named page that reaches a parameter —
+            allocating writes the page's header. The caller's page is
+            the place for the result and never a write. Each body gets a
+            mask over its parameters, computed to a fixed point over the
+            calls. With <envar>SCALYC_WRITE_FROZEN</envar> naming types
+            and <envar>SCALYC_WRITE_ENTRY</envar> naming routines, the
+            report lists the writes into data of those types that can be
+            reached from those routines.</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <para><indexterm><primary><option>--purity-check</option></primary></indexterm>The write census is also a gate. In its checking mode it
+        reports every <literal>function</literal> that writes what its
+        parameters reach, and every <literal>procedure</literal> that
+        writes a parameter it did not declare
+        <literal>mutable</literal>, and a <literal>function</literal>
+        that reads a global which can change;
+        <option>--purity-check</option>
+        prints that as a report, and every ordinary compilation runs it
+        after the Planner's own diagnostics and refuses a program with a
+        violation.</para>
+      <para>What a host report looks like, for a routine that builds two
+        records on its receiver's page and keeps one:</para>
+      <programlisting language="scaly">define Item (value: int)
+
+define Shelf
+(
+    var first: ref[Item]?
+    var count: int
+)
+{
+    procedure fill(mutable this, n: int)
+    {
+        let kept Item^this(n)
+        let scratch Item^this(n + 1)
+        first := kept
+        count := count + scratch.value
+    }
+}
+
+var shelf Shelf(null, 0)
+shelf.fill(3)
+print "`shelf.count`"</programlisting>
+      <programlisting language="sh">scalyc --plan --host-report host.scaly</programlisting>
+      <screen>host-report: 2 candidates, 1 local
+host-report: host.scaly:11:27: escapes ^this Item as kept in fill
+host-report: host.scaly:12:30: local ^this Item as scratch in fill
+Planning completed successfully</screen>
+    </section>
+
+    <section xml:id="dev-memory-poison">
+      <title><envar>SCALY_POISON</envar>: The Witness of a Use After Release</title>
+      <para><indexterm significance="preferred"><primary><envar>SCALY_POISON</envar></primary></indexterm><indexterm><primary>use after release</primary><see><envar>SCALY_POISON</envar></see></indexterm>A reference into a page that went back reads whatever the
+        page holds — as a rule the value that was there, until the page
+        is handed out again and written. A program with such a fault
+        runs correctly a thousand times. So the run time has a mode in
+        which every page that goes back is overwritten with the byte
+        <literal>0xDD</literal> first: a root page in
+        <function>scaly_release_root_page</function>, a heap page and an
+        oversized block in <function>Page.release_page</function>, the
+        stretch given back in <function>rewind</function>. A read
+        through a stale reference then gets a value that is plainly
+        wrong, and a pointer read from there leads nowhere, at the first
+        use and every time.</para>
+      <para>The mode is the cell <property>page_poison</property>. The
+        first bucket a process makes reads the environment
+        (<function>poison_from_env</function>): any value of
+        <envar>SCALY_POISON</envar> turns the mode on, in every Scaly
+        program, with no word in the program.
+        <function>Page.enable_poison</function> does the same from
+        inside. Under poison two of the allocator's stores
+        (<xref linkend="dev-memory-buckets"/>) keep nothing: a released
+        oversized block and the stack bucket of a fiber that ended go
+        back to the system at once. An empty heap bucket is kept as
+        ever; its pages were overwritten when they were
+        released.</para>
+      <para>The fixture <filename>tests/regress/poison_from_env.scaly</filename>
+        is the whole of it in a few lines: it takes a page, writes 7 into
+        it, releases it and reads the byte again.</para>
+      <programlisting language="scaly">let keep Page.allocate_page()
+let p Page.allocate_page()
+let raw p as pointer[u8]
+*(raw + 100) := 7
+Page.release_page(p)
+if *(raw + 100) = 0xDD
+    print "PASS"
+else
+    print "FAIL"</programlisting>
+      <programlisting language="sh">scaly run poison.scaly
+SCALY_POISON=1 scaly run poison.scaly</programlisting>
+      <screen>FAIL
+PASS</screen>
+      <para>Without the variable the released byte is still 7, and the
+        program that reads it is wrong and looks right.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-memory-must">
+    <title>What Must Hold</title>
+
+    <section xml:id="dev-memory-must-allocator-free">
+      <title>A Routine on the Allocator's Path Allocates Nothing</title>
+      <para><indexterm><primary>allocator</primary><secondary>routines that must not allocate</secondary></indexterm><function>Page.allocate_root_page</function>,
+        <function>scaly_force_frame</function>,
+        <function>scaly_release_root_page_full</function>,
+        <function>reset_page</function> and
+        <function>scaly_thread_release_buckets</function> contain no
+        construction that needs a region and no
+        <literal>for</literal> over a collection, and call nothing that
+        takes a caller's page. The compiler gives a routine that does
+        any of these a frame, and forcing that frame calls
+        <function>Page.allocate_root_page</function>: the allocator
+        would allocate from itself while it allocates, without end. This
+        is why a list is emptied there by setting its head to null and
+        not by constructing an empty list. No suite asks this alone; a
+        routine that breaks it does not return, in the first program
+        that is run.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-lifo">
+      <title>Root Pages Go Back in the Order Opposite to Their Coming</title>
+      <para><indexterm><primary>root pages</primary><secondary>strict order of release</secondary></indexterm><function>scaly_release_root_page</function> compares the page
+        it is given with the top of the stack and ends the program with
+        <literal>LIFO violation</literal> where they differ: a path out
+        of a routine that skips its release is a fault to be found, not
+        to be survived. Two things keep the order. A frame is forced
+        only after the frames it descends from
+        (<function>scaly_force_frame</function>). And a frame is passed
+        only as the caller's page of a call — never stored, returned or
+        captured — so that no routine can force a frame it was not
+        handed. <methodname>Emitter.elide_unused_pages</methodname>
+        relies on the second: it may pass null to a callee that does not
+        use its frame only because using includes handing on. A removed
+        pair of making and releasing keeps the order; anything that
+        gives a page back out of turn does not. The fixture
+        <filename>tests/regress/frame_chain_lifo.scaly</filename> forces
+        a caller's region after the callee's own and the other way
+        round, each through two levels of frames that were not
+        forced.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-mangled">
+      <title>A Routine the Emitter Names by Its Symbol Keeps Its Parameters</title>
+      <para><indexterm><primary>mangled names written out in the Emitter</primary></indexterm>The Emitter does not plan a call of the allocator; it looks
+        the routine up by the name the linker sees, written as a string:
+        <literal>_ZN4Page18allocate_root_pageEv</literal>,
+        <literal>_ZN4Page13allocate_pageEv</literal>,
+        <literal>_ZN4Page8allocateEmm</literal>,
+        <literal>_Z3getPv</literal>,
+        <literal>_Z17scaly_force_frameP5Frame</literal>,
+        <literal>_Z19scaly_release_frameP5Frame</literal>,
+        <literal>_Z23scaly_release_root_pageP4Page</literal>,
+        <literal>_Z28scaly_release_root_page_fullP4Page</literal>,
+        <literal>_Z23scaly_region_adopt_pushP3u64R4Page</literal> and
+        <literal>_Z24scaly_region_adopt_drainR4PageP3u64</literal>, and
+        for the unwinding after a caught failure
+        <literal>_Z16scaly_panic_markv</literal> and
+        <literal>_Z21scaly_panic_unwind_toP4Page</literal>. The
+        name encodes the types of the parameters, a pointer as
+        <literal>P</literal> and a reference as <literal>R</literal>.
+        Changing a parameter of one of these routines — from a pointer
+        to a reference is enough — compiles, and fails when a program is
+        linked, with an undefined symbol and no line. The return type is
+        not in the name and may change. Before one of these routines is
+        given another signature its symbol is looked for in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>
+        and changed there in the same commit; every suite that links a
+        program holds it.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-layout">
+      <title>The Layout of the Allocator's Records Is Written Twice</title>
+      <para><indexterm><primary>allocator</primary><secondary>layout of its records</secondary></indexterm>The records of the allocator are opaque outside their
+        package: a program that reads a field of a
+        <classname>Page</classname> finds no registered layout. For
+        that case <methodname>Emitter.synthesize_literal_struct</methodname>
+        spells the layouts out by hand — of
+        <classname>Page</classname>, <classname>PageList</classname>,
+        <classname>PageNode</classname> and
+        <classname>HeapBucketHeader</classname> — and
+        <function>Region.deserialize</function> rewrites the pointers of
+        a received header field by field. A field added, removed or
+        moved in one of these records is changed in the Emitter in the
+        same commit; else a read from outside the package takes another
+        field's bytes, without a message. The field
+        <property>region</property> is the last of its record for
+        this reason. Because the compiler is built from its own seed, a
+        change of these layouts is one that needs a new seed
+        (<xref linkend="dev-seed"/>).
+        <filename>tests/regress/page_field_user.scaly</filename> reads
+        the fields of a page and of a node of its list from a program
+        and holds their values.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-oversized">
+      <title>Nothing Is Allocated on a Page Found Inside an Oversized Block</title>
+      <para><indexterm><primary>oversized blocks</primary></indexterm><function>Page.get</function> of an address inside an oversized
+        block answers the header of that block if the address lies in
+        its first page, and bytes of the object itself if not. Neither
+        is a page that can serve an allocation. A routine that allocates
+        beside an object whose place it does not know is handed the page
+        explicitly instead of deriving it. For the first case
+        <function>Page.allocate</function> checks: a page whose
+        <property>next_object</property> is null is refused with
+        <literal>Page.allocate: this page is OVERSIZED</literal> and
+        status 19; without the check the request is answered with
+        address 0 and the bump pointer is written over the header
+        (<filename>tests/regress/trap_oversized_page.scaly</filename>).
+        The compiler closes the commonest way in: a record whose
+        routines derive a page from the record's own address and which
+        is larger than a page holds behind its header is refused when it
+        is compiled, by
+        <methodname>Emitter.check_receiver_fits_page</methodname>
+        (<filename>tests/regress/xfail_record_exceeds_page.scaly</filename>).</para>
+    </section>
+
+    <section xml:id="dev-memory-must-fits">
+      <title>Whether a Request Fits a Page Is Asked with Its Alignment</title>
+      <para>The first object of a fresh page starts behind the header
+        <emphasis>padded to the object's alignment</emphasis>, and the
+        header's size is not a multiple of every alignment — it is 40
+        bytes with pointers of 64 bits, and a type of vectors asks for
+        16. <function>Page.fits_fresh_page</function> and
+        <function>Page.object_start</function> are the one place that
+        knows it, and the oversized route uses the same start. Asked as
+        "size plus header at most a page", a request a few bytes short
+        of a page is served from a fresh page and runs past its end; and
+        an object placed right behind the header of an oversized block
+        is misaligned, which faults where the processor insists on the
+        alignment. The fixtures are
+        <filename>tests/regress/page_fresh_align.scaly</filename> and
+        <filename>tests/regress/page_oversized_align.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-received">
+      <title>A Received Region That Fails While It Is Built Goes Back Through Its Table</title>
+      <para><indexterm><primary><classname>ReceivedRegion</classname></primary></indexterm>While <function>Region.deserialize</function> rewrites the
+        headers of the pages it copied, the links of the pages not yet
+        reached still hold addresses of the sender. A failure raised
+        there — a pointer that leads out of the region — may be caught,
+        and nobody but this routine knows the pages yet; walking their
+        links to free them would follow the sender's addresses. So
+        inside the routine a pointer is rewritten with
+        <function>fix_owned</function>, which calls
+        <function>release_pages</function> before it raises: every
+        page goes back through the table of new addresses, and
+        <function>Page.release_page</function> tells a page from an
+        oversized block by the copied header. These are heap pages,
+        which the unwinding of root pages never touches; left out, each
+        refused message leaks its pages. After the routine has returned
+        the region is its caller's, <function>fix</function> only
+        raises, and the caller's handler calls
+        <function>release</function>.
+        <filename>tests/regress/trap_region_invalid.scaly</filename>
+        holds the failure and its status, 18, and
+        <filename>tests/regress/try_arm_catches_region.scaly</filename>
+        that it is caught two hundred times in a row; that the pages
+        come back cannot be asked from inside a program, and the fixture
+        says so.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-poison-routes">
+      <title>Every Way a Page Goes Back Overwrites It Under Poison</title>
+      <para><indexterm><primary><envar>SCALY_POISON</envar></primary><secondary>every way a page goes back</secondary></indexterm>The witness is only as good as its coverage. A way of giving
+        memory back that does not ask
+        <property>page_poison</property> is a place where a use after
+        release survives a run under poison and is taken for proven
+        absent. Root pages do not pass through
+        <function>Page.release_page</function> and need their own
+        overwriting; a rewound stretch is not released at all and needs
+        it too; and a store that keeps released memory for reuse without
+        overwriting it — the oversized blocks, the stack buckets of
+        fibers — keeps nothing while the mode is on. A new way back asks
+        the cell too.
+        <filename>tests/regress/poison_from_env.scaly</filename> holds
+        that the variable alone turns the mode on;
+        <filename>tests/regress/return_frame_var.scaly</filename> is a
+        fixture whose fault — a record read after its frame's release —
+        shows only because root pages are overwritten.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-poison-proof">
+      <title>A Fault of Lifetime Is Proved, and Its Mending, Under Poison</title>
+      <para>A crash is a witness by chance, and a clean run without
+        <envar>SCALY_POISON</envar> proves nothing about a use after
+        release. A fixture for such a fault says
+        <literal>; run-env: SCALY_POISON=1</literal> in its head — the
+        runner <filename>tests/regress/run.py</filename> sets what that
+        line names for the run of the program — and it is run with the
+        compiler before the mending, where it must fail, before it is
+        believed. The bar (<filename>tools/bar.sh</filename>) runs the
+        suites of the programs ported to Scaly under the variable for
+        the same reason: a change to the rules of
+        <xref linkend="dev-memory-caller-page"/> that takes a page from
+        a routine that needs it shows there or nowhere.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-gaps">
+      <title>What the Page Rules Cannot Read Keeps the Page</title>
+      <para><indexterm><primary>caller's page</primary><secondary>a gap in the rules answers yes</secondary></indexterm><function>body_may_allocate</function> and its walkers answer
+        "allocates" for every form of expression they do not explicitly
+        clear, so that a form added to the language keeps the page until
+        somebody proves it needs none. The other direction is not a
+        matter of taste. A routine that wrongly lacks its caller's page
+        builds its result in its own region, which is released when it
+        returns; the escape check refuses many such programs with a
+        line, but not all, and the rest are memory faults at run time.
+        A page too many costs a frame that
+        <methodname>Emitter.elide_unused_pages</methodname> often takes
+        out again. So a rule is tightened only with the count of pages
+        measured before and after and the suites run under poison, and
+        rule 2 has two fixtures that fail when its walk loses a case:
+        <filename>tests/regress/nonvoid_store_into_ref_param.scaly</filename>
+        for a routine that returns a value and stores what it builds,
+        and
+        <filename>tests/regress/store_into_ref_param_in_loop.scaly</filename>
+        for a store inside a loop.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-cast">
+      <title>A Cast Does Not Answer for the Value Under It</title>
+      <para>The type an <literal>as</literal> writes has no lifetime,
+        and an analysis that reads the stamp of the cast instead of the
+        stamp of what is cast takes a value of the routine's own region
+        for one that outlives it: the return is not moved to the
+        caller's page, and the escape check accepts the address of a
+        local stored into something that lives longer. A cast moves
+        nothing. Every analysis that asks where a value lives looks
+        through it; in
+        <methodname>Planner.region_of_operand</methodname> that is the
+        first case. A new walker over operands gets the same
+        case. No fixture of <filename>tests/escape/</filename> has an
+        address under a cast.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-implicit">
+      <title>The Caller's Page Is Never a Parameter, and Main Has None</title>
+      <para><indexterm><primary>caller's page</primary><secondary>never a parameter</secondary></indexterm>The page a routine is handed travels in a slot no
+        declaration of a program can name, <literal>_rp</literal>; a
+        construction reaches it with <literal>#</literal> or with the
+        name <literal>^rp</literal>. A parameter written for
+        it — a parameter <literal>rp</literal> or
+        <literal>page</literal> without a type — is refused, with the
+        way to write it instead
+        (<methodname>Planner.report_declared_caller_page</methodname>;
+        <filename>tests/regress/xfail_declared_caller_page.scaly</filename>):
+        the caller's page is never one of the declared parameters. The
+        entry of a program has no caller to hand it a frame: a
+        <literal>#</literal> in <literal>main</literal>, in its body or
+        on its declaration, would give it a page parameter that the
+        system fills with the count of arguments, so it is refused
+        (<methodname>Planner.report_entry_caller_page</methodname>;
+        <filename>tests/regress/xfail_main_caller_page.scaly</filename>).
+        And a <literal>^name</literal> whose name is neither a variable
+        nor a field is an error and not a construction dropped in
+        silence
+        (<filename>tests/regress/xfail_unknown_page_name.scaly</filename>).</para>
+    </section>
+
+    <section xml:id="dev-memory-must-resident">
+      <title>A Type That Asks for the Page of Its Own Address Is Never Built on the Stack</title>
+      <para><indexterm><primary>resident types</primary></indexterm>The fallback of
+        <methodname>Emitter.region_alloc_life</methodname> for a
+        construction whose page does not exist in the routine is an
+        <literal>alloca</literal>. For a plain value that is right. For
+        a resident type it is <function>Page.get</function> of the
+        machine stack at the first growth, so there the Emitter stops
+        the compilation instead
+        (<methodname>Emitter.report_lost_resident_page</methodname>,
+        status 24, with the type, the page's name and the routine). The
+        Planner is meant never to send such a plan: a promotion that
+        would name a caller's page the routine does not have stays local
+        for a resident type. Whoever adds a promotion asks
+        <property>resident</property> first. The stack vectors of
+        <xref linkend="dev-memory-placement"/> are no exception to the
+        rule but its one proven case: the lowering replaces the
+        initializer that would have asked. The fixtures:
+        <filename>tests/regress/resident_first_statement.scaly</filename>,
+        <filename>tests/regress/resident_caller_page_sigil.scaly</filename>,
+        <filename>tests/regress/record_array_field_resident.scaly</filename>,
+        <filename>tests/regress/generic_wrapper_resident.scaly</filename>;
+        for the vectors
+        <filename>tests/regress/stack_vector.scaly</filename> and
+        <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-interface">
+      <title>An Interface Says of Memory What the Sources Say</title>
+      <para><indexterm><primary>memory facts in an interface</primary></indexterm>A program that uses a package from the cache does not see the
+        package's bodies. Everything this chapter infers from a body —
+        that a routine takes its caller's page, where its result lies,
+        into which positions it stores — is written into the package's
+        interface as attributes of the routine by
+        <methodname>Planner.facts_function</methodname> and read back
+        where the rules would have been asked
+        (<methodname>Planner.is_linked</methodname>;
+        <methodname>Planner.linked_return_class</methodname> for the
+        residence). A fact that is inferred and not written makes a
+        caller plan against the package differently than the package
+        was compiled: a call without the page the callee expects. So a
+        new inference about a routine's memory gets its attribute and
+        its reader in the same change, and a test of the kind
+        <filename>tests/tool/run.sh</filename> has for the positions a
+        routine stores into: a program is compiled against a package
+        once through the package's interface and once from its sources,
+        and the two results are compared byte for byte. How interfaces are made is in
+        <xref linkend="dev-modeler"/>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-escape-pairs">
+      <title>A Rule of the Escape Check Has a Program It Refuses and One It Accepts</title>
+      <para>The check is conservative by construction, and a rule that
+        refuses too much is as easy to write as one that refuses too
+        little. A new rule therefore comes with two fixtures in
+        <filename>tests/escape/</filename>: one that must be refused
+        with the word of its message, and a neighbour of the same shape
+        that is sound and must compile. A report has the same need
+        turned round: the suites of the pointer and the write report pin
+        the shapes that must <emphasis>not</emphasis> be listed beside
+        those that must, because a census that cannot be wrong measures
+        nothing.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-memory-tests">
+    <title>The Tests</title>
+    <para><indexterm><primary><filename>tests/escape/</filename></primary></indexterm>The suites are run as <xref linkend="dev-testing"/> says;
+      each takes the compiler to test as its argument.</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tests/escape/run.sh</filename></term>
+        <listitem><para>the escape check. It only compiles. The
+          fixtures are in six groups by the beginning of their names:
+          <literal>neg_</literal> must be refused with
+          <literal>escapes</literal> and <literal>pos_</literal> must
+          compile, both without the prelude;
+          <literal>negp_</literal> and <literal>posp_</literal> the
+          same with it, for what needs the standard package;
+          <literal>negm_</literal> must be refused with
+          <literal>use after send</literal>, and
+          <literal>posm_</literal> compile. Two programs of several
+          files (<literal>mfloc</literal>) hold that the message names
+          the file and line of the routine at fault and not of the
+          program's first file. The loop is
+          <filename>tests/escape/run.py</filename>; it compiles the
+          fixtures side by side and ends with one line of
+          counts.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/pointer-report/run.sh</filename></term>
+        <listitem><para>the pointer report over
+          <filename>tests/pointer-report/fixture.scaly</filename>, a
+          program with a site of every class, against
+          <filename>tests/pointer-report/fixture.expected</filename>
+          line for line; then the shapes that must not be listed, and
+          that the report is written for a program with a diagnostic.
+          The expected lines name files of the standard package by
+          their paths in the repository, so this comparison holds for a
+          compiler run in the repository.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/write-report/run.sh</filename></term>
+        <listitem><para>the write report over
+          <filename>tests/write-report/fixture.scaly</filename>, its
+          mode for frozen types over
+          <filename>tests/write-report/frozen.scaly</filename>, and the
+          purity check over
+          <filename>tests/write-report/purity.scaly</filename> and, for
+          a field that is not <literal>var</literal> and is written,
+          over <filename>tests/write-report/letvar.scaly</filename>,
+          each with routines that must come out
+          clean.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/regress/</filename></term>
+        <listitem><para>the fixtures named under the rules above, and
+          the others whose head says
+          <literal>; run-env: SCALY_POISON=1</literal>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scaly/0.2.1/scaly/memory.scaly</filename></term>
+        <listitem><para>the allocator's own tests, functions of the
+          module: a page taken and given back, objects allocated on
+          it.</para></listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</chapter>

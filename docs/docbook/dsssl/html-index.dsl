@@ -89,10 +89,49 @@
 (define (index-name index)
   (if (index-element? index) (name-of index) (generated-index-name)))
 
-;; The address of the index a page leads to, from that page: of the
-;; document's own, else of the one that is made; #f where there is none.
+;; The setindex a set has among its own children; an empty list where
+;; it has none.
+(define (set-index set)
+  (let loop ((nl (children set)))
+    (cond ((node-list-empty? nl) (empty-node-list))
+          ((equal? (gi (node-list-first nl)) "setindex") (node-list-first nl))
+          (else (loop (node-list-rest nl))))))
+
+;; The index a page leads to. In any document but a set it is the
+;; document's (index-page). In a set of books it is the index of the
+;; book the page is in, where that book has one; else the setindex of
+;; the nearest set around the page that has one; else none -- the index
+;; of ANOTHER book is not this page's. An empty list where there is
+;; none.
+(define (index-for top nd)
+  (if (equal? (gi top) "set")
+      (let* ((book (book-of nd))
+             (own (if book (index-page book) (empty-node-list))))
+        (if (node-list-empty? own)
+            (let loop ((at (if (equal? (gi nd) "set") nd (ancestor-named nd '("set")))))
+              (cond ((node-list-empty? at) (empty-node-list))
+                    ((not (node-list-empty? (set-index at))) (set-index at))
+                    (else (loop (ancestor-named at '("set"))))))
+            own))
+      (index-page top)))
+
+;; The indexes a page of a set names where it leads to none of its own:
+;; a page of the set itself (its first page), in a set without a
+;; setindex -- the index of each of its books that has one, in their
+;; order. An empty list for any other page.
+(define (indexes-under top nd)
+  (if (and (equal? (gi nd) "set") (node-list-empty? (index-for top nd)))
+      (let loop ((books (books-of nd)) (out (empty-node-list)))
+        (if (node-list-empty? books)
+            out
+            (loop (node-list-rest books) (node-list out (index-page (node-list-first books))))))
+      (empty-node-list)))
+
+;; The address of the index a page leads to, from that page: of its
+;; own (index-for), else of the one that is made; #f where there is
+;; none.
 (define (index-address top nd)
-  (let ((index (index-page top)))
+  (let ((index (index-for top nd)))
     (cond ((not (node-list-empty? index)) (address-of index nd))
           ((index-generated? top) (shared-address (generated-index-address top) nd))
           (else #f))))
@@ -391,15 +430,18 @@
 ;; ------------------------------------------------------------- the box
 
 ;; The box of the search at the head of a page. As the page is written
-;; it is a link to the index -- to the first page, where the document
-;; has no index --, and that is what it stays without scripts; the
-;; script of the search (%html-search-script%) makes the box of it.
+;; it is a link to the index the page leads to (index-for: in a set the
+;; index of the page's own book) -- to the first page, where there is
+;; none --, and that is what it stays without scripts; the script of the
+;; search (%html-search-script%) makes the box of it, and offers that
+;; index while nothing is typed (data-index: its address from the page).
 (define (search-box nd top)
-  (let ((index (index-page top))
+  (let ((index (index-for top nd))
         (address (index-address top nd))
         (book (book-of nd)))
     (hb "div" (list (list "class" "search")
                     (list "data-source" (shared-address (suffixed %html-search-data%) nd))
+                    (list "data-index" address)
                     ;; (the book the page is of, in a set: what is found
                     ;; in it stands first)
                     (list "data-book" (if book (book-number nd (books-of top)) #f))

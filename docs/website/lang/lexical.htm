@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 10. Lexical Structure – The Scaly Programming Language</title>
+<title>Chapter 15. Lexical Structure – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="reference.htm" title="Part III. Language Reference">
-<link rel="prev" href="reference.htm" title="Part III. Language Reference">
-<link rel="next" href="types.htm" title="Chapter 11. Type System">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="reference.htm" title="Part IV. Language Reference">
+<link rel="prev" href="reference.htm" title="Part IV. Language Reference">
+<link rel="next" href="types.htm" title="Chapter 16. Type System">
 <link rel="index" href="index-index.htm" title="Index">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
@@ -21,44 +21,44 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 10. Lexical Structure</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="types.htm" title="Chapter 11. Type System"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 15. Lexical Structure</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="types.htm" title="Chapter 16. Type System"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="lexical" class="chapter">
-<h1 class="title"><span class="label">Chapter 10. </span>Lexical Structure</h1>
+<h1 class="title"><span class="label">Chapter 15. </span>Lexical Structure</h1>
 <nav class="toc page-toc" aria-label="On this page">
 <p class="toc-title">On this page</p>
 <ol>
-<li class="section"><a href="lexical.htm#lex-overview"><span class="label">10.1. </span>Overview</a></li>
-<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">10.2. </span>Whitespace and Line Breaks</a></li>
-<li class="section"><a href="lexical.htm#lex-comments"><span class="label">10.3. </span>Comments</a></li>
-<li class="section"><a href="lexical.htm#lex-literals"><span class="label">10.4. </span>Literals</a><ol>
-<li class="section"><a href="lexical.htm#lex-integers"><span class="label">10.4.1. </span>Integer Literals</a></li>
-<li class="section"><a href="lexical.htm#lex-floats"><span class="label">10.4.2. </span>Floating-Point Literals</a></li>
-<li class="section"><a href="lexical.htm#lex-strings"><span class="label">10.4.3. </span>String Literals</a></li>
-<li class="section"><a href="lexical.htm#lex-characters"><span class="label">10.4.4. </span>Character Literals</a></li>
-<li class="section"><a href="lexical.htm#lex-booleans"><span class="label">10.4.5. </span>Boolean Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-overview"><span class="label">15.1. </span>Overview</a></li>
+<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">15.2. </span>Whitespace and Line Breaks</a></li>
+<li class="section"><a href="lexical.htm#lex-comments"><span class="label">15.3. </span>Comments</a></li>
+<li class="section"><a href="lexical.htm#lex-literals"><span class="label">15.4. </span>Literals</a><ol>
+<li class="section"><a href="lexical.htm#lex-integers"><span class="label">15.4.1. </span>Integer Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-floats"><span class="label">15.4.2. </span>Floating-Point Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-strings"><span class="label">15.4.3. </span>String Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-characters"><span class="label">15.4.4. </span>Character Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-booleans"><span class="label">15.4.5. </span>Boolean Literals</a></li>
 </ol>
 </li>
-<li class="section"><a href="lexical.htm#lex-operators"><span class="label">10.5. </span>Operators and Special Symbols</a><ol>
-<li class="section"><a href="lexical.htm#lex-equals"><span class="label">10.5.1. </span>The Equals Sign</a></li>
+<li class="section"><a href="lexical.htm#lex-operators"><span class="label">15.5. </span>Operators and Special Symbols</a><ol>
+<li class="section"><a href="lexical.htm#lex-equals"><span class="label">15.5.1. </span>The Equals Sign</a></li>
 </ol>
 </li>
-<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">10.6. </span>Identifiers</a></li>
+<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">15.6. </span>Identifiers</a></li>
 </ol>
 </nav>
 <section id="lex-overview" class="section">
-<h2 class="title"><span class="label">10.1. </span>Overview</h2>
+<h2 class="title"><span class="label">15.1. </span>Overview</h2>
 <p class="para">This chapter describes the lexical structure of Scaly: how source text
       is divided into tokens. The lexer transforms a sequence of characters
       into a sequence of tokens that the parser then processes.</p>
 </section>
 <section id="lex-whitespace" class="section">
-<h2 class="title"><span class="label">10.2. </span>Whitespace and Line Breaks</h2>
+<h2 class="title"><span class="label">15.2. </span>Whitespace and Line Breaks</h2>
 <p class="para">Whitespace characters (space, tab) separate tokens but are otherwise
       insignificant. <span id="lex-whitespace-indexterm-1" class="indexterm"></span>Line breaks, however, are syntactically meaningful in
       Scaly — they can terminate statements and declarations.</p>
@@ -66,7 +66,7 @@
       when multiple statements should appear on a single line.</p>
 </section>
 <section id="lex-comments" class="section">
-<h2 class="title"><span class="label">10.3. </span>Comments</h2>
+<h2 class="title"><span class="label">15.3. </span>Comments</h2>
 <p class="para"><span id="lex-comments-indexterm-1" class="indexterm"></span><span id="lex-comments-indexterm-2" class="indexterm"></span>Scaly supports two forms of comments:</p>
 <div class="itemizedlist">
 <ul>
@@ -87,9 +87,9 @@
     </code></pre>
 </section>
 <section id="lex-literals" class="section">
-<h2 class="title"><span class="label">10.4. </span>Literals</h2>
+<h2 class="title"><span class="label">15.4. </span>Literals</h2>
 <section id="lex-integers" class="section">
-<h3 class="title"><span class="label">10.4.1. </span>Integer Literals</h3>
+<h3 class="title"><span class="label">15.4.1. </span>Integer Literals</h3>
 <p class="para"><span id="ix.literals" class="indexterm"></span>Integer literals represent whole numbers. They can be written in
         decimal or hexadecimal notation.</p>
 <pre class="programlisting">
@@ -99,7 +99,7 @@
       </code></pre>
 </section>
 <section id="lex-floats" class="section">
-<h3 class="title"><span class="label">10.4.2. </span>Floating-Point Literals</h3>
+<h3 class="title"><span class="label">15.4.2. </span>Floating-Point Literals</h3>
 <p class="para">Floating-point literals represent decimal numbers with a fractional
         part or an exponent.</p>
 <pre class="programlisting">
@@ -110,7 +110,7 @@
       </code></pre>
 </section>
 <section id="lex-strings" class="section">
-<h3 class="title"><span class="label">10.4.3. </span>String Literals</h3>
+<h3 class="title"><span class="label">15.4.3. </span>String Literals</h3>
 <p class="para"><span id="lex-strings-indexterm-1" class="indexterm"></span><span id="lex-strings-indexterm-2" class="indexterm"></span>String literals are enclosed in double quotes. The supported escape
         sequences are <code class="literal">\"</code>, <code class="literal">\\</code>,
         <code class="literal">\'</code>, <code class="literal">\n</code>, <code class="literal">\r</code>,
@@ -169,7 +169,7 @@ let v: Slice[u8] name.as_slice()
       </code></pre>
 </section>
 <section id="lex-characters" class="section">
-<h3 class="title"><span class="label">10.4.4. </span>Character Literals</h3>
+<h3 class="title"><span class="label">15.4.4. </span>Character Literals</h3>
 <p class="para"><span id="lex-characters-indexterm-1" class="indexterm"></span>A character is written as a string literal of one character
         wherever a <code class="literal">char</code> is expected — a
         <code class="literal">char</code> parameter, a typed binding, or the cast
@@ -181,7 +181,7 @@ let nl "\n" as char    ; newline character
       </code></pre>
 </section>
 <section id="lex-booleans" class="section">
-<h3 class="title"><span class="label">10.4.5. </span>Boolean Literals</h3>
+<h3 class="title"><span class="label">15.4.5. </span>Boolean Literals</h3>
 <p class="para"><span id="lex-booleans-indexterm-1" class="indexterm"></span><span id="lex-booleans-indexterm-2" class="indexterm"></span><span id="lex-booleans-indexterm-3" class="indexterm"></span>Boolean literals are <code class="literal">true</code> and <code class="literal">false</code>.</p>
 <pre class="programlisting">
 <code>
@@ -191,9 +191,9 @@ false
 </section>
 </section>
 <section id="lex-operators" class="section">
-<h2 class="title"><span class="label">10.5. </span>Operators and Special Symbols</h2>
+<h2 class="title"><span class="label">15.5. </span>Operators and Special Symbols</h2>
 <section id="lex-equals" class="section">
-<h3 class="title"><span class="label">10.5.1. </span>The Equals Sign</h3>
+<h3 class="title"><span class="label">15.5.1. </span>The Equals Sign</h3>
 <p class="para"><span id="lex-equals-indexterm-1" class="indexterm"></span><span id="lex-equals-indexterm-2" class="indexterm"></span>Unlike many programming languages, Scaly reserves the equals sign
         (<code class="literal">=</code>) exclusively for equality comparison. It is
         <em class="emphasis">not</em> used for variable declarations or assignments.</p>
@@ -224,7 +224,7 @@ if x = 43                 ; tests if x equals 43
 </section>
 </section>
 <section id="lex-identifiers" class="section">
-<h2 class="title"><span class="label">10.6. </span>Identifiers</h2>
+<h2 class="title"><span class="label">15.6. </span>Identifiers</h2>
 <p class="para"><span id="lex-identifiers-indexterm-1" class="indexterm"></span>Identifiers name variables, functions, types, and other entities.
       Scaly supports three forms of identifiers:</p>
 <div class="itemizedlist">
@@ -258,7 +258,7 @@ calculate_total   ; with underscore
 </section>
 </main>
 <footer class="page-foot">
-<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Language Reference</span></a><a rel="next" class="next" href="types.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Type System</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Language Reference</span></a><a rel="next" class="next" href="types.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. Type System</span></a></nav>
 </footer>
 </body>
 </html>

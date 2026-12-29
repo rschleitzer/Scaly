@@ -1,0 +1,3 @@
+Scheduler.poll_io: deadlock -- nothing can make progress
+waiting
+status 106

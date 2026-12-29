@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. Testing – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="working.htm" title="Part III. Working with Scaly">
+<link rel="prev" href="working.htm" title="Part III. Working with Scaly">
+<link rel="next" href="editors.htm" title="Chapter 11. Scaly in an Editor">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="working.htm">Part III. Working with Scaly</a></li><li><span aria-current="page">Chapter 10. Testing</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="working.htm" title="Part III. Working with Scaly"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="working.htm" title="Part III. Working with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="editors.htm" title="Chapter 11. Scaly in an Editor"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>Testing</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="testing.htm#testing-functions"><span class="label">10.1. </span>A Test Is a Function</a></li>
+<li class="section"><a href="testing.htm#testing-filter"><span class="label">10.2. </span>Running Some of the Tests</a></li>
+<li class="section"><a href="testing.htm#testing-failing"><span class="label">10.3. </span>A Test That Fails</a></li>
+<li class="section"><a href="testing.htm#testing-stopping"><span class="label">10.4. </span>A Test That Stops the Program</a></li>
+<li class="section"><a href="testing.htm#testing-modules"><span class="label">10.5. </span>Tests in Modules, and Packages a Program Uses</a></li>
+<li class="section"><a href="testing.htm#testing-packages"><span class="label">10.6. </span>Testing a Package</a></li>
+</ol>
+</nav>
+<p class="para">A test in Scaly is a function. It stands beside the code it tests,
+    in the same file, and <b class="command">scal<span class="nb">y t</span>est</b> runs it. There is
+    nothing to declare and nothing to set up: no test project, no
+    attribute, no file of its own. This chapter says which functions are
+    tests, what <b class="command">scal<span class="nb">y t</span>est</b> prints when they pass, fail
+    or stop, and how a package is tested.</p>
+<section id="testing-functions" class="section">
+<h2 class="title"><span class="label">10.1. </span>A Test Is a Function</h2>
+<p class="para"><span id="testing-functions-indexterm-1" class="indexterm"></span><span id="testing-functions-indexterm-2" class="indexterm"></span><span id="testing-functions-indexterm-3" class="indexterm"></span>A function or a procedure is a test when three things hold: its
+      name is <code class="code">test</code> or begins with <code class="code">test_</code>, it takes
+      nothing, and it answers an <code class="code">int</code>. The answer 0 says the
+      test passed; any other number says it failed. The program below
+      counts the words of a text and brings two tests of that
+      function:</p>
+<pre class="programlisting">
+<code>function count_words(text: String) returns int
+{
+    var count 0
+    var inside false
+    for c in text
+    {
+        if c = (" " as char)
+            inside := false
+        else if inside = false
+        {
+            inside := true
+            count := count + 1
+        }
+    }
+    count
+}
+
+function test_empty() returns int
+{
+    if count_words("") &#60;&#62; 0
+        return 1
+    0
+}
+
+function test_two() returns int
+{
+    if count_words("hello world") &#60;&#62; 2
+        return 1
+    if count_words("  hello   world  ") &#60;&#62; 2
+        return 2
+    0
+}
+
+let n count_words("a few words to count")
+print "`n` words"</code></pre>
+<pre class="screen">
+5 words</pre>
+<pre class="screen">
+$ scaly test words.scaly
+test test_empty ... ok
+test test_two ... ok
+2 passed</pre>
+<p class="para"><b class="command">scal<span class="nb">y r</span>un</b> runs the program and never calls a
+      test. <b class="command">scal<span class="nb">y t</span>est</b> does the opposite: it compiles
+      the file as <b class="command">scal<span class="nb">y r</span>un</b> does, runs every test of
+      it, and leaves the program's own statements alone — the line
+      <samp class="computeroutput">5 words</samp> does not appear. Each test
+      is named before it runs, and <samp class="computeroutput">ok</samp>
+      follows when it answered 0. The last line counts.</p>
+<p class="para">What a test answers when it fails is the test's own choice.
+      <code class="code">test_two</code> answers 1 for its first check and 2 for its
+      second, so the number says which of them did not hold.</p>
+<p class="para">A function that looks like a test and is none is passed over
+      without a word: one that takes an argument
+      (<code class="code">test_with(n: int)</code>), one that answers something other
+      than an <code class="code">int</code>, one whose name only begins alike
+      (<code class="code">testFoo</code>), and a method of a record, which takes
+      <code class="code">this</code>. A function in a <code class="code">define</code> that takes no
+      <code class="code">this</code> is a test like any other. A file without any test
+      is answered with a line
+      that says what a test is, and with the status 0.</p>
+</section>
+<section id="testing-filter" class="section">
+<h2 class="title"><span class="label">10.2. </span>Running Some of the Tests</h2>
+<p class="para"><span id="testing-filter-indexterm-1" class="indexterm"></span><span id="testing-filter-indexterm-2" class="indexterm"></span>A word after the file is a filter: only the tests whose name
+      contains it run. With the program above:</p>
+<pre class="screen">
+$ scaly test words.scaly two
+test test_two ... ok
+1 passed</pre>
+<p class="para"><code class="option"><span class="nb">--l</span>ist</code> runs nothing and names the tests
+      instead, each with the file it is written in and the line it begins
+      on, separated by tabs; a filter applies there as well:</p>
+<pre class="programlisting fragment">
+<code>$ scaly test words.scaly --list
+test_empty      words.scaly     18
+test_two        words.scaly     25</code></pre>
+<p class="para">A test written inside a <code class="code">define</code> is named through
+      it: <code class="code">test_inside</code> in <code class="code">define Checks</code> is
+      <samp class="computeroutput">Checks<wbr>.test_<wbr>inside</samp> in the output,
+      and the filter <kbd class="userinput">Checks</kbd> runs the tests of that
+      definition — and no others, unless another test has the word in its
+      name. <code class="option"><span class="nb">--l</span>ist</code> is what a
+      tool that shows the tests asks, such as the Test Explorer of Visual
+      Studio (<a class="xref" href="tutorial.htm#tut-windows-vs-test">Section 2.3.2.7</a>).</p>
+</section>
+<section id="testing-failing" class="section">
+<h2 class="title"><span class="label">10.3. </span>A Test That Fails</h2>
+<p class="para"><span id="testing-failing-indexterm-1" class="indexterm"></span>The function above takes a blank for the only thing that parts
+      two words. A test that expects a tab to part them as well fails,
+      and <b class="command">scal<span class="nb">y t</span>est</b> says with which answer:</p>
+<pre class="programlisting">
+<code>function count_words(text: String) returns int
+{
+    var count 0
+    var inside false
+    for c in text
+    {
+        if c = (" " as char)
+            inside := false
+        else if inside = false
+        {
+            inside := true
+            count := count + 1
+        }
+    }
+    count
+}
+
+function test_empty() returns int
+{
+    if count_words("") &#60;&#62; 0
+        return 1
+    0
+}
+
+function test_tab() returns int
+{
+    if count_words("hello\tworld") &#60;&#62; 2
+        return 3
+    0
+}
+
+procedure test_says() returns int
+{
+    print "counting"
+    0
+}</code></pre>
+<pre class="screen">
+$ scaly test fails.scaly || echo "status $?"
+test test_empty ... ok
+test test_tab ... FAIL (answered 3)
+test test_says ... counting
+ok
+1 of 3 failed
+status 1</pre>
+<p class="para">A failed test does not end the run: the tests after it run as
+      well, and the last line says how many of how many failed.
+      <b class="command">scal<span class="nb">y t</span>est</b> ends with the status 0 only when
+      every test passed, and with 1 when one failed — so a script or a
+      build server can go by the status alone. What a test prints appears
+      where it runs, between its name and its verdict, as the output of
+      <code class="code">test_says</code> does here.</p>
+<p class="para">A file that does not compile runs no test. The compiler's
+      messages are all there is, and the status is the compiler's, not
+      0.</p>
+</section>
+<section id="testing-stopping" class="section">
+<h2 class="title"><span class="label">10.4. </span>A Test That Stops the Program</h2>
+<p class="para">All tests of a file run one after the other in one process.
+      A test that does what stops a program (<a class="xref" href="failures.htm">Chapter 14</a>)
+      therefore stops the run of the tests, too:</p>
+<pre class="programlisting">
+<code>function test_first() returns int
+    0
+
+function test_slot() returns int
+{
+    var numbers Vector[int](2)
+    numbers.put(5, 1)
+    0
+}
+
+function test_last() returns int
+    0</code></pre>
+<pre class="screen">
+$ scaly test slots.scaly || echo "status $?"
+test test_first ... ok
+test test_slot ... Vector.put: index out of bounds (index 5, length 2)
+status 15</pre>
+<p class="para">Because a test's name is written before the test runs, the
+      message of the failure stands behind the name of the test that
+      caused it. No count follows, <code class="code">test_last</code> did not run,
+      and the status is the one the failure ends a program with. Mend the
+      test or the code, and run again.</p>
+</section>
+<section id="testing-modules" class="section">
+<h2 class="title"><span class="label">10.5. </span>Tests in Modules, and Packages a Program Uses</h2>
+<p class="para"><span id="testing-modules-indexterm-1" class="indexterm"></span>The tests of a file are those of all its own code: of the file
+      itself and of every module it loads with <code class="code">module</code>
+      (<a class="xref" href="modules.htm#mod-module">Section 21.2</a>). The tests of a package the file uses are not among them. A
+      program <code class="filename">uses.scaly</code> that declares
+      <code class="code">package shapes 0.1.0</code>, loads <code class="code">module area</code>
+      and has a test of its own and one in a <code class="code">define</code>
+      answers:</p>
+<pre class="programlisting fragment">
+<code>$ scaly test uses.scaly
+test test_area ... ok
+test test_uses ... ok
+test Checks.test_inside ... ok
+3 passed</code></pre>
+<p class="para">The test <code class="code">shapes<wbr>.test_<wbr>greeting</code> of the package did
+      not run. A package's tests are run where the package is.</p>
+</section>
+<section id="testing-packages" class="section">
+<h2 class="title"><span class="label">10.6. </span>Testing a Package</h2>
+<p class="para"><span id="testing-packages-indexterm-1" class="indexterm"></span>A package is tested by naming its root file. <kbd class="userinput">scaly new
+      shapes <span class="nb">--l</span>ib</kbd> writes a package with one function and its
+      test (<a class="xref" href="modules.htm#mod-package-new">Section 21.3.4</a>), and says how its tests are
+      run. Here a second function, <code class="code">area</code>, and a test of it
+      were added to the file it wrote; the comment at the file's head is
+      left out:</p>
+<pre class="programlisting">
+<code>package scaly 0.2.0
+
+define shapes
+{
+    function greeting(name: String) returns String
+        "Hello, `name`!"
+
+    function area(width: int, height: int) returns int
+        width * height
+
+    function test_greeting() returns int
+    {
+        if greeting("Scaly") &#60;&#62; "Hello, Scaly!"
+            return 1
+        0
+    }
+
+    function test_area() returns int
+    {
+        if area(3, 4) &#60;&#62; 12
+            return 1
+        0
+    }
+}</code></pre>
+<pre class="screen">
+$ scaly new shapes --lib
+created shapes/packages/shapes/0.1.0/shapes.scaly
+  cd shapes &#38;&#38; scaly test packages/shapes/0.1.0/shapes.scaly
+$ scaly test shapes/packages/shapes/0.1.0/shapes.scaly
+test shapes.test_greeting ... ok
+test shapes.test_area ... ok
+2 passed</pre>
+<p class="para">The tests of the modules the package's root file loads run with
+      them. Nothing else is needed for a package that depends on others:
+      <b class="command">scal<span class="nb">y t</span>est</b> fetches the packages a file declares
+      with a source before it compiles, as <b class="command">scal<span class="nb">y r</span>un</b>
+      and <b class="command">scal<span class="nb">y b</span>uild</b> do
+      (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1</a>).</p>
+<p class="para">For the author of a package that others fetch, one more check
+      belongs to the test run: <kbd class="userinput">scaly publish <span class="nb">--c</span>heck</kbd>,
+      which says whether a published version was changed and whether each
+      new version's number says what it changed
+      (<a class="xref" href="modules.htm#mod-package-versions">Section 21.3.3</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="working.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Working with Scaly</span></a><a rel="next" class="next" href="editors.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Scaly in an Editor</span></a></nav>
+</footer>
+</body>
+</html>

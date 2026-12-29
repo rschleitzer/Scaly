@@ -1,0 +1,145 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-editors">
+  <title>The Extensions for the Editors</title>
+  <para>Scaly's language server, <command>scalyls</command>, is
+    installed with the toolchain; an editor has to be told of it. For
+    two editors there is an extension that does this and more:
+    Visual Studio Code, on every system, and Visual Studio, on Windows.
+    This chapter says where each comes from, how it is installed, what
+    it needs, and how it finds the programs. What the extensions do
+    once they are installed is the subject of
+    <xref linkend="editors"/>.</para>
+  <para>Both extensions are files with the ending
+    <filename role="made">.vsix</filename>, handed out from
+    <uri>https://scaly.io/downloads/</uri> under names that stay. The
+    installers of Scaly install neither; no extension is needed to
+    write, run or build Scaly programs.</para>
+
+  <section xml:id="install-editors-first">
+    <title>Scaly First</title>
+    <para><indexterm><primary>language server</primary><secondary>found by an extension</secondary></indexterm>An extension brings no compiler and no language server. It
+      starts the programs of the Scaly that is installed, and looks for
+      each one it starts in this order:</para>
+    <orderedlist>
+      <listitem>
+        <para>where its setting says, if you set one;</para>
+      </listitem>
+      <listitem>
+        <para>on the <envar>PATH</envar> the editor was started
+          with;</para>
+      </listitem>
+      <listitem>
+        <para>where the installer puts them: on macOS and Linux
+          <filename role="made">~/.scaly/bin</filename>, on Windows
+          <filename role="made">%USERPROFILE%\.scaly\toolchain\libexec</filename>.</para>
+      </listitem>
+    </orderedlist>
+    <para>The third place is there because an editor that was running
+      while Scaly was installed, or was started by something that was,
+      still has the <envar>PATH</envar> from before. So install Scaly
+      first (<xref linkend="install-installer-command"/>); and if an
+      editor does not find it although it is installed, close every
+      window of the editor and start it again.</para>
+    <para>The installed language server finds its packages beside
+      itself, as the other two programs do
+      (<xref linkend="install-installer-layout"/>), wherever your
+      sources lie.</para>
+  </section>
+
+  <section xml:id="install-editors-vscode">
+    <title>Visual Studio Code</title>
+    <para><indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm>The extension is
+      <uri>https://scaly.io/downloads/scaly-vscode.vsix</uri>. It asks
+      for Visual Studio Code 1.91 or newer. Fetch the file, then in
+      VS Code open the <guilabel>Extensions</guilabel> view, click the
+      <guibutton>···</guibutton> menu in the view's title bar, choose
+      <guimenuitem>Install from VSIX…</guimenuitem>, and pick the file.
+      From a terminal it is one line:</para>
+    <programlisting language="sh">code --install-extension scaly-vscode.vsix</programlisting>
+    <para>On macOS the command <command>code</command> is on the
+      <envar>PATH</envar> only after VS Code's own command
+      <guimenuitem>Shell Command: Install 'code' command in
+      PATH</guimenuitem> has put it there.</para>
+    <para><indexterm><primary><code>scaly.server.path</code> (setting)</primary></indexterm>The settings that say where the programs are, for a Scaly
+      that lies somewhere unusual, are
+      <code>scaly.server.path</code> for <command>scalyls</command>,
+      <code>scaly.tool.path</code> for <command>scaly</command> and
+      <code>scaly.compiler.path</code> for <command>scalyc</command>.
+      A fourth, <code>scaly.home</code>, gives the language server a
+      <envar>SCALY_HOME</envar>; left empty, a folder that is itself a
+      checkout of Scaly is taken for one, and otherwise the installed
+      server finds its own packages.</para>
+    <para><indexterm><primary>Visual Studio Code</primary><secondary>debugger</secondary></indexterm>Debugging needs a debugger, which is not Scaly's:</para>
+    <variablelist>
+      <varlistentry>
+        <term>macOS and Linux</term>
+        <listitem>
+          <para><indexterm><primary><command>lldb-dap</command></primary></indexterm><command>lldb-dap</command>, which comes with Apple's
+            Command Line Tools, with Xcode, and with LLVM. The
+            extension looks for it on the <envar>PATH</envar>, also
+            under the name <command>lldb-dap-21</command>, then in
+            Homebrew's <literal>llvm@21</literal> under
+            <filename role="made">/opt/homebrew</filename> and in
+            <filename role="made">/usr/lib/llvm-21</filename>, then in
+            the Command Line Tools and in Xcode, and at last asks
+            <command>xcrun</command>. The setting
+            <code>scaly.debugAdapter.path</code> names it outright. A
+            Mac whose Command Line Tools the installer fetched has
+            it.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Windows</term>
+        <listitem>
+          <para>Microsoft's extension <guilabel>C/C++</guilabel>
+            (<literal>ms-vscode.cpptools</literal>), which brings the
+            debugger of Visual Studio to VS Code. Without it the first
+            <keycap>F5</keycap> says so and offers to install
+            it.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>The tutorial goes through all of it at the screen:
+      <xref linkend="tut-vscode"/>, and for Windows
+      <xref linkend="tut-windows-vscode"/>.</para>
+  </section>
+
+  <section xml:id="install-editors-vs">
+    <title>Visual Studio</title>
+    <para><indexterm><primary>Visual Studio</primary></indexterm>The extension is
+      <uri>https://scaly.io/downloads/scaly-visualstudio.vsix</uri>,
+      one file for Visual Studio 2026 on x64 and on arm64. It is for
+      that version alone: its manifest names no other.</para>
+    <orderedlist>
+      <listitem>
+        <para>Install Visual Studio 2026 with the workload
+          <guilabel>Desktop development with C++</guilabel>. That
+          workload is also what <userinput>scaly build</userinput>
+          links with, so the installer of Scaly, run afterwards, finds
+          the tools and fetches none. On a PC with an Arm processor
+          the installer looks for the C++ tools for Arm, which the
+          tutorial's steps, named below, have you tick in that
+          workload as well.</para>
+      </listitem>
+      <listitem>
+        <para>Install Scaly
+          (<xref linkend="install-installer-windows"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Fetch the file, close every window of Visual Studio, and
+          double-click the file. The <application>VSIX
+          Installer</application> does the rest.</para>
+      </listitem>
+    </orderedlist>
+    <para>The extension works on a folder of <filename role="made">.scaly</filename>
+      files, opened with <guimenu>File</guimenu> &gt;
+      <guimenuitem>Open</guimenuitem> &gt;
+      <guimenuitem>Folder</guimenuitem>; there is no project file. It
+      finds the programs as said above;
+      <guimenu>Tools</guimenu> &gt; <guimenuitem>Options</guimenuitem>
+      &gt; <guimenuitem>Scaly</guimenuitem> names them outright, and a
+      <envar>SCALY_HOME</envar> with them.</para>
+    <para><xref linkend="tut-windows-vs-install"/> has every step at
+      the screen, the one for a PC with an Arm processor
+      included.</para>
+  </section>
+</chapter>

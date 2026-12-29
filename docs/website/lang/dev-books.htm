@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19. How These Books Are Made – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books">
+<link rel="prev" href="dev-portal.htm" title="Chapter 18. The Site, scaly.io">
+<link rel="next" href="dev-change.htm" title="Chapter 20. How a Change Is Made">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-release.htm">Part V. Releases, the Site and the Books</a></li><li><span aria-current="page">Chapter 19. How These Books Are Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-portal.htm" title="Chapter 18. The Site, scaly.io"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.htm" title="Chapter 20. How a Change Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-books" class="chapter">
+<h1 class="title"><span class="label">Chapter 19. </span>How These Books Are Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-books.htm#dev-books-set"><span class="label">19.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated"><span class="label">19.2. </span>The Chapters a Generator Writes</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-programs"><span class="label">19.3. </span>Programs That Are Run Again</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-examples"><span class="label">19.3.1. </span>The Examples Beside the Books</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-checks"><span class="label">19.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-setting"><span class="label">19.5. </span>Setting the Books: One Command</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-set-book"><span class="label">19.5.1. </span>One Book of the Set by Itself</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-fonts"><span class="label">19.5.2. </span>The Fonts of the PDFs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit"><span class="label">19.6. </span>The Copy of the Outfit</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-adding"><span class="label">19.7. </span>Adding a Chapter, and a Book</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>A Set in Another Language</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-must"><span class="label">19.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-ids"><span class="label">19.9.1. </span>An ID Is Said Once in the Set, and One the Site Has Stays</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated-rule"><span class="label">19.9.2. </span>A Generated Chapter Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-listings"><span class="label">19.9.3. </span>A Listing of the User's Guide Is a Whole Program With What It Prints, or Says It Is a Fragment</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-names"><span class="label">19.9.4. </span>What the Developer's Guide Marks Up as a Name Is One</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-next"><span class="label">19.9.5. </span>A Path Below a Package Says the Version, and <b class="command">scal<span class="nb">y n</span>ext</b> Rewrites It</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-sgml"><span class="label">19.9.6. </span>A Stylesheet Is Read as SGML: No Two Hyphens in Its Comment</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit-copy"><span class="label">19.9.7. </span>The Copy of the Outfit Is Not Changed Here</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-tree"><span class="label">19.9.8. </span>Setting the Books Writes Nothing Into the Tree</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages-step"><span class="label">19.9.9. </span>Two Sets Stay in Step by Their IDs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-tests"><span class="label">19.10. </span>What Holds the Books</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-books-indexterm-1" class="indexterm"></span>The three books are one DocBook document, a set of books, set
+    by an engine that is written in Scaly, with the outfit for DocBook:
+    a document type, the stylesheets for print and for pages of HTML,
+    and an SGML declaration for XML. Much of what the books show is
+    held by a script: a program of the User's Guide is run and its
+    output compared with what stands under it, parts of four chapters
+    are written by the generators that write the parser, and what the
+    Developer's Guide marks up as a name of the sources is looked for
+    in them. This chapter says where the pieces lie, how a chapter is
+    held, how the books are set to pages and to files, and what whoever
+    adds a chapter, a book or a language must keep. How the pages get
+    onto the site is the subject of <a class="xref" href="dev-portal.htm">Chapter 18</a>.</p>
+<p class="para">Everything lies under <code class="filename">docs/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Where</th>
+<th class="entry" scope="col">What</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code></td>
+<td class="entry">the document: a set of three books, every chapter an
+            entity</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/</code></td>
+<td class="entry">a file for each chapter and appendix that is written
+            by hand, named after its ID (one is not:
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>appendix-<wbr>tools.xml</code>
+            has the ID <code class="literal">tools</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/</code></td>
+<td class="entry">the chapters <b class="command">.<span class="nb">/m</span>kp</b> writes
+            (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>,
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>), and the
+            appendix on the standard library,
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>stdlib.xml</code>, which is
+            written by hand</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>sssl/</code></td>
+<td class="entry">the books' own stylesheets over the outfit's:
+            <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> for the
+            pages, <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>print.dsl</code> for
+            the PDFs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">the copy of the outfit for DocBook
+            (<a class="xref" href="dev-books.htm#dev-books-outfit">Section 19.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/b</span>ook/</code></td>
+<td class="entry">the look and the scripts of the pages
+            (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.css</code>,
+            <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code>,
+            <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>) and the fonts the
+            PDFs are set in
+            (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/t</span>ools/</code></td>
+<td class="entry">the scripts: the one command that sets the books, and
+            the checks</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/e</span>xamples/</code></td>
+<td class="entry">what the books show and no suite under
+            <code class="filename">tests/</code> runs, with the script that runs
+            it again</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Beside the set lie two documents that are no part of it.
+    <cite class="citetitle">Machine Learning with Scaly</cite> is a book of its
+    own, in English and in German
+    (<code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml.xml</code>,
+    <code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml<wbr>.de.xml</code>, their chapters under
+    <code class="filename">docs<span class="nb">/m</span>l/</code>); it is set with the same two
+    stylesheets. The chapters of the playground
+    (<code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground.xml</code>,
+    <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground<wbr>.de.xml</code>,
+    <code class="filename">docs<span class="nb">/p</span>layground/</code>) are no book for a reader:
+    they are set to the steps of a page (<a class="xref" href="dev-web.htm">Chapter 16</a>).</p>
+<section id="dev-books-set" class="section">
+<h2 class="title"><span class="label">19.1. </span>The Set and Its Files</h2>
+<p class="para"><span id="dev-books-set-indexterm-1" class="indexterm"></span><span id="dev-books-set-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code> is a DocBook
+      <code class="tag">set</code> with three <code class="tag">book</code> elements, whose IDs
+      begin with <code class="literal">book-</code>:
+      <code class="literal">book<span class="nb">-i</span>nstall</code>, <code class="literal">book<span class="nb">-u</span>ser</code>,
+      <code class="literal">book<span class="nb">-d</span>eveloper</code>. Each has its title, its
+      subtitle and an abstract in its <code class="tag">info</code>; the cards on the
+      site are written from those (<a class="xref" href="dev-portal.htm">Chapter 18</a>), so a
+      sentence there is a sentence on scaly.io. The User's Guide is the
+      book the site has had as <cite class="citetitle">The Scaly Programming
+      Language</cite>: its chapters kept their files and their IDs
+      when the set was made around it.</p>
+<p class="para"><span id="dev-books-set-indexterm-3" class="indexterm"></span>A chapter is an external entity declared in the internal
+      subset of the set, and stands in its book as a reference to that
+      entity. Its file has one element, a <code class="tag">chapter</code> or an
+      <code class="tag">appendix</code>, with an
+      <code class="tag">xml:id</code>. A chapter of the Developer's
+      Guide is <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>dev<span class="nb">-*</span>.xml</code>, and
+      its ID is the name of its file.</p>
+</section>
+<section id="dev-books-generated" class="section">
+<h2 class="title"><span class="label">19.2. </span>The Chapters a Generator Writes</h2>
+<p class="para"><span id="dev-books-generated-indexterm-1" class="indexterm"></span><span id="dev-books-generated-indexterm-2" class="indexterm"></span>Five files under <code class="filename">docs<span class="nb">/s</span>caly/</code> are written
+      by <b class="command">.<span class="nb">/m</span>kp</b> (<a class="xref" href="dev-grammar.htm">Chapter 5</a>), with
+      the sources of the parser, by the same engine and from the same
+      documents. <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> is the
+      grammar, <code class="filename">scaly.sgm</code>, as productions that
+      refer to each other; <code class="filename">codegen/<wbr>grammar-<wbr>doc.scm</code>
+      says how it is written, and the chapter
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>grammar.xml</code> takes it in
+      as an entity. The four files
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> are the literate
+      tests, <code class="filename">tests/<wbr>expressions.sgm</code>,
+      <code class="filename">tests/<wbr>definitions.sgm</code>,
+      <code class="filename">tests/<wbr>choose.sgm</code> and
+      <code class="filename">tests/<wbr>controlflow.sgm</code>, written as sections
+      of the reference by the stylesheets
+      <code class="filename">codegen/<wbr>test<span class="nb">-*</span>.dsl</code>: the text of a test is
+      the text of the book, and the program beside it is the one the
+      suite runs. The chapters
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>definitions.xml</code>,
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>expressions.xml</code> and
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>controlflow.xml</code> take
+      them in. The run over the grammar also writes
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>, the words of the
+      language the pages colour in a listing
+      (<code class="filename">codegen/<wbr>highlight.scm</code>).</p>
+</section>
+<section id="dev-books-programs" class="section">
+<h2 class="title"><span class="label">19.3. </span>Programs That Are Run Again</h2>
+<p class="para"><span id="dev-books-programs-indexterm-1" class="indexterm"></span>A program in the User's Guide is not typed and trusted. Three
+      suites and a script run what the books show:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">runs every program of the tutorial's tour, the
+          section <code class="literal">tut<span class="nb">-t</span>our</code> of
+          <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>, and of
+          the playground's chapters in both languages: each must end
+          with status 0 and print or draw. It holds the German
+          playground against the English one, every section with the
+          ID of its twin and as many programs
+          (<code class="filename">tests/<wbr>tour/<wbr>parity.py</code>), and the solution
+          of a task against the <code class="tag">screen</code> the task
+          expects.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>book/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">runs every program of the chapters it is given,
+          by default those of the part on scaling
+          (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>scaling<span class="nb">-*</span>.xml</code>), and
+          compares what each prints with the <code class="tag">screen</code> that
+          follows it, once with the pool of workers and once with one
+          worker. A <code class="tag">screen</code> whose first line begins with a
+          dollar sign is a transcript: each such line is a command that
+          is run, and the lines behind it are what it must print.
+          <code class="filename">tests/<wbr>book/<wbr>listings.py</code> says how
+          a chapter is read.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">does the same for <cite class="citetitle">Machine Learning
+          with Scaly</cite>, holds the German book against the
+          English one, and sets both.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">runs what the chapters written with the set
+          show (<a class="xref" href="dev-books.htm#dev-books-examples">Section 19.3.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The literate tests need no such suite: their programs are
+      the tests (<a class="xref" href="dev-testing.htm">Chapter 4</a>). One text that is no
+      book is held the same way:
+      <code class="filename">tests/<wbr>agents/<wbr>run.sh</code> runs every program of
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code>, the page of the site
+      that shows the language to a program that writes it.</p>
+<p class="para"><span id="dev-books-programs-indexterm-2" class="indexterm"></span><span id="dev-books-programs-indexterm-3" class="indexterm"></span>When the pages are set for the site,
+      <code class="filename">docs<span class="nb">/r</span>unnable.py</code> runs every listing of every
+      page that is not marked a fragment once more, as a program, with
+      <b class="command">scal<span class="nb">y r</span>un</b>,
+      and writes the ones that end with status 0 into
+      <code class="filename made">runnable.js</code>;
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> gives exactly those a Run
+      button, which runs the listing in the page with the compiler of
+      the playground. A listing that is a piece of a program, a command
+      line or the text of an error does not compile as a program and
+      gets none.</p>
+<section id="dev-books-examples" class="section">
+<h3 class="title"><span class="label">19.3.1. </span>The Examples Beside the Books</h3>
+<p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span>The chapters written with the set show more than the three
+        suites take by themselves, and
+        <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs it again. It is
+        given a compiler, as the suites are, and has three parts, each
+        with a line of its own:</p>
+<pre class="programlisting">
+<code class="language-sh">docs/examples/run.sh ~/.scaly/bin/scalyc</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">book</code></dt>
+<dd class="listitem"><p class="para">The chapters of the User's Guide whose
+            listings are whole programs with their output
+            (<a class="xref" href="testing.htm">Chapter 10, “Testing” in <cite>User's Guide</cite></a>, <a class="xref" href="editors.htm">Chapter 11, “Scaly in an Editor” in <cite>User's Guide</cite></a>,
+            <a class="xref" href="playground.htm">Chapter 12, “Scaly in the Browser” in <cite>User's Guide</cite></a>, <a class="xref" href="pitfalls.htm">Chapter 13, “What Trips You Up” in <cite>User's Guide</cite></a>,
+            <a class="xref" href="failures.htm">Chapter 14, “When a Program Fails” in <cite>User's Guide</cite></a>) are handed to
+            <code class="filename">tests/<wbr>book/<wbr>run.sh</code> by name. A program
+            that is refused or that fails is held there too: its
+            <code class="tag">screen</code> is a transcript whose command ends in
+            <code class="literal">|| echo "exit status $?"</code>, so that the
+            message and the status are what is compared.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hand</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">docs<span class="nb">/e</span>xamples<span class="nb">/h</span>and/</code> has
+            a directory for each thing that suite does not hold: a
+            program of two files, one that a signal ends, one the
+            compiler itself fails on, one whose output means nothing,
+            one the book describes and does not print.
+            The directory holds the program's files, a file
+            <code class="literal">command</code> with the one line that is run
+            in a copy of the directory, and
+            <code class="literal">expected.txt</code> with what that line
+            wrote and, last, <code class="literal">status
+            <var class="replaceable">n</var></code>. A directory without
+            a program names one in its command: a program of a suite
+            under <code class="filename">tests/</code>, by its path from
+            <code class="literal">$ROOT</code>, the root of the tree. A program
+            that lies in a directory stands in one of the five chapters
+            as a listing, character for character, unless the
+            directory's file <code class="literal">not<span class="nb">-p</span>rinted</code> names it as
+            one the book only describes; the script says a program
+            that is neither, and one that is both.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">install</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>install.sh</code>
+            asks an installed Scaly the commands the book Installation
+            shows and compares the answers with
+            <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>install<wbr>.expected</code>. It
+            installs nothing. Where no Scaly is installed, or the
+            installed one is of another version than
+            <code class="filename">VERSION</code> says, it says so and is passed
+            over: the book shows the version it was written
+            for.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">With <code class="option"><span class="nb">--w</span>rite</code> behind the compiler the
+        expected files are written anew from what the run gives; the
+        chapters are then changed by hand to say the same. A status
+        that a signal gives, and the words of a failure, are those of
+        the system the examples were written on.</p>
+<p class="para">The script is not a step of the bar
+        (<a class="xref" href="dev-testing.htm">Chapter 4</a>), and neither is
+        <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b>: whoever
+        changes a chapter runs both. What the Developer's Guide shows,
+        a command with its output or a piece of code, is held by
+        nothing but <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code>, which
+        holds the names in it: whoever changes what such a place shows
+        runs it again.</p>
+</section>
+</section>
+<section id="dev-books-checks" class="section">
+<h2 class="title"><span class="label">19.4. </span>The Checks</h2>
+<p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span><span id="dev-books-checks-indexterm-2" class="indexterm"></span>One command holds the set without an engine:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 docs/tools/build.py --check</code></pre>
+<p class="para">It holds three things itself and then runs the two scripts
+      beside it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">every entity of the set names a file that is
+        there, and stands somewhere, in the set or in a chapter; every
+        file under <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/</code> is a
+        chapter of the set;</p>
+</li>
+<li class="listitem"><p class="para">an ID is said once in the whole set
+        (<a class="xref" href="dev-books.htm#dev-books-ids">Section 19.9.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">every page that lies in
+        <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code> is still made: a book,
+        a part, a chapter, an appendix or an index of the set has the
+        ID the page is named after;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code>: what
+        the Developer's Guide marks up as a name of the sources is one
+        (<a class="xref" href="dev-books.htm#dev-books-names">Section 19.9.4</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code>: a
+        set in another language is the English one chapter by chapter
+        (<a class="xref" href="dev-books.htm#dev-books-languages">Section 19.8</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">No chapter of this set is made from a template, so the script
+      has nothing to build; called without the option it says so. That
+      the document is valid is asked of <b class="command">xmllint</b>,
+      where the set lies beside
+      <code class="filename">docs<span class="nb">/d</span>ocbook/</code>:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> docs &#38;&#38; xmllint --noout --valid scaly-book.xml</code></pre>
+</section>
+<section id="dev-books-setting" class="section">
+<h2 class="title"><span class="label">19.5. </span>Setting the Books: One Command</h2>
+<p class="para"><span id="dev-books-setting-indexterm-1" class="indexterm"></span><span id="dev-books-setting-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> sets the set, to pages
+      or to a PDF for each book:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</span>.sh html <var class="replaceable">directory</var> [<var class="replaceable">language</var>]
+DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</span>.sh pdf  <var class="replaceable">directory</var> [<var class="replaceable">language</var>]</code></pre>
+<p class="para">The engine is the program <b class="command">dazzle</b>, which
+      <b class="command">.<span class="nb">/m</span>kp</b> builds where the engine's repository
+      lies beside this one
+      (<code class="filename made">scalyc/<wbr>build/<wbr>dazzle</code>). For
+      <code class="literal">html</code> the script writes
+      <code class="filename made">index.html</code>, the first page of
+      the set with the contents of its three books, and a page for each
+      book, part, chapter, appendix and index, named after the ID of
+      its element with <code class="literal">.htm</code> behind it (the index
+      with the ID <code class="literal">index</code> is
+      <code class="filename made">index-<wbr>index.htm</code>); beside them
+      the style sheet and the two files of the search the stylesheets
+      write, and the style sheet and the two scripts of
+      <code class="filename">docs<span class="nb">/b</span>ook/</code>. With
+      <code class="envar">SCALY</code> naming the tool it runs
+      <code class="filename">docs<span class="nb">/r</span>unnable.py</code> over the pages; without, no
+      listing has a Run button and a line says so. With
+      <code class="envar">SET_PDFS</code> naming where the PDFs lie, the first page
+      leads to all of them and every page of a book to the PDF of its
+      book. For
+      <code class="literal">pdf</code> it writes
+      <code class="filename made">scaly-<wbr>install.pdf</code>,
+      <code class="filename made">scaly-<wbr>user.pdf</code> and
+      <code class="filename made">scaly-<wbr>developer.pdf</code>, and says of
+      each how many pages it has and which fonts it is set in. An error
+      the engine says fails the script; the head of the script says
+      every variable it reads.</p>
+<section id="dev-books-set-book" class="section">
+<h3 class="title"><span class="label">19.5.1. </span>One Book of the Set by Itself</h3>
+<p class="para"><span id="dev-books-set-book-indexterm-1" class="indexterm"></span>A PDF is one book. The script names the book for the run,
+        <code class="literal"><span class="nb">-V</span> '(define %set<span class="nb">-b</span>ook% "book<span class="nb">-u</span>ser")'</code>, and the
+        stylesheets of the outfit set that book alone, with its own
+        title page, contents, page numbers and index. A reference that
+        leads into another book of the set says the title of that book
+        and is no link in the file. The pages of HTML are set in one run
+        for the whole set, and there such a reference is a link like
+        any other.</p>
+</section>
+<section id="dev-books-fonts" class="section">
+<h3 class="title"><span class="label">19.5.2. </span>The Fonts of the PDFs</h3>
+<p class="para"><span id="dev-books-fonts-indexterm-1" class="indexterm"></span>The text of the PDFs is set in Latin Modern Roman, whose files
+        lie in <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>, so that the text
+        is set in the same face on every machine. The script hands that
+        directory to the engine before the directories of the system's
+        fonts (<code class="envar">DAZZLE_<wbr>FONTS</code>) and fails where none of the
+        fonts of a finished PDF matches <code class="envar">SET_FONTS</code>, which
+        is <code class="literal">LMRoman</code> unless it is said otherwise. The
+        headings, the listings and single signs are set in fonts of the
+        machine.</p>
+</section>
+</section>
+<section id="dev-books-outfit" class="section">
+<h2 class="title"><span class="label">19.6. </span>The Copy of the Outfit</h2>
+<p class="para"><span id="dev-books-outfit-indexterm-1" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>ocbook/</code> is a copy of the outfit for
+      DocBook, which belongs to another project, the editor dazy: the
+      document type <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy.dtd</code>
+      (DocBook 5.2.1 as a DTD), the declaration
+      <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>xml.dcl</code>, and the stylesheets in
+      <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/</code>.
+      <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code> says its version
+      and lists every file with a checksum. A script of that project,
+      <code class="filename made">docbook/<wbr>outfit.py</code>, lays a copy
+      and renews one:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <var class="replaceable">dazy</var>/docbook/outfit.py docs/docbook</code></pre>
+<p class="para">A document names its document type by the public identifier
+      of the outfit and the file in the copy, and the engine is given
+      the declaration before the document:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> set PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span> <span class="s">"docbook/dazy.dtd"</span> [</code></pre>
+<p class="para"><span id="dev-books-outfit-indexterm-2" class="indexterm"></span>What the books of Scaly want otherwise stands in the two
+      stylesheets of <code class="filename">docs<span class="nb">/d</span>sssl/</code>, each a few
+      definitions over the outfit's: the names of the pages
+      (<code class="literal">.htm</code>, the addresses the site has had), the
+      look and the scripts of <code class="filename">docs<span class="nb">/b</span>ook/</code>, the ways
+      out of a page, the text face, one flow of chapters in print.</p>
+</section>
+<section id="dev-books-adding" class="section">
+<h2 class="title"><span class="label">19.7. </span>Adding a Chapter, and a Book</h2>
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter is four steps:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">the file,
+        <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr><var class="replaceable">id</var>.xml</code>,
+        with one <code class="tag">chapter</code> that has the ID;</p>
+</li>
+<li class="listitem"><p class="para">an entity for it in the internal subset of
+        <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, and the reference to
+        that entity where the chapter stands in its book;</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y
+        --c</span>heck</b>;</p>
+</li>
+<li class="listitem"><p class="para">the set once to pages and once to PDFs, without
+        a word of the engine.</p>
+</li>
+</ol>
+</div>
+<p class="para">A fourth book is a <code class="tag">book</code> of the set with an ID
+      <code class="literal">book-<var class="replaceable">name</var></code>, an
+      <code class="tag">info</code> with title, subtitle and abstract, and an
+      <code class="tag">index</code> with an ID of its own. The script that sets the
+      books finds the books by their IDs and writes
+      <code class="filename made">scaly-<wbr><var class="replaceable">name</var>.pdf</code>;
+      the card on the site is written from the <code class="tag">info</code>.</p>
+</section>
+<section id="dev-books-languages" class="section">
+<h2 class="title"><span class="label">19.8. </span>A Set in Another Language</h2>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The set is written in English. A set in another language is a
+      second document beside it,
+      <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code> for
+      German, whose root says the language
+      (<code class="tag">xml:lang</code>) and whose entities have
+      the names of the English ones and name the files of the same
+      names in a directory of the language:
+      <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>de/<wbr>tutorial.xml</code>
+      for <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>.
+      <b class="command">docs<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h h</span>tml
+      <var class="replaceable">directory</var> de</b> sets it into
+      <code class="filename made"><var class="replaceable">directory</var><span class="nb">/d</span>e/</code>
+      under the same names, and the script of the site lays that
+      directory under the English pages and writes a second line into
+      every card. There is no such set yet: asked for one, the script
+      says so and fails, and
+      <code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code> says there is
+      nothing to hold.</p>
+<p class="para">One thing a second language still needs: the ways out of a
+      page that <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> and
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> write (the fonts of the
+      site, the tour, the way back to scaly.io, the icon, the compiler
+      a Run button starts) are addresses
+      from the directory of the English pages, one directory above
+      where the pages of another language lie.</p>
+<p class="para"><cite class="citetitle">Machine Learning with Scaly</cite> has its
+      two languages another way, which stays as it is: both in one
+      directory, the German pages with <code class="literal">.de</code> in their
+      names (<code class="filename made">field<wbr>.de.htm</code>).</p>
+</section>
+<section id="dev-books-must" class="section">
+<h2 class="title"><span class="label">19.9. </span>What Must Hold</h2>
+<section id="dev-books-ids" class="section">
+<h3 class="title"><span class="label">19.9.1. </span>An ID Is Said Once in the Set, and One the Site Has Stays</h3>
+<p class="para"><span id="dev-books-ids-indexterm-1" class="indexterm"></span><span id="dev-books-ids-indexterm-2" class="indexterm"></span><span id="dev-books-ids-indexterm-3" class="indexterm"></span>The pages of all three books lie in one directory, each named
+        after the ID of its element: the chapter with the ID
+        <code class="literal">tutorial</code> is
+        <code class="filename made">tutorial.htm</code>, and a section in
+        it is a place in that page, named after the section's ID. So an
+        ID must be said once in the whole set, not once in a book: two
+        chapters with one ID would be one file. And an ID that the site
+        has had must stay: the pages are linked from outside, and a
+        chapter that is given another ID takes its address away. Where
+        a text moves to another chapter, its section keeps its ID; the
+        script of the pages finds a place that moved by the titles the
+        search reads.</p>
+<p class="para"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b> says
+        an ID that is said twice and a page of
+        <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code> that would not be
+        written any more; <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> refuses to
+        lay pages when one that lay there is not among them.</p>
+</section>
+<section id="dev-books-generated-rule" class="section">
+<h3 class="title"><span class="label">19.9.2. </span>A Generated Chapter Is Changed in Its Generator</h3>
+<p class="para"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>,
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> and
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> are written again by
+        every <b class="command">.<span class="nb">/m</span>kp</b> that has an engine, and
+        <code class="filename">build.sh</code> begins with that script: a
+        change made in one of them is gone with the next build. The text of a section of the
+        reference that comes from a literate test is changed in
+        <code class="filename">tests<span class="nb">/*</span>.sgm</code>, a production in
+        <code class="filename">scaly.sgm</code>, the way either is written as
+        DocBook in <code class="filename">codegen/</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> generates the
+        four <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> and
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> in a scratch directory
+        and fails where a committed file is not what the generators
+        give; <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> is not among
+        the files it compares.</p>
+</section>
+<section id="dev-books-listings" class="section">
+<h3 class="title"><span class="label">19.9.3. </span>A Listing of the User's Guide Is a Whole Program With What It Prints, or Says It Is a Fragment</h3>
+<p class="para"><span id="dev-books-listings-indexterm-1" class="indexterm"></span>In the chapters <code class="filename">tests/<wbr>book/<wbr>run.sh</code> reads,
+        a <code class="tag">programlisting</code> without a role is a complete
+        program, and the <code class="tag">screen</code> elements behind it say what
+        it does: a screen of plain lines is what <b class="command">scal<span class="nb">y
+        r</span>un</b> prints; a screen whose first line begins with
+        <code class="literal">$ </code> is a transcript, each such line a command
+        and the lines under it what the command prints. A listing that
+        is a piece of a program, two files or a command line says
+        <code class="literal">role="fragment"</code> and is not run. A whole
+        program without its screen fails
+        <code class="filename">tests/<wbr>book/<wbr>listings.py</code>: the output stands
+        at the listing so that the reader sees it and the suite checks
+        it. A listing of the User's Guide says no language; the page's
+        script colours Scaly by the words of the grammar.</p>
+</section>
+<section id="dev-books-names" class="section">
+<h3 class="title"><span class="label">19.9.4. </span>What the Developer's Guide Marks Up as a Name Is One</h3>
+<p class="para"><span id="dev-books-names-indexterm-1" class="indexterm"></span>A book about code goes wrong silently: a file is moved, a
+        function renamed, and the chapter still says the old name.
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> reads every chapter
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>dev<span class="nb">-*</span>.xml</code> and holds
+        what it marks up:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a <code class="tag">filename</code> is a file of the
+          repository by its path from the root, a directory with a
+          slash at its end, or a pattern that matches something; what a
+          build makes and what lies outside the repository says
+          <code class="literal">role="made"</code> and is not looked
+          for;</p>
+</li>
+<li class="listitem"><p class="para">a <code class="tag">function</code>, <code class="tag">methodname</code>,
+          <code class="tag">classname</code>, <code class="tag">property</code> or
+          <code class="tag">constant</code> is written as the source writes it: every
+          part between dots occurs as a word in the sources: the
+          packages, the generators, the tests, the tools, the pages
+          under <code class="filename">web/</code>, the extensions, the
+          scripts of the site and of the books, and what else the list
+          at the head of the script names;</p>
+</li>
+<li class="listitem"><p class="para">an <code class="tag">envar</code> occurs as a word
+          there;</p>
+</li>
+<li class="listitem"><p class="para">a <code class="tag">programlisting</code> says its language,
+          and it is one the stylesheets colour
+          (<code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>html-<wbr>code.dsl</code> has
+          the list: <code class="literal">scaly</code>, <code class="literal">sh</code>,
+          <code class="literal">c</code>, <code class="literal">xml</code> and
+          others), and a <code class="tag">screen</code> says none;</p>
+</li>
+<li class="listitem"><p class="para">a chapter has the ID its file is named after,
+          and every section of it an ID that begins with the
+          chapter's.</p>
+</li>
+</ul>
+</div>
+<p class="para">A name the check refuses though it is right, a word of
+        another program, is marked up as what it is: <code class="tag">literal</code>
+        or <code class="tag">code</code>.</p>
+</section>
+<section id="dev-books-next" class="section">
+<h3 class="title"><span class="label">19.9.5. </span>A Path Below a Package Says the Version, and <b class="command">scal<span class="nb">y n</span>ext</b> Rewrites It</h3>
+<p class="para"><span id="dev-books-next-indexterm-1" class="indexterm"></span><span id="dev-books-next-indexterm-2" class="indexterm"></span>A path below a package is written with the directory of
+        its version, as it is
+        (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>).
+        When a package begins its next version,
+        <b class="command">scal<span class="nb">y n</span>ext</b> renames the directory and
+        rewrites every tracked file that names the old one
+        (<a class="xref" href="dev-cli.htm#dev-cli-next">Section 11.4.7</a>): the chapters are such files,
+        and their paths follow by themselves. Two things need a
+        reader. A
+        <code class="tag">screen</code> that shows such a path as what a command
+        printed is rewritten with the rest, and then shows an output
+        nobody saw: after a new version the chapters the command
+        changed are read, not only committed. And a path that is not
+        written out in one piece is left as it was. The command names
+        the files, the first twelve of them, that spell the old number
+        in a path it did not follow; and
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> says a
+        <code class="tag">filename</code> of the Developer's Guide that now names
+        nothing. Nothing of the kind holds the other two books.</p>
+</section>
+<section id="dev-books-sgml" class="section">
+<h3 class="title"><span class="label">19.9.6. </span>A Stylesheet Is Read as SGML: No Two Hyphens in Its Comment</h3>
+<p class="para"><span id="dev-books-sgml-indexterm-1" class="indexterm"></span>The two stylesheets of <code class="filename">docs<span class="nb">/d</span>sssl/</code> are
+        SGML documents, and the comment at their head is an SGML
+        comment, which two hyphens end. A sentence there with a dash
+        typed as two hyphens ends the comment in its middle, and the
+        engine says <span class="quote">“invalid comment declaration”</span> and sets
+        nothing. A dash in that comment is a comma or a colon. Inside
+        the body, where the definitions stand, a line that begins with
+        semicolons is a comment of the language and may say what it
+        likes. <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> fails with the
+        engine's words.</p>
+</section>
+<section id="dev-books-outfit-copy" class="section">
+<h3 class="title"><span class="label">19.9.7. </span>The Copy of the Outfit Is Not Changed Here</h3>
+<p class="para"><span id="dev-books-outfit-copy-indexterm-1" class="indexterm"></span>A file of <code class="filename">docs<span class="nb">/d</span>ocbook/</code> that is
+        changed in this repository no longer has the checksum its stamp
+        says, and the script that renews the copy does not write over a
+        copy that was changed. What a book of Scaly wants otherwise is
+        a definition in <code class="filename">docs<span class="nb">/d</span>sssl/</code>; what the
+        outfit lacks is changed in its own project and comes here with
+        the next version. After a renewal every book is set again and
+        its pages are compared with those before: a newer outfit may
+        break lines and pages elsewhere.</p>
+</section>
+<section id="dev-books-tree" class="section">
+<h3 class="title"><span class="label">19.9.8. </span>Setting the Books Writes Nothing Into the Tree</h3>
+<p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> copies the set, the
+        chapters, the stylesheets and the outfit to a scratch directory
+        and starts the engine there; the pages and the PDFs go where
+        the caller says. So a run sets what lies in the working tree
+        and leaves no file behind that a later commit would take along,
+        and two runs do not write over each other.</p>
+</section>
+<section id="dev-books-languages-step" class="section">
+<h3 class="title"><span class="label">19.9.9. </span>Two Sets Stay in Step by Their IDs</h3>
+<p class="para">A page in one language has the name of the page in the
+        other, and a reference of one is a reference of the other, only
+        while both sets have the same books, parts, chapters and
+        sections under the same IDs. <code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code>
+        holds a set in another language against the English one: the
+        entities by name and in order, what the set is made of, and in
+        every chapter the elements that have an ID, element by element,
+        and the listings and screens by number and language. A title is
+        translated; an ID is not.</p>
+</section>
+</section>
+<section id="dev-books-tests" class="section">
+<h2 class="title"><span class="label">19.10. </span>What Holds the Books</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What</th>
+<th class="entry" scope="col">Holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b></td>
+<td class="entry">the set against its files, the IDs, the pages of the
+              site, the names of the Developer's Guide, a second
+              language</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code></td>
+<td class="entry">that the set is set, to pages and to three PDFs,
+              and what the engine says of it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code></td>
+<td class="entry">the programs of the tour and of the playground's
+              chapters</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>book/<wbr>run.sh</code></td>
+<td class="entry">the programs of the part on scaling, with their
+              output</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">the programs of five chapters of the User's Guide
+              and the commands of the book Installation; not a step of
+              the bar</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code></td>
+<td class="entry"><cite class="citetitle">Machine Learning with Scaly</cite>,
+              in both languages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code></td>
+<td class="entry">that the generated chapters, but for the grammar's,
+              are what the generators give</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-portal.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. The Site, scaly.io</span></a><a rel="next" class="next" href="dev-change.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. How a Change Is Made</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-keeping">
+  <title>A Newer Version, Another One, and Taking Scaly Away</title>
+  <para>What is installed stays as it is until an installer is run
+    again: the three programs look for no newer version and fetch
+    nothing of Scaly by themselves. This chapter says how to see which
+    version is installed, how a newer one or a particular one is taken,
+    what such a run replaces and what it leaves, where else Scaly can
+    be put, what the cache is and how it is emptied, and how everything
+    is taken away again.</para>
+
+  <section xml:id="install-keeping-which">
+    <title>Which Version Is Installed</title>
+    <para><indexterm><primary>versions of Scaly</primary></indexterm><indexterm><primary><filename>VERSION</filename></primary></indexterm>The version of an installed toolchain is the one line of the
+      file <filename role="made">VERSION</filename> in it:</para>
+    <screen>$ cat ~/.scaly/toolchain/VERSION
+0.2.38</screen>
+    <para>On Windows the file is
+      <filename role="made">%USERPROFILE%\.scaly\toolchain\VERSION</filename>.
+      The programs have no option that prints it:
+      <command>scaly</command> and <command>scalyc</command> both
+      refuse <option>--version</option> as something they do not
+      know.</para>
+  </section>
+
+  <section xml:id="install-keeping-newer">
+    <title>A Newer Version</title>
+    <para><indexterm><primary>installing</primary><secondary>a newer version</secondary></indexterm>The command that installed Scaly installs the newest version
+      over it:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | sh</programlisting>
+    <programlisting language="sh">irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>It is the same run as the first one, the question about the
+      license included (<xref linkend="install-installer-steps"/>). The
+      new toolchain is fetched, unpacked beside the installed one, and
+      proved there; only when it has passed that check does it take the
+      old one's place. A run that fails on the way leaves the
+      installed version as it was.</para>
+    <para>What such a run replaces is the directory
+      <filename role="made">toolchain</filename> as a whole — programs,
+      packages, seed, runtime archive — and, on macOS and Linux, the
+      three links in <filename role="made">bin</filename>. What it
+      leaves:</para>
+    <itemizedlist>
+      <listitem>
+        <para>the cache. What was compiled with the old version lies
+          there under keys the new version does not ask for; it is not
+          wrong, only unused, and
+          <userinput>scaly clean</userinput> removes it
+          (<xref linkend="install-keeping-cache"/>);</para>
+      </listitem>
+      <listitem>
+        <para>the packages fetched from git repositories;</para>
+      </listitem>
+      <listitem>
+        <para>the programs <userinput>scaly install</userinput> built,
+          in <filename role="made">bin</filename>. They are the
+          programs they were, built with the version of that
+          day;</para>
+      </listitem>
+      <listitem>
+        <para>the REPL's history, and anything you put into the prefix
+          yourself;</para>
+      </listitem>
+      <listitem>
+        <para>the line in your shell's profile, or the two entries of
+          the <envar>Path</envar> on Windows: they name places that
+          stay.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Nothing you changed inside
+      <filename role="made">toolchain</filename> survives: the
+      directory is removed, not merged. That holds for the file
+      <filename role="made">CC</filename> too: the installer writes it
+      anew, or leaves it out, by the C compiler it finds this
+      time.</para>
+    <para>Close an editor that uses Scaly before the installer is run,
+      and start it again afterwards: a language server that is running
+      is the old one.</para>
+  </section>
+
+  <section xml:id="install-keeping-version">
+    <title>A Particular Version</title>
+    <para><indexterm><primary><envar>SCALY_VERSION</envar></primary></indexterm><envar>SCALY_VERSION</envar> names the version to install,
+      newer or older than the one in place:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
+    <programlisting language="sh">$env:SCALY_VERSION = '0.2.38'; irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>A version that is out does not change, so the same number is
+      the same toolchain every time, and its archives are checked
+      against the checksums of that version
+      (<xref linkend="install-verifying-installer"/>). This is the way
+      back to an older version as well: there is one toolchain in a
+      prefix, and installing a version replaces whichever is there. Where
+      the version asked for cannot be fetched, the installer says so,
+      and that versions before 0.2.29 are no longer offered.</para>
+    <para>Remember that in PowerShell the variable stays set in the
+      window: a later run there takes that version again until the
+      variable is removed
+      (<userinput>Remove-Item Env:SCALY_VERSION</userinput>).</para>
+  </section>
+
+  <section xml:id="install-keeping-place">
+    <title>Another Place, and Two Versions Side by Side</title>
+    <para><indexterm><primary>prefix</primary></indexterm><indexterm><primary><envar>SCALY_PREFIX</envar></primary></indexterm><envar>SCALY_PREFIX</envar> names the directory Scaly is
+      installed into:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX="$HOME/scaly-0.2.38" SCALY_VERSION=0.2.38 SCALY_NO_MODIFY_PATH=1 sh</programlisting>
+    <para>The directory must be one you may write: the installer writes
+      the prefix with your own rights and uses no
+      <command>sudo</command> for it. A toolchain in a prefix of its
+      own does not touch the one in
+      <filename role="made">~/.scaly</filename>, so two versions can lie
+      side by side this way; which of them a bare
+      <command>scaly</command> starts is a matter of the
+      <envar>PATH</envar> alone, and
+      <envar>SCALY_NO_MODIFY_PATH</envar><literal>=1</literal> keeps
+      the second installation from adding itself to it. A program
+      started by its full path finds its own packages
+      (<xref linkend="install-installer-layout"/>).</para>
+    <para>The two share what does not follow the prefix: the cache, the
+      fetched packages and the REPL's history in
+      <filename role="made">.scaly</filename>
+      of your home directory. The cache is made for that — what one
+      version compiled, another does not take for its own.</para>
+    <para>An installed prefix can also be moved or renamed as a whole:
+      the links in it are relative, and the programs find their packages
+      by where they lie. What names the prefix is outside it: the line
+      in the shell's profile, which you change by hand.</para>
+    <para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>One variable can lead an installed program astray:
+      <envar>SCALY_HOME</envar>. No installer sets it, and an installed
+      program needs none; but one that is set — for a checkout of the
+      sources, say (<xref linkend="install-source"/>) — is obeyed by
+      the installed programs too, and they then read the packages of
+      that directory.</para>
+  </section>
+
+  <section xml:id="install-keeping-cache">
+    <title>The Cache</title>
+    <para><indexterm><primary>cache</primary></indexterm><indexterm><primary><command>scaly clean</command></primary></indexterm>The first time a program uses a package, the package is
+      compiled, and the result is kept:
+      in <filename role="made">~/.scaly/cache</filename>, on Windows
+      <filename role="made">%USERPROFILE%\.scaly\cache</filename>, or
+      where <envar>SCALY_CACHE</envar> says
+      (<xref linkend="mod-package-cache"/>). Every file there was made
+      from sources and is made again when it is needed. The cache only
+      grows: each change to a package and each new version of the
+      toolchain leaves the files of the state before.</para>
+    <programlisting language="sh">scaly clean</programlisting>
+    <para>empties it and says how many files it removed. It removes the
+      cache and nothing else: the packages fetched from git and the
+      programs <userinput>scaly install</userinput> built stay. The
+      next build compiles the standard library again and takes that
+      much longer, once.</para>
+  </section>
+
+  <section xml:id="install-keeping-away">
+    <title>Taking Scaly Away</title>
+    <para><indexterm significance="preferred"><primary>uninstalling</primary></indexterm><indexterm><primary><filename role="made">~/.scaly</filename></primary></indexterm>What the installers installed has no uninstaller and needs
+      none: it is one directory and one line. On macOS and Linux:</para>
+    <programlisting language="sh">rm -rf ~/.scaly</programlisting>
+    <para>and remove the line the installer added to your shell's
+      profile, the one that ends in
+      <literal># added by scaly-install</literal>
+      (<xref linkend="install-installer-path"/> says which file).
+      Before you do, know what else lies in that directory: the cache
+      and the fetched packages, which are made again when needed; the
+      programs <userinput>scaly install</userinput> built; the REPL's
+      history; and a key for a cluster, if you made one
+      (<xref linkend="scaling-machines"/>).</para>
+    <para>On Windows, in PowerShell:</para>
+    <programlisting language="sh">Remove-Item -Recurse "$env:USERPROFILE\.scaly"</programlisting>
+    <para>and remove the two entries the installer appended to the
+      <envar>Path</envar> of your user account, the directories
+      <filename role="made">toolchain\libexec</filename> and
+      <filename role="made">bin</filename> of the prefix.</para>
+    <para>If Scaly was installed with <envar>SCALY_PREFIX</envar>, the
+      prefix is the directory to remove, and
+      <filename role="made">.scaly</filename> of your home directory,
+      with the cache, the fetched packages and the REPL's history, is a
+      second one. A cache, fetched packages or installed programs that
+      <envar>SCALY_CACHE</envar>, <envar>SCALY_PACKAGES</envar> or
+      <envar>SCALY_BIN</envar> put elsewhere lie where the variable
+      says.</para>
+    <para>Not removed by this, because it was not Scaly's: a C compiler the installer fetched — Apple's Command
+      Line Tools, <command>clang</command> from the system's packages,
+      the Visual Studio Build Tools —, which is removed the way the
+      system removes its software; LLVM 21, if you installed it for a
+      build from the seed; and the extensions in your editors, which
+      the editors remove.</para>
+  </section>
+</chapter>

@@ -1,0 +1,287 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-what">
+  <title>What There Is to Install</title>
+  <para>Scaly is installed by one command, into one directory of your
+    own, without the rights of an administrator. This chapter says what
+    that command brings, for which systems it brings it built, what a
+    machine must have beforehand, and where everything comes from. The
+    chapters behind it go through the installers step by step
+    (<xref linkend="install-installer"/>), through a newer version and
+    the way back (<xref linkend="install-keeping"/>), the extensions for
+    two editors (<xref linkend="install-editors"/>), a checkout of the
+    sources (<xref linkend="install-source"/>), and what can be checked
+    about a download (<xref linkend="install-verifying"/>).</para>
+
+  <section xml:id="install-what-programs">
+    <title>Three Programs</title>
+    <variablelist>
+      <varlistentry>
+        <term><command>scaly</command></term>
+        <listitem>
+          <para><indexterm><primary>toolchain</primary></indexterm>The tool, and the program you will start most:
+            <userinput>scaly run</userinput> compiles a program and runs
+            it, <userinput>scaly build</userinput> makes an executable,
+            <userinput>scaly test</userinput> runs a file's tests, and
+            <command>scaly</command> alone is the REPL. Its commands are
+            in <xref linkend="tools"/>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>scalyc</command></term>
+        <listitem>
+          <para>The compiler by itself, with the command line of a C
+            compiler (<option>-o</option>, <option>-c</option>,
+            <option>-S</option>, <option>-O2</option>): what a build
+            system calls.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>scalyls</command></term>
+        <listitem>
+          <para><indexterm><primary>language server</primary><secondary>installed with the toolchain</secondary></indexterm>The language server. An editor starts it; you do not
+            (<xref linkend="install-editors"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>The ready-made programs have LLVM linked into them and load
+      nothing but the libraries of the system itself. No LLVM is
+      installed with them and none is needed to use them.</para>
+  </section>
+
+  <section xml:id="install-what-beside">
+    <title>What Comes With the Programs</title>
+    <para>Beside the programs the installer lays what they read and what
+      the license asks for:</para>
+    <variablelist>
+      <varlistentry>
+        <term>The packages, as sources</term>
+        <listitem>
+          <para><indexterm><primary>standard packages</primary></indexterm>The standard library, <literal>scaly</literal>, and
+            the standard packages <literal>http</literal>,
+            <literal>https</literal>, <literal>tls</literal>,
+            <literal>json</literal>, <literal>compress</literal>,
+            <literal>pg</literal>, <literal>redis</literal>,
+            <literal>h3</literal>, <literal>sqlite</literal> and
+            <literal>tds</literal>. They are installed as source files,
+            every version directory a package has. A package is compiled
+            the first time a program uses it, and what was compiled is
+            kept in a cache (<xref linkend="install-installer-layout"/>).
+            The sources of the compiler, of the tool and of the language
+            server are not among them.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>The runtime archive</term>
+        <listitem>
+          <para><indexterm><primary>runtime archive</primary></indexterm>The standard library compiled, as one archive
+            (<filename role="made">libscaly.a</filename>, on Windows
+            <filename role="made">libscaly.lib</filename>), which
+            <userinput>scalyc -o</userinput> links a program against.
+            <userinput>scaly build</userinput> takes its packages out of
+            the cache instead.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>The seed</term>
+        <listitem>
+          <para><indexterm><primary>seed</primary></indexterm>The three programs as LLVM IR, seven text files with
+            their checksums. Where no ready-made programs fit a machine,
+            the installer builds the programs from these files
+            (<xref linkend="install-installer-seed"/>); where they fit,
+            the seed lies there unused. One C++ file lies beside it,
+            <filename role="made">wasm_eh.cpp</filename>, which that build compiles
+            too. <xref linkend="appendix-bootstrap"/> says what the seed
+            is.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>The licenses and the version</term>
+        <listitem>
+          <para><filename>LICENSE</filename>, Scaly's own (MIT);
+            <filename>THIRD-PARTY-LICENSES.txt</filename>, those of the
+            software that is linked into the programs; and
+            <filename>VERSION</filename>, one line with the version of
+            the toolchain.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="install-what-systems">
+    <title>The Systems, and What Each Gets</title>
+    <para><indexterm><primary>systems</primary></indexterm><indexterm><primary>archives of a version</primary></indexterm>A version of the toolchain is seven archives. One is the same
+      for every system: the packages and the seed. The other six hold
+      the programs, built for one system each:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="5*"/>
+        <colspec colwidth="6*"/>
+        <thead>
+          <row>
+            <entry>Archive</entry>
+            <entry>For</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>.tar.gz</filename></entry>
+            <entry>every system: the packages, the seed, the licenses,
+              <filename>VERSION</filename></entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-darwin-arm64.tar.gz</filename></entry>
+            <entry>macOS 26 and newer on Apple silicon</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-darwin-x86_64.tar.gz</filename></entry>
+            <entry>macOS 15 and newer on Intel</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-linux-x86_64.tar.gz</filename></entry>
+            <entry>Linux with glibc 2.35 or newer on x86-64, on a
+              processor of the level x86-64-v2 (SSE4.2 and POPCNT, which
+              processors have had since 2009)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-linux-aarch64.tar.gz</filename></entry>
+            <entry>Linux with glibc 2.35 or newer on arm64</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-windows-x86_64.zip</filename></entry>
+            <entry>Windows 10 and newer on x64</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-<replaceable>version</replaceable>-windows-arm64.zip</filename></entry>
+            <entry>Windows on arm64</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>The Linux archives are built on AlmaLinux 9, the oldest
+      system they are meant for, because a Linux program starts on the C
+      library it was linked against and on newer ones. So they start on
+      RHEL 9 and its rebuilds, on Debian 12, on Ubuntu 22.04, and on
+      what is newer than these. RHEL 9 is in that list although its C
+      library is called 2.34: it carries the function of 2.35 that the
+      programs ask for.</para>
+    <para><indexterm><primary>installing</primary><secondary>the two routes</secondary></indexterm>The installer for macOS and Linux does not go by the name of a
+      system. It asks for the archive of the system and the processor
+      the machine reports, unpacks it, and lets the compiler in it
+      compile a program of one line. If that works, the programs are
+      taken. If there is no such archive, or if the compiler does not
+      start — an older macOS, an older C library —, the installer
+      builds the three programs on the machine, from the seed. That is
+      the second route, and it needs LLVM 21
+      (<xref linkend="install-installer-seed"/>). The installer says
+      which route it takes and why.</para>
+    <para>On Windows there is one route. The installer takes the
+      ready-made programs or installs nothing; it does not build from
+      the seed.</para>
+  </section>
+
+  <section xml:id="install-what-needs">
+    <title>What a Machine Must Have</title>
+    <para><indexterm><primary>installing</primary><secondary>what a machine must have</secondary></indexterm>To install, on macOS and Linux: <command>curl</command> or
+      <command>wget</command>, and <command>tar</command>. The installer
+      stops at once without them. With <command>sha256sum</command> or
+      <command>shasum</command> it checks what it fetched; without
+      either it installs unchecked and says so
+      (<xref linkend="install-verifying-installer"/>).</para>
+    <para>To install, on Windows: Windows PowerShell 5.1 and the
+      <command>tar.exe</command> of the system directory, which Windows
+      has had since Windows 10, version 1803.</para>
+    <para><indexterm><primary>C compiler</primary><secondary>what needs one</secondary></indexterm>To <emphasis>build</emphasis> a program, a machine needs
+      something that links it: a C compiler on macOS and Linux
+      (<command>clang</command> is what the programs call unless told
+      otherwise; on macOS it comes with Apple's Command Line Tools), the
+      Visual Studio Build Tools on Windows. On macOS and Linux the same
+      C compiler compiles the C files a package may bring. Running a
+      program with
+      <userinput>scaly run</userinput>, running tests with
+      <userinput>scaly test</userinput> and the REPL need none of it:
+      there the program is compiled and run inside the tool. So Scaly
+      installs on a machine without a C compiler, and the installer
+      fetches one afterwards unless it is told not to
+      (<xref linkend="install-installer-tools"/>).</para>
+    <para>To be built from the seed, Scaly needs LLVM 21 and a C
+      compiler before the installer is started; that route fetches
+      neither (<xref linkend="install-installer-seed"/>).</para>
+    <para><command>git</command> is not needed to install: the
+      installers do not call it. The tool calls it for what is fetched
+      from a git repository: a package a program declares with its
+      source (<xref linkend="mod-package-source"/>), and a program
+      built with <userinput>scaly install</userinput>
+      (<xref linkend="tut-install-program"/>). It calls it as well for
+      <userinput>scaly next</userinput> and
+      <userinput>scaly publish</userinput>, which work in a git
+      repository of packages.</para>
+  </section>
+
+  <section xml:id="install-what-where">
+    <title>Where It Comes From</title>
+    <para><indexterm><primary>downloads</primary></indexterm>Everything an installer fetches of Scaly comes from one
+      place, <uri>https://scaly.io/downloads/</uri>:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="5*"/>
+        <colspec colwidth="6*"/>
+        <thead>
+          <row>
+            <entry>File</entry>
+            <entry>What it is</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">latest</filename></entry>
+            <entry>one line: the newest version</entry>
+          </row>
+          <row>
+            <entry>the seven archives</entry>
+            <entry>as the table above names them</entry>
+          </row>
+          <row>
+            <entry><filename role="made">SHA256SUMS-<replaceable>version</replaceable></filename></entry>
+            <entry>the SHA-256 of that version's files; the same file
+              for the newest version is
+              <filename role="made">SHA256SUMS</filename></entry>
+          </row>
+          <row>
+            <entry><filename role="made"><replaceable>archive</replaceable>.buildinfo</filename>, <filename role="made">scaly-<replaceable>version</replaceable>-<replaceable>system</replaceable>.profdata</filename></entry>
+            <entry>for each archive of programs, what it was made from
+              and with; no installer reads them
+              (<xref linkend="install-verifying-rebuild"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">THIRD-PARTY-LICENSES.txt</filename></entry>
+            <entry>the licenses of what is linked into the programs,
+              to read before installing</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scaly-vscode.vsix</filename>, <filename role="made">scaly-visualstudio.vsix</filename></entry>
+            <entry>the extensions for the editors
+              (<xref linkend="install-editors"/>)</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>The two installers themselves are
+      <uri>https://scaly.io/install.sh</uri> and
+      <uri>https://scaly.io/install.ps1</uri>, and in the repository
+      <filename>docs/website/install.sh</filename> and
+      <filename>docs/website/install.ps1</filename>. They are text;
+      either can be read before it is run. The page
+      <uri>https://scaly.io/download/</uri> shows the command for the
+      system it is opened on.</para>
+    <para><indexterm><primary>versions of Scaly</primary></indexterm>The toolchain has a version of its own, a number like
+      <literal>0.2.38</literal>. A version that is out does not change:
+      its archives stay the bytes they were. An installer that is asked
+      for no version reads <filename role="made">latest</filename> and
+      takes what that names. The packages have versions of their own,
+      which are not the toolchain's
+      (<xref linkend="mod-package-versions"/>).</para>
+    <para>The sources are the repository
+      <uri>https://github.com/rschleitzer/Scaly</uri>.
+      <xref linkend="install-source"/> says what a checkout is good for
+      and what it needs.</para>
+  </section>
+</chapter>

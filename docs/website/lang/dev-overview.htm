@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What Scaly Is Made Of – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-work.htm" title="Part I. Getting to Work">
+<link rel="prev" href="part-dev-work.htm" title="Part I. Getting to Work">
+<link rel="next" href="dev-building.htm" title="Chapter 2. Building It">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-work.htm">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 1. What Scaly Is Made Of</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.htm" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.htm" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-building.htm" title="Chapter 2. Building It"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What Scaly Is Made Of</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-overview.htm#dev-overview-programs"><span class="label">1.1. </span>Three Programs out of Two Packages</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-layout"><span class="label">1.2. </span>The Repository, Directory by Directory</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-compiler"><span class="label">1.3. </span>The Modules of the Compiler</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-pipeline"><span class="label">1.4. </span>The Way of a Program from Source to a Binary</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-generated"><span class="label">1.5. </span>What Is Generated from the Grammar</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-must"><span class="label">1.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.htm#dev-overview-generated-edit"><span class="label">1.6.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-overview.htm#dev-overview-sibling"><span class="label">1.6.2. </span>The Tool Lies beside Its Compiler, Named Alike but for the c</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-overview.htm#dev-overview-where"><span class="label">1.7. </span>Where a Reader with a Task Goes</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-overview-indexterm-1" class="indexterm"></span>Scaly is a compiler, a tool around it and a language server,
+    all three written in Scaly, a standard library they and every
+    program link, a set of packages beside it, and what is needed to
+    build all of that from nothing but LLVM, a C compiler and, for
+    one file, a C++ compiler
+    (<a class="xref" href="dev-building.htm#dev-building-needs">Section 2.1</a>). This
+    chapter says what lies where in the repository, how the three
+    programs are cut out of the packages, which way a program takes
+    from its source to a binary, and where a reader with a task goes
+    next.</p>
+<section id="dev-overview-programs" class="section">
+<h2 class="title"><span class="label">1.1. </span>Three Programs out of Two Packages</h2>
+<p class="para"><span id="dev-overview-programs-indexterm-1" class="indexterm"></span>What is built and handed out is three programs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">scalyc</b>, the compiler</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-programs-indexterm-2" class="indexterm"></span>A command line like a C compiler's: a source file, an
+            output, and options. Its root is
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>main<wbr>.scaly</code>, whose
+            <code class="function">main</code> does nothing but call
+            <code class="methodname">cli.main</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">scaly</b>, the tool</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-programs-indexterm-3" class="indexterm"></span>The REPL and the commands that run, build and test a
+            program and keep packages in a cache. Its root is
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scaly_<wbr>main<wbr>.scaly</code>,
+            which calls <code class="methodname">cli.tool_main</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">scalyls</b>, the language server</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-programs-indexterm-4" class="indexterm"></span>What an editor talks to. Its root is
+            <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>main<wbr>.scaly</code>, whose
+            <code class="function">main</code> asks
+            <code class="methodname">worker<wbr>.run_<wbr>if_<wbr>worker</code>, which does
+            the work and answers true when the program was started as
+            its own worker, and else starts
+            <code class="methodname">server.run</code>
+            (<a class="xref" href="dev-lsp.htm#dev-lsp-processes">Section 14.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The first two are roots of one package,
+      <code class="filename">packages/<wbr>scalyc/</code>: the compiler and the tool
+      are the same code behind two entry points
+      (<a class="xref" href="dev-cli.htm#dev-cli-roots">Section 11.1</a>). The language server is
+      a package of its own, <code class="filename">packages/<wbr>scalyls/</code>, and
+      declares the compiler's package as one it needs, because it finds
+      what it reports by running the compiler's own stages over the
+      text; it needs the package <code class="literal">json</code> as well. All
+      three need the standard package,
+      <code class="filename">packages/<wbr>scaly/</code>. Each program has the packages
+      it needs linked into it, so every one of the three holds a whole
+      compiler, and a change to the compiler's package is a change to
+      all three.</p>
+<p class="para">A build that makes a compiler makes the tool beside it,
+      under the same name but for the <code class="literal">c</code>
+      (<a class="xref" href="dev-overview.htm#dev-overview-sibling">Section 1.6.2</a>); the build from the
+      seed, <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, puts the
+      language server into the same directory. The one compiler that
+      stands alone is the first of a bootstrap, built from the seed
+      without the other two, which only compiles the next
+      (<a class="xref" href="dev-building.htm#dev-building-bootstrap">Section 2.6</a>).</p>
+</section>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.2. </span>The Repository, Directory by Directory</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Everything written in Scaly. A package is a directory
+            <code class="filename made">packages/<wbr><var class="replaceable">name</var>/<wbr><var class="replaceable">version</var>/</code>
+            with a root file
+            <code class="filename made"><var class="replaceable">name</var>.scaly</code>
+            in it and its modules in a directory of the same name
+            beside that file. The version directory is part of every
+            path. A script that names one file writes the path out, as
+            this book does; a script that works on whichever version
+            is there asks <code class="filename">tools/<wbr>version.sh</code>, which
+            prints the version of a package that is being worked on,
+            the highest one under
+            <code class="filename made">packages/<var class="replaceable">name</var>/</code>
+            (<a class="xref" href="dev-packages.htm#dev-packages-paths">Section 13.7.4</a>).
+            The file
+            <code class="filename made">packages/<wbr><var class="replaceable">name</var>/<wbr>published</code>
+            lists the versions that were published, a line each, and a
+            line there does not change. A package may have files in C
+            or assembly among its modules; the tool compiles them with
+            it (<a class="xref" href="dev-packages.htm#dev-packages-native">Section 13.5</a>).
+            <a class="xref" href="dev-packages.htm">Chapter 13</a> has the rules.</p>
+<p class="para">There are three kinds of packages. The standard
+            package <code class="filename">packages/<wbr>scaly/</code> is the
+            library and the runtime: memory in regions, containers and
+            strings, fibers and evented input and output, the
+            operating system, mathematics, tensors, drawings, vectors
+            that may live on a graphics card, what a program needs to
+            give work to other machines, and the prelude every program
+            gets (<a class="xref" href="dev-runtime.htm">Chapter 12</a>,
+            <a class="xref" href="dev-memory.htm">Chapter 8</a>). Under
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1<span class="nb">/w</span>eb/</code> lies what
+            hosts a program in a browser
+            (<a class="xref" href="dev-web.htm">Chapter 16</a>). The two packages of the
+            toolchain are <code class="filename">packages/<wbr>scalyc/</code> and
+            <code class="filename">packages/<wbr>scalyls/</code>. The others
+            — <code class="literal">compress</code>, <code class="literal">h3</code>,
+            <code class="literal">http</code>, <code class="literal">https</code>,
+            <code class="literal">json</code>, <code class="literal">pg</code>,
+            <code class="literal">redis</code>, <code class="literal">scalygpu</code>,
+            <code class="literal">sqlite</code>, <code class="literal">tds</code>,
+            <code class="literal">tls</code> — are what a program declares
+            when it needs them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">scaly.sgm</code>, <code class="filename">grammar.dtd</code>, <code class="filename">scaly.dcl</code>, <code class="filename">catalog</code>, <code class="filename">codegen/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>The grammar of the language is one SGML document,
+            <code class="filename">scaly.sgm</code>, with its document type and
+            its SGML declaration beside it. The stylesheets in
+            <code class="filename">codegen/</code> make source files from it:
+            the parser, the syntax tree and more
+            (<a class="xref" href="dev-overview.htm#dev-overview-generated">Section 1.5</a>). The script
+            that runs them is <code class="filename">mkp</code>.
+            <a class="xref" href="dev-grammar.htm">Chapter 5</a> is the chapter. The file
+            <code class="filename">grammar.xml</code> beside them is an older
+            set of productions that no script writes any more; the
+            productions of the book are
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>
+            (<a class="xref" href="dev-grammar.htm#dev-grammar-generators">Section 5.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">seed/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>The compiler, the tool and the language server as LLVM
+            IR, seven files of text and their checksums. A compiler
+            written in its own language cannot be built from its
+            sources alone; this is what a build begins with.
+            <a class="xref" href="dev-seed.htm">Chapter 3</a> says how it is made and
+            when it is made anew.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">trust/</code></dt>
+<dd class="listitem"><p class="para">The compiler once more, written out as C++ by the
+            compiler itself, and the scripts that build a compiler
+            from that C++ and compare the seed it emits with the one
+            in <code class="filename">seed/</code>
+            (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/</code>, <code class="filename">test.dtd</code></dt>
+<dd class="listitem"><p class="para">A directory for every suite, most of them with a
+            <code class="filename made">run.sh</code> that takes the
+            compiler to test as its argument, and four documents
+            <code class="filename">tests<span class="nb">/*</span>.sgm</code> of the document type
+            <code class="filename">test.dtd</code> from which both tests and
+            sections of the User's Guide are generated
+            (<a class="xref" href="dev-testing.htm">Chapter 4</a>). The one script there,
+            <code class="filename">tests/<wbr>platform.sh</code>, is read by the
+            suites and says what differs on Windows.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/</code></dt>
+<dd class="listitem"><p class="para">The scripts: the build from the seed and the
+            bootstrap (<a class="xref" href="dev-building.htm">Chapter 2</a>), the seed
+            (<a class="xref" href="dev-seed.htm">Chapter 3</a>), the run of all suites
+            (<a class="xref" href="dev-testing.htm">Chapter 4</a>), a release
+            (<a class="xref" href="dev-release.htm">Chapter 17</a>), and instruments that
+            report on the compiler's output.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">build.sh</code>, <code class="filename">mkp</code>, <code class="filename">mkt</code></dt>
+<dd class="listitem"><p class="para">The three scripts at the root: regenerate and build,
+            regenerate only, and a second name for the latter
+            (<a class="xref" href="dev-building.htm">Chapter 2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web/</code></dt>
+<dd class="listitem"><p class="para">Pages that run Scaly in a browser:
+            <code class="filename">web<span class="nb">/r</span>epl/</code> is the playground and the
+            tour with the compiler in the page, the other directories
+            are single showcases (<a class="xref" href="dev-web.htm">Chapter 16</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/</code></dt>
+<dd class="listitem"><p class="para">The extensions for two editors,
+            <code class="filename">editors/<wbr>vscode/</code> and
+            <code class="filename">editors/<wbr>visualstudio/</code>
+            (<a class="xref" href="dev-editors.htm">Chapter 15</a>); the server they start is
+            <b class="command">scalyls</b>
+            (<a class="xref" href="dev-lsp.htm">Chapter 14</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docs/</code></dt>
+<dd class="listitem"><p class="para">The books, the stylesheets that set them, and under
+            <code class="filename">docs<span class="nb">/w</span>ebsite/</code> the pages of the site
+            with the two installers
+            (<a class="xref" href="dev-books.htm">Chapter 19</a>,
+            <a class="xref" href="dev-portal.htm">Chapter 18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">demo/</code></dt>
+<dd class="listitem"><p class="para">Larger programs with scripts that run them, such as
+            <code class="filename">demo<span class="nb">/m</span>ann_<wbr>dist<wbr>.scaly</code>, which the
+            <code class="filename">README.md</code> names.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">retired/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-4" class="indexterm"></span>Earlier implementations, kept as they were left. Among
+            them is <code class="filename">retired/<wbr>scalyc0/</code>, the
+            compiler in C++ that the one in Scaly was ported from. A
+            build does not begin there: <code class="filename">build.sh</code>
+            and <code class="filename">tools/<wbr>bootstrap.sh</code> begin at the
+            seed and end with a message where there is none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">VERSION</code>, <code class="filename">RELEASING.md</code>, <code class="filename">SECURITY.md</code></dt>
+<dd class="listitem"><p class="para">The version of the toolchain as a whole, which is not
+            the version of any package
+            (<a class="xref" href="dev-release.htm#dev-release-version">Section 17.2</a>), how a release is
+            made (<a class="xref" href="dev-release.htm">Chapter 17</a>), and how somebody
+            reports that the seed, an archive or an installer is not
+            what it should be
+            (<a class="xref" href="dev-seed.htm#dev-seed-verify">Section 3.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">README.md</code>, <code class="filename">LICENSE</code>, <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code></dt>
+<dd class="listitem"><p class="para">What a visitor of the repository reads first
+            (<a class="xref" href="dev-change.htm#dev-change-records">Section 20.6</a>), the license of
+            Scaly, and the licenses of the software of others that is
+            in the programs
+            (<a class="xref" href="dev-change.htm#dev-change-licences">Section 20.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">.github/</code>, <code class="filename">.gitattributes</code>, <code class="filename">.gitignore</code>, <code class="filename">.vscode/</code></dt>
+<dd class="listitem"><p class="para">What the tree says to the programs around it. Under
+            <code class="filename">.github/<wbr>workflows/</code> lie two workflows,
+            both started by hand
+            (<a class="xref" href="dev-change.htm#dev-change-ci">Section 20.3.1</a>,
+            <a class="xref" href="dev-release.htm#dev-release-workflow">Section 17.6</a>).
+            <code class="filename">.gitattributes</code> is one rule,
+            <code class="literal">* <span class="nb">-t</span>ext</code>: git converts no line end of any
+            file, because files of this tree are compared byte for
+            byte. <code class="filename">.gitignore</code> keeps what a build
+            makes out of the repository, <code class="filename made">scalyc/<wbr>build/</code> among it.
+            <code class="filename">.vscode/</code> has tasks and a launch
+            configuration for whoever opens the checkout in VS Code:
+            they build the open file with
+            <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> and
+            <code class="option"><span class="nb">-g</span></code> and start it.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-compiler" class="section">
+<h2 class="title"><span class="label">1.3. </span>The Modules of the Compiler</h2>
+<p class="para"><span id="dev-overview-compiler-indexterm-1" class="indexterm"></span>The package <code class="literal">scalyc</code> has five modules,
+      declared in <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc<wbr>.scaly</code>:
+      <code class="literal">compiler</code>, <code class="literal">tool</code>,
+      <code class="literal">lineedit</code>, <code class="literal">repl</code> and
+      <code class="literal">cli</code>. The last four are the front ends
+      (<a class="xref" href="dev-cli.htm">Chapter 11</a>). The module
+      <code class="literal">compiler</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler<wbr>.scaly</code>)
+      declares the stages and the analyses, each a file in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">file</th>
+<th class="entry" scope="col">what it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">Syntax<wbr>.scaly</code>, <code class="filename made">parser<wbr>.scaly</code></td>
+<td class="entry">the syntax tree and the parser, both generated from the grammar (<a class="xref" href="dev-grammar.htm">Chapter 5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">lexer<wbr>.scaly</code></td>
+<td class="entry">the lexer, written by hand (<a class="xref" href="dev-grammar.htm#dev-grammar-lexer">Section 5.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">Model<wbr>.scaly</code>, <code class="filename made">Modeler<wbr>.scaly</code></td>
+<td class="entry">the model of a program, and what builds it from the syntax and loads the packages (<a class="xref" href="dev-modeler.htm">Chapter 6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">ConceptIndex<wbr>.scaly</code>, <code class="filename made">FunctionIndex<wbr>.scaly</code></td>
+<td class="entry">two indexes by name the planner looks things up in (<a class="xref" href="dev-modeler.htm#dev-modeler-indexes">Section 6.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">Interface<wbr>.scaly</code></td>
+<td class="entry">the interface of a package, written for <code class="option"><span class="nb">--e</span>mit<span class="nb">-i</span>nterface</code> (<a class="xref" href="dev-modeler.htm">Chapter 6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">Plan.scaly</code>, <code class="filename made">Planner<wbr>.scaly</code></td>
+<td class="entry">the plan, in which every type is known and every name is the linker's, and what makes it from the model (<a class="xref" href="dev-planner.htm">Chapter 7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">TaskPlanner<wbr>.scaly</code>, <code class="filename made">GpuKernel<wbr>.scaly</code>, <code class="filename made">GpuMsl<wbr>.scaly</code></td>
+<td class="entry">which loops may run in parallel, which of those a graphics card could run, and such a loop written as the source of a kernel (<a class="xref" href="dev-scaling.htm">Chapter 9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">StoreEffects<wbr>.scaly</code>, <code class="filename made">StackVectors<wbr>.scaly</code>, <code class="filename made">PointerCensus<wbr>.scaly</code>, <code class="filename made">WriteCensus<wbr>.scaly</code></td>
+<td class="entry">analyses over the plan: what a routine overwrites, which vectors may live on the machine's stack, and the two reports on pointers and on writes (<a class="xref" href="dev-memory.htm">Chapter 8</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">LLVM.scaly</code></td>
+<td class="entry">the functions of LLVM's C API, declared for Scaly (<a class="xref" href="dev-emitter.htm#dev-emitter-llvm">Section 10.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">Emitter<wbr>.scaly</code></td>
+<td class="entry">from the plan to LLVM IR and on to an object, a program or a run in the process (<a class="xref" href="dev-emitter.htm">Chapter 10</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">Parts<wbr>.scaly</code></td>
+<td class="entry">the machine code of a large module generated in parts, side by side, each in a process of its own (<a class="xref" href="dev-planner.htm#dev-planner-parts">Section 7.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">CppEmitter<wbr>.scaly</code></td>
+<td class="entry">the plan written as C++, for <code class="option"><span class="nb">--e</span>mit<span class="nb">-c</span>pp</code> (<a class="xref" href="dev-emitter.htm">Chapter 10</a>, <a class="xref" href="dev-seed.htm">Chapter 3</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two files in that directory are not Scaly:
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>,
+      the one file of C++ the three programs are built from
+      (<a class="xref" href="dev-building.htm#dev-building-needs">Section 2.1</a>), and
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>stubs_<wbr>wasm.c</code>,
+      which stands in for what a compiler built for WebAssembly does
+      not have: the back ends of LLVM for other processors, dynamic
+      loading, and the starting of a command.</p>
+</section>
+<section id="dev-overview-pipeline" class="section">
+<h2 class="title"><span class="label">1.4. </span>The Way of a Program from Source to a Binary</h2>
+<p class="para"><span id="dev-overview-pipeline-indexterm-1" class="indexterm"></span><span id="dev-overview-pipeline-indexterm-2" class="indexterm"></span>One procedure drives a compilation from its first step to
+      its last, <code class="methodname">cli.run</code> in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>. It
+      is handed the options of the command line, and what it does to
+      the one source file they name is this
+      (<a class="xref" href="dev-cli.htm#dev-cli-run">Section 11.3</a> has every way out of it and the
+      status of each):</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The <code class="classname">Parser</code> reads the text of
+          the file through its <code class="classname">Lexer</code>;
+          <code class="methodname">parse_<wbr>program</code> answers the syntax
+          tree, a <code class="classname">ProgramSyntax</code>, or an error,
+          as a rule the place and the message of the first thing that
+          is no Scaly.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Modeler<wbr>.build_<wbr>program_<wbr>selected</code>
+          makes the model of it, a <code class="classname">Program</code>. It
+          is here that the modules the file names are read and the
+          packages it declares are found and loaded, the prelude of
+          the standard package among them unless
+          <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> is given.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="classname">Planner</code> makes the
+          <code class="classname">Plan</code> from the model with
+          <code class="methodname">plan_program</code>: types are inferred,
+          a generic definition becomes one definition for every set of
+          types it is used with, and every function gets the name the
+          linker will see. What the program says wrongly is collected
+          as diagnostics; they are printed after this step, and the
+          compilation ends there
+          (<a class="xref" href="dev-planner.htm#dev-planner-diagnostics">Section 7.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">The analyses read the plan. Some are there to report:
+          with <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code> the compiler prints
+          the census, before the diagnostics, and goes on; with
+          <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> it prints what the
+          <code class="classname">TaskPlanner</code> found and, where the
+          command line asks for nothing to be written or run, ends.
+          Others are asked by the next step: the
+          <code class="classname">Emitter</code> has a
+          <code class="classname">TaskPlanner</code> of its own, which it
+          asks of a <code class="literal">for</code> whether the loop may
+          run in parallel, and it has
+          <code class="classname">StoreEffects</code> read the plan and
+          <code class="classname">StackVectors</code> every routine before
+          it emits them.</p>
+</li>
+<li class="listitem"><p class="para">An <code class="classname">Emitter</code> writes the plan as a
+          module of LLVM IR with <code class="methodname">emit</code>. What
+          becomes of the module is the command line's choice: the IR
+          as text (<code class="option"><span class="nb">-S</span></code>,
+          <code class="methodname">write_<wbr>module_<wbr>to_file</code>), an object
+          file (<code class="option"><span class="nb">-c</span></code>,
+          <code class="methodname">write_<wbr>object_<wbr>to_file</code>), a program,
+          or a run inside the compiler's own process
+          (<code class="methodname">jit_run</code>), which is how
+          <b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b>
+          and the REPL work on a machine. With <code class="option"><span class="nb">--e</span>mit<span class="nb">-c</span>pp</code> the
+          <code class="classname">CppEmitter</code> takes the plan instead and
+          writes C++.</p>
+</li>
+<li class="listitem"><p class="para">For a program, the object is linked by a C compiler that
+          is started as a command
+          (<a class="xref" href="dev-cli.htm#dev-cli-link">Section 11.3.1</a>):
+          <code class="methodname">cli.link_<wbr>compiler</code> takes the one
+          <code class="envar">SCALY_CC</code> names, else the one
+          <code class="envar">CC</code> names, else <b class="command">clang</b>; for
+          a program for Windows, where neither variable names a
+          compiler, the linker of the Build Tools for Visual Studio is
+          looked for and started instead. A <code class="envar">CC</code> that a shell exports
+          for another purpose is thereby what every program is linked
+          with. The
+          compiler <b class="command">scalyc</b> links against the runtime
+          archive (<a class="xref" href="dev-building.htm#dev-building-archive">Section 2.7</a>); the tool
+          links the objects of the packages out of its cache
+          (<a class="xref" href="dev-cli.htm#dev-cli-cache">Section 11.4.3</a>). Only the compiler that
+          is itself built for WebAssembly, the one in a page, starts
+          no command and links in its own process
+          (<a class="xref" href="dev-web.htm#dev-web-compiler">Section 16.4</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A chapter of the part <a class="xref" href="part-dev-compiler.htm">Part II</a>
+      belongs to each of these steps.</p>
+</section>
+<section id="dev-overview-generated" class="section">
+<h2 class="title"><span class="label">1.5. </span>What Is Generated from the Grammar</h2>
+<p class="para"><span id="dev-overview-generated-indexterm-1" class="indexterm"></span><span id="dev-overview-generated-indexterm-2" class="indexterm"></span><span id="dev-overview-generated-indexterm-3" class="indexterm"></span>The script <code class="filename">mkp</code> runs a DSSSL engine
+      over five documents, and each run writes files that are
+      committed like any other source:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">from</th>
+<th class="entry" scope="col">the files</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">scaly.sgm</code>, with <code class="filename">codegen/<wbr>scaly.dsl</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code>,
+              <code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>scaly<wbr>.tmLanguage.json</code>,
+              <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code>,
+              <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>,
+              <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>expressions.sgm</code>,
+              <code class="filename">tests/<wbr>definitions.sgm</code>,
+              <code class="filename">tests/<wbr>choose.sgm</code>,
+              <code class="filename">tests/<wbr>controlflow.sgm</code>, each with its
+              <code class="filename">codegen/<wbr>test<span class="nb">-*</span>.dsl</code></td>
+<td class="entry">sections of the User's Guide,
+              <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>, and a
+              program for every test in them that is not marked to be
+              left out,
+              <code class="filename">tests/<wbr>selfhosted<span class="nb">/*</span>.scaly</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The list of the first row is the stylesheet's own: the rule
+      for the element <code class="tag">grammar</code> in
+      <code class="filename">codegen/<wbr>rules.scm</code> names every file it
+      writes. How the stylesheets work, and what the engine is, is
+      <a class="xref" href="dev-grammar.htm">Chapter 5</a>; how the script chooses the
+      engine is <a class="xref" href="dev-building.htm#dev-building-mkp">Section 2.5</a>.</p>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.6. </span>What Must Hold</h2>
+<section id="dev-overview-generated-edit" class="section">
+<h3 class="title"><span class="label">1.6.1. </span>A Generated File Is Changed in Its Generator</h3>
+<p class="para"><span id="dev-overview-generated-edit-indexterm-1" class="indexterm"></span>A file of the table in
+        <a class="xref" href="dev-overview.htm#dev-overview-generated">Section 1.5</a> is not edited. What
+        it should say differently is changed in the grammar, in the
+        test document or in the stylesheet under
+        <code class="filename">codegen/</code> that writes it, and
+        <code class="filename">mkp</code> is run. Most of these files say so
+        in their first lines
+        (<samp class="computeroutput">DO NOT EDIT</samp>);
+        <code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>scaly<wbr>.tmLanguage.json</code>
+        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> do not, and
+        are of the table all the same.</p>
+<p class="para">The reason is that the next run of
+        <code class="filename">mkp</code> writes every one of them anew, and
+        <code class="filename">build.sh</code> begins with that run: an edit
+        made by hand is gone without a word the next time anybody
+        builds with an engine at hand, and until then the file and
+        its source say two things.</p>
+<p class="para">The suite <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>
+        holds it for the files it names: it generates them again, in a
+        directory of its own, and compares each with what is
+        committed, byte for byte. Two files of the table are not
+        among them,
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
+        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>
+        (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Section 5.9.2</a>). The suite needs a
+        checkout of the engine and says
+        <samp class="computeroutput">SKIP</samp> with the reason where
+        there is none.</p>
+</section>
+<section id="dev-overview-sibling" class="section">
+<h3 class="title"><span class="label">1.6.2. </span>The Tool Lies beside Its Compiler, Named Alike but for the c</h3>
+<p class="para"><span id="dev-overview-sibling-indexterm-1" class="indexterm"></span><span id="dev-overview-sibling-indexterm-2" class="indexterm"></span>A script or a suite is handed one program, the compiler.
+        Where it needs the tool, it asks
+        <code class="filename">tools/<wbr>scaly<span class="nb">-o</span>f.sh</code> for the tool's path,
+        and that script answers by the name alone: the file name's
+        leading <code class="literal">scalyc</code> becomes
+        <code class="literal">scaly</code>, the rest and the directory
+        stay.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/scaly-of.sh scalyc/build/scalyc
+tools/scaly-of.sh /tmp/scalyc_stage2
+tools/scaly-of.sh bin/compiler</code></pre>
+<pre class="screen">
+scalyc/build/scaly
+/tmp/scaly_stage2
+bin/compiler</pre>
+<p class="para">So whatever builds a compiler builds the tool next to it
+        under that name, and a compiler is not copied or renamed by
+        itself: a compiler whose name does not begin with
+        <code class="literal">scalyc</code> has no sibling by this rule, as the
+        third line shows — the path comes back as it was given,
+        and the suite then runs the compiler where it meant to run the
+        tool. A compiler copied alone to another directory has no
+        tool beside it, or has the tool of another build.</p>
+</section>
+</section>
+<section id="dev-overview-where" class="section">
+<h2 class="title"><span class="label">1.7. </span>Where a Reader with a Task Goes</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">the task</th>
+<th class="entry" scope="col">the chapter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">build the three programs from a checkout; a build fails</td>
+<td class="entry"><a class="xref" href="dev-building.htm">Chapter 2</a></td>
+</tr>
+<tr class="row"><td class="entry">a change to the compiler must become the seed; verify the seed</td>
+<td class="entry"><a class="xref" href="dev-seed.htm">Chapter 3</a></td>
+</tr>
+<tr class="row"><td class="entry">find the suite for a change, write a test, run everything</td>
+<td class="entry"><a class="xref" href="dev-testing.htm">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry">add a keyword or a construct to the language</td>
+<td class="entry"><a class="xref" href="dev-grammar.htm">Chapter 5</a>, then <a class="xref" href="dev-modeler.htm">Chapter 6</a> and <a class="xref" href="dev-planner.htm">Chapter 7</a></td>
+</tr>
+<tr class="row"><td class="entry">a diagnostic is wrong or missing; a type is inferred wrongly</td>
+<td class="entry"><a class="xref" href="dev-planner.htm">Chapter 7</a></td>
+</tr>
+<tr class="row"><td class="entry">where a value lives and when its memory goes</td>
+<td class="entry"><a class="xref" href="dev-memory.htm">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry">a loop that should run in parallel, on a card or on other machines</td>
+<td class="entry"><a class="xref" href="dev-scaling.htm">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry">the code that is generated; another target; debug information</td>
+<td class="entry"><a class="xref" href="dev-emitter.htm">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry">an option of <b class="command">scalyc</b>, a command of <b class="command">scaly</b>, the cache, the REPL</td>
+<td class="entry"><a class="xref" href="dev-cli.htm">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry">the standard library; how a program ends when it fails</td>
+<td class="entry"><a class="xref" href="dev-runtime.htm">Chapter 12</a></td>
+</tr>
+<tr class="row"><td class="entry">a new package, a new version of one</td>
+<td class="entry"><a class="xref" href="dev-packages.htm">Chapter 13</a></td>
+</tr>
+<tr class="row"><td class="entry">what an editor shows</td>
+<td class="entry"><a class="xref" href="dev-lsp.htm">Chapter 14</a>, <a class="xref" href="dev-editors.htm">Chapter 15</a></td>
+</tr>
+<tr class="row"><td class="entry">Scaly in a browser</td>
+<td class="entry"><a class="xref" href="dev-web.htm">Chapter 16</a></td>
+</tr>
+<tr class="row"><td class="entry">a release; the installers</td>
+<td class="entry"><a class="xref" href="dev-release.htm">Chapter 17</a></td>
+</tr>
+<tr class="row"><td class="entry">the site and these books</td>
+<td class="entry"><a class="xref" href="dev-portal.htm">Chapter 18</a>, <a class="xref" href="dev-books.htm">Chapter 19</a></td>
+</tr>
+<tr class="row"><td class="entry">what any change owes before it is committed</td>
+<td class="entry"><a class="xref" href="dev-change.htm">Chapter 20</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. Getting to Work</span></a><a rel="next" class="next" href="dev-building.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Building It</span></a></nav>
+</footer>
+</body>
+</html>

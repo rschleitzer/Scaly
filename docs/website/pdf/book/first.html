@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. The First Document – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-tour.html" title="Part I. A Tour">
+<link rel="prev" href="part-tour.html" title="Part I. A Tour">
+<link rel="next" href="text.html" title="Chapter 2. Text in the Standard Fonts">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-tour.html">Part I. A Tour</a></li><li><span aria-current="page">Chapter 1. The First Document</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="text.html" title="Chapter 2. Text in the Standard Fonts"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="first" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>The First Document</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="first.html#first-program"><span class="label">1.1. </span>A Page, a Word and a Rule</a></li>
+<li class="section"><a href="first.html#first-units"><span class="label">1.2. </span>Lengths Are Thousandths of a Point</a></li>
+<li class="section"><a href="first.html#first-file"><span class="label">1.3. </span>What Is in the File</a></li>
+<li class="section"><a href="first.html#first-order"><span class="label">1.4. </span>The Order of the Calls</a></li>
+</ol>
+</nav>
+<p class="para">This part is a tour. It begins with the smallest program that
+    writes a PDF and ends with pages that have fonts of your own,
+    images, links and an outline. Every program in it is whole: it was
+    compiled and run as it stands, and what it printed and what is in
+    the file it wrote are shown as they came. The chapters of the
+    second part then say everything about each procedure.</p>
+<p class="para">The package is in your program as
+    <a class="xref" href="install-project.html">Chapter 2, “Into a Project” in <cite>Installation</cite></a> describes: one line that declares
+    it.</p>
+<section id="first-program" class="section">
+<h2 class="title"><span class="label">1.1. </span>A Page, a Word and a Rule</h2>
+<p class="para"><span id="first-program-indexterm-1" class="indexterm"></span><span id="first-program-indexterm-2" class="indexterm"></span>A document is a value of the type
+      <code class="classname">PdfDocument</code>. A program opens a page on it,
+      places marks on the page, closes the page, and at the end has the
+      file written:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">595276</span>, <span class="n">841890</span>)                  <span class="c">; A4</span>
+<span class="k">let</span> font PdfFont.select(<span class="s">"Times"</span>, <span class="n">true</span>, <span class="n">false</span>)   <span class="c">; bold, upright</span>
+doc.text(font, <span class="n">24000</span>, <span class="n">72000</span>, <span class="n">100000</span>, <span class="s">"Hello"</span>)
+doc.line(<span class="n">72000</span>, <span class="n">110000</span>, <span class="n">523276</span>, <span class="n">110000</span>, <span class="n">500</span>)
+doc.end_page()
+<span class="k">if</span> doc.write(String(<span class="s">"first.pdf"</span>))
+    print <span class="s">"first.pdf: `doc.page_count()` page"</span></code></pre>
+<p class="para">The first two lines declare what the program is made of: the
+      standard library of Scaly and the package, with the address it is
+      fetched from. The two lines that begin with
+      <code class="literal">use</code> name the two types the program speaks of,
+      so that it can call them by their short names.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">begin_page</code></dt>
+<dd class="listitem"><p class="para"><span id="first-program-indexterm-3" class="indexterm"></span>opens a page of a width and a height. The two numbers are
+            those of a sheet of A4. Every page says its own size; a
+            document may have pages of different sizes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">PdfFont<wbr>.select</code></dt>
+<dd class="listitem"><p class="para">answers one of the standard fonts a PDF reader
+            brings along, by a family name, whether it is bold and
+            whether it is italic. A font is a number; the program keeps
+            it and hands it to every call that sets or measures
+            text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">text</code></dt>
+<dd class="listitem"><p class="para">places a run of text: the font, its size, where the run
+            begins, and the text itself.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">line</code></dt>
+<dd class="listitem"><p class="para">draws a straight line from one point to another, of a
+            thickness.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">end_page</code></dt>
+<dd class="listitem"><p class="para">closes the page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">write</code></dt>
+<dd class="listitem"><p class="para"><span id="first-program-indexterm-4" class="indexterm"></span>writes the file and answers whether that worked. Until
+            then nothing is on the disk: the document keeps what it is
+            told and builds the file at the end.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Built and run, the program says:</p>
+<pre class="screen">
+first.pdf: 1 page</pre>
+<p class="para">The page it wrote is white, with the word
+      <span class="quote">“Hello”</span> in a bold Times an inch from the left edge
+      and a thin rule under it that ends an inch from the right
+      edge.</p>
+</section>
+<section id="first-units" class="section">
+<h2 class="title"><span class="label">1.2. </span>Lengths Are Thousandths of a Point</h2>
+<p class="para"><span id="first-units-indexterm-1" class="indexterm"></span><span id="first-units-indexterm-2" class="indexterm"></span>Every length the package takes is a whole number of
+      thousandths of a point. A point is the printer's point of PDF: 72
+      to the inch. So an inch is 72000, a size of twelve points is
+      12000, and the rule of the program above is 500 thick: half a
+      point. There are no fractions to round and nothing that differs
+      between two machines.</p>
+<p class="para"><span id="first-units-indexterm-3" class="indexterm"></span>A position is measured from the top left corner of the page:
+      x to the right, y downwards, as one reads. The word of the first
+      program begins 72000 from the left edge and 100000 from the top.
+      That is not how a PDF counts, which measures from the bottom; the
+      package turns the numbers round when it writes.</p>
+<p class="para"><span id="first-units-indexterm-4" class="indexterm"></span>The y of a text is the place of its baseline, the line the
+      letters stand on: the <span class="quote">“H”</span> of
+      <span class="quote">“Hello”</span> reaches up from 100000, and a
+      <span class="quote">“g”</span> would reach below it. A text placed at y 0 would
+      stand above the page.</p>
+<p class="para"><span id="first-units-indexterm-5" class="indexterm"></span>A program that thinks in millimetres converts once. An inch is
+      25.4 millimetres, so a millimetre is 72000 / 25.4 thousandths of
+      a point:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; millimetres as thousandths of a point: an inch is 25.4 mm and 72000 units</span>
+<span class="k">function</span> mm(length: int) <span class="k">returns</span> int
+    (length * <span class="n">720000</span> + <span class="n">127</span>) / <span class="n">254</span>
+
+<span class="k">let</span> width mm(<span class="n">210</span>)
+<span class="k">let</span> height mm(<span class="n">297</span>)
+<span class="k">let</span> margin mm(<span class="n">25</span>)
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(width, height)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="c">; the first baseline: a margin from the top, and the size of the text below it</span>
+doc.text(font, <span class="n">12000</span>, margin, margin + <span class="n">12000</span>, <span class="s">"25 mm from the left edge"</span>)
+<span class="c">; a rule along the bottom margin, half a point thick</span>
+doc.line(margin, height - margin, width - margin, height - margin, <span class="n">500</span>)
+doc.end_page()
+doc.write(String(<span class="s">"first-units.pdf"</span>))
+print <span class="s">"the page: `width` by `height`, the margin: `margin`"</span></code></pre>
+<pre class="screen">
+the page: 595276 by 841890, the margin: 70866</pre>
+<p class="para">The function rounds to the nearest unit, which is why 210
+      and 297 millimetres come out as the 595276 and 841890 the first
+      program wrote for A4. This page has a line of text whose letters
+      begin 25 millimetres from the left edge and hang below the top
+      margin, and a rule along the bottom margin.
+      <a class="xref" href="ref-units.html">Chapter 8</a> has the numbers of the usual sheets
+      and everything else about units.</p>
+</section>
+<section id="first-file" class="section">
+<h2 class="title"><span class="label">1.3. </span>What Is in the File</h2>
+<p class="para"><span id="first-file-indexterm-1" class="indexterm"></span><span id="first-file-indexterm-2" class="indexterm"></span>Throughout this tour a file is shown as a small script of the
+      package's repository reads it:
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> follows the file's
+      table to every object, counts the pages and says what it found.
+      Of the first program's file:</p>
+<pre class="screen">
+version 1.4
+bytes 784 sum 53333
+pages 1
+page 1: 595.276 x 841.89 points, 77 bytes of content, 0 links
+font Times-Bold (standard)</pre>
+<p class="para">The file is a PDF of version 1.4, less than a kilobyte long. It
+      has one page of 595.276 by 841.89 points, whose content -- the
+      two marks -- is a few dozen bytes, and it names one font, the
+      standard font Times-Bold, which it does not carry: a reader has
+      it, or a face that stands in for it.</p>
+<p class="para"><span id="first-file-indexterm-3" class="indexterm"></span>The line <code class="literal">bytes</code> is worth a second look.
+      The file holds no date, no name of a machine and no number drawn
+      at random, so the same calls write the same bytes, today and on
+      another system. The number behind <code class="literal">sum</code> is the
+      sum of all its bytes modulo 65521; if you run the program, your
+      file has this length and this sum.</p>
+</section>
+<section id="first-order" class="section">
+<h2 class="title"><span class="label">1.4. </span>The Order of the Calls</h2>
+<p class="para"><span id="first-order-indexterm-1" class="indexterm"></span>Marks belong to the page that is open. The package does not
+      watch over the order of the calls; it is the program's to
+      keep:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">What is placed before the first
+          <code class="function">begin_page</code> is on no page and not in the
+          file.</p>
+</li>
+<li class="listitem"><p class="para">What is placed after <code class="function">end_page</code> still
+          goes onto the page that was open last. A page ends where the
+          next one begins.</p>
+</li>
+<li class="listitem"><p class="para">Marks lie on the page in the order they are placed: a
+          later one covers an earlier one.</p>
+</li>
+<li class="listitem"><p class="para">Once <code class="function">write</code> or
+          <code class="function">finish</code> has made the file, the document
+          takes no more pages (<a class="xref" href="twice.html">Chapter 7</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">The package places marks where it is told to. It does not
+      break a text into lines or pages: a run that is longer than the
+      page is wide runs off its edge. Measuring a run before placing it
+      is the subject of the next chapter.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-tour.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. A Tour</span></a><a rel="next" class="next" href="text.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Text in the Standard Fonts</span></a></nav>
+</footer>
+</body>
+</html>

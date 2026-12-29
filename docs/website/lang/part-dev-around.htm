@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part IV. Around the Compiler – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-developer.htm" title="Developer's Guide">
+<link rel="prev" href="dev-packages.htm" title="Chapter 13. Packages">
+<link rel="next" href="dev-lsp.htm" title="Chapter 14. The Language Server">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><span aria-current="page">Part IV. Around the Compiler</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-packages.htm" title="Chapter 13. Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.htm" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-lsp.htm" title="Chapter 14. The Language Server"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-around" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part IV. </span>Around the Compiler</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-lsp.htm"><span class="label">Chapter 14. </span>The Language Server</a><ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-processes"><span class="label">14.1. </span>Two Processes: The Server and Its Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-exchange"><span class="label">14.2. </span>An Exchange</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-modules"><span class="label">14.3. </span>The Modules</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-requests"><span class="label">14.4. </span>Which Request Is Answered from What</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-adding"><span class="label">14.5. </span>The Way of a Request Through the Code</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-compiler"><span class="label">14.6. </span>What It Shares with the Compiler, and Where It Reads on Its Own</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-limits"><span class="label">14.7. </span>What It Answers Wrongly or Not at All</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must"><span class="label">14.8. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editors.htm"><span class="label">Chapter 15. </span>The Editors' Extensions and the Debugger's Helpers</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode"><span class="label">15.1. </span>The Extension for VS Code</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-highlight"><span class="label">15.2. </span>The Generated Grammar</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs"><span class="label">15.3. </span>The Extension for Visual Studio</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-debugger"><span class="label">15.4. </span>The Debugger's Helpers</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-must"><span class="label">15.5. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-tests"><span class="label">15.6. </span>Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-web.htm"><span class="label">Chapter 16. </span>Scaly in the Browser</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-target"><span class="label">16.1. </span>The Target, in Two Profiles</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-runtime"><span class="label">16.2. </span>The Run Time on WebAssembly</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host"><span class="label">16.3. </span>The Host a Page Gives a Program</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-compiler"><span class="label">16.4. </span>The Compiler Built for WebAssembly</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground"><span class="label">16.5. </span>The Playground and the Tour</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-pages"><span class="label">16.6. </span>The Other Pages</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-deploy"><span class="label">16.7. </span>How the Pages Are Published</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must"><span class="label">16.8. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Which Tests Hold It</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-packages.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Packages</span></a><a rel="next" class="next" href="dev-lsp.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. The Language Server</span></a></nav>
+</footer>
+</body>
+</html>

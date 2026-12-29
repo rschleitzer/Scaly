@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Writing the File, and Setting Pages Twice – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-tour.html" title="Part I. A Tour">
+<link rel="prev" href="navigation.html" title="Chapter 6. Destinations, Links, the Outline and Page Labels">
+<link rel="next" href="part-reference.html" title="Part II. Reference">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-tour.html">Part I. A Tour</a></li><li><span aria-current="page">Chapter 7. Writing the File, and Setting Pages Twice</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="navigation.html" title="Chapter 6. Destinations, Links, the Outline and Page Labels"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-tour.html" title="Part I. A Tour"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-reference.html" title="Part II. Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="twice" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>Writing the File, and Setting Pages Twice</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="twice.html#twice-clear"><span class="label">7.1. </span>Setting the Pages Again</a></li>
+<li class="section"><a href="twice.html#twice-finish"><span class="label">7.2. </span>The File as Bytes, or on the Disk</a></li>
+<li class="section"><a href="twice.html#twice-on"><span class="label">7.3. </span>Where to Go From Here</a></li>
+</ol>
+</nav>
+<p class="para">Until its end a program only tells the document what is on
+    its pages. This chapter is about the end -- the file, as bytes or
+    on the disk -- and about a document that must be set twice because
+    its pages say something that is known only when all of them are
+    set.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; Three pages, each saying which of how many it is. How many there are is</span>
+<span class="c">; known when all are set: so they are set once to count, and once more.</span>
+<span class="k">procedure</span> pages(<span class="k">mutable</span> doc: ref[PdfDocument], total: int)
+{
+    <span class="k">let</span> font PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">false</span>)
+    <span class="k">var</span> n <span class="n">1</span>
+    <span class="k">while</span> n &#60;= <span class="n">3</span>
+    {
+        doc.begin_page(<span class="n">200000</span>, <span class="n">100000</span>)
+        doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">40000</span>, <span class="s">"A page of the tide table"</span>)
+        doc.text(font, <span class="n">9000</span>, <span class="n">20000</span>, <span class="n">85000</span>, <span class="s">"Page `n` of `total`"</span>)
+        doc.end_page()
+        n := n + <span class="n">1</span>
+    }
+}
+
+<span class="k">var</span> doc PdfDocument()
+doc.set_title(<span class="s">"Tide Table"</span>)
+pages(&#38;doc, <span class="n">0</span>)
+<span class="k">let</span> total doc.page_count()
+doc.clear()
+pages(&#38;doc, total)
+
+<span class="c">; the bytes of the file; a second finish answers the same bytes</span>
+<span class="k">let</span> bytes doc.finish()
+<span class="k">let</span> again doc.finish()
+print <span class="s">"`total` pages, `bytes.length` bytes, `again.length` when asked again"</span>
+<span class="k">if</span> doc.write(String(<span class="s">"twice.pdf"</span>))
+    print <span class="s">"written"</span></code></pre>
+<pre class="screen">
+3 pages, 1548 bytes, 1548 when asked again
+written</pre>
+<p class="para">The file has three pages, each with a line of text and under
+    it <span class="quote">“Page 1 of 3”</span>, <span class="quote">“Page 2 of 3”</span>,
+    <span class="quote">“Page 3 of 3”</span>.</p>
+<section id="twice-clear" class="section">
+<h2 class="title"><span class="label">7.1. </span>Setting the Pages Again</h2>
+<p class="para"><span id="twice-clear-indexterm-1" class="indexterm"></span><span id="twice-clear-indexterm-2" class="indexterm"></span>How many pages a document has is known when the last one is
+      set, and the first one wants to say it. A program that lays out
+      a book meets the same thing with every reference to a page
+      further on. The way out is to set the pages twice: once to see
+      where things come to stand, and once more knowing it.
+      <code class="function">page_count</code> answers how many pages there
+      are so far, and <code class="function">clear</code> forgets them, so that
+      the second round begins with an empty document.</p>
+<p class="para"><code class="function">clear</code> forgets the pages with all their
+      marks, the images taken, the destinations, the links and the
+      page labels. It keeps the fonts given: a font is read once, and
+      its number stays good. It keeps the title too -- and the entries
+      of the outline. A program that sets its pages twice therefore
+      adds the outline once, after the last round, or the reader shows
+      every entry twice.</p>
+</section>
+<section id="twice-finish" class="section">
+<h2 class="title"><span class="label">7.2. </span>The File as Bytes, or on the Disk</h2>
+<p class="para"><span id="twice-finish-indexterm-1" class="indexterm"></span><span id="twice-finish-indexterm-2" class="indexterm"></span><code class="function">finish</code> builds the file and answers its
+      bytes, for a program that sends them somewhere itself.
+      <code class="function">write</code> is <code class="function">finish</code> and
+      the bytes written to a path; it answers false where the file
+      cannot be made.</p>
+<p class="para">The file is built once. A second
+      <code class="function">finish</code> answers the same bytes again, as the
+      program shows, and so does a <code class="function">write</code> after a
+      <code class="function">finish</code>. What a program places after that is
+      not in them: a document that is finished takes nothing more,
+      until <code class="function">clear</code> empties it for another
+      round.</p>
+<p class="para"><span id="twice-finish-indexterm-3" class="indexterm"></span><span id="twice-finish-indexterm-4" class="indexterm"></span><code class="function">set_title</code> gives the document its title in the
+      information the file has about itself, which a reader shows
+      among the properties of the file. It may be set at any time before the file is built.</p>
+<pre class="screen">
+version 1.4
+bytes 1548 sum 40762
+pages 3
+page 1: 200 x 100 points, 96 bytes of content, 0 links
+page 2: 200 x 100 points, 96 bytes of content, 0 links
+page 3: 200 x 100 points, 96 bytes of content, 0 links
+font Times-Roman (standard)
+title "Tide Table"</pre>
+<p class="para">Beside the title the file says one thing about itself, that
+      the package produced it. It carries no date and no author.</p>
+</section>
+<section id="twice-on" class="section">
+<h2 class="title"><span class="label">7.3. </span>Where to Go From Here</h2>
+<p class="para">The tour has used most of what the package has. The chapters
+      that follow are the reference: <a class="xref" href="ref-units.html">Chapter 8</a> for
+      the numbers, <a class="xref" href="ref-document.html">Chapter 9</a> for every procedure
+      of a document with all its arguments and what it does at its
+      edges, <a class="xref" href="ref-font.html">Chapter 10</a> and
+      <a class="xref" href="ref-fontfiles.html">Chapter 11</a> for the two types beside it,
+      <a class="xref" href="ref-fonts.html">Chapter 12</a> and <a class="xref" href="ref-images.html">Chapter 13</a> for
+      what of a font and of an image goes into a file, and
+      <a class="xref" href="not-here.html">Appendix A</a> for what the package does not do --
+      above all, it does not break text into lines and pages. A
+      program that needs that builds it on the measuring shown here,
+      as the engine dazzle does, whose PDF files are written through
+      this package.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="navigation.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. Destinations, Links, the Outline and Page Labels</span></a><a rel="next" class="next" href="part-reference.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Reference</span></a></nav>
+</footer>
+</body>
+</html>

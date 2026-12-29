@@ -1,0 +1,196 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-source">
+  <title>From a Checkout of the Sources</title>
+  <para>Whoever wants to change Scaly works in a checkout of its
+    repository and builds the three programs there. This chapter says
+    what that takes as far as installing goes: what the machine needs,
+    the one script that builds, the script that puts the result on the
+    <envar>PATH</envar> and the one that takes it off again, and how a
+    checkout and an installed Scaly live on one machine. How Scaly is
+    built in all its parts is the subject of
+    <xref linkend="dev-building"/>.</para>
+  <para>A checkout is not needed to get Scaly onto a system that has no
+    ready-made programs: the installer builds from the same seed, and
+    asks for the same LLVM
+    (<xref linkend="install-installer-seed"/>).</para>
+
+  <section xml:id="install-source-needs">
+    <title>What a Checkout Needs</title>
+    <para><indexterm><primary>checkout of the sources</primary></indexterm><indexterm><primary>LLVM</primary></indexterm>The repository is
+      <uri>https://github.com/rschleitzer/Scaly</uri>:</para>
+    <programlisting language="sh">git clone https://github.com/rschleitzer/Scaly
+cd Scaly</programlisting>
+    <para>It builds from the seed that is committed in it,
+      <filename>seed/</filename>, and so needs what a build from the
+      seed needs: LLVM 21 with its headers, and
+      <command>clang</command> with <command>clang++</command>. The
+      scripts of a checkout call the two by these names; the second
+      compiles the one file of the compiler that is C++.</para>
+    <programlisting language="sh">brew install llvm@21
+sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
+    <para>The first line is for macOS with Homebrew, the second for
+      Ubuntu. The version is not a lower bound: it must be LLVM 21. The
+      scripts look for the tools and the library of that version and of
+      no other, and the compiler is linked against that library.
+      The scripts find it where the installer does, and
+      <envar>LLVM21</envar> names its directory where they do
+      not.</para>
+    <para>No Scaly has to be installed first, and none that is
+      installed takes part: the programs are built from the seed with
+      LLVM's tools and the C compiler.</para>
+  </section>
+
+  <section xml:id="install-source-build">
+    <title>Building</title>
+    <para><indexterm><primary><filename>tools/build-from-seed.sh</filename></primary></indexterm><indexterm><primary>seed</primary></indexterm>From the root of the checkout:</para>
+    <programlisting language="sh">tools/build-from-seed.sh</programlisting>
+    <para>The script checks the seed's files against
+      <filename>seed/SHA256SUMS</filename>, with
+      <command>shasum</command> or <command>sha256sum</command>, and
+      stops if one differs; where it finds neither program, it says
+      that the seed was not checked.
+      Then it builds, into a directory of the checkout that git
+      ignores:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="4*"/>
+        <colspec colwidth="6*"/>
+        <tbody>
+          <row>
+            <entry><filename role="made">scalyc/build/scalyc</filename></entry>
+            <entry>the compiler</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scalyc/build/scaly</filename></entry>
+            <entry>the tool</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scalyc/build/scalyls</filename></entry>
+            <entry>the language server</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>and, with the compiler it has just built, the runtime archive
+      <filename role="made">/tmp/libscaly.a</filename>. These programs
+      are linked against the LLVM library of the machine, as those of
+      the installer's route from the seed are.</para>
+    <para>A program of the checkout that is started by its path finds
+      the packages by the current directory: it is meant to be started
+      at the root of the checkout, and <command>scalyc</command> links
+      a program against the archive in
+      <filename role="made">/tmp</filename>, which a restart of the
+      machine may clear. The script of the next section does away with
+      both limits.</para>
+    <para><filename>build.sh</filename> at the root does more: it first
+      writes anew the sources that are generated from the grammar, then
+      calls the script above and prepares the packages' interfaces. It
+      is the build of someone who changes Scaly, and
+      <xref linkend="dev-building"/> describes it, with the build on
+      Windows, which goes another way.</para>
+  </section>
+
+  <section xml:id="install-source-install">
+    <title>Onto the <envar>PATH</envar>: <filename>tools/install.sh</filename></title>
+    <para><indexterm><primary><filename>tools/install.sh</filename></primary></indexterm><indexterm><primary><envar>BINDIR</envar></primary></indexterm>This is not the installer of the chapters before; it serves
+      a checkout on macOS or Linux.</para>
+    <programlisting language="sh">tools/install.sh</programlisting>
+    <para>What it does:</para>
+    <orderedlist>
+      <listitem>
+        <para>If there is no
+          <filename role="made">scalyc/build/scalyc</filename> yet, it
+          builds from the seed first.</para>
+      </listitem>
+      <listitem>
+        <para>It builds the runtime archive into the checkout,
+          <filename role="made">lib/libscaly.a</filename>, where a
+          restart does not remove it.</para>
+      </listitem>
+      <listitem>
+        <para>It writes three small scripts named
+          <command>scalyc</command>, <command>scaly</command> and
+          <command>scalyls</command> into
+          <filename role="made">/usr/local/bin</filename>. Each sets
+          <envar>SCALY_HOME</envar> to the checkout, unless the variable
+          is set already, and starts the program of that name in
+          <filename role="made">scalyc/build/</filename> of the
+          directory the variable names. With
+          <envar>SCALY_HOME</envar> set, the program finds the packages
+          and the archive of the checkout from any directory.</para>
+      </listitem>
+    </orderedlist>
+    <para><indexterm><primary>password</primary></indexterm>Where
+      <filename role="made">/usr/local/bin</filename> cannot be written
+      by you, the script moves the three files there with
+      <command>sudo</command>, which asks for your password. A
+      directory of your own needs none:</para>
+    <programlisting language="sh">BINDIR="$HOME/.local/bin" tools/install.sh</programlisting>
+    <para>The script says at its end whether that directory is on your
+      <envar>PATH</envar>; it does not put it there.</para>
+    <para>The three scripts are not copies of the programs. They point
+      into the checkout, so a program built anew is the one that runs
+      from then on, without this script being run again; and a checkout
+      that is moved or removed leaves three scripts that start
+      nothing.</para>
+  </section>
+
+  <section xml:id="install-source-uninstall">
+    <title>Off Again: <filename>tools/uninstall.sh</filename></title>
+    <para><indexterm><primary><filename>tools/uninstall.sh</filename></primary></indexterm><indexterm><primary>uninstalling</primary></indexterm>The other script undoes that, with the same
+      <envar>BINDIR</envar> if one was given:</para>
+    <programlisting language="sh">tools/uninstall.sh</programlisting>
+    <para>It removes each of the three scripts if it is one this
+      installer wrote — it looks for the line that says so — and
+      leaves a file of that name that is something else;
+      <envar>FORCE</envar><literal>=1</literal> removes it all the
+      same. It uses <command>sudo</command> only where the directory
+      cannot be written. It removes the runtime archive and the object
+      files of <filename role="made">lib/</filename> it knows of, and
+      those in <filename role="made">/tmp</filename>. If a
+      <command>scalyc</command> is still found on the
+      <envar>PATH</envar> afterwards, it says which. The programs in
+      <filename role="made">scalyc/build/</filename> and the sources
+      stay as they are.</para>
+  </section>
+
+  <section xml:id="install-source-beside">
+    <title>A Checkout Beside an Installed Scaly</title>
+    <para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm><indexterm><primary><envar>PATH</envar></primary><secondary>a checkout and an installed Scaly</secondary></indexterm>Neither changes the other's programs. What they share is
+      the names of the three commands, the directory
+      <filename role="made">.scaly</filename> of your home with its
+      cache and its fetched packages, and one variable.</para>
+    <variablelist>
+      <varlistentry>
+        <term>The names</term>
+        <listitem>
+          <para>Which <command>scaly</command> a bare
+            <userinput>scaly</userinput> starts is the first on the
+            <envar>PATH</envar>. The line the installer of scaly.io
+            writes puts its directory at the front, so in a shell that
+            reads that line the installed Scaly is found before the
+            scripts in <filename role="made">/usr/local/bin</filename>.
+            <userinput>command -v scaly</userinput> says which one a
+            shell takes.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>The cache</term>
+        <listitem>
+          <para>Both compile packages into the same cache. That is
+            safe: an entry is kept under a key that holds the compiler
+            that made it (<xref linkend="mod-package-cache"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_HOME</envar></term>
+        <listitem>
+          <para>The scripts of the checkout set it only for the program
+            they start. If you export it in your shell instead, every
+            Scaly program started from that shell reads the packages of
+            the directory it names — the installed ones too
+            (<xref linkend="install-keeping-place"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</chapter>

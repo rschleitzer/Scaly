@@ -1,0 +1,6 @@
+Page.allocate: this page is OVERSIZED (next_object == null)
+  An oversized page holds one object and has no bump pointer.
+  Most likely Page.get() was called on an address inside an
+  oversized allocation: the page it answers cannot serve one.
+  Thread the owning page explicitly instead of deriving it.
+status 19

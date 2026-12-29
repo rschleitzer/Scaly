@@ -1,0 +1,917 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-packages">
+  <title>Packages</title>
+  <para><indexterm significance="preferred"><primary>packages of this tree</primary></indexterm>Everything written in Scaly in this repository is a package: the
+    compiler, the language server, the standard library, and eleven
+    libraries beside them. <xref linkend="mod-package"/> says what a
+    package is to the program that uses one, and
+    <xref linkend="mod-package-versions"/> what its versions mean. This
+    chapter is for whoever changes a package here, adds one, or changes
+    the rules: how a package lies in the tree, what the record of its
+    published versions is and which script holds it, what the scripts do
+    that begin a version and write the interfaces, how a package brings C
+    with it, and, package by package, what there is and what its suite
+    needs to run. How the tool builds a package, where it looks for one
+    and how <command>scaly next</command> and <command>scaly
+    publish</command> work inside is in
+    <xref linkend="dev-cli"/>.</para>
+
+  <section xml:id="dev-packages-layout">
+    <title>How a Package Lies in the Tree</title>
+    <para><indexterm><primary>version directory</primary></indexterm>A package is a directory
+      <filename>packages/<replaceable>name</replaceable>/</filename> that
+      holds two things: a directory for the version being worked on,
+      named by its three numbers, and a file named
+      <literal>published</literal>, the record of the versions that
+      are out. In the version directory lie the package's root file,
+      named after the package, and a directory of the same name with its
+      modules:</para>
+    <screen>packages/json/
+    published             the record of the published versions
+    0.2.0/
+        json.scaly        the root: what it declares, its modules
+        json/
+            Reader.scaly
+            Value.scaly
+            Writer.scaly</screen>
+    <para>The root file says which packages this one uses, which C
+      libraries it is linked with, and which modules it is made of. This
+      is the whole root of <filename>packages/tls/0.2.0/tls.scaly</filename>
+      without its comments:</para>
+    <programlisting language="scaly">package scaly 0.2.0
+
+extern ssl, crypto
+
+define tls
+{
+    module Tls
+    module Crypto
+}</programlisting>
+    <para>A package may offer programs, the files of a directory
+      <filename>packages/<replaceable>name</replaceable>/<replaceable>version</replaceable>/programs/</filename>
+      beside its root
+      (<xref linkend="mod-package-programs"/>); no package of this tree
+      has one. The two packages that are programs first keep their
+      program roots beside the package's root instead:
+      <filename>packages/scalyc/0.2.1/main.scaly</filename> and
+      <filename>packages/scalyc/0.2.1/scaly_main.scaly</filename> for the
+      compiler and the tool,
+      <filename>packages/scalyls/0.2.1/main.scaly</filename> for the
+      language server.</para>
+    <para><indexterm><primary><function>Modeler.package_files</function></primary></indexterm>What belongs to a package is decided in one place,
+      <function>Modeler.package_files</function> in
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename>:
+      every file of the version directory, all the way down, except a
+      file or a directory whose name begins with an underscore or a dot,
+      and except a directory named <literal>interface</literal> at the
+      top, where packages once kept their interfaces.
+      The files in that list are what the key of the package in the
+      build cache is made of (<xref linkend="dev-cli-cache"/>), and among
+      them the tool looks for the C and assembly files it compiles
+      (<xref linkend="dev-packages-native"/>). A file with an underscore
+      before its name is therefore in the directory and not in the
+      package: changing it compiles nothing again.</para>
+    <para><indexterm><primary><filename>tools/version.sh</filename></primary></indexterm>The tree holds <emphasis>one</emphasis> version directory for
+      each package. A version that was published is not kept beside the
+      next one; its directory is renamed, and the published version
+      lives on at the commit its line names
+      (<xref linkend="dev-packages-published"/>). A script that works on
+      whichever version is there asks for it:
+      <filename>tools/version.sh</filename> prints the highest version
+      directory of a package, and
+      <filename>tools/interfaces.sh</filename> calls it for each. A
+      script that names one file writes the path out
+      (<xref linkend="dev-packages-paths"/>).</para>
+    <programlisting language="sh">tools/version.sh scaly</programlisting>
+    <screen>0.2.1</screen>
+  </section>
+
+  <section xml:id="dev-packages-published">
+    <title>The Record of Published Versions</title>
+    <para><indexterm significance="preferred"><primary>record of published versions</primary></indexterm><indexterm><primary>published versions</primary><seealso>record of published versions</seealso></indexterm>The file
+      <filename>packages/<replaceable>name</replaceable>/published</filename>
+      has a line for every version of the package that is published:
+      the version, the commit at which its directory lay when it was
+      published, and the git tree of that directory. Lines that begin
+      with a semicolon are comments. This is
+      <filename>packages/json/published</filename>:</para>
+    <screen>; The published versions of json: version, commit, git tree of its directory.
+; Written by scaly publish. A line here does not change.
+0.1.0 e151a23a6b5640bbbd51525591c54cf3c4ace578 14bda29aa5323513ede652f8ea090622889aeaeb
+0.2.0 356a0dc33fab96c0b6237466670489a49d84fbfe 6cf88d02d44cfe899b492ed6881e1f0dfd0ab1dd</screen>
+    <para><command>scaly publish</command> writes the lines and nobody
+      else does (<xref linkend="dev-cli-publish"/>). The commit of a line
+      is not the commit that added the line: the directory is committed
+      first, then the record is committed with that commit's name in it.
+      A version directory without a line is a version being written. A
+      line whose directory is no longer in the tree is a version that
+      left it: version 0.1.0 of <literal>json</literal> above is in the
+      history and nowhere else, and the line is what leads a fetch of
+      that version to its commit
+      (<xref linkend="mod-package-source"/>).</para>
+    <para>What a line says can be asked of git. The third field is the
+      tree of the directory at the commit in the second:</para>
+    <programlisting language="sh">git rev-parse 356a0dc33fab96c0b6237466670489a49d84fbfe:packages/json/0.2.0</programlisting>
+    <screen>6cf88d02d44cfe899b492ed6881e1f0dfd0ab1dd</screen>
+    <para><indexterm significance="preferred"><primary><filename>tools/published.sh</filename></primary></indexterm><filename>tools/published.sh</filename> holds the record
+      against the working tree, without the network. For every line of
+      every record whose version directory is in the tree, it asks git
+      whether the directory differs from what it was at the line's
+      commit, and whether it holds a file git does not know; either is a
+      failure that names the package and the version, shows the files,
+      and says where the change belongs. A line whose directory is gone
+      is passed over. When nothing differs it says how many directories
+      it looked at:</para>
+    <programlisting language="sh">tools/published.sh</programlisting>
+    <screen>published: 10 published version directories unchanged</screen>
+    <para>The count is of the packages that have not been changed since
+      their last publish; a package that has begun its next version has
+      no published directory in the tree and is not counted. A line
+      added to the root of <literal>json</literal> and a new file among
+      the modules of <literal>tls</literal>, neither committed, are
+      answered so, with status 1:</para>
+    <screen>published: json 0.2.0 is published and differs here:
+   packages/json/0.2.0/json.scaly | 1 +
+   1 file changed, 1 insertion(+)
+  put the change into the next version: tools/next-version.sh json &lt;version&gt;
+published: tls 0.2.0 is published and differs here:
+  packages/tls/0.2.0/tls/new.txt
+  put the change into the next version: tools/next-version.sh tls &lt;version&gt;</screen>
+    <para>The script
+      is a step of the bar (<xref linkend="dev-testing"/>).
+      <userinput>scaly publish --check</userinput> asks more: it
+      compares the record with the one at the remote, and it judges the
+      numbers of the versions that are new. It speaks with the remote;
+      it is a step of a release (<xref linkend="dev-release"/>) and not
+      of the bar.</para>
+  </section>
+
+  <section xml:id="dev-packages-versions">
+    <title>Versions, and Beginning the Next One</title>
+    <para><indexterm significance="preferred"><primary>versions of a package</primary></indexterm>The rules are the tool's, the same for every repository that
+      holds packages, and <xref linkend="mod-package-versions"/> gives
+      them in full. For this tree <filename>RELEASING.md</filename>
+      repeats them and adds one of its own: one directory for each
+      package.</para>
+    <para><indexterm significance="preferred"><primary><filename>tools/next-version.sh</filename></primary></indexterm><indexterm><primary><command>scaly next</command></primary></indexterm>The first change to a package after it was published begins its
+      next version. <filename>tools/next-version.sh</filename> does
+      that:</para>
+    <programlisting language="sh">tools/next-version.sh json 0.2.1</programlisting>
+    <para>It is <command>scaly next</command> run at the root of the
+      tree with the tree's own tool —
+      <filename role="made">scalyc/build/scaly</filename>, which
+      <filename>build.sh</filename> makes, or else the bootstrap's
+      <filename role="made">/tmp/scaly_stage2</filename> — and with
+      <envar>SCALY_HOME</envar> set to the tree; without either program
+      it stops and says which script makes one.
+      <command>scaly next</command> renames the version directory with
+      git and rewrites every tracked file that names the old directory
+      (<xref linkend="dev-cli-next"/>). It refuses a tree with changes
+      that are not committed, so the rename is a commit of its own, made
+      before the edit it is for. The same command renames a version that
+      is not published yet, when its number turns out too low for what
+      it changed.</para>
+    <para>The number a new version takes is decided by what the package
+      declares, compared with the version before it: below 1.0 a
+      declaration that is gone or reads differently takes the second
+      number and anything else the third. Every package here is below
+      1.0. <userinput>scaly publish --check</userinput> makes the
+      comparison (<xref linkend="dev-cli-publish"/>); nothing in the bar
+      does, so a version that understates its change is found when the
+      release is prepared.</para>
+    <para><indexterm><primary>line of a package</primary></indexterm>What does <emphasis>not</emphasis> follow a new directory is a
+      declaration. <code>package scaly 0.2.0</code> names a minimum, and
+      where the version itself has no directory the loader takes the
+      highest version of the same line that is there and not lower —
+      the <emphasis>line</emphasis> being one first number, and below
+      1.0 one second number (<function>Modeler.version_compatible</function>).
+      That is why every root in this tree goes on declaring
+      <code>package scaly 0.2.0</code> while the library lies in
+      <filename>packages/scaly/0.2.1/</filename>, and why a published
+      package, which may not change, still builds after the library
+      under it has begun its next version.</para>
+    <para>The number of the toolchain is another number: the file
+      <filename>VERSION</filename> at the root, which says what a user of
+      the three programs gets (<xref linkend="dev-release"/>). The
+      standard library's line moves only when its declarations break,
+      because every package declares it and the line is part of what a
+      package is.</para>
+  </section>
+
+  <section xml:id="dev-packages-interfaces">
+    <title>The Interfaces of the Tree's Packages</title>
+    <para><indexterm significance="preferred"><primary><filename>tools/interfaces.sh</filename></primary></indexterm><indexterm><primary>interface of a package</primary><secondary>of the packages of this tree</secondary></indexterm><indexterm><primary>interface of a package</primary><secondary>proved against the sources</secondary></indexterm>A program that uses a package does not read the package's
+      sources but its <emphasis>interface</emphasis>: every declaration,
+      the bodies of generic routines, and the facts about the other
+      bodies that a caller needs. The compiler writes one with
+      <option>--emit-interface</option>, into the cache and never into
+      the tree; <xref linkend="dev-modeler"/> says what is in it and how
+      it is read. The tool writes the interface of every package it
+      compiles. Many suites of this tree, though, start the
+      compiler without the tool, and so
+      <filename>tools/interfaces.sh</filename> writes the interfaces of
+      the tree's packages with a compiler handed to it:</para>
+    <programlisting language="sh">tools/interfaces.sh scalyc/build/scalyc</programlisting>
+    <para>It goes through a fixed list of the packages and, for each,
+      runs the compiler on the root file that
+      <filename>tools/version.sh</filename> names, with
+      <envar>SCALY_HOME</envar> set to the tree (and with
+      <option>--no-prelude</option> for the standard library, which has
+      no library under it). It prints a line for each package.
+      <filename>build.sh</filename>, the bar,
+      <filename>tools/seed.sh</filename> and
+      <filename>trust/check.sh</filename> run it.</para>
+    <para>The list is in the order of dependency, and the script holds
+      that order: before it compiles a package it reads the
+      <code>package</code> lines of the root and stops if one of them
+      names a package that comes later in the list. The reason is the
+      key under which an interface lies in the cache. It holds what the
+      packages below are to this one, as the sums of their interfaces;
+      an interface written before the interface of a package it
+      declares lies under a key that no later reader computes, and is
+      never found.</para>
+    <para><indexterm><primary><envar>SCALY_REQUIRE_INTERFACES</envar></primary></indexterm>Without an interface in the cache a package is read from its
+      sources, and everything compiles all the same. The result need not
+      be the same code, though, and for the seed it must be:
+      <filename>tools/seed.sh</filename> and
+      <filename>trust/check.sh</filename> emit the roots of the language
+      server and of <literal>json</literal> with
+      <envar>SCALY_REQUIRE_INTERFACES</envar> set, with which the
+      compiler refuses a declared package that has no interface in the
+      cache and names this script (<xref linkend="dev-seed"/>).</para>
+    <para><indexterm><primary><filename>tools/interface/roundtrip.sh</filename></primary></indexterm><filename>tools/interface/roundtrip.sh</filename> is the proof
+      that an interface carries all a caller needs. It takes a package
+      and the root of something that uses it, emits the user's LLVM IR
+      twice and compares the two files byte for byte: once in the tree,
+      where the package is read through its interface, and once with
+      <envar>SCALY_HOME</envar> naming a scratch home in which the
+      package has a new directory made of links to its files. The key
+      of an interface holds the directory of its package
+      (<function>Modeler.interface_home</function>), so the cache
+      has none for that directory and the loader reads the sources. It
+      says <literal>IDENTICAL</literal> or <literal>DIFFERS</literal>.
+      It is run by hand, after a change to what an interface holds; no
+      suite and no other script calls it.</para>
+    <programlisting language="sh">tools/interface/roundtrip.sh json tests/json/value.scaly scalyc/build/scalyc</programlisting>
+  </section>
+
+  <section xml:id="dev-packages-native">
+    <title>A Package With C Beside It</title>
+    <para><indexterm significance="preferred"><primary>native files of a package</primary></indexterm><indexterm><primary>C files of a package</primary><see>native files of a package</see></indexterm>A package reaches C in two ways, and a package may use both. It
+      can bring C or assembly files of its own, which the tool compiles
+      on the machine that builds; and it can name C libraries that the
+      machine has, which the tool finds and links. No script, no build
+      file and no flag on a command line is involved in either: the tool
+      reads both off the package.</para>
+
+    <section xml:id="dev-packages-native-files">
+      <title>C and Assembly Files of the Package</title>
+      <para><indexterm><primary><function>tool.select_native</function></primary></indexterm><indexterm><primary><function>tool.native_name</function></primary></indexterm>Every file of a package (<xref linkend="dev-packages-layout"/>)
+        whose name ends in <filename role="made">.c</filename>,
+        <filename role="made">.S</filename> or
+        <filename role="made">.s</filename> is a native file. Where it
+        lies does not matter; here they lie among the modules they serve
+        (<filename>packages/sqlite/0.1.0/sqlite/config.c</filename>,
+        <filename>packages/h3/0.2.0/h3/ngtcp2_glue.c</filename>, and the
+        shims of the standard library, <xref linkend="dev-runtime"/>).
+        Which of them a target takes is said by their names.
+        <function>tool.native_name</function> in
+        <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>
+        reads tags off the end of a name, in any order:
+        <literal>_windows</literal>, <literal>_linux</literal>,
+        <literal>_darwin</literal> and <literal>_wasm</literal> for the
+        system, <literal>_arm64</literal> (or
+        <literal>_aarch64</literal>) and <literal>_x86_64</literal> for
+        the architecture. <function>tool.select_native</function>
+        then drops every file with a tag that does not fit the target
+        and, of the files that share what is left of the name, keeps the
+        one with the most tags. So
+        <filename>packages/scaly/0.2.1/scaly/fiber/eio.c</filename> is
+        compiled everywhere but on Windows and for WebAssembly, where
+        <filename>packages/scaly/0.2.1/scaly/fiber/eio_windows.c</filename>
+        and
+        <filename>packages/scaly/0.2.1/scaly/fiber/eio_wasm.c</filename>
+        take its place.</para>
+      <para><indexterm><primary><function>tool.native_objects</function></primary></indexterm>The chosen files are compiled by
+        <function>tool.native_objects</function>, each with the C
+        compiler that also links (<function>cli.link_compiler</function>:
+        <envar>SCALY_CC</envar>, else <envar>CC</envar>, else
+        <command>clang</command>) and <option>-O2 -c</option>, into the
+        cache beside the package's own object. A small package shows
+        it. Its root declares a routine of C, and a C file in its module
+        directory defines it, once for every system and once for
+        Windows:</para>
+      <programlisting language="scaly">; packages/greet/0.1.0/greet.scaly
+package scaly 0.2.0
+
+define greet
+{
+    procedure greet_number() returns i32 extern
+
+    procedure answer() returns int
+        greet_number() as int
+}</programlisting>
+      <programlisting language="c">/* packages/greet/0.1.0/greet/number.c */
+int greet_number(void) { return 42; }
+
+/* packages/greet/0.1.0/greet/number_windows.c */
+int greet_number(void) { return 43; }</programlisting>
+      <para>A program in the directory that holds
+        <filename role="made">packages/</filename> declares the package
+        and is built with nothing said about C, here with
+        <envar>SCALY_CACHE</envar> naming a directory that was
+        empty:</para>
+      <programlisting language="scaly">package greet 0.1.0
+
+let n greet.answer()
+print "`n`\n"</programlisting>
+      <programlisting language="sh">scaly build main.scaly -o main
+./main
+ls "$SCALY_CACHE" | grep greet</programlisting>
+      <screen>42
+greet-0.1.0-4681e4c827342d8a.iface
+greet-0.1.0-75e9272b6ff4a1f0-greet-number.c.o
+greet-0.1.0-75e9272b6ff4a1f0.defs
+greet-0.1.0-75e9272b6ff4a1f0.o</screen>
+      <para>That was on macOS: one native object, of
+        <filename role="made">number.c</filename>, named after the
+        package's entry and the file's path with its slashes turned into
+        hyphens. The sixteen digits are keys
+        (<xref linkend="dev-cli-cache"/>) and are others with another
+        compiler or other files, the interface's in another directory
+        as well.</para>
+      <para><indexterm><primary><filename>tools/native-objects.sh</filename></primary></indexterm>An object of a native file may also come ready-made. Where the
+        package's directory holds
+        <filename role="made">_native/<replaceable>os</replaceable>-<replaceable>arch</replaceable>/</filename>
+        with an object of the file's flat name, that object is linked as
+        it is and no C compiler is asked.
+        <filename>tools/native-objects.sh</filename> makes such objects,
+        and <filename>tools/make-bindist-windows.sh</filename> calls it,
+        so that a Windows machine without a C compiler still builds
+        programs (<xref linkend="dev-building"/>). The source tree has
+        no such directory and must have none — the script refuses to
+        write into a checkout — because an object there would be linked
+        in place of a C file that was changed. The directory's name
+        begins with an underscore, so it is no part of the package and
+        moves no key.</para>
+      <para>Objective-C is not among the endings.
+        <filename>packages/scaly/0.2.1/scaly/tensor/mgpu.m</filename>,
+        the Metal shim under <literal>scalygpu</literal>, is compiled by
+        <filename>tools/mgpu.sh</filename> and linked by whoever builds
+        such a program (<xref linkend="dev-packages-scalygpu"/>).</para>
+    </section>
+
+    <section xml:id="dev-packages-native-libraries">
+      <title>C Libraries the Package Names</title>
+      <para><indexterm significance="preferred"><primary>C libraries of a package</primary></indexterm><indexterm><primary><code>extern</code> (keyword)</primary><secondary>naming C libraries</secondary></indexterm><indexterm><primary><code>extern</code> (keyword)</primary><secondary>declaring a routine of C</secondary></indexterm>A line <code>extern ssl, crypto</code> at the head of a root
+        file names C libraries (the syntax <literal>Libraries</literal>
+        of <filename>scaly.sgm</filename>; the routines themselves are
+        declared one by one, <xref linkend="def-extern"/>). The compiler
+        does nothing with the line. The tool reads the roots again for
+        it: <function>tool.libraries_of</function> collects the
+        libraries of the program's own file first and then those of its
+        packages from the last loaded to the first, which is the order
+        a linker that reads from left to right needs — whoever uses a
+        library before the library.</para>
+      <para><indexterm><primary><function>tool.find_library</function></primary></indexterm><indexterm><primary><envar>SCALY_LIBRARY_PATH</envar></primary></indexterm><function>tool.find_library</function> looks for each
+        library, as <filename role="made">lib<replaceable>name</replaceable>.dylib</filename>,
+        <filename role="made">.so</filename>,
+        <filename role="made">.a</filename> or
+        <filename role="made"><replaceable>name</replaceable>.lib</filename>,
+        in this order:</para>
+      <orderedlist>
+        <listitem><para>the directories of
+          <envar>SCALY_LIBRARY_PATH</envar>, separated by colons or
+          semicolons;</para></listitem>
+        <listitem><para>under <filename role="made">/opt/homebrew</filename>
+          and then <filename role="made">/usr/local</filename>, every
+          <filename role="made">opt/<replaceable>formula</replaceable>/lib</filename>
+          — where several formulas have the library, the one whose name
+          sorts last, so that <literal>openssl@3</literal> wins over
+          <literal>openssl@1.1</literal> — and only then the shared
+          <filename role="made">lib</filename> of that prefix, because
+          as a search directory of the linker it holds every linked
+          formula and comes before the system's libraries;</para></listitem>
+        <listitem><para>nowhere: the library is named to the linker
+          without a directory, and the linker's own search path answers,
+          which is how a Linux distribution's libraries are
+          found.</para></listitem>
+      </orderedlist>
+      <para>A directory that was found is handed to the link as
+        <option>-L</option>, and the directory
+        <filename role="made">include</filename> beside it, if there is
+        one, to the compiles of C files as <option>-I</option>. That is
+        how <filename>packages/h3/0.2.0/h3/ngtcp2_glue.c</filename>
+        finds the headers of ngtcp2 and OpenSSL. The include flags are
+        collected once for the program
+        (<function>tool.package_objects</function>) and go to the
+        native files of <emphasis>every</emphasis> package of that
+        build, the standard library's among them. They are part of the
+        name of each object in the cache, behind
+        <literal>-i</literal>, so a library that moves compiles the
+        files again; and where there are any, no object is taken
+        ready-made. A program that names a library found in a directory
+        therefore has the standard library's C files compiled once more,
+        under names of their own beside the plain ones. For <command>scaly run</command> and
+        <command>scaly test</command>, which link nothing,
+        <function>tool.load_libraries</function> loads the same
+        libraries into the tool's own process before the program
+        runs.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-packages-list">
+    <title>The Packages There Are</title>
+    <para>Three of the fourteen packages are the toolchain itself and
+      have chapters of their own: <literal>scaly</literal>, the standard
+      library (<xref linkend="dev-runtime"/>); <literal>scalyc</literal>,
+      the compiler and the tool (<xref linkend="dev-overview"/> and the
+      chapters of the part that follows it); and
+      <literal>scalyls</literal>, the language server
+      (<xref linkend="dev-lsp"/>). The other eleven are libraries a
+      program declares when it needs them. Each is a package of its own
+      for one reason, said at the head of several of their roots: a
+      program that does not use it does not link what it binds.</para>
+    <informaltable>
+      <tgroup cols="4">
+        <colspec colwidth="1*"/>
+        <colspec colwidth="2*"/>
+        <colspec colwidth="2*"/>
+        <colspec colwidth="2*"/>
+        <thead>
+          <row><entry>package</entry><entry>declares</entry><entry>C libraries it names</entry><entry>suite</entry></row>
+        </thead>
+        <tbody>
+          <row><entry><literal>json</literal></entry><entry><literal>scaly</literal></entry><entry>none</entry><entry><filename>tests/json/</filename></entry></row>
+          <row><entry><literal>http</literal></entry><entry><literal>scaly</literal>, <literal>json</literal></entry><entry>none</entry><entry><filename>tests/http/</filename></entry></row>
+          <row><entry><literal>tls</literal></entry><entry><literal>scaly</literal></entry><entry><literal>ssl</literal>, <literal>crypto</literal></entry><entry><filename>tests/tls/</filename></entry></row>
+          <row><entry><literal>https</literal></entry><entry><literal>scaly</literal>, <literal>http</literal>, <literal>tls</literal></entry><entry>none of its own</entry><entry><filename>tests/tls/</filename></entry></row>
+          <row><entry><literal>compress</literal></entry><entry><literal>scaly</literal></entry><entry><literal>deflate</literal></entry><entry><filename>tests/compress/</filename></entry></row>
+          <row><entry><literal>h3</literal></entry><entry><literal>scaly</literal>, <literal>http</literal>, <literal>tls</literal></entry><entry><literal>ngtcp2_crypto_ossl</literal>, <literal>ngtcp2</literal></entry><entry><filename>tests/h3/</filename></entry></row>
+          <row><entry><literal>pg</literal></entry><entry><literal>scaly</literal>, <literal>tls</literal></entry><entry>none of its own</entry><entry><filename>tests/pg/</filename></entry></row>
+          <row><entry><literal>redis</literal></entry><entry><literal>scaly</literal></entry><entry>none</entry><entry><filename>tests/redis/</filename></entry></row>
+          <row><entry><literal>sqlite</literal></entry><entry><literal>scaly</literal></entry><entry><literal>sqlite3</literal></entry><entry><filename>tests/sqlite/</filename></entry></row>
+          <row><entry><literal>tds</literal></entry><entry><literal>scaly</literal>, <literal>tls</literal></entry><entry>none of its own</entry><entry><filename>tests/tds/</filename></entry></row>
+          <row><entry><literal>scalygpu</literal></entry><entry><literal>scaly</literal></entry><entry>none</entry><entry>none in the bar</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+
+    <section xml:id="dev-packages-suites">
+      <title>How the Suites of the Packages Work</title>
+      <para><indexterm significance="preferred"><primary>suites of the packages</primary></indexterm><indexterm><primary><filename>tools/scaly-of.sh</filename></primary></indexterm>The nine suites are one script nine times, with what each needs
+        put in front. <filename role="made">tests/<replaceable>name</replaceable>/run.sh</filename>
+        takes one argument, the compiler, and without one uses
+        <filename role="made">scalyc/build/scalyc</filename>. It asks
+        <filename>tools/scaly-of.sh</filename> for the tool beside that
+        compiler — every build that makes a
+        <command>scalyc</command> makes a <command>scaly</command>
+        beside it, named alike but for the <literal>c</literal> — and
+        then, for every <filename role="made">.scaly</filename> file of
+        its directory, which is a whole program: builds it with
+        <command>scaly build</command>, runs it with
+        <envar>SCALY_POISON</envar> set, and compares what the program
+        printed with the line <literal>; Expected:</literal> in the
+        program's own head. A test passes when the program ends with
+        status 0 and printed exactly that. The suite ends with the count,
+        <literal>json: 5 PASS, 0 FAIL</literal>, and under it a line for
+        each test that failed.</para>
+      <para>Nothing is handed to the build but the file. The packages
+        come out of the build cache, the C files and the C libraries
+        through the packages' own roots; a suite looks for a library
+        only to decide whether it can run at all. In the suites of
+        <literal>http</literal>, <literal>tls</literal>,
+        <literal>h3</literal>, <literal>pg</literal> and
+        <literal>redis</literal>, where a program that lost a message
+        would wait forever, each program is killed after thirty or
+        sixty seconds, by an alarm of perl, since macOS has no
+        <command>timeout</command>.</para>
+      <para>None of the eleven packages has test functions of its own
+        for <command>scaly test</command>; all their tests are these
+        programs.</para>
+      <para>The bar runs the nine suites one after the other in one
+        lane, <function>lane_ports</function> of
+        <filename>tools/bar.sh</filename>, with one cache for the whole
+        run in <envar>SCALY_CACHE</envar>; a suite started by hand uses
+        the cache of whoever starts it. The tool's own suite,
+        <filename>tests/tool/run.sh</filename>, follows in the same lane
+        (<xref linkend="dev-cli"/>).</para>
+    </section>
+
+    <section xml:id="dev-packages-json">
+      <title><literal>json</literal></title>
+      <para><indexterm><primary><literal>json</literal> (package)</primary></indexterm>JSON as RFC 8259 has it: a pull reader, a value tree built on
+        it, and a writer (<filename>packages/json/0.2.0/json/Reader.scaly</filename>,
+        <filename>packages/json/0.2.0/json/Value.scaly</filename>,
+        <filename>packages/json/0.2.0/json/Writer.scaly</filename>). A
+        number keeps the text it came as. The language server speaks
+        JSON-RPC with it, so <literal>json</literal> stands before
+        <literal>scalyls</literal> in the list of
+        <filename>tools/interfaces.sh</filename>, and the seed carries
+        it. <filename>tests/json/run.sh</filename> needs nothing but the
+        compiler.</para>
+    </section>
+
+    <section xml:id="dev-packages-http">
+      <title><literal>http</literal></title>
+      <para><indexterm><primary><literal>http</literal> (package)</primary></indexterm>A server for HTTP/1.1 and HTTP/2 over the standard library's
+        TCP streams: request and response, a router, static files,
+        WebSocket, gRPC, and the header codings of HTTP/2 and HTTP/3
+        (<filename>packages/http/0.2.1/http.scaly</filename> lists the
+        fifteen modules). Two of
+        them are tables and are generated:
+        <filename>packages/http/0.2.1/http/HpackTables.scaly</filename>
+        by <filename>tools/hpack/gentables.py</filename> and
+        <filename>packages/http/0.2.1/http/QpackTables.scaly</filename>
+        by <filename>tools/qpack/gentables.py</filename>; a change to a
+        table is made in its script.</para>
+      <para><filename>tests/http/run.sh</filename> needs nothing but the
+        compiler; the servers in its programs listen on ports the system
+        gives them. Each program runs in the suite's scratch
+        directory, because three of them write the files they serve into
+        the current one. After the programs of its directory the suite
+        compiles two more that no other suite builds,
+        <filename>tools/bench/httparena/scaly/arena.scaly</filename> and
+        <filename>tools/bench/httparena/scaly/train.scaly</filename>, so
+        that a change to the package that breaks them is seen. The
+        tool's suite builds and runs every program of
+        <filename>tests/http/</filename> once more, as its leg
+        <literal>http</literal>.</para>
+    </section>
+
+    <section xml:id="dev-packages-tls">
+      <title><literal>tls</literal> and <literal>https</literal></title>
+      <para><indexterm><primary><literal>tls</literal> (package)</primary></indexterm><indexterm><primary><literal>https</literal> (package)</primary></indexterm><indexterm><primary>OpenSSL</primary></indexterm><literal>tls</literal> is TLS 1.3 for a TCP stream, bound to
+        OpenSSL (<filename>packages/tls/0.2.0/tls/Tls.scaly</filename>),
+        and the hashes and key derivations a protocol above it needs
+        from the same library
+        (<filename>packages/tls/0.2.0/tls/Crypto.scaly</filename>).
+        <literal>https</literal> is one module,
+        <filename>packages/https/0.2.0/https/Server.scaly</filename>:
+        the connection loop of <literal>http</literal> over a TLS
+        stream. It is a package of its own so that
+        <literal>http</literal> alone never links OpenSSL and
+        <literal>tls</literal> alone never links
+        <literal>http</literal>.</para>
+      <para><filename>tests/tls/run.sh</filename> is the suite of both:
+        <filename>tests/tls/https.scaly</filename> is the test of
+        <literal>https</literal>. It needs OpenSSL 3 — the library and
+        the <command>openssl</command> program — which it looks for in
+        Homebrew's <literal>openssl@3</literal> and then in the system's
+        library directories. With the program it makes a self-signed
+        certificate and a key for the run and hands both to every test
+        as its two arguments. Without OpenSSL, or with one older than
+        3, it says <literal>tls: SKIP</literal> with the reason and
+        ends with status 0.</para>
+    </section>
+
+    <section xml:id="dev-packages-compress">
+      <title><literal>compress</literal></title>
+      <para><indexterm><primary><literal>compress</literal> (package)</primary></indexterm>The content codings HTTP negotiates for a body; so far gzip,
+        through libdeflate
+        (<filename>packages/compress/0.2.0/compress/Gzip.scaly</filename>).
+        It does not declare <literal>http</literal>: a program hands its
+        routine to the router, as
+        <filename>tests/compress/router.scaly</filename> does.
+        <filename>tests/compress/run.sh</filename> needs libdeflate and
+        skips by name without it.</para>
+    </section>
+
+    <section xml:id="dev-packages-h3">
+      <title><literal>h3</literal></title>
+      <para><indexterm><primary><literal>h3</literal> (package)</primary></indexterm>HTTP/3 for the router of <literal>http</literal>, over QUIC
+        from the library ngtcp2 with TLS 1.3 from OpenSSL. The
+        connections, the streams and the header coding are Scaly
+        (<filename>packages/h3/0.2.0/h3/Server.scaly</filename>); what
+        cannot be bound from Scaly — structures of C to fill, entry
+        points that are macros — is in
+        <filename>packages/h3/0.2.0/h3/ngtcp2_glue.c</filename>, whose
+        functions take and answer pointers and integers only. With
+        <literal>sqlite</literal> it is one of the two packages here
+        that use both ways of
+        <xref linkend="dev-packages-native"/> at once.</para>
+      <para><filename>tests/h3/run.sh</filename> needs ngtcp2 with its
+        helper for OpenSSL, and an OpenSSL of 3.5 or later; it skips by
+        name without either. It makes a certificate as the suite of
+        <literal>tls</literal> does and hands every test the
+        certificate, the key and a UDP port it picked at random between
+        20000 and 49999. The client the tests speak with is written in
+        the tests themselves, on the client side of the same glue
+        file.</para>
+    </section>
+
+    <section xml:id="dev-packages-pg">
+      <title><literal>pg</literal></title>
+      <para><indexterm><primary><literal>pg</literal> (package)</primary></indexterm><indexterm><primary>Postgres</primary></indexterm>A client of Postgres over its protocol of version 3: the
+        startup, SCRAM-SHA-256 with the hashes of
+        <literal>tls</literal>, prepared statements, and a pool of
+        connections for each thread of the scheduler
+        (<filename>packages/pg/0.2.0/pg/Conn.scaly</filename>,
+        <filename>packages/pg/0.2.0/pg/Scram.scaly</filename>,
+        <filename>packages/pg/0.2.0/pg/Pool.scaly</filename>). A
+        connection is a TCP stream of the standard library, so a query
+        parks its task and the scheduler runs others meanwhile.</para>
+      <para><indexterm><primary><envar>PGTEST_URL</envar></primary></indexterm><filename>tests/pg/run.sh</filename> needs OpenSSL 3 for the
+        whole suite, since the package declares <literal>tls</literal>.
+        A test whose text names <envar>DATABASE_URL</envar> needs a
+        server as well: the suite hands it the value of
+        <envar>PGTEST_URL</envar> under that name, and without
+        <envar>PGTEST_URL</envar> it says
+        <literal>SKIP <replaceable>test</replaceable> (no PGTEST_URL)</literal>
+        and counts the test as skipped in its line of counts.
+        <filename>tests/pg/scram.scaly</filename> needs no server; it
+        holds the authentication against the example of RFC 7677. Of the
+        three that need one, <filename>tests/pg/values.scaly</filename>
+        works on a temporary table of its own, while
+        <filename>tests/pg/query.scaly</filename> reads two tables it
+        does not make, <literal>items</literal> and
+        <literal>fortune</literal>, and expects certain rows in them.
+        Its head says what it expects; the data are not in this tree,
+        so it passes only against a server that was given them.</para>
+    </section>
+
+    <section xml:id="dev-packages-redis">
+      <title><literal>redis</literal></title>
+      <para><indexterm><primary><literal>redis</literal> (package)</primary></indexterm><indexterm><primary><envar>REDISTEST_URL</envar></primary></indexterm>A client of Redis over RESP2, with a pool like that of
+        <literal>pg</literal>
+        (<filename>packages/redis/0.2.0/redis/Conn.scaly</filename>,
+        <filename>packages/redis/0.2.0/redis/Pool.scaly</filename>). It
+        binds no library. Both tests of
+        <filename>tests/redis/run.sh</filename> name
+        <envar>REDIS_URL</envar> and need a server, which
+        <envar>REDISTEST_URL</envar> names; without it each is skipped by
+        name. <filename>tests/redis/cache.scaly</filename> sets and
+        deletes keys on that server.</para>
+    </section>
+
+    <section xml:id="dev-packages-sqlite">
+      <title><literal>sqlite</literal></title>
+      <para><indexterm><primary><literal>sqlite</literal> (package)</primary></indexterm>SQLite's own library behind a connection
+        (<filename>packages/sqlite/0.1.0/sqlite/Conn.scaly</filename>;
+        <filename>packages/sqlite/0.1.0/sqlite/Thread.scaly</filename>
+        for the connection of a thread). A call runs to its end on the
+        calling thread; there is no socket to park a task on.
+        <filename>packages/sqlite/0.1.0/sqlite/config.c</filename> is
+        there for one function of the library that takes its arguments
+        as C varargs, which cannot be bound from Scaly.
+        <filename>tests/sqlite/run.sh</filename> needs the library and
+        skips by name without it; its test keeps its databases in
+        memory.</para>
+    </section>
+
+    <section xml:id="dev-packages-tds">
+      <title><literal>tds</literal></title>
+      <para><indexterm><primary><literal>tds</literal> (package)</primary></indexterm><indexterm><primary>SQL Server</primary></indexterm>A client of Microsoft SQL Server over its protocol, the
+        Tabular Data Stream: what goes on the wire, the connection, a
+        pool (<filename>packages/tds/0.1.0/tds/Wire.scaly</filename>,
+        <filename>packages/tds/0.1.0/tds/Conn.scaly</filename>,
+        <filename>packages/tds/0.1.0/tds/Pool.scaly</filename>). The
+        head of <filename>packages/tds/0.1.0/tds.scaly</filename> says
+        what of the protocol is not in it.
+        <filename>tests/tds/run.sh</filename> needs a server on
+        127.0.0.1: <envar>TDSTEST_PORT</envar> names its port and
+        <envar>TDSTEST_PASSWORD</envar> the password of its user
+        <literal>sa</literal>. Without either the whole suite says
+        <literal>tds: SKIP</literal>; the script's comment has the line
+        that starts such a server in a container.</para>
+    </section>
+
+    <section xml:id="dev-packages-scalygpu">
+      <title><literal>scalygpu</literal></title>
+      <para><indexterm><primary><literal>scalygpu</literal> (package)</primary></indexterm><indexterm><primary>Metal</primary></indexterm>The tapes of the standard library's tensors kept on the
+        graphics card through Metal, on macOS only
+        (<filename>packages/scalygpu/0.2.0/scalygpu/gputape.scaly</filename>).
+        It is a package so that the declarations of the Metal shim's
+        routines are compiled only into the programs that use them; in
+        the standard library they would be in every program, and no link
+        off macOS would find them. The shim itself is Objective-C,
+        <filename>packages/scaly/0.2.1/scaly/tensor/mgpu.m</filename>,
+        which the tool does not compile
+        (<xref linkend="dev-packages-native-files"/>): such a program is
+        linked by hand with the object
+        <filename>tools/mgpu.sh</filename> makes and with the
+        frameworks.</para>
+      <para>The package is not handed out — the list of
+        <filename>tools/make-dist.sh</filename> leaves it out, and
+        <filename>tests/install/run.sh</filename> holds that it is in no
+        archive — and no step of the bar runs a program that uses it;
+        the bar only compiles it, when
+        <filename>tools/interfaces.sh</filename> writes its interface.
+        What exercises it is
+        <filename>tests/tensor/bench/run_gpu_ops.sh</filename>, run by
+        hand: it builds the runtime archive, the package's object and
+        the shim under <filename role="made">/tmp</filename>, links
+        <filename>tests/tensor/bench/gpu_ops.scaly</filename> against
+        them and runs it. Off macOS it says
+        <literal>SKIP: Metal requires macOS</literal>.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-packages-must">
+    <title>What Must Hold</title>
+
+    <section xml:id="dev-packages-frozen">
+      <title>A Published Version Directory Does Not Change</title>
+      <para><indexterm><primary>record of published versions</primary><secondary>a published directory does not change</secondary></indexterm>A version directory that its package's record names stays the
+        tree the record names: no file of it is edited, none is added,
+        none is taken away, and that includes a comment and a blank. A
+        published version is out. It is in caches and in the fetched
+        packages of other machines under its number, and a fetch of it
+        is led to the commit of its line; a directory that
+        says something else under the same number is a second package of
+        the same name and version. The change belongs into the next
+        version (<xref linkend="dev-packages-next-first"/>).</para>
+      <para><filename>tools/published.sh</filename>, a step of the bar,
+        fails on such a directory, on an edit that is not committed and
+        on a new file as well. <userinput>scaly publish
+        --check</userinput> holds the same against the recorded tree, and
+        the leg <literal>publish</literal> of
+        <filename>tests/tool/run.sh</filename> holds the tool to
+        it.</para>
+    </section>
+
+    <section xml:id="dev-packages-record">
+      <title>A Line of a Record Is Written Once, by the Tool</title>
+      <para><indexterm><primary>record of published versions</primary><secondary>a line is written once</secondary></indexterm>No line of a record
+        (<xref linkend="dev-packages-published"/>) is edited by
+        hand, reordered or removed, and none is added by hand. A line is
+        the only thing that says which commit holds a version whose
+        directory has left the tree; a line that reads differently makes
+        that version another one or none.
+        <userinput>scaly publish --check</userinput> compares the record
+        with the one at the remote and refuses a line that is gone or
+        reads differently; <command>scaly next</command> rewrites the
+        files that name a directory and never a record
+        (<function>tool.is_frozen_file</function>). The legs
+        <literal>publish</literal> and <literal>next</literal> of
+        <filename>tests/tool/run.sh</filename> hold both.</para>
+    </section>
+
+    <section xml:id="dev-packages-next-first">
+      <title>The Next Version Begins Before the First Edit, in a Commit of Its Own</title>
+      <para><indexterm><primary>versions of a package</primary><secondary>beginning the next one</secondary></indexterm>Whoever is about to change a package whose directory is
+        published runs <filename>tools/next-version.sh</filename> first,
+        commits what it did, and edits afterwards. The order is forced
+        from both sides: <command>scaly next</command> refuses a tree
+        with changes that are not committed, and
+        <filename>tools/published.sh</filename> fails the bar on the
+        edit as long as the directory still has its published number.
+        The rename touches many files — every script, suite and document
+        that names the directory — and in a commit of its own it is a
+        change that can be read: the diff of the tests after it shows
+        what followed and what, wrongly, did.</para>
+      <para>Which packages are published at the moment is what
+        <filename>tools/published.sh</filename> counts; a package whose
+        highest directory has no line in its record is already in its
+        next version and is edited freely.</para>
+    </section>
+
+    <section xml:id="dev-packages-paths">
+      <title>A Path Into a Package Is Written Out, With Its Version Directory</title>
+      <para><indexterm><primary>paths of package files</primary></indexterm>A script, a test, an expected output or a document that names a
+        file of a package writes the whole path,
+        <filename>packages/scaly/0.2.1/scaly.scaly</filename>, in one
+        piece. <command>scaly next</command> finds what it must rewrite
+        by searching the tracked files for the old directory as a text.
+        A path put together from a variable or matched by a pattern is
+        not found: the command lists the files that spell the old number
+        between slashes without the directory before it and says that
+        they did not follow, and the rest is found by the bar. A script
+        that works on whichever version is there asks
+        <filename>tools/version.sh</filename> instead of naming
+        one.</para>
+      <para>Two kinds of file are never rewritten: a record, and a file
+        inside a published directory of <emphasis>another</emphasis>
+        package, which may not change. So a comment in a published
+        package may name a directory that is no longer there — the root
+        of <literal>scalygpu</literal> 0.2.0 names the shim under the
+        standard library's 0.2.0 — and can be put right, by hand, only
+        once that package has begun its own next version. The leg <literal>next</literal> of
+        <filename>tests/tool/run.sh</filename> holds the renaming, what
+        is left alone, and the report of a path behind a
+        variable.</para>
+    </section>
+
+    <section xml:id="dev-packages-declarations">
+      <title>A Declaration Is Not Raised With the Directory</title>
+      <para><indexterm><primary>versions of a package</primary><secondary>declarations do not follow</secondary></indexterm>When a package begins its next version, the
+        <code>package</code> lines that declare it stay as they are — in
+        the roots of this tree, in the tests, and in the published
+        packages, which could not follow anyway. The declared version is
+        a minimum and the loader gives it the highest version of its
+        line that is there. A declaration is raised where a root
+        needs something the older version does not have, or where the
+        package it names has moved to another line; and that second case
+        changes what the declaring package itself declares, so it costs
+        that package its second number
+        (<xref linkend="mod-package-versions"/>). The leg
+        <literal>next</literal> of the tool's suite runs a program
+        that declares the old version after the rename.</para>
+    </section>
+
+    <section xml:id="dev-packages-order">
+      <title>A Package Stands Behind What It Declares in the List of <filename>tools/interfaces.sh</filename></title>
+      <para><indexterm><primary>interface of a package</primary><secondary>order in which they are written</secondary></indexterm>A new package, and a package that gets a new
+        <code>package</code> line, is put into the list
+        <literal>PKGS</literal> of
+        <filename>tools/interfaces.sh</filename> behind every package it
+        declares. An interface written before one it depends on lies
+        under a key nobody asks for, the package is then read from its
+        sources, and a root of the seed comes out differently
+        (<xref linkend="dev-packages-interfaces"/>). The script itself
+        holds the order: it stops with <literal>interfaces: FAIL</literal>
+        and names the two packages.</para>
+    </section>
+
+    <section xml:id="dev-packages-handed-out">
+      <title>A Package of the Tree Is in the List of <filename>tools/make-dist.sh</filename>, or Is Left Out There by Name</title>
+      <para><indexterm><primary><filename>tools/make-dist.sh</filename></primary><secondary>the packages it carries</secondary></indexterm><indexterm><primary><filename>tools/make-dist.sh</filename></primary><secondary>the packages it leaves out</secondary></indexterm>The source archive of a release carries the packages that the
+        list <literal>PACKAGES</literal> of
+        <filename>tools/make-dist.sh</filename> names. A package that is
+        added to the tree and not to the list is missing from every
+        installation, and the first program that declares it says so on
+        somebody else's machine. <filename>tests/install/run.sh</filename>
+        holds the list against the tree: every directory under
+        <filename>packages/</filename> must be in the archive it builds,
+        except <literal>scalyc</literal>, <literal>scalyls</literal> and
+        <literal>scalygpu</literal>, which must not be. A package that
+        is meant to stay out is added to that exception, in the
+        test.</para>
+    </section>
+
+    <section xml:id="dev-packages-native-tags">
+      <title>A Native File for One Target Says So in Its Name</title>
+      <para><indexterm><primary>native files of a package</primary><secondary>named after their target</secondary></indexterm>A C or assembly file that is for one system or one
+        architecture ends its name in the tag of that target
+        (<xref linkend="dev-packages-native-files"/>), spelled as
+        <function>tool.native_name</function> reads it. A file
+        without a tag is compiled for every target; one with a tag the
+        function does not know — <literal>_win</literal>, say — has no
+        tag for the tool and is compiled for every target as well. The
+        leg <literal>native</literal> of
+        <filename>tests/tool/run.sh</filename> looks into the cache
+        after a build: of the standard library's
+        <literal>fcontext</literal> files, one for each architecture
+        and for Windows, exactly one was compiled, that of this
+        architecture, and off Windows no file tagged for
+        Windows.</para>
+    </section>
+
+    <section xml:id="dev-packages-one-line">
+      <title>A Package With Native Files Stands in a Program in One Line</title>
+      <para><indexterm><primary>native files of a package</primary><secondary>two lines of one package</secondary></indexterm><indexterm><primary>line of a package</primary></indexterm>Two lines of one package may stand in one program — 0.1 under
+        one package it uses and 0.2 under another — because every symbol
+        of Scaly carries its package and its line. A symbol of a C file
+        carries neither, and two lines of such a package would define it
+        twice. <function>tool.lines_may_double</function> refuses
+        that build and names the file. For this tree it means that a
+        package with a C file beside it —
+        <literal>h3</literal>, <literal>sqlite</literal>, and the
+        standard library — cannot be reached in two lines by one
+        program. The
+        leg <literal>diamond</literal> of the tool's suite holds the
+        refusal.</para>
+    </section>
+
+    <section xml:id="dev-packages-skip">
+      <title>A Suite Without What It Needs Skips by Name</title>
+      <para><indexterm significance="preferred"><primary>skipping by name</primary></indexterm>A suite that cannot run — no library, no server, the wrong
+        system — prints a line with the word
+        <literal>SKIP</literal> and what is missing, and ends with status
+        0; where only some tests cannot run, each is named and the line
+        of counts says how many. It never passes with nothing run and nothing
+        said. The bar goes through on a machine without Postgres or
+        ngtcp2, and its log still says what was not looked at; a suite
+        that kept quiet there would be taken for one that held. A new
+        suite that needs something outside the tree begins with the same
+        probe and the same line.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-packages-tests">
+    <title>What Holds the Packages</title>
+    <para><indexterm><primary><filename>tests/tool/run.sh</filename></primary><secondary>the legs about packages</secondary></indexterm><indexterm><primary><filename>tests/tool/run.sh</filename></primary><secondary>running a single suite</secondary></indexterm>The rules of this chapter are held in three places. The record
+      and the published directories: <filename>tools/published.sh</filename>
+      in the bar, <userinput>scaly publish --check</userinput> before a
+      release. The tool's side of packages — the cache, native files,
+      lines, fetching, <command>scaly next</command>,
+      <command>scaly publish</command> — the legs of
+      <filename>tests/tool/run.sh</filename>, which builds small
+      packages and repositories of its own in a scratch directory and
+      needs no network (the legs that need <command>git</command> skip
+      by name without it); its head lists the legs and what each holds
+      (<xref linkend="dev-cli"/>). And each package: its suite.</para>
+    <para>A package is exercised by its own suite and by the suites of
+      the packages that declare it — for <literal>tls</literal> those of
+      <literal>pg</literal>, <literal>h3</literal> and
+      <literal>tds</literal>, for <literal>http</literal> those of
+      <literal>tls</literal> (which holds <literal>https</literal>),
+      <literal>h3</literal> and <literal>compress</literal>, whose router
+      test uses it. A single suite takes a compiler:</para>
+    <programlisting language="sh">tests/json/run.sh scalyc/build/scalyc</programlisting>
+    <para>Before the change is called done, the bar
+      (<xref linkend="dev-testing"/>): on the machine that runs it the
+      servers and libraries decide which of these suites say
+      <literal>PASS</literal> and which <literal>SKIP</literal>, and
+      that is read in its log.</para>
+  </section>
+</chapter>

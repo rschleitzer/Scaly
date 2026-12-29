@@ -1,0 +1,6 @@
+var a Array[int]()
+a.add(1)
+try let x a[3]
+else
+    print "no such slot"
+print "x is `x`"

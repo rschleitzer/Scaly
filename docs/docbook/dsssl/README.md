@@ -178,6 +178,21 @@ They are made for a page that is edited.
   document: the number of a chapter, of a section in its section, of a
   figure in its chapter. A part counts within its book as a chapter
   does: in a set of books every book begins at Part I.
+- **A set of books is one document and may be a file for each book.**
+  Set as it is, a set is its title page and book behind book. With
+  `%set-book%` -- the `xml:id` of one of its books, given for the run:
+  `-V '(define %set-book% "guide")'` -- that book is set by itself, its
+  title page, its contents, its pages, its index, numbered as in the
+  set; so a set of three books is three runs and three files, and every
+  reference between the books is still checked by the parser. A
+  reference that leads into ANOTHER book says the book, and behind a
+  number the title: "Chapter 2, "Tides", in *The Coast*" where it says
+  "Chapter 2" in its own book (`%xref-other-book%`; the words are those
+  of the language, `xref-other-book`) -- every book has its Chapter 1.
+  In the file of one book such a reference is text and no link: there is
+  no page it could lead to. An ID that no book of the document has stops
+  the engine. The pages of HTML are always those of the whole set, and
+  say the book in such a reference too.
 - **The page number of a line of the contents stays with its dots**: a
   title that fills its measure does not put the number alone at the left
   of the next line -- its last word goes there, with the dots and the
@@ -188,6 +203,10 @@ They are made for a page that is edited.
   (`%figure-title-after%`, `%table-title-after%`, `%example-title-after%`).
   Under it, the places of the page are not in the order of the document:
   whoever edits finds the place behind the picture above the title.
+- **An equation is one line, its formula and its number, and a caption
+  stands under that line**: the caption's paragraphs are set as
+  paragraphs, at the left edge (they were set inside the line of the
+  formula, in the middle, with the number alone on a line behind them).
 - **What is in a document for whoever writes it has a switch each**:
   `%show-comments%` for a `remark` and `%show-annotations%` for an
   `annotation` (both `#t`: what a page does not show cannot be edited on
@@ -300,9 +319,10 @@ They are made for a page that is edited.
   room over it: both columns begin at one height under the title. An
   index that stands in a flow of pages -- a book set as one flow
   (`%component-pages%` `#f`), an article -- begins a page
-  (`%index-new-page%`): the engine keeps a heading with the block behind
-  it and not with columns that begin there, and the heading stood alone
-  at the foot of a page. In an
+  (`%index-new-page%`): an engine before the one of 2026-12-25 that keeps
+  a heading with the columns behind it kept it only with a block, and the
+  heading stood alone at the foot of a page; with the newer engine `#f`
+  lets the index run on in its flow. In an
   index of
   ONE column the word of an entry can be said again where its lines go on,
   on the next page (`%index-repeat-primary%`): the entry is a table then
@@ -425,9 +445,11 @@ They are made for a page that is edited.
   at the blank parts them. The stylesheets say the standard's
   characteristic for it in the sequence of such a name
   (`inhibit-line-breaks?:`) -- the text stays the document's, so a
-  space no line is broken at cannot be written in its place. NO dazzle
-  does anything with that characteristic yet: on the printed page a
-  line may still end at such a blank (see "What is not here"). The
+  space no line is broken at cannot be written in its place. A dazzle
+  of 2026-12-25 that lays out one page sequence for a key holds the
+  blank, unless the thing is wider than its line; an older one takes
+  the characteristic and does nothing, and a line of the printed page
+  may still end at such a blank (see "With an older engine"). The
   pages of HTML hold the blank themselves.
 - **A command in a line of the index is a name like the others**: heavy
   in the text, in the index it is in the typewriter face -- heavy there is
@@ -455,7 +477,11 @@ They are made for a page that is edited.
   letters, however short the piece (`ed-`), and one wider than its line
   is parted where the line ends without a sign. And one that knows the
   three but not the places of last resort breaks a short name behind its
-  hyphen (`line-` and `height`) whatever `%name-wrap-min%` says. And
+  hyphen (`line-` and `height`) whatever `%name-wrap-min%` says. One
+  that does nothing with `inhibit-line-breaks?:` lets a line end at the
+  blank of an option written with its argument, and keeps a heading
+  with a block but not with columns that begin behind it:
+  `%index-new-page%` `#t`, the default, is for that one. And
   an engine that cannot lay a file beside what it writes (before the
   flow object `file-copy`, a dazzle of 2026-12-25) copies no picture
   beside the pages of HTML: the stylesheets ask it first, say nothing,
@@ -557,7 +583,9 @@ book and `targetptr` the ID of the place in it (or `targetptr` alone;
 `targetdoc` alone leads to the book), and the link says its own text or
 what a reference to the place says. One that names a document that is
 not part of this one is what it names, and no link -- there is no
-database of other documents; the printed pages do the same.
+database of other documents; the printed pages do the same. A reference
+or an `olink` without text that leads into another book of a set says
+the book, as on the printed pages (`%xref-other-book%`).
 
 **Around the text.** Every page has, over its text, the pages it stands
 in from the first one down (`%html-trail%`), the box of the search, and
@@ -706,6 +734,16 @@ titles of a large book do not bury what the reader's own book has, and
 a line says its book by where it stands. On a page of the set itself
 every book stands under its title.
 
+The index a page of a set leads to is its own book's. A book that has an
+`index` has it named in the head of each of its pages (`link
+rel="index"`) and in the place of the box -- the link a reader without
+scripts has, and what the box offers while nothing is typed. A book
+without one leads to the `setindex` of its set, where the set has one,
+and to no index else: the index of another book is not this page's, and
+the box is then a link to the first page. The first page of a set
+without a `setindex` names the index of each of its books in its head,
+each with the title of its book.
+
 The entries are in a file the stylesheets write beside the pages
 (`%html-search-data%`): a script that sets one variable, read when the
 box is first used and not before -- so it works from a file system, where
@@ -851,6 +889,7 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 | a listing divided wherever the page ends | `%verbatim-min-lines%`, `%verbatim-keep-lines%` |
 | `%shade-verbatim%` of the HTML stylesheets | `%shade-verbatim%` for pages, with `%shade-verbatim-color-rgb%` |
 | a sidebar and an admonition between lines or bare | `%sidebar-frame%`, `%admon-frame%`, `%frame-thickness%`, `%frame-margin%` |
+| a set is one file, and a reference says in every book what it says in its own | `%set-book%` (one book of a set by itself), `%xref-other-book%` |
 | -- | `%math-font-family%`, `%graphic-max-height%`, `%linenumber-max-lines%`, `%table-frame-default%`, `%table-rule-thickness%`, `%table-cell-margin%` |
 
 **Not here, and why:**
@@ -914,10 +953,7 @@ in HTML the style sheet says them.
   contents for the index page that is made; the pages of 1.79's HTML
   stylesheets by their names (`chunk`, `html-manifest`, `%stylesheet%`:
   none of their parameters is taken over).
-- **What the engine does not do yet**: an option kept in one line with
-  its argument (`inhibit-line-breaks?:` is said for an `option` and a
-  `command` and nothing is done with it: a line of the printed page may
-  end at the blank of `-t pdf`), colours for the words of a listing on
+- **What the engine does not do yet**: colours for the words of a listing on
   the printed page (a stylesheet cannot colour a text that stays the
   document's), floats (a figure stands where it
   is written, and is not divided), margins that change sides on a page
@@ -958,7 +994,11 @@ generated document for every element the document type declares to a PDF
 the lines of the contents and the pages they name, references, emphasis,
 links, the outline of the PDF), and asks whether every element that takes
 text has a place on the pages, empty and with a text in it (`places.py`;
-once more for the parts of an index term with `%show-indexterms%`).
+once more for the parts of an index term with `%show-indexterms%`), and
+whether a rule makes a paragraph for an element that holds paragraphs, or
+sets a paragraph inside the line of what holds it (`paragraphs.py`: the
+mark of an element says that a paragraph was made for it, and an editor
+then takes the element for one paragraph with everything in it).
 `switches.py` sets `switches.xml` with each switch for index terms,
 annotations and remarks on and off; `more.py` sets `more.xml` -- title
 pages, numbered listings, callouts, a reference page, a bibliography, an
@@ -985,7 +1025,12 @@ line of a long name in the index is broken behind its hyphens, a listing
 is broken where its line ends, and each of the five parameters defined
 otherwise; a command in the typewriter face in the index and heavy in
 the text, `code` and `literal` alike there; an `olink` into a book of
-the same set as a link that says what a reference says; words parted
+the same set as a link that says what a reference says; a set of two
+books whose references into the other book say its number, its title
+and the book, and say what they said with the parameter off, and each
+book of it set by itself -- the title of the set over its own, its pages
+from 1, its own index, a reference into the other book text and no
+link, an ID that is no book refused; words parted
 in a paragraph and a phrase that say the language a pattern file written
 by the test is for, and nowhere else; `stoppers.xml` is valid and full of what
 a stylesheet may stumble over. The files themselves are held to be ASCII
@@ -1018,7 +1063,8 @@ printed index), a command to be `code` there and `b` in the text. Of what
 came later it asks: a set of two books in directories of their own --
 what all pages share named above them, the pages around a page found
 from one directory into the other, a reference and an `olink` leading
-across, the same set in one directory and as one page --; a long name
+across and naming the book, the same set in one directory and as one
+page --; a long name
 with a `wbr` at each place of the printed page and at no other, a short
 one held together, an option with its argument, an element in a name,
 an address, a listing with nothing put in, the three parameters defined

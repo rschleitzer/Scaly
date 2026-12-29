@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE book SYSTEM "docbook.dtd" [
+<!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "docbook/dazy.dtd" [
   <!ENTITY tour SYSTEM "playground/de/tour.xml">
   <!ENTITY yourturn SYSTEM "playground/de/yourturn.xml">
   <!ENTITY drawing SYSTEM "playground/de/drawing.xml">

@@ -1,0 +1,12 @@
+define Msg (value: int)
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+let ch Channel.create()
+Channel.close_sender(ch)
+print "sending"
+let mp Page.allocate_page()
+let m mp.allocate(sizeof Msg, alignof Msg) as pointer[Msg]
+m.value := 5
+Channel.send(ch, m as pointer[void])
+print "not reached"

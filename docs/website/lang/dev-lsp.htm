@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. The Language Server – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-around.htm" title="Part IV. Around the Compiler">
+<link rel="prev" href="part-dev-around.htm" title="Part IV. Around the Compiler">
+<link rel="next" href="dev-editors.htm" title="Chapter 15. The Editors' Extensions and the Debugger's Helpers">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-around.htm">Part IV. Around the Compiler</a></li><li><span aria-current="page">Chapter 14. The Language Server</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-around.htm" title="Part IV. Around the Compiler"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.htm" title="Part IV. Around the Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-editors.htm" title="Chapter 15. The Editors' Extensions and the Debugger's Helpers"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-lsp" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>The Language Server</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-processes"><span class="label">14.1. </span>Two Processes: The Server and Its Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-exchange"><span class="label">14.2. </span>An Exchange</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-modules"><span class="label">14.3. </span>The Modules</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-requests"><span class="label">14.4. </span>Which Request Is Answered from What</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-adding"><span class="label">14.5. </span>The Way of a Request Through the Code</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-compiler"><span class="label">14.6. </span>What It Shares with the Compiler, and Where It Reads on Its Own</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-limits"><span class="label">14.7. </span>What It Answers Wrongly or Not at All</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must"><span class="label">14.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-answer"><span class="label">14.8.1. </span>Every Request Is Answered, and a Notification Never</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-worker"><span class="label">14.8.2. </span>What Reads a Document Runs in the Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-budget"><span class="label">14.8.3. </span>A Kind of Request Has a Budget That Fits What It May Walk</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-fixture"><span class="label">14.8.4. </span>A Check Writes into a Directory of Its Own</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-stack"><span class="label">14.8.5. </span>The Worker's Loop Runs on a Stack of Its Own Size</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-root"><span class="label">14.8.6. </span>A Module of a Package Is Planned Through Its Root, Under the Root's Name</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-saved"><span class="label">14.8.7. </span>A Place from a Root's Plan Is a Place in the Saved File</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-sibling"><span class="label">14.8.8. </span>An Analysis Says Something of Every Module of Its Root, but Not of One That Is Open</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-repair"><span class="label">14.8.9. </span>A Request That Only Reads Repairs the Text; One That Writes or Reports It Does Not</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-memory"><span class="label">14.8.10. </span>What Outlives a Request Is Not on a Page</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-scoped"><span class="label">14.8.11. </span>A Member Is Looked Up in Its Receiver's Concept Before It Is Looked Up by Name</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-order"><span class="label">14.8.12. </span>An Answer Across Files Does Not Depend on Which File Is Listed First</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-generated"><span class="label">14.8.13. </span>The Keyword Tables Are Generated, and the List of Generated Files Follows <b class="command">.<span class="nb">/m</span>kp</b></a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-messages"><span class="label">14.8.14. </span>A Quick Fix Is Read off the Planner's Message</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-version"><span class="label">14.8.15. </span>The Server Says the Version of Its Package's Directory</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-stdout"><span class="label">14.8.16. </span>The Standard Output Carries Frames and Nothing Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-lsp-indexterm-1" class="indexterm"></span><span id="dev-lsp-indexterm-2" class="indexterm"></span>The
+    language server is the program <b class="command">scalyls</b>: an editor
+    starts it, writes requests of the Language Server Protocol to its
+    standard input and reads the answers from its standard output. What a
+    user sees of it is said in <a class="xref" href="editors.htm">Chapter 11, “Scaly in an Editor” in <cite>User's Guide</cite></a>; this chapter is
+    for whoever changes it. It says how the server is divided into two
+    processes and why, which module answers which request and from what,
+    where the server asks the compiler and where it reads a program on its
+    own, what it is known to answer wrongly or not at all, what must hold
+    when it is changed, and which suite holds it.</p>
+<p class="para"><span id="dev-lsp-indexterm-3" class="indexterm"></span>The server is a package of
+    its own, <code class="filename">packages/<wbr>scalyls/</code>. Its root
+    <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls<wbr>.scaly</code> declares the
+    seventeen modules that lie in
+    <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/</code>, and
+    <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>main<wbr>.scaly</code> is the program.
+    It declares three packages besides itself: <code class="code">scaly</code>, the
+    standard package; <code class="code">scalyc</code>, the compiler, whose parser,
+    modeler and planner the server calls as a library; and
+    <code class="code">json</code>, with which it reads what the editor sends. The
+    whole compiler is therefore linked into the server, its emitter
+    included, and the server needs LLVM where the compiler needs it, though
+    it never emits a line. How the three programs are built is said in
+    <a class="xref" href="dev-building.htm">Chapter 2</a>; the server's roots are part of the
+    seed (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+<p class="para">The program takes no options. It does not look at its arguments,
+    with one exception that is not meant for a person (the worker, below),
+    and waits for a message on its standard input whatever it was started
+    with.</p>
+<section id="dev-lsp-processes" class="section">
+<h2 class="title"><span class="label">14.1. </span>Two Processes: The Server and Its Worker</h2>
+<p class="para"><span id="dev-lsp-processes-indexterm-1" class="indexterm"></span><span id="dev-lsp-processes-indexterm-2" class="indexterm"></span><span id="dev-lsp-processes-indexterm-3" class="indexterm"></span>The
+      compiler's pipeline is run on text that is being typed, and on such
+      text it may still fail hard or not come back. A server that ran it in
+      its own process would be gone with the first such document, and with
+      it every answer the editor waits for. So the work is divided:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The <em class="emphasis">server</em>, the process the editor
+          started, does the transport and the dispatch and nothing that
+          can fail on a document. <code class="function">server.run</code> reads
+          one message after the other
+          (<code class="function">server<wbr>.process_one</code>),
+          <code class="function">server<wbr>.handle_<wbr>message</code> looks at its
+          <code class="literal">method</code> and calls the handler of that request,
+          and the handler packs what the request says into a few strings
+          and asks the worker. The server keeps two things: the text of
+          every open document (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>docstore<wbr>.scaly</code>)
+          and the root of the workspace it was told at
+          <code class="literal">initialize</code>.</p>
+</li>
+<li class="listitem"><p class="para">The <em class="emphasis">worker</em> is a second process that
+          parses, models, plans and scans. One worker serves many
+          requests, one after the other, and keeps between them what makes
+          the next answer fast (the index of the workspace's symbols,
+          below). It lives until the server gives it up: when it runs over
+          a budget, when it ends, and — a cost of the framing — when its
+          answer is empty (all three below).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-lsp-processes-indexterm-4" class="indexterm"></span>The worker is the same program
+      started again. <code class="function">worker<wbr>.spawn</code> asks the runtime's
+      shim for a child (<code class="function">scaly_<wbr>proc_<wbr>spawn_self</code> in
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code> and
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code>),
+      which starts the server's own executable with
+      <code class="option"><span class="nb">--s</span>calyls-<wbr>worker</code> and the two ends of a pair of pipes
+      as arguments; <code class="function">main</code> asks
+      <code class="function">worker<wbr>.run_<wbr>if_<wbr>worker</code> as soon as it has settled
+      where its packages lie (<code class="function">cli.adopt_home</code>), before
+      it reads a byte. The child's standard input and output are the null device: a
+      worker that held the editor's output would keep the editor waiting
+      for an end of file after the server has gone.</p>
+<p class="para">Between the two a request is not JSON. It is four frames of
+      the same counted form the protocol uses
+      (<code class="function">rpc.write_<wbr>message_fd</code>,
+      <code class="function">rpc.read_<wbr>message_fd</code>): a letter that says the
+      kind of request, the address of the document, the text of the
+      document as the server has it (empty where it has none: the worker
+      then reads the file), and a packed argument — mostly the position,
+      as <code class="literal">line character</code> in decimal. The answer is one
+      frame: for most kinds the JSON of the result, ready to be put into
+      the envelope with the request's number.
+      <code class="function">worker<wbr>.exchange</code> does one such exchange for
+      the server, and <code class="function">worker<wbr>.serve_<wbr>request</code> is the
+      other side, one <code class="literal">if kind = ...</code> for each letter
+      but <code class="literal">d</code>, the diagnostics, which is what is left
+      at its end.</p>
+<p class="para"><span id="dev-lsp-processes-indexterm-5" class="indexterm"></span><span id="dev-lsp-processes-indexterm-6" class="indexterm"></span>The server waits for an answer only so long.
+      <code class="function">worker<wbr>.budget_<wbr>for_kind</code> says how long for each
+      letter, out of three constants:
+      <code class="constant">ANALYZE_<wbr>TIMEOUT_MS</code> (30 seconds) for what reads
+      the open document alone and for the two that plan its package,
+      the diagnostics and the lenses,
+      <code class="constant">COMPLETION_<wbr>TIMEOUT_MS</code> (20 seconds) for the two
+      kinds that run the planner for a type, and
+      <code class="constant">WORKSPACE_<wbr>TIMEOUT_MS</code> (60 seconds) for every
+      kind that may walk the files of the workspace. The environment
+      variable <code class="envar">SCALYLS_<wbr>BUDGET_MS</code> puts one number of
+      milliseconds in the place of all three; a value that is not a
+      positive number is ignored. When the time is over, the server
+      writes one line to its standard error, kills the worker
+      (<code class="function">worker<wbr>.shutdown</code>) and gives the editor the
+      <em class="emphasis">fallback</em> of that request: an empty list, an
+      empty object or <code class="literal">null</code>, a well-formed answer. When
+      the worker ends in the middle of a request, the server starts a new
+      one and asks once more; if that one ends too, the fallback is the
+      answer. The next request finds no worker and starts one
+      (<code class="function">worker<wbr>.ensure</code>). The server knows that a
+      worker has ended by a frame without a byte
+      (<code class="function">rpc.read_<wbr>message_fd</code> answers the empty string
+      at the end of the pipe), and it reads an answer that
+      <em class="emphasis">is</em> the empty string the same way: a request
+      the worker rightly answers with nothing — the placement of a hover
+      where no construction stands, a definition that is not found, the
+      prepare step of a rename that refuses — is asked a second time of a new worker,
+      and that one is given up too. The editor gets the right answer,
+      <code class="literal">null</code>; the index of the workspace is gone with
+      the worker, and no line says so. The line on the standard
+      error names the kind by its letter; this is the one for the
+      diagnostics, from a server started with a budget of one
+      millisecond:</p>
+<pre class="screen">
+scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning worker</pre>
+<p class="para"><span id="dev-lsp-processes-indexterm-7" class="indexterm"></span>A second variable makes the worker say
+      what a request cost it in the files of the workspace. With
+      <code class="envar">SCALYLS_PROF</code> set, <code class="function">worker<wbr>.serve_one</code>
+      writes a line <code class="literal">PROF</code> to the standard error after
+      every request (<code class="function">symbols<wbr>.prof_dump</code>): how many
+      directories were listed (<code class="literal">find</code>), how many files
+      were read and hashed (<code class="literal">read</code>), how many times a
+      file's symbols were taken without reading it, because this request
+      had looked at it already (<code class="literal">fresh</code>), how many
+      lookups of a signature scanned a file's symbols
+      (<code class="literal">sigscan</code>) and how many kilobytes of them
+      (<code class="literal">scanKB</code>).</p>
+<p class="para"><span id="dev-lsp-processes-indexterm-8" class="indexterm"></span>Diagnostics are the one thing nobody asks
+      for. <code class="literal">textDocument/<wbr>didOpen</code> and
+      <code class="literal">textDocument/<wbr>didChange</code> only store the text and
+      mark the document as owing an analysis
+      (<code class="function">docstore<wbr>.mark_<wbr>dirty</code>). After every message
+      <code class="function">server<wbr>.process_one</code> asks whether the editor has
+      already written more (<code class="function">worker<wbr>.stdin_<wbr>has_<wbr>input</code>);
+      only if it has not, <code class="function">server<wbr>.flush_<wbr>dirty</code> runs the
+      analyses that are owed, and stops as soon as the editor writes
+      again. A burst of typing costs one analysis, and a request inside
+      the burst is answered before it.</p>
+</section>
+<section id="dev-lsp-exchange" class="section">
+<h2 class="title"><span class="label">14.2. </span>An Exchange</h2>
+<p class="para">The server can be driven by hand: a message is a header line
+      <code class="literal">Content-<wbr>Length:</code> with the number of bytes, an empty
+      line, both ended by a carriage return and a line feed, and the JSON.
+      What follows is what an installed server answered to a script that
+      wrote the messages marked <code class="literal">&#62;&#62;&#62;</code> and
+      printed each frame it got back behind
+      <code class="literal">&#60;&#60;&#60;</code>; the JSON is shown with a blank
+      behind each comma and colon, which the frames themselves do not
+      have. The
+      answer to <code class="literal">initialize</code> is left out here; what it
+      announces is said in the next section. The address names no file
+      that exists, so everything is answered from the text the messages
+      carry.</p>
+<pre class="screen">
+&#62;&#62;&#62; {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"rootUri": "file:///work"}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "method": "initialized", "params": {}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"uri": "file:///work/ok.scaly", "languageId": "scaly", "version": 1, "text": "function answer() returns int\n{\n    return 42\n}\n"}}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": []}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "id": 2, "method": "textDocument/documentSymbol", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "id": 2, "result": [{"name": "answer", "kind": 12, "range": {"start": {"line": 0, "character": 0}, "end": {"line": 4, "character": 0}}, "selectionRange": {"start": {"line": 0, "character": 0}, "end": {"line": 4, "character": 0}}, "children": []}]}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "id": 3, "method": "textDocument/hover", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}, "position": {"line": 0, "character": 10}}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "id": 3, "result": {"contents": {"kind": "markdown", "value": "function answer() returns int"}}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "method": "textDocument/didChange", "params": {"textDocument": {"uri": "file:///work/ok.scaly", "version": 2}, "contentChanges": [{"text": "function f() returns int\n{\n    return nope()\n}\n"}]}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": [{"range": {"start": {"line": 2, "character": 4}, "end": {"line": 2, "character": 5}}, "severity": 1, "message": "function not found: nope"}]}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "id": 4, "method": "textDocument/implementation", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}, "position": {"line": 0, "character": 10}}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "id": 4, "result": null}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "method": "textDocument/didClose", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}}}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": []}}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "id": 5, "method": "shutdown"}
+&#60;&#60;&#60; {"jsonrpc": "2.0", "id": 5, "result": null}
+&#62;&#62;&#62; {"jsonrpc": "2.0", "method": "exit"}</pre>
+<p class="para">Four things of this chapter are in it. Opening a document and
+      changing it are answered by a notification with the diagnostics,
+      not by a response. The diagnostic stands at the place the planner names, here one
+      character wide. A request the server has no
+      handler for — here <code class="literal">textDocument/<wbr>implementation</code> —
+      is answered <code class="literal">null</code>
+      (<a class="xref" href="dev-lsp.htm#dev-lsp-must-answer">Section 14.8.1</a>). And closing a document
+      takes its diagnostics away with an empty list.</p>
+</section>
+<section id="dev-lsp-modules" class="section">
+<h2 class="title"><span class="label">14.3. </span>The Modules</h2>
+<p class="para"><span id="dev-lsp-modules-indexterm-1" class="indexterm"></span>All paths are under
+      <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/</code>. The header
+      comment of each file says its design at length; the list says what
+      each is for and on which side of the pipe it runs.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>rpc<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-2" class="indexterm"></span>The transport: one frame read
+            (<code class="function">rpc.read_<wbr>message</code>) or written
+            (<code class="function">rpc.write_<wbr>message</code>) on the standard
+            streams, and the same on any descriptor for the pipes to the
+            worker. The header is read byte by byte with a plain
+            <code class="function">read</code>, without a buffer of its own; the
+            question "has the editor written more" relies on that. No
+            JSON is looked at here. Both sides.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>server<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The loop, the dispatch on <code class="literal">method</code>, a
+            handler for every request, the answer to
+            <code class="literal">initialize</code>
+            (<code class="function">server<wbr>.initialize_<wbr>response</code>) and the
+            envelopes. The server only.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>docstore<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-3" class="indexterm"></span>The open documents: for each address
+            the last text the editor sent, and whether its analysis is
+            owed; the workspace's root. Up to
+            <code class="constant">DOC_CAP</code> documents (256); one more is not
+            kept, and requests about it read the file. The server
+            only.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>worker<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Both sides of the pipe: starting, asking and killing the
+            worker for the server, and the worker's loop
+            (<code class="function">worker<wbr>.serve</code>), which hands each kind of
+            request to the module that answers it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>diagnostics<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-4" class="indexterm"></span>A text through parser, modeler and planner,
+            and what they report as
+            <code class="literal">textDocument/<wbr>publishDiagnostics</code>
+            notifications (<code class="function">diagnostics<wbr>.publish_<wbr>diagnostics</code>).
+            It also owns two questions other modules ask: which file is
+            the root of the package a file is a module of
+            (<code class="function">diagnostics<wbr>.package_root</code>), and under
+            which name that root is planned
+            (<code class="function">diagnostics<wbr>.root_<wbr>program_name</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symbols<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-5" class="indexterm"></span>By far the largest module, and the home of
+            everything that is answered from the parse tree or from the
+            bytes of the text without a plan: the outline, hover,
+            definition and type definition, references, highlights and
+            rename, completion, signature help, folding and selection
+            ranges, the call hierarchy, the tokens for colouring, the
+            quick fixes, the search over the workspace — and the helpers
+            the other modules use (<code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code>,
+            <code class="function">symbols<wbr>.uri_<wbr>to_path</code>,
+            <code class="function">symbols<wbr>.list_<wbr>scaly_<wbr>files</code>,
+            <code class="function">symbols<wbr>.repaired_<wbr>source</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symindex<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-6" class="indexterm"></span><span id="dev-lsp-modules-indexterm-7" class="indexterm"></span>The worker's memory between requests: for each
+            file of the workspace that was parsed, the hash of its content
+            and the list of its symbols, one record a line. A file is
+            parsed again only when its content hashes differently; a
+            request reads and hashes each file at most once
+            (<code class="function">symindex<wbr>.begin_<wbr>request</code>), and keeps the
+            listing of a directory for the rest of the request. It is gone when the worker is
+            killed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>scope<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">For completion: the names a body binds at the cursor —
+            parameters, the <code class="literal">let</code> and
+            <code class="literal">var</code> above it in the blocks around it, a
+            loop's variable, a <code class="literal">when</code> binding —, from the
+            parse tree alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>semantic<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-8" class="indexterm"></span>The type the planner gave the expression at a
+            position: the document is modeled and planned, and the plan is
+            walked for the node whose span covers the position most
+            narrowly (<code class="function">semantic<wbr>.resolve_at</code>,
+            <code class="function">semantic<wbr>.walk_plan</code>). Hover and completion
+            ask it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>nameset<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">A hash table from a name to the kind it is coloured as
+            (type or function), made for one request for the tokens and
+            freed at its end.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-9" class="indexterm"></span>Which word is a keyword
+            (<code class="function">grammar<wbr>.is_<wbr>keyword</code>), which bytes make
+            an operator, which words are operators or values, and the
+            words completion offers. Generated from the grammar
+            (<a class="xref" href="dev-lsp.htm#dev-lsp-must-generated">Section 14.8.13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>format<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-10" class="indexterm"></span><span id="dev-lsp-modules-indexterm-11" class="indexterm"></span>The formatter
+            (<code class="function">format<wbr>.format_<wbr>edits</code>): it writes the
+            white space at the beginning of each line anew and takes away
+            white space at its end, from a scan of the tokens without a
+            parse. It never joins or breaks a line, because a line end
+            separates constructs in Scaly; the number of lines is the same
+            before and after, and the edits are paired line by line on
+            that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>codelens<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-12" class="indexterm"></span><span id="dev-lsp-modules-indexterm-13" class="indexterm"></span>Puts the list of lenses together
+            (<code class="function">codelens<wbr>.lenses</code>) and owns the four
+            families that need no plan: the banner over a generated file,
+            the file a <code class="literal">package</code> or
+            <code class="literal">module</code> declaration resolves to or the
+            sentence that it resolves to none, what a
+            <code class="literal">mutable</code> or <code class="literal">shared</code> global
+            is, and <code class="literal">Run (scalyc <span class="nb">--j</span>it)</code> over a file with
+            statements at its top. It also plans once for the three
+            families that need a plan and hands them the result
+            (<code class="function">codelens<wbr>.planned_<wbr>fragment</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>tasklens<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">A lens over every <code class="literal">for</code>: whether the
+            loop runs in parallel or sequentially and, then, the first
+            construct that blocks it, as the compiler's
+            <code class="classname">TaskPlanner</code> decided
+            (<a class="xref" href="dev-scaling.htm">Chapter 9</a>), or that the plan has no
+            verdict for it (<code class="literal">no verdict: not planned in this
+            root</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>instlens<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">A lens over a <code class="literal">function</code> or
+            <code class="literal">procedure</code> the plan holds more than once —
+            how many definitions are emitted and for which types — or not
+            at all (<code class="literal">not emitted in this root</code>). Nothing
+            for the ordinary one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>storelens<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">A lens over a <code class="literal">set</code> that writes a value
+            which carries a buffer of a region through a pointer
+            parameter, in a routine that has no page of its caller to
+            keep that buffer on: a mark for a place to check by hand, not
+            a verdict (<a class="xref" href="dev-memory.htm">Chapter 8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>placehints<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-14" class="indexterm"></span>Where each construction is allocated — the
+            stack, the routine's own region, the caller's page, a named
+            page —, read from the plan by the emitter's own rule and kept
+            for one file at a time, by its path and the hash of its
+            content. The hover shows it as a paragraph of its own
+            (<code class="function">placehints<wbr>.hover_note</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-lsp-requests" class="section">
+<h2 class="title"><span class="label">14.4. </span>Which Request Is Answered from What</h2>
+<p class="para"><span id="dev-lsp-requests-indexterm-1" class="indexterm"></span>The answer to <code class="literal">initialize</code>
+      announces what the table below lists, with these particulars:
+      changes of a document are taken incrementally
+      (<code class="literal">textDocumentSync</code> 2: each change is a range and
+      its new text, or a whole text, and
+      <code class="function">server<wbr>.apply_<wbr>change</code> applies them to the stored
+      text in order); completion is triggered by a dot and resolves an
+      entry's documentation in a second request; signature help is
+      triggered by an opening parenthesis and a comma; rename has a
+      prepare step; the tokens are given for a whole document only; a
+      lens is complete as it comes, there is no step that resolves it.
+      The types of tokens announced are <code class="literal">keyword</code>,
+      <code class="literal">type</code>, <code class="literal">function</code>,
+      <code class="literal">variable</code>, <code class="literal">operator</code>,
+      <code class="literal">string</code>, <code class="literal">number</code>,
+      <code class="literal">comment</code>, <code class="literal">parameter</code> and
+      <code class="literal">property</code>, the modifiers
+      <code class="literal">declaration</code>, <code class="literal">readonly</code>,
+      <code class="literal">static</code> and <code class="literal">defaultLibrary</code>. The
+      server names itself <code class="literal">scalyls</code> with the version of
+      its package.</p>
+<p class="para">In the table, "the text" is the text of the open document as
+      the editor last sent it, with what is not saved, or the file where
+      the server has no such text. "A parse" is the compiler's parser
+      alone; "a plan" is parser, modeler and planner. The letter is the
+      kind of request between server and worker, which is also the name
+      under which a give-up is reported; the budget is the constant
+      <code class="function">worker<wbr>.budget_<wbr>for_kind</code> answers for it.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 7%"><col style="width: 50%"><col style="width: 16%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Request</th>
+<th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Answered from</th>
+<th class="entry" scope="col">Budget</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">diagnostics (pushed)</td>
+<td class="entry"><code class="literal">d</code></td>
+<td class="entry">a parse of the text for the syntax error; a plan for the rest — of the package's root, read from the files, where the document is a module of a package, else of the text (<code class="function">diagnostics<wbr>.publish_<wbr>diagnostics</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>documentSymbol</code></td>
+<td class="entry"><code class="literal">s</code></td>
+<td class="entry">a parse of the text, repaired (<code class="function">symbols<wbr>.document_<wbr>symbols</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>hover</code></td>
+<td class="entry"><code class="literal">x</code>, <code class="literal">h</code>, <code class="literal">q</code></td>
+<td class="entry">three questions: the planned type (<code class="function">semantic<wbr>.semantic_<wbr>type_<wbr>framed</code>); if that has none, the declaration around the cursor from a parse (<code class="function">symbols<wbr>.hover_<wbr>packed</code>); and the allocation of the construction under the cursor (<code class="function">placehints<wbr>.hover_note</code>), added as a paragraph</td>
+<td class="entry">completion, analyze, workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>definition</code></td>
+<td class="entry"><code class="literal">g</code></td>
+<td class="entry">a parse of the text; then the index of the files under the document's directory, then of the packages' directories (<code class="function">symbols<wbr>.definition_<wbr>workspace_<wbr>packed</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>typeDefinition</code></td>
+<td class="entry"><code class="literal">u</code></td>
+<td class="entry">the type of the name at the cursor, resolved from the parse tree, then looked up like a definition (<code class="function">symbols<wbr>.type_<wbr>definition_<wbr>packed</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>references</code>, <code class="literal">textDocument/<wbr>rename</code></td>
+<td class="entry"><code class="literal">r</code>, <code class="literal">n</code></td>
+<td class="entry">a scan of the bytes for whole tokens of the name, in the text and in the files under the workspace's root (<code class="function">symbols<wbr>.references_<wbr>packed</code>, <code class="function">symbols<wbr>.rename_<wbr>packed</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>documentHighlight</code>, <code class="literal">textDocument/<wbr>prepareRename</code></td>
+<td class="entry"><code class="literal">l</code>, <code class="literal">p</code></td>
+<td class="entry">the same scan over the text alone</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>completion</code></td>
+<td class="entry"><code class="literal">c</code></td>
+<td class="entry">behind a dot the members of the receiver's concept, else what the file declares, what is in scope at the cursor and the keywords; a parse of the repaired text, the raw text for the receiver being typed, a plan where only the planner can type the receiver (<code class="function">symbols<wbr>.completion_<wbr>packed</code>)</td>
+<td class="entry">completion</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">completionItem/<wbr>resolve</code></td>
+<td class="entry"><code class="literal">v</code></td>
+<td class="entry">a parse of the one file the entry's <code class="literal">data</code> names, for the comment above the declaration (<code class="function">symbols<wbr>.completion_<wbr>documentation</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>signatureHelp</code></td>
+<td class="entry"><code class="literal">f</code></td>
+<td class="entry">a parse of the text for the call around the cursor; the routine's declaration from the text or the index (<code class="function">symbols<wbr>.signature_<wbr>packed</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>semanticTokens<span class="nb">/f</span>ull</code></td>
+<td class="entry"><code class="literal">t</code></td>
+<td class="entry">a scan of the bytes; keywords from the generated tables; a name used is coloured by what the file and the files around it declare it as (<code class="function">symbols<wbr>.semantic_<wbr>tokens</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>foldingRange</code></td>
+<td class="entry"><code class="literal">o</code></td>
+<td class="entry">a parse of the text, repaired (<code class="function">symbols<wbr>.folding_<wbr>ranges</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>selectionRange</code></td>
+<td class="entry"><code class="literal">e</code></td>
+<td class="entry">a walk over the brackets of the text (<code class="function">symbols<wbr>.selection_<wbr>ranges_<wbr>packed</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>formatting</code></td>
+<td class="entry"><code class="literal">m</code></td>
+<td class="entry">a scan of the tokens of the text (<code class="function">format<wbr>.format_<wbr>edits</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>codeAction</code></td>
+<td class="entry"><code class="literal">a</code></td>
+<td class="entry">the messages of the diagnostics the request itself carries, and the text for the edit; without a diagnostic the server answers an empty list itself (<code class="function">symbols<wbr>.code_<wbr>actions_<wbr>packed</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>codeLens</code></td>
+<td class="entry"><code class="literal">z</code></td>
+<td class="entry">the path and a parse of the text for four families; one plan — of the package's root from the files, or of the text — for the other three (<code class="function">codelens<wbr>.lenses</code>)</td>
+<td class="entry">analyze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>prepareCallHierarchy</code>, <code class="literal">callHierarchy/<wbr>incomingCalls</code>, <code class="literal">callHierarchy/<wbr>outgoingCalls</code></td>
+<td class="entry"><code class="literal">k</code>, <code class="literal">i</code>, <code class="literal">j</code></td>
+<td class="entry">a scan for routines and for calls, <code class="literal">name(</code>, in the text and, for the callers, in the files under the workspace's root (<code class="function">symbols<wbr>.incoming_<wbr>calls</code>, <code class="function">symbols<wbr>.outgoing_<wbr>calls</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">workspace/<wbr>symbol</code></td>
+<td class="entry"><code class="literal">w</code></td>
+<td class="entry">the index of every file under the workspace's root, as the files lie (<code class="function">symbols<wbr>.workspace_<wbr>symbols</code>)</td>
+<td class="entry">workspace</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lsp-requests-indexterm-2" class="indexterm"></span>One request is answered and not announced:
+      <code class="literal">textDocument/<wbr>inlayHint</code> (kind
+      <code class="literal">y</code>, <code class="function">placehints<wbr>.merged</code>)
+      gives parameter names, types of bindings and placements, but
+      <code class="literal">initialize</code> names no provider for it, so an editor
+      that goes by the capabilities does not ask. What an editor shows
+      of the placement is the paragraph in the hover.</p>
+<p class="para"><span id="dev-lsp-requests-indexterm-3" class="indexterm"></span>Three places are searched for a name that
+      is not in the document. The <em class="emphasis">workspace's root</em>
+      is what <code class="literal">initialize</code> said
+      (<code class="function">server<wbr>.capture_<wbr>workspace_root</code>:
+      <code class="literal">rootUri</code>, else <code class="literal">rootPath</code>, else
+      the first of <code class="literal">workspaceFolders</code>); references,
+      rename, the callers and the search for a symbol walk it; without
+      one, references and rename walk the document's directory.
+      <em class="emphasis">The document's directory</em> is where a definition
+      is looked for after the document itself. And the
+      <em class="emphasis">packages</em>
+      (<code class="function">symbols<wbr>.package_<wbr>search_dir</code>): the
+      <code class="filename made">packages</code> directory of the
+      installation that <code class="envar">SCALY_HOME</code> names, the project's
+      own — the longest beginning of the document's path that ends in a
+      directory <code class="filename made">packages</code> —, and where the
+      tool keeps packages it fetched; the installation's comes first, as
+      the compiler looks. A server that is installed sets
+      <code class="envar">SCALY_HOME</code> for itself when it starts, where the
+      variable is not set and the packages lie beside the program
+      (<code class="function">cli.adopt_home</code>, the compiler's own
+      rule). The walk
+      (<code class="function">symbols<wbr>.list_<wbr>scaly_<wbr>files</code>) takes every
+      <code class="filename made">.scaly</code> file, nothing under a
+      directory named <code class="filename made">interface</code>, and
+      follows a symbolic link only where it is the root it was given.</p>
+</section>
+<section id="dev-lsp-adding" class="section">
+<h2 class="title"><span class="label">14.5. </span>The Way of a Request Through the Code</h2>
+<p class="para"><span id="dev-lsp-adding-indexterm-1" class="indexterm"></span>A request touches the same places in the same
+      order, and a new one is added by going through them:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">a branch for its <code class="literal">method</code> in
+          <code class="function">server<wbr>.handle_<wbr>message</code>, which calls the
+          handler only <code class="literal">if has_id</code> and returns;</p>
+</li>
+<li class="listitem"><p class="para">the handler in
+          <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>server<wbr>.scaly</code>:
+          it takes the address and the position out of the parameters,
+          asks <code class="function">docstore.get</code> for the text, calls the
+          worker's procedure of that request and writes the answer in an
+          envelope — <code class="function">server<wbr>.document_<wbr>symbol_<wbr>response</code>
+          for a result that is always there (a list, an object),
+          <code class="function">server<wbr>.hover_<wbr>response</code> or
+          <code class="function">server<wbr>.definition_<wbr>response</code> for one that
+          may be empty and is then <code class="literal">null</code>;</p>
+</li>
+<li class="listitem"><p class="para">a procedure in
+          <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>worker<wbr>.scaly</code>
+          that is one call of <code class="function">worker<wbr>.exchange</code> with
+          the letter and the fallback, a line for the letter in
+          <code class="function">worker<wbr>.budget_<wbr>for_kind</code>
+          (<a class="xref" href="dev-lsp.htm#dev-lsp-must-budget">Section 14.8.3</a>), and a branch in
+          <code class="function">worker<wbr>.serve_<wbr>request</code> that calls the module
+          which computes the answer — with the repaired text or the text
+          as it is (<a class="xref" href="dev-lsp.htm#dev-lsp-must-repair">Section 14.8.9</a>);</p>
+</li>
+<li class="listitem"><p class="para">the capability in
+          <code class="function">server<wbr>.initialize_<wbr>response</code>, so that an
+          editor asks at all;</p>
+</li>
+<li class="listitem"><p class="para">a check in <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>
+          (<a class="xref" href="dev-lsp.htm#dev-lsp-tests">Section 14.9</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The answer is JSON written by hand into a
+      <code class="classname">StringBuilder</code>; strings of the program go
+      through <code class="function">JsonWriter<wbr>.quote</code> of the JSON package.
+      A position in an answer is made from an offset by counting line
+      feeds and bytes, as <code class="function">diagnostics<wbr>.diag_<wbr>object</code>
+      does.</p>
+</section>
+<section id="dev-lsp-compiler" class="section">
+<h2 class="title"><span class="label">14.6. </span>What It Shares with the Compiler, and Where It Reads on Its Own</h2>
+<p class="para"><span id="dev-lsp-compiler-indexterm-1" class="indexterm"></span>The server has no parser, no model of types and no
+      checker of its own. Where it needs one it calls the compiler's, as
+      a package:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the parser (<code class="classname">Parser</code>,
+          <code class="function">parse_<wbr>program</code>) and the syntax tree it
+          makes, for everything the table calls a parse
+          (<a class="xref" href="dev-grammar.htm">Chapter 5</a>);</p>
+</li>
+<li class="listitem"><p class="para">the modeler (<code class="function">Modeler<wbr>.build_<wbr>program</code>)
+          and the planner (<code class="function">plan_program</code>) for
+          diagnostics, the planned type and the lenses
+          (<a class="xref" href="dev-modeler.htm">Chapter 6</a>, <a class="xref" href="dev-planner.htm">Chapter 7</a>).
+          The diagnostics are the planner's list
+          <code class="property">diagnostics</code>, which the compiler itself
+          reports from; the planner's advisory list is not shown;</p>
+</li>
+<li class="listitem"><p class="para">the plan itself (<code class="classname">Plan</code>,
+          <code class="classname">PlannedFunction</code>, the lifetimes) for the
+          lenses and the placements, and the
+          <code class="classname">TaskPlanner</code> for the verdict on a
+          loop.</p>
+</li>
+</ul>
+</div>
+<p class="para">The emitter is never called. That is the whole of the sharing,
+      and it sets the first limit: a plan is of a <em class="emphasis">program</em>.
+      A file that is a module of a package cannot be planned alone — the
+      names of its sibling modules would all be missing —, so the server
+      plans the package's root instead
+      (<a class="xref" href="dev-lsp.htm#dev-lsp-must-root">Section 14.8.6</a>), and the modeler reads the
+      modules of a root from the files, not from the editor.</p>
+<p class="para">Where a plan is too dear or cannot be had, the server reads the
+      program itself, and these readings are its own to keep right:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Scans of the bytes</em>: references, rename
+          and highlights look for whole tokens of a name, skipping
+          comments and string literals, keeping a local name inside its
+          routine and skipping a routine that binds the name anew; the
+          tokens for colouring, the formatter, the selection ranges and
+          the call hierarchy are scans too. A scan answers on a text that
+          does not parse, which is why these are scans.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Types read from the parse tree</em>:
+          definition, type definition, signature help and the completion
+          of members find the type of a receiver from how it is declared
+          or constructed in the text
+          (<code class="function">symbols<wbr>.scoping_<wbr>type_at</code>,
+          <code class="function">symbols<wbr>.resolve_<wbr>variable_type</code>). This is a
+          second, weaker reading of what the planner knows exactly, kept
+          because it costs one parse where the first plan in a worker
+          costs seconds.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Rules of the compiler said again</em>:
+          which file is a package's root
+          (<code class="function">diagnostics<wbr>.package_root</code>: a file
+          <code class="filename made">dir<span class="nb">/n</span>ame<wbr>.scaly</code> belongs to
+          <code class="filename made">dir.scaly</code> if that exists, and
+          so on upwards), where a <code class="literal">module</code> declaration
+          is looked for (the lens for it, in
+          <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>codelens<wbr>.scaly</code>),
+          where packages lie. In each of these the modeler is the
+          authority (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Modeler<wbr>.scaly</code>),
+          and a change there is followed here by hand.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The compiler's messages read as text</em>:
+          a quick fix is found by a piece of the diagnostic's message
+          (<a class="xref" href="dev-lsp.htm#dev-lsp-must-messages">Section 14.8.14</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-lsp-limits" class="section">
+<h2 class="title"><span class="label">14.7. </span>What It Answers Wrongly or Not at All</h2>
+<p class="para"><span id="dev-lsp-limits-indexterm-1" class="indexterm"></span>Each of these is in the code as it
+      is, most of them said in the comment at the place. They are here so
+      that a report of one is known for what it is, and so that a change
+      does not paper over one with an answer that only looks right: where
+      the server cannot know, the rule of the code is to answer nothing.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A column is a count of bytes</dt>
+<dd class="listitem"><p class="para"><code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code> goes to
+            the line and then forward by <code class="literal">character</code>
+            bytes, and positions in answers are made the same way, with
+            one exception: the formatter counts the place where the
+            white space at the end of a line begins in UTF-16 units
+            (<code class="function">format<wbr>.utf16_<wbr>length</code>). The
+            protocol counts UTF-16 units unless another encoding is
+            agreed, and the server agrees none. In a line that has a
+            character outside ASCII before the place asked, the server
+            and the editor mean different places: asked for the
+            occurrences of a name behind six such letters of two bytes
+            each, the server answers nothing at the column an editor
+            sends and finds them six columns further.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An empty answer may be a give-up</dt>
+<dd class="listitem"><p class="para">A request whose worker ended twice or ran over its budget
+            is answered with the fallback — no lenses, no definition, no
+            diagnostics —, and the editor cannot tell that from "there is
+            none". Only the server's standard error says it, for the
+            budget. The server itself cannot tell the two apart either,
+            the other way round: an answer of the worker that is the
+            empty string is taken for a worker that ended
+            (<a class="xref" href="dev-lsp.htm#dev-lsp-processes">Section 14.1</a>), so every request
+            that finds nothing where <code class="literal">null</code> is the
+            answer — and every hover, whenever the placement it asks
+            for third has nothing to say — costs the worker and the
+            index it kept.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The diagnostics of a module of a package are of the saved files</dt>
+<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-2" class="indexterm"></span>Only the syntax error is of the text in the editor. All
+            others come from the plan of the root, which reads the files:
+            their lines are the saved text's and may stand beside the
+            wrong line until the file is saved, and what was typed and
+            not saved is not checked. Of several syntax errors only the
+            first is reported.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">References and rename know no types</dt>
+<dd class="listitem"><p class="para">Two members of the same name in two concepts are one name
+            to the scan: both are listed, both are renamed. Whether the
+            declaration is to be among the references
+            (<code class="literal">includeDeclaration</code>) is not looked at; it
+            always is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A definition is found by name, narrowed by the receiver where the text says its type</dt>
+<dd class="listitem"><p class="para">Overloads are not told apart: the first member of that
+            name in the concept answers. A receiver that is a field or
+            the result of a call is not typed here, and the answer is
+            then the first declaration of that name the search meets. In
+            another file the search is narrowed to the file of the
+            receiver's concept, not to the concept.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The planned type in a hover has gaps</dt>
+<dd class="listitem"><p class="para">On a name in the middle of a chain
+            <code class="literal">a.b.c.d</code> the planned type is not given (the
+            plan has no span for a link of a chain; which link the cursor
+            is on is decided from the two characters around the token,
+            <code class="function">semantic<wbr>.chain_<wbr>position</code>), and the hover
+            falls back to the declaration around the cursor. In a module
+            of a package a name of a sibling module is typed only through
+            the plan of the root
+            (<code class="function">semantic<wbr>.resolve_<wbr>through_root</code>), and
+            that is asked only while the text in the editor is the saved
+            file.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lenses and placements go away while a file is changed</dt>
+<dd class="listitem"><p class="para">The lenses from a plan are matched in the saved text and
+            drawn in the editor's, the first <code class="literal">for</code> to the
+            first, and so on. When the two texts do not have the same
+            number of them, the family answers nothing until the file is
+            saved. The placement in the hover is given only while the
+            text is the saved file. The lens that counts definitions is
+            for <code class="literal">function</code> and
+            <code class="literal">procedure</code> only.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The search for a symbol does not see what is not saved</dt>
+<dd class="listitem"><p class="para"><code class="literal">workspace/<wbr>symbol</code> is answered from the
+            files; a declaration typed and not saved is not found, one
+            deleted and not saved still is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The formatter takes no options</dt>
+<dd class="listitem"><p class="para">The options of the request (the width of a tab, spaces or
+            tabs) are not read: the indentation is four spaces. Nothing
+            but the white space at the two ends of a line is
+            changed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is not served</dt>
+<dd class="listitem"><p class="para">There is no handler for
+            <code class="literal">textDocument/<wbr>implementation</code>,
+            <code class="literal">textDocument/<wbr>declaration</code>, the formatting of
+            a range, tokens for a range or as a difference, or the
+            resolving of a lens. Each is answered
+            <code class="literal">null</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-lsp-must" class="section">
+<h2 class="title"><span class="label">14.8. </span>What Must Hold</h2>
+<section id="dev-lsp-must-answer" class="section">
+<h3 class="title"><span class="label">14.8.1. </span>Every Request Is Answered, and a Notification Never</h3>
+<p class="para"><span id="dev-lsp-must-answer-indexterm-1" class="indexterm"></span>A message with an <code class="literal">id</code> is a
+        request and gets exactly one response; one without is a
+        notification and gets none. The end of
+        <code class="function">server<wbr>.handle_<wbr>message</code> answers
+        <code class="literal">null</code> to any request no branch above it took
+        (<code class="function">server<wbr>.null_<wbr>result_<wbr>response</code>). A client may
+        send a request the server never announced and wait for its answer
+        without a limit of time: silence then does not switch a feature
+        off, it stops the client. And a frame written for a notification
+        is read by the client as the answer to something else. A new
+        handler therefore answers on every path, also where it finds
+        nothing. The check <code class="literal">lsp unhandled request answers
+        null</code> holds both halves: four requests the server does
+        not serve, each answered <code class="literal">null</code>, and three
+        notifications it does not know, none answered.</p>
+</section>
+<section id="dev-lsp-must-worker" class="section">
+<h3 class="title"><span class="label">14.8.2. </span>What Reads a Document Runs in the Worker</h3>
+<p class="para">The server process parses the JSON of a message and nothing
+        of a program: no parser of Scaly, no modeler, no planner is called
+        on its side. Whatever a new request needs of a document is asked
+        through <code class="function">worker<wbr>.exchange</code> with a letter of its
+        own, a branch in <code class="function">worker<wbr>.serve_<wbr>request</code> and a
+        fallback that is a well-formed answer. Else a document the
+        compiler fails on ends the server, and the editor loses every
+        feature at once. The check <code class="literal">lsp worker crash
+        isolation</code> kills the worker in the middle of a session
+        and asks on.</p>
+<p class="para">And what the worker decides is not decided a second time in
+        the server, where the two could come apart. Which fix a
+        diagnostic has is settled in the worker alone; the server hands
+        the diagnostics of the request on as lines
+        (<code class="function">server<wbr>.diagnostics_<wbr>packed</code>) and does not look
+        into a message.</p>
+</section>
+<section id="dev-lsp-must-budget" class="section">
+<h3 class="title"><span class="label">14.8.3. </span>A Kind of Request Has a Budget That Fits What It May Walk</h3>
+<p class="para"><span id="dev-lsp-must-budget-indexterm-1" class="indexterm"></span>A new letter gets its line in
+        <code class="function">worker<wbr>.budget_<wbr>for_kind</code> and in the table in
+        the comment above it. The question to answer is not how fast the
+        request should feel, but whether its handler can walk the
+        workspace or run the first plan of a worker. Running over a
+        budget kills the worker, and the index of the workspace dies with
+        it. A budget that is too small for a request that builds the
+        index is therefore not a slower answer but none, ever: the next
+        try starts with an empty index and ends at the same point, and
+        every other request pays for a new worker in between. A give-up
+        says so on the standard error, and that line stays: it is the
+        only thing that tells an empty answer from a broken one.</p>
+<p class="para">The check <code class="literal">lsp worker budget</code> sets
+        <code class="envar">SCALYLS_<wbr>BUDGET_MS</code> to one millisecond to see the
+        give-up, takes it away to see the table, and sets a word to see
+        that a value that is no number does not switch the watch
+        off.</p>
+</section>
+<section id="dev-lsp-must-fixture" class="section">
+<h3 class="title"><span class="label">14.8.4. </span>A Check Writes into a Directory of Its Own</h3>
+<p class="para"><span id="dev-lsp-must-fixture-indexterm-1" class="indexterm"></span>A block of the suite that writes files
+        writes them into a directory no other block has: most into one
+        of its own under <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>sp_ws/</code>,
+        which it empties first, some into a temporary directory made
+        for the run. Several requests are questions about a
+        <em class="emphasis">workspace</em> — the references of a name are
+        looked for in the directory of the document, not in the document
+        alone —, so in a directory that checks share, a check for "three
+        references" counts the declarations in its neighbours' files as
+        well, each of them rightly. Such a failure is not a fault of the
+        server, it shows only on a system where the walk finds the
+        neighbours, and because the first failing block ends the run it
+        hides every check behind it. A new block takes a directory no
+        other has.</p>
+</section>
+<section id="dev-lsp-must-stack" class="section">
+<h3 class="title"><span class="label">14.8.5. </span>The Worker's Loop Runs on a Stack of Its Own Size</h3>
+<p class="para"><span id="dev-lsp-must-stack-indexterm-1" class="indexterm"></span>The planner guards its
+        recursion by the stack it runs on, and a plan of a large package
+        needs more than a client may have started the server with. So the
+        worker does not serve on its main thread:
+        <code class="function">worker<wbr>.serve_<wbr>on_<wbr>worker_<wbr>stack</code> starts a thread
+        with <code class="constant">WORKER_<wbr>STACK_<wbr>BYTES</code> of stack (64 MiB)
+        and tells the planner its budget through
+        <code class="envar">SCALYC_<wbr>STACK_<wbr>BUDGET</code>, four fifths of that. Without
+        it the guard ends the worker on a large package where the stack
+        is small, and the editor gets the fallback: no lenses where there
+        are some, with nothing to show why. Whatever is added to the
+        worker runs inside that thread. The check <code class="literal">lsp answer
+        independent of the client stack</code> starts the server with
+        a small stack limit and compares the number of lenses with what
+        it answers without the limit. It asks about a file of a checkout
+        of dazzle beside the tree (<code class="envar">DAZZLE_REPO</code>, else
+        <code class="filename made">..<span class="nb">/d</span>azzle</code>). Without one, and
+        on Windows, where the stack is fixed when the program is linked,
+        it prints a line <code class="literal">SKIP</code> and counts as
+        passed.</p>
+</section>
+<section id="dev-lsp-must-root" class="section">
+<h3 class="title"><span class="label">14.8.6. </span>A Module of a Package Is Planned Through Its Root, Under the Root's Name</h3>
+<p class="para"><span id="dev-lsp-must-root-indexterm-1" class="indexterm"></span>Whatever needs a plan asks
+        <code class="function">diagnostics<wbr>.package_root</code> first. For a file
+        that is a module, the root is parsed and planned, with the name
+        <code class="function">diagnostics<wbr>.root_<wbr>program_name</code> gives — the
+        name the compiler would use. Planned alone, a module has none of
+        its siblings: every call into one is reported as not found, and a
+        verdict on a loop that calls one turns from parallel to blocked,
+        which is wrong and not merely missing. Planned under another
+        name, the siblings are found and every one of them is reported as
+        not visible, because the name of the root is part of the path a
+        <code class="literal">use</code> is compared with. Four places go this
+        way: <code class="function">diagnostics<wbr>.package_<wbr>report</code>,
+        <code class="function">semantic<wbr>.root_<wbr>resolve</code>,
+        <code class="function">codelens<wbr>.root_<wbr>planned_<wbr>fragment</code> and the
+        placements in
+        <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>placehints<wbr>.scaly</code>. The checks <code class="literal">lsp package<span class="nb">-r</span>oot
+        diagnostics</code> and <code class="literal">lsp semantic hover through the
+        package root</code> hold it.</p>
+</section>
+<section id="dev-lsp-must-saved" class="section">
+<h3 class="title"><span class="label">14.8.7. </span>A Place from a Root's Plan Is a Place in the Saved File</h3>
+<p class="para">The modeler reads the modules of a root from the files, so
+        every offset in such a plan counts the bytes of the saved text,
+        while the position of a request counts the text in the editor.
+        The two are the same only while nothing is unsaved. Each user of
+        a root's plan has to say what it does when they differ, and the
+        three answers there are must not be mixed: a diagnostic is shown
+        at the saved place (it may stand a line off, which is taken); a
+        lens is matched in the saved text and drawn at the matching
+        construct of the editor's text, or not at all where the counts
+        differ; a planned type and a placement are given only where the
+        two texts are equal
+        (<code class="function">semantic<wbr>.resolve_<wbr>through_root</code>). An offset
+        of a root's plan used as a place in the editor's text names
+        whatever stands there now — an answer that looks right and is
+        about something else.</p>
+<p class="para">A span in a plan is two offsets and no file, and a function
+        instantiated for another module carries the file that asked for
+        it. A user of a plan therefore joins a planned function to the
+        text by its start <em class="emphasis">and</em> its name, at a place
+        where the text has the routine's keyword
+        (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>instlens<wbr>.scaly</code>),
+        and says nothing where two routines still collide.</p>
+</section>
+<section id="dev-lsp-must-sibling" class="section">
+<h3 class="title"><span class="label">14.8.8. </span>An Analysis Says Something of Every Module of Its Root, but Not of One That Is Open</h3>
+<p class="para"><span id="dev-lsp-must-sibling-indexterm-1" class="indexterm"></span>The answer of an analysis is a list of notifications, one a
+        line: the document's first, then one for every other module of
+        the root — also for a module without a finding, with an empty
+        list, because a finding that is gone is only taken away by saying
+        so. <code class="function">server<wbr>.write_<wbr>notifications</code> writes each
+        as a frame of its own, except one for a sibling the editor has
+        open (<code class="function">server<wbr>.write_<wbr>notification</code>). A
+        sibling's notification is made from its file; the open sibling's
+        own analysis has the syntax error of its unsaved text, and the
+        notification from the file would wipe out exactly the finding its
+        user is looking at. Only the server can decide this, because only
+        it knows what is open. Held inside <code class="literal">lsp package<span class="nb">-r</span>oot
+        diagnostics</code>.</p>
+</section>
+<section id="dev-lsp-must-repair" class="section">
+<h3 class="title"><span class="label">14.8.9. </span>A Request That Only Reads Repairs the Text; One That Writes or Reports It Does Not</h3>
+<p class="para"><span id="dev-lsp-must-repair-indexterm-1" class="indexterm"></span>A text with one unfinished line does not
+        parse, and that is the ordinary state of a text being typed. So
+        each branch of the worker that answers from a parse and changes
+        nothing parses <code class="function">symbols<wbr>.repaired_<wbr>source</code>: the
+        line the syntax error points at is overwritten with spaces — the
+        length stays, every offset still means the same byte —, at most
+        two lines, and where that does not help the text as it is. A new
+        request that reads a parse takes the repaired text, or one line
+        being typed switches it off for the whole document.</p>
+<p class="para">Not repaired, on purpose: the syntax error of the diagnostics
+        (it is the one fact about the text that needs no guess); rename
+        and its prepare step (they write the text); the tokens, the
+        references and the highlights (scans that work as they are;
+        blanking a line would take its colours); the formatter, the
+        selection ranges, the call hierarchy and the quick fixes (scans
+        too), the lenses and the placement. Completion
+        takes both texts, because the receiver it needs stands on the
+        very line the repair blanks. And where the diagnostics of a
+        document that belongs to no package are planned from a repaired
+        text, each finding must pass
+        <code class="function">symbols<wbr>.trust_<wbr>repaired_<wbr>diagnostic</code>: the
+        repair may have erased the very name whose absence the planner
+        then reports. The checks: <code class="literal">lsp mid<span class="nb">-e</span>dit parse
+        repair</code>, <code class="literal">lsp diagnostics past a parse
+        error</code>.</p>
+</section>
+<section id="dev-lsp-must-memory" class="section">
+<h3 class="title"><span class="label">14.8.10. </span>What Outlives a Request Is Not on a Page</h3>
+<p class="para">Both processes run a loop that never returns. A message is
+        therefore read and handled in a helper of its own
+        (<code class="function">server<wbr>.process_one</code>,
+        <code class="function">worker<wbr>.serve_one</code>), so that the page of that
+        call, with everything the handling allocated, is given back when
+        it returns; read in the loop itself, every message would stay
+        for the life of the process. What must stay from one request to
+        the next — the open documents, the index, the placements of one
+        file — is held in memory from <code class="function">malloc</code>, copied
+        in and freed when replaced, outside the regions
+        (<a class="xref" href="dev-memory.htm">Chapter 8</a>). A new thing kept across requests
+        is built the same way, and a module-level variable of the package
+        is <code class="literal">mutable</code>, one for each thread, because the
+        worker's loop is on a thread of its own.</p>
+</section>
+<section id="dev-lsp-must-scoped" class="section">
+<h3 class="title"><span class="label">14.8.11. </span>A Member Is Looked Up in Its Receiver's Concept Before It Is Looked Up by Name</h3>
+<p class="para"><code class="function">symbols<wbr>.definition_<wbr>workspace_<wbr>packed</code> asks
+        <code class="function">symbols<wbr>.scoping_<wbr>type_at</code> before any search by
+        name, also before the search in the document itself. A name of a
+        method is not unique — a name like <code class="literal">append</code> is
+        declared many times over —, and the search by name answers the
+        first it meets, as often as not one in the same file: a wrong
+        answer that looks right. The order is the rule; the scoped
+        question put behind the search in the file would never be asked.
+        The type is read from the text and not from a plan, because a
+        jump that pays for the first plan of a worker may run over its
+        budget and take the index with it. The call hierarchy's outgoing
+        calls are scoped the same way. The check: <code class="literal">lsp definition
+        scoped by the receiver type</code>.</p>
+</section>
+<section id="dev-lsp-must-order" class="section">
+<h3 class="title"><span class="label">14.8.12. </span>An Answer Across Files Does Not Depend on Which File Is Listed First</h3>
+<p class="para">The search over the files of a directory goes in the order
+        the directory lists them, and that order is the file system's:
+        two systems list the same tree differently. Where several files
+        have a symbol of the name asked, the kind decides, not the place
+        in the list: a variant of a union answers a definition only when
+        nothing defines the name
+        (<code class="function">symbols<wbr>.find_<wbr>definition_<wbr>in_dir</code>,
+        <code class="function">symbols<wbr>.def_<wbr>kind_<wbr>in_<wbr>ws_blob</code>). A new search
+        that takes the first match is right on one system and wrong on
+        another. The check <code class="literal">lsp module-<wbr>vs-<wbr>define
+        definition</code> holds the same rule for its other case: a
+        <code class="literal">module</code> statement of the name, in a file that
+        is listed before the file with the definition, answers only
+        where nothing defines the name. The rule for a variant has no
+        check in the suite. For the same class of fault the walk follows
+        a symbolic link that is the root it was given — a workspace
+        opened through one would else list no file, and every answer
+        across files would be as if the workspace had one file —,
+        <code class="literal">lsp symlinked workspace root</code>.</p>
+</section>
+<section id="dev-lsp-must-generated" class="section">
+<h3 class="title"><span class="label">14.8.13. </span>The Keyword Tables Are Generated, and the List of Generated Files Follows <b class="command">.<span class="nb">/m</span>kp</b></h3>
+<p class="para"><span id="dev-lsp-must-generated-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code>
+        is written by <b class="command">.<span class="nb">/m</span>kp</b> from the grammar through
+        <code class="filename">codegen/<wbr>highlight.scm</code>; it is changed there
+        and never by hand (<a class="xref" href="dev-grammar.htm">Chapter 5</a>). A keyword that
+        comes into the grammar is then coloured and completed without a
+        change to the server.</p>
+<p class="para">The other way round, the server says which files are
+        generated: <code class="function">codelens<wbr>.generated_<wbr>banner</code> puts a
+        lens at the top of each, naming its generator. That table is a
+        copy of the list in <code class="filename">mkp</code>, decided on the end
+        of the path. A generator that moves, or a new generated file,
+        changes both; else the lens names a file that is not the
+        generator, or a generated file has no warning. The check
+        <code class="literal">lsp codeLens plan<span class="nb">-f</span>ree</code> holds the table against
+        files of the tree.</p>
+</section>
+<section id="dev-lsp-must-messages" class="section">
+<h3 class="title"><span class="label">14.8.14. </span>A Quick Fix Is Read off the Planner's Message</h3>
+<p class="para"><span id="dev-lsp-must-messages-indexterm-1" class="indexterm"></span>The planner has decided what is wrong and said it; a
+        diagnostic about a name that is defined and not visible ends in
+        the <code class="literal">use</code> line to add. The quick fixes
+        (<code class="function">symbols<wbr>.code_<wbr>actions_<wbr>packed</code>) recognise a
+        diagnostic by a piece of its message and compute only the edit;
+        they never ask the planner again, so that there are not two
+        answers to drift apart. The price: the messages in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Planner<wbr>.scaly</code>
+        are an interface nothing declares. A message worded anew switches
+        its fix off, and nothing shows it — an empty list of actions is
+        what an editor gets at every ordinary place. Whoever changes the
+        wording of a diagnostic greps the server for it. And a fix is
+        offered only where its edit needs no guess: an editor applies it
+        unread. The checks <code class="literal">lsp codeAction use quickfix</code>
+        and <code class="literal">lsp codeAction gate fixes</code> go the whole
+        way, from the compiler's diagnostic through the server to the
+        edit.</p>
+</section>
+<section id="dev-lsp-must-version" class="section">
+<h3 class="title"><span class="label">14.8.15. </span>The Server Says the Version of Its Package's Directory</h3>
+<p class="para"><code class="function">server<wbr>.initialize_<wbr>response</code> has the
+        version as a literal, and it is the name of the directory under
+        <code class="filename">packages/<wbr>scalyls/</code>. When the package goes to
+        its next version (<a class="xref" href="dev-packages.htm">Chapter 13</a>), the literal
+        goes with it. The suite's check of the lifecycle (<code class="literal">lsp server
+        lifecycle+diagnostics</code>) compares what the
+        server says with what <code class="filename">tools/<wbr>version.sh</code>
+        answers for <code class="literal">scalyls</code>.</p>
+</section>
+<section id="dev-lsp-must-stdout" class="section">
+<h3 class="title"><span class="label">14.8.16. </span>The Standard Output Carries Frames and Nothing Else</h3>
+<p class="para">A frame is counted in bytes, so a byte too many shifts every
+        frame after it. The server process writes to its standard output
+        through <code class="function">rpc.write_<wbr>message</code> alone; what it
+        has to say besides goes to the standard error. The worker's
+        standard output is the null device, so nothing the compiler's
+        pipeline may print there reaches the editor. On Windows the
+        standard streams are switched to binary first
+        (<code class="function">scaly_<wbr>proc_<wbr>stdio_<wbr>binary</code>), or every line
+        feed of a frame would go out as two bytes. JSON for an answer is
+        put together with a <code class="classname">StringBuilder</code> local to
+        the function that returns it, and a long piece is appended byte
+        by byte: the comments at the head of
+        <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>server<wbr>.scaly</code>
+        and
+        <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symbols<wbr>.scaly</code>
+        say what fails with the shorter forms.</p>
+</section>
+</section>
+<section id="dev-lsp-tests" class="section">
+<h2 class="title"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></h2>
+<p class="para"><span id="dev-lsp-tests-indexterm-1" class="indexterm"></span><span id="dev-lsp-tests-indexterm-2" class="indexterm"></span>One script holds the server:
+      <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, with the compiler to build
+      with as its first argument (without one, the stage the bootstrap
+      leaves; <a class="xref" href="dev-testing.htm">Chapter 4</a>). It needs Python 3 and
+      LLVM 21, which it finds as the other scripts do
+      (<code class="filename">tools/<wbr>llvm-<wbr>env.sh</code>, <code class="envar">LLVM21</code>).</p>
+<pre class="programlisting">
+<code class="language-sh">tests/lsp/run.sh scalyc/build/scalyc</code></pre>
+<p class="para">It emits the roots of the compiler, the standard package, the
+      server and the JSON package and the server's main program once and
+      links four programs from them:
+      the server, as <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyls</code>, and
+      three small ones of the directory —
+      <code class="filename">tests/<wbr>lsp/<wbr>json_<wbr>test<wbr>.scaly</code> (the JSON package as
+      the server uses it and the framing helpers),
+      <code class="filename">tests/<wbr>lsp/<wbr>echo<wbr>.scaly</code> (the transport: a frame
+      in, the same frame out) and
+      <code class="filename">tests/<wbr>lsp/<wbr>format_<wbr>test<wbr>.scaly</code> (the formatter run
+      over a file named in the environment). With
+      <code class="envar">SCALYLS_<wbr>PREBUILT</code> naming a server that is built
+      already, that one is copied and only the small programs are
+      linked; the bar runs the suite so, and with a large
+      <code class="envar">SCALYLS_<wbr>BUDGET_MS</code>, because beside the other lanes a
+      budget sized for an idle machine is run over
+      (<code class="filename">tools/<wbr>bar.sh</code>).</p>
+<p class="para">Nearly everything else is a block of Python
+      in the script that starts the server, writes frames to it as an
+      editor would and looks at what comes back; each block is one check
+      with a name, and the names are the ones this chapter gives. A
+      block prints <code class="literal">PASS</code> or <code class="literal">FAIL</code>
+      for each thing it looked at and ends with a status; the script
+      prints <code class="literal">PASS</code> and the check's name, and the two
+      counts at its end. It runs under <code class="literal">set <span class="nb">-e</span></code>: a block
+      in the foreground that fails ends the run at that point, and the
+      checks behind it are not run. So a red run says of the checks it did not reach nothing
+      at all. The slowest — those in which a server plans a whole
+      package for each request — run in the background beside the rest
+      and are collected before the count: what such a block printed is
+      shown then, it counts through its exit status alone, and one that
+      fails is counted and does not end the run.</p>
+<p class="para">Three things about how the checks are written are worth
+      keeping:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The server is driven <em class="emphasis">message by
+          message</em>: write one, read its answer. Written all at
+          once, the open and the change of a document would rightly be
+          one analysis, and the check would hold the behaviour of a batch
+          instead of an editor's. That coalescing has a check of its own,
+          <code class="literal">lsp typing-<wbr>burst coalescing</code>.</p>
+</li>
+<li class="listitem"><p class="para">A check reads the server's standard error. A give-up is a
+          well-formed empty answer, and a check for "no diagnostics"
+          passes on it; so the first check fails where the error stream
+          says that a request ran over its budget, and where a frame does
+          not come it prints lines that begin with
+          <code class="literal">STALL</code>: how long it waited, whether the server
+          lives, and the processes of server and worker.</p>
+</li>
+<li class="listitem"><p class="para">The formatter's check is the tree: formatting a file of
+          the packages twice gives what formatting it once gives, over
+          all of them (<code class="literal">lsp formatter corpus</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-lsp-tests-indexterm-3" class="indexterm"></span>On Windows the same blocks run.
+      <code class="filename">tests/<wbr>lsp/<wbr>win/<wbr>sitecustomize.py</code> is put on
+      Python's path there and gives them what they were written against:
+      a <code class="function">select</code> that waits on a pipe, text written
+      with line feeds, paths without a drive, so that an address made
+      as <code class="literal">file:<span class="nb">//</span></code> and a path is well formed, and a
+      junction where a block asks for a symbolic link to a
+      directory.</p>
+<p class="para">Where an answer depends on the machine — the size of a stack,
+      the time a request takes, a root reached through a symbolic link —
+      the check sets that condition itself: the check for the budget
+      through <code class="envar">SCALYLS_<wbr>BUDGET_MS</code>, the check for the stack
+      by starting the server under a small limit, the check for the link
+      by making one. A check for a new such fault is built the same way,
+      or it is green on the machine it was written on and says nothing
+      about the next.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-around.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Around the Compiler</span></a><a rel="next" class="next" href="dev-editors.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. The Editors' Extensions and the Debugger's Helpers</span></a></nav>
+</footer>
+</body>
+</html>

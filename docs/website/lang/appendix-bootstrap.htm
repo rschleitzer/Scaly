@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appendix C. Bootstrap History and the Seed – The Scaly Programming Language</title>
+<title>Appendix C. Bootstrap History and the Seed – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
-<link rel="up" href="index.html" title="The Scaly Programming Language">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="book-user.htm" title="User's Guide">
 <link rel="prev" href="stdlib.htm" title="Appendix B. Standard Library and Packages">
 <link rel="next" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants">
 <link rel="index" href="index-index.htm" title="Index">
@@ -21,24 +21,38 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix C. Bootstrap History and the Seed</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><span aria-current="page">Appendix C. Bootstrap History and the Seed</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.htm" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="appendix-bootstrap" class="appendix">
 <h1 class="title"><span class="label">Appendix C. </span>Bootstrap History and the Seed</h1>
-<p class="para"><span id="appendix-bootstrap-indexterm-1" class="indexterm"></span><span id="appendix-bootstrap-indexterm-2" class="indexterm"></span><span id="appendix-bootstrap-indexterm-3" class="indexterm"></span>Scaly is self-hosted, and the committed <em class="emphasis">seed</em> — the
-    compiler emitted as its own textual LLVM IR under
-    <code class="filename">seed/</code> — is the sole bootstrap root. The normal way to
-    build the compiler is from that seed — it is what the installer of
-    <a class="xref" href="tutorial.htm#tut-install">Section 2.1.1</a> does on your machine; it needs only LLVM 21
-    and a C compiler. A
+<p class="para"><span id="appendix-bootstrap-indexterm-1" class="indexterm"></span><span id="appendix-bootstrap-indexterm-2" class="indexterm"></span><span id="appendix-bootstrap-indexterm-3" class="indexterm"></span>Scaly is self-hosted: its compiler is written in Scaly. What a
+    compiler is built from when there is none yet is the committed
+    <em class="emphasis">seed</em> — the three programs emitted by the compiler
+    as textual LLVM IR, seven files under <code class="filename">seed/</code> with
+    their checksums — and it is the sole bootstrap root. The normal way to
+    build the compiler is from that seed. It needs LLVM 21 with its
+    development files and a C compiler with its twin for C++ — clang, as a
+    rule —, which compiles the few C and assembly files
+    of the runtime and one C++ file of the compiler. A
     single seed covers every 64-bit little-endian target, Windows included,
     and the release workflow builds the programs from it natively on macOS,
     Linux and Windows, on both x86-64 and AArch64.</p>
+<p class="para">Whoever installs Scaly meets the seed in one case: on a macOS or
+    a Linux for which the installer has no ready-made programs, or on which
+    they do not start (<a class="xref" href="tools.htm#tools-install-ready">Section A.1.1</a>). The installer
+    then checks the seed's files against their checksums, lets LLVM turn
+    them into object code, compiles the native files beside them and links
+    the three programs — the same recipe a checkout of the sources uses.
+    The seed comes with every installation, whichever way its programs
+    were made, in <code class="filename">~<span class="nb">/.</span>scaly/<wbr>toolchain<span class="nb">/s</span>eed</code>.
+    <a class="xref" href="install-installer.htm">Chapter 2, “The Installers, Step by Step” in <cite>Installation</cite></a> goes through that route, and
+    <a class="xref" href="install-verifying.htm">Chapter 6, “Checking What You Got” in <cite>Installation</cite></a> says how a download and the seed in
+    it are checked.</p>
 <p class="para">The seed is refreshed by <code class="filename">tools/<wbr>seed.sh</code>: it
     bootstraps a compiler from the committed seed, re-emits the compiler
     sources with it, and verifies the <em class="emphasis">fixed point</em> — the
@@ -50,9 +64,11 @@
 <p class="para">Historically, the self-hosted compiler was bootstrapped from a
     reference implementation written in C++. That C++ stage-0 compiler was retired in
     July 2026, once the seed became self-sufficient: its sources are frozen
-    under <code class="filename">retired/<wbr>scalyc0/</code> as a historical reference, it
-    has no build, and it cannot parse the current language. Today's build
-    needs no C++ toolchain; C++ comes back only as a check on the seed.</p>
+    under <code class="filename">retired/<wbr>scalyc0/</code> as a historical reference,
+    nothing builds it, and it cannot parse the current language. Of C++ one
+    file of the compiler is left, some hundred lines that tell LLVM the
+    exception model of a WebAssembly target, which LLVM's C interface cannot
+    say; beyond it, C++ comes back only as a check on the seed.</p>
 <p class="para"><span id="appendix-bootstrap-indexterm-4" class="indexterm"></span><span id="appendix-bootstrap-indexterm-5" class="indexterm"></span><span id="appendix-bootstrap-indexterm-6" class="indexterm"></span>A compiler that compiles itself could carry something its sources do
     not say and hand it on through every seed — Ken Thompson's
     <em class="emphasis">Reflections on Trusting Trust</em>. So the repository also
@@ -72,6 +88,9 @@
     covered by the seed; supporting one would mean
     generalizing the compiler's size and alignment emission off its fixed
     64-bit constants and minting a seed for that data model.</p>
+<p class="para">How the seed is made, when it is refreshed and what holds it to the
+    sources is the subject of <a class="xref" href="dev-seed.htm">Chapter 3, “The Seed and the Bootstrap” in <cite>Developer's Guide</cite></a>, for whoever works
+    on the compiler.</p>
 </section>
 </main>
 <footer class="page-foot">

@@ -1,0 +1,11 @@
+procedure worker(first_ctx: pointer[void])
+{
+    Fiber.started first_ctx
+    Fiber.finish()
+}
+
+let page Page.allocate_page()
+let huge (1 as size_t) << (55 as size_t)
+print "asking"
+let f Fiber.create_sized(page, &worker, huge)
+print "not reached"

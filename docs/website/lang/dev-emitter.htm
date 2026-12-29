@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. From the Plan to a Program – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-compiler.htm" title="Part II. The Compiler">
+<link rel="prev" href="dev-scaling.htm" title="Chapter 9. What Scales by Itself">
+<link rel="next" href="dev-cli.htm" title="Chapter 11. The Front Ends">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-compiler.htm">Part II. The Compiler</a></li><li><span aria-current="page">Chapter 10. From the Plan to a Program</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-scaling.htm" title="Chapter 9. What Scales by Itself"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.htm" title="Part II. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-cli.htm" title="Chapter 11. The Front Ends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-emitter" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>From the Plan to a Program</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-parts"><span class="label">10.1. </span>The Files</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-llvm"><span class="label">10.2. </span>How LLVM Is Called</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-llvm-cpp"><span class="label">10.2.1. </span>The One C++ File</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-module"><span class="label">10.3. </span>How a Module Is Made</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-types"><span class="label">10.3.1. </span>Types</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-calls"><span class="label">10.3.2. </span>Routines and Calls</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-bodies"><span class="label">10.3.3. </span>Bodies</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-stamp"><span class="label">10.3.4. </span>The Stamp of a Program</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-output"><span class="label">10.4. </span>After Emission: Text, Object, Program</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-optimisation"><span class="label">10.4.1. </span>Optimisation and the Processor</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-output-parts"><span class="label">10.4.2. </span>A Large Package Object Is Generated in Parts</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-link"><span class="label">10.4.3. </span>The Link</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-jit"><span class="label">10.5. </span>Running Without Writing: the JIT</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-wasm-compiler"><span class="label">10.5.1. </span>The Compiler Built for WebAssembly Has No JIT</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-targets"><span class="label">10.6. </span>Targets</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-coff"><span class="label">10.6.1. </span>Windows: What COFF Changes</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-wasm"><span class="label">10.6.2. </span>WebAssembly: 32 Bits and Exact Signatures</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi"><span class="label">10.7. </span>The C Functions a Program Declares</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi-widths"><span class="label">10.7.1. </span>Which Widths Go Wrong, and How</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-abi-suite"><span class="label">10.7.2. </span>The Suite That Reads the Headers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug"><span class="label">10.8. </span>Debug Information</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug-views"><span class="label">10.8.1. </span>The Views of the Standard Library's Types</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-debug-suite"><span class="label">10.8.2. </span>The Suite</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-cpp"><span class="label">10.9. </span>The Second Emitter: the Plan as C++</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must"><span class="label">10.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-datalayout"><span class="label">10.10.1. </span>Every Module Carries the Data Layout of Its Target</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-triple"><span class="label">10.10.2. </span>The Triple Is Resolved in One Place, and the Object Format Is Asked, Not the Host</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-comdat"><span class="label">10.10.3. </span>A linkonce_odr Definition Has a Comdat on COFF and Nowhere Else</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-stamp"><span class="label">10.10.4. </span>The Stamp of a Program Is the Same on Every 64-Bit Target</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-text"><span class="label">10.10.5. </span>The Text of a Module Is Written by the Compiler's Own File Routine</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-memory"><span class="label">10.10.6. </span>A Module Is Right in Memory, Not Only as Text</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-wasm-types"><span class="label">10.10.7. </span>On WebAssembly Every Declaration Has Its Callee's Exact Type</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-extern"><span class="label">10.10.8. </span>An extern Declaration Says the Widths of the C Function</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-templates"><span class="label">10.10.9. </span>The Routines of a Generic Template Get a Stub, Never a Body</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-symbols"><span class="label">10.10.10. </span>A Symbol Written Out in the Emitter Freezes the Routine It Names</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-layouts"><span class="label">10.10.11. </span>A Layout the Emitter Spells Out Is the Standard Library's</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.12. </span>A main Without a Result Answers 0</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.22. </span>The C++ Says What the IR Says</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-emitter-indexterm-1" class="indexterm"></span><span id="dev-emitter-indexterm-2" class="indexterm"></span>The planner
+    leaves a plan: every record laid out, every routine with its
+    symbol, every call resolved, every value with the place it lives
+    in (<a class="xref" href="dev-planner.htm">Chapter 7</a>, <a class="xref" href="dev-memory.htm">Chapter 8</a>).
+    The emitter is the stage behind it. It decides nothing about the
+    program any more; it writes what the plan says as LLVM IR, and
+    what follows it in the compiler's front end turns that module
+    into text, an object file, a linked program, or code that runs at
+    once inside the compiler. This chapter says how the module is
+    made, how LLVM is called, what is written differently for Windows
+    and for WebAssembly, how the C functions a program declares are
+    met, what debug information is written, and how the second
+    emitter writes the same plan as C++.</p>
+<section id="dev-emitter-parts" class="section">
+<h2 class="title"><span class="label">10.1. </span>The Files</h2>
+<p class="para"><span id="dev-emitter-parts-indexterm-1" class="indexterm"></span><span id="dev-emitter-parts-indexterm-2" class="indexterm"></span><span id="dev-emitter-parts-indexterm-3" class="indexterm"></span>All of it lies in the compiler's package, under
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The emitter: one definition
+          <code class="classname">Emitter</code> that holds the settings of a
+          compilation (<code class="classname">EmitterConfig</code>), a few
+          small records for the walk (among them
+          <code class="classname">LoopContext</code> for
+          <code class="code">break</code> and <code class="code">continue</code> and
+          <code class="classname">RegionInfo</code> for the pages of a
+          routine) and the record <code class="classname">Emitter<wbr>.Emitter</code>
+          with some 450 routines. After the planner it is the
+          largest file of the compiler.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>LLVM<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">LLVM's C interface, declared: the handles, the
+          enumerations, and one <code class="code">extern</code> line for every
+          function of LLVM the compiler calls.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Parts<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The code generation of a large module in
+          parts, each in a process of its own, for the package objects
+          of the build cache
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-output-parts">Section 10.4.2</a>); and the target
+          machine of WebAssembly
+          (<code class="function">Parts<wbr>.wasm_<wbr>target_<wbr>machine</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>,
+          <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>stubs_<wbr>wasm.c</code></dt>
+<dd class="listitem"><p class="para">The one C++ file and one C file the compiler
+          is linked with: what LLVM's C interface cannot say
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-llvm-cpp">Section 10.2.1</a>), and what a
+          compiler built for WebAssembly lacks
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-wasm-compiler">Section 10.5.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The second emitter, which writes the plan as
+          C++ (<a class="xref" href="dev-emitter.htm#dev-emitter-cpp">Section 10.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The front end. Its routine
+          <code class="function">cli.run</code> makes the
+          <code class="classname">EmitterConfig</code> from the options, calls
+          the emitter, and does what comes after: the file of IR, the
+          object, the link (<a class="xref" href="dev-emitter.htm#dev-emitter-output">Section 10.4</a>).
+          The options themselves are the subject of
+          <a class="xref" href="dev-cli.htm">Chapter 11</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The emitter reads three analyses besides the plan, each made
+      by a file of its own and described elsewhere:
+      <code class="classname">StoreEffects</code> (which records are never
+      stored as a whole, for <code class="code">noalias</code>) and
+      <code class="classname">StackVectors</code> (which local vectors may
+      live on the machine stack) in <a class="xref" href="dev-memory.htm">Chapter 8</a>,
+      and <code class="classname">TaskPlanner</code> with
+      <code class="classname">GpuKernel</code> (which loops run in parallel,
+      and where) in <a class="xref" href="dev-scaling.htm">Chapter 9</a>. The routines that
+      lower a parallel loop, a recursion that forks, a loop on the
+      graphics card and a loop on other machines are in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
+      too; that chapter says how they work.</p>
+</section>
+<section id="dev-emitter-llvm" class="section">
+<h2 class="title"><span class="label">10.2. </span>How LLVM Is Called</h2>
+<p class="para"><span id="dev-emitter-llvm-indexterm-1" class="indexterm"></span><span id="dev-emitter-llvm-indexterm-2" class="indexterm"></span>The compiler is a Scaly program and calls LLVM as a Scaly
+      program calls any C library: through functions declared
+      <code class="code">extern</code>. <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>LLVM<wbr>.scaly</code>
+      holds these declarations, some three hundred of them, with
+      the handles and the enumerations they name, and nothing
+      else. No header is read and nothing checks a declaration
+      against LLVM's own when the compiler is compiled; the suite
+      <code class="filename">tests/<wbr>abi/<wbr>run.sh</code> does that
+      (<a class="xref" href="dev-emitter.htm#dev-emitter-abi">Section 10.7</a>).</p>
+<p class="para">A handle of LLVM is a pointer to a record without fields,
+      and every enumeration is a definition whose functions answer
+      the numbers:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> LLVMOpaqueValue()
+<span class="k">define</span> LLVMValueRef pointer[LLVMOpaqueValue]
+
+<span class="k">define</span> LLVMLinkage
+{
+    <span class="k">function</span> External() <span class="k">returns</span> i32 { <span class="n">0</span> }
+    ...
+}
+
+<span class="k">function</span> LLVMAddFunction(mod: LLVMModuleRef, name: pointer[const_char], function_type: LLVMTypeRef) <span class="k">returns</span> LLVMValueRef <span class="k">extern</span></code></pre>
+<p class="para">Three things in that file are worth knowing before a
+      declaration is added:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-emitter-llvm-indexterm-3" class="indexterm"></span>A length that LLVM declares as C's
+        <code class="code">size_t</code> is declared <code class="code">c_size</code>, not
+        <code class="code">size_t</code>. Scaly's <code class="code">size_t</code> is 64 bits
+        on every target; C's is 32 bits where the compiler itself
+        runs as WebAssembly, in the page of the playground
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-abi-widths">Section 10.7.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Three kinds of the enumeration
+        <code class="classname">LLVMTypeKind</code> are named
+        <code class="function">FunctionKind</code>,
+        <code class="function">ArrayKind</code> and
+        <code class="function">VectorKind</code>, because the plain names are
+        types of the compiler and of the standard library, and a
+        call <code class="code">LLVMTypeKind<wbr>.Array()</code> would be read as a
+        construction of that type.</p>
+</li>
+<li class="listitem"><p class="para">Two declarations near its end are not LLVM's:
+        <code class="function">scaly_<wbr>jit_<wbr>use_<wbr>arena</code>, the runtime's
+        memory for the JIT on Windows, and
+        <code class="function">scalyc_<wbr>jit_<wbr>coff_<wbr>flags</code>, which
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>
+        defines. The other functions of that file are declared in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Parts<wbr>.scaly</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-emitter-llvm-indexterm-4" class="indexterm"></span>The version of LLVM is one major version, 21, for the whole
+      tree (<a class="xref" href="dev-building.htm">Chapter 2</a>). The library is the
+      binding half: it prints the IR, so its version decides what the
+      seed's text looks like, and one function that came or went
+      between two major versions makes the move a cut, because one
+      seed carries one declaration.</p>
+<section id="dev-emitter-llvm-cpp" class="section">
+<h3 class="title"><span class="label">10.2.1. </span>The One C++ File</h3>
+<p class="para"><span id="dev-emitter-llvm-cpp-indexterm-1" class="indexterm"></span><span id="dev-emitter-llvm-cpp-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>
+        holds what the C interface has no word for. It is C++
+        because it reaches fields of LLVM's classes, and it reaches
+        them through inline members only: it references no symbol
+        of LLVM's C++ library and therefore links wherever the C
+        interface does. It needs LLVM's C++ headers to compile;
+        <code class="filename">tools/<wbr>wasmeh.sh</code> compiles it, and every
+        link of the three programs lists its object. Its three
+        subjects:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">scalyc_<wbr>target_<wbr>machine_<wbr>wasm_eh</code>
+          sets the exception model of a WebAssembly target machine
+          to WebAssembly's own. The emitter writes a
+          <code class="code">setjmp</code> at every catch point; for WebAssembly
+          LLVM lowers it to exception handling when the option
+          <code class="code"><span class="nb">-w</span>asm<span class="nb">-e</span>nable<span class="nb">-s</span>jlj</code> is given
+          (<code class="function">Parts<wbr>.enable_<wbr>wasm_sjlj</code> gives it,
+          once in a process) and the machine's exception model says
+          so, and the C interface can only create a machine whose
+          model says nothing: every catch point would catch nothing.
+          The file's head names the release of LLVM with which it
+          can go.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">scalyc_<wbr>jit_<wbr>coff_<wbr>flags</code>
+          sets two flags of the JIT's object layer on a Windows
+          host (<a class="xref" href="dev-emitter.htm#dev-emitter-jit">Section 10.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Built for WebAssembly, the file brings lld's
+          linker for WebAssembly and the host's routine that starts
+          a module (<code class="function">scalyc_<wbr>wasm_link</code>,
+          <code class="function">scalyc_<wbr>wasm_run</code>); built natively,
+          both answer that they are not there, and
+          <code class="function">scalyc_<wbr>has_jit</code> answers 1.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section id="dev-emitter-module" class="section">
+<h2 class="title"><span class="label">10.3. </span>How a Module Is Made</h2>
+<p class="para"><span id="dev-emitter-module-indexterm-1" class="indexterm"></span><span id="dev-emitter-module-indexterm-2" class="indexterm"></span>One compilation makes one module.
+      <code class="function">Emitter.emit</code> takes the plan and a name
+      and goes through it in a fixed order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">initialize</code> creates the
+        context, the module and the builder, and then
+        <code class="function">apply_<wbr>target_<wbr>layout</code> resolves the
+        target once and writes its data layout into the module
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-targets">Section 10.6</a>); the debug
+        information is begun if it is asked for.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">memcpy</code> and <code class="code">memset</code>
+        are declared before anything else, so that no body emitted
+        early misses them.</p>
+</li>
+<li class="listitem"><p class="para">Every record
+        (<code class="function">emit_struct_type</code>) and every union
+        (<code class="function">emit_union_type</code>) of the plan becomes
+        a named type.</p>
+</li>
+<li class="listitem"><p class="para">Every routine is declared
+        (<code class="function">emit_function_decl</code>), so that bodies
+        may call each other in any order.</p>
+</li>
+<li class="listitem"><p class="para">The globals are made, before the bodies that
+        read and write them.</p>
+</li>
+<li class="listitem"><p class="para">Every body is emitted
+        (<code class="function">emit_function_body</code>).</p>
+</li>
+<li class="listitem"><p class="para">The statements at the top level of a program
+        become its <code class="code">main</code>, with the two parameters of
+        C.</p>
+</li>
+<li class="listitem"><p class="para">What is still only declared and is a routine
+        of a generic template gets an empty body
+        (<code class="function">emit_template_<wbr>stubs</code>,
+        <a class="xref" href="dev-emitter.htm#dev-emitter-must-templates">Section 10.10.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">The module of a program gets what a program
+        has beyond its code: its arguments handed to the runtime
+        (<code class="function">hand_over_<wbr>arguments</code>), its build
+        stamp and traits (<a class="xref" href="dev-emitter.htm#dev-emitter-stamp">Section 10.3.4</a>), and
+        its constructors
+        (<code class="function">emit_global_<wbr>ctors</code>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">stamp_<wbr>target_cpu</code> writes
+        the processor of <code class="option"><span class="nb">-m</span>cpu</code> on every function,
+        and <code class="function">elide_<wbr>unused_<wbr>pages</code> goes over the
+        finished module and takes away the region frames nothing
+        allocates on (<a class="xref" href="dev-memory.htm">Chapter 8</a>).</p>
+</li>
+<li class="listitem"><p class="para">For WebAssembly, two more passes give every
+        declaration its type and the entry its name
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-wasm">Section 10.6.2</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The option <code class="option"><span class="nb">-S</span></code> shows the result. A program
+      of four lines, <code class="filename made">hello<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> twice(n: int) <span class="k">returns</span> int
+    n * <span class="n">2</span>
+
+print <span class="s">"`twice 21`"</span></code></pre>
+<p class="para">compiled on an arm64 Mac, begins and holds:</p>
+<pre class="screen">
+$ scalyc -S -o hello.ll hello.scaly
+$ head -3 hello.ll
+; ModuleID = 'hello'
+source_filename = "hello"
+target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32"
+$ grep -A 4 '@_Z5twicei(i64 %0)' hello.ll
+define linkonce_odr i64 @_Z5twicei(i64 %0) {
+entry:
+  %mul = mul i64 %0, 2
+  ret i64 %mul
+}</pre>
+<p class="para">The module says its data layout and no target triple. The
+      file has some four hundred lines, because the prelude's
+      routines and the instances of the standard library's generics
+      the program uses are emitted with it; what the program takes
+      from the standard library without a body of its own is
+      declared, and the link finds it in the runtime archive.</p>
+<section id="dev-emitter-types" class="section">
+<h3 class="title"><span class="label">10.3.1. </span>Types</h3>
+<p class="para"><span id="dev-emitter-types-indexterm-1" class="indexterm"></span><span id="dev-emitter-types-indexterm-2" class="indexterm"></span><code class="function">map_type</code> answers the LLVM type of a
+        planned type, and
+        <code class="function">map_intrinsic_<wbr>type_<wbr>by_name</code> is its table
+        of the types without a definition: <code class="code">bool</code> is
+        <code class="code">i1</code>; <code class="code">char</code>, <code class="code">i8</code> and
+        <code class="code">u8</code> are <code class="code">i8</code>; <code class="code">int</code>,
+        <code class="code">uint</code>, <code class="code">i64</code>, <code class="code">u64</code> and
+        <code class="code">size_t</code> are <code class="code">i64</code> on every target;
+        <code class="code">c_size</code> is as wide as a pointer of the target;
+        <code class="code">float</code> and <code class="code">f32</code>, <code class="code">double</code>
+        and <code class="code">f64</code> are LLVM's two floating-point types; a
+        SIMD type is a vector of its element. Signedness is no
+        property of an LLVM integer: the operation asks for it
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-operands">Section 10.10.14</a>).</p>
+<p class="para">A record is a named struct, its fields in the order they
+        are declared, named by the record's symbol
+        (<code class="code">%_Z5Point = type { i64, i64 }</code>). A union is a
+        tag byte and its data, <code class="code">{ i8, data }</code>, where
+        the data is as large as the largest variant and has the
+        alignment 1; from eight bytes on,
+        <code class="function">union_<wbr>data_type</code> writes it as a packed
+        struct of 64-bit words and the bytes left over rather than
+        as an array of bytes, because LLVM copies an aggregate one
+        element at a time. An option of a reference
+        or a pointer is no union: it is the pointer, null for none
+        (<code class="function">is_npo_<wbr>option</code>). A reference and a
+        pointer are <code class="code">ptr</code>.</p>
+<p class="para"><span id="dev-emitter-types-indexterm-3" class="indexterm"></span>Where the emitter needs the size or the alignment of a type
+        itself, it walks the type:
+        <code class="function">llvm_type_<wbr>abi_size</code> and
+        <code class="function">llvm_type_<wbr>abi_<wbr>align</code>, after
+        <code class="function">llvm_type_<wbr>sizable</code> said the type has a
+        size. It does not ask LLVM's data layout from these
+        walkers; the comments there say what that cost. The one
+        fact of the target they need is the width of a pointer,
+        which <code class="function">apply_<wbr>target_<wbr>layout</code> keeps in the
+        field <code class="property">pointer_<wbr>bytes</code>.</p>
+</section>
+<section id="dev-emitter-calls" class="section">
+<h3 class="title"><span class="label">10.3.2. </span>Routines and Calls</h3>
+<p class="para"><span id="dev-emitter-calls-indexterm-1" class="indexterm"></span><span id="dev-emitter-calls-indexterm-2" class="indexterm"></span><code class="function">emit_function_decl</code> is the one place
+        that decides what a routine looks like to LLVM. Its
+        parameters come in this order: the slot for the result, if
+        the result is returned through one; the page of the caller,
+        if the plan gives the routine one; then the parameters the
+        source declares. Three rules fill that in:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A parameter whose type is a record or an
+          array is passed as a pointer to it. This is not a matter
+          of speed: a record parameter is borrowed, and a procedure
+          that writes it writes the caller's.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-emitter-calls-indexterm-3" class="indexterm"></span>A routine with a nested symbol (a method, a routine of a
+          definition: a name that begins with <code class="code">_ZN</code>)
+          whose result is neither a number, a pointer, a reference
+          nor an option of one returns it through a first parameter
+          marked <code class="code">sret</code>
+          (<code class="function">needs_<wbr>sret_<wbr>for_<wbr>return</code>; the call
+          asks the same with
+          <code class="function">call_needs_sret</code>). A free function, and a
+          function declared <code class="code">extern</code>, returns its
+          result as a value.</p>
+</li>
+<li class="listitem"><p class="para">A routine that can throw always returns
+          through such a slot, whatever its result: the slot holds
+          a status byte and room for the value or the thrown error
+          (<code class="function">build_<wbr>throws_<wbr>result_type</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">The same program with a record shows all of it
+        (<code class="filename made">shapes<wbr>.scaly</code>):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Point(x: int, y: int)
+{
+    <span class="k">function</span> moved(<span class="n">this</span>, dx: int) <span class="k">returns</span> Point
+        Point(x + dx, y)
+}
+
+<span class="k">function</span> origin() <span class="k">returns</span> Point
+    Point(<span class="n">0</span>, <span class="n">0</span>)
+
+<span class="k">function</span> sum(p: Point) <span class="k">returns</span> int
+    p.x + p.y
+
+<span class="k">function</span> abs(n: i32) <span class="k">returns</span> i32 <span class="k">extern</span>
+
+<span class="k">let</span> p origin()
+<span class="k">let</span> q p.moved <span class="n">3</span>
+print <span class="s">"`sum q` `abs(0 - 4 as i32)`"</span></code></pre>
+<pre class="screen">
+$ scalyc -S -o shapes.ll shapes.scaly
+$ grep -E '^(define|declare).*(Point|origin|sum|abs)' shapes.ll
+define linkonce_odr void @_ZN5Point5movedEPN4scaly6memory4PageEi(ptr noalias sret(%_Z5Point) %0, ptr %1, ptr noalias %2, i64 %3) {
+define linkonce_odr %_Z5Point @_Z6originPN4scaly6memory4PageE(ptr %0) {
+define linkonce_odr i64 @_Z3sum5Point(ptr noalias %0) {
+declare i32 @abs(i32)</pre>
+<p class="para">The method <code class="code">moved</code> has the slot, the page,
+        <code class="code">this</code> as a pointer, and <code class="code">dx</code>; the
+        free function <code class="code">origin</code> has a page and returns
+        the record; <code class="code">sum</code> takes the record as a pointer.
+        The <code class="code">noalias</code> on a record parameter is
+        <code class="function">mark_noalias_<wbr>params</code>'s: the routine
+        and everything it calls never store that type as a whole.
+        It is not given to an exported routine, whose caller is C
+        and promises nothing.</p>
+<p class="para"><span id="dev-emitter-calls-indexterm-4" class="indexterm"></span>The linkage follows from what the routine is. A private
+        routine is internal. A declaration without a body is
+        external. A routine with a body is
+        <code class="code">linkonce_odr</code>
+        (<code class="function">set_linkonce_odr</code>): the instances of
+        a generic and the routines of the prelude are emitted into
+        every module that uses them, and the link keeps one of
+        each. Two routines are external though they have a body:
+        the program's <code class="code">main</code>, which anchors everything
+        else against a pass that removes what nothing refers to,
+        and an exported routine (<code class="code">extern</code> with a body),
+        which is called from outside under its C name. A constant
+        global is internal to its module
+        (<code class="function">set_module_<wbr>constant_<wbr>linkage</code>), and a
+        mutable global is thread-local unless it is declared
+        <code class="code">shared</code>.</p>
+<p class="para"><span id="dev-emitter-calls-indexterm-5" class="indexterm"></span>A function that never returns is marked so.
+        <code class="function">mark_noreturn_<wbr>callee</code> has a closed list
+        of names: <code class="code">exit</code>, <code class="code">abort</code> and
+        <code class="code">_exit</code> of the C library, and the runtime's
+        routines that end a program after a failure
+        (<code class="function">scaly_<wbr>panic_oob</code> and its kin), by
+        their symbols. All get the attribute
+        <code class="code">noreturn</code>, at a declaration and at the
+        definition alike; the runtime's get <code class="code">cold</code> and
+        <code class="code">noinline</code> besides. Without the first, LLVM
+        must assume that the call behind a failed bounds check
+        comes back and may have written memory, and nothing
+        computed before a check can be used again behind it.
+        Without the other two the inliner pulls the body that
+        reports the failure into every accessor of a container,
+        which then is too large to be put in line itself.</p>
+<p class="para">A callee the module only calls and never declared is
+        declared at the call, with a type that takes anything
+        (<code class="code">...</code>); every target but WebAssembly ignores
+        that type, since each call builds its own function type
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-memory">Section 10.10.6</a>).</p>
+</section>
+<section id="dev-emitter-bodies" class="section">
+<h3 class="title"><span class="label">10.3.3. </span>Bodies</h3>
+<p class="para">A body is emitted by walking the planned statements:
+        <code class="function">emit_statement</code> and
+        <code class="function">emit_action</code> for a statement,
+        <code class="function">emit_binding</code> for a <code class="code">let</code>
+        or a <code class="code">var</code>, <code class="function">emit_operands</code>
+        and <code class="function">emit_expression</code> for a value,
+        <code class="function">emit_call</code> for a call,
+        <code class="function">emit_tuple</code> for a construction, and
+        one routine for each of <code class="code">if</code>,
+        <code class="code">match</code>, <code class="code">choose</code>, <code class="code">for</code>,
+        <code class="code">while</code>, <code class="code">repeat</code> and
+        <code class="code">try</code> (<code class="function">emit_if</code> and so on).
+        Four things hold for all of them:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-emitter-bodies-indexterm-1" class="indexterm"></span>A slot on the stack is made in the entry block of its
+          function (<code class="function">entry_<wbr>alloca</code>), wherever
+          the builder stands. LLVM does not merge a slot made
+          elsewhere, so one made in a loop's body would grow the
+          stack with every round. A slot for a value that lives
+          only within one statement comes from a pool
+          (<code class="function">acquire_temp</code>) and is given back
+          when the statement ends and nothing holds it any more
+          (<code class="function">release_<wbr>statement_<wbr>temps</code>); without
+          the pool the frames of the compiler's own large routines
+          were too large to recurse in.</p>
+</li>
+<li class="listitem"><p class="para">A record is copied with
+          <code class="function">copy_struct_<wbr>value</code>, which copies
+          bytes from where the value was loaded from instead of
+          holding the whole record as one value in between. Its
+          stores say the alignment 1, because some places a record
+          is stored to have no other: the data of a union begins
+          one byte behind its tag.</p>
+</li>
+<li class="listitem"><p class="para">The frame of a routine, the record through
+          which it reaches a page of its own, is reserved only
+          when something in the body asks for it
+          (<code class="function">get_or_<wbr>create_<wbr>local_page</code>), and its
+          page is made where something is allocated on it; every
+          way out of the routine releases it
+          (<a class="xref" href="dev-memory.htm">Chapter 8</a>,
+          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.16</a>).</p>
+</li>
+<li class="listitem"><p class="para">A <code class="code">return f(...)</code> written inside
+          <code class="code">f</code> becomes a jump to the head of the body
+          (<code class="function">tail_loop_<wbr>eligible</code>,
+          <code class="function">emit_self_<wbr>tail_jump</code>): the
+          parameters are bound to phis, and the jump hands them
+          the arguments. LLVM has a pass that does the same, but
+          only when it optimises, and the default is not to: a
+          recursion written in this style must not need an option
+          to stay within its stack. The loop keeps the routine's
+          one frame, so what its rounds allocate stays until the
+          routine really returns.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-emitter-bodies-indexterm-2" class="indexterm"></span><span id="dev-emitter-bodies-indexterm-3" class="indexterm"></span>A <code class="code">try</code> over something that throws reads the
+        status byte of the callee's result. A <code class="code">try</code> over
+        something that throws nothing, with an <code class="code">else</code> or
+        with arms, is a catch point for a
+        failure of the run time (<a class="xref" href="failures.htm">Chapter 14, “When a Program Fails” in <cite>User's Guide</cite></a>), and
+        <code class="function">emit_try_<wbr>panic_<wbr>catch</code> writes it: a call
+        to the runtime's <code class="function">scaly_<wbr>catch_push</code>,
+        which answers the buffer, a <code class="code">setjmp</code> on that
+        buffer, and a branch on its answer into the body or into
+        the arms. The layout of the buffer is the runtime's, in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
+        nothing knows it; the C side is the subject of
+        <a class="xref" href="dev-runtime.htm">Chapter 12</a>.</p>
+</section>
+<section id="dev-emitter-stamp" class="section">
+<h3 class="title"><span class="label">10.3.4. </span>The Stamp of a Program</h3>
+<p class="para"><span id="dev-emitter-stamp-indexterm-1" class="indexterm"></span><span id="dev-emitter-stamp-indexterm-2" class="indexterm"></span><span id="dev-emitter-stamp-indexterm-3" class="indexterm"></span>A module that defines <code class="code">main</code> defines two more
+        functions, <code class="function">scaly_<wbr>build_<wbr>stamp</code> and
+        <code class="function">scaly_<wbr>build_<wbr>traits</code>
+        (<code class="function">emit_build_<wbr>stamp</code>,
+        <code class="function">emit_build_<wbr>traits</code>):</p>
+<pre class="screen">
+$ grep -A 3 "define i64 @scaly_build_" hello.ll
+define i64 @scaly_build_stamp() {
+entry:
+  ret i64 698973773811680362
+}
+--
+define i64 @scaly_build_traits() {
+entry:
+  ret i64 67585
+}</pre>
+<p class="para">The stamp is a hash of the module's own text as it was
+        before the stamp went in. Two programs that talk to each
+        other as parts of one computation
+        (<a class="xref" href="dev-scaling.htm">Chapter 9</a>) exchange it first and
+        refuse each other when it differs. The traits say what the
+        stamp leaves out on purpose: whether the processor the
+        program is built for multiplies and adds with one rounding
+        (bit 0), whether the program calls <code class="code">mul_add</code> at
+        all (bit 1), the bytes of a pointer (bits 8 to 15) and the
+        byte order (bit 16). What must hold for the stamp is
+        <a class="xref" href="dev-emitter.htm#dev-emitter-must-stamp">Section 10.10.4</a>.</p>
+</section>
+</section>
+<section id="dev-emitter-output" class="section">
+<h2 class="title"><span class="label">10.4. </span>After Emission: Text, Object, Program</h2>
+<p class="para"><span id="dev-emitter-output-indexterm-1" class="indexterm"></span><span id="dev-emitter-output-indexterm-2" class="indexterm"></span>With the module made, <code class="function">cli.run</code> takes one
+      of four ways, by the options
+      (<a class="xref" href="tools.htm#tools-scalyc">Section A.3, “scalyc” in <cite>User's Guide</cite></a> lists them for a user):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">-S</span></code></dt>
+<dd class="listitem"><p class="para">The module as text, into the file
+          <code class="option"><span class="nb">-o</span></code> names
+          (<code class="function">write_<wbr>module_<wbr>to_file</code>). Without
+          <code class="option"><span class="nb">-o</span></code> the compiler says
+          <samp class="computeroutput">Error: <span class="nb">-S</span> requires <span class="nb">-o</span> &#60;file&#62;</samp>
+          and ends with status 6.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">-c</span></code></dt>
+<dd class="listitem"><p class="para">An object file
+          (<code class="function">write_<wbr>object_<wbr>to_file</code>): the target
+          machine is created, the module is optimised if a level
+          is given, and LLVM generates the code. With
+          <code class="option"><span class="nb">--t</span>arget</code> the object is one for another
+          system.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">-o</span></code> alone</dt>
+<dd class="listitem"><p class="para">A program: the object is written to a
+          scratch file whose name carries the compiler's process
+          number, a linker is run on it, and the file is removed
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-link">Section 10.4.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--j</span>it</code>, <code class="option"><span class="nb">--r</span>un</code></dt>
+<dd class="listitem"><p class="para">Nothing is written: the code is generated
+          into the compiler's own process and called
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-jit">Section 10.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-emitter-output-indexterm-3" class="indexterm"></span>The statuses of this half: 5 when an emitter answers that
+      it could not emit, 6 for <code class="option"><span class="nb">-S</span></code>,
+      <code class="option"><span class="nb">-c</span></code> or <code class="option"><span class="nb">--e</span>mit<span class="nb">-c</span>pp</code> without
+      <code class="option"><span class="nb">-o</span></code> and for a file of IR that could not be
+      written, 7 for a link without
+      <code class="option"><span class="nb">-o</span></code>, 8 for an object that could not be
+      written, 9 for a link that failed. As the code stands, the
+      5 comes from <code class="function">CppEmitter.emit</code>, which
+      answers false when it cannot write its file, and from a
+      library that has a <code class="code">main</code> or exports nothing;
+      <code class="function">Emitter.emit</code> answers true wherever it
+      returns. What the LLVM emitter refuses, it refuses by a line
+      on standard error and by ending the process itself:
+      <code class="function">refuse_<wbr>target</code> with status 2,
+      <code class="function">refuse_<wbr>broken_join</code>
+      (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Section 10.10.15</a>) with 14. The
+      statuses of the stages
+      before are in <a class="xref" href="dev-planner.htm">Chapter 7</a>.</p>
+<section id="dev-emitter-optimisation" class="section">
+<h3 class="title"><span class="label">10.4.1. </span>Optimisation and the Processor</h3>
+<p class="para"><span id="dev-emitter-optimisation-indexterm-1" class="indexterm"></span><span id="dev-emitter-optimisation-indexterm-2" class="indexterm"></span><span id="dev-emitter-optimisation-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-O</span>0</code> to <code class="option"><span class="nb">-O</span>3</code> set
+        <code class="property">opt_level</code>. At 0, the default,
+        <code class="function">write_<wbr>object_<wbr>to_file</code> generates code
+        from the module as the emitter left it. At a higher level
+        it runs LLVM's pipeline of that level over the module
+        first (<code class="function">LLVMRunPasses</code> with
+        <code class="code">default&#60;O1&#62;</code> to
+        <code class="code">default&#60;O3&#62;</code>) and creates the target
+        machine at the same level. The text <code class="option"><span class="nb">-S</span></code>
+        writes is never optimised.</p>
+<p class="para">Optimising one module is right for a program, which has
+        <code class="code">main</code> as its anchor. It is wrong for a module
+        that is a library: every body in it is
+        <code class="code">linkonce_odr</code>, nothing in the module refers to
+        most of them, and the pass that removes what is not
+        referred to removes them all. For a package's object of the
+        build cache <code class="property">library_<wbr>linkage</code> is set,
+        and
+        <code class="function">write_<wbr>object_<wbr>to_file</code> turns every
+        <code class="code">linkonce_odr</code> into <code class="code">weak_odr</code>
+        before the passes run, which stays and still merges at the
+        link. How the tool builds packages, and its release build,
+        which joins the program and its packages into one module
+        (<code class="function">link_bitcode</code>) and hides what stays
+        <code class="code">linkonce_odr</code>, are in
+        <a class="xref" href="dev-cli.htm">Chapter 11</a> and
+        <a class="xref" href="dev-packages.htm">Chapter 13</a>.</p>
+<p class="para"><code class="option"><span class="nb">-m</span>cpu</code> names the processor the code is
+        generated for, or <code class="code">native</code> for the machine the
+        compiler runs on; without it the code is for the generic
+        processor of the target.
+        <code class="function">create_<wbr>target_<wbr>machine</code> hands it to
+        LLVM, and <code class="function">stamp_<wbr>target_cpu</code> writes it
+        on every function as the attribute
+        <code class="code">target<span class="nb">-c</span>pu</code>, because an instruction of a
+        feature can only be selected in a function that has the
+        feature. On x86_64 it also decides which form a SIMD
+        operation takes
+        (<code class="property">simd_ssse3</code>,
+        <code class="property">simd_avx2</code>). With
+        <code class="option"><span class="nb">--t</span>arget</code>, <code class="code">native</code> is refused:
+        it describes another machine than the target.
+        <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code> turns the forms of one
+        target off altogether
+        (<code class="property">simd_neon</code> on arm64); the seed is
+        emitted so, because one seed serves every target
+        (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+</section>
+<section id="dev-emitter-output-parts" class="section">
+<h3 class="title"><span class="label">10.4.2. </span>A Large Package Object Is Generated in Parts</h3>
+<p class="para"><span id="dev-emitter-output-parts-indexterm-1" class="indexterm"></span><span id="dev-emitter-output-parts-indexterm-2" class="indexterm"></span><span id="dev-emitter-output-parts-indexterm-3" class="indexterm"></span>LLVM generates the code of one module on one thread. For
+        the object of a package in the build cache, the tool
+        therefore sets <code class="property">code_parts</code> beside
+        <code class="property">library_<wbr>linkage</code>, in a build that is
+        not a release build and where the compiler can start a
+        process (the one built for WebAssembly cannot). With it,
+        <code class="function">write_<wbr>object_<wbr>to_file</code> asks
+        <code class="function">Parts<wbr>.part_<wbr>count</code> after the passes
+        have run: the instructions of all function definitions,
+        divided by <code class="constant">PART_INSTRUCTIONS</code>
+        (150 000), at most <code class="constant">MAX_PARTS</code> (8), and
+        1 for a module that holds an alias or an ifunc. The number
+        follows from the module alone and never from the machine
+        or its processors. The environment variable
+        <code class="envar">SCALYC_<wbr>PART_<wbr>INSTRUCTIONS</code> gives another
+        size, for the test.</p>
+<p class="para">With more than one part,
+        <code class="function">Parts<wbr>.write_<wbr>parts</code> cuts the module,
+        which is optimised as a whole before, so that what is put
+        in line does not depend on the cut:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">promote_<wbr>locals</code> makes
+          every definition of internal or private linkage a hidden
+          global under a name of its own, its old name and a tag,
+          since one part refers to what another defines. The tag
+          is a hash of <code class="property">parts_tag</code>, the path of
+          the file that is compiled, so that the locals of two
+          packages stay two symbols at the link.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">assign</code> deals the
+          function definitions out in the order of the module, a
+          run of them to a part, by their instruction
+          counts.</p>
+</li>
+<li class="listitem"><p class="para">The module is written once as bitcode
+          beside the object, and for every part but the first the
+          compiler's own program is started again as a worker
+          (<code class="function">scaly_<wbr>proc_<wbr>spawn_self</code>; the entries
+          of <b class="command">scalyc</b> and <b class="command">scaly</b>
+          ask <code class="function">Parts<wbr>.run_<wbr>if_<wbr>worker</code> before
+          anything else). A worker reads the bitcode, deals the
+          functions out in the same way, and generates its
+          part.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">keep_part</code> is what
+          makes a module a part: its own function definitions
+          stay, and every other one becomes a declaration of the
+          same name, type, calling convention, visibility and
+          attributes. The global variables stay in part 0; in the
+          other parts they become declarations, and the globals
+          whose names begin with <code class="code">llvm.</code> and the
+          module's inline assembly are taken out.</p>
+</li>
+<li class="listitem"><p class="para">The compiler generates part 0 itself, into
+          the object that was asked for, waits for the workers and
+          removes the bitcode. Part <var class="replaceable">k</var>
+          is the file of the object's name with
+          <code class="code">.p</code><var class="replaceable">k</var> behind it;
+          the tool puts these files into the cache beside the
+          package's object and names them all at the link
+          (<a class="xref" href="dev-cli.htm">Chapter 11</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Held by <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>: with a
+        part size of a thousand instructions the standard library
+        is cut, the program linked from the parts runs, and a
+        second build in another cache writes the same objects byte
+        for byte.</p>
+</section>
+<section id="dev-emitter-link" class="section">
+<h3 class="title"><span class="label">10.4.3. </span>The Link</h3>
+<p class="para"><span id="dev-emitter-link-indexterm-1" class="indexterm"></span><span id="dev-emitter-link-indexterm-2" class="indexterm"></span>The compiler links by running a C compiler as the linker's
+        driver: the one <code class="envar">SCALY_CC</code> names, else
+        <code class="envar">CC</code>, else <b class="command">clang</b>
+        (<code class="function">cli.link_<wbr>compiler</code>). The line it
+        builds is, in this order: the object; the archives and
+        objects given on the command line; the runtime archive
+        (<code class="function">cli.runtime_<wbr>archive_path</code>:
+        <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> under
+        <code class="envar">SCALY_HOME</code>, else
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>) or, under
+        the tool, the objects of the program's packages out of the
+        build cache, a package before what it uses and the
+        standard library last; the directories of
+        <code class="option"><span class="nb">-L</span></code> and the libraries of
+        <code class="option"><span class="nb">-l</span></code>; and then <code class="code"><span class="nb">-l</span>m</code>. The order
+        is for linkers that read from left to right and take from
+        an archive only what is undefined so far: the runtime
+        archive is one object, a program that needs anything of it
+        gets the routines that call the C library's mathematics
+        with it, and on Linux those are in a library of their own
+        that must come behind the archive.</p>
+<p class="para">Before it runs the driver the compiler asks whether
+        there is one
+        (<code class="function">cli.developer_<wbr>tools_<wbr>missing</code>), so
+        that a machine without a C compiler gets a sentence that
+        says what to install and not the shell's.</p>
+<p class="para">With <code class="option"><span class="nb">-g</span></code> the compiler runs
+        <b class="command">dsymutil</b> on the program after the
+        link. On macOS the linker leaves the debug information in
+        the object and only points to it, and the object is the
+        scratch file that is about to be removed.</p>
+</section>
+</section>
+<section id="dev-emitter-jit" class="section">
+<h2 class="title"><span class="label">10.5. </span>Running Without Writing: the JIT</h2>
+<p class="para"><span id="dev-emitter-jit-indexterm-1" class="indexterm"></span><span id="dev-emitter-jit-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--j</span>it</code> runs the whole program,
+      <code class="option"><span class="nb">--r</span>un</code> one function of it that takes nothing
+      and answers an integer; the tool's <b class="command">scal<span class="nb">y r</span>un</b>,
+      <b class="command">scal<span class="nb">y t</span>est</b> and the REPL are built on the
+      same routine, <code class="function">Emitter<wbr>.jit_run</code>. It emits
+      the module as for any other output, with no debug
+      information and no loops for the graphics card or other
+      machines, and then:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="dev-emitter-jit-indexterm-3" class="indexterm"></span><code class="function">emit_jit_<wbr>stubs</code> gives a body to every
+        function that is still only declared, whose name is a
+        Scaly symbol (it begins with <code class="code">_Z</code>), and that
+        neither the compiler's own process nor an object of
+        another package defines. The body says that the symbol is
+        defined nowhere in this run and ends the process with
+        status 25 (<code class="function">emit_jit_<wbr>missing</code>). C
+        functions keep their declarations
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Section 10.10.18</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">jit_clear_<wbr>thread_<wbr>locals</code>
+        takes the thread-local mark off every global the module
+        defines. The linker of a system registers a thread-local
+        with the loader; the JIT places the module itself and
+        registers nothing, and the first access to such a global
+        would end the process without a message. The declarations
+        of the runtime's globals keep the mark: they resolve to
+        the compiler's own, which are registered. The declaration
+        of a package's global, known by its Scaly symbol, loses it
+        as the definition in that package's object
+        did.</p>
+</li>
+<li class="listitem"><p class="para">The module is verified
+        (<code class="function">verify_<wbr>module</code>); a module LLVM calls
+        invalid ends the run with status 127.</p>
+</li>
+<li class="listitem"><p class="para">An LLJIT is created with a target machine
+        that does not optimise, the compiler's own process is
+        given to it as the place to find symbols in, the objects
+        of the packages the program uses are added, and then the
+        module.</p>
+</li>
+<li class="listitem"><p class="para">The entry is looked up and called, with the
+        program's arguments. For <b class="command">scal<span class="nb">y t</span>est</b>
+        every test function is looked up and called in turn in
+        this one session, its name written before it runs, and
+        the answer is the number that failed.</p>
+</li>
+</ol>
+</div>
+<p class="para">The packages a program uses are not planned into its
+      module. <code class="function">cli.compile_<wbr>jit_<wbr>dependencies</code>
+      compiles each to an object as for a build, and the JIT links
+      the program's declarations against them.</p>
+<p class="para">The standard library and the runtime are not in the
+      module either, nor in an object: a program under the JIT
+      uses the copies in the compiler's own process, one allocator
+      and one set of pages for both. That only works when the
+      process exports them, which is why the compiler and the tool
+      are built so that they do (<a class="xref" href="dev-building.htm">Chapter 2</a>;
+      the tool's own way to build such a program is the option
+      <code class="option"><span class="nb">--e</span>xport</code>,
+      <code class="function">keep_every_<wbr>definition</code> and
+      <code class="function">show_every_<wbr>definition</code>).</p>
+<p class="para">So a routine that exists nowhere ends a run in one of two
+      ways, by its name. One declared under a Scaly symbol has
+      its stub: the program runs until it calls the routine, the
+      stub names the symbol, and the status is 25. A C function
+      declared <code class="code">extern</code> under its plain name has none:
+      the JIT cannot place the module at all, nothing of the
+      program runs, and the status is 127:</p>
+<pre class="screen">
+$ cat missing.scaly
+function no_such_c_routine(n: i32) returns i32 extern
+
+print "before"
+let g no_such_c_routine(3 as i32)
+print "after `g`"
+$ scaly run missing.scaly 2&#62;&#38;1 | head -2; echo ${PIPESTATUS[0]}
+JIT session error: Symbols not found: [ _no_such_c_routine ]
+JIT: symbol lookup failed
+127
+$ scaly run tests/tool/missing.scaly; echo $?
+before
+Scaly: _Z5ghostv is defined nowhere in this run (a standard library newer than this tool?)
+25</pre>
+<p class="para">The first is on a Mac, where the name of a C function
+      has an underscore before it; a third line of LLVM's, which
+      lists what could not be placed, follows the two shown.
+      <code class="filename">tests/<wbr>tool/<wbr>missing<wbr>.scaly</code> declares its
+      routine under the symbol <code class="code">_Z5ghostv</code>, written
+      out.</p>
+<p class="para">The environment variable
+      <code class="envar">SCALYC_<wbr>JIT_DUMP</code> names a file the module is
+      written to as text just before it is verified.</p>
+<section id="dev-emitter-wasm-compiler" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>The Compiler Built for WebAssembly Has No JIT</h3>
+<p class="para"><span id="dev-emitter-wasm-compiler-indexterm-1" class="indexterm"></span><span id="dev-emitter-wasm-compiler-indexterm-2" class="indexterm"></span><span id="dev-emitter-wasm-compiler-indexterm-3" class="indexterm"></span>The compiler that runs in a page
+        (<a class="xref" href="dev-web.htm">Chapter 16</a>) is the same program built for
+        WebAssembly, where there is no JIT, no process to start and
+        no dynamic loading.
+        <code class="function">scalyc_<wbr>has_jit</code> answers 0 there, and
+        <code class="function">cli.run</code> takes
+        <code class="function">Emitter<wbr>.wasm_run</code> in place of
+        <code class="function">jit_run</code>: the program is emitted as
+        the object of a side module, position-independent
+        (<code class="property">wasm_shared</code>), linked in the process
+        by lld (<code class="function">scalyc_<wbr>wasm_link</code>), and handed to
+        the host, which loads it into the compiler's own memory
+        and resolves what it imports against what the compiler
+        exports. A program that uses another package than the
+        standard library is refused there.
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>stubs_<wbr>wasm.c</code>
+        defines what the compiler calls and such a build has not:
+        the initialisers of the other two backends,
+        <code class="function">dlopen</code> and
+        <code class="function">dlsym</code>, and
+        <code class="code">system</code>.</p>
+</section>
+</section>
+<section id="dev-emitter-targets" class="section">
+<h2 class="title"><span class="label">10.6. </span>Targets</h2>
+<p class="para"><span id="dev-emitter-targets-indexterm-1" class="indexterm"></span><span id="dev-emitter-targets-indexterm-2" class="indexterm"></span><span id="dev-emitter-targets-indexterm-3" class="indexterm"></span>Three backends of LLVM are initialised: AArch64, X86 and
+      WebAssembly. The target of a compilation is a triple: the
+      one <code class="option"><span class="nb">--t</span>arget</code> gives, else the host's.
+      <code class="function">apply_<wbr>target_<wbr>layout</code> resolves it once,
+      before anything is emitted, and keeps what the rest of the
+      emitter asks: <code class="property">target_<wbr>is_coff</code>,
+      <code class="property">target_<wbr>is_wasm</code>,
+      <code class="property">target_<wbr>is_<wbr>arm64</code>,
+      <code class="property">pointer_<wbr>bytes</code>, and which SIMD forms
+      and which rounding the processor has. A triple no backend
+      answers ends the compilation
+      (<code class="function">refuse_<wbr>target</code>):</p>
+<pre class="screen">
+$ scalyc -c --target no-such-triple -o none.o hello.scaly; echo $?
+scalyc: no target for the triple 'no-such-triple' (the backends are AArch64, X86 and WebAssembly)
+2</pre>
+<p class="para"><span id="dev-emitter-targets-indexterm-4" class="indexterm"></span>The host's triple is LLVM's default with one change
+      (<code class="function">host_triple</code>): on macOS it names the
+      version of macOS and not the kernel's, from
+      <code class="envar">MACOSX_<wbr>DEPLOYMENT_<wbr>TARGET</code> where that is set,
+      else the system's major version. LLVM derives a macOS
+      version from the kernel's, which is only right for a kernel
+      it knows; an object that claims a newer macOS than the link
+      is for makes the linker warn at every program.</p>
+<p class="para">The emitted text carries the data layout of the target
+      and no triple. The object gets its triple when it is written
+      (<code class="function">write_<wbr>object_<wbr>to_file</code>). This is what
+      lets one text, the seed, be compiled for every 64-bit target
+      (<a class="xref" href="dev-seed.htm">Chapter 3</a>): no integer of Scaly changes
+      its width between them, and a pointer has eight bytes on all
+      of them.</p>
+<p class="para">A cross-emitted object is an object for the other system
+      and nothing more. To link it, the target's C library and the
+      runtime archive built for that target must be there; the
+      tool's <b class="command">scal<span class="nb">y b</span>uild</b> hands
+      <code class="option"><span class="nb">--t</span>arget</code> on to the link as well
+      (<a class="xref" href="dev-cli.htm">Chapter 11</a>).</p>
+<section id="dev-emitter-coff" class="section">
+<h3 class="title"><span class="label">10.6.1. </span>Windows: What COFF Changes</h3>
+<p class="para"><span id="dev-emitter-coff-indexterm-1" class="indexterm"></span><span id="dev-emitter-coff-indexterm-2" class="indexterm"></span>A triple with <code class="code">windows</code> in it emits COFF
+        (<code class="function">triple_<wbr>is_coff</code>). Among the targets
+        the compiler emits for, COFF and Windows are the same
+        set, so one question serves the emission and the link. What is different
+        there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-emitter-coff-indexterm-3" class="indexterm"></span>Every <code class="code">linkonce_odr</code> definition is put into a
+          comdat of its own name
+          (<code class="function">set_linkonce_odr</code>,
+          <a class="xref" href="dev-emitter.htm#dev-emitter-must-comdat">Section 10.10.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">The catch point is the runtime's own
+          <code class="function">scaly_<wbr>setjmp</code>, not the C library's
+          <code class="code">setjmp</code>
+          (<code class="function">get_setjmp_<wbr>fn_coff</code>). The reason
+          the routine's comment gives: the C library's jump back
+          unwinds through the system's exception handling there,
+          which needs unwind data for every frame it crosses, and
+          code the JIT generated has none.</p>
+</li>
+<li class="listitem"><p class="para">The module of a program has a constructor
+          that sets the three standard streams to binary before
+          <code class="code">main</code>
+          (<code class="function">emit_stdio_<wbr>binary_ctor</code>), so that a
+          line end a program writes is one byte there as
+          everywhere. It is in the program's own object and not in
+          the runtime archive, because a program that needs
+          nothing of the archive must still link.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">-g</span></code> writes CodeView, not
+          DWARF, the source file with its full path, and generic
+          types in the spelling of C++ templates
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-debug">Section 10.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">The link is another line
+          (<code class="function">cli.msvc_<wbr>link_head</code>): the linker of
+          the Visual Studio Build Tools, found by the compiler
+          itself and called directly, unless a C compiler is
+          named. The runtime archive is
+          <code class="filename made">libscaly.lib</code>; there is
+          no <code class="code"><span class="nb">-l</span>m</code> but the sockets library, which the
+          runtime's one object needs; the stack is reserved at
+          8 MB as the other systems give it; a resource makes
+          UTF-8 the program's code page
+          (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>utf8<wbr>.manifest</code>);
+          and the scratch file lies where the system's
+          <code class="envar">TMP</code> says
+          (<code class="function">cli.windows_<wbr>scratch_dir</code>), since
+          there is no <code class="filename made"><span class="nb">/t</span>mp</code>.</p>
+</li>
+<li class="listitem"><p class="para">Under the JIT, every symbol the module
+          only declares is reached through an import slot
+          (<code class="function">jit_import_<wbr>externals</code>), the JIT's
+          memory is one arena
+          (<code class="function">scaly_<wbr>jit_<wbr>use_<wbr>arena</code>), and the C
+          library is looked for in
+          <code class="filename made">ucrtbase.dll</code> first. The
+          comment of <code class="function">jit_import_<wbr>externals</code>
+          says why: the runtime lies far from the generated code
+          in the address space, and a direct reference over that
+          distance was cut short.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-emitter-coff-indexterm-4" class="indexterm"></span>Cross-emitted on a Mac:</p>
+<pre class="screen">
+$ scalyc -c --target x86_64-pc-windows-msvc -o hello-win.o hello.scaly
+$ od -A n -t x1 -N 2 hello-win.o | tr -d ' \n'
+6486
+$ scalyc -S --target x86_64-pc-windows-msvc -o hello-win.ll hello.scaly
+$ grep -c 'comdat' hello.ll hello-win.ll
+hello.ll:0
+hello-win.ll:36
+$ grep -m 2 'Z5twicei' hello-win.ll
+$_Z5twicei = comdat any
+define linkonce_odr i64 @_Z5twicei(i64 %0) comdat {</pre>
+<p class="para">The first two bytes of a COFF object say its machine,
+        here x86_64; this is how
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code> reads it. How
+        the runtime itself is ported, and how the compiler is
+        built on Windows, are in <a class="xref" href="dev-runtime.htm">Chapter 12</a>
+        and <a class="xref" href="dev-building.htm">Chapter 2</a>.</p>
+</section>
+<section id="dev-emitter-wasm" class="section">
+<h3 class="title"><span class="label">10.6.2. </span>WebAssembly: 32 Bits and Exact Signatures</h3>
+<p class="para"><span id="dev-emitter-wasm-indexterm-1" class="indexterm"></span>A triple that begins with <code class="code">wasm</code> is WebAssembly
+        (<code class="function">triple_<wbr>is_wasm</code>);
+        <code class="code">wasm32-<wbr>wasip1</code> is the one the suites build.
+        Two facts change the emission. A pointer has four bytes,
+        while <code class="code">int</code> and <code class="code">size_t</code> stay 64
+        bits. And WebAssembly checks every call against the exact
+        type of what is called: where the two differ the linker
+        puts a trap, and nothing is "close enough" as it is in a
+        register.</p>
+<pre class="screen">
+$ scalyc -S --target wasm32-wasip1 -o hello-wasm.ll hello.scaly
+$ grep -E '^target|^declare ptr @mem|^define.*main' hello-wasm.ll
+target datalayout = "e-m:e-p:32:32-p10:8:8-p20:8:8-i64:64-i128:128-n32:64-S128-ni:1:10:20"
+declare ptr @memcpy(ptr, ptr, i32)
+declare ptr @memset(ptr, i32, i32)
+define internal i32 @scaly.main(i32 %0, ptr %1) {
+define i32 @__main_argc_argv(i32 %0, ptr %1) {
+$ grep -E '^declare ptr @mem|^define.*main' hello.ll
+declare ptr @memcpy(...)
+declare ptr @memset(...)
+define i32 @main(i32 %0, ptr %1) {</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="code">memcpy</code> and
+          <code class="code">memset</code> are declared exactly as the C
+          library defines them, the length as wide as a
+          pointer.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-emitter-wasm-indexterm-2" class="indexterm"></span><code class="function">type_wasm_<wbr>declarations</code> goes over the
+          finished module and gives every declaration that takes
+          anything the type of its first call.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-emitter-wasm-indexterm-3" class="indexterm"></span><code class="function">name_wasm_<wbr>entry</code> renames the
+          program's <code class="code">main</code> to
+          <code class="code">scaly.main</code>, internal, and writes the entry
+          the start code of WASI calls:
+          <code class="function">__main_void</code> for a
+          <code class="code">main</code> without parameters,
+          <code class="function">__main_argc_argv</code> otherwise. It
+          converts between the 32 bits of C's <code class="code">int</code>
+          and the 64 of Scaly's. It runs last, because everything
+          before it looks the entry up as
+          <code class="code">main</code>.</p>
+</li>
+<li class="listitem"><p class="para">An exported routine carries the attribute
+          <code class="code">wasm<span class="nb">-e</span>xport<span class="nb">-n</span>ame</code>
+          (<code class="function">mark_wasm_<wbr>export</code>), which makes
+          the linker export it and keep it though nothing calls
+          it.</p>
+</li>
+<li class="listitem"><p class="para">The target machine is made by
+          <code class="function">Parts<wbr>.wasm_<wbr>target_<wbr>machine</code>: static
+          code, since position-independent code is, on this
+          target, code for a module that is loaded into
+          another's memory; and exception handling switched on,
+          for the catch points
+          (<a class="xref" href="dev-emitter.htm#dev-emitter-llvm-cpp">Section 10.2.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">The link adds the C library's
+          <code class="code">setjmp</code> and its emulated memory mapping,
+          and puts an 8 MB stack before the data, so that a stack
+          that overflows traps and does not overwrite data. For a
+          library (<code class="property">c_library</code>) it asks for a
+          module without a start, whose host calls its exports;
+          such a module gets a constructor that turns the
+          buffering of its standard output off
+          (<code class="function">emit_stdio_<wbr>unbuffered_ctor</code>),
+          since a library never ends and would never write the
+          buffer.</p>
+</li>
+</ul>
+</div>
+<p class="para">The host of such a module, the profile with threads,
+        and the suite <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> are
+        the subject of <a class="xref" href="dev-web.htm">Chapter 16</a>.</p>
+</section>
+</section>
+<section id="dev-emitter-abi" class="section">
+<h2 class="title"><span class="label">10.7. </span>The C Functions a Program Declares</h2>
+<p class="para"><span id="dev-emitter-abi-indexterm-1" class="indexterm"></span><span id="dev-emitter-abi-indexterm-2" class="indexterm"></span>A function declared <code class="code">extern</code> without a body is
+      called as LLVM calls a C function of the type the
+      declaration spells: its parameters lowered as those of any
+      routine, a number as it is and a record as a pointer, the
+      result returned as a value, the name unchanged. The emitter believes the
+      declaration. It reads no header, and a declaration that
+      differs from the C function is no error anywhere: the
+      program computes with wrong values.</p>
+<section id="dev-emitter-abi-widths" class="section">
+<h3 class="title"><span class="label">10.7.1. </span>Which Widths Go Wrong, and How</h3>
+<p class="para"><span id="dev-emitter-abi-widths-indexterm-1" class="indexterm"></span>Three cases, in the order of their danger:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A <em class="emphasis">result</em> declared
+          wider than C returns it. A C function returning
+          <code class="code">int</code> leaves the upper half of the register
+          unspecified; read as Scaly's <code class="code">int</code>, 64 bits,
+          a negative result may arrive as a large positive one,
+          and a test for an error
+          (<code class="code">if rc &#60; 0</code>) fails to see it. Such a
+          result is declared <code class="code">i32</code>.</p>
+</li>
+<li class="listitem"><p class="para">A <em class="emphasis">cell</em>, a parameter
+          that points to a number the C function writes
+          (<code class="code">size_t *len</code>): the callee writes C's width
+          through it, half of the Scaly cell or past its
+          end.</p>
+</li>
+<li class="listitem"><p class="para">A <em class="emphasis">parameter</em> declared
+          wider than C takes it. On the 64-bit targets the caller
+          writes the whole register and the callee reads the half
+          it is entitled to, so this is benign; on WebAssembly it
+          is not, since the call's type differs from the
+          callee's.</p>
+</li>
+</ul>
+</div>
+<p class="para">Two rules follow from one seed serving every target: a
+        declaration cannot depend on the target, so it must be
+        right on all of them. C's <code class="code">long</code> is 64 bits on
+        macOS and Linux and 32 on Windows; the C files of this
+        tree therefore do not use it in a signature a Scaly
+        declaration stands for, but <code class="code">long long</code>. And
+        C's <code class="code">size_t</code> is 32 bits on WebAssembly; a
+        Scaly declaration says <code class="code">c_size</code> for it, the one
+        integer type whose width follows the target's
+        pointer.</p>
+</section>
+<section id="dev-emitter-abi-suite" class="section">
+<h3 class="title"><span class="label">10.7.2. </span>The Suite That Reads the Headers</h3>
+<p class="para"><span id="dev-emitter-abi-suite-indexterm-1" class="indexterm"></span><span id="dev-emitter-abi-suite-indexterm-2" class="indexterm"></span><span id="dev-emitter-abi-suite-indexterm-3" class="indexterm"></span><span id="dev-emitter-abi-suite-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>abi/<wbr>run.sh</code> is what stands in for
+        the check the compiler does not make. It compiles nothing
+        and takes no compiler; it reads the Scaly sources under
+        <code class="filename">packages/</code> and the C headers of the
+        machine, with three tools:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>abi-<wbr>audit.py</code></dt>
+<dd class="listitem"><p class="para">Compares every <code class="code">extern</code>
+            declaration with the prototype in the headers it is
+            given (<code class="option"><span class="nb">--h</span>eaders</code>), or with the
+            definition in a C file of the tree
+            (<code class="option"><span class="nb">--s</span>ources</code>), by the width of each
+            parameter and of the result. A prototype it cannot
+            find or read is counted and named, never taken as
+            right. Its status is 1 when a result or a cell
+            differs; a parameter that differs is counted and
+            leaves the status at 0. With
+            <code class="option"><span class="nb">--t</span>arge<span class="nb">t w</span>asm32</code> it takes C's widths
+            as they are there and counts a parameter like a
+            result, in the status too.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>abi-<wbr>consistency.py</code></dt>
+<dd class="listitem"><p class="para">Finds a C function that two files of
+            the tree declare differently, compared by the shape
+            LLVM sees, so that a handle and a
+            <code class="code">pointer[void]</code> are equal.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>llp64-<wbr>audit.py</code></dt>
+<dd class="listitem"><p class="para">Finds a bare <code class="code">long</code> in the
+            signature of a function a C file under
+            <code class="filename">packages/</code> exports.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The suite numbers its checks: results (1) and
+        parameters (2) against the headers of the host's C library
+        and of LLVM's C interface; consistency (3); the
+        <code class="code">long</code> of Windows (4); and the widths of
+        WebAssembly (5), against the headers of a wasi-sdk
+        (<code class="envar">WASI_SDK</code>, else a
+        <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi<span class="nb">-s</span>dk<span class="nb">-*</span></code>), over
+        the packages that go to the browser and over the compiler
+        itself. A result that differs fails. The number of
+        parameters that differ is held against a number written
+        in the script for each system
+        (<code class="code">EXPECTED_<wbr>PARAM_<wbr>FINDINGS</code>), in both
+        directions: one more is a new mismatch, one fewer means
+        the number is to be lowered. Checks 1 and 2 are skipped by
+        name where no headers are found and on Windows, check 5
+        without a wasi-sdk; 3 and 4 need nothing and always
+        run.</p>
+<p class="para"><span id="dev-emitter-abi-suite-indexterm-5" class="indexterm"></span>The other half, that an object for another target is one,
+        is <code class="filename">tests/<wbr>target/<wbr>run.sh</code>, which takes
+        the compiler as its argument. It cross-emits a program
+        for four 64-bit triples of Linux and macOS, two of
+        Windows and <code class="code">wasm32-<wbr>wasip1</code>, and reads the
+        format and the machine off each object; holds that an
+        unknown triple is refused with status 2; that
+        <code class="option"><span class="nb">-m</span>cpu</code> reaches the generated code (with
+        <b class="command">llvm<span class="nb">-o</span>bjdump</b>, skipped by name without
+        one); that <code class="option"><span class="nb">-g</span></code> for Windows writes
+        CodeView; and that the build stamp of a program is the same number for
+        eight combinations of target and processor. It links and runs nothing.
+        <code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code> is the one
+        script that does, for x86_64 macOS on an arm64 Mac; it
+        skips where that cannot be done. Both suites are steps of
+        the bar (<a class="xref" href="dev-testing.htm">Chapter 4</a>);
+        <code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code> is not.</p>
+</section>
+</section>
+<section id="dev-emitter-debug" class="section">
+<h2 class="title"><span class="label">10.8. </span>Debug Information</h2>
+<p class="para"><span id="dev-emitter-debug-indexterm-1" class="indexterm"></span><span id="dev-emitter-debug-indexterm-2" class="indexterm"></span><span id="dev-emitter-debug-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-g</span></code> sets
+      <code class="property">emit_debug_info</code>, and
+      <code class="function">cli.run</code> hands the emitter the source's
+      path and text (<code class="function">set_debug_<wbr>source</code>),
+      because the plan knows a place as an offset in bytes and a
+      debugger wants a line and a column
+      (<code class="function">compute_<wbr>debug_pos</code>).
+      <code class="function">init_debug_info</code> makes the compile unit
+      and decides the format by the target: DWARF, version 4,
+      everywhere but on COFF, where it is CodeView, which the
+      linker there writes into a <code class="filename made">.pdb</code>
+      file beside the program.</p>
+<pre class="screen">
+$ scalyc -g -S -o hello-g.ll hello.scaly
+$ grep -E '^!(0|1|2|3) ' hello-g.ll
+!0 = !{i32 2, !"Dwarf Version", i32 4}
+!1 = !{i32 2, !"Debug Info Version", i32 3}
+!2 = distinct !DICompileUnit(language: DW_LANG_C, file: !3, producer: "scalyc", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)
+!3 = !DIFile(filename: "hello.scaly", directory: ".")
+$ grep -c -E '#dbg_declare|!dbg' hello.ll hello-g.ll
+hello.ll:0
+hello-g.ll:342
+$ scalyc -g -S --target x86_64-pc-windows-msvc -o hello-gwin.ll hello.scaly
+$ grep -E '^!(0|1) ' hello-gwin.ll
+!0 = !{i32 2, !"CodeView", i32 1}
+!1 = !{i32 2, !"Debug Info Version", i32 3}</pre>
+<p class="para">What is written:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A subprogram for every function with a body
+        (<code class="function">set_function_<wbr>debug_<wbr>scope</code>), with its
+        result type and parameter types, and one for the
+        <code class="code">main</code> made of the top-level statements
+        (<code class="function">set_synthetic_<wbr>debug_<wbr>scope</code>). The
+        stubs and forwarders the emitter invents have none, and
+        the location is cleared before they are written
+        (<code class="function">clear_<wbr>debug_<wbr>location</code>).</p>
+</li>
+<li class="listitem"><p class="para">A location for every statement
+        (<code class="function">set_statement_<wbr>debug_<wbr>location</code>).</p>
+</li>
+<li class="listitem"><p class="para">A variable for every parameter, every
+        <code class="code">let</code> and <code class="code">var</code>, and the variable of
+        a <code class="code">for</code>
+        (<code class="function">debug_<wbr>declare_<wbr>value</code>,
+        <code class="function">debug_<wbr>declare_let</code>,
+        <code class="function">debug_<wbr>declare_<wbr>loop_<wbr>variable</code>).</p>
+</li>
+<li class="listitem"><p class="para">Types: the numbers
+        (<code class="function">di_basic_type</code>), records with their
+        fields at the planner's offsets
+        (<code class="function">di_struct_type</code>), and unions as a
+        tag and a payload, the tag an enumeration over all
+        variants, also those without a payload, so that a debugger
+        prints the variant's name by itself
+        (<code class="function">di_union_type</code>). A record that
+        refers to itself is built as a forward declaration first
+        and replaced.</p>
+</li>
+</ul>
+</div>
+<p class="para">The three rules that are easy to break without any
+      message are under "What Must Hold":
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Section 10.10.19</a>,
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.20</a> and
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Section 10.10.21</a>.</p>
+<section id="dev-emitter-debug-views" class="section">
+<h3 class="title"><span class="label">10.8.1. </span>The Views of the Standard Library's Types</h3>
+<p class="para"><span id="dev-emitter-debug-views-indexterm-1" class="indexterm"></span><span id="dev-emitter-debug-views-indexterm-2" class="indexterm"></span>The debug information describes the containers as they
+        are, and as they are they are unreadable: a
+        <code class="classname">String</code> is one pointer to a buffer
+        that begins with its length, a
+        <code class="classname">Vector</code> a length and a pointer. Two
+        files make them legible, one for each format.</p>
+<p class="para"><code class="filename">tools/<wbr>lldb/<wbr>scaly.py</code> is a module
+        of formatters for <b class="command">lldb</b>, loaded with
+        <code class="code">command script import</code>. It shows a
+        <code class="classname">String</code> as its text and gives a
+        <code class="classname">Vector</code>, an
+        <code class="classname">Array</code> and a
+        <code class="classname">List</code> their elements as children.
+        It reads every field by its name, never by an offset, so
+        that a changed layout shows as a missing field and not as
+        wrong values. It has nothing for unions, which need
+        nothing.</p>
+<p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>scaly<wbr>.natvis</code>
+        is the same for the debuggers of Windows, with a view of
+        <code class="classname">StringBuilder</code> and
+        <code class="classname">Slice</code> besides. It is installed
+        with the standard library, and the link of a program
+        built with <code class="option"><span class="nb">-g</span></code> for Windows puts it into
+        the <code class="filename made">.pdb</code>
+        (<code class="function">cli.natvis_file</code>), so that a
+        debugger shows the views without a setting.</p>
+<p class="para">Both match types by their names, which is one reason
+        the names are a rule
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.20</a>). How the
+        editors start a debugger with them is in
+        <a class="xref" href="dev-editors.htm">Chapter 15</a>.</p>
+</section>
+<section id="dev-emitter-debug-suite" class="section">
+<h3 class="title"><span class="label">10.8.2. </span>The Suite</h3>
+<p class="para"><span id="dev-emitter-debug-suite-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code> takes the
+        compiler, builds
+        <code class="filename">tests/<wbr>debuginfo/<wbr>probe<wbr>.scaly</code> with
+        <code class="option"><span class="nb">-g</span></code>, and first holds that the program
+        still prints what it should. Then it reads the debug
+        information with a tool that is no debugger,
+        <b class="command">llvm<span class="nb">-d</span>warfdump</b>, on the
+        <code class="filename made">.dSYM</code> directory on macOS
+        and on the program elsewhere: the parameters of a
+        function, each with its type; a <code class="code">let</code> inside a
+        function and those at the top level; the variables of two
+        loops; the type <code class="classname">String</code> and the
+        dereference in the location of a variable that holds one;
+        the result type of a function; the enumeration of a
+        union's tag; and two instances of
+        <code class="classname">Vector</code> under two names. On Windows
+        the same claims are asked of the
+        <code class="filename made">.pdb</code> with
+        <b class="command">llvm<span class="nb">-p</span>dbutil</b>, in CodeView's words
+        (<code class="filename">tests/<wbr>debuginfo/<wbr>codeview.sh</code>). It
+        holds that a compilation without <code class="option"><span class="nb">-g</span></code>
+        carries no debug metadata. Where an
+        <b class="command">lldb</b> starts, it reads values at two
+        breakpoints and loads the formatters; where an
+        <b class="command">lldb<span class="nb">-d</span>ap</b> starts,
+        <code class="filename">tests/<wbr>debuginfo/<wbr>dap_<wbr>smoke.py</code> drives
+        it over its protocol as the VS Code extension does.
+        Without the dumping tool the suite skips by name. A
+        debugger that is found and does not start is said, with
+        the checks that are skipped for it; where none is found,
+        its checks are left out without a word.</p>
+</section>
+</section>
+<section id="dev-emitter-cpp" class="section">
+<h2 class="title"><span class="label">10.9. </span>The Second Emitter: the Plan as C++</h2>
+<p class="para"><span id="dev-emitter-cpp-indexterm-1" class="indexterm"></span><span id="dev-emitter-cpp-indexterm-2" class="indexterm"></span><span id="dev-emitter-cpp-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--e</span>mit<span class="nb">-c</span>pp</code> with <code class="option"><span class="nb">-o</span></code> writes
+      the plan as one file of C++ and no IR at all:
+      <code class="function">cli.run</code> calls
+      <code class="function">CppEmitter.emit</code> in place of the
+      emitter and LLVM is not asked. What this is for, a compiler
+      that any C++ compiler builds and that emits the seed again,
+      is the subject of <a class="xref" href="dev-seed.htm">Chapter 3</a>; here is how
+      the C++ is made.</p>
+<p class="para">It reads the same plan, after every decision of the
+      compiler. So the C++ does not leave to its compiler what the
+      Scaly compiler decided; it writes the decision out:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">One function for each planned
+        routine</em>, under a readable name read off its
+        symbol, with the Scaly symbol as its link name
+        (<code class="code">asm("...")</code>, an extension GCC and clang
+        share). Overloads need no overloading of C++, and two
+        files of one program agree on every name. The routines of
+        the instances of one generic are folded into a C++
+        template where they agree
+        (<code class="function">fold_templates</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Records as structs</em>,
+        each instance of a generic laid out by itself as an
+        explicit specialisation; a union as its tag and its data;
+        a tuple as a struct of its components. A record is held
+        and returned by value and passed as a reference, as the
+        LLVM emitter passes a pointer.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Integers exactly</em>: an
+        operation is as wide as its wider operand, each operand
+        widened by its own signedness, and a division, a
+        remainder, a shift to the right and a comparison take the
+        left operand's
+        (<code class="function">binary_<wbr>operation</code>). Arithmetic
+        wraps, as the LLVM emitter's does, so the C++ is built
+        with <code class="code"><span class="nb">-f</span>wrapv</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The order of
+        evaluation</em>: the operands of one expression from
+        left to right, as the LLVM emitter emits them. C++ leaves
+        that order to its compiler, so wherever it can be seen the
+        earlier operands are computed ahead of the expression,
+        each into a temporary (<code class="function">effect</code>,
+        <code class="function">ahead</code>,
+        <code class="function">kept</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The runtime by its
+        symbols</em>: the routines a frame and an
+        allocation need are declared under their Scaly symbols
+        (<code class="function">runtime</code>); a routine that throws
+        returns the same wrapper of a status and bytes; a program
+        gets its build stamp, a hash of the C++ text.</p>
+</li>
+</ul>
+</div>
+<p class="para">The file includes no header of the C or C++ library; the
+      few types it needs are the C++ compiler's own, and its first
+      lines name the flags it is to be built with. The file of the
+      standard library is written with the library's records in a
+      header beside it
+      (<code class="property">types_<wbr>header</code>,
+      <code class="filename">trust/<wbr>scaly_<wbr>types.h</code>), which the C++ of
+      a program includes.</p>
+<p class="para">What the C++ emitter does not translate it does not
+      guess. It writes a <code class="code">#error</code> line or the name
+      <code class="code">SCALY_<wbr>UNTRANSLATED</code>, which nothing declares,
+      with the construct in a comment
+      (<code class="function">untranslated</code>), counts it, and says at
+      the end how many constructs are not translated: the C++
+      compiler refuses the file, and no wrong program runs.</p>
+<p class="para"><span id="dev-emitter-cpp-indexterm-4" class="indexterm"></span>Two things hold it.
+      <code class="filename">tests/<wbr>cpp/<wbr>run.sh</code> builds every program
+      of <code class="filename">tests<span class="nb">/c</span>pp/</code>, of
+      <code class="filename">tests<span class="nb">/a</span>ot/</code> and of
+      <code class="filename">tests/<wbr>regress/</code> that runs on its own
+      both ways and holds that the two print the same and end
+      with the same status. And
+      <code class="filename">trust/<wbr>check.sh</code>, a step of the bar,
+      builds the compiler from the C++ under
+      <code class="filename">trust/</code> and holds that it emits the
+      seed byte for byte (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+</section>
+<section id="dev-emitter-must" class="section">
+<h2 class="title"><span class="label">10.10. </span>What Must Hold</h2>
+<p class="para">What follows are the rules of this stage that are easy
+      to break and hard to see broken. A wrong program from the
+      emitter compiles without a message; most of these rules were
+      learnt from one.</p>
+<section id="dev-emitter-must-datalayout" class="section">
+<h3 class="title"><span class="label">10.10.1. </span>Every Module Carries the Data Layout of Its Target</h3>
+<p class="para"><span id="dev-emitter-must-datalayout-indexterm-1" class="indexterm"></span><code class="function">apply_<wbr>target_<wbr>layout</code> writes the
+        target's data layout into the module before anything is
+        emitted, and a target that cannot be resolved ends the
+        compilation. The module must never be left without
+        one.</p>
+<p class="para">The emitter writes the size of an allocation as an
+        expression over the type, which whoever reads the module
+        folds into a number. A reader folds with the layout the
+        module says, and with LLVM's default where it says none.
+        The default differs from the targets here in the
+        alignment of a 64-bit integer and, for WebAssembly, in the
+        width of a pointer. So a module without a layout line is
+        optimised with one set of sizes and its code is generated
+        with another: allocations come out too small and the
+        memory behind them is overwritten.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>target/<wbr>run.sh</code>: the
+        module emitted for <code class="code">wasm32-<wbr>wasip1</code> says 32-bit
+        pointers in its layout line, and an unknown triple is
+        refused by name with status 2.</p>
+</section>
+<section id="dev-emitter-must-triple" class="section">
+<h3 class="title"><span class="label">10.10.2. </span>The Triple Is Resolved in One Place, and the Object Format Is Asked, Not the Host</h3>
+<p class="para">Whether something is done "for Windows" or "for
+        WebAssembly" is asked of what
+        <code class="function">apply_<wbr>target_<wbr>layout</code> resolved:
+        <code class="property">target_<wbr>is_coff</code>,
+        <code class="property">target_<wbr>is_wasm</code>, and from outside the
+        emitter <code class="function">target_<wbr>is_<wbr>coff_<wbr>format</code> and
+        <code class="function">target_<wbr>is_<wbr>wasm_<wbr>format</code>, which
+        <code class="function">cli.run</code> asks for its link. Nothing
+        asks which system the compiler runs on, and no second
+        place works the triple out again.</p>
+<p class="para"><code class="option"><span class="nb">--t</span>arget</code> makes the two differ: a
+        compiler on a Mac emits for Windows, and one on Windows
+        emits the seed for a Mac. A decision taken from the host
+        is right on the machine it was written on and wrong, with
+        no message, on the next.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>target/<wbr>run.sh</code>,
+        which emits every target from whatever host it runs
+        on.</p>
+</section>
+<section id="dev-emitter-must-comdat" class="section">
+<h3 class="title"><span class="label">10.10.3. </span>A linkonce_odr Definition Has a Comdat on COFF and Nowhere Else</h3>
+<p class="para">Every place that gives a function the linkage
+        <code class="code">linkonce_odr</code> does it through
+        <code class="function">set_linkonce_odr</code>, which adds a comdat
+        of the function's name exactly when the target is COFF. A
+        new place that sets the linkage itself breaks one of the
+        two sides.</p>
+<p class="para">ELF and Mach-O lower the linkage to a weak symbol by
+        themselves. COFF has no weak definition of that kind: as
+        the routine's comment records it, without a comdat the
+        linker of Windows gave up on two objects that carried the
+        same body. And a comdat cannot be written for
+        Mach-O at all: LLVM refuses it there. The comdat's name is
+        read back from the function, not taken from the plan's
+        symbol, because LLVM renames a function whose name is
+        taken, and on COFF the comdat must be named as the symbol
+        is.</p>
+<p class="para">The seed is the reason this cannot be left to the
+        host. Its text serves every target, so it must carry no
+        comdat; <code class="filename">tools/<wbr>seed.sh</code> therefore
+        names the target it emits for and never takes the
+        host's. The build stamp leaves the comdats out for the
+        same reason (<a class="xref" href="dev-emitter.htm#dev-emitter-must-stamp">Section 10.10.4</a>).</p>
+<p class="para">Held on one side by
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code>, which writes
+        objects for Mach-O and for COFF from any host. No suite
+        asks for the comdats by name; that the objects of a
+        Windows program link is held only where one is
+        linked.</p>
+</section>
+<section id="dev-emitter-must-stamp" class="section">
+<h3 class="title"><span class="label">10.10.4. </span>The Stamp of a Program Is the Same on Every 64-Bit Target</h3>
+<p class="para">The build stamp of one source is one number, whichever
+        of the 64-bit targets it is built for and wherever the
+        checkout lies. Whatever the emitter writes differently for
+        a target or a processor is therefore either left out of
+        the hash or written after it.</p>
+<p class="para">Programs of one build on different machines find each
+        other by the stamp; a stamp that depended on the target
+        would forbid a cluster of two kinds of machines. Four
+        things keep it the same.
+        <code class="function">stamp_<wbr>line_<wbr>skipped</code> leaves the lines
+        out that name the module, the source file and the data
+        layout. <code class="function">comdat_<wbr>bytes</code> leaves out what
+        COFF adds. <code class="function">pin_alignments</code> gives every
+        global and stack slot the alignment one reference layout
+        prefers, since the targets prefer different ones for the
+        same type. And the bodies that differ by processor
+        (<code class="function">define_<wbr>float_<wbr>helpers</code>) and the
+        attributes of <code class="option"><span class="nb">-m</span>cpu</code> are written after the
+        stamp is taken. A new piece of emission that depends on
+        the target belongs to one of the four.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>target/<wbr>run.sh</code>: two
+        programs, one of which calls <code class="code">mul_add</code>, are
+        emitted for eight combinations of target and processor,
+        and the stamp must be one number and the traits the
+        expected ones.</p>
+</section>
+<section id="dev-emitter-must-text" class="section">
+<h3 class="title"><span class="label">10.10.5. </span>The Text of a Module Is Written by the Compiler's Own File Routine</h3>
+<p class="para"><code class="function">write_<wbr>module_<wbr>to_file</code> prints the
+        module to a string and writes the string with the
+        standard library's
+        <code class="function">File.write_<wbr>from_<wbr>string</code>. It does not
+        use LLVM's own routine that prints into a file.</p>
+<p class="para">As the routine's comment records it, LLVM opens that
+        file in the text mode of the host, and
+        on Windows every line end leaves as two bytes. The seed is
+        compared byte for byte, and its bytes may not depend on
+        the machine that wrote them. The standard library's
+        routine opens the file in binary on every system.</p>
+<p class="para">Held by the comparison of the seed
+        (<a class="xref" href="dev-seed.htm">Chapter 3</a>): a seed emitted on Windows is
+        the committed one only with this.</p>
+</section>
+<section id="dev-emitter-must-memory" class="section">
+<h3 class="title"><span class="label">10.10.6. </span>A Module Is Right in Memory, Not Only as Text</h3>
+<p class="para">A constant has the type of the place it initialises,
+        and the function type of a call is built from the values
+        that are passed, not from the planned types of the
+        arguments.</p>
+<p class="para">A module that goes through text shows none of this,
+        because LLVM's text forgives. It prints the
+        initialiser of a global without its type and each argument
+        of a call with its own, so a module with an
+        <code class="code">i64</code> constant in an <code class="code">i32</code> global,
+        or with a call typed <code class="code">(ptr, %Rec)</code> and passed a
+        pointer for the record, prints well and reads back right.
+        The same module in memory is invalid: the object written
+        in the process has eight bytes for the global of four, and
+        the JIT's verifier ends the run.
+        <code class="function">global_<wbr>initializer_<wbr>of_type</code> converts
+        a number to the global's own type. A call through a function
+        pointer and a call of a closure, in
+        <code class="function">emit_call</code>, take the type of each
+        parameter from the value that is passed, a record as a
+        pointer, and a closure's thunk takes its parameters by
+        the rule of <code class="function">emit_function_decl</code>
+        (<code class="function">lowered_<wbr>param_type</code>). And
+        <code class="function">write_<wbr>bitcode_<wbr>to_file</code>, which writes
+        what is in memory, verifies the module first and prints
+        what the verifier found.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, which
+        runs <code class="filename">tests/<wbr>tool/<wbr>globals<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>tool/<wbr>delegates<wbr>.scaly</code> under the
+        JIT and builds a program over a package as one module of
+        bitcode, and by
+        <code class="filename">tests/<wbr>regress/<wbr>bound_<wbr>method_<wbr>delegate<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-emitter-must-wasm-types" class="section">
+<h3 class="title"><span class="label">10.10.7. </span>On WebAssembly Every Declaration Has Its Callee's Exact Type</h3>
+<p class="para">No function that a module for WebAssembly calls stays
+        declared with a type that takes anything, and a C function
+        is declared with the widths its definition has
+        there.</p>
+<p class="para">On the other targets a declaration's type is ignored
+        and each call passes what it has in registers. WebAssembly
+        passes the arguments of such a declaration through a
+        buffer, and its linker checks every call against the
+        definition and puts a trap where they differ. So
+        <code class="function">type_wasm_<wbr>declarations</code> retypes what
+        the emitter declared at a call,
+        <code class="code">memcpy</code> and <code class="code">memset</code> are declared
+        exactly, and <code class="function">name_wasm_<wbr>entry</code> writes
+        an entry of exactly the type the start code calls. A
+        runtime function the emitter calls and declares itself
+        must be given its real type at that place.</p>
+<p class="para">Held by check 5 of
+        <code class="filename">tests/<wbr>abi/<wbr>run.sh</code> for the declarations
+        of the sources, and by
+        <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code>, which links and
+        runs programs for the target.</p>
+</section>
+<section id="dev-emitter-must-extern" class="section">
+<h3 class="title"><span class="label">10.10.8. </span>An extern Declaration Says the Widths of the C Function</h3>
+<p class="para">A result that C returns as <code class="code">int</code> is declared
+        <code class="code">i32</code>, never <code class="code">int</code>; a length C takes
+        as <code class="code">size_t</code> is declared <code class="code">c_size</code>; a
+        C file of the tree has no <code class="code">long</code> in a signature
+        that a Scaly declaration stands for; and one C function is
+        declared the same way wherever it is declared.</p>
+<p class="para">The reasons are in
+        <a class="xref" href="dev-emitter.htm#dev-emitter-abi-widths">Section 10.7.1</a>: the compiler
+        cannot see a wrong declaration, and the program computes
+        with a wrong sign or writes past a cell. The mending is on
+        the side that leaves the seed alone where there is a
+        choice: a C file of the tree is changed to
+        <code class="code">long long</code> rather than a Scaly declaration to
+        something that depends on the target.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>abi/<wbr>run.sh</code>, a step
+        of the bar. It applies to
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>LLVM<wbr>.scaly</code>
+        as to every other file.</p>
+</section>
+<section id="dev-emitter-must-templates" class="section">
+<h3 class="title"><span class="label">10.10.9. </span>The Routines of a Generic Template Get a Stub, Never a Body</h3>
+<p class="para">The plan holds a generic definition once as a
+        template, beside its instances, so that its text is
+        checked. The emitter gives the template's routines no
+        body of their own
+        (<code class="function">is_concept_<wbr>template</code>,
+        <code class="function">is_uninstantiated_<wbr>template</code>, which
+        knows a template by the one-letter type parameter left in
+        its symbol), and
+        <code class="function">emit_template_<wbr>stubs</code> gives whatever
+        of them is still declared at the end an empty body that
+        returns zero.</p>
+<p class="para">A template's types are not resolved; a body emitted
+        from it is invalid IR. And a routine of one that is
+        declared and never defined is an undefined symbol at the
+        link. Neither is ever called: only instances are.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>template_<wbr>body<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-emitter-must-symbols" class="section">
+<h3 class="title"><span class="label">10.10.10. </span>A Symbol Written Out in the Emitter Freezes the Routine It Names</h3>
+<p class="para"><span id="dev-emitter-must-symbols-indexterm-1" class="indexterm"></span>The emitter calls and marks routines of the runtime and of
+        the standard library by their symbols, written as
+        literals: the routines of a frame
+        (<code class="function">scaly_<wbr>force_<wbr>frame</code>), of a failure
+        (<code class="function">scaly_<wbr>panic_oob</code>), of the helper's
+        entry (<code class="function">scaly_<wbr>helper_main</code>),
+        <code class="methodname">Page.get</code> and others, some fifty in
+        all;
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>
+        has a few of the same. Before such a routine is given
+        another name, another parameter or another parameter
+        type, its symbol is looked for in both files.</p>
+<p class="para">A symbol carries the names and the parameter types of
+        its routine and not the result. A routine changed without
+        its literal is a symbol nobody defines, which the link
+        says; or, where the emitter only looks a function up by
+        the symbol to mark it, as
+        <code class="function">mark_noreturn_<wbr>callee</code> does, the mark
+        is no longer given and nothing says so.</p>
+<p class="para">No test holds the literals against the sources as
+        such. A program that reaches the routine and is linked
+        holds the first half; the second is held by reading.</p>
+</section>
+<section id="dev-emitter-must-layouts" class="section">
+<h3 class="title"><span class="label">10.10.11. </span>A Layout the Emitter Spells Out Is the Standard Library's</h3>
+<p class="para"><span id="dev-emitter-must-layouts-indexterm-1" class="indexterm"></span><code class="function">synthesize_<wbr>literal_<wbr>struct</code> holds a
+        table of layouts written by hand: for a record of the
+        standard library whose layout the plan of the module at
+        hand does not have, it answers the fields from the table.
+        A change to the fields of such a record
+        (<code class="classname">Page</code>,
+        <code class="classname">PageNode</code>,
+        <code class="classname">StringBuilder</code>, in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/</code>
+        and
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>containers/</code>)
+        is a change to its entry.</p>
+<p class="para">Without an entry, a record that is held by value in a
+        record of another package is laid out as a pointer, eight
+        bytes. The program then allocates its own record too
+        small, the library's routines write the real size, and
+        the field behind is overwritten. With a wrong entry the
+        same happens more quietly. The comment in the routine
+        says which entries are reached at all: those of the
+        runtime's own records and of
+        <code class="classname">StringBuilder</code>. Its entries for the
+        generic containers are reached by nothing in the tree,
+        since an instance of a generic is in the plan, and no test
+        can hold them against the library.</p>
+<p class="para">Held, for <code class="classname">StringBuilder</code>, by
+        <code class="filename">tests/<wbr>regress/<wbr>stringbuilder_<wbr>field<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-emitter-must-main" class="section">
+<h3 class="title"><span class="label">10.10.12. </span>A main Without a Result Answers 0</h3>
+<p class="para">The program's own <code class="code">main</code>, written as a
+        routine without a result, is declared to LLVM as
+        returning <code class="code">i32</code>
+        (<code class="function">emit_function_decl</code> notes it in
+        <code class="property">zero_main</code>), and both places that
+        build a return write 0 for it: the end of a body and
+        <code class="function">emit_return_<wbr>instruction</code>. The
+        <code class="code">main</code> made of top-level statements returns 0
+        where it ends.</p>
+<p class="para">What <code class="code">main</code> leaves in the result register
+        is the status of the program. A <code class="code">main</code> that
+        returns nothing leaves there whatever the last call put
+        in it.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>main_<wbr>without_<wbr>result<wbr>.scaly</code>,
+        which asks for the status 0.</p>
+</section>
+<section id="dev-emitter-must-no-tests" class="section">
+<h3 class="title"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</h3>
+<p class="para">With <code class="property">skip_tests</code>,
+        <code class="function">Emitter<wbr>.is_<wbr>test_<wbr>function</code> leaves out a
+        function named <code class="code">test</code> or beginning with
+        <code class="code">test_</code> only if it has no parameters, one of
+        the questions <code class="function">cli.is_<wbr>test_<wbr>function</code>
+        asks of a test it is to run.</p>
+<p class="para">The tool builds every package with
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>. A method named
+        <code class="code">test</code> is the package's own code; left out of
+        the object, the program that calls it does not link.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, which
+        builds <code class="filename">tests/<wbr>tool/<wbr>testmethod<wbr>.scaly</code>
+        with the option.</p>
+</section>
+<section id="dev-emitter-must-operands" class="section">
+<h3 class="title"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</h3>
+<p class="para">Whether an operation is on integers or on
+        floating-point numbers, how wide it is and whether it is
+        signed is read from the operands: their LLVM types and the
+        planned signedness of the source of a cast
+        (<code class="function">is_floating_<wbr>point_type</code>,
+        <code class="function">is_signed_type</code>). It is not read from
+        the name of the result type alone.</p>
+<p class="para">An LLVM integer has no sign and the instruction
+        chooses. Three shapes went wrong
+        without a message, each read from the wrong side: the prefix minus
+        on an <code class="code">f64</code> was emitted as an integer
+        subtraction
+        (<code class="function">emit_intrinsic_<wbr>unary_op</code>); a shift
+        was made as wide as its count, not as its left operand
+        (<code class="function">emit_intrinsic_<wbr>binary_op</code>); and a
+        cast between an integer and a floating-point number
+        ignored that the integer was unsigned
+        (<code class="function">emit_as</code>).</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>float_<wbr>negation<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>shift_<wbr>left_<wbr>width<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>cast_<wbr>unsigned_<wbr>float<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-emitter-must-dominate" class="section">
+<h3 class="title"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</h3>
+<p class="para">The value of an <code class="code">if</code>, a
+        <code class="code">match</code>, a <code class="code">choose</code> or a
+        <code class="code">try</code> is taken into the merge only from a
+        block every path into the merge runs through, and all arms
+        give a value of one LLVM type.</p>
+<p class="para">A value made in a nested branch of an arm does not
+        exist on the other paths; merged all the same it is
+        invalid IR, which code generation in the process may
+        build without a word and the JIT's verifier refuses. The
+        emitter's guard against it must not be too narrow either:
+        it once accepted an arm's value only from the arm's last
+        block and gave an undefined value for every arm that
+        bound its value earlier.
+        <code class="function">block_<wbr>dominates</code> is the question
+        the merge of a <code class="code">choose</code> asks now.
+        <code class="function">try_value_<wbr>at_end</code> takes
+        the value of a <code class="code">try</code> through a slot where a
+        catch path falls through to the end. And
+        <code class="function">refuse_<wbr>broken_join</code> ends the
+        compilation, naming the function, where the arms of a
+        value that is used still do not agree after the planner
+        settled them.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>choose_<wbr>arm_<wbr>value<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>value_<wbr>after_<wbr>catch<wbr>.scaly</code>
+        (which asks for the slot in the IR) and
+        <code class="filename">tests/<wbr>regress/<wbr>value_<wbr>arms_<wbr>settle<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-emitter-must-release" class="section">
+<h3 class="title"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</h3>
+<p class="para"><code class="function">emit_release_<wbr>before_<wbr>return</code> places
+        the release of the routine's frame directly in front of
+        the return instruction, behind everything that reads the
+        value to be returned.</p>
+<p class="para">A record that lives on the frame's page reaches the
+        return as a pointer, and the load or the copy into the
+        result slot reads that page. Released first, the read is
+        of a released page. Nothing shows in an ordinary run,
+        because the page still holds the bytes; with
+        <code class="envar">SCALY_<wbr>POISON</code> set, the runtime overwrites a
+        released page and the caller receives the filler
+        (<a class="xref" href="dev-memory.htm">Chapter 8</a>).</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>frame_<wbr>var<wbr>.scaly</code>,
+        which is run under <code class="envar">SCALY_<wbr>POISON</code>.</p>
+</section>
+<section id="dev-emitter-must-catch" class="section">
+<h3 class="title"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</h3>
+<p class="para"><span id="dev-emitter-must-catch-indexterm-1" class="indexterm"></span><code class="function">emit_try_<wbr>panic_<wbr>catch</code> emits the
+        push of the catch point and the <code class="code">setjmp</code> before
+        the guarded operation is emitted, and the function called
+        as <code class="code">setjmp</code> is marked
+        <code class="code">returns_<wbr>twice</code>
+        (<code class="function">mark_returns_<wbr>twice_<wbr>callee</code>), on every
+        target the same call with one argument
+        (<code class="function">emit_catch_<wbr>setjmp</code>).</p>
+<p class="para"><code class="function">emit_try</code> emits its operands
+        first; a catch point installed there would stand behind
+        the work and catch nothing, which is why the catching form
+        is a routine of its own entered at the top. The
+        attribute tells LLVM that the call may return a second
+        time; without it LLVM is free to keep the catching
+        routine's values where the second return does not find
+        them.</p>
+<p class="para">Held by the fixtures of
+        <code class="filename">tests/<wbr>regress/</code> whose names begin
+        with <code class="code">try_</code>, among them
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>else_<wbr>catches_<wbr>panic<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arm_<wbr>catches_<wbr>panic<wbr>.scaly</code>,
+        which both read a local of the catching routine after the
+        jump.</p>
+</section>
+<section id="dev-emitter-must-jit-stubs" class="section">
+<h3 class="title"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</h3>
+<p class="para"><code class="function">emit_jit_<wbr>stubs</code> gives a body to a
+        declared function whose name is a Scaly symbol only if
+        <code class="function">dlsym</code> does not find it in the
+        compiler's own process and no object of a package defines
+        it. A C function is never given one.</p>
+<p class="para">A body in the module shadows the real one. Given to
+        everything declared, the stubs replaced the allocator and
+        the standard library, which the process exports, with
+        routines that answer nothing: a program under the JIT got
+        a null page for its first allocation. The reverse holds
+        for the compiler's build: a compiler or tool that does not
+        export the runtime leaves the JIT nothing to find, and
+        every routine becomes a stub.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>jit/<wbr>run.sh</code>, whose
+        <code class="filename">tests/<wbr>jit/<wbr>region_<wbr>alloc<wbr>.scaly</code>
+        allocates under the JIT. No other script of the tree
+        calls that suite: it is run by hand, with the compiler as
+        its argument. The suites that run programs through
+        <b class="command">scal<span class="nb">y r</span>un</b>, as
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> does, hold the
+        same on the way; that suite also runs
+        <code class="filename">tests/<wbr>tool/<wbr>missing<wbr>.scaly</code> and asks for
+        the stub's line and the status 25.</p>
+</section>
+<section id="dev-emitter-must-debug-slot" class="section">
+<h3 class="title"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</h3>
+<p class="para"><code class="function">debug_<wbr>declare_<wbr>value</code> spills the
+        value of a <code class="code">let</code>, a parameter or a loop
+        variable into a slot made with
+        <code class="function">entry_<wbr>alloca</code> and declares the
+        variable there. Where the value is a pointer to a record
+        or a union, the declaration carries a dereference
+        (<code class="function">di_planned_<wbr>type_<wbr>is_<wbr>composite</code>
+        decides).</p>
+<p class="para">A declaration on any other value than a stack slot or
+        an argument is dropped when the debug information is
+        written, while the metadata in the IR still looks
+        complete: the text proves nothing, only the dumped
+        information does. The slot is not one of the pool
+        (<code class="function">acquire_temp</code>), which is handed to
+        the next binding while the debugger still believes it
+        holds this one. And without the dereference the debugger
+        reads the slot that holds the address as if it were the
+        object, wrong by one step, which the metadata does not
+        show either.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code>:
+        the parameters and bindings must be in the dumped
+        information, the location of a
+        <code class="classname">String</code> must carry the dereference,
+        and where a debugger is at hand the values are
+        read.</p>
+</section>
+<section id="dev-emitter-must-debug-names" class="section">
+<h3 class="title"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</h3>
+<p class="para"><code class="function">di_display_name</code> names a type by
+        its readable form with its arguments,
+        <code class="code">Vector[int]</code>, and falls back to the type's
+        symbol where the readable form arrives without arguments
+        though the symbol has them. For a COFF target the same
+        name is spelt as a C++ template,
+        <code class="code">Vector&#60;int&#62;</code>
+        (<code class="function">template_<wbr>spelling</code>).</p>
+<p class="para">A debugger takes types by name. Two instances both
+        named <code class="code">Vector</code> are one type to it, the fields
+        of one are used for both, and the elements of the other
+        are read at the wrong width: wrong values, not a missing
+        nicety. The spelling for COFF is what the rules of
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>scaly<wbr>.natvis</code>
+        can match; <code class="filename">tools/<wbr>lldb/<wbr>scaly.py</code>
+        matches all three spellings. A change to how a type is
+        named is a change to both files.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code>
+        (two instances of <code class="classname">Vector</code> under two
+        names, elements read through the formatter), by
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code> (the name
+        <code class="code">Vector&#60;int&#62;</code> in an object for Windows,
+        from <code class="filename">tests/<wbr>target/<wbr>codeview<wbr>.scaly</code>) and
+        by
+        <code class="filename">tests/<wbr>regress/<wbr>nested_<wbr>debug_<wbr>names<wbr>.scaly</code>
+        (a record of the same name in two definitions).</p>
+</section>
+<section id="dev-emitter-must-debug-gated" class="section">
+<h3 class="title"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</h3>
+<p class="para">Nothing of the debug information is built unless
+        <code class="property">emit_debug_info</code> is set, and what
+        is only read under <code class="option"><span class="nb">-g</span></code> stays apart from
+        what steers emission: the table of the standard library's
+        records for debugging
+        (<code class="function">di_stdlib_<wbr>struct_type</code>) is not the
+        table that lays out a field access
+        (<code class="function">synthesize_<wbr>literal_<wbr>struct</code>).</p>
+<p class="para">The seed is emitted without <code class="option"><span class="nb">-g</span></code> and
+        compared byte for byte; a piece of debug information that
+        reached an ordinary compilation would change it, and a
+        debug build whose code differs from the ordinary one
+        debugs another program.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code>:
+        the program built with <code class="option"><span class="nb">-g</span></code> prints what it
+        should, and the IR of a compilation without it contains
+        none of four marks of debug information.</p>
+</section>
+<section id="dev-emitter-must-cpp" class="section">
+<h3 class="title"><span class="label">10.10.22. </span>The C++ Says What the IR Says</h3>
+<p class="para">A change to how the LLVM emitter evaluates, widens,
+        lays out or passes something is a change to
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>
+        in the same commit, and the files under
+        <code class="filename">trust/</code> are written again
+        (<code class="filename">trust/<wbr>emit.sh</code>).</p>
+<p class="para">The two emitters are two readings of one plan, and the
+        C++ is worth what it is worth only while a compiler built
+        from it behaves as the one built from the IR. Where they
+        part, the compiler built from the C++ emits another seed,
+        and the release that checks this is not made.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>cpp/<wbr>run.sh</code> program
+        by program and by <code class="filename">trust/<wbr>check.sh</code> for
+        the compiler as a whole.</p>
+</section>
+</section>
+<section id="dev-emitter-tests" class="section">
+<h2 class="title"><span class="label">10.11. </span>What Holds the Emitter</h2>
+<p class="para">The emitter has no suite of its own name. Every suite
+      that compiles a program holds it, and
+      <a class="xref" href="dev-testing.htm">Chapter 4</a> says what each needs. Those
+      this chapter names:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">suite</th>
+<th class="entry" scope="col">what of the emitter it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>regress/<wbr>run.sh</code></td>
+<td class="entry">one fixture for each fault that was mended; a fixture with a line <code class="code">; expect<span class="nb">-i</span>r:</code> is compiled with <code class="option"><span class="nb">-S</span></code> and the IR must contain that line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>target/<wbr>run.sh</code></td>
+<td class="entry">objects for seven targets, the refused triple, <code class="option"><span class="nb">-m</span>cpu</code>, CodeView, the stamp</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>abi/<wbr>run.sh</code></td>
+<td class="entry">the <code class="code">extern</code> declarations against the C headers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code></td>
+<td class="entry">what <code class="option"><span class="nb">-g</span></code> writes, read back</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>jit/<wbr>run.sh</code></td>
+<td class="entry">programs under <code class="option"><span class="nb">--j</span>it</code> that allocate and take arguments</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>cpp/<wbr>run.sh</code>, <code class="filename">trust/<wbr>check.sh</code></td>
+<td class="entry">the C++ emitter against the LLVM one</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>wasm/<wbr>run.sh</code></td>
+<td class="entry">programs linked and run for WebAssembly</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A change to the emitter is also a change to what the
+      compiler emits for itself. Whether it changed the seed's
+      text, and what that owes, is the first question after any
+      such change, and <a class="xref" href="dev-seed.htm">Chapter 3</a> answers
+      it.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-scaling.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. What Scales by Itself</span></a><a rel="next" class="next" href="dev-cli.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. The Front Ends</span></a></nav>
+</footer>
+</body>
+</html>

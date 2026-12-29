@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. The Modules Beneath – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="ref-images.html" title="Chapter 13. Images in the File">
+<link rel="next" href="not-here.html" title="Appendix A. What Is Not Here">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 14. The Modules Beneath</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-images.html" title="Chapter 13. Images in the File"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="not-here.html" title="Appendix A. What Is Not Here"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-beneath" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>The Modules Beneath</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-beneath.html#ref-beneath-inflate"><span class="label">14.1. </span><code class="classname">PdfInflate</code>: Decoding DEFLATE</a></li>
+<li class="section"><a href="ref-beneath.html#ref-beneath-truetype"><span class="label">14.2. </span><code class="classname">PdfTrueType</code>: Reading a Font File</a></li>
+<li class="section"><a href="ref-beneath.html#ref-beneath-objects"><span class="label">14.3. </span><code class="classname">PdfObjects</code>: Reading the Objects of a PDF</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-beneath-indexterm-1" class="indexterm"></span>A document is built on three more types of the package: the
+    reader of font files, the decoder of compressed data and the reader
+    of PDF objects. Scaly does not hide them, so a program can name
+    and call them. They are the package's own tools, made for what
+    <code class="classname">PdfDocument</code> needs of them and no further,
+    and their shape may change from one version to the next where a
+    document's does not. This chapter says what each is, with its main
+    entry points; how they work is in <a class="xref" href="dev-fonts.html">Chapter 3, “Fonts” in <cite>Developer's Guide</cite></a> and
+    <a class="xref" href="dev-images.html">Chapter 4, “Images and Forms” in <cite>Developer's Guide</cite></a>.</p>
+<p class="para">Two of the three are only names for a group of procedures,
+    which are called on the type and work on buffers the caller hands
+    them; the third, the decoder, is a value a program makes.</p>
+<section id="ref-beneath-inflate" class="section">
+<h2 class="title"><span class="label">14.1. </span><code class="classname">PdfInflate</code>: Decoding DEFLATE</h2>
+<p class="para"><span id="ref-beneath-inflate-indexterm-1" class="indexterm"></span><span id="ref-beneath-inflate-indexterm-2" class="indexterm"></span><span id="ref-beneath-inflate-indexterm-3" class="indexterm"></span>The module <code class="literal">pdf.Inflate</code> decodes the
+      compression of PNG files, of zlib and of gzip (DEFLATE, RFC
+      1951), and writes the run-length coding of PDF. A value of it is
+      made, since decoding needs tables:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">var</span> inflate PdfInflate()
+<span class="k">procedure</span> run(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">procedure</span> run_lengths(data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><code class="function">run</code> decodes <code class="literal">data</code>,
+      which is the bare DEFLATE stream -- behind the two bytes of a
+      zlib head, if it has one -- and appends what it holds to
+      <code class="literal">out</code>. It answers false for a stream that is
+      damaged or ends early; what was decoded up to there stays in
+      <code class="literal">out</code>. <code class="function">run_lengths</code>, called
+      on the type, appends <code class="literal">data</code> coded as a PDF
+      reader's RunLengthDecode filter reads it. There is no procedure
+      that compresses with DEFLATE.</p>
+</section>
+<section id="ref-beneath-truetype" class="section">
+<h2 class="title"><span class="label">14.2. </span><code class="classname">PdfTrueType</code>: Reading a Font File</h2>
+<p class="para"><span id="ref-beneath-truetype-indexterm-1" class="indexterm"></span>The module <code class="literal">pdf.TrueType</code> reads TrueType and
+      OpenType font files. It builds nothing up from a font: the
+      file's bytes lie in a buffer of the caller, and a font is a
+      record of numbers -- where its tables are in that buffer, and
+      the few values a PDF asks for -- appended to a list of the
+      caller. Every question about the font is then answered from the
+      bytes, given the buffer, the list and the place of the record in
+      it. <code class="classname">PdfDocument</code> keeps such a buffer and
+      such a list for the fonts it is given.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> parse(data: Slice[u8], file: size_t, <span class="k">mutable</span> records: ref[Array[int]], <span class="k">mutable</span> names: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">function</span> glyph(data: Slice[u8], records: ref[Array[int]], r: size_t, ch: u32) <span class="k">returns</span> int
+<span class="k">function</span> advance(data: Slice[u8], records: ref[Array[int]], r: size_t, glyph: int) <span class="k">returns</span> int
+<span class="k">function</span> kern(data: Slice[u8], records: ref[Array[int]], r: size_t, first: int, second: int) <span class="k">returns</span> int
+<span class="k">procedure</span> subset(data: Slice[u8], records: ref[Array[int]], r: size_t, <span class="k">mutable</span> used: ref[Array[u8]], used_at: size_t, <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><code class="function">parse</code> reads the font file that begins
+      at <code class="literal">file</code> in <code class="literal">data</code> and appends
+      its record to <code class="literal">records</code> and its PostScript name
+      to <code class="literal">names</code>; false for what is no font the
+      package uses. <code class="function">glyph</code> answers the number of
+      the glyph of a character, 0 for none;
+      <code class="function">advance</code> the width of a glyph and
+      <code class="function">kern</code> the kerning of two glyphs, in the
+      font's units; <code class="function">subset</code> writes the font again
+      with the outlines of only the glyphs marked as used. The fields
+      of a record are named by constants that begin with
+      <code class="literal">PTT_</code>; <code class="constant">PTT_SIZE</code> is how
+      many numbers a record has.</p>
+</section>
+<section id="ref-beneath-objects" class="section">
+<h2 class="title"><span class="label">14.3. </span><code class="classname">PdfObjects</code>: Reading the Objects of a PDF</h2>
+<p class="para"><span id="ref-beneath-objects-indexterm-1" class="indexterm"></span>The module <code class="literal">pdf.Objects</code> reads a PDF file as
+      far as it takes to put its first page into another document:
+      it finds objects by their heads, follows references, looks keys
+      up in dictionaries, decodes a stream, and copies a value with
+      everything it refers to. It is no general reader of PDF.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> first_page(data: Slice[u8]) <span class="k">returns</span> size_t
+<span class="k">procedure</span> media_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> lookup(data: Slice[u8], dict: size_t, key: Slice[u8]) <span class="k">returns</span> size_t
+<span class="k">procedure</span> resolve(data: Slice[u8], from: size_t) <span class="k">returns</span> size_t
+<span class="k">procedure</span> stream_data(data: Slice[u8], dict: size_t, <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">procedure</span> copy_direct(data: Slice[u8], from: size_t, <span class="k">mutable</span> out: ref[Array[u8]], depth: int) <span class="k">returns</span> bool</code></pre>
+<p class="para">All of them take the bytes of the whole file as
+      <code class="literal">data</code> and speak of places in it:
+      <code class="function">first_page</code> answers where the dictionary of
+      the first page begins, <code class="function">lookup</code> where the
+      value of a key begins in the dictionary at a place, and
+      <code class="function">resolve</code> the place of a value with any
+      reference followed; 0 is <span class="quote">“not found”</span> throughout.
+      <code class="function">media_box</code> answers the box of the first page
+      in thousandths of a point.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Images in the File</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. What Is Not Here</span></a></nav>
+</footer>
+</body>
+</html>

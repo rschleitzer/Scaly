@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20. How a Change Is Made – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books">
+<link rel="prev" href="dev-books.htm" title="Chapter 19. How These Books Are Made">
+<link rel="next" href="index-developer.htm" title="Index">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-release.htm">Part V. Releases, the Site and the Books</a></li><li><span aria-current="page">Chapter 20. How a Change Is Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-books.htm" title="Chapter 19. How These Books Are Made"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.htm" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Chapter 20. </span>How a Change Is Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-change.htm#dev-change-generated"><span class="label">20.1. </span>A Generated File Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-published"><span class="label">20.2. </span>A Published Version Does Not Change</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-owes"><span class="label">20.3. </span>What a Change Owes</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>A Push Proves Nothing</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>A Change Owes the Bar Where It Can Go Wrong</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>A Change to the Compiler Is Done When Its Seed Is Committed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>What May Come Into This Tree</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>The Two Records at the Root</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>What a Commit Says</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>The chapters before this one say how each piece of Scaly is
+    built and what must hold inside it. This one is about what holds
+    across all of them: the rules by which a change of any kind is made
+    in this repository. A file that is generated is changed in its
+    generator. A version that is published does not change. A change
+    owes the bar, on the systems it can break. The tree is public, and
+    some things do not belong in it; some code may not come into it at
+    all. The two records at the root say what is true. And a commit says
+    one thing in one line.</p>
+<section id="dev-change-generated" class="section">
+<h2 class="title"><span class="label">20.1. </span>A Generated File Is Changed in Its Generator</h2>
+<p class="para"><span id="dev-change-generated-indexterm-1" class="indexterm"></span>A good part of what is committed in this tree is written by
+      a program. Such a file is in the repository so that a checkout
+      builds without the program that writes it; it is still not a
+      source. An edit to it is gone with the next run of its generator,
+      and until then the tree says two things. The change is made in
+      what the file is generated from.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 44%"><col style="width: 33%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">what is generated</th>
+<th class="entry" scope="col">from what</th>
+<th class="entry" scope="col">by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the parser and the syntax tree of the compiler
+              (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>),
+              <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>,
+              the grammar of the language server
+              (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code>),
+              the two files an editor colours Scaly with
+              (<code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>scaly<wbr>.tmLanguage.json</code>,
+              <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code>),
+              the words the books' pages colour
+              (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>), and the grammar
+              as a chapter (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>)</td>
+<td class="entry">the grammar, <code class="filename">scaly.sgm</code>, with the
+              stylesheets in <code class="filename">codegen/</code></td>
+<td class="entry"><code class="filename">mkp</code>
+              (<a class="xref" href="dev-grammar.htm">Chapter 5</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the programs of
+              <code class="filename">tests/<wbr>selfhosted/</code> and the chapters
+              <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code></td>
+<td class="entry">the literate tests,
+              <code class="filename">tests<span class="nb">/*</span>.sgm</code></td>
+<td class="entry"><code class="filename">mkp</code>
+              (<code class="filename">mkt</code> is the same script)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed/</code>, the three programs as
+              LLVM IR with their checksums, and
+              <code class="filename">trust/</code>, the compiler as C++</td>
+<td class="entry">the sources of the compiler, the standard package,
+              the language server and the package
+              <code class="literal">json</code>, which the language server
+              needs</td>
+<td class="entry"><code class="filename">tools/<wbr>bar.sh</code>
+              (<a class="xref" href="dev-seed.htm">Chapter 3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the pages of the books under
+              <code class="filename">docs<span class="nb">/w</span>ebsite/</code>, the PDFs beside them
+              that are committed, and the
+              cards of the handbooks on a project's page</td>
+<td class="entry">the books</td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code>
+              (<a class="xref" href="dev-portal.htm">Chapter 18</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">the outfit for DocBook of the dazy project</td>
+<td class="entry">that project's script
+              (<a class="xref" href="dev-portal.htm#dev-portal-outfit">Section 18.6.7</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A file that <code class="filename">mkp</code> writes says so in its
+      first lines, with the words <code class="literal">DO NOT EDIT</code>, where
+      its form has a comment to say it in; the grammar of an editor,
+      which is JSON, and the grammar as a chapter do not.
+      <code class="filename">mkp</code> needs the DSSSL engine, which is built
+      from the dazzle checkout beside this one; where there is none it
+      takes an <b class="command">openjade</b> on the path if that is the
+      build the committed files came from, and without either it says
+      in a line that begins <code class="literal">mkp: skipping codegen</code>
+      that it generates nothing, and ends well, because the committed
+      files stay valid. That is right for a
+      build and wrong for a change to the grammar: a change to
+      <code class="filename">scaly.sgm</code>, to a file of
+      <code class="filename">codegen/</code> or to a literate test is not made
+      on a machine where that line is printed.</p>
+<p class="para"><span id="dev-change-generated-indexterm-2" class="indexterm"></span>What holds the rule is
+      <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>, a step of the
+      bar. It runs the generators again in a scratch directory and
+      compares what they write with the committed files, byte for byte:
+      the parser, the syntax tree, the language server's grammar, the
+      two files of the editor, the words, the generated chapters of the
+      literate tests and every program of
+      <code class="filename">tests/<wbr>selfhosted/</code>. A generated file that was
+      edited by hand fails there, and so does a generator that was
+      changed without its output being committed. Two files of the
+      first row are not among those it compares,
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
+      and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>: after a change to
+      what they are generated from, the diff of the two is read. The
+      suite needs the dazzle checkout and is skipped by name without
+      it.</p>
+<p class="para">The seed and the C++ are never merged and never mended by
+      hand: they are written anew, whole, from the tree they belong to
+      (<a class="xref" href="dev-change.htm#dev-change-seed">Section 20.3.3</a>).</p>
+</section>
+<section id="dev-change-published" class="section">
+<h2 class="title"><span class="label">20.2. </span>A Published Version Does Not Change</h2>
+<p class="para"><span id="dev-change-published-indexterm-1" class="indexterm"></span><span id="dev-change-published-indexterm-2" class="indexterm"></span>Two kinds of things here have versions, and for both a
+      number that is out means one content for ever, because it is
+      installed and cached under that number on machines nobody can
+      reach.</p>
+<p class="para">A package is a directory with its version in the path,
+      <code class="filename">packages/<wbr>json<span class="nb">/0</span>.2.0/</code>, and the file
+      <code class="filename">packages/<wbr>json/<wbr>published</code> beside it names the
+      versions that are published: the version, the commit, and the git
+      tree of the directory at that commit. The tree holds one directory
+      for each package. As long as that directory is a published one, a
+      change to a file in it fails the bar; the first change after a
+      publish begins the next version, with the tool, at the root of the
+      tree:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly next json <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span></code></pre>
+<pre class="screen">
+next: json 0.2.0 -&#62; 0.2.1 (packages/json/0.2.1; 7 files named the old directory)
+  0.2.0 is published: it stays what it was, at its commit.
+  Next: look at the diff, run the tests, commit.</pre>
+<p class="para"><code class="filename">tools/<wbr>next-<wbr>version.sh</code> is that command
+      with this tree's own tool. It renames the directory and rewrites
+      the tracked files that name it: the scripts, the suites with
+      what they expect, the books. A <code class="filename made">published</code>
+      file and the directory of another package's published version
+      stay as they are. What does not follow is a path a script
+      builds from a variable: the command names the files in which the
+      old number stands in a path that is not written out. And what
+      follows wrongly is a text in a test that only looks like the
+      path. So
+      the bar is run after it and the diff of the tests is read. Which
+      number the new version takes, and what
+      <b class="command">scal<span class="nb">y p</span>ublish</b> checks of it, is in
+      <a class="xref" href="dev-packages.htm">Chapter 13</a>.</p>
+<p class="para"><code class="filename">tools/<wbr>published.sh</code>, a step of the bar,
+      holds the rule without the network. For every version a
+      <code class="filename made">published</code> file names and the tree
+      has, it asks git whether the directory in the working tree is what
+      it was at the recorded commit, changes that are not committed and
+      new files included. An edit to a published directory reads so, and
+      the status is 1:</p>
+<pre class="screen">
+published: json 0.2.0 is published and differs here:
+   packages/json/0.2.0/json/Reader.scaly | 1 +
+   1 file changed, 1 insertion(+)
+  put the change into the next version: tools/next-version.sh json &#60;version&#62;</pre>
+<p class="para">The toolchain has a version of its own, the file
+      <code class="filename">VERSION</code>, and the same rule:
+      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> refuses a version
+      the site already has, unless it is told to overwrite an upload
+      that went wrong, and the release workflow
+      refuses to build one. A release therefore raises
+      <code class="filename">VERSION</code> before anything is built or put up
+      (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>
+</section>
+<section id="dev-change-owes" class="section">
+<h2 class="title"><span class="label">20.3. </span>What a Change Owes</h2>
+<p class="para"><span id="dev-change-owes-indexterm-1" class="indexterm"></span><span id="dev-change-owes-indexterm-2" class="indexterm"></span>The gate of this repository is one command,
+      <code class="filename">tools/<wbr>bar.sh</code>, run on a machine by whoever
+      makes the change. It generates, bootstraps the compiler from the
+      seed with the changed sources, emits the seed anew and refreshes
+      it where it moved, builds the compiler every suite then uses, and
+      runs the suites in lanes side by side; the line of its summary
+      that gives the times ends with
+      <code class="literal">PASS</code> or <code class="literal">FAIL</code>, and its status
+      is 0 only if every step passed. Where a step of the first phase
+      fails, no suite is run. What each suite holds is in
+      <a class="xref" href="dev-testing.htm">Chapter 4</a>. A change to anything the bar
+      builds or runs is not done before the bar passed on the tree as
+      it is committed.</p>
+<p class="para">The table says what a change of each kind owes.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">what changed</th>
+<th class="entry" scope="col">what it owes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the compiler, the standard package, the language
+              server</td>
+<td class="entry">the bar; the refreshed <code class="filename">seed/</code> and
+              <code class="filename">trust/</code> committed
+              (<a class="xref" href="dev-change.htm#dev-change-seed">Section 20.3.3</a>); a test for the thing
+              that changed, chosen as <a class="xref" href="dev-testing.htm">Chapter 4</a>
+              says</td>
+</tr>
+<tr class="row"><td class="entry">the part of them that is one system's</td>
+<td class="entry">the bar on that system too
+              (<a class="xref" href="dev-change.htm#dev-change-systems">Section 20.3.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the grammar, a file of
+              <code class="filename">codegen/</code>, a literate test</td>
+<td class="entry">the bar, on a machine that has the engine, with the
+              generated files committed
+              (<a class="xref" href="dev-change.htm#dev-change-generated">Section 20.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a package beside the standard one</td>
+<td class="entry">the bar, which runs the nine suites of the packages
+              (<a class="xref" href="dev-packages.htm">Chapter 13</a> says which holds which
+              package; <code class="literal">scalygpu</code> has none among
+              them); such a
+              suite is skipped by name without the library or the server
+              it needs, and then the change is not held
+              (<a class="xref" href="dev-change.htm#dev-change-skipped">Section 20.3.4</a>). A published
+              version: the next version first
+              (<a class="xref" href="dev-change.htm#dev-change-published">Section 20.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a chapter of the books, a listing in one</td>
+<td class="entry">the checks of the books
+              (<a class="xref" href="dev-books.htm">Chapter 19</a>); the bar's steps
+              <code class="literal">tour</code>, <code class="literal">book</code> and
+              <code class="literal">mlbook</code> run programs the books show:
+              those of the tour and of the playground's chapters, those
+              of the part on scaling, and those of the book on machine
+              learning. The programs of another chapter are run by
+              naming the chapter to
+              <code class="filename">tests/<wbr>book/<wbr>run.sh</code>.
+              The pages of the site are set again when the site is next
+              put up (<a class="xref" href="dev-portal.htm">Chapter 18</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a page of the site written by hand, a script under
+              <code class="filename">docs/</code></td>
+<td class="entry">no suite, but for <code class="filename">docs<span class="nb">/f</span>igures.py</code>,
+              which the bar's <code class="literal">mlbook</code> step runs: a look
+              in a browser at what would be sent
+              (<a class="xref" href="dev-portal.htm#dev-portal-tests">Section 18.7</a>).
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code>:
+              <code class="filename">tests/<wbr>agents/<wbr>run.sh</code>, which is not a
+              step of the bar</td>
+</tr>
+<tr class="row"><td class="entry">an installer, a script that makes an archive</td>
+<td class="entry"><code class="filename">tests/<wbr>install/<wbr>run.sh</code>, which is
+              not a step of the bar, and
+              <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> on
+              Windows (<a class="xref" href="dev-release.htm">Chapter 17</a>)</td>
+</tr>
+<tr class="row"><td class="entry">what runs in a browser</td>
+<td class="entry">the bar's <code class="literal">wasm</code> step under node;
+              what only a browser shows is in
+              <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code>, which is not a
+              step of the bar and is run by hand
+              (<a class="xref" href="dev-web.htm">Chapter 16</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a release</td>
+<td class="entry">the steps of <code class="filename">RELEASING.md</code>, in
+              their order</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-change-ci" class="section">
+<h3 class="title"><span class="label">20.3.1. </span>A Push Proves Nothing</h3>
+<p class="para"><span id="dev-change-ci-indexterm-1" class="indexterm"></span>No workflow of this repository runs when a commit is pushed.
+        The two there are, in <code class="filename">.github/<wbr>workflows/</code>,
+        are started by hand:
+        <code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> builds the
+        archives of a release, once it has checked that the seed comes
+        out of the compiler written as C++; and
+        <code class="filename">.github/<wbr>workflows/<wbr>bench-<wbr>json.yml</code> measures
+        one package on an x86_64 processor. Neither runs a suite. A green mark beside a commit, where
+        there is one, says that an archive was built.</p>
+<p class="para">So nothing catches a change that was pushed without the
+        bar; the next person finds it, in a bar that is red for a reason
+        that is not theirs. The bar on a machine is the gate, and it is
+        run before the push.</p>
+</section>
+<section id="dev-change-systems" class="section">
+<h3 class="title"><span class="label">20.3.2. </span>A Change Owes the Bar Where It Can Go Wrong</h3>
+<p class="para"><span id="dev-change-systems-indexterm-1" class="indexterm"></span>The bar runs on macOS, on Linux and, in a POSIX shell, on
+        Windows. One of them is enough for most changes, and which
+        others a change owes is decided by where the change lies, not by
+        how large it is. Nothing in the tree holds this rule: no script
+        knows on which systems a change was run.</p>
+<p class="para">What the compiler does before it emits depends little on
+        the system it runs on or the one it compiles for: the lexer, the
+        parser, the modeler, the planner, the diagnostics, the logic of
+        the standard package, the answers of the language server. And
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code>, a step of every bar,
+        has the compiler emit objects for the other targets, the two for
+        Windows among them, on whatever machine it runs. A change there
+        owes the bar on one system.</p>
+<p class="para">What is written for one system owes the bar on that system
+        as well: the emitter's side for an object format or a calling
+        convention, the compiler where it runs a program in its own
+        process, the C files of the runtime that exist once for each
+        system
+        (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+        and <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code>,
+        the context switches beside them,
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/</code>), how the
+        tool links and installs a program, debug information, an
+        installer. These are the places where a fault shows on one
+        system and on no other. Before a release,
+        <code class="filename">RELEASING.md</code> asks for the gate of the
+        installers on a Windows machine as well as on a POSIX system
+        (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>
+<p class="para">Where a suite is red on one system only, the first question
+        is whether the instrument differs there: a budget of seconds on
+        a slower machine, a tool of the system that prints otherwise, a
+        file that is still held. But a red is not run again until it is
+        green, and a test is not put on a list of those that may fail:
+        both hide the one thing the second system is run for. A fixture
+        that cannot hold on a target is left out by name, with its
+        reason, as <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code> does for the
+        32-bit target.</p>
+</section>
+<section id="dev-change-seed" class="section">
+<h3 class="title"><span class="label">20.3.3. </span>A Change to the Compiler Is Done When Its Seed Is Committed</h3>
+<p class="para"><span id="dev-change-seed-indexterm-1" class="indexterm"></span><span id="dev-change-seed-indexterm-2" class="indexterm"></span>The seed is the compiler, the tool and the language server as
+        the compiler emits them, together with the standard package
+        they are linked with and the package <code class="literal">json</code>,
+        which the language server needs. A change to the sources of any of these
+        therefore moves it. The bar emits the seed anew in a scratch
+        directory, compares each file with the one in
+        <code class="filename">seed/</code>, copies in those that differ, writes
+        the checksums again and names the files in a line that begins
+        <code class="literal">seed REFRESHED</code>; the compiler as C++ in
+        <code class="filename">trust/</code> is written again alike. Without a
+        difference the line is <code class="literal">seed unchanged</code>. What
+        the bar refreshed is committed with the change; in the history
+        it follows the change as commits of its own,
+        <code class="literal">Refresh seed</code> and
+        <code class="literal">Refresh trust</code>. A tree whose sources and seed
+        disagree builds, from the seed, a compiler that is not the one
+        its sources describe, and every checkout and every installation
+        from source gets that compiler.</p>
+<p class="para">Two kinds of change are told apart, and each owes a proof
+        of its own. A change that alters what the compiler
+        <em class="emphasis">says</em> of a program and not what it
+        <em class="emphasis">emits</em> for it, a new check, a better
+        message, is emission-neutral: for a source that did not change
+        the compiler emits the bytes it emitted before, and a change of
+        that kind that moves them did more than was meant. A change that
+        alters emission must come to rest at a new fixed point: the
+        compiler built from the new seed emits that seed again.
+        <code class="filename">tools/<wbr>seed.sh</code> holds the fixed point and
+        fails otherwise, and the bar runs it. How the files a
+        refresh names show which of the two a change was is in
+        <a class="xref" href="dev-seed.htm">Chapter 3</a>.</p>
+<p class="para">One order follows from the seed and is easy to get wrong:
+        the seed must know a new thing of the language before a source
+        of the compiler or of the standard package uses it. That is two
+        changes, each with its seed. The reasons, and everything else
+        about the seed, are in <a class="xref" href="dev-seed.htm">Chapter 3</a>.</p>
+</section>
+<section id="dev-change-skipped" class="section">
+<h3 class="title"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</h3>
+<p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Many steps of the bar need something a machine may not have:
+        the checkout of another project beside this one, a database
+        server, a library, node, a graphics card. Each says so by name
+        in a line with the word <code class="literal">SKIP</code> and does not fail,
+        so that the bar can pass on a machine without them. That line is
+        to be read. A change to the very thing that was skipped is not
+        held by a green bar, and it is the change that most needs the
+        suite.</p>
+</section>
+<section id="dev-change-reads" class="section">
+<h3 class="title"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</h3>
+<p class="para">The lanes of the bar run at once, over one tree. A suite
+        that must generate something does it in a scratch directory and
+        compares there, as
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> does. A suite that writes into the tree, even to put
+        back what it found, gives a suite beside it a file that is half
+        written, and a run that is stopped in between leaves the tree
+        changed; and a script that restores the tree from git takes the
+        change under test with it. The first phase of the bar is the one
+        writer: it generates, and it refreshes
+        <code class="filename">seed/</code> and <code class="filename">trust/</code>.
+        While it runs nothing else bootstraps on the machine, because
+        the stages of the bootstrap lie in one shared place
+        (<a class="xref" href="dev-testing.htm">Chapter 4</a>).</p>
+</section>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">20.4. </span>The Tree Is Public</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Everything in the repository is read by strangers, and is
+      written for them.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Its language is English</em>: code, names,
+          comments, messages of the compiler and of the tests, the
+          records, the commits. The exception is text that is published
+          in a second language as that language's edition: the German
+          book on machine learning in <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/d</span>e/</code>,
+          the German chapters of the playground in
+          <code class="filename">docs<span class="nb">/p</span>layground<span class="nb">/d</span>e/</code>, and the German words
+          a page says to a reader who reads German. The programs in them
+          stay as they are in English: the suite of that book holds the
+          programs and what they print in the two editions against each
+          other, character for character.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No name of anybody else.</em> No employer,
+          no customer, no internal project of either, in no comment, no
+          message, no default of a path, no identifier of a fixture and
+          no commit. What was learned from somebody's document or
+          program is said by the kind of thing it is, with the numbers
+          that matter: a document of so many megabytes, a server of so
+          many requests. A document that showed a fault is not committed
+          as a fixture; a small one is made that shows the same fault,
+          with words of its own.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No path of somebody's own machine, no address
+          of a person.</em> A script finds what it needs beside the
+          tree, on the path, or through a variable it names in its
+          head.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No working notes.</em> Plans, lists of
+          what to do next and the record of a working session are
+          somebody's notebook. What was learned and holds goes where a
+          reader of the code finds it: into a comment at the line it
+          explains, into a test, into one of the two records, or into
+          this book.</p>
+</li>
+</ul>
+</div>
+<p class="para">No script of the tree holds any of these. Before a commit,
+      the diff is read once as a stranger would read it, for
+      them.</p>
+</section>
+<section id="dev-change-licences" class="section">
+<h2 class="title"><span class="label">20.5. </span>What May Come Into This Tree</h2>
+<p class="para"><span id="dev-change-licences-indexterm-1" class="indexterm"></span><span id="dev-change-licences-indexterm-2" class="indexterm"></span>Scaly is under the MIT licence,
+      <code class="filename">LICENSE</code> at the root: the compiler, the tool,
+      the language server, the standard package and the packages beside
+      it, and the runtime that every program built with Scaly
+      contains. That last part is why the rule of this section is
+      strict. Whoever builds a program with Scaly ships a piece of this
+      tree, and must be able to rely on its being under that one
+      licence.</p>
+<section id="dev-change-licences-code" class="section">
+<h3 class="title"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</h3>
+<p class="para">No code is copied into this tree from a work under a licence
+        other than its own, and that includes the other projects written
+        in Scaly. Two of them are ports and carry the licence of the
+        work they were derived from, as <code class="filename">README.md</code>
+        says: the SGML parser and the DSSSL engine, and the TypeScript
+        compiler, which is under the Apache licence. What is learned
+        there, an idea, a way to lay out a structure, an algorithm, may
+        be used; the text of the code may not.
+        <code class="filename">README.md</code> says the rule for the TypeScript
+        port, under its last heading. No script holds it: it is kept by
+        whoever makes the change.</p>
+<p class="para">The rule is easy to break by accident, because a helper
+        written while porting looks exactly like something the standard
+        package lacks. Lifted over, it would put a piece of the MIT
+        standard package under another licence without anybody having
+        decided so, and every program built afterwards would carry it.
+        Where such a thing belongs in the standard package, it is
+        written again here from what it has to do, not from the other
+        file, and the commit says that it was.</p>
+<p class="para">The other direction needs no rule: those projects are
+        built with Scaly, and its licence allows what they take.</p>
+</section>
+<section id="dev-change-licences-third" class="section">
+<h3 class="title"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</h3>
+<p class="para"><span id="dev-change-licences-third-indexterm-1" class="indexterm"></span>The three programs that are handed out contain code of other
+        projects, linked in: LLVM above all.
+        <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code> names each, says
+        in which program and on which system it is, and gives its
+        licence in full. The scripts that make the archives of a release
+        put that file and <code class="filename">LICENSE</code> into every one.
+        A change that links something new into a program, or stops
+        linking something, changes that file in the same commit. The
+        same file says what a program built with Scaly contains: the
+        runtime, and nothing of the others.</p>
+<p class="para">A file that is not code follows the same rule with its own
+        licence beside it: the fonts of the site in
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/</code>, the fonts of the books
+        in <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>, the copy of the outfit
+        for DocBook in <code class="filename">docs<span class="nb">/d</span>ocbook/</code>. A font, a
+        picture or a data file that is not ours to hand on is not
+        committed; a test that needs such a file names where it is
+        expected and is skipped by name without it, as
+        <code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> does for the
+        handwritten digits one chapter of that book learns from.</p>
+<p class="para">The text of <code class="filename">LICENSE</code> itself stands in
+        three more places, which a release holds against it
+        (<a class="xref" href="dev-portal.htm#dev-portal-license">Section 18.6.12</a>).</p>
+</section>
+</section>
+<section id="dev-change-records" class="section">
+<h2 class="title"><span class="label">20.6. </span>The Two Records at the Root</h2>
+<p class="para"><span id="dev-change-records-indexterm-1" class="indexterm"></span><span id="dev-change-records-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> is what a visitor of the
+      repository reads first: what Scaly is, how it is installed and on
+      which systems there are ready-made programs, the first commands, a
+      program, the packages there are, what was built with Scaly, how a
+      checkout is built, and the licences. It is short on purpose and
+      sends a reader to the site for the rest.
+      <code class="filename">RELEASING.md</code> is the record of a release: what
+      goes out, what the two kinds of version numbers mean, the steps in
+      their order, the seed and the compiler as C++.</p>
+<p class="para">No suite reads either. So the rule is the plain one: a change
+      that makes a sentence of them untrue changes the sentence, in the
+      same commit. For <code class="filename">README.md</code> that is a command
+      of the tool that came or went, a system an archive is made for, a
+      package that was added, the version of LLVM a build needs. For
+      <code class="filename">RELEASING.md</code> it is any change to a script it
+      names or to the order of the steps: a release is made by reading
+      that file from the top, and a step that is wrong there is a
+      release that goes wrong.</p>
+<p class="para">The same facts stand in more places than these two, the page
+      of the site on installing, the head of each installer, the
+      workflow of a release, the book on installation. A change to what
+      Scaly runs on is looked for in all of them.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">20.7. </span>What a Commit Says</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>A commit message here is its subject, one line. It says what is true of
+      Scaly since this commit, or names the thing that was done, in as
+      few words as that takes; fifty characters are the measure, and
+      most subjects of the history keep it. There is no list of what was
+      touched and no account of how: that is the diff, and where the
+      diff does not explain itself, a comment at the line. Hardly any
+      commit of the history has a paragraph under its subject; a
+      trailer line that a tool appended under one is no part of what
+      the commit says. Some subjects from the
+      history:</p>
+<pre class="screen">
+Prefix operators on records are calls
+Escape: references into a local holder
+Boxes: a local's buffer follows or is refused
+Refresh seed
+Refresh trust
+Toolchain 0.2.38
+Pin dazzle at its release commit</pre>
+<p class="para">What they have in common:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A change to the language or the compiler is said as a
+          fact about the language, in the present tense, that a user
+          could check: what a program may now say, what the compiler now
+          does with it.</p>
+</li>
+<li class="listitem"><p class="para">Where a word before a colon helps, it is the piece by the
+          name a user knows it by, the escape check, the emitter for
+          C++, the book, rather than a file.</p>
+</li>
+<li class="listitem"><p class="para">What follows a change by rule is a commit of its own with
+          a subject of a fixed form: the refreshed seed, the refreshed
+          C++, the raised version, a pin. The history can then be read
+          for the changes alone.</p>
+</li>
+</ul>
+</div>
+<p class="para">Where the fact does not fit the measure, the subject is one
+      sentence after the word that names the piece, and still one line.
+      The commits to the site, which say what its pages show now, are
+      mostly of that kind:</p>
+<pre class="screen">
+The prelude in a package: print and println are declared there, their bodies are the program's
+Portal: the dazzle book's page count where the page tells of the book</pre>
+<p class="para">A commit is pushed when the bar passed on it
+      (<a class="xref" href="dev-change.htm#dev-change-ci">Section 20.3.1</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-books.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. How These Books Are Made</span></a><a rel="next" class="next" href="index-developer.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

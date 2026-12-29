@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 8. The Graphics Card – The Scaly Programming Language</title>
+<title>Chapter 8. The Graphics Card – The Scaly Book</title>
 <meta name="generator" content="dazy stylesheets for DocBook, dazzle">
 <link rel="stylesheet" href="dazy.css">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="book.css">
-<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="home" href="index.html" title="The Scaly Book">
 <link rel="up" href="scaling.htm" title="Part II. Scaling">
 <link rel="prev" href="scaling-connections.htm" title="Chapter 7. Many Connections">
 <link rel="next" href="scaling-machines.htm" title="Chapter 9. More Than One Machine">
@@ -21,10 +21,10 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 8. The Graphics Card</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-machines.htm" title="Chapter 9. More Than One Machine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
-<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 8. The Graphics Card</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-machines.htm" title="Chapter 9. More Than One Machine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
@@ -145,9 +145,12 @@ mandelbrot 2000: 1588044 points inside</pre>
 <li class="listitem"><p class="para">they compute with <code class="code">bool</code>,
         <code class="code">i32</code>, <code class="code">u32</code> and <code class="code">f32</code>
         — and with 64-bit integers on a card that has them
-        (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Section 8.5</a>);</p>
+        (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Section 8.5</a>) —, and with records
+        and tuples made of such numbers, or of such
+        records;</p>
 </li>
-<li class="listitem"><p class="para">they read numbers bound outside the loop, and
+<li class="listitem"><p class="para">they read numbers, and records of such numbers,
+        bound outside the loop, and
         elements of a <code class="code">Vector</code>, <code class="code">Slice</code> or
         <code class="code">Array</code> of such numbers, at any index;</p>
 </li>
@@ -158,10 +161,12 @@ mandelbrot 2000: 1588044 points inside</pre>
         else;</p>
 </li>
 <li class="listitem"><p class="para">the functions they call take and answer such numbers,
+        or records and tuples of them,
         do not call themselves, and are made of the same
         stuff;</p>
 </li>
-<li class="listitem"><p class="para">nothing in them builds a record or a string, and
+<li class="listitem"><p class="para">nothing in them builds a string or a record of
+        any other kind, and
         nothing leaves the loop early.</p>
 </li>
 </ul>

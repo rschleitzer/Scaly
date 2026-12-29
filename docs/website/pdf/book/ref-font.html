@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. PdfFont: the Standard Fonts – The pdf Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The pdf Book">
+<link rel="up" href="part-reference.html" title="Part II. Reference">
+<link rel="prev" href="ref-document.html" title="Chapter 9. PdfDocument">
+<link rel="next" href="ref-fontfiles.html" title="Chapter 11. PdfFontFiles: the Font Files of a Directory">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 10. PdfFont: the Standard Fonts</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-document.html" title="Chapter 9. PdfDocument"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-fontfiles.html" title="Chapter 11. PdfFontFiles: the Font Files of a Directory"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text-">
+<section id="ref-font" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>PdfFont: the Standard Fonts</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="ref-font.html#ref-font-numbers"><span class="label">10.1. </span>The Twelve Fonts and Their Numbers</a></li>
+<li class="section"><a href="ref-font.html#ref-font-choosing"><span class="label">10.2. </span>Choosing a Font</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-select"><span class="label">10.2.1. </span><code class="function">select</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-names"><span class="label">10.2.2. </span><code class="function">names</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-base-name"><span class="label">10.2.3. </span><code class="function">base_name</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-characters"><span class="label">10.3. </span>The Characters of a Standard Font</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-encode"><span class="label">10.3.1. </span><code class="function">encode</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-measuring"><span class="label">10.4. </span>Measuring Without a Document</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-text-width"><span class="label">10.4.1. </span><code class="function">text_width</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-width"><span class="label">10.4.2. </span><code class="function">width</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-ascender"><span class="label">10.4.3. </span><code class="function">ascender</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-utf8"><span class="label">10.5. </span>Reading and Writing UTF-8</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-decode"><span class="label">10.5.1. </span><code class="function">decode</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-decoded"><span class="label">10.5.2. </span><code class="function">decoded</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-append"><span class="label">10.5.3. </span><code class="function">append</code></a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="ref-font-indexterm-1" class="indexterm"></span><span id="ref-font-indexterm-2" class="indexterm"></span>The standard fonts are twelve faces a PDF reader brings
+    along, or stands in for with faces of its own: Helvetica, Times and Courier, each upright and
+    italic, medium and bold. A document names them and embeds nothing.
+    <code class="classname">PdfFont</code>, of the module
+    <code class="literal">pdf.Font</code>, is the type that knows them; it also
+    reads UTF-8 for the whole package. Its functions are called on the
+    type, <code class="literal">PdfFont<wbr>.select(...)</code>: no value of it is
+    made.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">use</span> pdf.Font.PdfFont</code></pre>
+<section id="ref-font-numbers" class="section">
+<h2 class="title"><span class="label">10.1. </span>The Twelve Fonts and Their Numbers</h2>
+<p class="para"><span id="ref-font-numbers-indexterm-1" class="indexterm"></span>A standard font is a number from 0 to 11: the number of its
+      family, plus 1 if it is bold, plus 2 if it is italic.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">define</span> PDF_HELVETICA: int <span class="n">0</span>
+<span class="k">define</span> PDF_TIMES: int <span class="n">4</span>
+<span class="k">define</span> PDF_COURIER: int <span class="n">8</span>
+<span class="k">define</span> PDF_BOLD: int <span class="n">1</span>
+<span class="k">define</span> PDF_ITALIC: int <span class="n">2</span>
+<span class="k">define</span> PDF_FONT_COUNT: int <span class="n">12</span></code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">number</th>
+<th class="entry" scope="col">the font, as the file names it</th>
+<th class="entry" scope="col">number</th>
+<th class="entry" scope="col">the font</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">Helvetica</td>
+<td class="entry">2</td>
+<td class="entry">Helvetica-Oblique</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Helvetica-Bold</td>
+<td class="entry">3</td>
+<td class="entry">Helvetica-BoldOblique</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">Times-Roman</td>
+<td class="entry">6</td>
+<td class="entry">Times-Italic</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">Times-Bold</td>
+<td class="entry">7</td>
+<td class="entry">Times-BoldItalic</td>
+</tr>
+<tr class="row"><td class="entry">8</td>
+<td class="entry">Courier</td>
+<td class="entry">10</td>
+<td class="entry">Courier-Oblique</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry">Courier-Bold</td>
+<td class="entry">11</td>
+<td class="entry">Courier-BoldOblique</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-font-numbers-indexterm-2" class="indexterm"></span><code class="constant">PDF_FONT_<wbr>COUNT</code> is where the fonts given
+      to a document begin: the first of them is font 12. A program may
+      compute a standard font's number itself,
+      <code class="literal">PDF_TIMES + PDF_BOLD</code>, or ask for it by
+      name.</p>
+</section>
+<section id="ref-font-choosing" class="section">
+<h2 class="title"><span class="label">10.2. </span>Choosing a Font</h2>
+<section id="ref-font-select" class="section">
+<h3 class="title"><span class="label">10.2.1. </span><code class="function">select</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> select(family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-select-indexterm-1" class="indexterm"></span><span id="ref-font-select-indexterm-2" class="indexterm"></span>Answers the number of the standard font a family name asks
+        for, bold or not, italic or not. The name is searched for
+        words, anywhere in it and whatever the case of its letters, in
+        this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="literal">courier</code>, <code class="literal">mono</code>,
+            <code class="literal">typewriter</code>: Courier;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">sans</code>, <code class="literal">helvetica</code>,
+            <code class="literal">arial</code>: Helvetica;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">times</code>, <code class="literal">serif</code>,
+            <code class="literal">roman</code>, <code class="literal">palatino</code>,
+            <code class="literal">georgia</code>, <code class="literal">schoolbook</code>,
+            <code class="literal">bookman</code>, <code class="literal">garamond</code>:
+            Times;</p>
+</li>
+<li class="listitem"><p class="para">none of these, or an empty name: Helvetica.</p>
+</li>
+</ol>
+</div>
+<p class="para">The order decides where a name has two of the words:
+        <span class="quote">“DejaVu Sans Mono”</span> is Courier, <span class="quote">“Sans
+        Serif”</span> is Helvetica, <span class="quote">“Liberation Serif”</span> is
+        Times. The function always answers a font; it is no way to ask
+        whether a name is known.</p>
+</section>
+<section id="ref-font-names" class="section">
+<h3 class="title"><span class="label">10.2.2. </span><code class="function">names</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> names(family: Slice[u8], word: Slice[u8]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-font-names-indexterm-1" class="indexterm"></span>What <code class="function">select</code> searches with: true when
+        <code class="literal">word</code>, which must be in small letters,
+        occurs in <code class="literal">family</code>, whose capital ASCII
+        letters count as small ones.</p>
+</section>
+<section id="ref-font-base-name" class="section">
+<h3 class="title"><span class="label">10.2.3. </span><code class="function">base_name</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> base_name(font: int) <span class="k">returns</span> Slice[u8]</code></pre>
+<p class="para"><span id="ref-font-base-name-indexterm-1" class="indexterm"></span>Answers the name a font goes by in a PDF file, as the table
+        above has it. A number from 11 on answers the name of font
+        11.</p>
+</section>
+</section>
+<section id="ref-font-characters" class="section">
+<h2 class="title"><span class="label">10.3. </span>The Characters of a Standard Font</h2>
+<p class="para"><span id="ref-font-characters-indexterm-1" class="indexterm"></span><span id="ref-font-characters-indexterm-2" class="indexterm"></span><span id="ref-font-characters-indexterm-3" class="indexterm"></span>A standard font is written with one byte for a character, in
+      the encoding a PDF calls WinAnsiEncoding, which is Windows code
+      page 1252. So it has these characters and no others:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">U+0020 to U+007E, the printing characters of
+          ASCII;</p>
+</li>
+<li class="listitem"><p class="para">U+00A0 to U+00FF, the upper half of Latin-1: the letters
+          with accents of the western European languages, the
+          no-break space, guillemets, the signs for currencies,
+          fractions and so on;</p>
+</li>
+<li class="listitem"><p class="para">the 27 characters code page 1252 has at the codes 128 to
+          159: the euro sign; the low and the curly quotation marks,
+          single and double; the two single guillemets; the ellipsis;
+          the en dash and the em dash; the dagger and the double
+          dagger; the bullet; the per mille sign; the trade mark sign;
+          the florin; the circumflex and the small tilde; and the
+          letters Š, š, Ž, ž, Œ, œ and Ÿ.</p>
+</li>
+</ul>
+</div>
+<p class="para">A few characters the encoding lacks are set as the one that
+      looks the same: the hyphen U+2010, the non-breaking hyphen
+      U+2011 and the minus sign U+2212 as the hyphen-minus; the spaces
+      of fixed width, U+2000 to U+200A, as the space; the horizontal
+      bar U+2015 as the em dash.</p>
+<p class="para"><span id="ref-font-characters-indexterm-4" class="indexterm"></span>Every other character is set as a question mark and measured
+      as one: Greek, Cyrillic, the letters of central Europe beyond the
+      seven named, arrows, signs of mathematics -- and every character
+      below U+0020, a tab and a line end among them.</p>
+<section id="ref-font-encode" class="section">
+<h3 class="title"><span class="label">10.3.1. </span><code class="function">encode</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> encode(ch: u32) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="ref-font-encode-indexterm-1" class="indexterm"></span>Answers the code of a character in the encoding, or 0 when
+        it has none. <code class="function">has_character</code> of a document
+        asks this for a standard font.</p>
+</section>
+</section>
+<section id="ref-font-measuring" class="section">
+<h2 class="title"><span class="label">10.4. </span>Measuring Without a Document</h2>
+<p class="para">The widths of the standard fonts are part of the package, so
+      a run can be measured before there is a document.
+      <code class="function">PdfDocument<wbr>.text_<wbr>width</code> and its kin call
+      these functions for a standard font.</p>
+<section id="ref-font-text-width" class="section">
+<h3 class="title"><span class="label">10.4.1. </span><code class="function">text_width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> text_width(font: int, size: int, text: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-text-width-indexterm-1" class="indexterm"></span>Answers the width of a run of text in a standard font at a
+        size, in the unit of the size. A character the fonts do not
+        have is as wide as the question mark set for it. The font must
+        be a number from 0 to 11.</p>
+</section>
+<section id="ref-font-width" class="section">
+<h3 class="title"><span class="label">10.4.2. </span><code class="function">width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> width(font: int, code: u8) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-width-indexterm-1" class="indexterm"></span>Answers the advance of one code of the encoding -- what
+        <code class="function">encode</code> answered, not a character -- in
+        thousandths of the font size. Every code of the four Courier
+        fonts is 600. In the other fonts a code below 32 and a code
+        the encoding leaves undefined are 0.</p>
+</section>
+<section id="ref-font-ascender" class="section">
+<h3 class="title"><span class="label">10.4.3. </span><code class="function">ascender</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> ascender(font: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-ascender-indexterm-1" class="indexterm"></span><span id="ref-font-ascender-indexterm-2" class="indexterm"></span>How far a family rises above the baseline, and
+        <code class="function">descender</code> how far it falls below it, both
+        positive and in thousandths of the font size:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> descender(font: int) <span class="k">returns</span> int</code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">family</th>
+<th class="entry" scope="col"><code class="function">ascender</code></th>
+<th class="entry" scope="col"><code class="function">descender</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Helvetica</td>
+<td class="entry">718</td>
+<td class="entry">207</td>
+</tr>
+<tr class="row"><td class="entry">Times</td>
+<td class="entry">683</td>
+<td class="entry">217</td>
+</tr>
+<tr class="row"><td class="entry">Courier</td>
+<td class="entry">629</td>
+<td class="entry">157</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The four fonts of a family share their numbers.</p>
+</section>
+</section>
+<section id="ref-font-utf8" class="section">
+<h2 class="title"><span class="label">10.5. </span>Reading and Writing UTF-8</h2>
+<p class="para"><span id="ref-font-utf8-indexterm-1" class="indexterm"></span>The package reads text with these three, and a program that
+      walks a text itself -- to set it character by character, or to
+      break it into lines -- may use them too.</p>
+<section id="ref-font-decode" class="section">
+<h3 class="title"><span class="label">10.5.1. </span><code class="function">decode</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decode(text: Slice[u8], at: size_t) <span class="k">returns</span> u32</code></pre>
+<p class="para"><span id="ref-font-decode-indexterm-1" class="indexterm"></span>Answers the character that begins at
+        <code class="literal">text[at]</code>, or U+FFFD, the replacement
+        character, where the bytes there are no UTF-8: a byte that
+        cannot begin a character, or one whose following bytes are
+        missing or are not continuation bytes. It reads the form and
+        not the number: an overlong form, a surrogate and a number
+        beyond U+10FFFF, which UTF-8 forbids, are answered as the
+        numbers they spell.</p>
+</section>
+<section id="ref-font-decoded" class="section">
+<h3 class="title"><span class="label">10.5.2. </span><code class="function">decoded</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decoded(text: Slice[u8], at: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="ref-font-decoded-indexterm-1" class="indexterm"></span>Answers how many bytes the character at
+        <code class="literal">text[at]</code> takes, 1 to 4; 1 for a byte that
+        begins none, so that a walk always moves on. A loop over a
+        text calls <code class="function">decode</code> and then adds
+        <code class="function">decoded</code> to its place.</p>
+</section>
+<section id="ref-font-append" class="section">
+<h3 class="title"><span class="label">10.5.3. </span><code class="function">append</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> append(<span class="k">mutable</span> to: ref[Array[u8]], ch: u32)</code></pre>
+<p class="para"><span id="ref-font-append-indexterm-1" class="indexterm"></span>Appends a character to an array of bytes as UTF-8, in one
+        to four bytes.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="ref-document.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. PdfDocument</span></a><a rel="next" class="next" href="ref-fontfiles.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. PdfFontFiles: the Font Files of a Directory</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE set PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "docbook/dazy.dtd" [
+  <!ENTITY install-what SYSTEM "scaly/chapters/install-what.xml">
+  <!ENTITY install-installer SYSTEM "scaly/chapters/install-installer.xml">
+  <!ENTITY install-keeping SYSTEM "scaly/chapters/install-keeping.xml">
+  <!ENTITY install-editors SYSTEM "scaly/chapters/install-editors.xml">
+  <!ENTITY install-source SYSTEM "scaly/chapters/install-source.xml">
+  <!ENTITY install-verifying SYSTEM "scaly/chapters/install-verifying.xml">
+
+  <!ENTITY introduction SYSTEM "scaly/chapters/introduction.xml">
+  <!ENTITY tutorial SYSTEM "scaly/chapters/tutorial.xml">
+  <!ENTITY scaling-why SYSTEM "scaly/chapters/scaling-why.xml">
+  <!ENTITY scaling-loops SYSTEM "scaly/chapters/scaling-loops.xml">
+  <!ENTITY scaling-forks SYSTEM "scaly/chapters/scaling-forks.xml">
+  <!ENTITY scaling-lanes SYSTEM "scaly/chapters/scaling-lanes.xml">
+  <!ENTITY scaling-connections SYSTEM "scaly/chapters/scaling-connections.xml">
+  <!ENTITY scaling-gpu SYSTEM "scaly/chapters/scaling-gpu.xml">
+  <!ENTITY scaling-machines SYSTEM "scaly/chapters/scaling-machines.xml">
+  <!ENTITY testing SYSTEM "scaly/chapters/testing.xml">
+  <!ENTITY editors SYSTEM "scaly/chapters/editors.xml">
+  <!ENTITY playground SYSTEM "scaly/chapters/playground.xml">
+  <!ENTITY pitfalls SYSTEM "scaly/chapters/pitfalls.xml">
+  <!ENTITY failures SYSTEM "scaly/chapters/failures.xml">
+  <!ENTITY lexical SYSTEM "scaly/chapters/lexical.xml">
+  <!ENTITY types SYSTEM "scaly/chapters/types.xml">
+  <!ENTITY grammar SYSTEM "scaly/chapters/grammar.xml">
+  <!ENTITY grammar-productions SYSTEM "scaly/grammar.xml">
+  <!ENTITY definitions SYSTEM "scaly/chapters/definitions.xml">
+  <!ENTITY expressions SYSTEM "scaly/chapters/expressions.xml">
+  <!ENTITY controlflow SYSTEM "scaly/chapters/controlflow.xml">
+  <!ENTITY modules SYSTEM "scaly/chapters/modules.xml">
+  <!ENTITY generated-expressions SYSTEM "scaly/generated-expressions.xml">
+  <!ENTITY generated-definitions SYSTEM "scaly/generated-definitions.xml">
+  <!ENTITY generated-choose SYSTEM "scaly/generated-choose.xml">
+  <!ENTITY generated-controlflow SYSTEM "scaly/generated-controlflow.xml">
+  <!ENTITY appendix-tools SYSTEM "scaly/chapters/appendix-tools.xml">
+  <!ENTITY stdlib SYSTEM "scaly/stdlib.xml">
+  <!ENTITY appendix-bootstrap SYSTEM "scaly/chapters/appendix-bootstrap.xml">
+  <!ENTITY appendix-heritage SYSTEM "scaly/chapters/appendix-heritage.xml">
+
+  <!ENTITY dev-overview SYSTEM "scaly/chapters/dev-overview.xml">
+  <!ENTITY dev-building SYSTEM "scaly/chapters/dev-building.xml">
+  <!ENTITY dev-seed SYSTEM "scaly/chapters/dev-seed.xml">
+  <!ENTITY dev-testing SYSTEM "scaly/chapters/dev-testing.xml">
+  <!ENTITY dev-grammar SYSTEM "scaly/chapters/dev-grammar.xml">
+  <!ENTITY dev-modeler SYSTEM "scaly/chapters/dev-modeler.xml">
+  <!ENTITY dev-planner SYSTEM "scaly/chapters/dev-planner.xml">
+  <!ENTITY dev-memory SYSTEM "scaly/chapters/dev-memory.xml">
+  <!ENTITY dev-scaling SYSTEM "scaly/chapters/dev-scaling.xml">
+  <!ENTITY dev-emitter SYSTEM "scaly/chapters/dev-emitter.xml">
+  <!ENTITY dev-cli SYSTEM "scaly/chapters/dev-cli.xml">
+  <!ENTITY dev-runtime SYSTEM "scaly/chapters/dev-runtime.xml">
+  <!ENTITY dev-packages SYSTEM "scaly/chapters/dev-packages.xml">
+  <!ENTITY dev-lsp SYSTEM "scaly/chapters/dev-lsp.xml">
+  <!ENTITY dev-editors SYSTEM "scaly/chapters/dev-editors.xml">
+  <!ENTITY dev-web SYSTEM "scaly/chapters/dev-web.xml">
+  <!ENTITY dev-release SYSTEM "scaly/chapters/dev-release.xml">
+  <!ENTITY dev-portal SYSTEM "scaly/chapters/dev-portal.xml">
+  <!ENTITY dev-books SYSTEM "scaly/chapters/dev-books.xml">
+  <!ENTITY dev-change SYSTEM "scaly/chapters/dev-change.xml">
+]>
+<!-- The Scaly Book: the three handbooks of Scaly as one DocBook document, a
+     set of books. The second, the User's Guide, is the book the site has
+     had as "The Scaly Programming Language": its chapters keep their files
+     and their IDs, after which the pages in website/lang/ are named.
+     tools/set.sh sets the set (docs/books.sh calls it for the site);
+     tools/build.py, asked to check, holds it against its files and the sources. -->
+<set xmlns="http://docbook.org/ns/docbook" version="5.2" xml:lang="en" xml:id="scaly-book">
+  <info>
+    <title>The Scaly Book</title>
+    <subtitle>A language whose programs scale by themselves</subtitle>
+    <abstract>
+      <para>Scaly is a compiled programming language whose memory is
+        managed in regions the compiler infers, and whose loops run in
+        parallel where their bodies allow it. These are its three books.
+        <citetitle>Installation</citetitle> gets it onto a machine and
+        says what the installer does there. The
+        <citetitle>User's Guide</citetitle> is the language: a first
+        program, how a program scales, working with the tools, and the
+        reference down to the grammar. The
+        <citetitle>Developer's Guide</citetitle> says how Scaly is made,
+        for whoever changes it.</para>
+      <para>The three are one DocBook document, a set of books, set by
+        an engine that is written in Scaly.</para>
+    </abstract>
+  </info>
+
+  <book xml:id="book-install">
+    <info>
+      <title>Installation</title>
+      <subtitle>Getting Scaly onto a machine, and keeping it working</subtitle>
+      <abstract>
+        <para>How Scaly gets onto a machine: the systems there are
+          ready-made programs for, what the installer fetches and where
+          it puts it, the route that builds the programs on the machine,
+          a newer version, taking Scaly away again, the extensions for
+          the editors, a build from a checkout, and how a download is
+          checked.</para>
+        <para>This is the first of the three books of
+          <citetitle>The Scaly Book</citetitle>. Using what is installed
+          is the subject of the <citetitle>User's Guide</citetitle>; how
+          the programs are made is in the
+          <citetitle>Developer's Guide</citetitle>.</para>
+      </abstract>
+    </info>
+
+    &install-what;
+    &install-installer;
+    &install-keeping;
+    &install-editors;
+    &install-source;
+    &install-verifying;
+
+    <index xml:id="index-install"/>
+  </book>
+
+  <book xml:id="book-user">
+    <info>
+      <title>User's Guide</title>
+      <subtitle>The Scaly Programming Language</subtitle>
+      <abstract>
+        <para>The language in four parts: a first program, how a program
+          scales, working with the tools and what trips one up, and the
+          reference of what a program says and what it means, down to
+          the grammar.</para>
+        <para>This is the second of the three books of
+          <citetitle>The Scaly Book</citetitle>. Getting Scaly onto a
+          machine is the subject of
+          <citetitle>Installation</citetitle>; how Scaly is made is in
+          the <citetitle>Developer's Guide</citetitle>.</para>
+      </abstract>
+    </info>
+
+    <part xml:id="first-steps">
+      <title>First Steps</title>
+      &introduction;
+      &tutorial;
+    </part>
+
+    <part xml:id="scaling">
+      <title>Scaling</title>
+      &scaling-why;
+      &scaling-loops;
+      &scaling-forks;
+      &scaling-lanes;
+      &scaling-connections;
+      &scaling-gpu;
+      &scaling-machines;
+    </part>
+
+    <part xml:id="working">
+      <title>Working with Scaly</title>
+      &testing;
+      &editors;
+      &playground;
+      &pitfalls;
+      &failures;
+    </part>
+
+    <part xml:id="reference">
+      <title>Language Reference</title>
+      &lexical;
+      &types;
+      &grammar;
+      &definitions;
+      &expressions;
+      &controlflow;
+      &modules;
+    </part>
+
+    &appendix-tools;
+    &stdlib;
+    &appendix-bootstrap;
+    &appendix-heritage;
+
+    <index xml:id="index"/>
+  </book>
+
+  <book xml:id="book-developer">
+    <info>
+      <title>Developer's Guide</title>
+      <subtitle>How Scaly is made, for whoever changes it</subtitle>
+      <abstract>
+        <para>How Scaly is built, and why it is built so: the compiler
+          and its passes, the seed it builds itself from, memory by
+          regions, the run time and the standard packages, the language
+          server, the editors' extensions, Scaly in the browser, a
+          release, the site and these books. Each chapter says what its
+          piece is for, how its parts work together, and what must hold
+          in it: the rules that break when the obvious is done, each
+          with the test that holds it.</para>
+        <para>This is the third of the three books of
+          <citetitle>The Scaly Book</citetitle>. What Scaly does for
+          whoever writes programs in it is in the
+          <citetitle>User's Guide</citetitle>, and getting it onto a
+          machine in <citetitle>Installation</citetitle>.</para>
+      </abstract>
+    </info>
+
+    <part xml:id="part-dev-work">
+      <title>Getting to Work</title>
+      &dev-overview;
+      &dev-building;
+      &dev-seed;
+      &dev-testing;
+    </part>
+
+    <part xml:id="part-dev-compiler">
+      <title>The Compiler</title>
+      &dev-grammar;
+      &dev-modeler;
+      &dev-planner;
+      &dev-memory;
+      &dev-scaling;
+      &dev-emitter;
+      &dev-cli;
+    </part>
+
+    <part xml:id="part-dev-runtime">
+      <title>The Run Time and the Packages</title>
+      &dev-runtime;
+      &dev-packages;
+    </part>
+
+    <part xml:id="part-dev-around">
+      <title>Around the Compiler</title>
+      &dev-lsp;
+      &dev-editors;
+      &dev-web;
+    </part>
+
+    <part xml:id="part-dev-release">
+      <title>Releases, the Site and the Books</title>
+      &dev-release;
+      &dev-portal;
+      &dev-books;
+      &dev-change;
+    </part>
+
+    <index xml:id="index-developer"/>
+  </book>
+</set>

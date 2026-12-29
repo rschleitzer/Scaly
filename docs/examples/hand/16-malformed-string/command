@@ -1,0 +1,1 @@
+scaly run "$ROOT/tests/regress/trap_malformed_string.scaly" 2> /dev/null

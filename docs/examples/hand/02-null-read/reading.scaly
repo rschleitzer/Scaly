@@ -1,0 +1,7 @@
+define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+    p.x
+
+print "reading"
+print "`x_of(null)`"

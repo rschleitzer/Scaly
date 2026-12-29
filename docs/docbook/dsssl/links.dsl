@@ -9,13 +9,34 @@
       (make sequence color: %link-color% content)
       content))
 
+;; The book of a set that is set alone (%set-book%): the element that has
+;; the ID, where it is a book; an empty list where none is asked for, and
+;; for an ID no book has.
+(define (set-book)
+  (let ((book (if %set-book% (target-of %set-book%) (empty-node-list))))
+    (if (and (not (node-list-empty? book)) (equal? (gi book) "book"))
+        book
+        (empty-node-list))))
+
+;; Is this element on no page here: in another book than the one that
+;; is set alone?
+(define (not-on-a-page? to)
+  (let ((book (set-book)))
+    (and (not (node-list-empty? book))
+         (let loop ((n to))
+           (cond ((node-list-empty? n) #t)
+                 ((node-list=? n book) #f)
+                 (else (loop (parent n))))))))
+
 ;; What references.dsl asks of whoever sets a reference. The page an
 ;; element begins on, behind the word for it ("page 12") where a key of
-;; the words is given.
+;; the words is given; #f for an element that is on no page here.
 (define (reference-page to key)
-  (sosofo-append
-    (if key (literal (gentext key to) " ") (empty-sosofo))
-    (page-of to)))
+  (if (not-on-a-page? to)
+      #f
+      (sosofo-append
+        (if key (literal (gentext key to) " ") (empty-sosofo))
+        (page-of to))))
 
 ;; A text in italics (italic?), or as the text around it.
 (define (reference-posture italic? content)
@@ -40,11 +61,21 @@
     destination: (sgml-document-address href "")
     (link-look content)))
 
-;; A link to an element of the document.
+;; A link to an element of the document. To one that is on no page here
+;; -- in another book of a set of which one book is set -- there is no
+;; way: what would be the link is text.
 (define (link-to-node to content)
-  (make link
-    destination: (node-list-address to)
-    content))
+  (if (not-on-a-page? to)
+      content
+      (make link
+        destination: (node-list-address to)
+        content)))
+
+;; A reference to an element: a link with the look of one, or text.
+(define (reference-link to content)
+  (if (not-on-a-page? to)
+      content
+      (link-to-node to (link-look content))))
 
 ;; The content of an element with the link its attributes ask for around
 ;; it: xlink:href leads to an address, linkend to an element, the def of
@@ -83,14 +114,13 @@
                        (empty-sosofo))
                    (link-note nd)))))
           ((not (node-list-empty? to))
-           (link-to-node to
-             (link-look
-               (if empty?
-                   (let ((end (target-of (attr "endterm"))))
-                     (if (node-list-empty? end)
-                         (reference-text to)
-                         (with-mode again (process-node-list (children end)))))
-                   (process-children)))))
+           (reference-link to
+             (if empty?
+                 (let ((end (target-of (attr "endterm"))))
+                   (if (node-list-empty? end)
+                       (reference-to to)
+                       (in-other-book to (with-mode again (process-node-list (children end))))))
+                 (process-children))))
           (else (make sequence (process-children))))))
 
 ;; A link into another document. Where that is a book of the same set
@@ -104,8 +134,7 @@
         (to (olink-target))
         (empty? (empty-element? (current-node))))
     (cond ((not (node-list-empty? to))
-           (link-to-node to
-             (link-look (if empty? (reference-said to) (process-children)))))
+           (reference-link to (if empty? (reference-said to) (process-children))))
           (empty?
            (make sequence
              font-posture: 'italic
@@ -119,7 +148,7 @@
   (let ((to (target-of (attr "linkend"))))
     (if (node-list-empty? to)
         (make sequence (literal (gentext "xref-missing")))
-        (link-to-node to (link-look (xref-text))))))
+        (reference-link to (xref-text)))))
 
 ;; The parts of an extended link say where it goes and are nothing on a
 ;; page.
@@ -131,5 +160,5 @@
 (define (reference-or-content attribute)
   (let ((to (target-of (attr attribute))))
     (if (and (not (node-list-empty? to)) (empty-element? (current-node)))
-        (link-to-node to (reference-text to))
+        (link-to-node to (reference-to to))
         (process-children))))

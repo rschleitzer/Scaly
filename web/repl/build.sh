@@ -67,11 +67,12 @@ if [ ! -x "$DAZZLE" ]; then
   echo "web/repl/build.sh: no DSSSL engine at $DAZZLE for the tour -- run ./mkp with the dazzle checkout beside this one" >&2
   exit 3
 fi
-# in docs/ (the catalog there names the declaration that reads XML), the file moved out
-(cd "$TREE/docs" && rm -f tour-steps.htm && SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-tour.dsl scaly-spec.xml)
+# in docs/, each read with the declaration of the outfit for DocBook
+# (docbook/xml.dcl, named before the document), the file moved out
+(cd "$TREE/docs" && rm -f tour-steps.htm && SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-tour.dsl docbook/xml.dcl scaly-book.xml)
 mv "$TREE/docs/tour-steps.htm" "$OUT/tour-steps.htm"
 for doc in scaly-playground.xml scaly-playground.de.xml; do
-  (cd "$TREE/docs" && rm -f playground-steps*.htm && SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-playground.dsl "$doc")
+  (cd "$TREE/docs" && rm -f playground-steps*.htm && SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-playground.dsl docbook/xml.dcl "$doc")
   mv "$TREE"/docs/playground-steps*.htm "$OUT/"
 done
 cp "$TREE/docs/website/scaly-lizard.svg" "$OUT/lizard.svg"

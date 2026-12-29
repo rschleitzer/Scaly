@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. What Scales by Itself – The Scaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Book">
+<link rel="up" href="part-dev-compiler.htm" title="Part II. The Compiler">
+<link rel="prev" href="dev-memory.htm" title="Chapter 8. Memory by Regions">
+<link rel="next" href="dev-emitter.htm" title="Chapter 10. From the Plan to a Program">
+<link rel="index" href="index-developer.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-compiler.htm">Part II. The Compiler</a></li><li><span aria-current="page">Chapter 9. What Scales by Itself</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-memory.htm" title="Chapter 8. Memory by Regions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.htm" title="Part II. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-emitter.htm" title="Chapter 10. From the Plan to a Program"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-scaling" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>What Scales by Itself</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-parts"><span class="label">9.1. </span>The Parts and Where They Meet</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-planner"><span class="label">9.2. </span>The Verdict: <code class="classname">TaskPlanner</code></a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-reports"><span class="label">9.3. </span>The Reports of the Compiler</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver"><span class="label">9.4. </span>The Driver the Compiler Emits</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-task"><span class="label">9.4.1. </span>The Task Function and Its Cell</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-gates"><span class="label">9.4.2. </span>The Gates</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-sites"><span class="label">9.4.3. </span>What a Loop Remembers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-faults"><span class="label">9.4.4. </span>Reductions and Faults</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-pool"><span class="label">9.5. </span>The Pool of Workers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-forks"><span class="label">9.6. </span>Recursion That Forks</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-fibers"><span class="label">9.7. </span>Fibers, the Scheduler and Channels</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-card"><span class="label">9.8. </span>A Loop as a Kernel for the Card</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines"><span class="label">9.9. </span>Rounds on Other Machines</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-nodes"><span class="label">9.9.1. </span>Nodes</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-helpers"><span class="label">9.9.2. </span>Helpers</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-environment"><span class="label">9.10. </span>The Variables That Decide</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must"><span class="label">9.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-unknown-blocks"><span class="label">9.11.1. </span>What the Classifier Does Not Know Blocks the Loop</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keyword"><span class="label">9.11.2. </span>A C Function Declared <code class="code">function</code> Is Trusted Only Where It Reaches Nothing Outside</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-foundation"><span class="label">9.11.3. </span>The Engine Drives No Loop of Its Own Foundation</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-words"><span class="label">9.11.4. </span>The Words of a Verdict Are Printed in the Book</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-two-windows"><span class="label">9.11.5. </span>A Cold Loop Forks Only After Two Windows in a Row Over the Gate</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-remeasure"><span class="label">9.11.6. </span>A Promoted Loop Is Measured Again</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-poll"><span class="label">9.11.7. </span>The Cancel Word Is Read With a Load LLVM May Not Move</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guarded"><span class="label">9.11.8. </span>A Program That Catches Nothing Sees No Change From a Fault on a Worker</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-fp-order"><span class="label">9.11.9. </span>A Floating-Point Reduction Is Folded Round by Round, in the Rounds' Order</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> Answers 1 on a Worker</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>The Suites</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-scaling-indexterm-1" class="indexterm"></span>A Scaly program writes a plain <code class="code">for</code>, a function
+    that calls itself twice, a server that handles one connection in one
+    routine, and the same program uses every core, the graphics card and
+    other machines where that pays. The User's Guide says what a program
+    may count on (<a class="xref" href="scaling-why.htm">Chapter 3, “Why Scaly Can Scale” in <cite>User's Guide</cite></a> to
+    <a class="xref" href="scaling-machines.htm">Chapter 9, “More Than One Machine” in <cite>User's Guide</cite></a>). This chapter says how it is
+    built: which part of the compiler decides that the rounds of a loop
+    cannot see each other, what the compiler emits for such a loop, what
+    the running program decides and where, and which part of the standard
+    package carries the work to the cores, to the card and to helpers on
+    other machines. The lanes of one core
+    (<a class="xref" href="scaling-lanes.htm">Chapter 6, “Lanes” in <cite>User's Guide</cite></a>) are not this chapter's.</p>
+<section id="dev-scaling-parts" class="section">
+<h2 class="title"><span class="label">9.1. </span>The Parts and Where They Meet</h2>
+<p class="para"><span id="dev-scaling-parts-indexterm-1" class="indexterm"></span>Almost nothing of it is in the language. There is no
+      syntax for a parallel loop, so the parser and the model know
+      nothing of one; the single word that belongs here is
+      <code class="code">relaxed</code>, which the planner hands on as a mark of a
+      loop (<code class="property">is_relaxed</code>). Everything else begins
+      behind the planner, on the finished plan, and it has three
+      layers.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The verdict</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>TaskPlanner<wbr>.scaly</code>
+            walks the body of every <code class="code">for</code> of the plan and
+            answers whether its rounds may run in any order and at once,
+            or names the first thing that stands in the way
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-planner">Section 9.2</a>).
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuKernel<wbr>.scaly</code>
+            asks a loop that passed whether a graphics card could run
+            it, and
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuMsl<wbr>.scaly</code>
+            writes such a loop as the source of a kernel
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-card">Section 9.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The driver</dt>
+<dd class="listitem"><p class="para">The emitter
+            (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>)
+            asks the verdict at every <code class="code">for</code> it emits
+            (<code class="function">emit_for</code>,
+            <code class="function">promote_for</code>). A loop that passed is
+            emitted twice: once in place, with the code that measures
+            its rounds and decides, and once as a function of its own
+            that runs a stretch of rounds on another thread
+            (<code class="function">emit_parallel_for</code>,
+            <a class="xref" href="dev-scaling.htm#dev-scaling-driver">Section 9.4</a>). That the decision is
+            code of the program, emitted at the loop, and not a routine
+            of a library, is what lets a loop that is not worth it cost
+            nothing. A function that calls itself twice is emitted in
+            several bodies by the same file
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-forks">Section 9.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The run time</dt>
+<dd class="listitem"><p class="para">The standard package has the rest:
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>
+            with the pool of workers, the group a wave of work is
+            waited for through, the fork-join of calls, and the fibers,
+            the scheduler and the channels that many connections at
+            once are made of (<a class="xref" href="dev-scaling.htm#dev-scaling-pool">Section 9.5</a>,
+            <a class="xref" href="dev-scaling.htm#dev-scaling-fibers">Section 9.7</a>);
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<span class="nb">/g</span>pu/</code> with
+            the host of a kernel; and
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>
+            with nodes, messages and helpers
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-machines">Section 9.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The three layers meet in names. The emitted driver calls the
+      run time by the mangled names of its routines, which stand as
+      strings in the emitter (<code class="function">get_parfor_<wbr>runtime_fn</code>);
+      the card and the helpers are asked at the driver's gates, before
+      the cores are (<code class="function">emit_gpu_<wbr>offer</code>,
+      <code class="function">emit_cluster_<wbr>offer</code>). So the order in which a
+      heavy loop is offered is: the card, the helpers, the cores.</p>
+</section>
+<section id="dev-scaling-planner" class="section">
+<h2 class="title"><span class="label">9.2. </span>The Verdict: <code class="classname">TaskPlanner</code></h2>
+<p class="para"><span id="dev-scaling-planner-indexterm-1" class="indexterm"></span><span id="dev-scaling-planner-indexterm-2" class="indexterm"></span><span id="dev-scaling-planner-indexterm-3" class="indexterm"></span>The <code class="classname">TaskPlanner</code> is a pass over the
+      plan, between the planner and the emitter. What a round may do is
+      said for the user in <a class="xref" href="scaling-loops.htm#scaling-loops-round">Section 4.2, “What a Round May Do” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="scaling-loops.htm#scaling-loops-order">Section 4.3, “What Keeps a Loop in Order” in <cite>User's Guide</cite></a>; here is how the pass comes
+      to it.</p>
+<p class="para">It has two ways in and one classifier.
+      <code class="function">analyze</code> walks every planned function and the
+      statements at the top level, classifies each <code class="code">for</code> it
+      meets (<code class="function">classify_for</code>) and keeps a report:
+      three lists side by side, the file, the place and the verdict of
+      each loop, in the order of the walk. The compiler's reports call
+      it (<a class="xref" href="dev-scaling.htm#dev-scaling-reports">Section 9.3</a>), and so does the
+      language server, which shows the verdict above each
+      <code class="code">for</code>
+      (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>tasklens<wbr>.scaly</code>).
+      The emitter does not read
+      that report. It keeps one <code class="classname">TaskPlanner</code> of
+      its own (<code class="property">parfor_<wbr>checker</code>) and asks
+      <code class="function">loop_promotable</code> at each <code class="code">for</code> it
+      is about to emit. Both go through
+      <code class="function">classify_body</code>, so the report and the emitted
+      program cannot disagree.</p>
+<p class="para"><code class="function">classify_body</code> resets the state of one
+      classification (the fields whose names begin with
+      <code class="literal">cls_</code>), walks the body, and then asks three
+      questions that need the whole body:
+      <code class="function">check_<wbr>kept_<wbr>values</code>,
+      <code class="function">check_<wbr>reductions</code> and
+      <code class="function">check_puts</code>. The walk stops caring at the
+      first thing that blocks: <code class="function">block</code> and
+      <code class="function">block_<wbr>named</code> record a reason once, and every
+      later call is ignored. The verdict is therefore the text
+      <code class="literal">parallel</code>, or <code class="literal">blocked: </code>
+      followed by the first reason found, never a list.</p>
+<p class="para">The walk is made of four families of routines, each a
+      recursion over the same shapes of the plan:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">cls_statement</code>, <code class="function">cls_operand</code>, <code class="function">cls_call</code>, <code class="function">cls_write_<wbr>target</code></dt>
+<dd class="listitem"><p class="para">The body itself. A name bound inside the body is the
+            round's own (<code class="function">is_local</code>); a name whose
+            initializer can hand it a reference to something outside
+            the loop is not, whatever it is called
+            (<code class="property">cls_aliased</code>,
+            <code class="function">value_<wbr>can_<wbr>alias</code>): without that,
+            <code class="code">let r outer</code> followed by a write through
+            <code class="code">r</code> would pass. A <code class="code">return</code>, a
+            <code class="code">throw</code>, a <code class="code">break</code> of the loop itself
+            and a labeled jump out of the body each block the loop
+            (<code class="property">cls_depth</code>,
+            <code class="function">label_<wbr>leaves_body</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">effectively_pure</code> and the routines whose names begin with <code class="literal">pw_</code></dt>
+<dd class="listitem"><p class="para">What a called routine does, proved through everything
+            it calls and remembered by mangled name
+            (<code class="property">pure_memo_<wbr>names</code>). A routine declared
+            <code class="code">function</code> is trusted without a walk, because
+            the compiler checks that keyword elsewhere
+            (<code class="function">keyword_<wbr>is_<wbr>trusted</code>); the body of a
+            procedure is walked. A C function is harmless only if it is
+            in a list (<code class="function">extern_<wbr>is_<wbr>benign</code>), a
+            mutable global only if it is on a short list of the
+            allocator's and its tracing's own
+            (<code class="function">global_<wbr>is_<wbr>sanctioned</code>), and four
+            routines of the standard package that only read the world
+            outside may be called by rounds at once
+            (<code class="function">is_read_<wbr>primitive</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">callee_<wbr>verdict</code>, <code class="function">declared_mask</code>, <code class="function">masked_<wbr>args_<wbr>local</code></dt>
+<dd class="listitem"><p class="para">One call, judged. A callee must be free of effects, and
+            every argument at a position the callee may write must be
+            the round's own; an argument that is only read may come
+            from outside the loop. That is what lets a round read a
+            container made before the loop while a routine that changes
+            its receiver demands a receiver the round made itself.
+            Which positions a callee writes is read off its
+            declaration: the parameters marked <code class="code">mutable</code>,
+            none for a <code class="code">function</code>, and every page parameter
+            — two rounds that allocate on one page would race. The
+            compiler checks those marks against the body elsewhere, so
+            no body is walked for them, with one exception: an
+            initializer, whose first input is the new object itself, is
+            still walked (<code class="function">written_mask</code> and the
+            routines whose names begin with <code class="literal">wr_</code>,
+            which compute a set of written positions from a
+            body).</p>
+<p class="para">A callee is met in one of three forms, and the reason a
+            blocked loop is given depends on the form. A routine with a
+            body is walked (<code class="literal">transitively impure call</code>).
+            A routine of another package stands in the plan as a
+            declaration without a body: it is taken by its keyword if
+            it is a <code class="code">function</code>, and, if it is a procedure,
+            by what the package's generated interface says of it
+            (<code class="property">contained</code>,
+            <code class="methodname">WriteCensus<wbr>.mark_<wbr>stub_<wbr>purity</code>).
+            Anything else without a body is treated as a C function is,
+            harmless only if listed
+            (<code class="literal">extern call</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_is_<wbr>disjoint</code>, <code class="function">index_form</code>, <code class="function">forwarded_put</code>, <code class="function">check_puts</code></dt>
+<dd class="listitem"><p class="para">The one write to something the round did not make that
+            is allowed without being a reduction: a <code class="code">put</code>
+            into a vector at an index of which the pass can show that
+            no two rounds compute the same one. The index is taken
+            apart into a form — the counter, the counter and a value
+            that stays the same, a row of a table with an inner counter
+            below the row's width — and afterwards every other use of
+            the same vector in the body is held against the slot
+            (<code class="literal">reads beside the slot it puts into</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-scaling-planner-indexterm-4" class="indexterm"></span>A reduction (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Section 4.4, “Sums, Products and the Largest” in <cite>User's Guide</cite></a>) is
+      found by <code class="function">try_reduction_<wbr>action</code> and
+      <code class="function">try_reduction_if</code> and kept as a name and a
+      number in <code class="property">red_names</code> and
+      <code class="property">red_ops</code>. The number is the operation the
+      emitter combines the parts with: for whole numbers the code of
+      LLVM's atomic read-modify-write (1 add, 3 and, 5 or, 6 xor, 7 and
+      8 the signed largest and smallest, 9 and 10 the unsigned), for
+      floating point 20 for a sum and 21 for a product, which the
+      emitter treats in another way
+      (<a class="xref" href="dev-scaling.htm#dev-scaling-must-fp-order">Section 9.11.9</a>). There is no number
+      for a product of whole numbers: such a loop is blocked as one
+      that writes a variable it did not make.
+      <code class="function">check_<wbr>reductions</code> then counts every
+      occurrence of the variable in the body and blocks the loop if
+      one of them is not part of its update.</p>
+<p class="para">A round that keeps a value it built — a string put into its
+      slot (<a class="xref" href="scaling-loops.htm#scaling-loops-kept">Section 4.5, “Values a Round Keeps” in <cite>User's Guide</cite></a>) — sets
+      <code class="property">cls_keeps</code>, and the emitter then runs the
+      wave on pages the surrounding code adopts. A body that also takes
+      an address with <code class="code">&#38;</code> is blocked
+      (<code class="function">check_<wbr>kept_<wbr>values</code>): the kept value could
+      point into the stack frame of the thread that ran the round.</p>
+<p class="para">The pass has a second, smaller job. Asked to
+      (<code class="property">census_<wbr>while</code>), it also looks at every
+      <code class="code">while</code>: is it a counted loop — one comparison of a
+      plain variable, one step of that variable among the top-level
+      statements of the body — and would its body pass as the body of a
+      <code class="code">for</code> (<code class="function">classify_<wbr>while</code>,
+      <code class="function">find_counter</code>)? Nothing but a report reads
+      the answer; the emitter never drives a <code class="code">while</code>.</p>
+</section>
+<section id="dev-scaling-reports" class="section">
+<h2 class="title"><span class="label">9.3. </span>The Reports of the Compiler</h2>
+<p class="para"><span id="dev-scaling-reports-indexterm-1" class="indexterm"></span><span id="dev-scaling-reports-indexterm-2" class="indexterm"></span><span id="dev-scaling-reports-indexterm-3" class="indexterm"></span><span id="dev-scaling-reports-indexterm-4" class="indexterm"></span>Whether a loop runs in parallel shows nowhere in a
+      program's output. Five options of <b class="command">scalyc</b> are
+      where the verdicts can be read on a command line, and the suites
+      read them there; in an editor the language server shows the same
+      verdicts. The options are handled together in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>: one
+      <code class="classname">TaskPlanner</code> is made and
+      <code class="function">analyze</code> runs once, with
+      <code class="property">census_<wbr>while</code> set for
+      <code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code> and <code class="property">keep_fors</code>
+      set where a later pass needs the loops themselves. With no output
+      file asked for, the compiler ends after the reports with status
+      0.</p>
+<p class="para">The program used below has a loop of each kind:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> half(x: f32) <span class="k">returns</span> f32
+    x * (<span class="n">0</span>.<span class="n">5</span> <span class="k">as</span> f32)
+
+<span class="k">let</span> n <span class="n">1000</span>
+<span class="k">var</span> out Vector[f32](n <span class="k">as</span> size_t)
+<span class="k">for</span> i <span class="k">in</span> n
+    out.put(i <span class="k">as</span> size_t, half(i <span class="k">as</span> f32))
+
+<span class="k">var</span> total <span class="n">0</span>
+<span class="k">for</span> i <span class="k">in</span> n
+    total := total + i
+
+<span class="k">var</span> seen Array[int]()
+<span class="k">for</span> i <span class="k">in</span> <span class="n">4</span>
+    seen.add(i)
+
+<span class="k">var</span> k <span class="n">0</span>
+<span class="k">while</span> k &#60; n
+{
+    out.put(k <span class="k">as</span> size_t, half(k <span class="k">as</span> f32))
+    k := k + <span class="n">1</span>
+}
+print <span class="s">"`total` `seen.length`"</span></code></pre>
+<p class="para"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> prints a line that counts, then
+      a line for each <code class="code">for</code>
+      (<code class="function">print_<wbr>task_plan</code>):</p>
+<pre class="screen">
+$ scalyc --task-plan rounds.scaly
+task-plan: 3 for-loops, 2 parallelizable
+task-plan: rounds.scaly:6:1: parallel
+task-plan: rounds.scaly:10:1: parallel
+task-plan: rounds.scaly:14:1: blocked: transitively impure call add</pre>
+<p class="para">Below the loops it lists the pairs of calls of a recursion
+      that may fork (<code class="function">print_<wbr>fork_plan</code>). Those are
+      not the <code class="classname">TaskPlanner</code>'s: the emitter finds
+      them while it emits, so for this report alone the compiler emits
+      the module in memory and throws it away.</p>
+<p class="para"><code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code> counts the
+      <code class="code">while</code> loops of everything the program uses, the
+      standard package's routines included, and says of each whether it
+      is counted and whether its body would pass
+      (<code class="function">print_<wbr>loop_<wbr>census</code>). Here the lines of the
+      package's own loops are filtered out:</p>
+<pre class="screen">
+$ scalyc --loop-census rounds.scaly | grep -v /packages/
+loop-census: 5 while-loops, 1 counted, 1 parallelizable
+loop-census: rounds.scaly:18:1: parallel</pre>
+<p class="para">A loop that is not counted says why
+      (<code class="literal">not counted: condition binds a name</code>, for
+      instance), a counted one whose body does not pass says
+      <code class="literal">blocked: </code> and the reason a <code class="code">for</code>
+      would get. The census is a measure of how much of a program
+      written with <code class="code">while</code> the engine could reach; it
+      changes nothing in what is emitted.</p>
+<p class="para"><code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> hands every loop of the report to
+      <code class="classname">GpuKernel</code>
+      (<code class="function">print_<wbr>gpu_plan</code>):</p>
+<pre class="screen">
+$ scalyc --gpu-plan rounds.scaly
+gpu-plan: 3 for-loops, 2 parallel, 2 kernels
+gpu-plan: rounds.scaly:6:1: kernel (metal): out out; calls half; not webgpu: floating point, and the loop is not relaxed
+gpu-plan: rounds.scaly:10:1: kernel (metal): reduces total; not webgpu: the counter i, used outside a cast, is a 64-bit integer
+gpu-plan: rounds.scaly:14:1: no kernel: blocked: transitively impure call add</pre>
+<p class="para">A loop the <code class="classname">TaskPlanner</code> blocked is no
+      kernel for the reason it gave. A kernel names the backends that
+      may run it, then what it takes, gives and calls, then — where
+      only Metal may — what keeps it from WebGPU.
+      <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code> and <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code> print
+      the source <code class="classname">GpuMsl</code> writes for each kernel,
+      in the Metal Shading Language and in WGSL. The first kernel of
+      the program:</p>
+<pre class="screen">
+$ scalyc --gpu-msl rounds.scaly | head -23
+gpu-msl: rounds.scaly:6:1: kernel
+#include &#60;metal_stdlib&#62;
+using namespace metal;
+#pragma METAL fp math_mode(safe)
+#pragma METAL fp contract(off)
+static float f0(float p0, thread uint&#38; F)
+{
+    const float t0 = p0 * 0.5f;
+    return t0;
+    return 0.0f;
+}
+kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1)]], device float* o0 [[buffer(2)]], uint gid [[thread_position_in_grid]])
+{
+    uint F = 0u;
+    const long v0 = (long)gid;
+    do
+    {
+        const float t0 = (float)v0;
+        const float t1 = f0(t0, F);
+        o0[gid] = t1;
+    } while (false);
+    if (F != 0u) atomic_store_explicit(FLT, 1u, memory_order_relaxed);
+}</pre>
+<p class="para">Everything <a class="xref" href="dev-scaling.htm#dev-scaling-card">Section 9.8</a> says of a
+      kernel can be read off it: the generated names, one operation in
+      a statement, the two lines that forbid the card to round
+      otherwise than the processor, and the fault flag
+      <code class="literal">F</code> that every function carries.</p>
+</section>
+<section id="dev-scaling-driver" class="section">
+<h2 class="title"><span class="label">9.4. </span>The Driver the Compiler Emits</h2>
+<p class="para"><span id="dev-scaling-driver-indexterm-1" class="indexterm"></span><span id="dev-scaling-driver-indexterm-2" class="indexterm"></span><a class="xref" href="scaling-loops.htm#scaling-loops-when">Section 4.6, “When the Cores Are Worth It” in <cite>User's Guide</cite></a> says what a program
+      experiences: a loop starts on one core, measures itself, and is
+      handed to the pool when the rounds left are worth it. All of that
+      is code <code class="function">emit_parallel_for</code> writes at the
+      place of the loop.</p>
+<section id="dev-scaling-driver-task" class="section">
+<h3 class="title"><span class="label">9.4.1. </span>The Task Function and Its Cell</h3>
+<p class="para">The body is emitted a second time as a function of its own
+        with private linkage, the <em class="emphasis">task function</em>.
+        It takes one address, that of a <em class="emphasis">cell</em>, and
+        runs the rounds of a stretch: the cell holds the bounds of the
+        stretch, then what the body uses of the names around the loop
+        (its captures: a value, or the address of a vector the rounds
+        read or put into), then the address
+        of the wave's cancel word, then — only where they are needed —
+        the place the kept pages are handed to and one address for each
+        reduction's variable. A loop over a sequence is drained
+        into a flat array of element addresses at the moment it forks,
+        not before, and its cell holds that array beside the bounds. The cells of a wave lie on the page of
+        the wave's group and go with it.</p>
+<p class="para">A stretch has a region of its own: what its rounds build
+        and drop is released when the stretch ends. A wave that keeps
+        values runs each stretch on a page from the heap instead, and
+        after the wave those pages become pages of the function the
+        loop stands in — the page they
+        would have lived on had the loop run in order: a stretch hands
+        its page to a list
+        (<code class="function">scaly_<wbr>region_<wbr>adopt_push</code>), and the thread
+        that waited takes the list in
+        (<code class="function">scaly_<wbr>region_<wbr>adopt_<wbr>drain</code>).</p>
+<p class="para">A loop over a range whose body has a static weight of at most
+        <code class="constant">PARFOR_<wbr>LIGHT</code> runs its stretch in blocks of
+        <code class="constant">PARFOR_<wbr>BLOCK</code> rounds, with the test for the
+        cancel word and the bound once for each block and an inner loop
+        of nothing but rounds, which LLVM can then vectorize. A heavier
+        body tests in every round.</p>
+</section>
+<section id="dev-scaling-driver-gates" class="section">
+<h3 class="title"><span class="label">9.4.2. </span>The Gates</h3>
+<p class="para"><span id="dev-scaling-driver-gates-indexterm-1" class="indexterm"></span>In place, the loop runs its rounds one after the other
+        and reads the clock at checkpoints. The first checkpoint lies
+        at 256 divided by the body's static weight
+        (<code class="function">parfor_<wbr>weight_<wbr>action</code>), at least at round
+        1, so that a body known to be tiny reads no clock for a while
+        and a body with calls is measured almost at once; from there
+        the checkpoints lie twice as far apart each time. The numbers
+        the code decides by are constants in
+        <code class="function">emit_parallel_for</code>; times are kept in
+        nanoseconds and a round's cost multiplied by 1024, so that a
+        round of less than a nanosecond is not zero.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">what</th>
+<th class="entry" scope="col">the bar</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a measurement counts</td>
+<td class="entry">4096 ns have passed since its base</td>
+</tr>
+<tr class="row"><td class="entry">a loop over a range is handed on (the fork gate)</td>
+<td class="entry">the rounds left, at the measured cost, come to 131072 ns or more</td>
+</tr>
+<tr class="row"><td class="entry">a loop over a sequence is handed on</td>
+<td class="entry">65536 ns have passed (how many rounds are left is not known)</td>
+</tr>
+<tr class="row"><td class="entry">one window is enough</td>
+<td class="entry">a round measured at 50 ms or more</td>
+</tr>
+<tr class="row"><td class="entry">a stretch is at least</td>
+<td class="entry">16384 ns of work, and at least a quarter of what each worker would get of the rounds left</td>
+</tr>
+<tr class="row"><td class="entry">a site's cost is published without a fork</td>
+<td class="entry">16384 ns measured over 512 rounds or more</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A fork from a cold loop needs two windows in a row over the
+        gate (<a class="xref" href="dev-scaling.htm#dev-scaling-must-two-windows">Section 9.11.5</a>). Where a
+        fork is decided, the driver asks
+        <code class="methodname">TaskPool.ncpu</code>; with one worker it runs
+        on in place. Otherwise it cuts the rounds left into stretches,
+        takes the thread's pool
+        (<code class="methodname">TaskPool<wbr>.default_pool</code>), makes a group
+        (<code class="methodname">TaskGroup<wbr>.create</code>), submits one cell
+        for each stretch (<code class="methodname">TaskPool<wbr>.submit</code>) and
+        waits (<code class="methodname">TaskGroup.wait</code>). At least one
+        stretch is always submitted, so the wait never waits for an
+        empty group.</p>
+</section>
+<section id="dev-scaling-driver-sites" class="section">
+<h3 class="title"><span class="label">9.4.3. </span>What a Loop Remembers</h3>
+<p class="para"><span id="dev-scaling-driver-sites-indexterm-1" class="indexterm"></span>Each loop of the source — each <em class="emphasis">site</em> —
+        has globals of its own in the module: per thread a sum of the
+        work it has seen, two sums for calibration and three small
+        counters for measuring again, and one cell for the whole
+        process that holds the cost of a round as published, 0 while
+        the site is cold. A fork publishes the measured cost;
+        so does a site that never forks but has run often enough to be
+        measured from entry to exit. A site with a published cost is
+        <em class="emphasis">promoted</em>: it decides at its head, by a
+        division and a comparison, whether the whole range is handed on
+        or run in place, and reads no clock at all.</p>
+<p class="para">A promoted site is measured again all the same
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-remeasure">Section 9.11.6</a>): a run in place
+        is timed from entry to exit, every time where it is long enough
+        for two clock reads to cost a few hundredths of it and by
+        sample otherwise, and every 64th run that would fork at the
+        head runs as a cold one instead, a probe.</p>
+</section>
+<section id="dev-scaling-driver-faults" class="section">
+<h3 class="title"><span class="label">9.4.4. </span>Reductions and Faults</h3>
+<p class="para">For a reduction over whole numbers each stretch folds on a
+        copy that starts at the operation's identity and combines its
+        part into the variable with one atomic operation at its end;
+        the variable must be a slot of the function's stack, or the
+        loop is emitted in order. A floating-point reduction goes
+        another way, said under
+        <a class="xref" href="dev-scaling.htm#dev-scaling-must-fp-order">Section 9.11.9</a>.</p>
+<p class="para"><span id="dev-scaling-driver-faults-indexterm-1" class="indexterm"></span>A round that fails on a worker — an index out of bounds,
+        say — cannot jump to a handler on the stack of the thread that
+        started the loop. <code class="methodname">TaskGroup<wbr>.create</code>
+        notes whether that thread stood inside a <code class="code">try</code>
+        (<code class="property">guarded</code>). If it did, a worker runs its
+        task under a catch point of its own
+        (<code class="function">task_worker</code>,
+        <code class="function">task_guarded_body</code>), the first fault of the
+        wave is recorded in the group
+        (<code class="methodname">TaskGroup<wbr>.record_<wbr>fault</code>), the stretches
+        still running stop at their next test of the cancel word, and
+        <code class="methodname">TaskGroup.wait</code> raises the fault again
+        on the thread that waits, inside the <code class="code">try</code> it came
+        from. If it did not, nothing is installed and the fault ends
+        the program with the message and the status it always
+        had.</p>
+</section>
+</section>
+<section id="dev-scaling-pool" class="section">
+<h2 class="title"><span class="label">9.5. </span>The Pool of Workers</h2>
+<p class="para"><span id="dev-scaling-pool-indexterm-1" class="indexterm"></span><span id="dev-scaling-pool-indexterm-2" class="indexterm"></span><span id="dev-scaling-pool-indexterm-3" class="indexterm"></span><span id="dev-scaling-pool-indexterm-4" class="indexterm"></span>A <code class="classname">TaskPool</code> of
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> is a
+      number of threads of the system, each with a queue of its own
+      (<code class="classname">TaskDeque</code>) behind a spinlock.
+      <code class="methodname">TaskPool<wbr>.submit</code> puts an item on the
+      queues in turn; a worker takes from its own queue first and then
+      from the others (<code class="methodname">TaskPool<wbr>.try_take</code>),
+      which is the stealing. Workers sleep in a read of one byte from a
+      pipe, and one byte is written for each item. A worker runs an
+      item as a plain call on its own stack: the pool has nothing to do
+      with fibers.</p>
+<p class="para">A <code class="classname">TaskGroup</code> counts the items of a wave
+      that are still under way and has a pipe of its own, through which
+      the last one to finish wakes the thread that waits. The group
+      lies on a page of its own, and so do the items and cells of its
+      waves; <code class="methodname">TaskGroup<wbr>.dispose</code> releases all of
+      it at once.</p>
+<p class="para">The pool a loop uses is its thread's default pool
+      (<code class="methodname">TaskPool<wbr>.default_pool</code>), made when a
+      loop first forks, or when a function that may fork is first
+      entered on a machine with more than one worker, with as many
+      workers as <code class="methodname">TaskPool.ncpu</code> answers. That is the number
+      <code class="function">scaly_<wbr>eio_ncpu</code> gives: what
+      <code class="envar">SCALY_<wbr>WORKERS</code> says if it is a number of at least
+      1, else on Linux the processors the process may run on and
+      elsewhere the processors that are online. In a program built for
+      WebAssembly with threads the host says how many there are through
+      <code class="envar">SCALY_CPUS</code>, and without either variable the answer
+      is 1. A program in which no loop forks and no such function runs never makes a
+      pool.</p>
+</section>
+<section id="dev-scaling-forks" class="section">
+<h2 class="title"><span class="label">9.6. </span>Recursion That Forks</h2>
+<p class="para"><span id="dev-scaling-forks-indexterm-1" class="indexterm"></span><span id="dev-scaling-forks-indexterm-2" class="indexterm"></span>The shapes that fork and the rules for them are in
+      <a class="xref" href="scaling-forks.htm#scaling-forks-shape">Section 5.2, “What Forks” in <cite>User's Guide</cite></a>.
+      <code class="function">fork_join_<wbr>eligible</code> in the emitter is where
+      the rules are code: a function that is pure, cannot throw, takes
+      no page, is no method, has a body, and whose parameters and
+      result are numbers (a parameter may also be a pointer) — and a
+      build without debug information. Whether such a function has a
+      pair of calls of itself is found by emitting it: the ordinary
+      emission notes a pair when it meets one
+      (<code class="function">fj_pair</code>), and only then is the function
+      emitted again, in four pieces
+      (<code class="function">emit_fork_<wbr>join_<wbr>function</code>): the entry under
+      the function's name, a plain body for the deep levels, a forking
+      body that carries its depth and a context, and a small function
+      that runs a call another thread took. From the twelfth level of
+      fork points on, the forking body calls the plain one.</p>
+<p class="para">At a pair the forking body does what
+      <a class="xref" href="scaling-forks.htm#scaling-forks-when">Section 5.3, “Forks Nobody Waits For” in <cite>User's Guide</cite></a> describes, through
+      <code class="classname">ForkJoin</code> of
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>:
+      <code class="methodname">ForkJoin.push</code> notes the first call in a
+      list of the thread (<code class="classname">ForkDeque</code>, of
+      <code class="constant">FJ_SLOTS</code> slots) with plain stores, the
+      second call runs, <code class="methodname">ForkJoin.beat</code> looks
+      whether the clock has beaten, and
+      <code class="methodname">ForkJoin.pop</code> takes the first call back
+      or <code class="methodname">ForkJoin.join</code> waits for whoever took
+      it, working meanwhile. The clock is a thread
+      (<code class="function">fork_ticker</code>) that counts up every
+      <code class="constant">FJ_TICK_US</code> microseconds and ends itself
+      after <code class="constant">FJ_QUIET_<wbr>TICKS</code> beats without a fork
+      point. On a new beat, and only while a worker is idle, the oldest
+      noted call of the list is published and a worker is woken through
+      the pool's pipe.</p>
+<p class="para"><code class="methodname">ForkJoin<wbr>.begin</code> is asked once at the
+      entry and answers whether this run may fork at all: not with
+      fewer than two workers, and not while a catch point stands, since
+      a fault in a call another thread took could not reach it.</p>
+</section>
+<section id="dev-scaling-fibers" class="section">
+<h2 class="title"><span class="label">9.7. </span>Fibers, the Scheduler and Channels</h2>
+<p class="para"><span id="dev-scaling-fibers-indexterm-1" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-2" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-3" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-4" class="indexterm"></span>Many connections at once
+      (<a class="xref" href="scaling-connections.htm">Chapter 7, “Many Connections” in <cite>User's Guide</cite></a>) rest on another mechanism
+      of the same file, which shares nothing with the pool but the
+      threads of the system.</p>
+<p class="para">A <code class="classname">Fiber</code> is a stack and a saved
+      context. The stack is mapped memory of
+      <code class="constant">FIBER_<wbr>STACK_SIZE</code> bytes with a guard page at
+      its low end; a stack of that size is kept for the next fiber when
+      one ends. The switch is two routines in assembly,
+      <code class="function">scaly_<wbr>make_<wbr>context</code> and
+      <code class="function">scaly_<wbr>jump_<wbr>context</code>, one file for each
+      calling convention under
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code>
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>arm64.S</code>,
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>x86_64.S</code>
+      and the two for Windows), assembled by
+      <code class="filename">tools/<wbr>fcontext.sh</code>. A fiber is the root of a
+      region of its own: at every switch
+      <code class="methodname">Fiber<wbr>.swap_<wbr>allocator</code> exchanges the
+      thread's allocator state for stack pages, and the chain of catch
+      points, with what the fiber's record holds, so the pages a fiber
+      allocates belong to it and
+      <code class="methodname">Fiber<wbr>.dispose</code> releases them
+      together. A stack that overflows hits the guard page, and a
+      handler installed with the first fiber ends the program with a
+      message and status 108.</p>
+<p class="para">A <code class="classname">Scheduler</code> belongs to one thread and
+      runs that thread's tasks in turn from one queue; a fiber never
+      moves to another thread. A task that would wait for a socket
+      (<code class="methodname">Io.park</code>) arms the descriptor in the
+      thread's poller and yields; the scheduler waits in the poller
+      only when nothing is ready to run. The poller is C, in
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>:
+      kqueue on macOS, and on Linux io_uring where the kernel offers
+      one the file can use, else epoll
+      (<code class="envar">SCALY_<wbr>IO_<wbr>URING</code> set to <code class="literal">0</code> asks
+      for epoll).
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code>
+      does the same over a completion port.
+      <code class="filename">tools/<wbr>eio.sh</code> compiles the one of the system.
+      What cannot be waited for by readiness — a read from a file —
+      is handed to a small pool of threads of its own
+      (<code class="methodname">Io.offload</code>, up to
+      <code class="constant">IO_POOL_<wbr>WORKERS</code>) while the task
+      parks.</p>
+<p class="para">A <code class="classname">Channel</code> carries messages between
+      tasks and between threads. A message is the root of a page of its
+      own, and a send hands that page over: what was sent is the
+      receiver's. Senders are counted; when the last one retires the
+      channel closes, and a receive answers null once it is empty.
+      A program whose tasks all wait on channels with nothing under way
+      is ended with status 106 rather than left hanging; across threads
+      that is found by counting the threads that are blocked while
+      nothing moves, in waits that start at
+      <code class="constant">CHAN_DEADLOCK_MS</code> milliseconds. The count
+      errs to one side only: every thread of the process is taken for
+      one that could still send, so a thread that is merely idle — a
+      worker of a pool — hides a deadlock, and such a program hangs;
+      none is ended that was not stuck.</p>
+<p class="para">WebAssembly has no fibers.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>wasm.c</code>
+      defines the two routines of the switch so that the standard
+      package links, and a program that reaches one says so and ends;
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code>
+      answers there what
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+      answers elsewhere, without a poller.</p>
+</section>
+<section id="dev-scaling-card" class="section">
+<h2 class="title"><span class="label">9.8. </span>A Loop as a Kernel for the Card</h2>
+<p class="para"><span id="dev-scaling-card-indexterm-1" class="indexterm"></span><span id="dev-scaling-card-indexterm-2" class="indexterm"></span><span id="dev-scaling-card-indexterm-3" class="indexterm"></span><span id="dev-scaling-card-indexterm-4" class="indexterm"></span><span id="dev-scaling-card-indexterm-5" class="indexterm"></span>What a card can run and why the numbers are the same is in
+      <a class="xref" href="scaling-gpu.htm#scaling-gpu-kernel">Section 8.2, “What a Card Can Run” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="scaling-gpu.htm#scaling-gpu-exact">Section 8.3, “The Same Numbers” in <cite>User's Guide</cite></a>. Three pieces build it.</p>
+<p class="para"><code class="classname">GpuKernel</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuKernel<wbr>.scaly</code>)
+      decides. <code class="methodname">GpuKernel<wbr>.classify_loop</code> walks a
+      loop the <code class="classname">TaskPlanner</code> called parallel, with
+      that loop's reductions handed to it
+      (<code class="methodname">GpuKernel<wbr>.set_<wbr>reductions</code>), and
+      afterwards holds either a reason (<code class="property">k_blocked</code>,
+      <code class="property">k_reason</code>) or the lists of what the kernel
+      takes, gives and calls: the scalars from around the loop (its
+      uniforms), the vectors it reads (its buffers), the vectors it
+      puts into (its outputs), its reductions, and the functions it
+      calls, callees first. It also says whether the kernel holds a
+      64-bit value where a card under WebGPU could not narrow it
+      (<code class="property">k_wide</code>) and whether it computes in floating
+      point (<code class="property">k_float</code>);
+      <code class="methodname">GpuKernel<wbr>.portable</code> is the answer for
+      WebGPU. A value of a kernel is one of the
+      card's numbers, or a record or a tuple of such numbers, which a
+      shading language can say as a struct: a round may build one, hand
+      it to a function and read its fields
+      (<code class="filename">tests/<wbr>gpu/<wbr>records<wbr>.scaly</code>). What blocks is a
+      value that would need a page. The kernel is a view of the plan,
+      not a copy of it: there is no second representation of the
+      body.</p>
+<p class="para"><code class="classname">GpuMsl</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuMsl<wbr>.scaly</code>)
+      writes. It walks the same planned body again and prints it as the
+      source of one compute kernel, in the Metal Shading Language and,
+      by the same walk with <code class="property">m_wgsl</code> set, in WGSL;
+      the few places where the two languages differ are routines of
+      their own. Every value keeps the type the plan gives it, every
+      operation stands in a statement of its own in the order the
+      processor runs them, and whatever the processor would stop at
+      sets a flag. What it cannot say exactly it refuses
+      (<code class="property">m_refused</code>), and the loop then is the
+      processor's alone.</p>
+<p class="para">The emitter joins them in <code class="function">emit_gpu_for</code>,
+      which <code class="function">emit_for</code> calls for a loop that passed
+      when the program is built with <code class="option"><span class="nb">--g</span>pu</code>. It needs a
+      host to link against (<code class="function">gpu_host</code>: an Apple
+      target or wasm32, else the loop is emitted as without the
+      option), a count of rounds that is plain, a kernel, a source that
+      was not refused, and no more than 29 buffers. Then the sources
+      become constants of the program, and the loop is emitted by
+      <code class="function">emit_parallel_for</code> as ever, with an offer
+      (<code class="function">emit_gpu_<wbr>offer</code>) at three places: at the
+      loop's head, where the host says the card is to be tried there,
+      and at the two gates where the driver is about to hand rounds to
+      the other cores.</p>
+<p class="para"><span id="dev-scaling-card-indexterm-6" class="indexterm"></span><span id="dev-scaling-card-indexterm-7" class="indexterm"></span><span id="dev-scaling-card-indexterm-8" class="indexterm"></span>The host on a Mac is
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>.
+      A build with the tool compiles it with the other C files of the
+      standard package, each chosen by its name — here by the
+      <code class="literal">_darwin</code> —, and
+      <code class="filename">tools/<wbr>gpu.sh</code> compiles it for the archive a
+      checkout builds. Its contract with the compiler is at the head of the
+      file: <code class="function">scaly_<wbr>gpu_run</code> takes the two sources,
+      the count, the scalars as 32-bit words, the buffers with their
+      sizes, the place of the loop, and what the driver measured; it
+      answers 1 where the card ran every round and the outputs hold the
+      results, and 0 where the processor is to run the loop.
+      <code class="function">scaly_<wbr>gpu_<wbr>forced</code> says whether the card is
+      tried at every head, and <code class="function">scaly_<wbr>gpu_kept</code>
+      tells the host what a loop the gate kept took on the
+      processor. A run is made on a thread of its own with a stack of
+      four megabytes, and the caller waits for it.</p>
+<p class="para">The decision of <a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Section 8.4, “Where a Loop Runs” in <cite>User's Guide</cite></a> is
+      <code class="function">gpu_pays</code>. The host keeps a record for each
+      loop (<code class="literal">struct gpu_site</code>, found by the kernel's
+      text and the place of the loop) with what the card's runs cost and what the
+      processor's did. A loop the card has never run is weighed against
+      <code class="constant">GPU_COMPILE_NS</code> and
+      <code class="constant">GPU_CALL_NS</code>; the card must win by
+      <code class="constant">GPU_MARGIN</code>; a card that lost is asked again
+      after a number of runs that grows with how far behind it was
+      (<code class="constant">GPU_AGAIN</code>).</p>
+<p class="para">In a browser the host is the page.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code>
+      hands the same three questions on as imports of a module named
+      <code class="literal">scaly_gpu</code>, with the request laid out at fixed
+      places so that JavaScript can read it, and
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>host.mjs</code> with
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>worker.mjs</code> is
+      the page's side: the program runs in one worker and sleeps on a
+      shared word while a second worker, which owns the card, runs the
+      kernel.</p>
+<p class="para">Two things nearby are not this mechanism. A
+      <code class="classname">CardVector</code>
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card<wbr>.scaly</code>) is a
+      vector whose home may be the card; a loop over such vectors
+      <em class="emphasis">must</em> be a kernel, and where it is not, the
+      compiler says so and ends with status 4. And the package
+      <code class="filename">packages/<wbr>scalygpu/</code> keeps the tape of the
+      tensor library on a Metal device; no loop is involved in
+      it.</p>
+</section>
+<section id="dev-scaling-machines" class="section">
+<h2 class="title"><span class="label">9.9. </span>Rounds on Other Machines</h2>
+<p class="para"><span id="dev-scaling-machines-indexterm-1" class="indexterm"></span><span id="dev-scaling-machines-indexterm-2" class="indexterm"></span><span id="dev-scaling-machines-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>
+      has two things in one file: the nodes and channels a program uses
+      by name (<a class="xref" href="scaling-machines.htm#scaling-machines-nodes">Section 9.3, “Nodes and Channels” in <cite>User's Guide</cite></a>), and, built on
+      them, the helpers that take the rounds of a loop
+      (<a class="xref" href="scaling-machines.htm#scaling-machines-for">Section 9.2, “A for over Machines” in <cite>User's Guide</cite></a>).</p>
+<section id="dev-scaling-machines-nodes" class="section">
+<h3 class="title"><span class="label">9.9.1. </span>Nodes</h3>
+<p class="para">Two nodes are joined by one TCP connection
+        (<code class="methodname">Cluster<wbr>.listen</code>,
+        <code class="methodname">Cluster<wbr>.accept</code>,
+        <code class="methodname">Cluster<wbr>.connect</code>). Each side first
+        sends three words — a magic number, the version of the protocol
+        (<code class="constant">NODE_PROTO_<wbr>VERSION</code>) and the stamp of its
+        build — and then a fourth, the build's traits, which the other
+        side reads only after it has checked the three. The stamp is a function the emitter puts into
+        every program, <code class="function">scaly_<wbr>build_<wbr>stamp</code>: a hash
+        of the module's text as LLVM prints it, taken before the stamp
+        itself is added and without the lines that name the target, so
+        that one source gives one stamp on every 64-bit system.
+        <code class="function">scaly_<wbr>build_<wbr>traits</code> beside it says how wide
+        a pointer is, the byte order, whether the build's processor
+        fuses a multiplication with an addition, and whether the
+        program calls <code class="code">mul_add</code>. Two nodes fit where pointer
+        and byte order agree
+        (<code class="function">cluster_<wbr>traits_fit</code>).</p>
+<p class="para"><span id="dev-scaling-machines-nodes-indexterm-1" class="indexterm"></span>Then the key (<code class="methodname">Cluster<wbr>.prove</code>).
+        Each side says whether it has one
+        (<code class="methodname">Cluster.key</code>: the variable
+        <code class="envar">SCALY_<wbr>CLUSTER_KEY</code>, else a file in the user's
+        home). With none on either side the peer must be on this
+        machine, and <code class="methodname">Cluster<wbr>.listen</code> has bound
+        the loopback only. With one on both, each sends 32 random bytes
+        and then an HMAC-SHA256 under the key over its role, both
+        sides' bytes and the stamp; the role keeps a side from handing
+        the other's proof back to it, the random bytes from using an
+        old one again, and the comparison takes the same time wherever
+        the proofs differ.</p>
+<p class="para">After that one thread for each connection reads frames — a
+        kind, a channel's number, a length, a body — and delivers the
+        body of a data frame, made into pages again, through the local
+        <code class="classname">Channel</code> of that number. The same thread
+        sends a heartbeat when the line is idle
+        (<code class="constant">NODE_HEARTBEAT_MS</code>) and takes a peer that
+        was silent for <code class="constant">NODE_SUSPECT_MS</code> for gone:
+        every channel from it closes. A send serializes the message's
+        region and frees it, whatever becomes of the frame.</p>
+</section>
+<section id="dev-scaling-machines-helpers" class="section">
+<h3 class="title"><span class="label">9.9.2. </span>Helpers</h3>
+<p class="para">Built with <code class="option"><span class="nb">--c</span>luster</code>, the emitter makes a
+        <em class="emphasis">descriptor</em> for a loop that passed and whose
+        rounds can travel (<code class="function">cluster_<wbr>descriptor</code>): a
+        loop over a range that keeps no value and reduces nothing.
+        The descriptor is words that name the loop by a hash of its
+        file and its place there, the task function, the layout of its
+        cell, and for each capture its place, its size
+        and its kind — a plain value, a buffer the rounds read, or one
+        they put into at the counter or in rows. A capture that holds
+        an address keeps the loop without a descriptor, and so on this
+        machine. Two bits of the descriptor say that the loop is
+        written <code class="code">relaxed</code> and that its rounds call
+        <code class="code">mul_add</code>; the second is set at the end of the
+        module, read off the finished code
+        (<code class="function">mark_cluster_<wbr>loops</code>). One constructor of
+        the module hands every descriptor to
+        <code class="function">scaly_<wbr>cluster_<wbr>register</code> before the program
+        begins (<code class="function">emit_cluster_ctor</code>).</p>
+<p class="para">The driver asks <code class="function">scaly_<wbr>cluster_<wbr>offer</code>
+        where it asks the card: at the head and at its two gates, with
+        the cell, the count, and what a round cost. The answer is 1
+        where every round ran, here and on the helpers, and 0 where
+        the processor's loop is to run them. With
+        <code class="envar">SCALY_<wbr>CLUSTER</code> unset, a cost model
+        decides (<code class="function">cluster_<wbr>offer_<wbr>weighed</code>): a loop
+        whose rounds left would take this machine less than
+        <code class="constant">CLUSTER_<wbr>FLOOR_NS</code> is never offered and not
+        even a search is begun for it; the helpers take part where,
+        with a helper's latency and the bytes of a stretch there and
+        back (<code class="constant">CLUSTER_<wbr>BYTE_NS</code> for a byte), they
+        end the loop a quarter sooner; and what the stretches really
+        took corrects the next offer of the same loop.
+        <code class="function">cluster_<wbr>offer_<wbr>forced</code> is the way of
+        <code class="literal">SCALY_<wbr>CLUSTER=on</code>.</p>
+<p class="para">A stretch travels as a <code class="classname">ClusterJob</code>
+        on a channel of its own number: the loop's hash, the bounds,
+        the cell as the coordinator filled it, and the buffers the
+        rounds read — but a buffer only where the helper does not have
+        it yet. Both sides keep a <code class="classname">KeepSet</code> of
+        buffers by a key computed from their content
+        (<code class="function">content_key</code>), built by one rule
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Section 9.11.23</a>). The helper
+        finds the loop by its hash, runs the task function over the
+        stretch on its own cores (<code class="methodname">Cluster<wbr>.run_job</code>),
+        and answers a <code class="classname">ClusterResult</code> with the
+        stretches of what the rounds put.
+        <code class="methodname">Cluster<wbr>.serves</code> keeps a loop that calls
+        <code class="code">mul_add</code> and is not relaxed away from a helper of
+        the other class of processors
+        (<a class="xref" href="scaling-machines.htm#scaling-machines-bits">Section 9.6, “The Same Bits on Every Processor” in <cite>User's Guide</cite></a>).</p>
+<p class="para"><span id="dev-scaling-machines-helpers-indexterm-1" class="indexterm"></span>A program becomes a helper by an argument,
+        <code class="option"><span class="nb">--s</span>caly-<wbr>helper</code>, not by a variable: the
+        compiler and the tool are Scaly programs too and read the same
+        environment. The <code class="function">main</code> the emitter writes
+        for a program with the standard package hands
+        <code class="function">scaly_<wbr>helper_main</code> to
+        <code class="function">scaly_<wbr>helper_gate</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+        right after the arguments are stored; started with the option,
+        the program serves and ends there, and its own statements never
+        run. A helper listens, announces itself in a multicast group on
+        port <code class="constant">HELPER_<wbr>GROUP_PORT</code> every two seconds
+        and at once when asked, and serves one coordinator after the
+        other. A datagram of the group carries the stamp, the traits,
+        the port and the number of cores, and an HMAC under the key, so
+        a coordinator finds only helpers of its own build and key
+        (<code class="methodname">Helpers.find</code>). Where the group does
+        not reach, <code class="envar">SCALY_<wbr>CLUSTER_<wbr>HELPERS</code> names them
+        (<code class="methodname">Helpers<wbr>.named</code>) and
+        <code class="envar">SCALY_<wbr>CLUSTER_PORT</code> gives a helper the port it is
+        named by.</p>
+</section>
+</section>
+<section id="dev-scaling-environment" class="section">
+<h2 class="title"><span class="label">9.10. </span>The Variables That Decide</h2>
+<p class="para"><span id="dev-scaling-environment-indexterm-1" class="indexterm"></span>All of them are read by the running program, none by the
+      compiler. Those a user is told of are explained where the User's
+      Guide names them; here is the whole list with the place that
+      reads each.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">variable</th>
+<th class="entry" scope="col">read in</th>
+<th class="entry" scope="col">what it decides</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>WORKERS</code></td>
+<td class="entry"><code class="function">scaly_<wbr>eio_ncpu</code></td>
+<td class="entry">the number of workers of a pool; with 1 nothing forks</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_CPUS</code></td>
+<td class="entry"><code class="function">scaly_<wbr>eio_ncpu</code> of <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code></td>
+<td class="entry">the processors a host of WebAssembly with threads gives the program; <code class="envar">SCALY_<wbr>WORKERS</code> is asked first</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>IO_<wbr>URING</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code></td>
+<td class="entry"><code class="literal">0</code>: epoll on Linux, also where io_uring could be used</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_GPU</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry"><code class="literal">on</code>: the card is tried at every kernel's head and nowhere else; <code class="literal">off</code>: never; else the gate decides</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>BACKEND</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry"><code class="literal">webgpu</code>: through wgpu-native, for the loops that have a kernel in WGSL; else Metal</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_WGPU</code></td>
+<td class="entry"><code class="function">wg_start</code></td>
+<td class="entry">the library of wgpu-native to open, before the usual places are tried</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>REPORT</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">a line for each loop on standard error when the program ends</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>TRACE</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">a line for each run or refusal on standard error</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_DUMP</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">a directory into which every run through WebGPU is written down, for another WebGPU to run again</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER</code></td>
+<td class="entry"><code class="methodname">Cluster.mode</code></td>
+<td class="entry"><code class="literal">on</code>: every loop with a descriptor goes to the helpers from its head; <code class="literal">off</code>: none; else the cost model decides</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_KEY</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.read_key</code></td>
+<td class="entry">the cluster's key; without one a cluster stays on this machine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_<wbr>HELPERS</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.named</code></td>
+<td class="entry">the helpers by host and port, in place of a search</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_PORT</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.helper_port</code></td>
+<td class="entry">the port a helper listens on</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_<wbr>TRACE</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.tracing</code></td>
+<td class="entry">a line for each stretch and each decision on standard error</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-scaling-must" class="section">
+<h2 class="title"><span class="label">9.11. </span>What Must Hold</h2>
+<section id="dev-scaling-must-unknown-blocks" class="section">
+<h3 class="title"><span class="label">9.11.1. </span>What the Classifier Does Not Know Blocks the Loop</h3>
+<p class="para">A new shape of the plan, a new kind of call, a new way to
+        write memory: the <code class="classname">TaskPlanner</code> must meet
+        it with a <code class="function">block</code> until somebody has shown
+        that rounds doing it cannot see each other. The reason is what
+        a mistake costs. A loop wrongly left in order is a little
+        slower. A loop wrongly called parallel computes a result that
+        depends on timing, with status 0 and no message, on some runs
+        and some machines. The same holds for
+        <code class="classname">GpuKernel</code> and
+        <code class="classname">GpuMsl</code>: what they do not know is no
+        kernel, or is refused.</p>
+<p class="para"><code class="filename">tests/<wbr>task-<wbr>plan/<wbr>run.sh</code> holds it for
+        the slots a round may put into, three ways: the whole report
+        over <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.scaly</code> against
+        <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.expected</code>, each
+        decision by its line apart from the wording, and the program's
+        output with one worker and with all.
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>alias<wbr>.scaly</code> holds the
+        aliases: each of its loops is heavy enough that it would fork
+        if it were wrongly passed, and the pool's count of submissions
+        must stay at zero.</p>
+</section>
+<section id="dev-scaling-must-keyword" class="section">
+<h3 class="title"><span class="label">9.11.2. </span>A C Function Declared <code class="code">function</code> Is Trusted Only Where It Reaches Nothing Outside</h3>
+<p class="para">The keyword <code class="code">function</code> on a routine with a body
+        is checked by the compiler, so the
+        <code class="classname">TaskPlanner</code> trusts it. On a declaration
+        of a C function there is no body to check it against.
+        <code class="function">keyword_<wbr>is_<wbr>trusted</code> therefore asks the
+        census of input and output
+        (<code class="methodname">WriteCensus<wbr>.extern_is_io</code>) for such a
+        function and trusts the keyword only where that says no. Left
+        out, a C function that writes, declared <code class="code">function</code>,
+        makes every loop that prints through it parallel, and its lines
+        come out in any order.
+        <code class="filename">tests/<wbr>regress/<wbr>parallel_<wbr>for_<wbr>io_<wbr>order<wbr>.scaly</code>
+        holds it.</p>
+</section>
+<section id="dev-scaling-must-foundation" class="section">
+<h3 class="title"><span class="label">9.11.3. </span>The Engine Drives No Loop of Its Own Foundation</h3>
+<p class="para">A fork allocates the pages of a group and may make the
+        pool. A loop inside the allocator or inside the pool's own code
+        that forked would enter that machinery again in the middle of
+        one of its operations — while a page tree is taken down, or
+        while a thread that ends gives its pages back.
+        <code class="function">file_is_<wbr>foundation</code> therefore blocks every
+        loop of a file whose path holds
+        <code class="literal">scaly/<wbr>memory/</code> or
+        <code class="literal">scaly/<wbr>fiber/</code>, with the reason
+        <code class="literal">engine foundation module</code>, and
+        <code class="function">fork_join_<wbr>eligible</code> refuses the functions
+        of a file whose path holds <code class="literal">scaly/<wbr>memory/</code> or
+        <code class="literal">scaly/<wbr>fiber</code>. The two tests are not the same.
+        The second, without the slash at its end, matches
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>;
+        the first does not, and the directory
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code> holds C
+        and assembly only, so of the pool's own code the classifier's
+        test covers nothing today:
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> has
+        no <code class="code">for</code> at all, and that is what keeps the driver
+        out of it. The rule is by the file's path
+        and not by a verdict: a new file of the run time that the pool
+        or the allocator depends on is given a path the two tests
+        match, or the tests are given its path, and a <code class="code">for</code>
+        written into
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>
+        needs the first test widened before. No fixture holds it by
+        name.</p>
+</section>
+<section id="dev-scaling-must-words" class="section">
+<h3 class="title"><span class="label">9.11.4. </span>The Words of a Verdict Are Printed in the Book</h3>
+<p class="para">The texts of the verdicts are the only output of the
+        classifiers, and they are read in four places: the suites
+        compare whole reports
+        (<code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.expected</code>,
+        <code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>fixture<wbr>.expected</code>), the
+        chapters of the User's Guide on scaling show them in their
+        transcripts, <code class="filename">tests/<wbr>book/<wbr>run.sh</code> runs
+        those transcripts command by command, and the language server
+        puts the reason of a blocked loop into the line it shows above
+        the loop, word for word
+        (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>tasklens<wbr>.scaly</code>;
+        <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> holds such a line). A reason that is worded
+        anew is a change to the fixtures and to the book in the same
+        commit. The two suites of reports are built so that this is
+        easy to tell from a real change: a changed wording fails the
+        comparison of the whole report, a changed decision also fails
+        the check of that loop's line.</p>
+</section>
+<section id="dev-scaling-must-two-windows" class="section">
+<h3 class="title"><span class="label">9.11.5. </span>A Cold Loop Forks Only After Two Windows in a Row Over the Gate</h3>
+<p class="para">The first window of a loop is one round wide. On a machine
+        under load, one pause of the system's scheduler inside a round
+        of a quarter of a microsecond reads as a round that costs the
+        whole pause; that clears the gate, the loop forks, and because
+        a fork publishes its cost the site is promoted for the rest of
+        the process on a number that was never true. So the driver
+        forks only when the window before agreed, takes a fresh base
+        for the second so that it is an independent sample, and forgets
+        the first when the next falls below the gate. The one exception
+        is a round measured at 50 ms or more, which no pause explains;
+        such a fork does not publish.
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>spike_<wbr>no_<wbr>fork<wbr>.scaly</code>
+        and <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>hotspot<wbr>.scaly</code>
+        hold it.</p>
+</section>
+<section id="dev-scaling-must-remeasure" class="section">
+<h3 class="title"><span class="label">9.11.6. </span>A Promoted Loop Is Measured Again</h3>
+<p class="para">A promoted site decides from a published cost without
+        reading a clock. If that cost were final, a loop first run on
+        little data would stay on one core for good when its rounds
+        grow heavy, and a loop promoted with heavy rounds would fork
+        every time after they became cheap. So a run in place is timed,
+        and where its cost is off the published one by more than a
+        factor of two twice in a row in the same direction, the
+        measured cost is published (a dearer one at once, where the run
+        alone took what the fork gate asks for:
+        <code class="function">emit_parfor_<wbr>drift</code>); and every 64th run that would fork
+        at the head runs cold, because the time of a forked wave holds
+        the cost of the fork itself and cannot show that the rounds
+        became cheap. Whoever changes how a site publishes keeps both
+        directions. <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>drift<wbr>.scaly</code>
+        holds each.</p>
+</section>
+<section id="dev-scaling-must-poll" class="section">
+<h3 class="title"><span class="label">9.11.7. </span>The Cancel Word Is Read With a Load LLVM May Not Move</h3>
+<p class="para">A stretch tests the wave's cancel word so that it stops
+        once another stretch has recorded a fault. The address of the
+        word does not change during the stretch, and to LLVM a plain
+        load from an unchanging address inside a loop is the same value
+        every time: it is moved in front of the loop and read once. The
+        load is therefore emitted with an atomic ordering. For a wave
+        nobody guards the address is null, and the test is a comparison
+        of a register that LLVM does move out — which is the point: a
+        program without a <code class="code">try</code> pays nothing.
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>cancels<wbr>.scaly</code>
+        holds that the other stretches stop.</p>
+</section>
+<section id="dev-scaling-must-guarded" class="section">
+<h3 class="title"><span class="label">9.11.8. </span>A Program That Catches Nothing Sees No Change From a Fault on a Worker</h3>
+<p class="para">Whether a wave is guarded is read in
+        <code class="methodname">TaskGroup<wbr>.create</code>, on the thread that
+        submits, and nowhere else. A worker installs a catch point only
+        for a guarded wave. Read on the worker, or installed always, a
+        fault in a parallel loop of a program without a
+        <code class="code">try</code> would end with another message or another
+        status than the same loop run in order.
+        <code class="methodname">TaskGroup<wbr>.cancel_word</code> hands out the
+        address of the word in which the fault is recorded, so that "a
+        fault was recorded" and "the wave is cancelled" cannot
+        disagree, and so that no offset into the group's record stands
+        in the compiler.
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>fatal<wbr>.scaly</code> holds
+        the unguarded side with its status 15,
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>caught<wbr>.scaly</code> the
+        guarded one.</p>
+</section>
+<section id="dev-scaling-must-fp-order" class="section">
+<h3 class="title"><span class="label">9.11.9. </span>A Floating-Point Reduction Is Folded Round by Round, in the Rounds' Order</h3>
+<p class="para"><span id="dev-scaling-must-fp-order-indexterm-1" class="indexterm"></span>Whole numbers may be folded stretch by stretch, because
+        their operations give the same result in any grouping. A
+        floating-point sum does not
+        (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Section 4.4, “Sums, Products and the Largest” in <cite>User's Guide</cite></a>). So inside the
+        body the variable's name means this round's part, started at
+        the identity (negative zero for a sum, the one addend that
+        leaves every value as it is; 1 for a product). Run in place,
+        the part is folded into the variable after each round. Forked,
+        each round writes its part into a buffer on the group's page at
+        its own index, and after the wave the thread that waited folds
+        the buffer from the first round to the last. The result is that
+        of the loop in order, bit for bit, on any number of workers.
+        The card follows the same rule: a kernel gives one number for
+        each round and never a sum. A loop with more than 33554432
+        rounds left runs on in place rather than allocate that buffer.
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>reduce_<wbr>fp<wbr>.scaly</code> holds
+        it against a <code class="code">while</code> loop over addends spread across
+        twelve orders of magnitude;
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>reduce<wbr>.scaly</code> holds
+        the whole numbers.</p>
+</section>
+<section id="dev-scaling-must-ncpu" class="section">
+<h3 class="title"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> Answers 1 on a Worker</h3>
+<p class="para">Every decision of the driver to fork asks
+        <code class="methodname">TaskPool.ncpu</code>, and the default pool of
+        a thread is made with that many workers. On a worker of a pool
+        the answer is 1, so a parallel loop inside the round of another
+        runs in place: the outer loop holds the cores already. With the
+        machine's count answered there, every worker makes a pool of
+        its own for the inner loop and keeps its threads until it ends
+        — a program with two levels of parallel loops starts the square
+        of the cores in threads, and in a page each of them is a
+        worker of the browser. Count the threads of a program before
+        tuning anything in the pool.
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>nested<wbr>.scaly</code> holds
+        it.</p>
+</section>
+<section id="dev-scaling-must-mangled" class="section">
+<h3 class="title"><span class="label">9.11.11. </span>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</h3>
+<p class="para"><span id="dev-scaling-must-mangled-indexterm-1" class="indexterm"></span>The driver calls the run time by strings in the emitter,
+        among them
+        <code class="methodname">TaskPool<wbr>.default_pool</code>,
+        <code class="methodname">TaskPool<wbr>.submit</code>,
+        <code class="methodname">TaskPool.ncpu</code>,
+        <code class="methodname">TaskGroup<wbr>.create</code>,
+        <code class="methodname">TaskGroup.wait</code>,
+        <code class="methodname">TaskGroup<wbr>.dispose</code>,
+        <code class="methodname">TaskGroup<wbr>.cancel_word</code>, eight routines
+        of <code class="classname">ForkJoin</code>
+        (<code class="function">begin</code>, <code class="function">begin_task</code>,
+        <code class="function">push</code>, <code class="function">beat</code>,
+        <code class="function">pop</code>, <code class="function">join</code>,
+        <code class="function">slot_cell</code>, <code class="function">slot_depth</code>),
+        <code class="function">scaly_<wbr>cluster_<wbr>register</code>,
+        <code class="function">scaly_<wbr>cluster_<wbr>offer</code>,
+        <code class="function">scaly_<wbr>cluster_kept</code>,
+        <code class="function">scaly_<wbr>helper_main</code> and
+        <code class="function">scaly_<wbr>region_<wbr>adopt_push</code>. A mangled name
+        holds the types of the parameters, so a parameter added, taken
+        away or given another type makes another name, and every
+        program with a parallel loop fails to link with an undefined
+        symbol. Before the signature of a routine in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> or
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>
+        is changed, the emitter is searched for the routine's name.
+        Every fixture that forks holds it.</p>
+</section>
+<section id="dev-scaling-must-tls-internal" class="section">
+<h3 class="title"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</h3>
+<p class="para">A global with private linkage has no symbol, so a reference
+        to it is written against its section and an offset. For a
+        global that belongs to a thread, on Windows on arm64, LLVM puts
+        that offset into the half of an instruction pair that is
+        shifted by twelve bits, and the address is wrong by a factor of
+        4096: an access violation at the first parallel loop. With a
+        symbol the offset is zero. The globals of a site that are per
+        thread are therefore internal; the one cell for the whole
+        process may stay private. This applies to every global the
+        emitter makes for a thread. It shows only on that system, where
+        any fixture with a parallel loop holds it.</p>
+</section>
+<section id="dev-scaling-must-wake" class="section">
+<h3 class="title"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</h3>
+<p class="para">The pool and the group wake through pipes, and the order of
+        three steps is what keeps them right.
+        <code class="methodname">TaskPool<wbr>.submit</code> first counts the item
+        as under way in its group — it may finish before the submit
+        returns —, then puts it on a queue, and only then writes the
+        byte: a worker that has read a byte must find an item.
+        <code class="methodname">TaskGroup<wbr>.finish_one</code> counts itself in
+        before it takes the item off the count and out after it has
+        written the waking byte, and
+        <code class="methodname">TaskGroup<wbr>.dispose</code> waits until nobody
+        is counted in before it closes the pipe. Without that, the
+        thread that waits can see the count at zero, dispose of the
+        group, and the last finisher's byte goes to a descriptor that
+        is closed or, worse, was given out again.
+        <code class="filename">tests/<wbr>fiber/<wbr>taskgroup_<wbr>dispose<wbr>.scaly</code> holds
+        the second half.</p>
+</section>
+<section id="dev-scaling-must-twice" class="section">
+<h3 class="title"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</h3>
+<p class="para">The card is asked after the processor has run the first
+        rounds, and it runs them again. A stretch a helper took and did
+        not finish is run by another helper or here. A card whose run
+        raised its fault flag has its results thrown away and the whole
+        loop runs on the processor. All of this is sound for one
+        reason: the rounds are those of a loop the
+        <code class="classname">TaskPlanner</code> passed, so running one twice
+        computes the same and nobody outside can tell. Nothing may be
+        added to what a kernel or a descriptor accepts that is not also
+        safe to do twice, and neither may be built for a loop the
+        <code class="classname">TaskPlanner</code> did not pass.
+        <code class="filename">tests/<wbr>gpu/<wbr>fault_<wbr>oob<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>gpu/<wbr>fault_<wbr>soft<wbr>.scaly</code> hold the card's
+        side; <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code> holds the
+        helpers' with a helper killed while it computes and with a
+        round that fails on a helper
+        (<code class="filename">tests/<wbr>cluster/<wbr>faults<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-scaling-must-last-verdict" class="section">
+<h3 class="title"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</h3>
+<p class="para">The emitter has one <code class="classname">TaskPlanner</code>, and
+        its state is that of the loop it classified last. After
+        <code class="function">promote_for</code> the emitter needs more of that
+        state than the answer: the loop's reductions
+        (<code class="property">red_names</code>, <code class="property">red_ops</code>)
+        and whether the wave keeps values
+        (<code class="property">cls_keeps</code>). But the body it is about to
+        emit, twice, may hold another loop, whose classification
+        overwrites all of it. So <code class="function">emit_parallel_for</code>
+        copies what it needs into locals first thing, and
+        <code class="function">emit_gpu_for</code> hands the reductions to its
+        <code class="classname">GpuKernel</code> directly after
+        <code class="function">promote_for</code>. The offer to the card follows
+        the same rule: <code class="function">emit_gpu_for</code> leaves it in
+        one field of the emitter (<code class="property">gpu_pending</code>),
+        and <code class="function">emit_parallel_for</code> takes it out before
+        it emits anything. And a <code class="classname">GpuKernel</code>
+        forgets a loop's reductions unless they were set just before
+        the loop was classified (<code class="property">k_red_ready</code>).
+        Code added between the question and the use, in either
+        routine, that can reach a <code class="code">for</code> breaks nested loops
+        only. <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>nested<wbr>.scaly</code>
+        and <code class="filename">tests/<wbr>gpu/<wbr>nested<wbr>.scaly</code> hold loops
+        inside loops.</p>
+</section>
+<section id="dev-scaling-must-reason-cache" class="section">
+<h3 class="title"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</h3>
+<p class="para">The decision does not, the words do. A procedure of another
+        package stands in the plan without its body, and that it
+        reaches nothing outside is said only by the package's generated
+        interface, which lies in the build cache once the package was
+        built. Without the interface a call of such a procedure blocks
+        as a call of an unknown C function would; with it the call
+        passes, and the walk goes on to the next thing that
+        blocks. A loop that does nothing but print an interpolated
+        string is <code class="literal">blocked: extern call append</code> for a
+        compiler with an empty cache, and <code class="literal">blocked:
+        transitively impure call print</code> once a build has
+        filled it. A report that is compared word for word — a
+        fixture's expected output, a transcript of the book — is
+        therefore run both ways before it is committed, and its
+        blocked loops are chosen so that both give the same line.
+        <code class="filename">tests/<wbr>book/<wbr>run.sh</code> runs with a cache of its
+        own, which starts empty.</p>
+</section>
+<section id="dev-scaling-must-pays-twice" class="section">
+<h3 class="title"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</h3>
+<p class="para">The native host decides in <code class="function">gpu_pays</code>
+        of
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>.
+        A program in a page cannot call that; its host,
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>host.mjs</code>,
+        has the same account in outline in JavaScript (its
+        <code class="function">pays</code>): a loop the card has not run is
+        weighed against a compilation and a call, one it has run
+        against a fixed part and a part for every round, the card must
+        win by the same margin, and a card that lost is asked again
+        after a number of runs that grows with how clearly it lost.
+        Line by line the two differ, though the head of the JavaScript
+        file says it follows the C. The C keeps what a round is worth
+        on one core and what the processor and the card take relative
+        to that, and gives the card a trial where a round's work has
+        grown by more than half or shrunk by more than a third since
+        the card last ran; the page's keeps the times as measured, caps
+        what a run that stalled teaches, which only a page needs, and
+        has a price of its own for a call of the card
+        (<code class="constant">CALL_NS</code> there,
+        <code class="constant">GPU_CALL_NS</code> in the C). A
+        change to how one of them weighs is made in the other, or the
+        same program goes to the card at other sizes in a browser than
+        natively for no reason anybody chose. No test compares the two; part 2 of
+        <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code> holds that the
+        page's gate sends a heavy loop to the card at all.</p>
+</section>
+<section id="dev-scaling-must-exact" class="section">
+<h3 class="title"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</h3>
+<p class="para"><code class="classname">GpuMsl</code> has no approximate case. A
+        value is widened or reinterpreted only where the processor's
+        code does the same; signed arithmetic is written unsigned,
+        where it wraps as it does on the processor; the source for
+        Metal begins with the two lines that forbid a fused
+        multiplication and any reordering; and a kernel with floating
+        point is handed to WebGPU, whose cards may round otherwise,
+        only for a loop written <code class="code">relaxed</code>. A shape the
+        printer cannot say exactly sets
+        <code class="property">m_refused</code>, and the emitter then never asks
+        the card for that loop. A new operation in a kernel is added
+        with a fixture that prints its results with the card and
+        without. <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code> holds the source
+        as text (<code class="filename">tests/<wbr>gpu/<wbr>fixture.msl</code>,
+        <code class="filename">tests/<wbr>gpu/<wbr>fixture.wgsl</code>), and on a machine
+        with a card every program of the suite prints the same with the
+        card forced as with it off;
+        <code class="filename">tests/<wbr>gpu/<wbr>exact_<wbr>float<wbr>.scaly</code> holds the
+        rounding, <code class="filename">tests/<wbr>gpu/<wbr>refused<wbr>.scaly</code> a shape
+        that is refused.</p>
+</section>
+<section id="dev-scaling-must-host-links" class="section">
+<h3 class="title"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</h3>
+<p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>
+        is plain C and opens Metal and the Objective-C run time when
+        the first kernel runs. Its object is in the run time's archive,
+        so every program is linked against an archive that holds it; if
+        it named a framework, every link of every program would have to
+        name it too. For the same reason the interface of wgpu-native
+        is declared in the file by hand, for one version of that
+        library, and no header of it is needed to build Scaly.
+        <code class="filename">tests/<wbr>gpu/<wbr>wgpu_abi.c</code> holds the
+        declarations against the header where one is
+        installed.</p>
+</section>
+<section id="dev-scaling-must-in-compiler" class="section">
+<h3 class="title"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</h3>
+<p class="para">The host of the card is linked into a
+        program, not into the compiler. Code the compiler runs in its
+        own process — <code class="option"><span class="nb">--r</span>un</code>, <code class="option"><span class="nb">--j</span>it</code>,
+        the tests of <b class="command">scal<span class="nb">y t</span>est</b> — has none, so
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>
+        turns <code class="option"><span class="nb">--g</span>pu</code> off for it, and
+        <code class="option"><span class="nb">--c</span>luster</code> with it, and the emitter asks for a
+        host of the card by the target before it emits an offer to
+        it. The one case where code the tool runs may reach
+        a card is the compiler built for WebAssembly, where the page is
+        the host. <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code> holds where the
+        emitter asks the card at all.</p>
+</section>
+<section id="dev-scaling-must-preamble" class="section">
+<h3 class="title"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</h3>
+<p class="para">Magic number, version of the protocol, stamp: every build
+        that ever was must be able to read these three from every
+        other, because their purpose is that two builds that do not
+        match refuse each other cleanly, with both stamps in the
+        message, instead of reading each other's pages as their own.
+        Whatever is added to the handshake comes after them and is read
+        only once the three were checked, as the traits are.
+        <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code> holds the refusal
+        with two programs, whose builds have two stamps
+        (<code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>a<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>b<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-scaling-must-helper-main" class="section">
+<h3 class="title"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</h3>
+<p class="para">The emitter names the helper's entry by the mangled name of
+        a routine without parameters, so it must not get one. And the
+        reference to it is emitted into the program's
+        <code class="function">main</code> and handed to the C side as an
+        argument, rather than called from C: a reference that stands
+        only in C is not seen by the optimisation over the whole
+        program, which then drops the routine. Only a program with the
+        standard package gets the reference.
+        <code class="filename">tests/<wbr>cluster/<wbr>helpers<wbr>.scaly</code> holds that a
+        program started with the option serves and does not run its own
+        statements.</p>
+</section>
+<section id="dev-scaling-must-keep-sets" class="section">
+<h3 class="title"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</h3>
+<p class="para">A buffer the rounds read is sent once and named
+        afterwards. The coordinator never asks a helper what it has; it
+        keeps, for each helper, a set of its own that is built from the
+        same stretches in the same order by the same rule: a buffer
+        comes in where its key is not in the set, and after each
+        stretch the oldest go, never one that stretch named, until the
+        set is within <code class="constant">CLUSTER_<wbr>KEEP_<wbr>BYTES</code> and
+        <code class="constant">CLUSTER_<wbr>KEEP_<wbr>COUNT</code>. One connection carries
+        the stretches in order, which is what makes the two sets equal.
+        A change to the rule on one side only, or anything that lets
+        stretches for one helper overtake each other, makes the
+        coordinator name a buffer the helper has let go.
+        <code class="filename">tests/<wbr>cluster/<wbr>keep<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>cluster/<wbr>keepmany<wbr>.scaly</code> hold it, the
+        second past the limit of the count.</p>
+</section>
+<section id="dev-scaling-must-first-object" class="section">
+<h3 class="title"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</h3>
+<p class="para"><code class="methodname">Cluster.send</code> sends the region of
+        the page the message lies on. A <code class="classname">ClusterJob</code>
+        or a <code class="classname">ClusterResult</code> is therefore made
+        first on a fresh page, and its vectors are given to it
+        afterwards, on that page. A message built after its parts would
+        leave them on another page, which the send does not ship. For
+        the messages a program sends itself, the compiler enforces the
+        same by refusing a name as the argument of a send
+        (<a class="xref" href="scaling-machines.htm#scaling-machines-messages">Section 9.4, “A Message Is a Region” in <cite>User's Guide</cite></a>); inside the run
+        time nothing enforces it but this order.</p>
+</section>
+<section id="dev-scaling-must-alone" class="section">
+<h3 class="title"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</h3>
+<p class="para">Whether a loop forked, how often the pool was given work,
+        whether a call was stolen, whether a heavy loop went to the
+        helpers: these follow the clock, and a core shared with another
+        test moves them. A fixture of
+        <code class="filename">tests/<wbr>fiber/</code> whose verdict counts such
+        things says so with a line <code class="literal">; Isolated:</code> and
+        is run after the others, one at a time;
+        <code class="filename">tools/<wbr>bar.sh</code> goes further and runs those
+        fixtures, and <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code>, after
+        everything else it runs side by side. A new fixture that
+        asserts a count of forks, submissions or steals carries the
+        line, and leaves a wide margin between what it asserts and the
+        gate: the fixtures of the card's gate leave a factor of ten on
+        either side.</p>
+</section>
+</section>
+<section id="dev-scaling-tests" class="section">
+<h2 class="title"><span class="label">9.12. </span>The Suites</h2>
+<p class="para">Each takes the compiler to test as its argument; how they
+      are run together is <a class="xref" href="dev-testing.htm">Chapter 4</a>'s
+      subject.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>task-<wbr>plan/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The slots a round may put into: the report of
+            <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> over a fixture with one loop
+            for each shape, each decision by its line, and the
+            program's output on one worker and on all.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>fiber/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Everything of
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>
+            and the driver, a program for each case, driven by
+            <code class="filename">tests/<wbr>fiber/<wbr>run.py</code>: each fixture is
+            built, run and held against the lines in its head —
+            <code class="literal">; Expected:</code> for what it prints,
+            <code class="literal">; ExpectedExit:</code>,
+            <code class="literal">; ExpectedErr:</code>,
+            <code class="literal">; Timeout:</code>,
+            <code class="literal">; Isolated:</code>, and
+            <code class="literal">; NotOnWindows:</code>, by which a fixture is
+            skipped there by name with its reason. The fixtures whose
+            names begin with <code class="literal">parallel_</code> and
+            <code class="literal">parfor_</code> are the driver's, those with
+            <code class="literal">forkjoin_</code> the recursion's,
+            <code class="literal">taskpool</code> and
+            <code class="literal">taskgroup</code> the pool's; the rest are
+            fibers, the scheduler, channels, threads and
+            sockets. <code class="filename">tests/<wbr>fiber/<wbr>bench/</code> is a
+            server with ten thousand connections, run by a script of
+            its own and not by the suite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-3" class="indexterm"></span><code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The report of <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> over
+            <code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>fixture<wbr>.scaly</code>, whole
+            and verdict by verdict.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>gpu/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The kernels' sources as text; where the emitter asks
+            the card; and, on a machine with a Metal device, every
+            program with the card forced and with it off, the card's
+            trace held against the counts in the fixture's head
+            (<code class="literal">; cards:</code>, <code class="literal">; declines:</code>,
+            <code class="literal">; no<span class="nb">-r</span>ounds:</code>,
+            <code class="literal">; expect<span class="nb">-r</span>c:</code>), then the gate left to
+            itself (<code class="filename">tests/<wbr>gpu<span class="nb">/g</span>ate/</code>), then the
+            same through wgpu-native
+            (<code class="filename">tests/<wbr>gpu/<wbr>webgpu/</code>). The parts that
+            need a card are skipped by name without a Metal device,
+            those through WebGPU without wgpu-native.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-5" class="indexterm"></span><code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The kernels and the programs in a browser: every run
+            the native suite made through wgpu-native, written down
+            with <code class="envar">SCALY_<wbr>GPU_DUMP</code>, run again by the
+            browser's WebGPU; the programs built for wasm32 in a page,
+            with the card off, forced and left to the gate; the
+            compiler in the page; the cores of a page; and the
+            self-tests of the two showcases
+            (<code class="filename">web<span class="nb">/f</span>ractals/</code>,
+            <code class="filename">web<span class="nb">/c</span>luster/</code>). It is not in
+            the bar: it needs a Chrome with WebGPU, wgpu-native and
+            node, and is skipped by name without one of them. It is run
+            after a change to the WGSL the compiler prints, to the
+            page's hosts or to
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-6" class="indexterm"></span><code class="filename">tests/<wbr>cluster/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Regions over the wire, nodes and channels, a node
+            killed in the middle, two builds that refuse each other, a
+            training on several nodes whose loss is that of one node
+            bit for bit and which finishes with one worker killed;
+            then the helpers: found with one key, not found
+            with another, rounds sent with
+            <code class="literal">SCALY_<wbr>CLUSTER=on</code>, a helper killed while
+            it computes, the cost model left to itself, helpers named
+            by port, faults, rows, kept buffers. Everything runs on the
+            loopback of one machine, with a home directory of its own
+            so that a key of the user's is not read. The part with
+            processors of two kinds is skipped by name where the
+            machine is not an arm64 Mac with Rosetta 2.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-7" class="indexterm"></span><code class="filename">tests/<wbr>selfscale/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">A measurement, not a gate, and not in the bar: small
+            programs written without any thought of cores, each run in
+            alternating pairs with <code class="literal">SCALY_<wbr>WORKERS=1</code>
+            and with the whole pool. It reports times and the factor
+            between them; its status is 1 only where a program does not
+            build or the two sides print different lines. It wants the
+            run time's archive built with optimisation, or both sides
+            are slower than a release.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-8" class="indexterm"></span><code class="filename">tests/<wbr>book/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The programs of the User's Guide's part on scaling:
+            each is run twice, with the pool and with one worker, and
+            must print what the book shows both times; the transcripts
+            with <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> and
+            <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> are run command by
+            command.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-memory.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Memory by Regions</span></a><a rel="next" class="next" href="dev-emitter.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. From the Plan to a Program</span></a></nav>
+</footer>
+</body>
+</html>
