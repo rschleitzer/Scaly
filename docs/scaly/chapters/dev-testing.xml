@@ -1497,6 +1497,29 @@ status 4</screen>
         passes.</para>
     </section>
 
+    <section xml:id="dev-testing-must-bytes">
+      <title>A Check of Bytes Reads Numbers, and Nothing Is Filtered before It</title>
+      <para><indexterm><primary>bytes, how a suite compares them</primary></indexterm>Where a script looks at the bytes of a file, it has them
+        printed as hexadecimal numbers and takes out the blanks between
+        them: <literal>od -An -tx1</literal>, as
+        <filename>tests/target/run.sh</filename> and
+        <filename>tools/repro.sh</filename> do. The characters
+        <literal>od -c</literal> prints are no such form. Which bytes
+        make one character follows the locale: the two bytes of an
+        <literal>ü</literal> are one letter in a locale of UTF-8 on
+        macOS and two octal numbers in the locale <literal>C</literal>.
+        The same file then gives two texts, and the check fails on a
+        machine where nothing is wrong.</para>
+      <para>Two files that must be the same bytes are compared with
+        <command>cmp</command>, as they are. A filter in front of a
+        comparison has decided that what it takes out does not matter.
+        For the carriage returns of a program's output that is right
+        (<xref linkend="dev-testing-must-captured"/>); where the bytes
+        themselves are what is claimed, the filter hides the very
+        difference the check is there for. No test holds this rule; a
+        new check is read for it.</para>
+    </section>
+
     <section xml:id="dev-testing-must-own">
       <title>Every Fixture Has Files of Its Own</title>
       <para><indexterm><primary>fixtures</primary><secondary>share no file</secondary></indexterm>Fixtures

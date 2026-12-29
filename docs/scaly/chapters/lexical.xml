@@ -165,11 +165,11 @@ if x = 43                 ; tests if x equals 43
         comparison that leads to bugs in C-style languages (<literal>if (x = 42)</literal>
         vs <literal>if (x == 42)</literal>).</para>
       <note>
-        <para>Because <literal>=</literal> is just an operator like any other, the
-          standard library could define a unary <literal>=</literal> operator
-          that returns its argument unchanged. This would allow the syntax
-          <literal>let x = 42</literal> to parse as <literal>let x (= 42)</literal>,
-          for those who prefer traditional declaration style.</para>
+        <para>Because <literal>=</literal> is just an operator like any other, it
+          can stand in front of a value as a prefix. At the start of an
+          operation it does nothing: <literal>let x = 42</literal> is read as
+          <literal>let x (= 42)</literal> and binds 42, for those who prefer traditional declaration
+          style.</para>
       </note>
     </section>
 

@@ -1315,6 +1315,68 @@ test test_greeting ... ok
         übersprungen.</para>
     </section>
 
+    <section xml:id="dev-cli-one-program">
+      <title><envar>SCALY_CC</envar> nennt ein einziges Programm, einen C-Compiler, mit einem Pfad ohne Leerzeichen</title>
+      <para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm>Was in der Variablen steht, oder ersatzweise in
+        <envar>CC</envar>, kommt in zweierlei Zeilen, und die behandeln es
+        verschieden. Beim Kompilieren einer C-Datei eines Pakets
+        (<function>tool.native_objects</function>) steht es in
+        Anführungszeichen, als ein Wort; beim Linken
+        (<function>cli.run</function>) nicht. Mit Flags hinter dem Namen
+        gelingt das Linken, und die erste C-Datei, die nicht im Cache liegt,
+        beendet den Build, weil die Shell ein Programm sucht, in dessen Namen
+        die Flags stehen. Mit einem Leerzeichen im Pfad werden die C-Dateien
+        kompiliert, und das Linken scheitert. Flags kommen deshalb in ein
+        kleines Skript, und die Variable nennt dieses Skript, wie in
+        <filename>tools/make-bindist.sh</filename>:</para>
+      <programlisting language="sh">printf '#!/bin/sh\nexec clang -Wl,-dead_strip "$@"\n' &gt; cc
+chmod 755 cc
+SCALY_CC=$PWD/cc scaly build program.scaly</programlisting>
+      <para>Unter Windows führt <command>cmd.exe</command> die Zeile aus und
+        startet kein Shell-Skript;
+        <filename>tools/make-bindist-windows.sh</filename> übergibt eine Datei
+        mit der Endung <literal>.cmd</literal>. Und das Programm ist
+        <command>clang</command>, nicht <command>clang++</command>: Es
+        kompiliert auch die C-Dateien der Standardbibliothek, und als C++
+        gelesen lässt sich
+        <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename> nicht
+        kompilieren. Den Unterschied zwischen den beiden Zeilen sichert kein
+        Test.</para>
+    </section>
+
+    <section xml:id="dev-cli-repl-keeps">
+      <title>Was eine Eingabe der Sitzung gebunden hat, bleibt gültig, wenn die Eingabe zu Ende ist</title>
+      <para><indexterm><primary>interaktive Sitzung</primary></indexterm>Eine spätere Eingabe erreicht einen Wert über seine Speicherzelle, und
+        drei Dinge halten am Leben, was sie dort findet. Keines davon darf
+        freigegeben werden, wenn eine Eingabe endet:</para>
+      <itemizedlist>
+        <listitem><para>die Seite des Frames der Eingabe; auf ihr liegt, was
+          die Eingabe angelegt hat, zum Beispiel die Bytes eines
+          <classname>String</classname>
+          (<property>EmitterConfig.keep_main_frame</property>);</para></listitem>
+        <listitem><para>die Speicherzelle; sie liegt auf einer eigenen Seite
+          der Eingabe, die deren Schlussteil anlegt
+          (<function>Page.allocate_page</function>), und nicht in Speicher von
+          <function>malloc</function>: Ein <classname>Array</classname> oder
+          ein <classname>StringBuilder</classname>, das in einer späteren
+          Eingabe wächst, findet seine Seite über die eigene
+          Adresse;</para></listitem>
+        <listitem><para>der Code der Eingabe mit seinen Konstanten: Der JIT
+          einer Eingabe wird nicht abgebaut
+          (<function>Emitter.jit_run</function>), denn ein Wert kann eine
+          Adresse darin sein, wie ein <code>pointer[const_char]</code> auf ein
+          Literal.</para></listitem>
+      </itemizedlist>
+      <para>Der Preis ist Speicher, der mit jeder Eingabe wächst, bis die
+        Sitzung endet. Der Teil <literal>repl</literal> von
+        <filename>tests/tool/run.sh</filename> sichert die ersten beiden: In
+        <filename>tests/tool/repl.session</filename>, ausgeführt mit gesetztem
+        <envar>SCALY_POISON</envar>, füllt eine spätere Eingabe ein
+        <classname>Array</classname>, das eine frühere gebunden hat, und ein
+        <classname>String</classname> wird nach der Eingabe gezeigt, die ihn
+        angelegt hat. Das dritte sichert kein Test.</para>
+    </section>
+
     <section xml:id="dev-cli-plain-input">
       <title>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</title>
       <para>Die Suite steuert die Sitzung durch eine Pipe und vergleicht die

@@ -1466,6 +1466,26 @@ node web/repl/serve.mjs play 8791</programlisting>
         works wherever it is tried and is missing on the site. No test
         holds this: the page is looked at after it is published.</para>
     </section>
+
+    <section xml:id="dev-web-must-fast-calls">
+      <title>Under node's Own WASI, V8's Fast Calls Are Off</title>
+      <para><indexterm><primary><literal>--no-turbo-fast-api-calls</literal></primary></indexterm><filename>tests/wasm/run.mjs</filename> sets V8's flag
+        <literal>--no-turbo-fast-api-calls</literal> before it compiles
+        the module, and that line stays. V8 can call a function of
+        node's WASI from WebAssembly by a shorter way; a garbage
+        collection that begins inside such a call ends node itself. It
+        takes a program whose memory has grown and which writes. What
+        the suite would see is status 139 from a program that is right,
+        in some runs or in all.</para>
+      <para>The flag works only on what is compiled after it, so a new
+        script that runs a module under <literal>node:wasi</literal>
+        takes both lines, the import and the call, to its top. The hosts
+        of <filename>packages/scaly/0.2.1/web/</filename> do not need
+        them, because their WASI is JavaScript. Held by
+        <filename>tests/wasm/grow_writes.scaly</filename>, which
+        <filename>tests/wasm/run.sh</filename> runs under node's WASI and
+        under the standard library's.</para>
+    </section>
   </section>
 
   <section xml:id="dev-web-tests">

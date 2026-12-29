@@ -1078,6 +1078,30 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         (<xref linkend="dev-overview-generated-edit"/>).</para>
     </section>
 
+    <section xml:id="dev-building-build-twice">
+      <title>Scheitert nach einer Änderung der Sprache der Build der Satzmaschine, so wird noch einmal gebaut</title>
+      <para><indexterm><primary>DSSSL-Satzmaschine</primary><secondary>gebaut vom Compiler des vorigen Builds</secondary></indexterm><indexterm><primary>Bauen</primary><secondary>zweimal, nach einer Änderung der Sprache</secondary></indexterm><filename>build.sh</filename> führt <filename>mkp</filename>
+        aus, bevor es den Compiler baut, und <filename>mkp</filename>
+        baut die Satzmaschine mit dem Compiler, der unter
+        <filename role="made">scalyc/build/scalyc</filename> liegt: mit
+        dem, den der vorige Build hinterlassen hat. Benutzt der
+        Quellbaum seither etwas Neues in der Sprache, zum Beispiel nach
+        einem Merge, so trifft dieser alte Compiler auf das neue
+        Standardpaket und meldet Fehler darin. Das Skript meldet
+        <literal>mkp: engine build FAILED</literal> (Build der
+        Satzmaschine gescheitert), zeigt das Ende von
+        <filename role="made">/tmp/mkp-dazzle-build.log</filename> und
+        macht mit dem weiter, was es hat
+        (<xref linkend="dev-building-mkp"/>); danach wird der neue
+        Compiler aus dem Seed gebaut.</para>
+      <para>Das ist kein Fehler der Satzmaschine oder des Quellbaums, und
+        verloren ist nichts, denn die erzeugten Dateien im Repository
+        sind gültig. Ein zweites <command>./build.sh</command> findet den
+        neuen Compiler an seinem Platz und baut die Satzmaschine. Erst
+        ein Build, der wieder scheitert, ist ein Fehler. Kein Test
+        sichert das.</para>
+    </section>
+
     <section xml:id="dev-building-no-objects-in-tree">
       <title>Im Quellbaum liegt keine fertige native Objektdatei</title>
       <para><indexterm><primary>native Objektdateien</primary><secondary>nie in einer Arbeitskopie</secondary></indexterm>Die Verzeichnisse
@@ -1197,6 +1221,24 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Bindestrich geschrieben (<option>-stack:</option>, nicht die Form
         mit dem Schrägstrich), wie
         <filename>tools/win-link.sh</filename> es durchweg tut.</para>
+    </section>
+
+    <section xml:id="dev-building-windows-exe">
+      <title>In Git Bash heißt ein Skript neben einem Programm nicht wie das Programm ohne <literal>.exe</literal></title>
+      <para><indexterm><primary>Git Bash</primary></indexterm>Git Bash hält einen Pfad ohne Endung für die Datei dieses Namens
+        mit <literal>.exe</literal>, wenn es eine gibt, und zwar auch
+        beim Schreiben. Ein Skript, das
+        <filename role="made">tool.exe</filename> linkt und danach ein
+        kleines Shell-Skript nach <filename role="made">tool</filename>
+        schreibt, um das Programm zu starten, schreibt diesen Text in das
+        Programm, das es gerade gelinkt hat, und was übrig bleibt, ruft
+        sich selbst auf.</para>
+      <para>Die beiden bekommen deshalb verschiedene Namen. Das Skript, mit
+        dem dazzle sein Kommando für seine Suiten baut
+        (<literal>tests/dazzle/build-cli.sh</literal> dort), linkt
+        <filename role="made">dazzle-native.exe</filename> neben ein
+        Skript <filename role="made">dazzle</filename>. Hier sichert kein
+        Test die Regel.</para>
     </section>
   </section>
 

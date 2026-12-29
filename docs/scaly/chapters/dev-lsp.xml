@@ -1185,6 +1185,31 @@
         <filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename>
         say what fails with the shorter forms.</para>
     </section>
+
+    <section xml:id="dev-lsp-must-restart">
+      <title>A Server That Runs Stays the Program It Was Started As</title>
+      <para><indexterm><primary>restarting the language server</primary></indexterm>An editor starts the server once and keeps it, for days if
+        nobody closes the editor. A build puts a new
+        <filename role="made">scalyls</filename> in the place of the old
+        one, and the process that runs goes on as the old. So whoever
+        built the compiler or the server starts the server again before
+        looking at an answer, in Visual Studio Code with the command
+        <guimenuitem>Scaly: Restart Language Server</guimenuitem>.</para>
+      <para>Otherwise the answers are those of the old compiler, and
+        they look like any other: a diagnostic the sources no longer
+        give, a definition found by the rule that was just changed. On
+        macOS the mixture is possible too, because the worker is started
+        from the path the server's program lies at
+        (<function>scaly_proc_spawn_self</function>): one that is started
+        after the build is the new program under the old server. On
+        Linux the system no longer names a valid path for a program
+        whose file was replaced, and no new worker starts. The
+        version the server gives does not tell them apart; it is the
+        package's (<xref linkend="dev-lsp-must-version"/>) and stays the
+        same from one build to the next. No test holds this. A decision
+        that rests on an answer of the server is checked in the
+        source.</para>
+    </section>
   </section>
 
   <section xml:id="dev-lsp-tests">

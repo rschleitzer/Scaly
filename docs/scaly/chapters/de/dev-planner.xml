@@ -1,6 +1,6 @@
 <chapter xml:id="dev-planner">
   <title>Der Planner</title>
-  <para><indexterm significance="preferred"><primary>Planner</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename></primary></indexterm>Der Planner ist der Durchlauf zwischen dem Modell und der
+  <para><indexterm significance="preferred"><primary>Planner</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename></primary></indexterm>Der Planner ist der Durchgang zwischen dem Modell und der
     Code-Erzeugung. Er bekommt ein Programm, wie der Modeler es gebaut hat:
     Namen, Typen in der Form, in der sie geschrieben wurden, Operationen als
     flache Folgen von Operanden. Er liefert einen Plan: Jeder Typ ist
@@ -16,15 +16,15 @@
     Lebensdauern, die Escape-Prüfung, der Wohnort eines zurückgegebenen
     Werts –, und davon handelt <xref linkend="dev-memory"/>. Die Urteile
     über ein paralleles <code>for</code>, die Karte und andere Rechner sind
-    eigene Durchläufe über den fertigen Plan,
+    eigene Durchgänge über den fertigen Plan,
     <xref linkend="dev-scaling"/>. Dieses Kapitel handelt vom Rest: was
     hineingeht und was herauskommt, wie ein Typ gefunden wird, wie Generics
     instanziiert werden, wie ein Symbol benannt wird, wie eine Operation
-    gelesen wird, wie ein Aufruf seine Routine findet und was der Durchlauf
+    gelesen wird, wie ein Aufruf seine Routine findet und was der Durchgang
     meldet, wenn er ablehnt.</para>
 
   <section xml:id="dev-planner-place">
-    <title>Wo der Durchlauf steht und wie er ausgeführt wird</title>
+    <title>Wo der Durchgang steht und wie er ausgeführt wird</title>
     <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename></primary></indexterm>Der Treiber des Compilers,
       <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>, führt die
       Stufen nacheinander aus. Wenn der Modeler das
@@ -46,7 +46,7 @@
       oder gibt die Diagnosen aus.</para>
     <programlisting language="sh">scalyc --plan names.scaly</programlisting>
     <screen>Planning completed successfully</screen>
-    <para>Was der Durchlauf erzeugt hat, sieht man eine Stufe später, in der
+    <para>Was der Durchgang erzeugt hat, sieht man eine Stufe später, in der
       LLVM IR, die <option>-S</option> schreibt: Die Symbole darin stammen
       vom Planner (<xref linkend="dev-planner-names"/>). Der Sprachserver
       führt dieselben drei Stufen aus, Parser, Modeler und Planner, ohne
@@ -71,7 +71,7 @@
       brauchen – die Namenskodierung, die Prädikate über Typen, der Löser –
       und die von überall als <code>Planner.encode_type(...)</code>
       aufgerufen werden, und ganz am Ende <function>test</function>, der
-      eigene Unit-Test des Durchlaufs. Ein Kommentar, der eine Routine
+      eigene Unit-Test des Durchgangs. Ein Kommentar, der eine Routine
       nennt, setzt ein Nummernzeichen hinter den Namen
       (<code>operation#</code>), was kein Aufruf tut; eine Suche nach dieser
       Schreibweise findet, was über eine Routine gesagt wird, ohne ihre
@@ -106,9 +106,11 @@
       Records <emphasis>des Modells</emphasis>, keine geplanten: Eine
       Routine wird geplant, wenn der Gang durch das Modell sie erreicht oder
       wenn ein generischer Aufruf eine Instanz von ihr braucht. Weil das
-      Registrieren ein eigener Durchlauf ist, darf ein Name oberhalb seiner
+      Registrieren ein eigener Durchgang ist, darf ein Name oberhalb seiner
       Definition verwendet werden und in einem anderen Modul als dem, das
-      ihn definiert. Der Treiber registriert die Pakete auf diese Weise;
+      ihn definiert; die Ausnahme ist eine globale Variable, weil auch ihr
+      Wert gebraucht wird (<xref linkend="dev-planner-must-order"/>). Der
+      Treiber registriert die Pakete auf diese Weise;
       <function>plan_module</function> registriert den Baum seines Moduls,
       bevor es einen Member davon plant, und
       <function>plan_program</function> registriert zuerst die
@@ -430,7 +432,7 @@
       <title>Eine generische Funktion</title>
       <para><indexterm><primary><function>instantiate_generic_function</function></primary></indexterm>Die Typargumente einer generischen
         <emphasis>Funktion</emphasis> werden aus dem Aufruf abgeleitet. Im
-        letzten Durchlauf der Auflösung von Überladungen
+        letzten Durchgang der Auflösung von Überladungen
         (<xref linkend="dev-planner-calls-free"/>) werden die deklarierten
         Parametertypen geplant, wie sie dastehen; ein Typparameter, den
         nichts bindet, bleibt dabei sein Name. Dann gleicht
@@ -438,13 +440,13 @@
         mit den Argumenttypen ab. Eine einzelne Position übernimmt
         <function>match_type_pattern</function>: Ein Parametertyp, dessen
         Name ein einzelner Großbuchstabe ist, bindet diesen Namen an den Typ
-        des Arguments. Daran erkennt der Durchlauf einen Typparameter
+        des Arguments. Daran erkennt der Durchgang einen Typparameter
         (<function>is_generic_type_param_name</function>); in die eigene
         Liste der Funktion sieht er nicht. Andernfalls müssen die beiden
         Namen gleich sein, und dann werden die generischen Argumente
         paarweise abgeglichen: <code>Vector[T]</code> gegen
         <code>Vector[int]</code> bindet also <code>T</code>, und gegen
-        <code>Array[int]</code> bindet es nichts. Der Durchlauf nimmt den
+        <code>Array[int]</code> bindet es nichts. Der Durchgang nimmt den
         Kandidaten, wenn mindestens so viele Bindungen gefunden sind, wie
         die Funktion Typparameter hat. Das ist eine bloße Anzahl: Er fragt
         weder, ob jeder Parameter gebunden ist, noch, ob zwei Positionen,
@@ -455,7 +457,7 @@
       <para>Für einen Typparameter, der nur im Rückgabetyp steht, gibt es
         nichts, woraus er abzuleiten wäre. Der Aufrufer schreibt die Liste,
         <code>f[u64](n)</code>, und die Auflösung der Überladungen bindet
-        sie nach der Position, vor jedem anderen Durchlauf
+        sie nach der Position, vor jedem anderen Durchgang
         (<function>instantiate_explicit_generic_call</function>).</para>
       <para><indexterm><primary>Vorlagen generischer Routinen</primary></indexterm>Eine generische Funktion wird noch ein weiteres Mal geplant, so
         wie sie geschrieben ist: <function>plan_function</function> (in
@@ -946,7 +948,13 @@ print "`c` `d` `e` `f`\n"</programlisting>
             der Qualifizierer nennt, den Member ohne <code>this</code>
             deklariert (<function>concept_has_static</function>), sonst
             <function>call_arm_namespace</function>, die Funktion eines
-            Namensraums unter ihrem Namen mit Punkten.</para>
+            Namensraums unter ihrem Namen mit Punkten. Eine statische
+            Routine eines generischen Typs, <code>Stack[int].make(5)</code>,
+            ist ein geplanter Typ mit einem Member dahinter
+            (<function>generic_static_hop</function>) und wird von
+            <function>lookup_method</function> an dieser Instanz gesucht;
+            sie ist nicht die Konstruktion <code>Stack[int](5)</code>
+            (<filename>tests/regress/generic_static_call.scaly</filename>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -982,11 +990,11 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <function>resolve_function_call_generic</function>. Die Kandidaten
         sind die registrierten Funktionen des Namens
         (<function>lookup_functions_preferring</function>, eingeengt durch
-        <function>functions_in_reach</function>). Sie werden in Durchläufen
-        versucht, und in jedem Durchlauf in der Reihenfolge der Liste; der
-        erste Kandidat, den ein Durchlauf annimmt, ist die Antwort. Eine
-        Rangfolge zwischen den Kandidaten eines Durchlaufs gibt es nicht,
-        und eine Mehrdeutigkeit wird nicht gemeldet: Die Durchläufe sind die
+        <function>functions_in_reach</function>). Sie werden in Durchgängen
+        versucht, und in jedem Durchgang in der Reihenfolge der Liste; der
+        erste Kandidat, den ein Durchgang annimmt, ist die Antwort. Eine
+        Rangfolge zwischen den Kandidaten eines Durchgangs gibt es nicht,
+        und eine Mehrdeutigkeit wird nicht gemeldet: Die Durchgänge sind die
         Rangfolge.</para>
       <orderedlist>
         <listitem>
@@ -1026,7 +1034,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
             (<xref linkend="dev-planner-generics-functions"/>).</para>
         </listitem>
       </orderedlist>
-      <para>Die vergleichenden Durchläufe planen die Parametertypen jedes
+      <para>Die vergleichenden Durchgänge planen die Parametertypen jedes
         Kandidaten nur, um sie zu vergleichen, in einer Routine, die nichts
         behält (<function>candidate_matches</function>);
         <function>check_function_match</function> baut den
@@ -1036,7 +1044,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
     <section xml:id="dev-planner-calls-methods">
       <title>Methoden, Operatoren, Initialisierer</title>
       <para><indexterm><primary><function>lookup_method</function></primary></indexterm>Die übrigen Suchen wiederholen das Schema mit weniger
-        Durchläufen. <function>lookup_method</function> nimmt, über
+        Durchgängen. <function>lookup_method</function> nimmt, über
         <function>lookup_method_in</function>, die Methoden des Namens im
         Typ des Empfängers (<function>lookup_methods</function>) und
         versucht es exakt, dann ohne Verengung, dann verträglich, dann mit
@@ -1156,7 +1164,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       konnte, eine Anweisung, die er zu nichts zusammengefasst hat, fehlt
       einfach in der IR – und das Programm lässt sich kompilieren und linken, es
       läuft und liefert etwas anderes, mit Status 0. Ein Fehler in diesem
-      Durchlauf ist selten ein Absturz; er ist ein Programm, das
+      Durchgang ist selten ein Absturz; er ist ein Programm, das
       stillschweigend ein anderes Programm ist. In den folgenden Regeln geht
       es deshalb darum, dass so etwas gemeldet wird.</para>
 
@@ -1330,6 +1338,229 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/float_widths_written.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-planner-must-option">
+      <title>Eine optionale Referenz erkennt man an ihrer Gestalt, nicht am Namen <code>ref</code></title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>der Name einer optionalen Referenz</secondary></indexterm><code>ref[T]?</code> hat im Modell keinen eigenen Typ: Der
+        Modeler schreibt es als <code>Option[ref[T]]</code>, und das Feld
+        <property>name</property> des geplanten Typs lautet
+        <code>Option</code>. Zur Laufzeit ist es trotzdem ein einziger
+        Zeiger. Ein Test, der den Namen eines Typs mit <code>ref</code>
+        oder <code>pointer</code> vergleicht, übergeht ihn deshalb, und
+        nichts meldet das: Eine Prüfung lässt durch, was sie ablehnen
+        sollte, und der Emitter hält eine Adresse für einen Record oder
+        einen Record für eine Adresse.</para>
+      <para>Gefragt wird deshalb nach der Gestalt. Im Planner erkennt
+        <function>planned_type_is_npo_ref</function> einen optionalen Wert
+        um eine Referenz und
+        <function>type_is_reference_shaped</function> einen Zeiger, eine
+        Referenz und einen optionalen Wert um eines von beiden; im Emitter
+        sind es <function>is_npo_option</function> und
+        <function>type_is_pointer_shaped</function>.
+        <function>type_strip_one_reference</function> nimmt einem Typ ein
+        <code>pointer</code> oder <code>ref</code> ab und kennt den
+        optionalen Wert nicht; dessen Hülle wird vorher entfernt. Wer
+        etwas nach <code>name = "ref"</code> entscheidet, fragt sich, ob
+        der optionale Wert auch dazugehört. Drei Prüfungen fragen mit
+        Absicht nach dem bloßen Namen, weil ihre Meldung gerade die
+        optionale Form empfiehlt:
+        <function>report_deref_of_ref</function>,
+        <function>report_null_into_ref</function> und
+        <function>report_null_test_on_ref</function>.</para>
+      <para>Für zwei Stellen, eine Prüfung und eine im Emitter, sichern das
+        <filename>tests/regress/xfail_npo_ref_arithmetic.scaly</filename>
+        und
+        <filename>tests/regress/address_of_optional_cell.scaly</filename>;
+        kein Test findet eine neue Stelle, die nur nach dem Namen
+        fragt.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-through">
+      <title>Eine Referenz wird gelesen, wo ihr Wert verlangt ist, und eine Zuweisung geht durch sie hindurch</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>Lesen und Schreiben durch eine Referenz hindurch</secondary></indexterm><indexterm><primary><function>deref_ref_into_pointee</function></primary></indexterm>Eine <code>ref[T]</code> an einer Stelle, die als
+        <code>T</code> deklariert ist, ist der Wert, auf den sie verweist;
+        <function>deref_ref_into_pointee</function> setzt das Laden in den
+        Plan ein. Aufgerufen wird die Routine, wo ein Typ verlangt ist:
+        bei einer Bindung mit Typangabe, einem Argument, einer Komponente
+        einer Konstruktion nach Position, der Quelle einer Zuweisung,
+        einem zurückgegebenen Wert, einer Bedingung, einem Index und neben
+        einer Zahl in einem Vergleich oder einer Rechnung. Eine Stelle,
+        die sie nicht aufruft, nimmt ohne eine Meldung die Adresse für den
+        Wert; eine neue Position mit deklariertem Typ ruft sie also auf.
+        Eine <code>ref[T]?</code> wird nie geladen, denn sie darf
+        null sein, und eine Typumwandlung,
+        <code>r as int</code>, behält mit Absicht die Adresse.</para>
+      <para>Ob geladen werden muss, ist eine Frage der
+        Indirektionsebenen (<function>operand_derefs_to_pointee</function>):
+        Nimmt das Ziel die Referenz selbst oder das, worauf sie verweist? Dass das Ziel
+        wie eine Referenz aussieht, genügt nicht. Eine
+        <code>ref[ref[X]]</code>, die auf eine <code>ref[X]</code> trifft,
+        wird einmal geladen, obwohl beide Referenzen sind. Die Typen
+        werden dort auf Gleichheit verglichen, denn
+        <function>types_compatible</function> sieht über eine Ebene
+        hinweg, und zwar über eben die, die hier gezählt wird.</para>
+      <para><indexterm><primary><function>set_target_stores_through</function></primary></indexterm>Bei einer Zuweisung <code>r := v</code> an eine
+        <code>ref[T]</code> entscheidet
+        <function>set_target_stores_through</function> nach der Quelle und
+        nach dem Ziel. Ein Wert vom Typ <code>T</code> wird dort
+        gespeichert, worauf <code>r</code> verweist. Eine Referenz vom Typ
+        des Ziels lässt ein <code>var</code> auf etwas anderes verweisen;
+        ein Parameter und ein <code>let</code> können das nicht, und dort
+        wird deshalb der Wert von der einen Stelle an die andere
+        kopiert.</para>
+      <para>Für eine Speicherzelle, die eine Routine für ihren Aufrufer
+        füllt, einen Parameter <code>c</code> vom Typ
+        <code>ref[ref[X]?]</code>, folgt daraus das Schreiben:
+        <code>c := p</code> und <code>c := null</code> erreichen die
+        Zelle. Das Lesen braucht zwei Schritte. <code>c = null</code>
+        vergliche die Referenz auf die Zelle, die nie null ist, und wird
+        abgelehnt; der Rumpf bindet den Inhalt mit seinem Typ,
+        <code>let v: ref[X]? c</code>, und fragt <code>v</code>. Die
+        Typumwandlung <code>c as ref[X]</code> ist die Adresse der Zelle,
+        als läge dort ein <code>X</code>, und wird nicht
+        abgelehnt.</para>
+      <para>Das sichern
+        <filename>tests/regress/ref_transparent_value.scaly</filename>,
+        <filename>tests/regress/ref_into_value_field.scaly</filename>
+        und
+        <filename>tests/regress/ref_index_subscript.scaly</filename>; für
+        die Zellen
+        <filename>tests/regress/ref_cell_value_store.scaly</filename>,
+        <filename>tests/regress/ref_cell_null_store.scaly</filename>,
+        <filename>tests/regress/ref_cell_nonoptional.scaly</filename>
+        und
+        <filename>tests/regress/xfail_null_test_on_cell.scaly</filename>.
+        Was die Typumwandlung einer Zelle liefert, sichert kein
+        Test.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-address">
+      <title>Der Typ von <code>&amp;x</code> sagt, was der Emitter liefert</title>
+      <para><indexterm><primary>Adresse eines Werts, ihr Typ</primary></indexterm><code>&amp;</code> liefert die Adresse einer Stelle im
+        Speicher. Ein Parameter oder ein <code>let</code>, das selbst eine
+        Referenz oder ein Zeiger ist, hat keine: Es ist ein Wert in einem
+        Register, und <code>&amp;r</code> ist dort <code>r</code>, mit dem
+        Typ von <code>r</code>. Ein <code>var</code>, das eine Referenz
+        enthält, hat einen Platz, ebenso ein Feld; ihr <code>&amp;</code>
+        liegt eine Ebene tiefer, und so bekommt eine Routine eine Zelle,
+        die sie füllen soll.
+        <function>address_of_is_identity</function> unterscheidet die
+        beiden Fälle für den Planner so, wie der Emitter es tut.</para>
+      <para>Stünde <code>ref[ref[X]]</code> an einem Wert, der eine
+        <code>ref[X]</code> ist, müsste jede Regel, die Ebenen zählt
+        (<xref linkend="dev-planner-must-through"/>), über eine Ebene
+        hinwegsehen und ließe dann anderswo ein Laden aus, das nötig ist.
+        Wer ändert, was der Emitter für <code>&amp;</code> liefert, ändert
+        diese Funktion mit.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_address_of_ref_type.scaly</filename>
+        und
+        <filename>tests/regress/xfail_address_of_cell_type.scaly</filename>,
+        deren erwartete Meldungen die beiden Typen nennen.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-reference">
+      <title>Was eine Referenz oder eine Sicht nicht kann, wird abgelehnt und nicht auf ihrer Adresse ausgeführt</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>was eine Referenz und eine Sicht nicht können</secondary></indexterm>Eine Referenz und ein Zeiger sind für LLVM dasselbe, und ein
+        Container ist ein Record; die Maschine hat also für jede Operation
+        auf ihnen eine Antwort, und die ist falsch: ein Schritt von einem
+        Byte, ein Vergleich, der immer gleich ausgeht, ein Record, der als
+        seine Elemente gelesen wird. Für jede solche Operation gibt es
+        deshalb eine eigene Prüfung:</para>
+      <itemizedlist>
+        <listitem>
+          <para><code>*r</code> bei einer <code>ref[T]</code>
+            (<function>report_deref_of_ref</function>);</para>
+        </listitem>
+        <listitem>
+          <para><code>+</code> und <code>-</code> mit einer ganzen Zahl bei
+            einer <code>ref[T]</code> oder <code>ref[T]?</code>
+            (<function>report_ref_arithmetic</function>), denn eine
+            Referenz hat keine Schrittweite. Einen Puffer durchläuft man
+            mit einem Zeiger, <code>(&amp;b as pointer[T]) + 1</code>.
+            Eine Referenz auf eine Zahl kommt nicht so weit: Sie wird
+            zuerst gelesen, und <code>r + 1</code> ist die Summe;</para>
+        </listitem>
+        <listitem>
+          <para><code>null</code>, das einer <code>ref[T]</code> gegeben
+            (<function>report_null_into_ref</function>) oder mit ihr
+            verglichen wird
+            (<function>report_null_test_on_ref</function>);</para>
+        </listitem>
+        <listitem>
+          <para><code>+</code> und <code>-</code> mit einer ganzen Zahl
+            beim Wert eines <classname>Slice</classname>, eines
+            <classname>Vector</classname>, eines
+            <classname>Array</classname> oder eines
+            <classname>String</classname>
+            (<function>report_container_arithmetic</function>); sonst
+            würde die Zahl zum Record addiert und nicht über seine
+            Elemente gerückt;</para>
+        </listitem>
+        <listitem>
+          <para>die Umwandlung eines <classname>Slice</classname> oder
+            eines <classname>Vector</classname> in einen Zeiger
+            (<function>report_view_cast</function>), die den Record
+            übergäbe; die Adresse der Elemente ist <code>s.data</code>. Die
+            Umwandlung eines <classname>Array</classname> wird nicht
+            beurteilt und lässt sich kompilieren.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Das sichern
+        <filename>tests/regress/xfail_deref_of_ref.scaly</filename>,
+        <filename>tests/regress/xfail_ref_arithmetic.scaly</filename>,
+        <filename>tests/regress/xfail_npo_ref_arithmetic.scaly</filename>,
+        <filename>tests/regress/xfail_null_into_ref.scaly</filename>,
+        <filename>tests/regress/xfail_null_test_on_ref.scaly</filename>,
+        <filename>tests/regress/xfail_slice_arithmetic.scaly</filename>
+        und
+        <filename>tests/regress/xfail_slice_pointer_cast.scaly</filename>;
+        was erlaubt bleibt, sichern
+        <filename>tests/regress/ref_address_of.scaly</filename>,
+        <filename>tests/regress/null_into_ref_ok.scaly</filename>,
+        <filename>tests/regress/null_test_on_ref_ok.scaly</filename>
+        und
+        <filename>tests/regress/slice_view_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-target">
+      <title>Eine Zuweisung, die keinen Speicher erreicht, wird gemeldet</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>Zuweisungen, die nichts speichern</secondary></indexterm>Der Emitter speichert, wo das Ziel eine Stelle im Speicher
+        hat; für ein Ziel ohne eine solche Stelle erzeugt er nichts. Der
+        Planner muss das vorher melden:
+        <function>report_unassignable_ref_target</function> lehnt ein
+        <code>let</code> und einen Parameter als Ziel ab, es sei denn, das
+        Ziel ist eine Referenz und die Zuweisung geht durch sie hindurch;
+        <function>report_subscript_assignment</function> lehnt
+        <code>a[i] := v</code> ab, wenn der Operator <code>[]</code> das
+        Element als Wert liefert, wie der eines Containers es tut; und
+        <function>report_unknown_target_field</function> lehnt ein Feld
+        ab, das der Record nicht deklariert. Die zweite fragt nach dem Typ
+        der Antwort (<function>planned_type_is_slot</function>), nicht
+        nach dem Namen des Containers: Ein Indexzugriff, der eine Referenz
+        oder einen Zeiger liefert, nennt eine Stelle, und der Wert kommt
+        an.</para>
+      <para>Die andere Hälfte: Ein Ziel, das eine Stelle hat, behält sie in
+        jeder Schreibweise. <code>(p).x := v</code>,
+        <code>(*p).x := v</code> und
+        <code>(a as ref[T]).x := v</code> speichern, wie
+        <code>p.x := v</code> es tut;
+        <function>collapse_grouping_target</function> nimmt die runden
+        Klammern weg, weil sie um einen Wert eine Kopie ergeben. Eine neue
+        Form des Ziels wird zuerst mit einem Programm erprobt, das den
+        Wert wieder liest.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_unassignable_ref_target.scaly</filename>,
+        <filename>tests/regress/xfail_set_on_let_or_param.scaly</filename>,
+        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>
+        und
+        <filename>tests/regress/xfail_unknown_target_field.scaly</filename>;
+        dass ein Wert ankommt, wo er ankommen muss, sichern
+        <filename>tests/regress/dereffed_member_store.scaly</filename>,
+        <filename>tests/regress/cast_member_store.scaly</filename>
+        und
+        <filename>tests/regress/subscript_assignment_ok.scaly</filename>.</para>
+    </section>
+
     <section xml:id="dev-planner-must-method">
       <title>Eine Methode eines Werts wird nicht unter den freien Funktionen gesucht</title>
       <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>eine Methode vor einer freien Funktion</secondary></indexterm>Bei <code>b.tag(5)</code> erreicht der Aufruf die Auflösung als Name
@@ -1354,7 +1585,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
     <section xml:id="dev-planner-must-arguments">
       <title>Die Argumente werden auch dann an der Routine geprüft, wenn nichts zu wählen war</title>
       <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>Argumente werden auch ohne Überladungen verglichen</secondary></indexterm>Der Vergleich der Argumenttypen mit den Parametertypen steckt in
-        den Durchläufen, die zwischen Überladungen wählen, und eine Suche,
+        den Durchgängen, die zwischen Überladungen wählen, und eine Suche,
         die eine einzige Routine des Namens findet, hat nichts zu wählen.
         Nähme sie diese Routine allein nach dem Namen, ließe sich ein Aufruf
         mit einem falschen Typ oder einem Argument zu viel kompilieren, und
@@ -1368,7 +1599,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <function>report_static_arg_types</function>) und gemeldet, wenn die
         Anzahl falsch ist; und ein Aufruf an einem Empfänger zählt den
         Empfänger zu seinen Argumenten. Eine neue Art, einen Aufruf
-        aufzulösen, die nicht durch die Durchläufe geht, muss denselben
+        aufzulösen, die nicht durch die Durchgänge geht, muss denselben
         Vergleich anstellen.</para>
       <para>Das sichern
         <filename>tests/regress/xfail_method_arg_type.scaly</filename>,
@@ -1381,19 +1612,79 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/method_arg_type_ok.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-planner-must-construction">
+      <title>Eine Konstruktion nach Position wird Feld für Feld geprüft</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>Konstruktionen nach Position</secondary></indexterm><indexterm><primary><function>report_component_type_mismatch</function></primary></indexterm>Eine Konstruktion, deren Argumente auf kein
+        <code>init</code> passen, füllt die Felder in der Reihenfolge
+        ihrer Deklaration; eine, die ihre Felder nennt, wird vorher in
+        diese Reihenfolge gebracht
+        (<function>reorder_named_components</function>). Dann wird jede
+        Komponente mit dem Typ ihres Felds verglichen
+        (<function>report_component_type_mismatch</function>). Ob sie
+        null sein darf, ist eine eigene Frage mit einer
+        eigenen Meldung
+        (<function>report_option_component</function>): Sie wird an den
+        Operanden gestellt und nicht an seinen Typ, damit ein Name
+        durchkommt, für den ein Nulltest bewiesen hat, dass er nicht null
+        ist. Zu viele Komponenten werden gemeldet, ebenso zu wenige, wenn
+        ein ausgelassenes Feld keinen Vorgabewert hat
+        (<function>fill_default_components</function>). Deshalb lässt sich
+        eine Liste von Feldern gefahrlos bearbeiten: Tauschen zwei Felder
+        die Plätze, so ist das ein Fehler an jeder Konstruktion, deren
+        Typen nicht mehr passen, und kein Record mit vertauschten Werten.
+        Ein <code>init</code>, das nur jedes Feld der Reihe nach zuweist,
+        fügt dem nichts hinzu; man schreibt eines für eine andere
+        Reihenfolge oder für andere Parameter als die Felder.</para>
+      <para>Ein <code>init</code> mit einer anderen Anzahl von Parametern
+        steht nicht im Weg: <code>Slice[T](n, p)</code> wird nach Position
+        konstruiert, obwohl <classname>Slice</classname> ein
+        <code>init()</code> deklariert. Ein <code>init</code> mit ebenso
+        vielen Parametern wie Argumenten war gemeint; passen die Typen
+        nicht darauf, wird die Konstruktion mit <literal>no matching
+        initializer</literal> (kein passender Initialisierer) abgelehnt.
+        Wer die Anzahl der Parameter eines <code>init</code> ändert, sieht
+        sich deshalb die Aufrufer an: Einer, der zufällig so viele Werte
+        nennt, wie der Record Felder hat, lässt sich weiterhin
+        kompilieren, und das <code>init</code> läuft nicht mehr.</para>
+      <para>Zweierlei geht durch, das nicht durchgehen sollte. Ein bloßes
+        <code>null</code> hat den Typ <code>pointer[void]</code>, der in
+        keinem Durchgang auf einen Parameter vom Typ
+        <code>pointer[X]</code> eines <code>init</code> passt; die Prüfung
+        von eben lässt ein solches Argument in Ruhe, und stimmt die Anzahl
+        der Argumente mit der der Felder überein, werden die Felder
+        gefüllt, und das <code>init</code> läuft nicht.
+        <code>null as pointer[X]</code> findet es. Und eine ganze Zahl,
+        die keine Konstante ist, wird nicht nach ihrer Breite gefragt
+        (<xref linkend="dev-planner-must-narrowing"/>): Ein
+        <code>int</code> geht in ein Feld vom Typ <code>i32</code>, und
+        seine obere Hälfte ist abgeschnitten, wo dasselbe Argument eines
+        <code>init</code> abgelehnt wird.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_tuple_component_type.scaly</filename>,
+        <filename>tests/regress/xfail_tuple_component_option.scaly</filename>
+        und
+        <filename>tests/regress/xfail_init_arity_type_mismatch.scaly</filename>;
+        was erlaubt bleiben muss, sichern
+        <filename>tests/regress/tuple_component_type_ok.scaly</filename>,
+        <filename>tests/regress/tuple_component_option_ok.scaly</filename>
+        und
+        <filename>tests/regress/init_arity_type_ok.scaly</filename>. Für
+        die beiden Fälle, die durchgehen, gibt es keinen Test.</para>
+    </section>
+
     <section xml:id="dev-planner-must-widening">
       <title>Ein ganzzahliges Argument nimmt die Überladung, die es nicht verengt</title>
       <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>keine verengende Überladung durch die Reihenfolge der Deklaration</secondary></indexterm>Jeder ganzzahlige Typ ist mit jedem anderen verträglich; der
-        Durchlauf der verträglichen Kandidaten allein gäbe ein
+        Durchgang der verträglichen Kandidaten allein gäbe ein
         <code>i32</code>-Argument also der ganzzahligen Überladung, die in
         der Liste zuerst kommt, welche es auch sei – einem
         <code>append</code>, das ein <code>char</code> nimmt, vor einem, das
         ein <code>int</code> nimmt: ein falsches Byte angehängt und keine
-        Meldung. Zwischen dem exakten und dem verträglichen Durchlauf sucht
+        Meldung. Zwischen dem exakten und dem verträglichen Durchgang sucht
         <function>widening_method_candidate</function> nach einer
         Überladung, die jedes ganzzahlige Argument ohne Verengung nimmt,
         zuerst nach einer mit derselben Vorzeichenbehaftung. Die Wahl einer
-        freien Funktion und die einer Methode haben beide diesen Durchlauf
+        freien Funktion und die einer Methode haben beide diesen Durchgang
         vor dem verträglichen; eine neue Suche mit Überladungen braucht ihn
         ebenfalls.</para>
       <para>Das sichert
@@ -1405,17 +1696,17 @@ missing.scaly:5:7: error: function not found: shwo</screen>
     <section xml:id="dev-planner-must-explicit">
       <title>Ein Typparameter, den nichts ableitet, wird aus der geschriebenen Liste gebunden und bleibt nie ungebunden</title>
       <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>kein Aufruf einer Vorlage</secondary></indexterm>Eine generische Funktion, deren Parameter alle konkret sind, passt auf einen
-        Aufruf, wie sie dasteht, im exakten Durchlauf, und der Treffer würde
+        Aufruf, wie sie dasteht, im exakten Durchgang, und der Treffer würde
         die Vorlage nennen: ein Symbol ohne Typargumente, ein Rückgabetyp,
         der noch <code>Slice[T]</code> ist, ein <code>sizeof T</code>, das
         die Größe eines Zeigers ist. Deshalb wird die geschriebene Liste
-        zuerst gebunden, vor jedem vergleichenden Durchlauf
+        zuerst gebunden, vor jedem vergleichenden Durchgang
         (<function>instantiate_explicit_generic_call</function>). Dasselbe
         gilt für einen Record:
         <function>report_generic_without_arguments</function> lehnt die
         Konstruktion eines generischen Records ohne seine Argumente ab,
         statt die Vorlage zu konstruieren. Nie darf ein Aufruf oder eine
-        Konstruktion am Ende an eine Vorlage gebunden sein. Der Durchlauf
+        Konstruktion am Ende an eine Vorlage gebunden sein. Der Durchgang
         der Inferenz sichert das nicht von sich aus: Er zählt Bindungen
         (<xref linkend="dev-planner-generics-functions"/>); wird also ein
         Typparameter an zwei Positionen gebunden, bleibt ein anderer, den
@@ -1432,16 +1723,16 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       <title>Eine Instanz, die ein Treffer nennt, wird geplant</title>
       <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>jede genannte Instanz wird geplant</secondary></indexterm>Innerhalb einer Instanz einer generischen Funktion sind deren
         Typparameter gebunden. Ein Aufruf von dort an eine andere generische
-        Funktion mit denselben Parameternamen passt im exakten Durchlauf, da
+        Funktion mit denselben Parameternamen passt im exakten Durchgang, da
         die Typen schon ersetzt sind, und nennt eine Instanz bei ihrem
-        Symbol – eine Instanz, die von keinem Durchlauf der Inferenz
+        Symbol – eine Instanz, die von keinem Durchgang der Inferenz
         verlangt wurde. <function>ensure_generic_instance</function> plant
         sie, es sei denn, sie ist im Gange (eine generische Funktion, die
         sich selbst aufruft; <classname>GenericWork</classname>), oder ein
         Typparameter ist an eine Typvariable oder an nichts gebunden (der
         eigene Rumpf der Vorlage). Ohne diese Routine würde das Symbol
         aufgerufen und nie definiert, und das Linken scheiterte. Der exakte
-        Durchlauf übergibt ihr seinen Treffer, und er ist der einzige, der
+        Durchgang übergibt ihr seinen Treffer, und er ist der einzige, der
         das tut; eine neue Art, auf die ein generischer Kandidat mit bereits
         gebundenen Parametern passen kann, braucht denselben Aufruf.</para>
       <para>Das sichert
@@ -1524,6 +1815,149 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         Funktion und einem Record desselben Namens baut.</para>
     </section>
 
+    <section xml:id="dev-planner-must-identity">
+      <title>Ein geplanter Typ hat sein Symbol von dem Augenblick an, in dem er entsteht</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>jeder geplante Typ hat sein Symbol</secondary></indexterm><indexterm><primary><envar>SCALYC_ID_PROBE</envar></primary></indexterm>Zwei Typen sind gleich, wenn ihr
+        <property>mangled_name</property> es ist; der Cache der Instanzen
+        hat ihn als Schlüssel, und der Emitter findet mit ihm ein Datenlayout.
+        Ein <classname>PlannedType</classname>, der ohne Symbol entsteht
+        oder das des Typs behält, aus dem er gemacht wurde, fällt nicht
+        auf, bis eine Suche mit diesem Symbol keinen Record findet oder
+        den falschen: eine andere Instanz desselben Namens oder deren
+        Vorlage. Eine Routine, die einen geplanten Typ baut, gibt ihm das
+        Symbol, das <function>mangle_structure</function> aus seinem Namen
+        und seinen Argumenten bildet, und eine, die andere Argumente in
+        einen Typ einsetzt, bildet das Symbol neu. Ein leeres Symbol ist
+        für einen Typparameter richtig und für nichts anderes.</para>
+      <para>Nach einer neuen Art, einen Typ zu bauen, ist ein Lauf mit
+        <envar>SCALYC_ID_PROBE</envar> gleich 1 fällig. Der Compiler gibt
+        dann für jeden Typ, den der Emitter abbildet und der weder
+        eingebaut noch ein Zeiger ist, eine Zeile aus
+        (<function>identity_probe</function>): <literal>id-ok</literal>,
+        <literal>id-empty</literal> mit dem Namen des Typs und der
+        Routine, in der er vorkam, oder <literal>id-diff</literal> mit dem
+        Symbol, das er hat, und dem, das er haben sollte. Ein guter Lauf
+        hat kein <literal>id-diff</literal>, und
+        <literal>id-empty</literal> nur bei Namen von Typparametern,
+        <code>T</code>, <code>K</code>. Von selbst läuft das nie: Keine
+        Suite setzt die Variable.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-global">
+      <title>Eine globale Variable steht unter ihrem bloßen Namen im Register, und das Paket entscheidet, welche gemeint ist</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>globale Variablen und ihre Pakete</secondary></indexterm>Eine Konstante oder eine globale Variable mit
+        <code>mutable</code> hat einen einzigen Eintrag unter ihrem bloßen
+        Namen, wo immer sie deklariert ist. Ein qualifizierter Name wird
+        angenommen, wenn der Qualifizierer der Namensraum oder das Modul
+        ist, worin sie steht
+        (<function>qualified_global_reachable</function>), und dann wie
+        der bloße geplant; ein anderer Qualifizierer wird gemeldet
+        (<function>report_qualified_global</function>). Ohne die Meldung
+        würde ein solcher Name als Typ geplant, der keinen Wert hat, und
+        die Anweisung um ihn herum fiele weg. Bei einem Namen aus drei
+        Teilen, <code>module.Box.LIMIT</code>, geschieht das noch immer,
+        denn beide Routinen sehen sich nur Namen aus zwei Teilen an: Man
+        schreibt ihn nur mit seinem letzten Qualifizierer oder ohne
+        einen.</para>
+      <para>Deklarieren zwei Pakete denselben Namen, meint der bloße Name
+        den des Pakets, in dem der Text steht, sonst den eines Pakets, das
+        dieses deklariert; entscheidet auch das nicht, lehnt
+        <function>report_ambiguous_global</function> ihn ab. Der Text
+        einer generischen Routine steht in dem Paket, das sie geschrieben
+        hat, wer immer sie instanziiert. Eine globale Variable mit
+        <code>mutable</code> aus einem anderen Paket wird mit
+        <property>is_foreign</property> geplant, und der Emitter
+        deklariert sie nur: Noch einmal definiert, wäre sie eine zweite
+        Speicherzelle, und das Programm läse sein eigenes Exemplar,
+        während das Paket in dem anderen zählt. Ein neuer Weg zu einer
+        globalen Variablen hält beides ein.</para>
+      <para>Das sichern
+        <filename>tests/regress/qualified_global.scaly</filename> und
+        <filename>tests/regress/xfail_qualified_global.scaly</filename>;
+        für zwei Pakete sichert es der Teil <literal>pkgglobals</literal>
+        von <filename>tests/tool/run.sh</filename>, der sein Programm aus
+        dem Speicher, gebaut und für ein Release gebaut laufen
+        lässt. Für den Namen aus drei Teilen gibt es keinen
+        Test.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-order">
+      <title>Eine globale Variable wird geplant, wo der Durchlauf durch die Module auf sie trifft, und nicht vorher</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>die Reihenfolge der globalen Variablen</secondary></indexterm>Typen und Routinen werden über die Register gefunden und
+        dürfen oberhalb ihrer Definition und vor ihrem Modul verwendet
+        werden: Ein Feld darf einen Typ aus einem später deklarierten
+        Modul nennen, mit dessen <code>use</code>, und zwei Module dürfen
+        gegenseitig ihre Typen nennen. Eine globale Variable wird erst
+        gefunden, wenn sie geplant ist, denn wer sie liest, braucht ihren
+        Wert und ihren Typ. Eine Konstante steht deshalb oberhalb der
+        Routinen, die sie lesen, auch in ein und derselben Datei, und ihr
+        Modul wird vor deren Modul deklariert; sonst ist der Name ein
+        unbekannter Bezeichner. Die Module, die eine Datei deklariert,
+        kommen vor deren eigenen Definitionen an die Reihe; ein Modul kann
+        also keine Konstante der Datei lesen, die es deklariert, auch
+        keine, die oberhalb der Zeile mit <code>module</code> steht. Bei
+        einer Konstante, die zu spät kommt, sagt die Meldung, dass es an
+        der Reihenfolge liegt und ein <code>use</code> nicht hilft; steht
+        das <code>use</code> schon da, sagt sie nur, dass der Name
+        unbekannt ist. Die Ausnahme ist eine globale Variable eines
+        anderen Pakets: Der Durchlauf betritt kein Paket, und
+        <function>plan_foreign_constant</function> plant sie dort, wo sie
+        zuerst genannt wird.</para>
+      <para>Alle globalen Variablen vorab in einem eigenen Durchgang zu
+        planen, sieht nach der Abhilfe aus und ist keine. Was eine Routine
+        des Planners baut, liegt auf ihrer eigenen Seite, wenn es nicht in
+        den Plan weitergegeben wird; die Ergebnisse eines solchen
+        Durchgangs werden es nicht, und die globalen Variablen zeigen dann
+        in Speicher, der schon zurückgegeben ist.
+        <function>plan_foreign_constant</function> baut aus diesem Grund
+        auf der Seite des Planners, was es behält.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_global_use_before_define.scaly</filename>,
+        <filename>tests/regress/xfail_later_module_constant.scaly</filename>
+        und
+        <filename>tests/regress/foreign_constant.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-constant">
+      <title>Der Anfangswert einer globalen Variablen wird exakt berechnet oder abgelehnt</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>der Anfangswert einer globalen Variablen</secondary></indexterm><indexterm><primary><function>fold_initializer</function></primary></indexterm>Der Wert eines <code>define</code> und der erste Wert eines
+        <code>mutable</code> stehen in der Objektdatei; kein Code
+        berechnet sie. <function>fold_initializer</function> berechnet
+        deshalb einen Ausdruck aus ganzzahligen Literalen und anderen
+        Konstanten, gleich welcher Gestalt, mit dem exakten Wert, und
+        dieser Wert muss in den deklarierten Typ passen. Was sich nicht
+        berechnen lässt, ist eine Diagnose und nie eine 0, mit der das
+        Programm weiterläuft. Ein Ausdruck aus Gleitkommazahlen wird nicht
+        berechnet, nicht einmal <code>-1.5</code>; ein einzelnes Literal
+        wird genommen. Bei diesem
+        einzelnen Literal liegt auch die Lücke: Es wird nicht an seinem
+        Typ geprüft, und <code>define B: u8 300</code> ist 44, wo
+        <code>100 + 200</code> abgelehnt wird.</para>
+      <para>Ein konstantes Array, <code>define X: int[] [3, 5, 9]</code>,
+        geht Element für Element denselben Weg
+        (<function>prefold_array_rows</function>,
+        <function>fold_array_elements</function>) und hat dieselbe Lücke.
+        Seine Elemente sind ganze Zahlen, das Element eines Arrays mit nur
+        einem muss ein Literal sein, und ein Array mit
+        <code>mutable</code> wird abgelehnt. Der Emitter schreibt es als
+        <code>[N x T]</code>; sein geplanter Typ ist
+        <code>pointer[T]</code>, sodass <code>X[i]</code> ein Element
+        liest und <code>X</code> einem Parameter vom Typ
+        <code>pointer[T]</code> als Adresse des ersten übergeben wird. Die
+        Länge steht nicht in diesem Typ, und auch nicht, dass es konstant
+        ist: <code>X[1] := 5</code> lässt sich kompilieren, und das
+        gebaute Programm wird beim Speichern vom System beendet.</para>
+      <para>Das sichern
+        <filename>tests/regress/global_init_exact.scaly</filename>,
+        <filename>tests/regress/const_array_folded_elements.scaly</filename>,
+        <filename>tests/regress/xfail_global_init_nofold.scaly</filename>,
+        <filename>tests/regress/xfail_const_array_element.scaly</filename>
+        und
+        <filename>tests/regress/global_array_subscript.scaly</filename>.
+        Für das Literal, das nicht passt, und für das Schreiben in ein
+        konstantes Array gibt es keinen Test.</para>
+    </section>
+
     <section xml:id="dev-planner-must-members">
       <title>Was das Registrieren beurteilt, beurteilt es einmal, bei der ersten Registrierung</title>
       <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>Namen der Member eines Konzepts</secondary></indexterm>Manche Fehler liegen in einer Deklaration und nicht in ihrer
@@ -1598,7 +2032,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
   </section>
 
   <section xml:id="dev-planner-tests">
-    <title>Die Tests, die den Durchlauf sichern</title>
+    <title>Die Tests, die den Durchgang sichern</title>
     <para><indexterm><primary>Tests des Planners</primary></indexterm>Keine Suite gehört dem Planner allein; jedes Programm, das eine
       Suite kompiliert, geht durch ihn. Drei Arten zielen auf ihn (wie jede
       ausgeführt wird, steht in <xref linkend="dev-testing"/>):</para>
@@ -1631,7 +2065,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <term><function>test</function> des Planners</term>
         <listitem>
           <para>Die Routine am Ende der Datei, mit den Tests der anderen
-            Durchläufe ausgeführt von <code>test</code> in
+            Durchgänge ausgeführt von <code>test</code> in
             <filename>packages/scalyc/0.2.1/scalyc/compiler.scaly</filename>.
             Sie sichert die Routinen ohne Zustand – die Namenskodierung, die
             Prädikate über Typen, den Löser – und, an einem eigenen Planner,
@@ -1651,7 +2085,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
 
   <section xml:id="dev-planner-parts">
     <title>Die Datei, die nach Teilen benannt ist, handelt nicht vom Plan</title>
-    <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Parts.scaly</filename></primary></indexterm>Die dritte Datei, deren Name an diesen Durchlauf denken lässt,
+    <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Parts.scaly</filename></primary></indexterm>Die dritte Datei, deren Name an diesen Durchgang denken lässt,
       gehört ans andere Ende des Compilers.
       <filename>packages/scalyc/0.2.1/scalyc/compiler/Parts.scaly</filename>
       zerlegt ein optimiertes LLVM-Modul in Teile und lässt jeden davon in

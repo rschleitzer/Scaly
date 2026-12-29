@@ -398,7 +398,13 @@ scaly uninstall dazzle      ; remove one of them</programlisting>
           with C files of its own needs <command>clang</command>, or the
           compiler named here, beside the Build Tools. A program
           for WebAssembly is built by naming the C compiler of a WASI
-          SDK here (<xref linkend="playground"/>).</para></listitem>
+          SDK here (<xref linkend="playground"/>).</para>
+          <para>The value is one program, a compiler of C and not of C++
+          (<command>clang</command>, not <command>clang++</command>), by a
+          name or a path without a blank and without flags behind it.
+          Where flags are wanted, a small script that calls the compiler
+          with them is named here
+          (<xref linkend="dev-cli-one-program"/> shows one).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><envar>SCALY_LIBRARY_PATH</envar></term>

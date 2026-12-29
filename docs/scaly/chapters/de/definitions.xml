@@ -116,6 +116,105 @@ let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
     </programlisting>
   </section>
 
+  <section xml:id="def-globals">
+    <title>Konstanten und globale Variablen</title>
+    <para><indexterm significance="preferred"><primary>Konstanten</primary></indexterm>Ein <literal>define</literal> mit einem Typ und einem Wert ist
+      eine Konstante. Der Wert ist ein Literal oder ein ganzzahliger
+      Ausdruck aus Literalen und Konstanten, die weiter oben stehen; ein
+      Aufruf wird dort abgelehnt, ebenso eine negative Gleitkommazahl,
+      <literal>-3.14</literal>. Ein einzelnes
+      Zeichen in Anführungszeichen nimmt der Compiler heute für ein
+      <literal>char</literal> an, aber es funktioniert nicht: Schreiben Sie
+      seine Nummer, <literal>0x78</literal> für <literal>"x"</literal>.
+      Leere eckige Klammern hinter dem Typ machen daraus ein Array ganzzahliger Konstanten:</para>
+      <programlisting>define base: int 10
+define limit: int base * 2 + 1
+define days: int[] [31, 28, 31, 30]
+
+function before(month: int) returns int
+{
+    var sum 0
+    for m in month
+        sum := sum + days[m]
+    sum
+}
+
+print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</programlisting>
+    <para>Ein Element eines solchen Arrays wird über seinen Index gelesen,
+      und wo ein <literal>pointer[int]</literal> verlangt ist, steht der
+      Name für die Adresse des ersten Elements. Ein Container ist es nicht:
+      Es hat keine Länge, sein Index wird nicht geprüft, und ein
+      <literal>for</literal> zählt über eine Zahl, wie oben. Der heutige
+      Compiler lehnt weder ein <literal>for</literal> über das Array selbst
+      noch eine Zuweisung an ein Element ab, und das Programm bricht dann
+      ab oder rechnet Unsinn.</para>
+    <para><indexterm significance="preferred"><primary>globale Variablen</primary></indexterm><indexterm><primary><code>shared</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>atomic</code> (Schlüsselwort)</primary></indexterm>Ein Wert, der sich ändert und den mehrere Routinen verwenden, ist
+      eine globale Variable. Es gibt drei Arten:</para>
+      <programlisting>mutable calls: int 0
+shared total: int 0
+shared atomic hits: u64 0
+
+procedure book(n: int) mutable calls, total
+{
+    calls := calls + 1
+    total := total + n
+    scaly_atomic_add_u64(&amp;hits, 1)
+}
+
+book(5)
+book(7)
+print "`calls` calls, `total` in all, `hits` hits"    ; 2 calls, 12 in all, 2 hits</programlisting>
+    <para>Eine mit <literal>mutable</literal> gibt es in jedem Thread des
+      Programms einmal: Ein Server, der auf mehreren Threads läuft, zählt in
+      jedem von ihnen für sich. Eine mit <literal>shared</literal> gibt es
+      im Programm einmal, und nichts ordnet zwei Threads, die gleichzeitig
+      in sie schreiben. Dafür ist die mit <literal>shared atomic</literal>
+      gedacht: In sie schreiben allein die Routinen
+      <function>scaly_atomic_add_u64</function>,
+      <function>scaly_atomic_store_u64</function> und
+      <function>scaly_atomic_cas_u64</function>, denen ihre Adresse
+      übergeben wird, und eine Zuweisung mit <literal>:=</literal> wird
+      abgelehnt. Eine Funktion liest keine der drei, und eine Prozedur, die
+      einer von ihnen etwas zuweist, nennt sie hinter ihrer Signatur
+      (<xref linkend="pitfalls-pure"/>).</para>
+    <para>Konstanten und globale Variablen kennt nur, was unter ihnen steht
+      (<xref linkend="pitfalls-order"/>,
+      <xref linkend="pitfalls-module-order"/>).</para>
+  </section>
+
+  <section xml:id="def-namespaces">
+    <title>Namensräume</title>
+    <para><indexterm significance="preferred"><primary>Namensräume</primary></indexterm>Ein <literal>define</literal> mit einem Rumpf und ohne Felder ist
+      ein Namensraum. Er enthält Routinen, Konstanten, globale Variablen und
+      Typen, die zusammengehören:</para>
+      <programlisting>define Ledger
+{
+    define limit: int 100
+    mutable booked: int 0
+
+    procedure book(n: int) returns bool mutable booked
+    {
+        if booked + n &gt; limit
+            return false
+        booked := booked + n
+        true
+    }
+}
+
+let first Ledger.book(60)
+let second Ledger.book(60)
+print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 60 of 100</programlisting>
+    <para>Im Namensraum wird ein Member mit seinem bloßen Namen angesprochen.
+      Außerhalb erreicht man eine Routine über den Namensraum, wie hier,
+      oder mit ihrem bloßen Namen, sobald ein <literal>use</literal> sie
+      nennt (<xref linkend="mod-use-explicit"/>). Die Klausel hinter einer
+      Signatur nimmt den bloßen Namen einer globalen Variable, nicht
+      <literal>Ledger.booked</literal>. Zu einem Namensraum gibt es kein
+      Objekt, deshalb werden seine Routinen ohne <literal>this</literal>
+      deklariert. Eine generische Funktion in einem Namensraum ist eine
+      eigene Falle (<xref linkend="pitfalls-generic-named"/>).</para>
+  </section>
+
   <section xml:id="def-extern">
     <title>Routinen von C und für C</title>
     <para><indexterm class="startofrange" xml:id="ix.croutines"><primary>C-Routinen</primary></indexterm><indexterm significance="preferred"><primary><code>extern</code> (Schlüsselwort)</primary></indexterm><indexterm><primary>fremde Funktionen</primary><see>C-Routinen</see></indexterm>Eine Funktion oder eine Prozedur, deren Deklaration mit

@@ -1021,6 +1021,62 @@ PASS</screen>
         the same reason: a change to the rules of
         <xref linkend="dev-memory-caller-page"/> that takes a page from
         a routine that needs it shows there or nowhere.</para>
+      <para>The other way round it is a rule for looking. A suite that
+        goes red right after a change to allocation or to a layout is first
+        suspected of an old fault of lifetime that now shows: a stale
+        reference read the right value as long as nobody wrote the page
+        again, and the change moved who writes it. Before the new code is
+        searched, the failing program is run under
+        <envar>SCALY_POISON</envar> with the compiler from before the
+        change. If it fails there too, the fault is the older one.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-loop-slot">
+      <title>A Named Page Is Not Dropped Because the Address Stays in the Routine</title>
+      <para><indexterm><primary>lifetime marks</primary></indexterm>A mark <literal>^name</literal> on a construction whose value never leaves
+        the routine looks superfluous. In a loop it need not be. Without a
+        mark a plain record whose address is taken lies in a slot of the
+        machine stack, which is made once, in the entry block
+        (<xref linkend="dev-emitter-bodies"/>), so every round writes the
+        same slot. An address kept from one round shows the record of the
+        next:</para>
+      <programlisting language="scaly">define Item (value: int)
+
+function sum(n: int) returns int
+{
+    var a: ref[Item]? null
+    var b: ref[Item]? null
+    for i in n
+    {
+        let item Item(i + 1)
+        b := a
+        a := &amp;item
+    }
+    (a as ref[Item]).value * 10 + (b as ref[Item]).value
+}
+
+function sum_host(host: ref[Page], n: int) returns int
+{
+    var a: ref[Item]? null
+    var b: ref[Item]? null
+    for i in n
+    {
+        let item Item^host(i + 1)
+        b := a
+        a := &amp;item
+    }
+    (a as ref[Item]).value * 10 + (b as ref[Item]).value
+}
+
+print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
+      <screen>33 32</screen>
+      <para>Nothing says a word about <function>sum</function>. The escape
+        check asks whether an address leaves the routine, and this one does
+        not; <envar>SCALY_POISON</envar> shows nothing either, because no
+        page went back. So before a mark is dropped, or a rule of the
+        Planner stops asking for a page, on the ground that the value stays
+        in the routine, the question is whether its address is still read in
+        a later round. No test holds this.</para>
     </section>
 
     <section xml:id="dev-memory-must-gaps">
@@ -1045,6 +1101,101 @@ PASS</screen>
         for a store inside a loop.</para>
     </section>
 
+    <section xml:id="dev-memory-must-view-source">
+      <title>What a Returned View Shows Is Built Where the View Goes</title>
+      <para><indexterm><primary><methodname>Planner.collect_view_sources</methodname></primary></indexterm>A <classname>Slice</classname> is a value with a pointer inside, and moving
+        the value to the caller moves nothing it points to. So a routine
+        that returns a <classname>Slice</classname> is asked one thing more:
+        <methodname>Planner.collect_view_sources</methodname> looks in the
+        returned expression for the local the view is a view of — the
+        receiver of a call such as <literal>s.as_slice()</literal>, also at
+        the head of a chain, the arguments of a
+        <literal>Slice[T](n, p)</literal>, the initializer of a local that
+        is returned by its name —, and that local is built on the caller's
+        page. The arguments of any other construction are left alone; what
+        they hold is copied.</para>
+      <para>A new way to write a returned view gets its case there. A source
+        collected without need only lives longer; one that is missed leaves
+        a view of a page that went back, with status 0.
+        <filename>tests/regress/returned_view_of_local.scaly</filename>
+        holds five ways of writing it. Only the return is mended so: a view
+        of a local that is stored into the caller's memory is refused by the
+        escape check, and its source is built on a page by hand
+        (<filename>tests/escape/negp_view_of_frame_array.scaly</filename>
+        and its neighbour
+        <filename>tests/escape/posp_view_of_host_array.scaly</filename>).</para>
+    </section>
+
+    <section xml:id="dev-memory-must-parts">
+      <title>A Copy Takes the Header Along, Not the Parts</title>
+      <para><indexterm><primary>escape checking</primary><secondary>the parts of a construction</secondary></indexterm>A <classname>String</classname>, a <classname>Vector</classname>, a record
+        that holds one: what is copied when such a value is stored is its
+        header, and the buffer stays on the page it was built on. So a
+        construction that is copied out of a routine is judged by its parts.
+        In <literal>out := Holder("a`n`")</literal>, with
+        <literal>out</literal> a <literal>ref[Holder]</literal>, the record
+        is a plain value, and the string in it lies on the routine's own
+        page; <methodname>Planner.operand_carries_local_guts</methodname>
+        walks the components, and the store is refused with
+        <literal>a part of the value stored here is built on this routine's page</literal>.
+        With <literal>String#(…)</literal> or
+        <literal>String^host(…)</literal> around the part it stands
+        (<filename>tests/regress/store_part_with_page_ok.scaly</filename>,
+        against
+        <filename>tests/regress/xfail_store_local_part.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Planner.box_holds_frame_buffer</methodname></primary></indexterm>The same holds for a box, the copy of a value on a page.
+        <literal>&amp;^this g</literal> puts the header of a local
+        <literal>g</literal> on the receiver's page, while its buffer dies
+        with the routine: refused, by
+        <methodname>Planner.box_holds_frame_buffer</methodname>
+        (<filename>tests/regress/xfail_box_frame_buffer_this.scaly</filename>,
+        <filename>tests/regress/xfail_box_frame_buffer_host.scaly</filename>).
+        What is to lie on the page is built inside the box,
+        <literal>&amp;^this filled(3, 5.0)</literal>, where the call is
+        given the box's page, and not before it in a local. The caller's
+        page alone is served backwards too: what flows into a
+        <literal>&amp;#</literal> is built there from the start
+        (<filename>tests/regress/box_caller_page_flow.scaly</filename>). A
+        new way to copy a value out of a routine asks both questions, that
+        of the value and that of its parts.</para>
+      <para>One way is not judged: a local container assigned by its name
+        through a reference, <literal>out := a</literal> with
+        <literal>out</literal> a <literal>ref[Vector[int]]</literal> or a
+        <literal>ref[Array[u8]]</literal>. The compiler says nothing, and
+        the caller has a header whose buffer went back with the routine;
+        with <envar>SCALY_POISON</envar> it reads the poison pattern. No test holds
+        that. The local is built on the page the target lives on.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-construct">
+      <title>An Object That Outlives Its Routine Is Constructed on Its Page</title>
+      <para><indexterm><primary>regions</primary><secondary>constructing an object on a page</secondary></indexterm>The way to write it is <literal>let x T^host(…)</literal> with
+        <literal>&amp;x</literal> handed on, or
+        <literal>&amp;T^host(…)</literal> in one: the object lies on
+        <literal>host</literal>, and the reference is good as long as that
+        page. For a variant of a union it is
+        <literal>&amp;Union.Variant^host(…)</literal>. The Emitter builds a
+        variant on a page for a <literal>^name</literal> alone; without a
+        mark, and with <literal>#</literal>, it is a temporary of the frame,
+        and its address may be neither returned nor stored
+        (<filename>tests/regress/variant_direct_page.scaly</filename>,
+        against
+        <filename>tests/escape/neg_variant_temporary_nosig.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Emitter.emit_in_place_deref_ctor</methodname></primary></indexterm>The other way, a piece of memory from <function>Page.allocate</function>
+        cast to <literal>pointer[T]</literal> and then
+        <literal>*p := T()</literal>, is not to be copied from where it
+        still stands. For a resident type it is right only where the
+        construction runs in the memory itself, and
+        <methodname>Emitter.emit_in_place_deref_ctor</methodname> does that
+        in one shape: the target is a plain variable, and no argument of the
+        constructor mentions it
+        (<filename>tests/regress/deref_store_resident_in_place.scaly</filename>).
+        In <literal>*(h.sb) := StringBuilder()</literal>, where the pointer
+        is a field, the object is built on the routine's own page and its
+        address is written to where the object should be. The compiler says
+        nothing, and the program dies when the object is used.</para>
+    </section>
+
     <section xml:id="dev-memory-must-cast">
       <title>A Cast Does Not Answer for the Value Under It</title>
       <para>The type an <literal>as</literal> writes has no lifetime,
@@ -1059,6 +1210,46 @@ PASS</screen>
         first case. A new walker over operands gets the same
         case. No fixture of <filename>tests/escape/</filename> has an
         address under a cast.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-aliasing">
+      <title>A Live Record Is Written Only as Its Own Type</title>
+      <para><indexterm><primary><literal>noalias</literal></primary></indexterm><indexterm><primary>aliasing rule</primary></indexterm>The mark <literal>noalias</literal> of
+        <xref linkend="dev-memory-placement"/> rests on a promise that the
+        compiler does not check: a record in use is written as its own type,
+        whole or field by field, and never through a pointer of another type
+        that holds its address. The pass counts the store of a number as
+        harmless, because no record it watches has a field that may be
+        written; a store through a cast pointer is such a store. A program
+        that breaks the promise:</para>
+      <programlisting language="scaly">define Pair (first: int, second: int)
+
+procedure stamp(p: ref[Pair], mutable q: pointer[int]) returns int
+{
+    let before p.first
+    *q := 9
+    before * 10 + p.first
+}
+
+var a Pair(1, 2)
+print "`stamp(&amp;a, &amp;a as pointer[int])`"</programlisting>
+      <programlisting language="sh">scaly run stamp.scaly
+scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
+      <screen>19
+11</screen>
+      <para>Both compile without a word. The optimised program does not load
+        <literal>p.first</literal> again behind the store, since nothing may
+        have changed it. Three things are free of the rule: memory just
+        allocated, which nobody holds as a record yet; a copy of the bytes
+        of a whole object (after a <function>memcpy</function>,
+        <function>memmove</function> or <function>memset</function> the pass
+        gives the body up and marks nothing); and the lowest layer of the
+        standard package, its modules <literal>memory</literal>,
+        <literal>fiber</literal> and <literal>cluster</literal>, which lay
+        records over raw pages. Reading through another type is legal.
+        <filename>tools/aliasing/census.py</filename> sorts the casts of the
+        pointer reports by what each can do to a live record; no test holds
+        the rule itself.</para>
     </section>
 
     <section xml:id="dev-memory-must-implicit">
@@ -1110,6 +1301,52 @@ PASS</screen>
         for the vectors
         <filename>tests/regress/stack_vector.scaly</filename> and
         <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-copying-add">
+      <title>Whether <literal>add</literal> Keeps Its Argument Is a Question to the Element Type</title>
+      <para><indexterm><primary>escape checking</primary><secondary><literal>add</literal> and <literal>put</literal> of a container</secondary></indexterm>An array of numbers copies what <literal>add</literal> and
+        <literal>put</literal> are given and keeps no reference; an array of
+        views or of references keeps it.
+        <methodname>Planner.container_elem_scalar</methodname> tells the two
+        apart, also where the container is held by reference, as in
+        <literal>ref[Array[u8]]</literal>, and the answer for each parameter
+        is in <property>persist_padd_copies</property>. The list
+        <property>persist_pelem_scalar</property> beside it answers another
+        question, what may be stored <emphasis>through</emphasis> the
+        reference: <literal>out := a</literal> with a
+        <literal>ref[Array[u8]]</literal> keeps the buffer of
+        <literal>a</literal>, though its elements are numbers. A rule about
+        <literal>add</literal> that asks the second list refuses sound
+        programs, and a rule about stores that asks the first lets a dying
+        buffer out.
+        <filename>tests/regress/add_copies_through_ref.scaly</filename> and
+        <filename>tests/regress/xfail_add_keeps_through_ref.scaly</filename>
+        hold the two sides of <literal>add</literal>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-extern-writes">
+      <title>A New Binding of C Is a Procedure That Marks What It Writes</title>
+      <para><indexterm><primary>C functions declared in Scaly</primary></indexterm>There is no body to read for the write census in a routine of C, so its
+        declaration has to say it. A <literal>procedure … extern</literal>
+        does: it writes exactly the parameters it marks
+        <literal>mutable</literal>
+        (<methodname>PointerCensus.extern_contract</methodname>). A
+        <literal>function … extern</literal> says nothing about its writes,
+        and the census falls back to
+        <methodname>WriteCensus.extern_writes</methodname>, a table of names
+        in the compiler; a function that is not in it counts as writing all
+        its arguments. Then every routine that hands it a parameter is
+        refused until it declares that parameter <literal>mutable</literal>,
+        although nothing is written.</para>
+      <para>The table does not grow: what a routine of C writes is a fact of
+        the package that declares it, not of the compiler. A new binding is
+        a <literal>procedure</literal> with its marks, also where it writes
+        nothing.
+        <filename>tests/regress/extern_declares_writes.scaly</filename>
+        holds the contract,
+        <filename>tests/regress/xfail_extern_undeclared_writes.scaly</filename>
+        the fallback.</para>
     </section>
 
     <section xml:id="dev-memory-must-interface">

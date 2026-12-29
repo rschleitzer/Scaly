@@ -447,7 +447,19 @@ declare i32 @abs(i32)</screen>
           recursion written in this style must not need an option
           to stay within its stack. The loop keeps the routine's
           one frame, so what its rounds allocate stays until the
-          routine really returns.</para></listitem>
+          routine really returns. The call need not be written
+          with <code>return</code>: where it is the value the body
+          ends with, or the last value of a block or of an arm,
+          <function>Planner.self_tail_to_return</function> has
+          already made the <code>return</code> of it in the plan.
+          An argument that cannot be handed to the next round ends
+          the compilation with status 20, since a parameter left
+          at its old value could keep the loop going for ever.
+          The jump is held by
+          <filename>tests/regress/tail_self_call.scaly</filename>
+          and
+          <filename>tests/regress/tail_self_call_implicit.scaly</filename>,
+          the status by no test.</para></listitem>
       </itemizedlist>
       <para><indexterm><primary>catch point</primary><secondary>how the emitter writes one</secondary></indexterm><indexterm><primary><function>emit_try_panic_catch</function></primary></indexterm>A <code>try</code> over something that throws reads the
         status byte of the callee's result. A <code>try</code> over
@@ -703,6 +715,35 @@ entry:
         link. On macOS the linker leaves the debug information in
         the object and only points to it, and the object is the
         scratch file that is about to be removed.</para>
+    </section>
+
+    <section xml:id="dev-emitter-phases">
+      <title>Where the Time of a Compilation Goes</title>
+      <para><indexterm><primary><envar>SCALYC_PHASE_TIMES</envar></primary></indexterm><indexterm><primary>compiler</primary><secondary>the time its phases take</secondary></indexterm>With
+        <envar>SCALYC_PHASE_TIMES</envar> set, to any value, the
+        compiler writes a line to standard error at each of its
+        marks: the word <literal>phase</literal>, the mark's name
+        and the time of a clock in nanoseconds. The time says
+        nothing by itself; the difference between two lines is
+        what the work between them took. A mark inside a loop
+        writes its line in every round.</para>
+      <para>The letter a name begins with orders the marks:
+        <literal>A</literal> to <literal>D</literal> are the
+        planner's (<function>Planner.phase_mark</function>), from
+        <literal>A0-plan-start</literal> to
+        <literal>D3-moves-and-use-paths</literal>;
+        <literal>E</literal> is the purity check and the emission,
+        which ends with <literal>E2-emitted</literal>; and
+        <literal>F</literal> is what LLVM does with the module, in
+        <function>write_object_to_file</function>:
+        <literal>F0-opt-start</literal>,
+        <literal>F1-optimised</literal> and
+        <literal>F2-object-written</literal>. With
+        <option>-S</option> no object is written and the last mark
+        is <literal>E2-emitted</literal>; under
+        <option>--jit</option> it is
+        <literal>E1-purity-gate</literal>. The link has no mark. No
+        test holds the names.</para>
     </section>
   </section>
 
@@ -1633,6 +1674,42 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         can hold them against the library.</para>
       <para>Held, for <classname>StringBuilder</classname>, by
         <filename>tests/regress/stringbuilder_field.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-emitter-must-field-order">
+      <title>The Fields of a Record Stay in the Order They Are Declared</title>
+      <para><indexterm><primary>fields</primary></indexterm>The emitter lays a record out as its definition says and
+        moves no field, also where the order leaves a hole: a
+        <code>bool</code> between two <code>int</code>s takes
+        eight bytes, because the <code>int</code> behind it is
+        aligned to eight. The order is an agreement with whoever
+        else reads the record.
+        <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename>
+        fills the record of a refused resource,
+        <classname>ResourceExhaustedFault</classname>, through a
+        struct of C with the same two fields. An emitter that
+        sorted fields by their size would give one record two
+        layouts, and nothing would report it.</para>
+      <para><indexterm><primary><filename>tools/layout-report.py</filename></primary></indexterm>So a record that exists in large numbers is packed in the
+        source: the fields of eight bytes first, the single bytes
+        last. <filename>tools/layout-report.py</filename> reads
+        the text <option>-S</option> writes and lists the records
+        whose fields would take less room sorted by their
+        alignment. For a program with a record
+        <classname role="made">Row</classname> of a
+        <code>bool</code>, an <code>int</code>, a
+        <code>bool</code> and an <code>int</code>:</para>
+      <programlisting language="sh">scalyc -S -o holes.ll holes.scaly
+python3 tools/layout-report.py holes.ll</programlisting>
+      <screen>save   now    packed flds  record
+8      32     24     4     %_Z3Row
+
+records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
+      <para>What is saved is saved per instance: a hole in a
+        record there is one of is not worth a change. No test
+        holds the order as such;
+        <filename>tests/fiber/resource_caught.scaly</filename>
+        reads what the C file filled.</para>
     </section>
 
     <section xml:id="dev-emitter-must-main">

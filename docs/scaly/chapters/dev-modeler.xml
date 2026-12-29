@@ -279,6 +279,18 @@
           (<filename>tests/regress/init_field_defaults.scaly</filename>).</para>
       </listitem>
       <listitem>
+        <para><indexterm><primary>optional values</primary></indexterm>Square brackets in an expression are read as a vector
+          literal of operands; that they are the arguments of a generic
+          type is found out only by the Planner. So that
+          <code>Array[ref[Leaf]?]()</code> can be written, the syntax
+          <classname>Element</classname> has an optional <code>?</code>,
+          and <function>handle_vector</function> writes such an element
+          as <code>Option[ref[Leaf]]</code>
+          (<function>wrap_row_in_option</function>). The Planner sees
+          what it would see had the source said that
+          (<filename>tests/regress/generic_arg_optional.scaly</filename>).</para>
+      </listitem>
+      <listitem>
         <para>An assignment inside a condition or an expression is
           refused here (<function>refuse_assignment</function>), and so
           is a decomposition where no statement can follow it

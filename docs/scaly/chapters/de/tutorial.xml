@@ -1581,7 +1581,7 @@ print "the distance squared is `p.distance_squared()`"</programlisting>
     <section xml:id="tut-unions">
       <title>Unions, optionale Werte und choose</title>
       <para>Eine <code>union</code> <indexterm><primary><code>union</code> (Schlüsselwort)</primary></indexterm>enthält eine von mehreren Varianten. Jede Variante
-        kann eine Nutzlast tragen. <indexterm><primary><code>Option[T]</code></primary></indexterm>Die häufigste Union ist <code>Option</code>; sie
+        kann Nutzdaten tragen. <indexterm><primary><code>Option[T]</code></primary></indexterm>Die häufigste Union ist <code>Option</code>; sie
         stellt einen Wert dar, der auch fehlen kann:</para>
       <programlisting role="fragment">define Option union(Some: int, None)
 
@@ -1589,7 +1589,7 @@ let present Option.Some(42)
 let absent  Option.None</programlisting>
       <para><indexterm><primary><code>choose</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>when</code> (Schlüsselwort)</primary></indexterm>Die Varianten einer Union unterscheiden Sie mit
         <code>choose</code>. Jede <code>when</code>-Klausel nennt eine Bindung,
-        dann die Variante, dann das Ergebnis; die Bindung wird an die Nutzlast
+        dann die Variante, dann das Ergebnis; die Bindung wird an die Nutzdaten
         der Variante gebunden. Eine <code>else</code>-Klausel behandelt die
         übrigen Varianten:</para>
       <programlisting>define Option union(Some: int, None)

@@ -289,6 +289,18 @@
           (<filename>tests/regress/init_field_defaults.scaly</filename>).</para>
       </listitem>
       <listitem>
+        <para><indexterm><primary>optionale Werte</primary></indexterm>Eckige Klammern in einem Ausdruck werden als
+          Vektorliteral aus Operanden gelesen; dass sie die Argumente eines
+          generischen Typs sind, stellt erst der Planner fest. Damit sich
+          <code>Array[ref[Leaf]?]()</code> schreiben lässt, hat die Syntax
+          <classname>Element</classname> ein optionales <code>?</code>, und
+          <function>handle_vector</function> schreibt ein solches Element
+          als <code>Option[ref[Leaf]]</code>
+          (<function>wrap_row_in_option</function>). Der Planner sieht, was
+          er sähe, stünde das im Quelltext
+          (<filename>tests/regress/generic_arg_optional.scaly</filename>).</para>
+      </listitem>
+      <listitem>
         <para>Eine Zuweisung in einer Bedingung oder einem Ausdruck wird
           hier abgelehnt (<function>refuse_assignment</function>), ebenso
           eine Zerlegung an einer Stelle, an der ihr keine Anweisung folgen
@@ -1062,7 +1074,7 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         Nachschlagen gescheitert ist, und eine solche Stelle kommt bei
         einem verborgenen Konzept ebenso zum Zug wie bei einem fehlenden.
         Hält eine von ihnen den Namen eines verborgenen Records für die
-        Variante einer Union, deren Nutzlast diesen Typ hat, und kehrt sie
+        Variante einer Union, deren Nutzdaten diesen Typ haben, und kehrt sie
         vor der Meldung zurück, so lässt sich das Programm ohne ein Wort
         kompilieren und konstruiert das Falsche. Ein Ausweichweg hinter
         einem gescheiterten Nachschlagen stellt nur seine eigene, eng
@@ -1077,7 +1089,7 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         (verborgen, mit dem Hinweis) und
         <filename>tests/regress/use_vis_glob.scaly</filename> (ein Glob);
         <filename>tests/regress/xfail_variant_vis_hidden.scaly</filename>
-        (die Nutzlast der Variante);
+        (die Nutzdaten der Variante);
         <filename>tests/regress/member_of_unused_type.scaly</filename> (ein
         Member über einen Wert);
         <filename>tests/regress/xfail_glob_ambiguity.scaly</filename> und

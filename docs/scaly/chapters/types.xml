@@ -115,8 +115,9 @@ let x 42             ; x is int
     <para><indexterm><primary>constants</primary></indexterm>An integer constant — a literal, a <literal>define</literal>
       declared <literal>int</literal>, and an operation over such — keeps its
       exact value until it meets the type it is used as, and then it must fit
-      that type. A constant that does not fit is a compile-time error, never a
-      value cut to the width:</para>
+      that type. A constant that does not fit is a compile-time error, not a
+      value cut to the width (<xref linkend="pitfalls-narrowed"/> has the
+      exception):</para>
     <programlisting>
 let a: u8 200 + 55   ; 255
 let b: u8 300        ; error: the constant 300 does not fit u8
@@ -182,6 +183,15 @@ define Node[T]
     next: pointer[Node[T]]    ; raw pointer for linked structure
 )
       </programlisting>
+      <para>A pointer steps, a reference does not: <literal>p[1]</literal>
+        on a <literal>pointer[Array[int]]</literal> is the array behind the
+        first one in memory, and nobody checks that there is one; on a
+        <literal>ref[Array[int]]</literal> it is the element of the array
+        with the index 1. A buffer of a C routine whose length is known is
+        better handled as a view, <literal>Slice[int](n, p)</literal>,
+        which checks its index and owns nothing. Do not make a
+        <literal>Vector</literal> over such memory: a vector stands for
+        elements of its own.</para>
     </section>
 
     <section xml:id="types-option">
@@ -198,7 +208,7 @@ choose o
     else
         print "empty"
       </programlisting>
-      <para>For many element types the compiler optimizes
+      <para>For a reference or a pointer the compiler optimizes
         <literal>Option[T]</literal> to a simple nullable pointer — no space
         overhead for the tag (see <xref linkend="types-unions-optimization"/>).</para>
     </section>
@@ -306,6 +316,28 @@ define Point
 let p1 Point(10, 20)    ; implicit constructor
 let p2 Point(5)         ; convenience init - Point(5, 5)
       </programlisting>
+      <para>The number of values decides. Where an <literal>init</literal>
+        takes as many values as the type has fields, a construction with
+        that many values is this <literal>init</literal>'s, not the
+        implicit one's; values that do not fit its parameters are
+        refused:</para>
+      <programlisting>
+define Span(first: int, last: int)
+{
+    init(first: int, count: size_t)
+    {
+        this.first := first
+        this.last := first + (count as int) - 1
+    }
+}
+
+let s Span(10, 5)
+print "from `s.first` to `s.last`"    ; from 10 to 14
+      </programlisting>
+      <para>So look at the constructions of a type before you add or drop a
+        parameter of an <literal>init</literal>. One that only assigns
+        every field, in the order of the fields, says nothing the implicit
+        constructor does not do: leave it out.</para>
     </section>
 
     <section xml:id="types-constructors-this">
@@ -519,7 +551,11 @@ try let v read_thing(false)
         print "other error"
       </programlisting>
       <para>If not all error variants are covered by <literal>when</literal>
-        arms, an <literal>else</literal> clause is required.</para>
+        arms, write an <literal>else</literal> clause. The compiler does not
+        ask for it, and an error that no arm names then runs the last arm
+        (<xref linkend="pitfalls-else"/>). An arm that does not leave the
+        routine lets it go on without a value in the binding
+        (<xref linkend="failures-catch-care"/>).</para>
     </section>
 
     <section xml:id="types-errors-propagate">
@@ -584,6 +620,18 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </programlisting>
+    <para>A variant may be written without its union where only one union
+      in sight has a variant of that name, or where the type that is
+      expected says which union is meant. Otherwise the bare name is
+      unknown:</para>
+    <programlisting>
+define Shade union(Red, Blue)
+define Mood union(Calm, Blue)
+
+let m Calm             ; only one union has it
+let s: Shade Blue      ; the declared type says which
+let t Mood.Blue        ; the union is named
+    </programlisting>
 
     <section xml:id="types-unions-layout">
       <title>Memory Layout</title>
@@ -605,8 +653,10 @@ choose s
     when r: Circle: r * r * 3.14
     when b: Box: b.width * b.height
     else 0.0</programlisting>
-      <para>If not all variants are covered, an <literal>else</literal> clause is
-        required.</para>
+      <para>If not all variants are covered, write an <literal>else</literal>
+        clause. The compiler does not ask for it, and a
+        <literal>choose</literal> used as a value then has none for the
+        variant left out (<xref linkend="pitfalls-else"/>).</para>
     </section>
 
     <section xml:id="types-unions-option">
@@ -629,12 +679,14 @@ choose o
 
     <section xml:id="types-unions-optimization">
       <title>Option Optimization</title>
-      <para><indexterm><primary>optional values</primary><secondary>as a null pointer</secondary></indexterm>For non-pointer types, <literal>Option[T]</literal> optimizes to a pointer:</para>
+      <para><indexterm><primary>optional values</primary><secondary>as a null pointer</secondary></indexterm>Where <literal>T</literal> is a reference or a pointer, <literal>Option[T]</literal> is that address itself, without a tag:</para>
       <itemizedlist>
         <listitem><para><literal>None</literal> = null pointer</para></listitem>
-        <listitem><para><literal>Some(value)</literal> = pointer to value</para></listitem>
+        <listitem><para><literal>Some(value)</literal> = the reference or the pointer</para></listitem>
       </itemizedlist>
-      <para>Note that if T is itself a pointer, the Option Optimization leads to a pointer to another pointer which could be null itself.</para>
+      <para>So a <literal>Some</literal> that is given a null pointer is a
+        <literal>None</literal>. An option of any other type is a union like
+        the others: its value stands in it, behind the tag.</para>
     </section>
   </section>
 

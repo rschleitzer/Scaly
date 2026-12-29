@@ -17,8 +17,8 @@ What goes out, what its numbers mean, and the steps in order.
 |---|---|
 | `scaly-<v>-darwin-arm64.tar.gz` | macOS 26 and newer, Apple silicon |
 | `scaly-<v>-darwin-x86_64.tar.gz` | macOS 15 and newer, Intel |
-| `scaly-<v>-linux-x86_64.tar.gz` | Ubuntu 26.04 and newer |
-| `scaly-<v>-linux-aarch64.tar.gz` | Ubuntu 26.04 and newer |
+| `scaly-<v>-linux-x86_64.tar.gz` | Linux with glibc 2.35 and newer (RHEL 9, Debian 12, Ubuntu 22.04), a processor of the level x86-64-v2 |
+| `scaly-<v>-linux-aarch64.tar.gz` | Linux with glibc 2.35 and newer, on arm64 |
 | `scaly-<v>-windows-x86_64.zip` | Windows 10 and newer |
 | `scaly-<v>-windows-arm64.zip` | Windows 11 on arm64 |
 | `scaly-<v>.tar.gz` | every system: packages and seed |

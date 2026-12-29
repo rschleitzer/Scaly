@@ -774,6 +774,35 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         gelingt, verspricht nichts in den Skripten.</para>
     </section>
 
+    <section xml:id="dev-seed-must-guard">
+      <title>Eine neue Schutzprüfung im Emitter wird mit <filename>tools/cycle.sh</filename> erprobt</title>
+      <para><indexterm><primary><filename>tools/cycle.sh</filename></primary></indexterm>Eine Schutzprüfung des Emitters beendet das Kompilieren, wenn der
+        Plan eine Form hat, die er nicht haben darf; so arbeitet
+        <function>refuse_broken_join</function>
+        (<xref linkend="dev-emitter-must-dominate"/>). Die Skripte, die den
+        Seed und das Laufzeitarchiv herstellen, erzeugen die
+        Standardbibliothek mit <option>--no-tests</option>. Eine
+        Schutzprüfung, die nur bei einer Testfunktion der Bibliothek
+        anschlägt, bleibt also in ihnen allen stumm, und die Messlatte ist
+        bestanden. <filename>tools/cycle.sh</filename> ist das einzige
+        Skript in <filename>tools/</filename>, das die Bibliothek mitsamt
+        ihren Testfunktionen erzeugt, je einmal mit seinen beiden Stufen.
+        Ein Lauf davon ist fällig, wenn eine Schutzprüfung hinzugekommen
+        oder strenger geworden ist.</para>
+      <para>Was der Compiler dabei meldet, schickt das Skript an das
+        Null-Gerät. Beendet eine Schutzprüfung eine der beiden
+        Kompilierungen, so endet dort auch das Skript: Eine Zeile
+        <literal>RESULT</literal> kommt nicht, und nichts sagt, warum. Die
+        Meldung bekommt, wer denselben Befehl von Hand gibt, mit der Stufe,
+        die das Skript gebaut hat:</para>
+      <programlisting language="sh">/tmp/scalyc_stage1_new -S --no-prelude -o library.ll packages/scaly/0.2.1/scaly.scaly</programlisting>
+      <para>Das Skript behält seine Wurzel, solange sie neuer ist als
+        <filename>seed/scalyc.ll</filename>
+        (<xref linkend="dev-seed-fixpoint"/>); wer eine neue will, entfernt
+        vorher <filename role="made">/tmp/scalyc_seed_root</filename>. Nach
+        einer solchen Änderung verlangt nichts diesen Lauf.</para>
+    </section>
+
     <section xml:id="dev-seed-must-stale">
       <title>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</title>
       <para>Suiten wie <filename>tests/regress/run.sh</filename> nehmen

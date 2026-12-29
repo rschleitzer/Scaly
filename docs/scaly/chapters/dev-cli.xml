@@ -1296,6 +1296,67 @@ test test_greeting ... ok
         name.</para>
     </section>
 
+    <section xml:id="dev-cli-one-program">
+      <title><envar>SCALY_CC</envar> names one program, a compiler of C, by a path without a blank</title>
+      <para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm>What the variable holds, or <envar>CC</envar> in its place,
+        goes into two kinds of lines, and they treat it differently. The
+        compilation of a package's C file
+        (<function>tool.native_objects</function>) puts it in quotes, as
+        one word; the link (<function>cli.run</function>) does not. With
+        flags behind the name the link works, and the first C file the
+        cache does not hold ends the build, because the shell looks for
+        a program with the flags in its name. With a blank in the path
+        the C files compile and the link fails. So flags go into a small
+        script, and the variable names that script, as
+        <filename>tools/make-bindist.sh</filename> does:</para>
+      <programlisting language="sh">printf '#!/bin/sh\nexec clang -Wl,-dead_strip "$@"\n' &gt; cc
+chmod 755 cc
+SCALY_CC=$PWD/cc scaly build program.scaly</programlisting>
+      <para>On Windows <command>cmd.exe</command> runs the line and
+        starts no shell script;
+        <filename>tools/make-bindist-windows.sh</filename> hands over a
+        <literal>.cmd</literal> file. And the program is
+        <command>clang</command>, not <command>clang++</command>: the
+        standard library's C files are compiled with it, and read as C++
+        <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename>
+        does not compile. No test holds the difference between the two
+        lines.</para>
+    </section>
+
+    <section xml:id="dev-cli-repl-keeps">
+      <title>What an entry of the session bound stays valid when the entry has ended</title>
+      <para><indexterm><primary>interactive session</primary></indexterm>A later entry reaches a value through its cell, and three
+        things keep what it finds there alive. None of them may be given
+        back when an entry ends:</para>
+      <itemizedlist>
+        <listitem><para>the page of the entry's frame, which holds what
+          the entry built, the bytes of a <classname>String</classname>
+          for example
+          (<property>EmitterConfig.keep_main_frame</property>);</para></listitem>
+        <listitem><para>the cell, which lies on a page of the entry's
+          own that the entry's tail allocates
+          (<function>Page.allocate_page</function>), and not in memory
+          from <function>malloc</function>: an
+          <classname>Array</classname> or a
+          <classname>StringBuilder</classname> that grows in a later
+          entry finds its page from its own address;</para></listitem>
+        <listitem><para>the code of the entry with its constants: the
+          JIT of an entry is not disposed of
+          (<function>Emitter.jit_run</function>), because a value may be
+          an address in there, as a
+          <code>pointer[const_char]</code> to a literal
+          is.</para></listitem>
+      </itemizedlist>
+      <para>The price is memory that grows with every entry until the
+        session ends. Leg <literal>repl</literal> of
+        <filename>tests/tool/run.sh</filename> holds the first two: in
+        <filename>tests/tool/repl.session</filename>, run with
+        <envar>SCALY_POISON</envar> set, a later entry fills an
+        <classname>Array</classname> an earlier one bound, and a
+        <classname>String</classname> is shown after the entry that
+        built it. No test holds the third.</para>
+    </section>
+
     <section xml:id="dev-cli-plain-input">
       <title>Input that is no terminal is read as it comes, and writes no history</title>
       <para>The suite drives the session through a pipe and compares

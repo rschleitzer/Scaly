@@ -23,7 +23,7 @@
     <filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename>
     und
     <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>;
-    daneben gibt es vier eigene Durchläufe:
+    daneben gibt es vier eigene Durchgänge:
     <filename>packages/scalyc/0.2.1/scalyc/compiler/PointerCensus.scaly</filename>,
     <filename>packages/scalyc/0.2.1/scalyc/compiler/WriteCensus.scaly</filename>,
     <filename>packages/scalyc/0.2.1/scalyc/compiler/StoreEffects.scaly</filename>
@@ -570,7 +570,7 @@ page R8 note</screen>
         kann. Ein Record, dessen Felder alle <literal>let</literal> sind,
         auch in den Records, die er als Wert enthält, ändert sich nach
         seiner Konstruktion nur, wenn er als Ganzes mit einem Wert seines
-        Typs überschrieben wird. Der Durchlauf berechnet für jede Routine
+        Typs überschrieben wird. Der Durchgang berechnet für jede Routine
         mit allem, was sie aufruft, welche solchen Typen sie überschreiben
         kann – eine Maske, über die Aufrufe bis zu einem Fixpunkt
         zusammengefasst, mit einem Bit für „nicht zu verfolgen“ –, und
@@ -636,7 +636,7 @@ page R8 note</screen>
         Programm oben <literal>rr twice 4 0</literal> und
         <literal>rr relay 1 0</literal> –, und
         <envar>SCALYC_RR_OFF</envar> stellt den einheitlichen Stempel wieder
-        her, damit sich ein Fehler dieses Durchlaufs von einem anderen
+        her, damit sich ein Fehler dieses Durchgangs von einem anderen
         unterscheiden lässt.</para>
     </section>
 
@@ -693,8 +693,8 @@ page R8 note</screen>
             <methodname>Planner.check_interprocedural_escapes</methodname>.</para></listitem>
         </varlistentry>
       </variablelist>
-      <para><indexterm><primary><classname>EscapeRecord</classname></primary></indexterm>Dieser Durchlauf geht mehrmals durch die geplanten Routinen. Der
-        erste Gang stellt die Zusammenfassung auf: Ein
+      <para><indexterm><primary><classname>EscapeRecord</classname></primary></indexterm>Dieser Durchgang läuft mehrmals über die geplanten Routinen. Der
+        erste Lauf stellt die Zusammenfassung auf: Ein
         <classname>EscapeRecord</classname> besagt, dass eine Routine ihren
         Parameter an einer bestimmten Position – als Ganzes oder ein Feld
         davon, bis zu zwei Felder tief verfolgt – in einem Feld eines
@@ -718,7 +718,7 @@ page R8 note</screen>
         dauerhaft behält, was ihr übergeben wird, bis hinunter zu dem, was
         ein Wert enthält. <envar>SCALYC_DEEP_GATE_OFF</envar> schaltet
         dieses Urteil aus und lässt das der Zusammenfassung stehen.</para>
-      <para><indexterm><primary>Zugriff nach dem Senden</primary></indexterm>Darauf folgt ein Durchlauf anderer Art,
+      <para><indexterm><primary>Zugriff nach dem Senden</primary></indexterm>Darauf folgt ein Durchgang anderer Art,
         <methodname>Planner.check_channel_moves</methodname>: Eine
         Nachricht, die an <literal>Channel.send</literal> übergeben wurde,
         gehört von da an dem Empfänger, und ein Programm, das danach die
@@ -1094,6 +1094,66 @@ PASS</screen>
         den Regeln aus <xref linkend="dev-memory-caller-page"/>, die einer
         Routine eine Seite nimmt, die sie braucht, zeigt sich dort oder
         nirgends.</para>
+      <para>Umgekehrt ist es eine Regel für die Suche. Eine Suite, die
+        gleich nach einer Änderung an der Allokation oder an einem Layout
+        rot wird, steht zuerst im Verdacht, einen alten Fehler der
+        Lebensdauer zu zeigen: Eine veraltete Referenz las den richtigen
+        Wert, solange niemand die Seite neu beschrieb, und die Änderung hat
+        verschoben, wer sie beschreibt. Bevor im neuen Code gesucht wird,
+        lässt man das fehlschlagende Programm mit
+        <envar>SCALY_POISON</envar> und dem Compiler aus der Zeit vor der
+        Änderung laufen. Schlägt es auch dort fehl, so ist es der ältere
+        Fehler.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-loop-slot">
+      <title>Eine benannte Seite wird nicht deshalb weggelassen, weil die Adresse in der Routine bleibt</title>
+      <para><indexterm><primary>Lebensdauer-Marken</primary></indexterm>Eine Marke <literal>^name</literal> an einer Konstruktion, deren Wert die
+        Routine nie verlässt, sieht überflüssig aus. In einer Schleife muss
+        sie es nicht sein. Ohne Marke liegt ein einfacher Record, dessen
+        Adresse genommen wird, in einem Platz auf dem Maschinenstack. Diesen
+        Platz gibt es nur einmal, er wird im Eingangsblock angelegt
+        (<xref linkend="dev-emitter-bodies"/>), und jede Runde schreibt in
+        denselben. Eine Adresse, die aus einer Runde aufbewahrt wird, zeigt
+        danach den Record der nächsten:</para>
+      <programlisting language="scaly">define Item (value: int)
+
+function sum(n: int) returns int
+{
+    var a: ref[Item]? null
+    var b: ref[Item]? null
+    for i in n
+    {
+        let item Item(i + 1)
+        b := a
+        a := &amp;item
+    }
+    (a as ref[Item]).value * 10 + (b as ref[Item]).value
+}
+
+function sum_host(host: ref[Page], n: int) returns int
+{
+    var a: ref[Item]? null
+    var b: ref[Item]? null
+    for i in n
+    {
+        let item Item^host(i + 1)
+        b := a
+        a := &amp;item
+    }
+    (a as ref[Item]).value * 10 + (b as ref[Item]).value
+}
+
+print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
+      <screen>33 32</screen>
+      <para>Zu <function>sum</function> gibt es keine Meldung. Die
+        Escape-Prüfung fragt, ob eine Adresse die Routine verlässt, und
+        diese verlässt sie nicht; auch <envar>SCALY_POISON</envar> zeigt
+        nichts, denn es ging keine Seite zurück. Bevor also eine Marke
+        entfällt oder eine Regel des Planners keine Seite mehr verlangt,
+        weil der Wert ja in der Routine bleibt, ist zu fragen, ob seine
+        Adresse in einer späteren Runde noch gelesen wird. Kein Test sichert
+        das.</para>
     </section>
 
     <section xml:id="dev-memory-must-gaps">
@@ -1121,6 +1181,112 @@ PASS</screen>
         für ein Ablegen in einer Schleife.</para>
     </section>
 
+    <section xml:id="dev-memory-must-view-source">
+      <title>Was eine zurückgegebene Sicht zeigt, wird dort gebaut, wohin die Sicht geht</title>
+      <para><indexterm><primary><methodname>Planner.collect_view_sources</methodname></primary></indexterm>Ein <classname>Slice</classname> ist ein Wert mit einem Zeiger darin, und
+        wer den Wert zum Aufrufer verlegt, verlegt nichts von dem, worauf
+        der Zeiger zeigt. Bei einer Routine, die einen
+        <classname>Slice</classname> zurückgibt, wird deshalb noch etwas
+        geprüft: <methodname>Planner.collect_view_sources</methodname> sucht
+        im zurückgegebenen Ausdruck den lokalen Wert, auf den die Sicht geht
+        – den Empfänger eines Aufrufs wie <literal>s.as_slice()</literal>,
+        auch am Anfang einer Kette, die Argumente eines
+        <literal>Slice[T](n, p)</literal>, den Anfangswert eines lokalen
+        Namens, der zurückgegeben wird –, und dieser Wert wird auf der Seite
+        des Aufrufers gebaut. Die Argumente jeder anderen Konstruktion
+        bleiben, wo sie sind; was sie enthalten, wird kopiert.</para>
+      <para>Eine neue Art, eine zurückgegebene Sicht zu schreiben, bekommt
+        dort ihren Fall. Eine Quelle, die unnötig erfasst wird, lebt nur
+        länger; eine, die übersehen wird, hinterlässt eine Sicht auf eine
+        zurückgegebene Seite, bei Status 0.
+        <filename>tests/regress/returned_view_of_local.scaly</filename>
+        sichert fünf Schreibweisen. Nur für die Rückgabe wird so gesorgt:
+        Eine Sicht auf einen lokalen Wert, die im Speicher des Aufrufers
+        abgelegt wird, lehnt die Escape-Prüfung ab, und ihre Quelle ist von
+        Hand auf einer Seite zu bauen
+        (<filename>tests/escape/negp_view_of_frame_array.scaly</filename>
+        und sein Nachbar
+        <filename>tests/escape/posp_view_of_host_array.scaly</filename>).</para>
+    </section>
+
+    <section xml:id="dev-memory-must-parts">
+      <title>Eine Kopie nimmt den Kopf mit, nicht die Teile</title>
+      <para><indexterm><primary>Escape-Prüfung</primary><secondary>die Teile einer Konstruktion</secondary></indexterm>Ein <classname>String</classname>, ein <classname>Vector</classname>, ein
+        Record, der einen enthält: Wird ein solcher Wert abgelegt, so wird
+        sein Kopf kopiert, und der Puffer bleibt auf der Seite, auf der er
+        gebaut wurde. Eine Konstruktion, die aus einer Routine hinauskopiert
+        wird, wird deshalb nach ihren Teilen beurteilt. In
+        <literal>out := Holder("a`n`")</literal>, wo <literal>out</literal>
+        ein <literal>ref[Holder]</literal> ist, ist der Record ein einfacher
+        Wert, und die Zeichenkette darin liegt auf der eigenen Seite der
+        Routine; <methodname>Planner.operand_carries_local_guts</methodname>
+        durchläuft die Komponenten, und das Ablegen wird abgelehnt mit
+        <literal>a part of the value stored here is built on this routine's page</literal>
+        (ein Teil des abgelegten Werts liegt auf der Seite dieser Routine).
+        Steht <literal>String#(…)</literal> oder
+        <literal>String^host(…)</literal> um den Teil, so ist es zulässig
+        (<filename>tests/regress/store_part_with_page_ok.scaly</filename>,
+        dagegen
+        <filename>tests/regress/xfail_store_local_part.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Planner.box_holds_frame_buffer</methodname></primary></indexterm>Dasselbe gilt für die Kopie, die von einem Wert auf einer Seite angelegt
+        wird. <literal>&amp;^this g</literal> legt den Kopf eines lokalen
+        <literal>g</literal> auf die Seite des Empfängers, während sein
+        Puffer mit der Routine stirbt: abgelehnt, von
+        <methodname>Planner.box_holds_frame_buffer</methodname>
+        (<filename>tests/regress/xfail_box_frame_buffer_this.scaly</filename>,
+        <filename>tests/regress/xfail_box_frame_buffer_host.scaly</filename>).
+        Was auf der Seite liegen soll, wird im selben Ausdruck gebaut,
+        <literal>&amp;^this filled(3, 5.0)</literal>, denn dann bekommt der
+        Aufruf diese Seite übergeben, und nicht vorher in einem lokalen
+        Namen. Allein für die Seite des Aufrufers wirkt es auch rückwärts:
+        Was in ein <literal>&amp;#</literal> eingeht, wird von Anfang an
+        dort gebaut
+        (<filename>tests/regress/box_caller_page_flow.scaly</filename>).
+        Eine neue Art, einen Wert aus einer Routine hinauszukopieren, stellt
+        beide Fragen, die nach dem Wert und die nach seinen Teilen.</para>
+      <para>Ein Weg wird nicht beurteilt: ein lokaler Container, der unter
+        seinem Namen durch eine Referenz zugewiesen wird,
+        <literal>out := a</literal>, wo <literal>out</literal> ein
+        <literal>ref[Vector[int]]</literal> oder ein
+        <literal>ref[Array[u8]]</literal> ist. Der Compiler meldet nichts,
+        und der Aufrufer hat einen Kopf, dessen Puffer mit der Routine
+        zurückgegeben wurde; im Poison-Modus, mit <envar>SCALY_POISON</envar>, liest er nur
+        noch das Muster. Kein Test sichert das. Der lokale Container wird auf der Seite
+        gebaut, auf der das Ziel lebt.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-construct">
+      <title>Ein Objekt, das seine Routine überlebt, wird auf seiner Seite konstruiert</title>
+      <para><indexterm><primary>Regionen</primary><secondary>ein Objekt auf einer Seite konstruieren</secondary></indexterm>Geschrieben wird es als <literal>let x T^host(…)</literal>, und
+        weitergereicht wird <literal>&amp;x</literal>, oder in einem Zug als
+        <literal>&amp;T^host(…)</literal>: Das Objekt liegt auf
+        <literal>host</literal>, und die Referenz gilt so lange wie diese
+        Seite. Bei einer Variante einer Union ist es
+        <literal>&amp;Union.Variant^host(…)</literal>. Nur mit einem
+        <literal>^name</literal> baut der Emitter eine Variante auf einer
+        Seite; ohne Marke, und auch mit <literal>#</literal>, ist sie ein
+        temporärer Wert des Frames, und ihre Adresse darf weder
+        zurückgegeben noch abgelegt werden
+        (<filename>tests/regress/variant_direct_page.scaly</filename>,
+        dagegen
+        <filename>tests/escape/neg_variant_temporary_nosig.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Emitter.emit_in_place_deref_ctor</methodname></primary></indexterm>Die andere Schreibweise, ein Stück Speicher von
+        <function>Page.allocate</function>, in <literal>pointer[T]</literal>
+        umgewandelt, und danach <literal>*p := T()</literal>, ist kein
+        Muster zum Abschreiben, wo sie noch steht. Bei einem residenten Typ
+        ist sie nur richtig, wenn die Konstruktion in diesem Speicher selbst
+        läuft, und dafür sorgt
+        <methodname>Emitter.emit_in_place_deref_ctor</methodname> in einer
+        einzigen Form: Das Ziel ist eine einfache Variable, und kein
+        Argument des Konstruktors erwähnt sie
+        (<filename>tests/regress/deref_store_resident_in_place.scaly</filename>).
+        In <literal>*(h.sb) := StringBuilder()</literal>, wo der Zeiger ein
+        Feld ist, wird das Objekt auf der eigenen Seite der Routine gebaut,
+        und seine Adresse wird dorthin geschrieben, wo das Objekt stehen
+        sollte. Der Compiler meldet nichts, und das Programm stirbt, sobald
+        das Objekt verwendet wird.</para>
+    </section>
+
     <section xml:id="dev-memory-must-cast">
       <title>Eine Typumwandlung spricht nicht für den Wert unter ihr</title>
       <para>Der Typ, den ein <literal>as</literal> hinschreibt, hat keine
@@ -1136,6 +1302,51 @@ PASS</screen>
         bekommt denselben Fall. Kein Testprogramm unter
         <filename>tests/escape/</filename> hat eine Adresse unter einer
         Typumwandlung.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-aliasing">
+      <title>In einen lebenden Record wird nur in seinem eigenen Typ geschrieben</title>
+      <para><indexterm><primary><literal>noalias</literal></primary></indexterm><indexterm><primary>Aliasing-Regel</primary></indexterm>Die Kennzeichnung <literal>noalias</literal> aus
+        <xref linkend="dev-memory-placement"/> beruht auf einer Zusage, die
+        der Compiler nicht prüft: In einen Record, der in Gebrauch ist, wird
+        in seinem eigenen Typ geschrieben, als Ganzes oder Feld für Feld,
+        und nie über einen Zeiger eines anderen Typs, der seine Adresse
+        enthält. Der Durchgang zählt das Ablegen einer Zahl als harmlos,
+        denn kein Record, den er beobachtet, hat ein Feld, in das
+        geschrieben werden darf; das Schreiben über einen umgewandelten
+        Zeiger ist genau ein solches Ablegen. Ein Programm, das die Zusage
+        bricht:</para>
+      <programlisting language="scaly">define Pair (first: int, second: int)
+
+procedure stamp(p: ref[Pair], mutable q: pointer[int]) returns int
+{
+    let before p.first
+    *q := 9
+    before * 10 + p.first
+}
+
+var a Pair(1, 2)
+print "`stamp(&amp;a, &amp;a as pointer[int])`"</programlisting>
+      <programlisting language="sh">scaly run stamp.scaly
+scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
+      <screen>19
+11</screen>
+      <para>Beide Male kommt beim Kompilieren keine Meldung. Das optimierte
+        Programm lädt <literal>p.first</literal> nach dem Schreiben nicht
+        noch einmal, denn nichts kann es ja geändert haben. Dreierlei nimmt
+        die Regel aus: Speicher, der gerade erst angelegt wurde und den noch
+        niemand als Record hält; eine Kopie der Bytes eines ganzen Objekts
+        (nach einem <function>memcpy</function>,
+        <function>memmove</function> oder <function>memset</function> gibt
+        der Durchgang den Rumpf auf und kennzeichnet nichts); und die
+        unterste Schicht des Standardpakets, seine Module
+        <literal>memory</literal>, <literal>fiber</literal> und
+        <literal>cluster</literal>, die Records über rohe Speicherseiten
+        legen. In einem anderen Typ zu lesen ist erlaubt.
+        <filename>tools/aliasing/census.py</filename> sortiert die
+        Typumwandlungen aus den Zeigerberichten danach, was jede einem
+        lebenden Record antun kann; die Regel selbst sichert kein
+        Test.</para>
     </section>
 
     <section xml:id="dev-memory-must-implicit">
@@ -1190,6 +1401,53 @@ PASS</screen>
         für die Vektoren
         <filename>tests/regress/stack_vector.scaly</filename> und
         <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-copying-add">
+      <title>Ob <literal>add</literal> sein Argument behält, ist eine Frage an den Elementtyp</title>
+      <para><indexterm><primary>Escape-Prüfung</primary><secondary><literal>add</literal> und <literal>put</literal> eines Containers</secondary></indexterm>Ein Array von Zahlen kopiert, was <literal>add</literal> und
+        <literal>put</literal> bekommen, und behält keine Referenz; ein
+        Array von Sichten oder Referenzen behält sie.
+        <methodname>Planner.container_elem_scalar</methodname> unterscheidet
+        die beiden, auch wenn der Container über eine Referenz gehalten wird
+        wie in <literal>ref[Array[u8]]</literal>, und die Antwort für jeden
+        Parameter steht in <property>persist_padd_copies</property>. Die
+        Liste <property>persist_pelem_scalar</property> daneben beantwortet
+        eine andere Frage, nämlich was <emphasis>durch</emphasis> die
+        Referenz abgelegt werden darf: <literal>out := a</literal> mit
+        einem <literal>ref[Array[u8]]</literal> behält den Puffer von
+        <literal>a</literal>, obwohl seine Elemente Zahlen sind. Eine Regel
+        über <literal>add</literal>, die die zweite Liste fragt, lehnt
+        fehlerfreie Programme ab, und eine Regel über das Ablegen, die die
+        erste fragt, lässt einen sterbenden Puffer hinaus.
+        <filename>tests/regress/add_copies_through_ref.scaly</filename> und
+        <filename>tests/regress/xfail_add_keeps_through_ref.scaly</filename>
+        sichern die beiden Seiten von <literal>add</literal>.</para>
+    </section>
+
+    <section xml:id="dev-memory-must-extern-writes">
+      <title>Eine neue Anbindung an C ist eine Prozedur, die kennzeichnet, was sie schreibt</title>
+      <para><indexterm><primary>C-Funktionen, in Scaly deklariert</primary></indexterm>Eine C-Routine hat keinen Rumpf, den die Zählung der Schreibzugriffe lesen
+        könnte; ihre Deklaration muss es also sagen. Eine
+        <literal>procedure … extern</literal> tut das: Sie schreibt genau in
+        die Parameter, die sie als <literal>mutable</literal> kennzeichnet
+        (<methodname>PointerCensus.extern_contract</methodname>). Eine
+        <literal>function … extern</literal> sagt nichts über ihre
+        Schreibzugriffe, und die Zählung weicht auf
+        <methodname>WriteCensus.extern_writes</methodname> aus, eine Tabelle
+        von Namen im Compiler; eine Funktion, die nicht darin steht, zählt
+        so, als schriebe sie in alle ihre Argumente. Dann wird jede Routine,
+        die ihr einen Parameter weitergibt, abgelehnt, bis sie diesen
+        Parameter als <literal>mutable</literal> deklariert, obwohl nichts
+        geschrieben wird.</para>
+      <para>Die Tabelle wächst nicht: Was eine C-Routine schreibt, ist eine
+        Angabe des Pakets, das sie deklariert, und nicht des Compilers. Eine
+        neue Anbindung ist eine <literal>procedure</literal> mit ihren
+        Kennzeichen, auch wenn sie nichts schreibt.
+        <filename>tests/regress/extern_declares_writes.scaly</filename>
+        sichert die Zusage der Deklaration,
+        <filename>tests/regress/xfail_extern_undeclared_writes.scaly</filename>
+        den Ausweichweg.</para>
     </section>
 
     <section xml:id="dev-memory-must-interface">

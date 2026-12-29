@@ -707,6 +707,33 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         promises that a second round passes.</para>
     </section>
 
+    <section xml:id="dev-seed-must-guard">
+      <title>A New Guard in the Emitter Is Tried with <filename>tools/cycle.sh</filename></title>
+      <para><indexterm><primary><filename>tools/cycle.sh</filename></primary></indexterm>A guard of the emitter ends the compilation where the plan has
+        a shape it must not have, as
+        <function>refuse_broken_join</function> does
+        (<xref linkend="dev-emitter-must-dominate"/>). The scripts that
+        make the seed and the runtime archive emit the standard library
+        with <option>--no-tests</option>, so a guard that only a test
+        function of the library meets stays silent in all of them, and
+        the bar is green. <filename>tools/cycle.sh</filename> is the one
+        script of <filename>tools/</filename> that emits the library
+        with its test functions, once with each of its two stages. It is
+        run after a guard was added or made stricter.</para>
+      <para>It sends what the compiler says in those two emissions to
+        the null device. If a guard ends one of them, the script ends
+        there too: no line <literal>RESULT</literal> comes, and nothing
+        says why. The message comes from the same command by hand, with
+        the stage the script has built:</para>
+      <programlisting language="sh">/tmp/scalyc_stage1_new -S --no-prelude -o library.ll packages/scaly/0.2.1/scaly.scaly</programlisting>
+      <para>The script keeps its root as long as that is newer than
+        <filename>seed/scalyc.ll</filename>
+        (<xref linkend="dev-seed-fixpoint"/>); whoever wants a new one
+        removes
+        <filename role="made">/tmp/scalyc_seed_root</filename> first.
+        Nothing asks for the run after such a change.</para>
+    </section>
+
     <section xml:id="dev-seed-must-stale">
       <title>A Stage That Was Not Built Is Not There to Be Tested</title>
       <para>Suites such as <filename>tests/regress/run.sh</filename>

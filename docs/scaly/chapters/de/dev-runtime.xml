@@ -244,7 +244,16 @@
             letzten Bit unterscheiden. Ein Build ohne FMA ist ebenso
             schnell; seine Ergebnisse liegen nahe daran, sind aber nicht Bit
             für Bit gleich. An welchen Stellen, steht im Kopf der
-            Datei.</para>
+            Datei. Der Rundungsfehler eines Produkts,
+            <code>mul_error</code>, ist auch auf einem solchen Build exakt.
+            Die Funktionen
+            der Datei tragen, bis auf einige abgetrennte langsame Zweige,
+            hinter ihrer Parameterliste
+            <literal>@inline true</literal>: Der Planner sammelt die Routinen
+            mit diesem Attribut – nach dem Namen, der Wert wird nicht
+            abgefragt –, und der Emitter kennzeichnet sie als
+            <literal>alwaysinline</literal>, damit eine Schleife über eine
+            elementare Funktion ohne einen Aufruf läuft.</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -1080,6 +1089,90 @@ the program goes on
   <section xml:id="dev-runtime-must">
     <title>Was gelten muss</title>
 
+    <section xml:id="dev-runtime-must-slice">
+      <title>Eine ausgeliehene Sicht ist ein <classname>Slice</classname>, nie ein <classname>Vector</classname></title>
+      <para><indexterm><primary><classname>Slice</classname></primary></indexterm>Die beiden haben dieselben zwei Felder in derselben Reihenfolge, und
+        <literal>Vector[T](n, p)</literal> über dem Puffer eines anderen
+        lässt sich ebenso kompilieren wie <literal>Slice[T](n, p)</literal>.
+        Der Compiler aber kennt sie dem Namen nach: Einem
+        <classname>Vector</classname> gehört sein Puffer, einem
+        <classname>Slice</classname> nicht. Die Konstruktion eines
+        <classname>Vector</classname> muss auf einer Speicherseite liegen.
+        Eine Routine, die Bytes nur durch einen solchen Vektor ansieht oder
+        ihn in einem Feld ablegt, nimmt deshalb für den Kopf eine eigene
+        Seite;
+        <methodname>Planner.operand_is_local_page_construction</methodname>
+        nimmt den <classname>Slice</classname> aus, und dieselbe Routine mit
+        einem <classname>Slice</classname> braucht keine. Außerdem schreibt
+        <methodname>Emitter.emit_region_vector_body</methodname> in einer
+        Region, die von einem anderen Prozess kommt, den Zeiger eines
+        <classname>Vector</classname> um und durchläuft alle seine Elemente,
+        wie es für einen Puffer richtig ist, der mitgekommen ist.</para>
+      <para>Ein <classname>Slice</classname> kommt aus einer solchen Nachricht nur
+        dann richtig heraus, wenn seine Elemente keine Zeiger enthalten. Der Compiler lehnt ihn dort nicht ab, aber die
+        Routine, die er zum Durchlaufen erzeugt, kennt den Zeiger nur als
+        einen auf ein einziges Element: Bei einem
+        <literal>Slice[String]</literal> behalten die Elemente hinter dem
+        ersten die Adressen des Senders. Ist der Puffer gar nicht
+        mitgereist, so endet der Empfang bei beiden Typen mit Status 18. Ob
+        ein <classname>Slice</classname> leer ist, fragt man mit
+        <literal>length = 0</literal>; eine Prüfung auf null wird abgelehnt
+        (<filename>tests/regress/xfail_slice_null_test.scaly</filename>).
+        <filename>tests/regress/slice_view_ok.scaly</filename> sichert, was
+        eine Sicht kann; dass niemand einen <classname>Vector</classname>
+        über fremdem Speicher baut, sichert kein Test.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-empty-slice">
+      <title>Ein leerer <code>Slice[T]()</code> in einem lokalen Namen kostet die Routine eine Seite</title>
+      <para><indexterm><primary><classname>Slice</classname></primary></indexterm><literal>Slice[T]()</literal> sieht aus wie ein Wert und ist der Aufruf
+        eines <literal>init</literal>. Steht das Ergebnis auf der eigenen
+        Seite der Routine, so wird die Seite des Frames erzwungen
+        (<xref linkend="dev-memory-frames"/>): mit <literal>let</literal>
+        oder <literal>var</literal> gebunden, einem lokalen Namen oder einem
+        Feld eines lokalen Werts zugewiesen, der Konstruktion eines lokalen
+        Werts übergeben. Eine kleine Routine auf einem viel benutzten Weg
+        nimmt dann eine Seite und gibt sie zurück, nur um „nichts“ zu
+        sagen.</para>
+      <para>Keine Seite kosten: das Ablegen in einem Feld des Empfängers
+        oder eines Parameters, die Rückgabe, <literal>null</literal> für das
+        Feld in einer Konstruktion nach Position
+        (<literal>Bag(null, 3)</literal>), die beiden Zuweisungen
+        <literal>items.data := null</literal> und
+        <literal>items.length := 0</literal>,
+        <literal>Slice[T](n, p)</literal> und
+        <literal>allocate_slice[T](host, 0)</literal>. Kein Test sichert
+        das; sichtbar wird es an den Aufrufen von
+        <function>scaly_force_frame</function> in der Ausgabe von
+        <literal>scalyc -S</literal>, vor und nach einer Änderung
+        gezählt.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-instances">
+      <title>Ein Member eines Containers muss sich für jede Instanz kompilieren lassen</title>
+      <para><indexterm><primary>Generics</primary></indexterm>Alle Member eines generischen Typs werden für jede seiner Instanzen geplant,
+        ob das Programm sie aufruft oder nicht
+        (<xref linkend="dev-planner-generics-types"/>). Kommt zu
+        <classname>Slice</classname>, <classname>Array</classname> oder
+        <classname>Vector</classname> eine Methode hinzu, die ein
+        <literal>T</literal> als Wert nimmt oder liefert, so ist das deshalb
+        eine Forderung an jeden Typ, den jemand dort einsetzt, und abgelehnt
+        wird ein Programm, das von der Methode nie gehört hat, mit einer
+        Zeile in der Datei des Containers. Zuerst sieht man sich also die
+        ungewöhnlichen Instanzen an.</para>
+      <para>Eine, die aus diesem Grund abgelehnt wird, ist
+        <literal>Slice[const_char]</literal>. <literal>const_char</literal>
+        ist nicht der Typ eines Werts, sondern nur das, worauf der Zeiger
+        auf eine C-Zeichenkette zeigt, und
+        <methodname>Slice.put</methodname> nimmt einen Wert:
+        <literal>unknown type: const_char</literal> (unbekannter Typ). Die
+        Bytes einer C-Zeichenkette sieht man als
+        <literal>Slice[char]</literal> oder <literal>Slice[u8]</literal> an,
+        und <literal>pointer[const_char]</literal> bleibt in den
+        Deklarationen der C-Funktionen und in den Typumwandlungen bei ihren
+        Aufrufen. Kein Test sichert das.</para>
+    </section>
+
     <section xml:id="dev-runtime-must-order">
       <title>Eine Art von Laufzeitfehler hat in <filename role="made">runtime.scaly</filename> und in <filename role="made">panic.c</filename> dieselbe Position</title>
       <para><indexterm><primary><classname>RuntimeFault</classname></primary><secondary>die Reihenfolge seiner Varianten</secondary></indexterm><indexterm><primary><function>scaly_panic_fill</function></primary></indexterm>Die Kennung einer Variante ist ihre Position in der Deklaration von
@@ -1167,6 +1260,51 @@ the program goes on
       <para>Eine neue Art bringt ihre Angaben in diesen Wörtern unter (die
         ungültige Region trägt ihre Adresse am Platz des Index) und fügt kein
         Feld hinzu, das in den Speicher zeigt.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-size">
+      <title>Eine Größe wird mit <function>scaly_eputu</function> ausgegeben</title>
+      <para><indexterm><primary><function>scaly_eputu</function></primary></indexterm><function>scaly_eputi</function> nimmt ein <literal>i64</literal>. Eine
+        Größe, die aus einer Subtraktion unter null hervorging, oder eine
+        Summe, die gleich umläuft, ist eine Zahl in der oberen Hälfte eines
+        <literal>size_t</literal>, und gerade dafür ist eine Meldung über
+        Größen da; als <literal>i64</literal> liest sie sich als
+        <literal>-1</literal>. <function>scaly_eputu</function> nimmt ein
+        <literal>u64</literal> und gibt die Zahl aus, die da war. Die
+        Meldungen der Arten <code>SizeOverflow</code>,
+        <code>OutOfMemory</code> und <code>ResourceExhausted</code>
+        verwenden es; die Ziffern der ersten sichert
+        <filename>tests/regress/trap_size_overflow.scaly</filename>.
+        <function>scaly_panic_oob</function> hält die Regel nicht ein: Es
+        gibt Index und Länge mit <function>scaly_eputi</function> aus, und
+        ist der Index der größte Wert eines <literal>size_t</literal>, so
+        lautet die Meldung <literal>index -1</literal>.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-length">
+      <title>Die Schleife, die die Länge einer Zeichenkette liest, bleibt in jeder lesenden Routine ausgeschrieben</title>
+      <para><indexterm><primary><classname>String</classname></primary></indexterm>Acht Routinen in
+        <filename>packages/scaly/0.2.1/scaly/containers/String.scaly</filename>
+        lesen die Länge vor den Bytes einer Zeichenkette, jede mit ihrem
+        eigenen Exemplar der Schleife:
+        <methodname>String.get_length</methodname>,
+        <methodname>String.get_buffer</methodname>,
+        <methodname>String.as_slice</methodname>,
+        <methodname>String.hash</methodname>, die drei
+        <methodname>String.equals</methodname> und der Konstruktor, der eine
+        Zeichenkette kopiert. Das ist so gewollt. Durch diese Routinen geht
+        jeder Vergleich und jedes Nachschlagen, eine Länge unter 128 ist ein
+        einziges Byte, und danach ist die Schleife zu Ende;
+        <methodname>String.equals</methodname> für zwei Zeichenketten
+        entschlüsselt die zweite Länge nicht einmal, sondern vergleicht die
+        beiden Byte für Byte. Gemeinsam haben die acht den Zweig, der
+        scheitert, <function>scaly_panic_string</function>; diese Routine
+        kehrt nie zurück und wird nicht inline eingesetzt.</para>
+      <para>Eine Änderung daran, wie eine Länge geschrieben wird, ist
+        deshalb eine Änderung in allen acht, in den Konstruktoren, die sie
+        schreiben, und in den Literalen des Emitters. Den Zweig, der
+        scheitert, sichert
+        <filename>tests/regress/trap_malformed_string.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-runtime-must-frees">
@@ -1283,6 +1421,61 @@ the program goes on
         dort richtig, wo sie geschrieben wurde, und anderswo falsch, ohne eine
         Meldung; und weil der Seed das Paket nur einmal enthält, gelangte die
         falsche Deklaration mit ihm auf jede Zielplattform.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-twin">
+      <title>Ein Zwilling für Windows schuldet das Verhalten, nicht nur den Namen</title>
+      <para><indexterm><primary>POSIX-Namen unter Windows</primary></indexterm>Dass ein Symbol unter Windows aufgelöst wird, sagt nicht, dass es dort tut,
+        was der Aufrufer meint. Bekommt das <function>close</function> der
+        dortigen C-Bibliothek einen Socket oder ihr
+        <function>creat</function> den Modus <literal>0666</literal>, so
+        gilt das als Aufruf mit einem ungültigen Parameter, und dafür
+        beendet die Bibliothek in der Voreinstellung den Prozess, ohne eine
+        Meldung; <function>creat</function> würde die Datei außerdem als
+        Text öffnen. <filename>tools/win-undef.sh</filename> findet das
+        Symbol, das fehlt, nie eines, das da ist und sich anders verhält.
+        Deshalb definiert
+        <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>
+        diese beiden selbst, und deshalb wird das Verhalten eines Namens
+        nachgelesen, bevor das Paket ihn unter Windows verwendet.</para>
+      <para>Ein Socket und ein Dateideskriptor sind dort Nummern aus zwei
+        Namensräumen, die nichts miteinander zu tun haben, und eine Nummer
+        kann beides sein. Eine Funktion, die beides nimmt, fragt zuerst:
+        <code>getsockopt</code> mit <code>SO_TYPE</code> gelingt nur bei
+        einem Socket und verändert nichts, sobald Winsock gestartet ist
+        (<function>sc_is_socket</function>). <code>send</code> aufzurufen
+        und nach dem Fehler zu urteilen ist geraten; bevor Winsock gestartet
+        ist, ist es ein anderer Fehler, und die Ausgabe geht
+        verloren.</para>
+      <para>Der Zwilling schuldet auch den Zustand, den die POSIX-Funktion
+        hinterlässt. Ein lauschender Socket wird in beiden Dateien auf nicht
+        blockierend gestellt, denn <methodname>Io.accept</methodname> fragt
+        zuerst nach einer Verbindung und parkt seinen Task erst, wenn es
+        erfährt, dass keine da ist; ein lauschender Socket, der blockiert,
+        hält den ganzen Thread im System fest, samt dem Task darauf, der die
+        Verbindung aufgebaut hätte. Und dass die Header von Microsoft
+        Funktionen des genormten C als veraltet bezeichnen, ist kein Grund,
+        Code umzuschreiben: Die nativen Dateien schalten die Warnung an
+        ihrem Anfang aus. Was hier über Sockets steht, sichern die
+        Testprogramme der Fibers, die
+        <filename>tests/win32/corpus.sh</filename> unter Windows laufen
+        lässt.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-errno">
+      <title><function>scaly_eio_errno</function> liefert auf jedem System <code>errno</code></title>
+      <para><indexterm><primary><function>scaly_eio_errno</function></primary></indexterm>Die Funktion ist für einen Aufrufer da, der die Zahl an
+        <code>strerror</code> weitergibt, und deshalb liefert sie auch unter
+        Windows das <code>errno</code> der C-Bibliothek und nicht, was
+        <code>GetLastError</code> oder <code>WSAGetLastError</code> melden.
+        Die zählen anders: Nach einem Öffnen, das misslang, weil ein
+        Verzeichnis des Pfads fehlt, melden sie 3, und <code>strerror</code>
+        liest 3 als „No such process“ (kein solcher Prozess). Ein Weg über
+        Sockets, der den Code von Winsock braucht, fragt mit einer eigenen
+        Funktion danach und ordnet ihn zu; nicht zu jedem dieser Codes gibt
+        es ein <code>errno</code>, das dasselbe bedeutet. Auf jedem System
+        wird die Zahl im selben Thread gelesen, unmittelbar nach dem Aufruf,
+        der misslang. Kein Test sichert das.</para>
     </section>
 
     <section xml:id="dev-runtime-must-status">

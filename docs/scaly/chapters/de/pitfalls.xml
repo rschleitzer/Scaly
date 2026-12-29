@@ -5,7 +5,7 @@
     geschrieben haben. Dieses Kapitel sammelt diese Stellen. Der Titel
     jedes Abschnitts nennt die Regel; darunter steht, was man
     unwillkürlich schreibt, was dann geschieht, was stattdessen zu
-    schreiben ist und warum die Sprache so ist. Die meisten Fallen erkennt
+    schreiben ist und warum die Sprache so ist. Viele Fallen erkennt
     der Compiler. Seine Meldung nennt die Zeile und meist auch die
     Korrektur, und das Programm läuft nicht: <command>scaly run</command>
     und <command>scaly build</command> enden mit Status 4, wenn der
@@ -70,6 +70,26 @@ exit status 4</screen>
         Operatoren sind die Wörter <code>and</code>, <code>or</code> und
         <code>not</code>; für die beiden ersten werden auch
         <code>&amp;&amp;</code> und <code>||</code> angenommen.</para>
+    </section>
+
+    <section xml:id="pitfalls-not-number">
+      <title>Eine Zahl geht als Bedingung durch, und <code>not</code> kehrt ihre Bits um</title>
+      <para><indexterm><primary>Bedingungen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Bedingung ist ein
+        <code>bool</code>, aber ein <code>if</code> nimmt auch eine ganze
+        Zahl an: 0 ist falsch, alles andere ist wahr. Vor einer ganzen Zahl
+        verneint <code>not</code> nichts. Es kehrt jedes Bit um, und das
+        Ergebnis ist nur bei -1 gleich 0:</para>
+      <programlisting>let left 2
+if not left
+    print "nothing left"
+if left = 0
+    print "really nothing left"</programlisting>
+<screen>nothing left</screen>
+      <para><code>not left</code> ist hier -3, und deshalb wird der Zweig
+        ausgeführt. Schreiben Sie den Vergleich, der gemeint ist:
+        <code>if left = 0</code>. <code>and</code> und <code>or</code>
+        lehnen eine Zahl ab, ebenso die Typumwandlung
+        <code>n as bool</code>.</para>
     </section>
 
     <section xml:id="pitfalls-caret">
@@ -166,7 +186,56 @@ narrow.scaly:2:1: error: the initializer narrows int into u8: a narrowing write 
 exit status 4</screen>
       <para>Ein Literal, das in sein Ziel passt, braucht keine
         Typumwandlung, und eines, das nicht passt, ist ein Fehler
-        (<xref linkend="types-literals"/>).</para>
+        (<xref linkend="types-literals"/>). Zwei Stellen sind nicht so
+        genau (<xref linkend="pitfalls-narrowed"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-narrowed">
+      <title>Eine Konstruktion und der Wert einer Konstante schneiden eine Zahl stillschweigend ab</title>
+      <para><indexterm><primary>ganze Zahlen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> An zwei Stellen verlangt der
+        Compiler die Typumwandlung nicht, die er sonst überall fordert,
+        wenn ein Typ schmaler ist als der Wert. Eine Variable oder
+        eine berechnete Zahl, die in einer Konstruktion ein Feld füllt,
+        wird auf dessen Breite abgeschnitten, und ein einzelnes Literal,
+        das der ganze Wert einer Konstante oder einer globalen Variable
+        ist, ebenso:</para>
+      <programlisting>define Pixel(x: u8, y: u8)
+define top: u8 300
+
+let far 300
+let p Pixel(far, 2)
+print "`p.x as int` and `top as int`"</programlisting>
+<screen>44 and 44</screen>
+      <para>Ein Literal in der Konstruktion, <code>Pixel(300, 2)</code>,
+        wird abgelehnt, und <code>define top: u8 200 + 100</code> auch.
+        Prüfen Sie einen Wert, bevor er in ein schmaleres Feld kommt, und
+        zählen Sie bei einer Konstante die Bits nach.</para>
+      <para>Auch in ein breiteres Feld kommt eine Zahl nicht sicher: Ein
+        <code>u8</code> mit dem Wert 200 wird in einem Feld vom Typ
+        <code>int</code> zu -56. Mit der Typumwandlung,
+        <code>n as int</code>, bleibt es 200. Und beim Wert für die
+        Variante einer Union wird gar nichts verglichen, nicht einmal ein
+        Literal: <code>300</code> für eine Variante vom Typ
+        <code>u8</code> wird abgeschnitten, und <code>3</code> für eine vom
+        Typ <code>f64</code> ist nicht 3, sondern deren Bits, als
+        Gleitkommazahl gelesen. Schreiben Sie <code>3.0</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-shift">
+      <title>Eine Verschiebung ist so breit wie ihre linke Seite</title>
+      <para><indexterm><primary>Operatoren</primary><secondary>worüber man stolpert</secondary></indexterm><emphasis>Nicht erkannt.</emphasis> Auf wie vielen Bits eine
+        Verschiebung arbeitet, bestimmt allein, was links von
+        <code>&lt;&lt;</code> steht; die Breite der Anzahl spielt keine
+        Rolle, und der Typ, in den das Ergebnis kommt, auch nicht.
+        <code>1 &lt;&lt; n</code> verschiebt auf 64 Bits, denn
+        <code>1</code> ist ein <code>int</code>. Ein <code>i32</code>, der
+        um 32 oder mehr verschoben wird, ist eine Zahl ohne Bedeutung, auch
+        wenn er an einen <code>int</code> gebunden wird. Verbreitern Sie
+        zuerst die linke Seite:</para>
+      <programlisting>let one: i32 1
+let n 40
+print "`(one as i64) &lt;&lt; n`"</programlisting>
+<screen>1099511627776</screen>
     </section>
 
     <section xml:id="pitfalls-unsigned">
@@ -182,7 +251,11 @@ print "the last index is `last`"</programlisting>
       <para>Die Subtraktion springt ans andere Ende des Wertebereichs.
         Prüfen Sie die Länge, bevor Sie etwas von ihr abziehen, oder zählen
         Sie mit einem <code>int</code>:
-        <code>(names.length as int) - 1</code> ist -1.</para>
+        <code>(names.length as int) - 1</code> ist -1. Ist der größte Wert
+        gemeint, schreiben Sie bei einer als <code>size_t</code>
+        deklarierten Bindung <code>~0</code> oder sonst
+        <code>(0 as size_t) - (1 as size_t)</code>;
+        <code>let most: size_t 0 - 1</code> wird abgelehnt.</para>
     </section>
 
     <section xml:id="pitfalls-nan">
@@ -299,7 +372,8 @@ exit status 2</screen>
       <para><indexterm><primary>Bezeichner</primary></indexterm>Ein Schlüsselwort kann kein Name sein, und manche
         Schlüsselwörter sind Wörter, nach denen man gern greift:
         <code>label</code>, <code>loop</code>, <code>init</code>,
-        <code>shared</code>, <code>operator</code>. Der Parser meldet nicht,
+        <code>shared</code>, <code>reads</code>, <code>operator</code>.
+        Der Parser meldet nicht,
         dass das Wort vergeben ist; er meldet, was er an dessen Stelle
         erwartet hat:</para>
       <programlisting>let label "a name"
@@ -326,6 +400,40 @@ print "a shape"</programlisting>
 <screen>$ scaly run trait.scaly || echo "exit status $?"
 trait.scaly:1:1: 'trait' is reserved for a later version of the language - it is no part of this one
 exit status 2</screen>
+    </section>
+
+    <section xml:id="pitfalls-one-letter">
+      <title>Kein Typ bekommt einen einzelnen Großbuchstaben als Namen</title>
+      <para><indexterm><primary>Generics</primary></indexterm>Ein einzelner Großbuchstabe ist der Name eines Typparameters, wo
+        immer er steht. Ein eigener Typ mit einem solchen Namen wird
+        angenommen, und dann wird die Hälfte dessen, was zu ihm gehört,
+        nicht gefunden:</para>
+      <programlisting>define V(x: int)
+{
+    operator +(this, other: V) returns V
+        V(x + other.x)
+}
+
+let sum V(1) + V(2)
+print "`sum.x`"</programlisting>
+<screen>$ scaly run letter.scaly || echo "exit status $?"
+letter.scaly:7:10: error: V declares no operator '+'
+exit status 4</screen>
+      <para>Schlimmer ist, was <emphasis>nicht erkannt</emphasis> wird. Die
+        Werte einer Konstruktion werden nicht mit den Feldern verglichen:
+        Ein Wert eines anderen Typs geht durch, und eine Konstruktion, der
+        ein Wert fehlt, ebenso:</para>
+      <programlisting>define P(x: int, y: int)
+
+let p P("text", 2)
+print "`p.y`"</programlisting>
+<screen>2</screen>
+      <para>Heißt der Typ <code>Point</code>, lehnt der Compiler die Zeile
+        ab. Bei einer generischen Funktion ist es umgekehrt: Ihr
+        Typparameter ist ein einzelner Großbuchstabe und nichts Längeres.
+        <code>function pick[Item](a: Item) returns Item</code> wird mit
+        <computeroutput>unknown type: Item</computeroutput> (unbekannter
+        Typ) abgelehnt.</para>
     </section>
   </section>
 
@@ -394,6 +502,24 @@ print "`name.length()` letters, `names.length` name"</programlisting>
 <screen>3 letters, 1 name</screen>
     </section>
 
+    <section xml:id="pitfalls-condition-call">
+      <title>Der Name einer Funktion ist als Bedingung nicht ihr Aufruf</title>
+      <para><indexterm><primary>Bedingungen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Methode ohne ihr Tupel wird
+        abgelehnt, eine Funktion auf oberster Ebene nicht. Als Bedingung
+        eines <code>if</code> ist ihr bloßer Name weder wahr noch falsch,
+        und keiner der beiden Zweige läuft:</para>
+      <programlisting>function ready() returns bool
+    true
+
+if ready
+    print "ready"
+else
+    print "not ready"
+print "done"</programlisting>
+<screen>done</screen>
+      <para>Schreiben Sie <code>if ready()</code>.</para>
+    </section>
+
     <section xml:id="pitfalls-generic">
       <title>Ein generischer Typ wird mit seinen Typargumenten konstruiert</title>
       <para><indexterm><primary>Generics</primary></indexterm>Die Typargumente werden nicht aus den Werten abgeleitet
@@ -406,6 +532,61 @@ print "made"</programlisting>
 pair.scaly:3:7: error: Pair is generic: write its type arguments, Pair[...](...) - they are not inferred from the values
 exit status 4</screen>
       <para>Schreiben Sie <code>Pair[int](20, 22)</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-generic-named">
+      <title>Eine generische Funktion in einem Namensraum wird mit ihrem bloßen Namen aufgerufen</title>
+      <para><indexterm><primary>Generics</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Wird eine generische Funktion über
+        ihren Namensraum aufgerufen (<xref linkend="def-namespaces"/>),
+        entsteht sie nicht für den Typ ihres Arguments, und was sie
+        liefert, hat keine Bedeutung:</para>
+      <programlisting>define Tools
+{
+    function count[T](a: Vector[T]) returns int
+        a.length as int
+}
+
+print "`Tools.count(Vector[int](3))` elements"</programlisting>
+<screen>0 elements</screen>
+      <para>Dasselbe geschieht mit einer generischen Methode eines Records,
+        <code>s.count(v)</code>. Nennen Sie die Funktion in einem
+        <code>use</code> und rufen Sie sie mit ihrem bloßen Namen auf, oder
+        definieren Sie sie auf oberster Ebene:</para>
+      <programlisting>use elements.Tools.count
+
+define Tools
+{
+    function count[T](a: Vector[T]) returns int
+        a.length as int
+}
+
+print "`count(Vector[int](3))` elements"</programlisting>
+<screen>$ scaly run elements.scaly
+3 elements</screen>
+    </section>
+
+    <section xml:id="pitfalls-generic-mixed">
+      <title>Die Argumente einer generischen Funktion haben denselben Typ, und niemand prüft es</title>
+      <para><indexterm><primary>Generics</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Funktion
+        <code>larger[T](a: T, b: T)</code> entsteht für den Typ ihres
+        ersten Arguments. <code>larger(1, 2.5)</code> ist also die Funktion
+        für <code>int</code>; sie bekommt trotzdem eine Gleitkommazahl und
+        liefert eine Zahl ohne Bedeutung. Geben Sie beiden Argumenten
+        denselben Typ, mit einem Punkt im Literal oder mit einer
+        Typumwandlung:</para>
+      <programlisting>function larger[T](a: T, b: T) returns T
+    if a &gt; b: a else b
+
+print "`larger(1.0, 2.5)`"</programlisting>
+<screen>2.5</screen>
+      <para>Auch wer den Typ nennt, <code>larger[f64](1, 2.5)</code>,
+        wandelt die Argumente damit nicht um. Und eine generische Routine
+        der Standardbibliothek geht in einer anderen generischen Routine
+        schief: <code>allocate_slice[Cell[T]](page, n)</code> legt dort
+        einen Slice von <code>T</code> an, nicht von <code>Cell[T]</code>.
+        An <code>Slice[Cell[T]]</code> gebunden wird das abgelehnt, ohne
+        Typ gebunden nicht. Nehmen Sie stattdessen einen
+        <code>Vector[Cell[T]](n)</code>.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -453,7 +634,7 @@ print "p.x is `p.x`, q.x is `q.x`"</programlisting>
 
     <section xml:id="pitfalls-when-copy">
       <title>Auch die Bindung eines <code>when</code> ist eine Kopie</title>
-      <para><indexterm><primary><code>choose</code> (Schlüsselwort)</primary></indexterm>In einem <code>when</code>-Zweig enthält die Bindung die Nutzlast
+      <para><indexterm><primary><code>choose</code> (Schlüsselwort)</primary></indexterm>In einem <code>when</code>-Zweig enthält die Bindung die Nutzdaten
         der Variante (<xref linkend="types-unions-choose"/>) als Wert. Wer
         dort hineinschriebe, würde nichts ändern, und der Compiler lehnt es
         ab:</para>
@@ -469,7 +650,7 @@ choose s
 <screen>$ scaly run radius.scaly || echo "exit status $?"
 radius.scaly:7:9: error: the when binding c is a copy of the union arm, and a store into it changes nothing; copy the arm out, change the copy and write the arm back
 exit status 4</screen>
-      <para>Tun Sie, was die Meldung sagt: Kopieren Sie die Nutzlast heraus,
+      <para>Tun Sie, was die Meldung sagt: Kopieren Sie die Nutzdaten heraus,
         ändern Sie die Kopie, und schreiben Sie die ganze Variante
         zurück.</para>
       <programlisting>define Circle(var radius: int)
@@ -491,6 +672,79 @@ choose s
     else
         print "empty"</programlisting>
 <screen>the radius is 5</screen>
+    </section>
+
+    <section xml:id="pitfalls-else">
+      <title>Niemand verlangt das fehlende <code>else</code></title>
+      <para><indexterm><primary><code>else</code> (Schlüsselwort)</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein <code>try</code> oder ein
+        <code>choose</code>, dessen Zweige eine Variante auslassen, wird
+        auch ohne <code>else</code> angenommen. Bei einem <code>try</code>
+        über eine Routine, die Fehler wirft, führt ein Fehler, den kein
+        Zweig nennt, dann den letzten Zweig aus:</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+try let v check(0)
+    when e: TooLong
+        print "too long: `e`"</programlisting>
+<screen>too long: 0</screen>
+      <para>Der Fehler war <code>Empty</code>. Ein <code>choose</code>, das
+        eine Anweisung ist, tut bei einer solchen Variante nichts; eines,
+        das ein Wert ist, wie im Rumpf einer Funktion, liefert eine Zahl
+        ohne Bedeutung. Schreiben Sie das <code>else</code>, wenn die
+        Zweige nicht jede Variante nennen:</para>
+      <programlisting>define Shape union(Circle: int, Square: int, Empty)
+
+function area(s: Shape) returns int
+    choose s
+        when r: Circle: 3 * r * r
+        when a: Square: a * a
+        else 0
+
+print "`area(Shape.Square(3))` and `area(Shape.Empty)`"</programlisting>
+<screen>9 and 0</screen>
+    </section>
+
+    <section xml:id="pitfalls-closure-record">
+      <title>Eine Closure bekommt einen Namen, bevor sie in einen Record kommt</title>
+      <para><indexterm><primary>Closures</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein Lambda, das unmittelbar unter
+        den Werten einer Konstruktion steht, verdirbt sie: Die anderen
+        Felder gehen verloren und die Closure auch. Wird es zuerst an einen
+        Namen mit seinem Delegate-Typ gebunden, stimmt alles:</para>
+      <programlisting>define Op delegate(int) returns int
+define Step(name: String, act: Op)
+{
+    function run(this, x: int) returns int
+    {
+        let f: Op act
+        f(x)
+    }
+}
+
+let n 10
+let lost Step("times ten", \x: x * n)
+let times: Op \x: x * n
+let kept Step("times ten", times)
+print "[`lost.name`]"
+print "[`kept.name`] `kept.run(4)`"</programlisting>
+<screen>[]
+[times ten] 40</screen>
+      <para>Um eine Closure aufzurufen, die in einem Feld liegt, binden Sie
+        sie zuerst, wie es <code>run</code> tut. Ein Parameter, der eine
+        Closure nimmt, wird mit dem Delegate-Typ selbst deklariert. Eine
+        <code>ref[Op]</code>, die ihm übergeben wird, geht durch, und das
+        System bricht das Programm beim Aufruf ab. Auch
+        <code>a[i]</code> und ein <code>for</code> über ein
+        <code>Array[Op]</code> liefern nicht die Closure, die hinzugefügt
+        wurde: Bewahren Sie Closures in eigenen Feldern auf.</para>
     </section>
 
     <section xml:id="pitfalls-return">
@@ -661,8 +915,8 @@ limit.scaly:2:12: error: unknown identifier: limit
 limit.scaly:2:19: error: unknown identifier: limit
 exit status 4</screen>
       <para>Übergeben Sie den Wert als Argument. Ein Wert, der sich nie
-        ändert, ist eine Konstante; sie ist eine Definition und überall zu
-        sehen:</para>
+        ändert, ist eine Konstante; sie ist eine Definition, und jede
+        Routine unter ihr sieht sie:</para>
       <programlisting>define limit: int 10
 
 function capped(n: int) returns int
@@ -670,6 +924,22 @@ function capped(n: int) returns int
 
 print "`capped(12)`"</programlisting>
 <screen>10</screen>
+      <para>Typen und Routinen dürfen unter den Definitionen in beliebiger
+        Reihenfolge stehen. Für eine Konstante und eine globale Variable
+        gilt das nicht: Nur was unter ihnen steht, kennt sie.</para>
+      <programlisting>function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+define limit: int 10
+
+print "`capped(12)`"</programlisting>
+<screen>$ scaly run late.scaly || echo "exit status $?"
+late.scaly:2:12: error: unknown identifier: limit
+late.scaly:2:19: error: unknown identifier: limit
+late.scaly:2:5: error: the returned value does not conform to the declared type: limit where int is declared
+exit status 4</screen>
+      <para>Zwischen Modulen gilt dasselbe
+        (<xref linkend="pitfalls-module-order"/>).</para>
     </section>
 
     <section xml:id="pitfalls-if-value">
@@ -703,8 +973,8 @@ exit status 14</screen>
     <para>Scaly gibt Speicher nach Regionen frei, und der Compiler leitet
       ab, zu welcher Region ein Wert gehört
       (<xref linkend="types-lifetimes"/>). Die meisten Programme sagen dazu
-      nie ein Wort. Die Fallen liegen an den beiden Stellen, an denen ein
-      Programm doch etwas dazu sagt: wenn es zwischen einem Wert und einer
+      nie ein Wort. Die meisten Fallen liegen an den beiden Stellen, an
+      denen ein Programm doch etwas dazu sagt: wenn es zwischen einem Wert und einer
       Referenz wählt, und wenn eine Routine etwas anlegt, das nach ihrer
       Rückkehr bestehen bleiben soll.</para>
 
@@ -828,6 +1098,87 @@ exit status 4</screen>
         (<xref linkend="pitfalls-get"/> zeigt es).</para>
     </section>
 
+    <section xml:id="pitfalls-ref-number">
+      <title>Manche Stellen nehmen die Adresse einer Referenz und nicht ihren Wert</title>
+      <para><indexterm><primary><code>ref[T]</code></primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein Vergleich zweier Referenzen
+        fragt, ob beide auf dasselbe Objekt verweisen, auch wenn es Zahlen
+        sind, auf die sie verweisen. Binden Sie die Werte an Namen mit
+        einem Typ, dann werden die Werte verglichen:</para>
+      <programlisting>function same(a: ref[int], b: ref[int]) returns bool
+    a = b
+
+function equal(a: ref[int], b: ref[int]) returns bool
+{
+    let x: int a
+    let y: int b
+    x = y
+}
+
+var m 5
+var n 5
+print "same: `same(&amp;m, &amp;n)`, equal: `equal(&amp;m, &amp;n)`"</programlisting>
+<screen>same: false, equal: true</screen>
+      <para>Bei einem Record lautet die Frage ebenso, es sei denn, sein Typ
+        deklariert eine Methode <code>equals</code>. An drei weiteren
+        Stellen wird die Adresse genommen: <code>r as int</code> ist die
+        Adresse als Zahl; <code>while r</code> endet bei einer Referenz auf
+        einen Zähler nie, denn eine Adresse ist nie 0; und
+        <code>h.at := 9</code> macht, wenn das Feld <code>at</code> eine
+        <code>ref[int]</code> ist, die 9 zur Adresse, und das nächste Lesen
+        beendet das Programm. In den ersten beiden Fällen hilft die Bindung
+        mit einem Typ, <code>let v: int r</code>; durch ein solches Feld
+        schreiben Sie einen Wert, indem Sie zuerst die Referenz binden,
+        <code>var r h.at</code>, und dann <code>r := 9</code>
+        zuweisen.</para>
+      <para>Was ein C-Programmierer hier erwartet, einen Schritt zum
+        nächsten Element, gibt es nicht. <code>r + 1</code> ist bei einer
+        <code>ref[int]</code> die Zahl plus 1. Bei einer
+        <code>ref[int]?</code> wird es abgelehnt:</para>
+      <programlisting>function next(r: ref[int]?) returns int
+{
+    if r = null
+        return 0
+    r + 1
+}
+
+var n 5
+print "`next(&amp;n)`"</programlisting>
+<screen>$ scaly run next.scaly || echo "exit status $?"
+next.scaly:5:5: error: arithmetic on a reference: operator + needs a pointer, not a ref. A ref is a borrowed reference and carries no element stride; cast it first (x as pointer[T])
+exit status 4</screen>
+      <para>Schreiben Sie <code>*r + 1</code>. Die Meldung nennt den Weg zur
+        Adresse, <code>pointer[T]</code>; er ist nur für den Speicher von C
+        gedacht.</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-let">
+      <title>Eine Zuweisung an eine <code>let</code>-Referenz ändert das Objekt</title>
+      <para><indexterm><primary>Referenzen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Referenz, die mit
+        <code>let</code> gebunden ist, bleibt, wo sie ist. Eine Zuweisung an
+        sie geht zum Objekt durch, auch wenn eine andere Referenz
+        zugewiesen wird: Das Objekt wird mit einer Kopie des anderen
+        überschrieben. Nur eine Referenz, die mit <code>var</code>
+        gebunden ist, verweist danach auf etwas anderes:</para>
+      <programlisting>define Point(var x: int)
+
+var p Point(1)
+var q Point(2)
+let fixed: ref[Point] &amp;p
+fixed := &amp;q
+print "p.x is `p.x`"
+
+var moving: ref[Point] &amp;p
+moving := &amp;q
+moving.x := 9
+print "p.x is `p.x`, q.x is `q.x`"</programlisting>
+<screen>p.x is 2
+p.x is 2, q.x is 9</screen>
+      <para>Ein <code>mutable</code>-Parameter vom Typ
+        <code>ref[Point]</code> verhält sich wie <code>fixed</code>. Ein
+        Wert auf der rechten Seite, <code>moving := Point(5)</code>, wird
+        in beiden Fällen im Objekt abgelegt.</para>
+    </section>
+
     <section xml:id="pitfalls-ref-null">
       <title>Nur eine <code>ref[T]?</code> darf nichts sein – und sie wird geprüft, bevor sie gelesen wird</title>
       <para><indexterm><primary><code>null</code></primary></indexterm>Eine <code>ref[T]</code> verweist immer auf etwas, deshalb wird
@@ -861,6 +1212,143 @@ print "`x_of(null)`"</programlisting>
         Umwandlung wird geprüft, und bei null endet das Programm mit einer
         Meldung, die die Routine nennt
         (<xref linkend="failures"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-null-value">
+      <title>Ein bloßes <code>null</code> geht durch, wo ein Wert gemeint ist</title>
+      <para><indexterm><primary><code>null</code></primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein Record ist ein Wert und kann
+        nicht nichts sein. Eine Bindung seines Typs nimmt trotzdem
+        <code>null</code> an, und das erste Lesen beendet das Programm mit
+        Status 139:</para>
+      <programlisting role="fragment">define Box(var width: int, var height: int)
+
+let b: Box null
+print "`b.height`"</programlisting>
+      <para>Dasselbe gilt für einen <code>String</code> und einen
+        <code>Slice</code>. Das Argument einer Funktion wird geprüft, und
+        <code>null</code> wird dort abgelehnt; das Feld einer Konstruktion
+        nimmt es an und wird mit Nullen gefüllt. Deklarieren Sie, was
+        fehlen darf, als <code>ref[Box]?</code>, und schreiben Sie eine
+        leere Sicht als <code>Slice[int]()</code>.</para>
+      <para>In einer Konstruktion kann ein bloßes <code>null</code> außerdem
+        am <code>init</code> vorbeigehen. Es hat keinen Typ, passt also zu
+        keinem Parameter vom Typ <code>pointer[int]</code> oder
+        <code>Slice[int]</code>. Sind es ebenso viele Werte wie Felder,
+        werden die Felder der Reihe nach gefüllt, und das
+        <code>init</code> läuft nie:</para>
+      <programlisting>define Reading(at: pointer[int], n: int)
+{
+    init(at: pointer[int], n: int)
+    {
+        this.at := at
+        this.n := n * 100
+    }
+}
+
+let wrong Reading(null, 3)
+let right Reading(null as pointer[int], 3)
+print "`wrong.n` and `right.n`"</programlisting>
+<screen>3 and 300</screen>
+      <para>Geben Sie dem <code>null</code> seinen Typ. Ein Parameter vom
+        Typ <code>ref[T]?</code> oder <code>pointer[void]</code> nimmt es
+        ohne Typ an.</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-slot">
+      <title>Ein Platz für eine Referenz wird in zwei Schritten gelesen</title>
+      <para><indexterm><primary>Referenzen</primary></indexterm>Eine Routine darf einen Platz ihres Aufrufers füllen, der eine
+        <code>ref[Point]?</code> enthält. Ihr Parameter ist dann eine
+        Referenz auf den Platz, <code>ref[ref[Point]?]</code>. In den Platz
+        wird unmittelbar geschrieben. Um ihn zu lesen, binden Sie zuerst,
+        was darin liegt, und prüfen Sie das:</para>
+      <programlisting>define Point(var x: int)
+
+procedure find(mutable found: ref[ref[Point]?], at: ref[Point])
+    found := at
+
+function x_in(slot: ref[ref[Point]?]) returns int
+{
+    let p: ref[Point]? slot
+    if p = null
+        return 0
+    p.x
+}
+
+var pt Point(4)
+var got: ref[Point]? null
+print "`x_in(&amp;got)`"
+find(&amp;got, &amp;pt)
+print "`x_in(&amp;got)`"</programlisting>
+<screen>0
+4</screen>
+      <para>Die Prüfung <code>if slot = null</code> wird abgelehnt, denn der
+        Platz selbst ist immer da. <emphasis>Nicht erkannt</emphasis> wird
+        <code>slot as ref[Point]</code>: Das ist die Adresse des Platzes,
+        nicht die des Punkts darin. Genügt ein einziges Ergebnis, geben Sie
+        die <code>ref[Point]?</code> zurück und kommen ohne den Platz
+        aus.</para>
+    </section>
+
+    <section xml:id="pitfalls-address-number">
+      <title>Eine Zahl hat nur in einem <code>var</code> eine Adresse</title>
+      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (Referenz auf einen Wert)</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Zahl, die mit
+        <code>let</code> gebunden oder als Parameter übergeben wurde, liegt
+        nirgends im Speicher. <code>&amp;</code> vor ihrem Namen reicht die
+        Zahl selbst weiter, als wäre sie eine Adresse, und das Programm
+        endet mit Status 139 oder liest etwas anderes:</para>
+      <programlisting role="fragment">procedure show(n: ref[int])
+    print "`n`"
+
+let five 5
+show(&amp;five)</programlisting>
+      <para>Kopieren Sie die Zahl in ein <code>var</code>, und nehmen Sie
+        dessen Adresse. Wird ein Record durch eine Referenz nur
+        gelesen, ist dieser Schritt nicht nötig: <code>&amp;p</code>
+        verweist auf eine Kopie, wenn <code>p</code> ein <code>let</code>
+        ist. Was eine Prozedur durch diese Referenz schreibt, kommt aber nie
+        bei <code>p</code> an, und zwei solche Referenzen auf ein und
+        dasselbe <code>p</code> sind nicht gleich. Einen Record, der
+        geändert werden soll, binden Sie mit <code>var</code>.</para>
+      <programlisting>procedure show(n: ref[int])
+    print "`n`"
+
+let five 5
+var copy five
+show(&amp;copy)</programlisting>
+<screen>5</screen>
+    </section>
+
+    <section xml:id="pitfalls-other-type">
+      <title>In ein Objekt schreibt man nicht durch einen Zeiger eines anderen Typs</title>
+      <para><indexterm><primary><code>pointer[T]</code></primary></indexterm><emphasis>Nicht erkannt.</emphasis> Der Compiler verlässt sich
+        darauf, dass ein Objekt sich nur als Objekt seines eigenen Typs
+        ändert. Ein Record, dessen Felder alle ohne <code>var</code> sind,
+        kann sich gar nicht ändern, und deshalb darf ein Feld einmal gelesen
+        und zweimal verwendet werden. Wer denselben Speicher über die
+        Umwandlung in einen anderen Typ beschreibt, bekommt das eine
+        Ergebnis oder das andere:</para>
+      <programlisting role="fragment">define Point(x: int, y: int)
+define Raw(var a: int, var b: int)
+
+procedure twice_x(p: ref[Point], mutable raw: ref[Raw]) returns int
+{
+    let before p.x
+    raw.a := 5
+    before + p.x
+}
+
+var p Point(1, 2)
+let raw (&amp;p as pointer[void]) as ref[Raw]
+let n twice_x(&amp;p, raw)
+print "`n`, and p.x is `p.x`"</programlisting>
+      <para><command>scaly run</command> gab
+        <computeroutput>6, and p.x is 5</computeroutput> aus, und das mit
+        <userinput>scaly build --release</userinput> gebaute Programm
+        <computeroutput>2, and p.x is 5</computeroutput>. Keines von beiden
+        ist richtig oder falsch; das Programm hat keine Bedeutung. Um ein
+        Objekt zu ändern, schreiben Sie in seine eigenen Felder, und
+        kopieren Sie Bytes nur in Speicher, der noch nicht als etwas anderes
+        in Gebrauch ist.</para>
     </section>
 
     <section xml:id="pitfalls-escape">
@@ -1149,6 +1637,27 @@ if ages["Nobody"] = null
     print "Nobody is not in the map"</programlisting>
 <screen>Ada is 36
 Nobody is not in the map</screen>
+      <para>Eine Zuweisung an einen Eintrag wird <emphasis>nicht
+        erkannt</emphasis> und ändert nichts. Schreiben Sie durch die
+        Referenz:</para>
+      <programlisting>var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+let ages HashMap[String, int](b)
+
+ages["Ada"] := 37
+let a ages["Ada"]
+if a &lt;&gt; null
+{
+    print "Ada is `*a`"
+    *a := 37
+}
+let again ages["Ada"]
+if again &lt;&gt; null
+    print "Ada is `*again`"</programlisting>
+<screen>Ada is 36
+Ada is 37</screen>
+      <para>Ein Schlüssel, den die Zuordnung nicht hat, kommt nur mit einer
+        neuen Zuordnung hinein.</para>
     </section>
   </section>
 
@@ -1159,7 +1668,8 @@ Nobody is not in the map</screen>
       <title>Ein Typ aus einem anderen Modul braucht sein <code>use</code>, und der Pfad beginnt mit dem Programm</title>
       <para><indexterm><primary><code>use</code> (Schlüsselwort)</primary></indexterm><code>module shapes</code> lädt die Datei
         <filename>shapes.scaly</filename>, aber die Typen, die sie
-        definiert, bleiben verborgen, bis ein <code>use</code> sie nennt
+        definiert, lassen sich erst konstruieren, wenn ein
+        <code>use</code> sie nennt
         (<xref linkend="tut-modules"/>). Mit einer <code>Box</code>, die wie
         dort in <filename>shapes.scaly</filename> definiert ist, sieht
         <filename>myprog.scaly</filename> so aus:</para>
@@ -1174,6 +1684,36 @@ print "area is `b.area()`"</programlisting>
         zeigt die zweite Hälfte der Falle: Der Pfad beginnt nicht mit dem
         Modul, sondern mit dem Programm, das nach seiner Datei heißt –
         <code>use myprog.shapes.Box</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-module-order">
+      <title>Ein Modul mit Konstanten wird vor den Modulen deklariert, die sie lesen</title>
+      <para><indexterm><primary>Module</primary></indexterm>In der Reihenfolge der <code>module</code>-Anweisungen werden
+        Konstanten und globale Variablen bekannt. Hier steht
+        <code>checks</code> vor <code>limits</code>, dessen Konstante es
+        liest:</para>
+      <programlisting role="fragment">; limits.scaly
+define limit: int 10
+
+; checks.scaly
+function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+; myprog.scaly
+module checks
+module limits
+
+print "`capped(12)`"</programlisting>
+      <para>Der Compiler lehnt das mit Status 4 ab, und diese Meldung kommt
+        für jede der beiden Stellen:</para>
+      <programlisting role="fragment">checks.scaly:2:12: error: unknown identifier: limit - a constant of myprog.limits, which is planned after this module: constants are visible in module declaration order, so declare its module earlier in the root or move the constant to an earlier module (a use does not help)</programlisting>
+      <para>Setzen Sie <code>module limits</code> an den Anfang. Eine
+        Konstante, die mehrere Module lesen, gehört aus demselben Grund
+        nicht in die Datei des Programms selbst: Diese Datei kommt nach
+        allen ihren Modulen an die Reihe. Für Typen und Routinen gilt keine
+        solche Reihenfolge. Ein Feld darf einen Typ aus einem Modul nennen,
+        das später deklariert wird, und zwei Module dürfen gegenseitig ihre
+        Typen nennen.</para>
     </section>
   </section>
 

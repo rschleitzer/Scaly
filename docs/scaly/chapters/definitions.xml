@@ -103,6 +103,102 @@ let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
     </programlisting>
   </section>
 
+  <section xml:id="def-globals">
+    <title>Constants and Globals</title>
+    <para><indexterm significance="preferred"><primary>constants</primary></indexterm>A <literal>define</literal> with a type and a value is a constant.
+      The value is a literal, or an integer expression of literals and
+      constants that stand further up; a call is refused there, and so is a
+      negative floating-point number, <literal>-3.14</literal>. A single
+      character in quotes is accepted today for a <literal>char</literal>
+      and does not work: write its number, <literal>0x78</literal> for
+      <literal>"x"</literal>. Empty brackets behind the type make it an array of integer constants:</para>
+      <programlisting>define base: int 10
+define limit: int base * 2 + 1
+define days: int[] [31, 28, 31, 30]
+
+function before(month: int) returns int
+{
+    var sum 0
+    for m in month
+        sum := sum + days[m]
+    sum
+}
+
+print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</programlisting>
+    <para>An element of such an array is read by its index, and where a
+      <literal>pointer[int]</literal> is asked, the name stands for the
+      address of the first element. It is no container: it has no length,
+      its index is not checked, and a <literal>for</literal> counts over a
+      number, as above. The compiler of today refuses
+      neither a <literal>for</literal> over the array itself nor an
+      assignment to an element, and the program then breaks off or computes
+      nonsense.</para>
+    <para><indexterm significance="preferred"><primary>globals</primary></indexterm><indexterm><primary><code>shared</code> (keyword)</primary></indexterm><indexterm><primary><code>atomic</code> (keyword)</primary></indexterm>A value that changes and that several routines use is a global.
+      There are three kinds:</para>
+      <programlisting>mutable calls: int 0
+shared total: int 0
+shared atomic hits: u64 0
+
+procedure book(n: int) mutable calls, total
+{
+    calls := calls + 1
+    total := total + n
+    scaly_atomic_add_u64(&amp;hits, 1)
+}
+
+book(5)
+book(7)
+print "`calls` calls, `total` in all, `hits` hits"    ; 2 calls, 12 in all, 2 hits</programlisting>
+    <para>A <literal>mutable</literal> global exists once in each thread of
+      the program: a server that runs on several threads counts in each of
+      them for itself. A <literal>shared</literal> one exists once in the
+      program, and nothing orders two threads that write it at the same
+      time. A <literal>shared atomic</literal> one is meant for that: it is
+      written with the routines
+      <function>scaly_atomic_add_u64</function>,
+      <function>scaly_atomic_store_u64</function> and
+      <function>scaly_atomic_cas_u64</function> alone, which are handed its
+      address, and an assignment with <literal>:=</literal> is refused. A
+      function reads none of the three, and a procedure that assigns one
+      names it behind its signature
+      (<xref linkend="pitfalls-pure"/>).</para>
+    <para>Constants and globals are known only to what stands below them
+      (<xref linkend="pitfalls-order"/>,
+      <xref linkend="pitfalls-module-order"/>).</para>
+  </section>
+
+  <section xml:id="def-namespaces">
+    <title>Namespaces</title>
+    <para><indexterm significance="preferred"><primary>namespaces</primary></indexterm>A <literal>define</literal> with a body and without fields is a
+      namespace. It holds routines, constants, globals and types that
+      belong together:</para>
+      <programlisting>define Ledger
+{
+    define limit: int 100
+    mutable booked: int 0
+
+    procedure book(n: int) returns bool mutable booked
+    {
+        if booked + n &gt; limit
+            return false
+        booked := booked + n
+        true
+    }
+}
+
+let first Ledger.book(60)
+let second Ledger.book(60)
+print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 60 of 100</programlisting>
+    <para>Inside, a member is called by its bare name. Outside, a routine
+      is reached through the namespace, as here, or by its bare name once a
+      <literal>use</literal> names it (<xref linkend="mod-use-explicit"/>).
+      The clause behind a signature takes the bare name of a global, not
+      <literal>Ledger.booked</literal>. A namespace has no object, so its
+      routines are declared without <literal>this</literal>. A generic
+      function in a namespace is a trap of its own
+      (<xref linkend="pitfalls-generic-named"/>).</para>
+  </section>
+
   <section xml:id="def-extern">
     <title>Routines of C and for C</title>
     <para><indexterm class="startofrange" xml:id="ix.croutines"><primary>C routines</primary></indexterm><indexterm significance="preferred"><primary><code>extern</code> (keyword)</primary></indexterm><indexterm><primary>foreign functions</primary><see>C routines</see></indexterm>A function or a procedure whose declaration ends in

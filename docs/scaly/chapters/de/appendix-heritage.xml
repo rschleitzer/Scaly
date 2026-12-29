@@ -286,8 +286,8 @@
       <varlistentry>
         <term>Unions und <literal>choose</literal></term>
         <listitem><para><indexterm><primary>ALGOL</primary></indexterm><indexterm><primary>ML und Haskell</primary></indexterm>Ein Typ, der eine von mehreren benannten Alternativen ist,
-          jede mit ihrer eigenen Nutzlast, und den ein Konstrukt zerlegt, das
-          die Alternative nennt und die Nutzlast bindet: Die erste Form sind
+          jede mit ihren eigenen Nutzdaten, und den ein Konstrukt zerlegt, das
+          die Alternative nennt und die Nutzdaten bindet: Die erste Form sind
           die vereinigten Modi und die Konformitätsklausel von ALGOL 68; Hope
           (Edinburgh, 1980) und ML stellten ihn als algebraischen Datentyp mit
           Mustervergleich in den Mittelpunkt einer Sprache, und Rust und Swift

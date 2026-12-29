@@ -422,6 +422,51 @@
         Seed stehen in <xref linkend="dev-seed"/>.</para>
     </section>
 
+    <section xml:id="dev-change-emission">
+      <title>Eine Änderung am Compiler wird an dem geprüft, was er vorher erzeugt hat, und an mehr Programmen als dem Seed</title>
+      <para><indexterm><primary>Erzeugung</primary><secondary>verglichen, der Compiler vor und nach einer Änderung</secondary></indexterm>Der Seed zeigt, was eine Änderung an den Quellen des Seeds
+        bewirkt, und die benutzen nicht alles, was der Compiler planen
+        kann. Dem Rest begegnen die Programme, die außerhalb dieses
+        Quellbaums in Scaly geschrieben sind, darunter eine Satzmaschine
+        mit ihrem Parser und der TypeScript-Compiler. Eine Änderung am
+        Planner oder am Emitter wird deshalb auch an der IR ihrer
+        Wurzeldateien geprüft: Der Compiler von vorher und der geänderte
+        erzeugen sie beide, und die zwei Dateien werden verglichen. Der
+        Compiler von vorher entsteht zuerst, bevor eine Zeile geändert
+        ist: In einer zweiten Arbeitskopie des Repositorys, beim letzten
+        guten Commit, baut ihn
+        <filename>tools/build-from-seed.sh</filename> aus dem Seed, der
+        dort liegt.</para>
+      <para>Eine Änderung, die ohne Einfluss auf das Erzeugte sein soll,
+        ergibt gleiche Dateien, und darüber entscheidet
+        <command>cmp</command>. Eine Änderung, die Symbole umbenennt, wie
+        jede, die aus einem Parameter mit <code>pointer</code> einen mit
+        <code>ref</code> macht, kann das nicht, und dabei hilft
+        <filename>tools/opcheck.py</filename>: Es vergleicht zwei
+        IR-Dateien Routine für Routine nach der Folge ihrer
+        Operationscodes und ordnet einem Symbol, das nur die eine Datei
+        hat, eines der anderen mit derselben Folge zu. Seine Grenzen muss
+        man kennen. Es liest nur die Operationscodes und sieht weder den
+        Typ eines Operanden noch die Nummer eines Felds; wo die sich
+        geändert haben könnten, wird der Text der Routinen verglichen.
+        Übereinstimmen muss die <emphasis>Menge</emphasis> der Symbole und
+        nicht ihre Anzahl, und die Liste der Umbenennungen wird gelesen:
+        Eine Routine, die jetzt die Seite des Aufrufers nimmt oder sie
+        nicht mehr nimmt, zeigt sich dort oder unter dem, was übrig
+        bleibt.</para>
+      <programlisting language="sh">tools/opcheck.py before.ll after.ll P4Page=R4Page</programlisting>
+      <para>Das letzte Argument ist eine Umbenennung, die erwartet wird:
+        An die Stelle des Codes eines Zeigers auf eine Seite tritt der
+        einer Referenz auf eine. Ohne dieses Argument erwartet das
+        Werkzeug jedes <code>P</code>, aus dem ein <code>R</code> geworden
+        ist. Sein Status ist nur dann 0, wenn keine Routine
+        abweicht, jede Umbenennung erwartet ist und nichts übrig bleibt. Kein
+        Schritt der Messlatte stellt diesen Vergleich an; sie lässt die
+        Suiten jener Programme laufen, wenn sie neben dem Quellbaum
+        liegen, und dass diese bestanden sind, sagt weniger als gleiche
+        Dateien.</para>
+    </section>
+
     <section xml:id="dev-change-skipped">
       <title>Eine übersprungene Suite ist keine bestandene Suite</title>
       <para><indexterm><primary>namentliches Überspringen</primary></indexterm>Viele Schritte der Messlatte brauchen etwas, das ein Rechner
@@ -456,6 +501,72 @@
         einzigen gemeinsamen Stelle
         (<xref linkend="dev-testing"/>).</para>
     </section>
+  </section>
+
+  <section xml:id="dev-change-pointers">
+    <title>Ein <code>pointer[T]</code> steht an der Grenze zu C und in einem Puffer, alles andere ist eine Referenz</title>
+    <para><indexterm><primary>Zeiger</primary></indexterm>Ein <code>pointer[T]</code> darf immer null sein, lässt sich
+      weiterrücken und sagt über beides nichts; eine <code>ref[T]</code>
+      verweist sicher auf etwas, und der Compiler hält jeden dazu an. In
+      den Quellen des Quellbaums gehört ein Zeiger deshalb nur an drei
+      Stellen: in einer Deklaration mit <code>extern</code>; bei einem
+      Wert, der zu einer solchen unterwegs ist oder von ihr kommt, wie das,
+      was <function>malloc</function> geliefert hat und
+      <function>free</function> nimmt; und für das Rechnen in einem Puffer,
+      im Speicher des Laufzeitsystems und in den Containern. Die dritte ist
+      kein Grund für einen Zeiger anderswo. Für alles Übrige gibt es diese
+      Schreibweisen:</para>
+    <itemizedlist>
+      <listitem>
+        <para><code>ref[T]</code> für ein Objekt, das da ist,
+          <code>ref[T]?</code> für eines, das fehlen darf, auch in einem
+          Container: <code>Array[ref[X]?]</code>;</para>
+      </listitem>
+      <listitem>
+        <para><code>ref[T]</code> für einen Wert, den die Routine für ihren
+          Aufrufer füllt, und <code>ref[ref[X]?]</code>, wenn das, was sie
+          füllt, selbst eine Referenz ist
+          (<xref linkend="dev-planner-must-through"/>);</para>
+      </listitem>
+      <listitem>
+        <para><code>ref[Page]</code> für eine Seite und
+          <code>Slice[T]</code> für einen Puffer mit seiner Länge.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Ob eine Referenz null sein darf, richtet sich nach dem, was sie
+      füllt. Ein Parameter, der in einem Feld gespeichert wird, ist
+      optional, wenn das Feld es ist, und das Feld ist es, wenn irgendetwas,
+      das hineinkommt, null sein kann. Ein Parameter, der nur an einen
+      optionalen weitergegeben wird, ist selbst optional. Die Typumwandlung
+      <code>x as ref[T]</code>, die einen Wert auspackt, steht dort, wo
+      dereferenziert wird, und nirgends darüber: Bevor man eine an einen
+      Aufruf schreibt, liest man den Parameter, und ist er optional, so ist
+      die Umwandlung der Fehler, denn sie beendet das Programm bei einem
+      Nullwert, für den die Routine gemacht ist. Eine Routine, die mit
+      <code>if p = null</code> und einem <code>return</code> beginnt, kann
+      die optionale Form ohne eine weitere Änderung an ihrem Rumpf nehmen.
+      In einer Portierung entscheidet das Original: Ein
+      <code>const T&amp;</code> von C++ kann nicht null sein, ein
+      <code>T*</code> schon.</para>
+    <para>Zwei Fallen gibt es, wenn man aus einem Zeiger eine Referenz
+      macht. Eine Zeile mit <code>extern</code> bleibt, wie sie ist, denn
+      <code>pointer</code> und <code>ref</code> sind für LLVM ein und
+      derselbe Typ: Weder ein Aufruf noch
+      <filename>tests/abi/run.sh</filename>, das Breiten und Gestalten
+      vergleicht, würde melden, dass die Änderung falsch war. Und
+      <code>p[i]</code> hat zwei Bedeutungen. Bei einem
+      <code>pointer[Array[X]]</code> ist es das <classname>Array</classname>
+      mit der Nummer <code>i</code> hinter der Adresse, bei einer
+      <code>ref[Array[X]]</code> das Element des Arrays mit der Nummer
+      <code>i</code>, und beides lässt sich kompilieren. Auch eine
+      Typumwandlung ist eine Deklaration: Nach
+      <code>let d page.allocate(n, a) as pointer[Array[X]]</code> gehört der
+      Name zur ersten Art, obwohl kein Typ daneben steht.</para>
+    <para>Keine Suite sichert diese Regeln. <option>--pointer-report</option>
+      listet jeden Zeiger einer Wurzel nach der Art seiner Verwendung auf,
+      und vier seiner Klassen sind Gefahrenstellen, darunter ein Zeiger, der
+      auf einen als Referenz deklarierten Parameter trifft
+      (<xref linkend="dev-memory"/>).</para>
   </section>
 
   <section xml:id="dev-change-public">

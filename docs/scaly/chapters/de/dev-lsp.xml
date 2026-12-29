@@ -1257,6 +1257,31 @@
         <filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename>
         sagen, was bei den kürzeren Formen schiefgeht.</para>
     </section>
+
+    <section xml:id="dev-lsp-must-restart">
+      <title>Ein laufender Server bleibt das Programm, als das er gestartet wurde</title>
+      <para><indexterm><primary>Neustart des Sprachservers</primary></indexterm>Ein Editor startet den Server einmal und behält ihn, tagelang, wenn
+        niemand den Editor schließt. Ein Build legt ein neues
+        <filename role="made">scalyls</filename> an die Stelle des alten, und
+        der laufende Prozess führt weiter das alte aus. Wer den Compiler oder
+        den Server gebaut hat, startet den Server deshalb neu, bevor er sich
+        eine Antwort ansieht, in Visual Studio Code mit dem Befehl
+        <guimenuitem>Scaly: Restart Language Server</guimenuitem>
+        (Sprachserver neu starten).</para>
+      <para>Sonst sind die Antworten die des alten Compilers, und sie sehen
+        aus wie jede andere: eine Diagnose, die es nach den Quellen nicht mehr
+        gibt, eine Definition, gefunden nach der Regel, die gerade geändert
+        wurde. Unter macOS ist auch eine Mischung möglich, denn der Worker wird
+        unter dem Pfad gestartet, an dem das Programm des Servers liegt
+        (<function>scaly_proc_spawn_self</function>): Einer, der nach dem
+        Build gestartet wird, ist das neue Programm unter dem alten Server.
+        Unter Linux nennt das System für ein Programm, dessen Datei ersetzt
+        wurde, keinen gültigen Pfad mehr, und kein neuer Worker startet. An der Version, die der Server nennt, ist das nicht zu
+        erkennen; sie ist die des Pakets
+        (<xref linkend="dev-lsp-must-version"/>) und bleibt von einem Build
+        zum nächsten gleich. Kein Test sichert das. Hängt eine Entscheidung an
+        einer Antwort des Servers, so wird sie an der Quelle geprüft.</para>
+    </section>
   </section>
 
   <section xml:id="dev-lsp-tests">

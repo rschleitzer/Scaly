@@ -232,7 +232,15 @@
             fused multiply-add, where a C library's functions differ in
             the last bit from system to system. A build without one is
             as fast and close, not bit for bit the same; the file's head
-            says where.</para>
+            says where. The rounding error of a product,
+            <code>mul_error</code>, is exact on such a build too. The
+            functions of the file, but for a few slow branches kept apart,
+            carry <literal>@inline true</literal>
+            behind their parameter lists: the planner collects the
+            routines with that attribute — by its name, the value is not
+            asked for —, and the emitter marks them
+            <literal>alwaysinline</literal>, so that a loop over an
+            elementary function runs without a call.</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -1034,6 +1042,82 @@ the program goes on
   <section xml:id="dev-runtime-must">
     <title>What Must Hold</title>
 
+    <section xml:id="dev-runtime-must-slice">
+      <title>A Borrowed View Is a <classname>Slice</classname>, Never a <classname>Vector</classname></title>
+      <para><indexterm><primary><classname>Slice</classname></primary></indexterm>The two have the same two fields in the same order, and
+        <literal>Vector[T](n, p)</literal> over somebody else's buffer
+        compiles as <literal>Slice[T](n, p)</literal> does. But the compiler
+        knows them by name: a <classname>Vector</classname> owns its buffer,
+        a <classname>Slice</classname> does not. A construction of a
+        <classname>Vector</classname> has to lie on a page, so a routine
+        that only looks at bytes through one, or stores one into a field,
+        takes a page of its own for the header;
+        <methodname>Planner.operand_is_local_page_construction</methodname>
+        leaves a <classname>Slice</classname> out, and the same routine with
+        a <classname>Slice</classname> takes none. And in a region received
+        from another process
+        <methodname>Emitter.emit_region_vector_body</methodname> rewrites
+        the pointer of a <classname>Vector</classname> and walks all its
+        elements, as is right for a buffer that came along.</para>
+      <para>A <classname>Slice</classname> comes out of such a message right only
+        where its elements hold no pointers.
+        The compiler does not refuse it, but its walker knows the pointer
+        only as one to a single element: in a
+        <literal>Slice[String]</literal> the elements behind the first keep
+        the sender's addresses. Where the buffer did not travel at all, both
+        types end the receipt with status 18. Whether a
+        <classname>Slice</classname> is empty is asked with
+        <literal>length = 0</literal>; a test against null is refused
+        (<filename>tests/regress/xfail_slice_null_test.scaly</filename>).
+        <filename>tests/regress/slice_view_ok.scaly</filename> holds what a
+        view can do; that nobody builds a <classname>Vector</classname> over
+        foreign memory is held by no test.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-empty-slice">
+      <title>An Empty <code>Slice[T]()</code> in a Local Costs the Routine a Page</title>
+      <para><indexterm><primary><classname>Slice</classname></primary></indexterm><literal>Slice[T]()</literal> looks like a value and is a call of an
+        <literal>init</literal>. Where the result stands on the routine's
+        own page, the frame is forced (<xref linkend="dev-memory-frames"/>):
+        bound with <literal>let</literal> or <literal>var</literal>,
+        assigned to a local or to a field of one, given to the construction
+        of a local. A small routine on a much used path then takes and gives
+        back a page to say "nothing".</para>
+      <para>These cost none: storing it into a field of the receiver or of a
+        parameter, returning it, <literal>null</literal> for the field in a
+        construction by position (<literal>Bag(null, 3)</literal>), the two
+        stores <literal>items.data := null</literal> and
+        <literal>items.length := 0</literal>,
+        <literal>Slice[T](n, p)</literal>, and
+        <literal>allocate_slice[T](host, 0)</literal>. No test holds it; the
+        calls of <function>scaly_force_frame</function> in the output of
+        <literal>scalyc -S</literal>, counted before and after a change,
+        show it.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-instances">
+      <title>A Member of a Container Has to Compile for Every Instance</title>
+      <para><indexterm><primary>generics</primary></indexterm>All members of a generic type are planned for each of its instances, whether
+        the program calls them or not
+        (<xref linkend="dev-planner-generics-types"/>). A method added to
+        <classname>Slice</classname>, <classname>Array</classname> or
+        <classname>Vector</classname> that takes or returns a
+        <literal>T</literal> by value is therefore a demand on every type
+        somebody puts in there, and a program that never heard of the method
+        is refused, with a line in the container's file. So the odd
+        instances are looked at first.</para>
+      <para>One that is refused for this reason is
+        <literal>Slice[const_char]</literal>. <literal>const_char</literal>
+        is no type of a value, only what the pointer to a string of C points
+        to, and <methodname>Slice.put</methodname> takes a value:
+        <literal>unknown type: const_char</literal>. The bytes of a string
+        of C are viewed as a <literal>Slice[char]</literal> or a
+        <literal>Slice[u8]</literal>, and
+        <literal>pointer[const_char]</literal> stays in the declarations of
+        C functions and in the casts at their calls. No test holds
+        this.</para>
+    </section>
+
     <section xml:id="dev-runtime-must-order">
       <title>A Kind of Failure Has the Same Place in <filename role="made">runtime.scaly</filename> and in <filename role="made">panic.c</filename></title>
       <para><indexterm><primary><classname>RuntimeFault</classname></primary><secondary>the order of its variants</secondary></indexterm><indexterm><primary><function>scaly_panic_fill</function></primary></indexterm>The tag of a variant is its position in the declaration of
@@ -1118,6 +1202,50 @@ the program goes on
       <para>A new kind fits its facts into those words (the invalid
         region carries its address in the slot of the index) and does
         not add a field that points into memory.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-size">
+      <title>A Size Is Printed with <function>scaly_eputu</function></title>
+      <para><indexterm><primary><function>scaly_eputu</function></primary></indexterm><function>scaly_eputi</function> takes an <literal>i64</literal>. A size
+        that came out of a subtraction below zero, or a sum about to wrap
+        around, is a number in the upper half of a
+        <literal>size_t</literal>, and that is just what a message about
+        sizes is for; as an <literal>i64</literal> it reads
+        <literal>-1</literal>. <function>scaly_eputu</function> takes a
+        <literal>u64</literal> and prints the number there was. The messages
+        of the kinds <code>SizeOverflow</code>, <code>OutOfMemory</code> and
+        <code>ResourceExhausted</code> use it;
+        <filename>tests/regress/trap_size_overflow.scaly</filename> holds
+        the digits for the first. <function>scaly_panic_oob</function> does
+        not keep the rule: it prints index and length with
+        <function>scaly_eputi</function>, and an index of the largest
+        <literal>size_t</literal> is reported as
+        <literal>index -1</literal>.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-length">
+      <title>The Loop That Reads a String's Length Stays Written Out in Each Reader</title>
+      <para><indexterm><primary><classname>String</classname></primary></indexterm>Eight routines of
+        <filename>packages/scaly/0.2.1/scaly/containers/String.scaly</filename>
+        read the length in front of a string's bytes, each with its own copy
+        of the loop: <methodname>String.get_length</methodname>,
+        <methodname>String.get_buffer</methodname>,
+        <methodname>String.as_slice</methodname>,
+        <methodname>String.hash</methodname>, the three of
+        <methodname>String.equals</methodname> and the constructor that
+        copies a string. That is meant so. They are the routines every
+        comparison and every lookup goes through, a length below 128 is one
+        byte, and the loop is over after it;
+        <methodname>String.equals</methodname> of two strings does not even
+        decode the second length but compares the two byte by byte. What the
+        eight share is the arm that fails,
+        <function>scaly_panic_string</function>, which never returns and is
+        kept out of line.</para>
+      <para>So a change to how a length is written is a change in all eight,
+        in the constructors that write it, and in the literals of the
+        emitter.
+        <filename>tests/regress/trap_malformed_string.scaly</filename> holds
+        the arm that fails.</para>
     </section>
 
     <section xml:id="dev-runtime-must-frees">
@@ -1232,6 +1360,55 @@ the program goes on
         and wrong elsewhere, without a message; and since the seed
         holds the package once, the wrong declaration would travel to
         every target with it.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-twin">
+      <title>A Windows Twin Owes the Behaviour, Not Only the Name</title>
+      <para><indexterm><primary>POSIX names on Windows</primary></indexterm>That a symbol resolves on Windows does not say it does there what the caller
+        means. The C library's <function>close</function>, handed a socket,
+        and its <function>creat</function>, handed the mode
+        <literal>0666</literal>, count as called with an invalid parameter,
+        and by default the library ends the process for that, without a
+        message; <function>creat</function> would open the file as text
+        besides. <filename>tools/win-undef.sh</filename> finds the symbol
+        that is missing, never one that is there and behaves differently.
+        That is why
+        <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>
+        defines these two itself, and why the behaviour of a name is read up
+        before the package uses it on Windows.</para>
+      <para>A socket and a file descriptor are numbers of two name spaces
+        there that have nothing to do with each other, and one number can be
+        both. A function that takes either asks first:
+        <code>getsockopt</code> with <code>SO_TYPE</code> succeeds for a
+        socket alone and changes nothing, once Winsock is started
+        (<function>sc_is_socket</function>). To call <code>send</code> and
+        to judge by its error is a guess; before Winsock is started the
+        error is another one, and the output is lost.</para>
+      <para>The twin also owes the state the POSIX function leaves behind. A
+        listening socket is set nonblocking in both files, because
+        <methodname>Io.accept</methodname> asks for a connection first and
+        parks its task only when told that none is there; a listener that
+        blocks keeps the whole thread in the system, with the task on it
+        that would have connected. And that Microsoft's headers call
+        functions of standard C deprecated is no reason to rewrite code: the
+        native files switch the warning off at their head. The fiber
+        fixtures that <filename>tests/win32/corpus.sh</filename> runs on
+        Windows hold what is said here of sockets.</para>
+    </section>
+
+    <section xml:id="dev-runtime-must-errno">
+      <title><function>scaly_eio_errno</function> Answers <code>errno</code> on Every System</title>
+      <para><indexterm><primary><function>scaly_eio_errno</function></primary></indexterm>The function is there for a caller that hands the number to
+        <code>strerror</code>, and so it answers the C library's
+        <code>errno</code> on Windows too, not what
+        <code>GetLastError</code> or <code>WSAGetLastError</code> say. Those
+        count differently: after an open that failed because a directory of
+        the path is missing they say 3, and <code>strerror</code> reads 3 as
+        "No such process". A path about sockets that needs the code of
+        Winsock asks for it in a function of its own and maps it; not every
+        one of those codes has an <code>errno</code> that means the same. On
+        every system the number is read on the same thread, right after the
+        call that failed. No test holds it.</para>
     </section>
 
     <section xml:id="dev-runtime-must-status">

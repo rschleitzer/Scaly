@@ -102,7 +102,10 @@
       routine is planned when the walk reaches it or when a generic call
       needs an instance of it. Because registration is a pass of its
       own, a name may be used above its definition and in another module
-      than the one that defines it. The driver registers the packages this way;
+      than the one that defines it; a global is the exception, because
+      its value is needed too
+      (<xref linkend="dev-planner-must-order"/>). The driver
+      registers the packages this way;
       <function>plan_module</function> registers the tree of its module
       before it plans a member of it, and
       <function>plan_program</function> registers the sibling programs
@@ -905,7 +908,13 @@ print "`c` `d` `e` `f`\n"</programlisting>
             the qualifier names declares the member without
             <code>this</code> (<function>concept_has_static</function>),
             else <function>call_arm_namespace</function>, a namespace's
-            function by its dotted name.</para>
+            function by its dotted name. A static of a generic type,
+            <code>Stack[int].make(5)</code>, is a planned type with one
+            member behind it (<function>generic_static_hop</function>),
+            and is looked up on that instance by
+            <function>lookup_method</function>; it is not the
+            construction <code>Stack[int](5)</code>
+            (<filename>tests/regress/generic_static_call.scaly</filename>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -1277,6 +1286,218 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/float_widths_written.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-planner-must-option">
+      <title>An Optional Reference Is Known by Its Shape, Not by the Name <code>ref</code></title>
+      <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>the name of an optional reference</secondary></indexterm><code>ref[T]?</code> has no type of its own in the model:
+        the Modeler writes it as <code>Option[ref[T]]</code>, so the
+        <property>name</property> of its planned type is
+        <code>Option</code>. At run time it is one pointer all the same.
+        A test that compares a type's name with <code>ref</code> or
+        <code>pointer</code> therefore passes over it, and nothing says
+        so: a check lets by what it was written to refuse, and the
+        Emitter takes an address for a record or a record for an
+        address.</para>
+      <para>So the question is asked of the shape. In the Planner
+        <function>planned_type_is_npo_ref</function> knows an option of
+        a reference, and <function>type_is_reference_shaped</function>
+        a pointer, a reference and an option of either; in the Emitter
+        it is <function>is_npo_option</function> and
+        <function>type_is_pointer_shaped</function>.
+        <function>type_strip_one_reference</function> takes one
+        <code>pointer</code> or <code>ref</code> off a type and does not
+        know the option, which is peeled first. Whoever makes a decision
+        on <code>name = "ref"</code> asks whether the option belongs to
+        it too. Three checks ask for the bare name on purpose, because
+        the optional form is what their message recommends:
+        <function>report_deref_of_ref</function>,
+        <function>report_null_into_ref</function> and
+        <function>report_null_test_on_ref</function>.</para>
+      <para>Held, where a check or the Emitter once asked the name
+        alone, by
+        <filename>tests/regress/xfail_npo_ref_arithmetic.scaly</filename>
+        and
+        <filename>tests/regress/address_of_optional_cell.scaly</filename>;
+        no test finds a new place that does.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-through">
+      <title>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</title>
+      <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>references are read and written through</secondary></indexterm><indexterm><primary><function>deref_ref_into_pointee</function></primary></indexterm>A <code>ref[T]</code> that reaches a place declared
+        <code>T</code> is the value it refers to, and
+        <function>deref_ref_into_pointee</function> puts the load into
+        the plan. It is called where a type is asked for: at a typed
+        binding, an argument, a component of a positional construction,
+        the source of an assignment, a returned value, a condition, a
+        subscript, and beside a number in a comparison or in arithmetic.
+        A place that does not call it takes the address for the value,
+        without a message; a new position with a declared type calls it.
+        A <code>ref[T]?</code> is never loaded, since it may be nothing,
+        and a cast, <code>r as int</code>, keeps the address on
+        purpose.</para>
+      <para>Whether a load is owed is a question about levels of
+        indirection (<function>operand_derefs_to_pointee</function>):
+        does the target take the reference itself, or what it refers to?
+        It is not enough that the target looks like a reference. A
+        <code>ref[ref[X]]</code> that reaches a <code>ref[X]</code> is
+        loaded once, although both are references. The types are
+        compared for equality there, because
+        <function>types_compatible</function> forgives one level, the
+        very level that is being counted.</para>
+      <para><indexterm><primary><function>set_target_stores_through</function></primary></indexterm>In an assignment <code>r := v</code> to a
+        <code>ref[T]</code>, <function>set_target_stores_through</function>
+        decides by the source and by the target. A value of type
+        <code>T</code> is stored into what <code>r</code> refers to. A
+        reference of the target's own type makes a <code>var</code>
+        refer to something else; a parameter and a <code>let</code>
+        cannot do that, so there the value is copied through
+        both.</para>
+      <para>A cell that a routine fills for its caller, a parameter
+        <code>c</code> of type <code>ref[ref[X]?]</code>, follows from
+        this for writing: <code>c := p</code> and <code>c := null</code>
+        reach the cell. Reading takes two steps. <code>c = null</code>
+        would compare the reference to the cell, which is never null,
+        and is refused; the body binds the content with its type,
+        <code>let v: ref[X]? c</code>, and asks <code>v</code>. The cast
+        <code>c as ref[X]</code> is the address of the cell as if an
+        <code>X</code> lay there, and is not refused.</para>
+      <para>Held by
+        <filename>tests/regress/ref_transparent_value.scaly</filename>,
+        <filename>tests/regress/ref_into_value_field.scaly</filename>
+        and
+        <filename>tests/regress/ref_index_subscript.scaly</filename>;
+        for the cells by
+        <filename>tests/regress/ref_cell_value_store.scaly</filename>,
+        <filename>tests/regress/ref_cell_null_store.scaly</filename>,
+        <filename>tests/regress/ref_cell_nonoptional.scaly</filename>
+        and
+        <filename>tests/regress/xfail_null_test_on_cell.scaly</filename>.
+        No test holds what a cast of a cell answers.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-address">
+      <title>The Type of <code>&amp;x</code> Says What the Emitter Hands Back</title>
+      <para><indexterm><primary>address of a value, its type</primary></indexterm><code>&amp;</code> answers the address of a place in
+        memory. A parameter or a <code>let</code> that is itself a
+        reference or a pointer has none: it is a value in a register,
+        and there <code>&amp;r</code> is <code>r</code>, with the type of
+        <code>r</code>. A <code>var</code> that holds a reference has a
+        slot, and so has a field; their <code>&amp;</code> is one level
+        deeper, which is how a routine is handed a cell to fill.
+        <function>address_of_is_identity</function> tells the two apart
+        for the Planner as the Emitter does it.</para>
+      <para>If the type said <code>ref[ref[X]]</code> for a value that
+        is a <code>ref[X]</code>, every rule that counts levels
+        (<xref linkend="dev-planner-must-through"/>) would have to
+        forgive one level, and would then leave out a load it owes
+        somewhere else. A change to what the Emitter answers for
+        <code>&amp;</code> changes this function with it.</para>
+      <para>Held by
+        <filename>tests/regress/xfail_address_of_ref_type.scaly</filename>
+        and
+        <filename>tests/regress/xfail_address_of_cell_type.scaly</filename>,
+        whose expected messages name the two types.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-reference">
+      <title>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</title>
+      <para><indexterm><primary>rules of the Planner for operations</primary><secondary>what a reference and a view cannot do</secondary></indexterm>A reference and a pointer are the same to LLVM, and a
+        container is a record, so the machine has an answer for every
+        operation on them, and it is a wrong one: a step of one byte, a
+        comparison that never changes, a record read as its elements.
+        Each such operation therefore has a check of its own:</para>
+      <itemizedlist>
+        <listitem>
+          <para><code>*r</code> on a <code>ref[T]</code>
+            (<function>report_deref_of_ref</function>);</para>
+        </listitem>
+        <listitem>
+          <para><code>+</code> and <code>-</code> with an integer on a
+            <code>ref[T]</code> or a <code>ref[T]?</code>
+            (<function>report_ref_arithmetic</function>), because a
+            reference has no stride. A buffer is walked with a pointer,
+            <code>(&amp;b as pointer[T]) + 1</code>. A reference to a
+            number does not get that far: it is read first, and
+            <code>r + 1</code> is the sum;</para>
+        </listitem>
+        <listitem>
+          <para><code>null</code> put into a <code>ref[T]</code>
+            (<function>report_null_into_ref</function>) or compared with
+            one (<function>report_null_test_on_ref</function>);</para>
+        </listitem>
+        <listitem>
+          <para><code>+</code> and <code>-</code> with an integer on the
+            value of a <classname>Slice</classname>, a
+            <classname>Vector</classname>, an
+            <classname>Array</classname> or a
+            <classname>String</classname>
+            (<function>report_container_arithmetic</function>), which
+            would add to the record and not step over its
+            elements;</para>
+        </listitem>
+        <listitem>
+          <para>the cast of a <classname>Slice</classname> or a
+            <classname>Vector</classname> to a pointer
+            (<function>report_view_cast</function>), which would hand
+            over the record; the address of the elements is
+            <code>s.data</code>. The cast of an
+            <classname>Array</classname> is not judged and
+            compiles.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Held by
+        <filename>tests/regress/xfail_deref_of_ref.scaly</filename>,
+        <filename>tests/regress/xfail_ref_arithmetic.scaly</filename>,
+        <filename>tests/regress/xfail_npo_ref_arithmetic.scaly</filename>,
+        <filename>tests/regress/xfail_null_into_ref.scaly</filename>,
+        <filename>tests/regress/xfail_null_test_on_ref.scaly</filename>,
+        <filename>tests/regress/xfail_slice_arithmetic.scaly</filename>
+        and
+        <filename>tests/regress/xfail_slice_pointer_cast.scaly</filename>;
+        what stays legal, by
+        <filename>tests/regress/ref_address_of.scaly</filename>,
+        <filename>tests/regress/null_into_ref_ok.scaly</filename>,
+        <filename>tests/regress/null_test_on_ref_ok.scaly</filename>
+        and
+        <filename>tests/regress/slice_view_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-target">
+      <title>An Assignment That Would Reach No Memory Is Reported</title>
+      <para><indexterm><primary>rules of the Planner for operations</primary><secondary>assignments that store nothing</secondary></indexterm>The Emitter stores where the target has a place, and for a
+        target without one it emits nothing. The Planner has to say so
+        before: <function>report_unassignable_ref_target</function>
+        refuses a <code>let</code> or a parameter as a target, unless it
+        is a reference and the assignment goes through it;
+        <function>report_subscript_assignment</function> refuses
+        <code>a[i] := v</code> where the operator <code>[]</code>
+        answers the element by value, as that of a container does; and
+        <function>report_unknown_target_field</function> refuses a field
+        the record does not declare. The second asks for the type of the
+        answer (<function>planned_type_is_slot</function>), not for the
+        name of the container: a subscript that answers a reference or a
+        pointer names a place, and the store arrives.</para>
+      <para>The other half: a target that has a place keeps it in
+        every spelling. <code>(p).x := v</code>,
+        <code>(*p).x := v</code> and
+        <code>(a as ref[T]).x := v</code> store as
+        <code>p.x := v</code> does;
+        <function>collapse_grouping_target</function> takes the
+        parentheses off, because in front of a value they make a copy. A
+        new form of target is first tried with a program that reads the
+        value back.</para>
+      <para>Held by
+        <filename>tests/regress/xfail_unassignable_ref_target.scaly</filename>,
+        <filename>tests/regress/xfail_set_on_let_or_param.scaly</filename>,
+        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>
+        and
+        <filename>tests/regress/xfail_unknown_target_field.scaly</filename>;
+        the stores that must arrive, by
+        <filename>tests/regress/dereffed_member_store.scaly</filename>,
+        <filename>tests/regress/cast_member_store.scaly</filename>
+        and
+        <filename>tests/regress/subscript_assignment_ok.scaly</filename>.</para>
+    </section>
+
     <section xml:id="dev-planner-must-method">
       <title>A Method of a Value Is Not Looked Up Among the Free Functions</title>
       <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>a method before a free function</secondary></indexterm>In <code>b.tag(5)</code> the call reaches the resolution
@@ -1324,6 +1545,63 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         what such a check must not refuse — it is easy to make it
         refuse correct calls — by
         <filename>tests/regress/method_arg_type_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-construction">
+      <title>A Construction by Position Is Compared With the Fields, One by One</title>
+      <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>constructions by position</secondary></indexterm><indexterm><primary><function>report_component_type_mismatch</function></primary></indexterm>A construction whose arguments match no <code>init</code>
+        fills the fields in the order they are declared; one that names
+        its fields is put into that order first
+        (<function>reorder_named_components</function>). Then each
+        component is compared with the type of its field
+        (<function>report_component_type_mismatch</function>), and
+        whether it may be nothing is asked apart from that, with a
+        message of its own
+        (<function>report_option_component</function>): it is asked of
+        the operand and not of its type, so that a name a null test has
+        proved is let through. Too many components are reported, and so
+        are too few where a field left out has no default
+        (<function>fill_default_components</function>). This is what
+        makes it safe to edit a list of fields: two fields that change
+        places are an error at every construction whose types no longer
+        fit, not a record with its values exchanged. An
+        <code>init</code> that only assigns every field in order adds
+        nothing to it; one is written for another order or for other
+        parameters than the fields.</para>
+      <para>An <code>init</code> with another number of parameters does
+        not stand in the way: <code>Slice[T](n, p)</code> is built by
+        position although <classname>Slice</classname> declares an
+        <code>init()</code>. An <code>init</code> with as many
+        parameters as there are arguments was meant, and if the types do
+        not match it, the construction is refused with <literal>no
+        matching initializer</literal>. So whoever changes the number of
+        parameters of an <code>init</code> looks at its callers: one
+        that happens to name as many values as the record has fields
+        goes on compiling, and the <code>init</code> no longer
+        runs.</para>
+      <para>Two things pass that should not. A bare <code>null</code>
+        has the type <code>pointer[void]</code>, which matches a
+        parameter of type <code>pointer[X]</code> of an
+        <code>init</code> in no pass; the check above leaves such an
+        argument alone, and where the number of arguments is that of the
+        fields, the fields are filled and the <code>init</code> does not
+        run. <code>null as pointer[X]</code> finds it. And an integer
+        that is no constant is not asked for its width
+        (<xref linkend="dev-planner-must-narrowing"/>): an
+        <code>int</code> goes into an <code>i32</code> field with its
+        upper half cut off, where the same argument of an
+        <code>init</code> is refused.</para>
+      <para>Held by
+        <filename>tests/regress/xfail_tuple_component_type.scaly</filename>,
+        <filename>tests/regress/xfail_tuple_component_option.scaly</filename>
+        and
+        <filename>tests/regress/xfail_init_arity_type_mismatch.scaly</filename>;
+        what must stay legal, by
+        <filename>tests/regress/tuple_component_type_ok.scaly</filename>,
+        <filename>tests/regress/tuple_component_option_ok.scaly</filename>
+        and
+        <filename>tests/regress/init_arity_type_ok.scaly</filename>. No
+        test holds the two things that pass.</para>
     </section>
 
     <section xml:id="dev-planner-must-widening">
@@ -1461,6 +1739,138 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         that two packages keep their names apart, by the part of
         <filename>tests/tool/run.sh</filename> that builds two packages
         with a function and a record of one name.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-identity">
+      <title>A Planned Type Has Its Symbol From the Moment It Is Made</title>
+      <para><indexterm><primary>rules of the Planner for names</primary><secondary>every planned type has its symbol</secondary></indexterm><indexterm><primary><envar>SCALYC_ID_PROBE</envar></primary></indexterm>Two types are equal when their
+        <property>mangled_name</property> is, the cache of instances is
+        keyed by it, and the Emitter finds a layout with it. A
+        <classname>PlannedType</classname> built without one, or with
+        that of the type it was made from, goes unnoticed until a lookup
+        with it finds the wrong record or none: another instance of the
+        same name, or its template. A routine that builds a planned type
+        gives it the symbol that <function>mangle_structure</function> makes of its name and
+        its arguments, and one that puts other arguments into a type
+        makes the symbol anew. An empty symbol is right for a type
+        parameter and for nothing else.</para>
+      <para>A new way to build a type owes a run with
+        <envar>SCALYC_ID_PROBE</envar> set to 1. The compiler then
+        prints a line for each type the Emitter maps that is neither
+        built in nor a pointer (<function>identity_probe</function>):
+        <literal>id-ok</literal>,
+        <literal>id-empty</literal> with the type's name and the routine
+        it was met in, or <literal>id-diff</literal> with the symbol it
+        has and the one it should have. A good run has no
+        <literal>id-diff</literal> and <literal>id-empty</literal> only
+        for names of type parameters, <code>T</code>, <code>K</code>.
+        Nothing runs it by itself: no suite sets the variable.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-global">
+      <title>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</title>
+      <para><indexterm><primary>rules of the Planner for names</primary><secondary>globals and their packages</secondary></indexterm>A constant or a <code>mutable</code> global has one entry,
+        under its bare name, wherever it is declared. A qualified name
+        is accepted where the qualifier is the namespace or the module
+        that holds the global
+        (<function>qualified_global_reachable</function>) and is then
+        planned as the bare one; another qualifier is reported
+        (<function>report_qualified_global</function>). Without the
+        report such a name is planned as a type, which has no value, and
+        the statement around it is left out. That still happens to a
+        name of three parts, <code>module.Box.LIMIT</code>, because both
+        routines look at names of two parts alone: such a name is
+        written with its last qualifier or with none.</para>
+      <para>Where two packages declare one name, the bare name means
+        that of the package the text stands in, then that of a package
+        it declares; if that does not decide,
+        <function>report_ambiguous_global</function> refuses it. The
+        text of a generic routine stands in the package that wrote it,
+        whoever instantiates it. A <code>mutable</code> global of
+        another package is planned with
+        <property>is_foreign</property> set, and the Emitter only
+        declares it: defined again it would be a second cell, and the
+        program would read its own copy while the package counts in the
+        other. A new way to reach a global keeps both.</para>
+      <para>Held by
+        <filename>tests/regress/qualified_global.scaly</filename> and
+        <filename>tests/regress/xfail_qualified_global.scaly</filename>;
+        for two packages by the part <literal>pkgglobals</literal> of
+        <filename>tests/tool/run.sh</filename>, which runs its program
+        from memory, built and built for release. No test holds the
+        name of three parts.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-order">
+      <title>A Global Is Planned Where the Walk Meets It, and Not Before</title>
+      <para><indexterm><primary>rules of the Planner for names</primary><secondary>the order of the globals</secondary></indexterm>Types and routines are found through the registries and may
+        be used above their definition and before their module: a field
+        may name a type of a module declared later, with its
+        <code>use</code>, and two modules may name each other's types.
+        A global is found only once it is planned, because whoever reads
+        it needs its value and its type. So a constant stands above the
+        routines that read it, in one file too, and its module is
+        declared before theirs; otherwise the name is an unknown
+        identifier. The modules a file declares are walked before the
+        file's own definitions, so a module cannot read a constant of
+        the file that declares it, even one that stands above the
+        <code>module</code> line. For a constant that comes too late the
+        message says that the order is the reason and that a
+        <code>use</code> does not help; where the <code>use</code> is
+        written already, it says only that the name is unknown. A
+        global of another package is the exception: the walk
+        never enters a package, so
+        <function>plan_foreign_constant</function> plans it where it is
+        first named.</para>
+      <para>Planning all globals in a pass of their own beforehand looks
+        like the remedy and is none. What a routine of the Planner makes
+        lies on its own page unless it is handed on into the plan; the
+        results of such a pass are not, and the globals then point into
+        memory that has been given back.
+        <function>plan_foreign_constant</function> builds what it keeps
+        on the Planner's page for this reason.</para>
+      <para>Held by
+        <filename>tests/regress/xfail_global_use_before_define.scaly</filename>,
+        <filename>tests/regress/xfail_later_module_constant.scaly</filename>
+        and
+        <filename>tests/regress/foreign_constant.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-constant">
+      <title>What a Global Begins With Folds Exactly, or It Is Refused</title>
+      <para><indexterm><primary>rules of the Planner for names</primary><secondary>the value a global begins with</secondary></indexterm><indexterm><primary><function>fold_initializer</function></primary></indexterm>The value of a <code>define</code>, and the first value of
+        a <code>mutable</code>, stand in the object file; there is no
+        code that computes them. <function>fold_initializer</function>
+        therefore folds an expression of integer literals and other
+        constants, in any shape, with the exact value, and that value
+        must fit the declared type. What does not fold is a diagnostic,
+        never a 0 that the program goes on with. An expression of
+        floating-point numbers does not fold, not even
+        <code>-1.5</code>; a single literal is taken. That single literal is also the gap: it is not
+        held against its type, and <code>define B: u8 300</code> is 44,
+        where <code>100 + 200</code> is refused.</para>
+      <para>A constant array, <code>define X: int[] [3, 5, 9]</code>,
+        goes the same way element by element
+        (<function>prefold_array_rows</function>,
+        <function>fold_array_elements</function>), and has the same
+        gap. Its elements are integers, the element of an array of
+        one must be a literal, and a <code>mutable</code> array is
+        refused. The Emitter writes it as <code>[N x T]</code>; its
+        planned type is <code>pointer[T]</code>, so that
+        <code>X[i]</code> reads an element and <code>X</code> is handed
+        to a parameter of type <code>pointer[T]</code> as the address of
+        the first one. The length is not in that type, and neither is
+        that it is constant: <code>X[1] := 5</code> compiles, and the
+        built program is ended by the system at the store.</para>
+      <para>Held by
+        <filename>tests/regress/global_init_exact.scaly</filename>,
+        <filename>tests/regress/const_array_folded_elements.scaly</filename>,
+        <filename>tests/regress/xfail_global_init_nofold.scaly</filename>,
+        <filename>tests/regress/xfail_const_array_element.scaly</filename>
+        and
+        <filename>tests/regress/global_array_subscript.scaly</filename>.
+        No test holds the literal that does not fit or the store into a
+        constant array.</para>
     </section>
 
     <section xml:id="dev-planner-must-members">

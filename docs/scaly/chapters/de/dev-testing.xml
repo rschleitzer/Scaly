@@ -1569,6 +1569,31 @@ status 4</screen>
         ausgegeben hat, gilt als bestanden.</para>
     </section>
 
+    <section xml:id="dev-testing-must-bytes">
+      <title>Eine Prüfung von Bytes liest Zahlen, und vor ihr wird nichts gefiltert</title>
+      <para><indexterm><primary>Bytes, wie eine Suite sie vergleicht</primary></indexterm>Sieht sich ein Skript die Bytes einer Datei an, so lässt es sie als
+        hexadezimale Zahlen ausgeben und entfernt die Leerzeichen
+        dazwischen: <literal>od -An -tx1</literal>, wie in
+        <filename>tests/target/run.sh</filename> und
+        <filename>tools/repro.sh</filename>. Die Zeichen, die
+        <literal>od -c</literal> ausgibt, taugen dafür nicht. Welche Bytes
+        ein Zeichen bilden, richtet sich nach der Locale: Die zwei Bytes
+        eines <literal>ü</literal> sind unter macOS in einer Locale mit
+        UTF-8 ein Buchstabe und in der Locale <literal>C</literal> zwei
+        oktale Zahlen. Dieselbe Datei ergibt dann zwei Texte, und die
+        Prüfung scheitert auf einem Rechner, auf dem nichts falsch
+        ist.</para>
+      <para>Zwei Dateien, die Byte für Byte gleich sein müssen, werden mit
+        <command>cmp</command> verglichen, so wie sie sind. Ein Filter vor
+        einem Vergleich hat schon entschieden, dass es auf das, was er
+        entfernt, nicht ankommt. Bei den Wagenrückläufen in der Ausgabe
+        eines Programms ist das richtig
+        (<xref linkend="dev-testing-must-captured"/>); geht es um die Bytes
+        selbst, so verdeckt der Filter genau den Unterschied, den die
+        Prüfung finden soll. Kein Test sichert diese Regel; eine neue
+        Prüfung wird daraufhin durchgelesen.</para>
+    </section>
+
     <section xml:id="dev-testing-must-own">
       <title>Jedes Testprogramm hat eigene Dateien</title>
       <para><indexterm><primary>Testprogramme</primary><secondary>teilen sich keine Datei</secondary></indexterm>Testprogramme

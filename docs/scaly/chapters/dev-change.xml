@@ -384,6 +384,44 @@
         about the seed, are in <xref linkend="dev-seed"/>.</para>
     </section>
 
+    <section xml:id="dev-change-emission">
+      <title>A Change to the Compiler Is Held Against What It Emitted Before, on More Programs Than the Seed</title>
+      <para><indexterm><primary>emission</primary><secondary>compared, the compiler before and after a change</secondary></indexterm>The seed shows what a change does to the sources of the seed,
+        and those do not use everything the compiler can plan. The
+        programs that are written in Scaly outside this tree, a
+        typesetting engine with its parser and the TypeScript compiler
+        among them, meet the rest. So a change to the planner or the
+        emitter is also held against the IR of their root files: each is
+        emitted by the compiler from before and by the changed one, and
+        the two files are compared. The compiler from before is made
+        first, before a line is changed: in a second work tree of git at
+        the last good commit, <filename>tools/build-from-seed.sh</filename>
+        builds it from the seed that lies there.</para>
+      <para>A change that is meant to be emission-neutral gives equal
+        files, and <command>cmp</command> decides. A change that renames
+        symbols, as every change of a <code>pointer</code> parameter to
+        a <code>ref</code> does, cannot, and there
+        <filename>tools/opcheck.py</filename> helps: it compares two IR
+        files routine by routine by the sequence of their operation
+        codes, and pairs a symbol only one file has with one of the
+        other that has the same sequence. Its limits are to be known. It
+        reads the operation codes alone and sees neither the type of an
+        operand nor the number of a field; where those could have moved,
+        the text of the routines is compared. It is the <emphasis>set</emphasis>
+        of symbols that must agree and not their number, and its list of
+        renames is read: a routine that came to take the caller's page,
+        or no longer takes it, shows there or in what is left over.</para>
+      <programlisting language="sh">tools/opcheck.py before.ll after.ll P4Page=R4Page</programlisting>
+      <para>The last argument is a rename that is expected: the code of
+        a pointer to a page gives way to that of a reference to one.
+        Without it the tool expects any <code>P</code> that became an
+        <code>R</code>. Its status is 0 only if no routine differs, every
+        rename is expected and nothing is left over. No
+        step of the bar makes this comparison; the bar runs the suites
+        of those programs where they lie beside the tree, and that they
+        pass says less than equal files do.</para>
+    </section>
+
     <section xml:id="dev-change-skipped">
       <title>A Suite That Skipped Is Not a Suite That Passed</title>
       <para><indexterm><primary>skipped by name</primary></indexterm>Many steps of the bar need something a machine may not have:
@@ -412,6 +450,68 @@
         the stages of the bootstrap lie in one shared place
         (<xref linkend="dev-testing"/>).</para>
     </section>
+  </section>
+
+  <section xml:id="dev-change-pointers">
+    <title>A <code>pointer[T]</code> Stands at the Border to C and in a Buffer, All Else Is a Reference</title>
+    <para><indexterm><primary>pointers</primary></indexterm>A <code>pointer[T]</code> may always be null, may be stepped and
+      says nothing about either; a <code>ref[T]</code> is certain to
+      refer to something, and the compiler holds everyone to it. In the
+      sources of the tree a pointer therefore belongs in three places
+      only: in an <code>extern</code> declaration; for a value on its
+      way to one, or that came from one, as what
+      <function>malloc</function> gave and <function>free</function>
+      takes; and for arithmetic in a buffer, in the memory of the
+      runtime and in the containers. The third is no ground for a
+      pointer anywhere else. What is left has these spellings:</para>
+    <itemizedlist>
+      <listitem>
+        <para><code>ref[T]</code> for an object that is there,
+          <code>ref[T]?</code> for one that may not be, also in a
+          container: <code>Array[ref[X]?]</code>;</para>
+      </listitem>
+      <listitem>
+        <para><code>ref[T]</code> for a value the routine fills for its
+          caller, and <code>ref[ref[X]?]</code> where what it fills is
+          itself a reference
+          (<xref linkend="dev-planner-must-through"/>);</para>
+      </listitem>
+      <listitem>
+        <para><code>ref[Page]</code> for a page, and
+          <code>Slice[T]</code> for a buffer with its length.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Whether a reference may be nothing follows what it fills. A
+      parameter that is stored into a field is optional if the field is,
+      and the field is if anything that is put there can be null. A
+      parameter that is only handed on to an optional one is optional
+      itself. The unwrapping cast <code>x as ref[T]</code> stands where
+      the thing is dereferenced and nowhere above it: before writing one
+      at a call, the parameter is read, and if it is an option, the cast
+      is the fault, because it ends the program for a null the routine
+      was made to take. A routine that begins with
+      <code>if p = null</code> and a <code>return</code> can take the
+      optional form without another change to its body. In a port the
+      original decides: a C++ <code>const T&amp;</code> cannot be null, a
+      <code>T*</code> can.</para>
+    <para>Two things go wrong easily when a pointer becomes a
+      reference. An <code>extern</code> line is left as it is, because
+      <code>pointer</code> and <code>ref</code> are one type to LLVM:
+      neither a call nor <filename>tests/abi/run.sh</filename>, which
+      compares widths and shapes, would say that the change was wrong.
+      And <code>p[i]</code> means two things. On a
+      <code>pointer[Array[X]]</code> it is the <code>i</code>th
+      <classname>Array</classname> behind the address, on a
+      <code>ref[Array[X]]</code> the <code>i</code>th element of the
+      array, and both compile. A cast is a declaration too: after
+      <code>let d page.allocate(n, a) as pointer[Array[X]]</code> the
+      name is of the first kind, although no type is written beside
+      it.</para>
+    <para>No suite holds these rules. <option>--pointer-report</option>
+      lists every pointer of a root by the kind of its use, and four
+      of its classes are hazards, a pointer that reaches a parameter
+      declared as a reference among them
+      (<xref linkend="dev-memory"/>).</para>
   </section>
 
   <section xml:id="dev-change-public">

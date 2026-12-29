@@ -1,86 +1,70 @@
 # The Scaly seed
 
-These `.ll` files **are** the Scaly compiler — the self-hosted compiler
-emitted as its own LLVM IR:
+Scaly's compiler is written in Scaly, so building it takes a compiler. These
+files are that compiler: the programs of the toolchain compiled to LLVM IR,
+as text, from which LLVM and a C compiler make them on any of the systems
+below.
 
-- `main.ll` — entry point
-- `scalyc.ll` — the compiler (lexer → parser → modeler → planner → emitter)
-- `scaly.ll` — the standard library / runtime
-- `scalyls.ll` + `scalyls_main.ll` — the language server, a **separate
-  program** with its own two roots. It depends on the json package
-  (`json.ll`, emitted beside them) and the scalyc + scaly packages, whose
-  bodies come from the compiler seed objects above, so it links as
-  `scalyls_main.o + scalyls.o + json.o + scalyc.o + scaly.o`. It is emitted
-  **self-hosted** (by the seed compiler) but is **not** part of the compiler
-  fixed point. `install.sh` and `tools/build-from-seed.sh` link it into
-  `<prefix>/bin/scalyls` / `scalyc/build/scalyls`.
-- `SHA256SUMS` — integrity manifest
+| file | emitted from | what it is |
+|---|---|---|
+| `main.ll` | `packages/scalyc/<version>/main.scaly` | the entry of the compiler, `scalyc` |
+| `scaly_main.ll` | `packages/scalyc/<version>/scaly_main.scaly` | the entry of the tool, `scaly` |
+| `scalyc.ll` | `packages/scalyc/<version>/scalyc.scaly` | the package both are made of |
+| `scaly.ll` | `packages/scaly/<version>/scaly.scaly` | the standard library |
+| `scalyls_main.ll` | `packages/scalyls/<version>/main.scaly` | the entry of the language server, `scalyls` |
+| `scalyls.ll` | `packages/scalyls/<version>/scalyls.scaly` | the language server |
+| `json.ll` | `packages/json/<version>/json.scaly` | the json package, which the language server uses |
+| `SHA256SUMS` | | the checksums of the seven |
 
-## One seed for all 64-bit little-endian targets
+All seven are generated and never edited by hand.
 
-The IR carries **no `target triple` and no `datalayout`**, and the compiler
-computes every size/alignment from fixed LP64 constants (never the host's
-`DataLayout`). So a single seed serves every LP64 little-endian target — the
-"fabulous four" being `arm64-apple-darwin`, `x86_64-apple-darwin`,
-`x86_64-linux-gnu`, and `aarch64-linux-gnu`. `llc` retargets the IR, and the
-built compiler reads its own host triple at runtime.
+## Building from it
 
-Not covered: LLP64 (e.g. Windows x64), 32-bit, and big-endian targets — those
-would need the size/align emission generalized off its hardcoded 64-bit
-constants.
-
-## Rebuilding the compiler from the seed
-
-With LLVM 20 and a C compiler, from the repository root:
+With LLVM 21 and a C compiler, at the root of the repository:
 
 ```sh
-tools/build-from-seed.sh        # -> scalyc/build/scalyc, no C++ toolchain
+tools/build-from-seed.sh     # -> scalyc/build/scalyc, scaly and scalyls
+tools/verify-seed.sh         # the compiler just built, tried on this machine
 ```
 
-## Refreshing the seed
+The first script checks the files against `SHA256SUMS`, links and optimises
+them with LLVM's tools, and has the new compiler make the runtime library
+that programs are linked with.
+No Scaly compiler has to be there. The installer does the same on a system
+without ready-made programs.
 
-The seed is minted by `tools/seed.sh` (which bootstraps a stage-2 compiler
-from the committed seed, emits the compiler trio with `--no-tests` and
-verifies the fixed point, then emits the two scalyls roots self-hosted and
-link-checks + LSP-smoke-tests them), then installed here with
-`tools/install-seed.sh`. Because emission is host-independent, you may
-mint on any LP64-LE host — but **verify on each target** (run hello + the AOT
-corpus + a fixed-point re-emit) before trusting it there. See `RELEASING.md`.
+## One seed for every system
 
-## Verification status
+The text carries no `target triple`; LLVM compiles it for the machine it runs
+on, and the compiler built from it asks at run time which machine that is.
+The toolchain is built from it for macOS, Linux and Windows, each on x86-64
+and on arm64. The files do have a `target datalayout` line, because they are
+always emitted for one named target, `arm64-apple-darwin`, and with SIMD
+operations in their target-neutral form, whatever machine they are written
+on. That is why the same sources give the same bytes everywhere. A program
+for WebAssembly is compiled by the compiler, not made from the seed.
 
-CI (`.github/workflows/seed.yml`, REMOVED 2026-10-04 — the bar on the machines is the gate now, CI only builds the release archives) built from this seed and ran
-`tools/verify-seed.sh` (hello + AOT corpus) on every push — since 2026-08-04 on
-ONE target, because this repo is private and GitHub bills macOS minutes at 10×
-the Linux rate:
+## Writing it anew
 
-- ✅ `x86_64-linux-gnu` — verified in CI on every push (incl. byte-identical
-  fixed point)
-- ✅ `arm64-apple-darwin` — verified by the full local bar on the dev box before
-  every push (was a CI leg until 2026-08-04)
-- 🔹 `aarch64-linux-gnu` — best-effort (was a CI leg until 2026-08-04). Its two
-  halves are each verified above: the AArch64 codegen via `arm64-apple-darwin`,
-  the ELF/glibc side via `x86_64-linux-gnu`.
-- ✅ `x86_64-apple-darwin` — verified by `tests/target/rosetta.sh` on the arm64
-  dev box: it cross-emits the runtime and the AOT corpus with `--target`, links
-  with `clang -arch x86_64`, and RUNS the result under Rosetta 2 (53 tests
-  against their `; Expected:` ground truth). It needs no Intel hardware, and it
-  used to read "best-effort, never had a runner. Its halves: the x86_64
-  System-V codegen via `x86_64-linux-gnu`, Mach-O/darwin via
-  `arm64-apple-darwin`." ★That sentence was an ARGUMENT, not a measurement —
-  the two halves being covered says nothing about their combination, which is
-  the whole content of a target.
+A change to the compiler, the standard library or the language server is done
+when the seed it gives is committed with it. `tools/bar.sh`, which runs every
+suite of the repository, writes the files that moved; by hand it is
 
-Object EMISSION for all four is checked in CI by `tests/target/run.sh`
-(`--target` cross-emit) — a claim about the object FORMAT, which says nothing
-about whether the code runs. To verify a best-effort target explicitly, run
-`tools/build-from-seed.sh` + `tools/verify-seed.sh` on a host of that target —
-a container is enough for `aarch64-linux-gnu` on an arm64 Mac.
+```sh
+tools/seed.sh           # emits the seven, checks them, writes dist/seed
+tools/install-seed.sh   # copies them here and writes SHA256SUMS
+trust/emit.sh           # writes the compiler as C++ from the same sources
+```
 
-The Rosetta route works because three facts line up, and it is worth naming all
-three because losing any one takes the gate with it: the seed is TRIPLE-LESS so
-`--target` retargets it; macOS ships a UNIVERSAL SDK so `clang -arch x86_64`
-links; and Rosetta 2 executes the result. The C shims are picked by `uname -m`,
-i.e. the HOST, so they take a `SCALY_ARCH` override
-(`tools/{fcontext,eio,ctime}.sh`) — without it the archive carries arm64
-objects and the link fails. Unset, the shims behave byte-identically.
+`tools/seed.sh` also checks the fixed point: the compiler built from the new
+seed must emit the compiler's own files again, byte for byte.
+
+## Whether to trust it
+
+Nobody reads this much generated text. `trust/` holds the same compiler as
+C++, and `trust/check.sh` builds it with a C++ compiler of your choice and
+compares what it emits with the files here: `trust/README.md` says what that
+proves.
+
+The Developer's Guide has the whole account, in its chapter
+[The Seed and the Bootstrap](https://scaly.io/lang/dev-seed.htm).

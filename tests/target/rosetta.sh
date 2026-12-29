@@ -4,8 +4,8 @@
 #
 # `tests/target/run.sh` checks object EMISSION for all four LP64 targets plus
 # the two Windows COFF ones, which is a claim about the object format and says
-# nothing about whether the code RUNS. seed/README.md records the gap honestly:
-# `x86_64-apple-darwin` is marked best-effort, its two halves each covered
+# nothing about whether the code RUNS. Without an Intel Mac at hand
+# `x86_64-apple-darwin` has only its two halves covered
 # elsewhere — the x86_64 System-V codegen by `x86_64-linux-gnu`, Mach-O/darwin
 # by `arm64-apple-darwin`. ★"Both halves are covered" is an argument, not a
 # measurement; this script is the measurement.

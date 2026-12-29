@@ -11,10 +11,8 @@
 #                         stdlib's C and assembly files are the runtime shims
 #                         the installer compiles for the three links
 #   LICENSE, THIRD-PARTY-LICENSES.txt, VERSION
-# The standard packages are the list below (decision 4:
-# shipped with the toolchain). Not in it: scalyc and scalyls (the repository
-# is private, decision 7 — their code travels as the seed), the ports (dazzle,
-# opensp) and scalygpu.
+# The standard packages, which come with the toolchain, are the list below.
+# Not in it: scalyc and scalyls, whose code travels as the seed, and scalygpu.
 #
 # Output: <outdir>/scaly-<version>.tar.gz, <outdir> default dist/ (gitignored).
 # tools/publish-install.sh uploads it to https://scaly.io/downloads/ (kept out

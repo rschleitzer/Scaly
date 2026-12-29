@@ -2,7 +2,7 @@
 
 This file teaches an AI coding assistant to write correct Scaly. Put it in
 your project as `AGENTS.md` or `.github/copilot-instructions.md`, or point
-the assistant at https://scaly.io/AGENTS.md. It describes toolchain 0.2.29.
+the assistant at https://scaly.io/AGENTS.md. It describes toolchain 0.2.38.
 
 Scaly is a compiled language with LLVM as its backend. Memory is managed in
 regions that the compiler infers, so there is no garbage collector and no

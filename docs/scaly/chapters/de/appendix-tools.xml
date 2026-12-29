@@ -434,7 +434,13 @@ scaly uninstall dazzle      ; remove one of them</programlisting>
           deshalb neben den Build Tools <command>clang</command> oder den hier
           genannten Compiler. Ein Programm für WebAssembly bauen Sie, indem Sie
           hier den C-Compiler eines WASI SDK nennen
-          (<xref linkend="playground"/>).</para></listitem>
+          (<xref linkend="playground"/>).</para>
+          <para>Der Wert ist ein einziges Programm, ein Compiler für C und
+          nicht für C++ (<command>clang</command>, nicht
+          <command>clang++</command>), mit einem Namen oder Pfad ohne
+          Leerzeichen und ohne Flags dahinter. Brauchen Sie Flags, so nennen
+          Sie hier ein kleines Skript, das den Compiler mit ihnen aufruft
+          (<xref linkend="dev-cli-one-program"/> zeigt eines).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><envar>SCALY_LIBRARY_PATH</envar></term>

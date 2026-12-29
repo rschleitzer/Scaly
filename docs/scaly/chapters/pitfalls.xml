@@ -4,7 +4,7 @@
     places where your hands write what they always wrote. This chapter
     collects those places. Each section's title says the rule; under it
     stand what one writes naturally, what happens then, what to write
-    instead, and why the language is so. Most of the traps are caught by
+    instead, and why the language is so. Many of the traps are caught by
     the compiler, whose message names the line and usually the fix, and
     the program does not run: <command>scaly run</command> and
     <command>scaly build</command> end with status 4 for a program the
@@ -66,6 +66,25 @@ exit status 4</screen>
         words <code>and</code>, <code>or</code> and <code>not</code>;
         <code>&amp;&amp;</code> and <code>||</code> are taken for the
         first two as well.</para>
+    </section>
+
+    <section xml:id="pitfalls-not-number">
+      <title>A Number Is Taken as a Condition, and <code>not</code> Turns Its Bits</title>
+      <para><indexterm><primary>conditions</primary></indexterm><emphasis>Not caught.</emphasis> A condition is a
+        <code>bool</code>, but an <code>if</code> takes an integer as
+        well: zero is false, everything else is true. In front of an
+        integer, <code>not</code> is no negation. It turns every bit, and
+        the result is zero for -1 alone:</para>
+      <programlisting>let left 2
+if not left
+    print "nothing left"
+if left = 0
+    print "really nothing left"</programlisting>
+<screen>nothing left</screen>
+      <para><code>not left</code> is -3 here, and so the branch is taken.
+        Write the comparison that is meant, <code>if left = 0</code>.
+        <code>and</code> and <code>or</code> refuse a number, and so does
+        the cast <code>n as bool</code>.</para>
     </section>
 
     <section xml:id="pitfalls-caret">
@@ -157,7 +176,52 @@ print "`small`"</programlisting>
 narrow.scaly:2:1: error: the initializer narrows int into u8: a narrowing write is spelled with its cast (as u8)
 exit status 4</screen>
       <para>A literal that fits its target needs no cast, and one that
-        does not fit is an error (<xref linkend="types-literals"/>).</para>
+        does not fit is an error (<xref linkend="types-literals"/>). Two
+        places are not that careful
+        (<xref linkend="pitfalls-narrowed"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-narrowed">
+      <title>A Construction and the Value of a Constant Cut a Number Without a Word</title>
+      <para><indexterm><primary>integers</primary></indexterm><emphasis>Not caught.</emphasis> Two places do not ask for the
+        cast that a narrowing write takes everywhere else. A variable
+        or a computed number that fills a field of a construction is cut
+        to the width of the field, and so is a single literal that is the
+        whole value of a constant or a global:</para>
+      <programlisting>define Pixel(x: u8, y: u8)
+define top: u8 300
+
+let far 300
+let p Pixel(far, 2)
+print "`p.x as int` and `top as int`"</programlisting>
+<screen>44 and 44</screen>
+      <para>A literal in the construction, <code>Pixel(300, 2)</code>, is
+        refused, and so is <code>define top: u8 200 + 100</code>. Test a
+        value before it goes into a narrower field, and count the bits of
+        a constant.</para>
+      <para>Into a wider field a number does not go safely either: a
+        <code>u8</code> of 200 in a field of type <code>int</code> becomes
+        -56. With its cast, <code>n as int</code>, it stays 200. And for
+        the value of a union's variant nothing is compared at all, not
+        even a literal: <code>300</code> for a variant of type
+        <code>u8</code> is cut, and <code>3</code> for one of type
+        <code>f64</code> is not 3 but its bits read as a floating-point
+        number. Write <code>3.0</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-shift">
+      <title>A Shift Has the Width of Its Left Side</title>
+      <para><indexterm><primary>operators</primary><secondary>what trips you up</secondary></indexterm><emphasis>Not caught.</emphasis> How many bits a shift works on is
+        said by what stands left of <code>&lt;&lt;</code> alone; the width
+        of the count does not matter, nor does the type the result goes
+        into. <code>1 &lt;&lt; n</code> is a shift of 64 bits, because
+        <code>1</code> is an <code>int</code>. An <code>i32</code> shifted
+        by 32 or more is a number without meaning, even if it is bound to
+        an <code>int</code>. Widen the left side first:</para>
+      <programlisting>let one: i32 1
+let n 40
+print "`(one as i64) &lt;&lt; n`"</programlisting>
+<screen>1099511627776</screen>
     </section>
 
     <section xml:id="pitfalls-unsigned">
@@ -171,7 +235,11 @@ print "the last index is `last`"</programlisting>
 <screen>the last index is 18446744073709551615</screen>
       <para>The subtraction wraps around. Test the length before
         subtracting from it, or count with an <code>int</code>:
-        <code>(names.length as int) - 1</code> is -1.</para>
+        <code>(names.length as int) - 1</code> is -1. Where the largest
+        value is meant, write <code>~0</code> for a binding declared
+        <code>size_t</code>, or
+        <code>(0 as size_t) - (1 as size_t)</code>;
+        <code>let most: size_t 0 - 1</code> is refused.</para>
     </section>
 
     <section xml:id="pitfalls-nan">
@@ -282,9 +350,9 @@ exit status 2</screen>
       <title>Some Words Are Taken, and No Name Begins with an Underscore</title>
       <para><indexterm><primary>identifiers</primary></indexterm>A keyword cannot be a name, and some keywords are words one
         reaches for: <code>label</code>, <code>loop</code>,
-        <code>init</code>, <code>shared</code>, <code>operator</code>. The
-        parser does not say that the word is taken; it says what it
-        expected in its place:</para>
+        <code>init</code>, <code>shared</code>, <code>reads</code>,
+        <code>operator</code>. The parser does not say that the word is
+        taken; it says what it expected in its place:</para>
       <programlisting>let label "a name"
 print label</programlisting>
 <screen>$ scaly run label.scaly || echo "exit status $?"
@@ -308,6 +376,39 @@ print "a shape"</programlisting>
 <screen>$ scaly run trait.scaly || echo "exit status $?"
 trait.scaly:1:1: 'trait' is reserved for a later version of the language - it is no part of this one
 exit status 2</screen>
+    </section>
+
+    <section xml:id="pitfalls-one-letter">
+      <title>No Type Is Named with One Capital Letter</title>
+      <para><indexterm><primary>generics</primary></indexterm>A single capital letter is the name of a type parameter,
+        wherever it stands. A type of your own with such a name is
+        accepted, and then half of what belongs to it is not
+        found:</para>
+      <programlisting>define V(x: int)
+{
+    operator +(this, other: V) returns V
+        V(x + other.x)
+}
+
+let sum V(1) + V(2)
+print "`sum.x`"</programlisting>
+<screen>$ scaly run letter.scaly || echo "exit status $?"
+letter.scaly:7:10: error: V declares no operator '+'
+exit status 4</screen>
+      <para>Worse is what is <emphasis>not caught</emphasis>. The parts of
+        a construction are not compared with the fields: a value of
+        another type passes, and so does a construction with one value too
+        few:</para>
+      <programlisting>define P(x: int, y: int)
+
+let p P("text", 2)
+print "`p.y`"</programlisting>
+<screen>2</screen>
+      <para>With the name <code>Point</code> the compiler refuses that
+        line. In a generic function it is the other way round: its type
+        parameter is one capital letter and nothing longer.
+        <code>function pick[Item](a: Item) returns Item</code> is refused
+        with <computeroutput>unknown type: Item</computeroutput>.</para>
     </section>
   </section>
 
@@ -372,6 +473,24 @@ print "`name.length()` letters, `names.length` name"</programlisting>
 <screen>3 letters, 1 name</screen>
     </section>
 
+    <section xml:id="pitfalls-condition-call">
+      <title>A Function's Name as a Condition Is Not Its Call</title>
+      <para><indexterm><primary>conditions</primary></indexterm><emphasis>Not caught.</emphasis> A method without its tuple is
+        refused; a function at the top level is not. As the condition
+        of an <code>if</code> its bare name is neither true nor false, and
+        neither branch runs:</para>
+      <programlisting>function ready() returns bool
+    true
+
+if ready
+    print "ready"
+else
+    print "not ready"
+print "done"</programlisting>
+<screen>done</screen>
+      <para>Write <code>if ready()</code>.</para>
+    </section>
+
     <section xml:id="pitfalls-generic">
       <title>A Generic Type Is Constructed with Its Arguments</title>
       <para><indexterm><primary>generics</primary></indexterm>The type arguments are not worked out from the values
@@ -384,6 +503,59 @@ print "made"</programlisting>
 pair.scaly:3:7: error: Pair is generic: write its type arguments, Pair[...](...) - they are not inferred from the values
 exit status 4</screen>
       <para>Write <code>Pair[int](20, 22)</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-generic-named">
+      <title>A Generic Function in a Namespace Is Called by Its Bare Name</title>
+      <para><indexterm><primary>generics</primary></indexterm><emphasis>Not caught.</emphasis> Called through its namespace
+        (<xref linkend="def-namespaces"/>), a generic function is not made
+        for the type of its argument, and what comes back has no
+        meaning:</para>
+      <programlisting>define Tools
+{
+    function count[T](a: Vector[T]) returns int
+        a.length as int
+}
+
+print "`Tools.count(Vector[int](3))` elements"</programlisting>
+<screen>0 elements</screen>
+      <para>The same happens to a generic method of a record,
+        <code>s.count(v)</code>. Name the function in a <code>use</code>
+        and call it by its bare name, or define it at the top level:</para>
+      <programlisting>use elements.Tools.count
+
+define Tools
+{
+    function count[T](a: Vector[T]) returns int
+        a.length as int
+}
+
+print "`count(Vector[int](3))` elements"</programlisting>
+<screen>$ scaly run elements.scaly
+3 elements</screen>
+    </section>
+
+    <section xml:id="pitfalls-generic-mixed">
+      <title>The Arguments of a Generic Function Are of One Type, and Nobody Checks</title>
+      <para><indexterm><primary>generics</primary></indexterm><emphasis>Not caught.</emphasis> A function
+        <code>larger[T](a: T, b: T)</code> is made for the type of its
+        first argument. <code>larger(1, 2.5)</code> is therefore the one
+        for <code>int</code>; it is handed a floating-point number all the
+        same and answers a number without meaning. Give both arguments
+        one type, with a point in the literal or with a cast:</para>
+      <programlisting>function larger[T](a: T, b: T) returns T
+    if a &gt; b: a else b
+
+print "`larger(1.0, 2.5)`"</programlisting>
+<screen>2.5</screen>
+      <para>Naming the type, <code>larger[f64](1, 2.5)</code>, does not
+        convert the arguments either. And one generic routine of the
+        standard library goes wrong inside another generic routine:
+        <code>allocate_slice[Cell[T]](page, n)</code> there makes a slice
+        of <code>T</code>, not of <code>Cell[T]</code>. Bound to
+        <code>Slice[Cell[T]]</code> it is refused, bound without a type it
+        is not. Use a <code>Vector[Cell[T]](n)</code> in its
+        place.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -465,6 +637,78 @@ choose s
     else
         print "empty"</programlisting>
 <screen>the radius is 5</screen>
+    </section>
+
+    <section xml:id="pitfalls-else">
+      <title>Nobody Asks for the Missing <code>else</code></title>
+      <para><indexterm><primary><code>else</code> (keyword)</primary></indexterm><emphasis>Not caught.</emphasis> A <code>try</code> or a
+        <code>choose</code> whose arms leave out a variant is accepted
+        without an <code>else</code>. In a <code>try</code> over a routine
+        that throws, the error that no arm names then runs the last
+        arm:</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+try let v check(0)
+    when e: TooLong
+        print "too long: `e`"</programlisting>
+<screen>too long: 0</screen>
+      <para>The error was <code>Empty</code>. A <code>choose</code> that
+        is a statement does nothing for such a variant; one that is a
+        value, as the body of a function is, answers a number without
+        meaning. Write the <code>else</code> unless the arms name every
+        variant:</para>
+      <programlisting>define Shape union(Circle: int, Square: int, Empty)
+
+function area(s: Shape) returns int
+    choose s
+        when r: Circle: 3 * r * r
+        when a: Square: a * a
+        else 0
+
+print "`area(Shape.Square(3))` and `area(Shape.Empty)`"</programlisting>
+<screen>9 and 0</screen>
+    </section>
+
+    <section xml:id="pitfalls-closure-record">
+      <title>A Closure Gets a Name Before It Goes into a Record</title>
+      <para><indexterm><primary>closures</primary></indexterm><emphasis>Not caught.</emphasis> A lambda written among the values of
+        a construction spoils it: the other fields are lost, and so is the
+        closure. Bound to a name of its delegate type first, it is
+        right:</para>
+      <programlisting>define Op delegate(int) returns int
+define Step(name: String, act: Op)
+{
+    function run(this, x: int) returns int
+    {
+        let f: Op act
+        f(x)
+    }
+}
+
+let n 10
+let lost Step("times ten", \x: x * n)
+let times: Op \x: x * n
+let kept Step("times ten", times)
+print "[`lost.name`]"
+print "[`kept.name`] `kept.run(4)`"</programlisting>
+<screen>[]
+[times ten] 40</screen>
+      <para>To call a closure that lies in a field, bind it first, as
+        <code>run</code> does. A parameter that takes a closure is
+        declared with the delegate type itself. A <code>ref[Op]</code>
+        handed to it is accepted, and the system ends the program at the
+        call. Nor do <code>a[i]</code> and a <code>for</code> over an
+        <code>Array[Op]</code> hand back the closure that was added: keep
+        closures in fields of their own.</para>
     </section>
 
     <section xml:id="pitfalls-return">
@@ -631,8 +875,8 @@ limit.scaly:2:12: error: unknown identifier: limit
 limit.scaly:2:19: error: unknown identifier: limit
 exit status 4</screen>
       <para>Hand the value in as an argument. A value that never changes
-        is a constant, which is a definition and is seen
-        everywhere:</para>
+        is a constant, which is a definition, and every routine below it
+        sees it:</para>
       <programlisting>define limit: int 10
 
 function capped(n: int) returns int
@@ -640,6 +884,22 @@ function capped(n: int) returns int
 
 print "`capped(12)`"</programlisting>
 <screen>10</screen>
+      <para>Types and routines may stand in any order among the
+        definitions. A constant and a global may not: they are known only
+        to what stands below them.</para>
+      <programlisting>function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+define limit: int 10
+
+print "`capped(12)`"</programlisting>
+<screen>$ scaly run late.scaly || echo "exit status $?"
+late.scaly:2:12: error: unknown identifier: limit
+late.scaly:2:19: error: unknown identifier: limit
+late.scaly:2:5: error: the returned value does not conform to the declared type: limit where int is declared
+exit status 4</screen>
+      <para>Between modules the same holds
+        (<xref linkend="pitfalls-module-order"/>).</para>
     </section>
 
     <section xml:id="pitfalls-if-value">
@@ -672,8 +932,8 @@ exit status 14</screen>
     <title>Where a Value Lives</title>
     <para>Scaly frees memory by regions, and the compiler works out which
       region a value belongs to (<xref linkend="types-lifetimes"/>). Most
-      programs never say a word about it. The traps are at the two places
-      where a program does say something: when it chooses between a
+      programs never say a word about it. Most of the traps are at the two
+      places where a program does say something: when it chooses between a
       value and a reference, and when a routine builds something that is
       to stay behind after it returns.</para>
 
@@ -793,6 +1053,86 @@ exit status 4</screen>
         (<xref linkend="pitfalls-get"/> does it).</para>
     </section>
 
+    <section xml:id="pitfalls-ref-number">
+      <title>Some Places Take the Address of a Reference, Not Its Value</title>
+      <para><indexterm><primary><code>ref[T]</code></primary></indexterm><emphasis>Not caught.</emphasis> A comparison of two references asks
+        whether both refer to the same object, even where they refer to
+        numbers. Bind the values to names with a type, and the values are
+        compared:</para>
+      <programlisting>function same(a: ref[int], b: ref[int]) returns bool
+    a = b
+
+function equal(a: ref[int], b: ref[int]) returns bool
+{
+    let x: int a
+    let y: int b
+    x = y
+}
+
+var m 5
+var n 5
+print "same: `same(&amp;m, &amp;n)`, equal: `equal(&amp;m, &amp;n)`"</programlisting>
+<screen>same: false, equal: true</screen>
+      <para>For a record the question is the same, unless its type
+        declares a method <code>equals</code>. In three more places the
+        address is taken: <code>r as int</code> is the address as a
+        number; <code>while r</code>, for a reference to a counter, never
+        ends, since an address is never zero; and
+        <code>h.at := 9</code>, where the field <code>at</code> is a
+        <code>ref[int]</code>, makes 9 the address, and the next read ends
+        the program. The typed binding, <code>let v: int r</code>, helps
+        with the first two; a value is stored through such a field by
+        binding the reference first, <code>var r h.at</code>, and then
+        <code>r := 9</code>.</para>
+      <para>What a C programmer expects here, a step to the next element,
+        does not exist. <code>r + 1</code> on a <code>ref[int]</code> is
+        the number plus one. On a <code>ref[int]?</code> it is
+        refused:</para>
+      <programlisting>function next(r: ref[int]?) returns int
+{
+    if r = null
+        return 0
+    r + 1
+}
+
+var n 5
+print "`next(&amp;n)`"</programlisting>
+<screen>$ scaly run next.scaly || echo "exit status $?"
+next.scaly:5:5: error: arithmetic on a reference: operator + needs a pointer, not a ref. A ref is a borrowed reference and carries no element stride; cast it first (x as pointer[T])
+exit status 4</screen>
+      <para>Write <code>*r + 1</code>. The message names the way to the
+        address, <code>pointer[T]</code>, which is for C's memory
+        alone.</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-let">
+      <title>Assigning to a <code>let</code> Reference Changes the Object</title>
+      <para><indexterm><primary>references</primary></indexterm><emphasis>Not caught.</emphasis> A reference bound with
+        <code>let</code> stays where it is. An assignment to it goes
+        through to the object, even if another reference is assigned: the
+        object is overwritten with a copy of the other one. Only a
+        reference bound with <code>var</code> is made to refer to
+        something else:</para>
+      <programlisting>define Point(var x: int)
+
+var p Point(1)
+var q Point(2)
+let fixed: ref[Point] &amp;p
+fixed := &amp;q
+print "p.x is `p.x`"
+
+var moving: ref[Point] &amp;p
+moving := &amp;q
+moving.x := 9
+print "p.x is `p.x`, q.x is `q.x`"</programlisting>
+<screen>p.x is 2
+p.x is 2, q.x is 9</screen>
+      <para>A <code>mutable</code> parameter of type
+        <code>ref[Point]</code> behaves as <code>fixed</code> does. A
+        value on the right, <code>moving := Point(5)</code>, is stored
+        into the object in both cases.</para>
+    </section>
+
     <section xml:id="pitfalls-ref-null">
       <title>Only <code>ref[T]?</code> Can Be Nothing — and It Is Tested Before It Is Read</title>
       <para><indexterm><primary><code>null</code></primary></indexterm>A <code>ref[T]</code> always refers to something, so
@@ -824,6 +1164,136 @@ print "`x_of(null)`"</programlisting>
         is there with <code>p as ref[Point]</code>: that conversion is
         checked, and a null ends the program with a message that names
         the routine (<xref linkend="failures"/>).</para>
+    </section>
+
+    <section xml:id="pitfalls-null-value">
+      <title>A Bare <code>null</code> Is Taken Where a Value Is Meant</title>
+      <para><indexterm><primary><code>null</code></primary></indexterm><emphasis>Not caught.</emphasis> A record is a value and cannot be
+        nothing. A binding of its type takes <code>null</code> all the
+        same, and the first read ends the program with status 139:</para>
+      <programlisting role="fragment">define Box(var width: int, var height: int)
+
+let b: Box null
+print "`b.height`"</programlisting>
+      <para>The same holds for a <code>String</code> and a
+        <code>Slice</code>. An argument of a function is checked, and
+        <code>null</code> is refused there; the field of a construction
+        takes it and is filled with zeros. Declare what may be missing as
+        <code>ref[Box]?</code>, and write an empty view as
+        <code>Slice[int]()</code>.</para>
+      <para>In a construction a bare <code>null</code> can also pass by the
+        <code>init</code>. It has no type, so it fits no parameter of type
+        <code>pointer[int]</code> or <code>Slice[int]</code>. If there are
+        as many values as fields, the fields are filled in order, and the
+        <code>init</code> never runs:</para>
+      <programlisting>define Reading(at: pointer[int], n: int)
+{
+    init(at: pointer[int], n: int)
+    {
+        this.at := at
+        this.n := n * 100
+    }
+}
+
+let wrong Reading(null, 3)
+let right Reading(null as pointer[int], 3)
+print "`wrong.n` and `right.n`"</programlisting>
+<screen>3 and 300</screen>
+      <para>Give the <code>null</code> its type. A parameter of type
+        <code>ref[T]?</code> or <code>pointer[void]</code> takes the bare
+        one.</para>
+    </section>
+
+    <section xml:id="pitfalls-ref-slot">
+      <title>A Slot for a Reference Is Read in Two Steps</title>
+      <para><indexterm><primary>references</primary></indexterm>A routine may fill a slot of its caller that holds a
+        <code>ref[Point]?</code>. Its parameter is then a reference to the
+        slot, <code>ref[ref[Point]?]</code>. It is written directly. To
+        read it, bind what lies in the slot first and test that:</para>
+      <programlisting>define Point(var x: int)
+
+procedure find(mutable found: ref[ref[Point]?], at: ref[Point])
+    found := at
+
+function x_in(slot: ref[ref[Point]?]) returns int
+{
+    let p: ref[Point]? slot
+    if p = null
+        return 0
+    p.x
+}
+
+var pt Point(4)
+var got: ref[Point]? null
+print "`x_in(&amp;got)`"
+find(&amp;got, &amp;pt)
+print "`x_in(&amp;got)`"</programlisting>
+<screen>0
+4</screen>
+      <para>The test <code>if slot = null</code> is refused, since the slot
+        itself is always there. <emphasis>Not caught</emphasis> is
+        <code>slot as ref[Point]</code>: that is the address of the slot,
+        not of the point in it. Where one answer is enough, return the
+        <code>ref[Point]?</code> and do without the slot.</para>
+    </section>
+
+    <section xml:id="pitfalls-address-number">
+      <title>A Number Has an Address Only in a <code>var</code></title>
+      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (reference to a value)</primary></indexterm><emphasis>Not caught.</emphasis> A number bound with
+        <code>let</code>, or handed in as a parameter, lies nowhere in
+        memory. <code>&amp;</code> in front of its name hands on the
+        number itself as if it were an address, and the program ends with
+        status 139 or reads something else:</para>
+      <programlisting role="fragment">procedure show(n: ref[int])
+    print "`n`"
+
+let five 5
+show(&amp;five)</programlisting>
+      <para>Copy the number into a <code>var</code> and take the address of
+        that. To read a record through a reference no such step is
+        needed: <code>&amp;p</code> is a reference to a copy where
+        <code>p</code> is a <code>let</code>. What a procedure writes
+        through it, though, never reaches <code>p</code>, and two such
+        references to one <code>p</code> are not the same. A record that
+        is to be changed is bound with <code>var</code>.</para>
+      <programlisting>procedure show(n: ref[int])
+    print "`n`"
+
+let five 5
+var copy five
+show(&amp;copy)</programlisting>
+<screen>5</screen>
+    </section>
+
+    <section xml:id="pitfalls-other-type">
+      <title>An Object Is Not Written Through a Pointer of Another Type</title>
+      <para><indexterm><primary><code>pointer[T]</code></primary></indexterm><emphasis>Not caught.</emphasis> The compiler relies on it that an
+        object changes only as an object of its own type. A record whose
+        fields are all without <code>var</code> cannot change at all, and
+        so a field may be read once and used twice. Whoever writes the
+        same memory through a cast to another type gets one answer or the
+        other:</para>
+      <programlisting role="fragment">define Point(x: int, y: int)
+define Raw(var a: int, var b: int)
+
+procedure twice_x(p: ref[Point], mutable raw: ref[Raw]) returns int
+{
+    let before p.x
+    raw.a := 5
+    before + p.x
+}
+
+var p Point(1, 2)
+let raw (&amp;p as pointer[void]) as ref[Raw]
+let n twice_x(&amp;p, raw)
+print "`n`, and p.x is `p.x`"</programlisting>
+      <para><command>scaly run</command> printed
+        <computeroutput>6, and p.x is 5</computeroutput>, and the program
+        built with <userinput>scaly build --release</userinput> printed
+        <computeroutput>2, and p.x is 5</computeroutput>. Neither is right
+        or wrong; the program has no meaning. To change an object, write
+        its own fields, and copy bytes into memory that is not yet in use
+        as something else.</para>
     </section>
 
     <section xml:id="pitfalls-escape">
@@ -1106,6 +1576,26 @@ if ages["Nobody"] = null
     print "Nobody is not in the map"</programlisting>
 <screen>Ada is 36
 Nobody is not in the map</screen>
+      <para>An assignment to an entry is <emphasis>not caught</emphasis>,
+        and it changes nothing. Write through the reference:</para>
+      <programlisting>var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+let ages HashMap[String, int](b)
+
+ages["Ada"] := 37
+let a ages["Ada"]
+if a &lt;&gt; null
+{
+    print "Ada is `*a`"
+    *a := 37
+}
+let again ages["Ada"]
+if again &lt;&gt; null
+    print "Ada is `*again`"</programlisting>
+<screen>Ada is 36
+Ada is 37</screen>
+      <para>A key that the map does not have comes in only with a new
+        map.</para>
     </section>
   </section>
 
@@ -1115,8 +1605,8 @@ Nobody is not in the map</screen>
     <section xml:id="pitfalls-use">
       <title>A Type of Another Module Needs Its <code>use</code>, and the Path Begins with the Program</title>
       <para><indexterm><primary><code>use</code> (keyword)</primary></indexterm><code>module shapes</code> loads the file
-        <filename>shapes.scaly</filename>, but the types it defines stay
-        hidden until a <code>use</code> names them
+        <filename>shapes.scaly</filename>, but the types it defines cannot
+        be constructed until a <code>use</code> names them
         (<xref linkend="tut-modules"/>). With <code>Box</code> defined in
         <filename>shapes.scaly</filename> as there, this is
         <filename>myprog.scaly</filename>:</para>
@@ -1131,6 +1621,35 @@ print "area is `b.area()`"</programlisting>
         half of the trap: the path does not begin with the module but
         with the program, named after its file —
         <code>use myprog.shapes.Box</code>.</para>
+    </section>
+
+    <section xml:id="pitfalls-module-order">
+      <title>A Module with Constants Is Declared Before the Modules That Read Them</title>
+      <para><indexterm><primary>modules</primary></indexterm>The order of the <code>module</code> statements is the order in
+        which constants and globals become known. Here
+        <code>checks</code> comes before <code>limits</code>, whose
+        constant it reads:</para>
+      <programlisting role="fragment">; limits.scaly
+define limit: int 10
+
+; checks.scaly
+function capped(n: int) returns int
+    if n &gt; limit: limit else n
+
+; myprog.scaly
+module checks
+module limits
+
+print "`capped(12)`"</programlisting>
+      <para>The compiler refuses it with status 4, and this message comes
+        for each of the two places:</para>
+      <programlisting role="fragment">checks.scaly:2:12: error: unknown identifier: limit - a constant of myprog.limits, which is planned after this module: constants are visible in module declaration order, so declare its module earlier in the root or move the constant to an earlier module (a use does not help)</programlisting>
+      <para>Put <code>module limits</code> first. A constant that several
+        modules read does not belong in the program's own file for the
+        same reason: that file is read after all its modules. Types and
+        routines know no such order. A field may name a type of a module
+        that is declared later, and two modules may name each other's
+        types.</para>
     </section>
   </section>
 

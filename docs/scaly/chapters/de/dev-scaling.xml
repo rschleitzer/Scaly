@@ -1200,6 +1200,38 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         die Regel jedes Testprogramm mit einer parallelen Schleife.</para>
     </section>
 
+    <section xml:id="dev-scaling-must-atomic">
+      <title>In eine Speicherzelle mit <code>shared atomic</code> schreiben nur die atomaren Operationen</title>
+      <para><indexterm><primary><code>shared</code> (Schlüsselwort)</primary></indexterm>Eine globale Variable mit <code>mutable</code> ist eine Speicherzelle je
+        Thread. Eine mit <code>shared</code> ist eine einzige für den
+        Prozess, und wer sie deklariert, steht für die Wettläufe ein:
+        Geschrieben wird sie, solange es nur einen Thread gibt, oder mit den
+        Operationen <function>scaly_atomic_store_u64</function>,
+        <function>scaly_atomic_add_u64</function>,
+        <function>scaly_atomic_cas_u64</function> und ihren Verwandten, die
+        der Emitter in Befehle umsetzt
+        (<methodname>Emitter.emit_atomic_call</methodname>). Bei
+        <code>shared atomic</code> wacht der Compiler darüber: Die Zählung
+        der Schreibzugriffe lehnt ein gewöhnliches Ablegen ab, mit
+        <literal>writes atomic global counter other than through scaly_atomic_*</literal>
+        (schreibt eine atomare globale Variable anders als über die atomaren
+        Operationen), denn es stünde im Wettlauf mit jeder atomaren
+        Operation auf dieser Zelle. Dafür muss keine Signatur die Zelle als
+        geschrieben nennen. Eine <literal>function</literal> darf sie nicht
+        einmal lesen, wie jede globale Variable, die sich ändern
+        kann.</para>
+      <para>Die Operationen nehmen eine Adresse, und
+        <literal>&amp;counter</literal> ist nur dann die Adresse der
+        globalen Variablen, wenn sie einen ganzzahligen Typ hat. Bei jeder
+        anderen reicht der Emitter den geladenen Wert weiter, und der
+        Compiler meldet nichts: Eine Speicherzelle für diese Operationen ist
+        ein <literal>u64</literal>.
+        <filename>tests/regress/atomic_global_address.scaly</filename>
+        sichert die Adresse und dass keine Angabe in der Signatur nötig ist,
+        <filename>tests/regress/xfail_purity_atomic_plain_write.scaly</filename>
+        die Ablehnung.</para>
+    </section>
+
     <section xml:id="dev-scaling-must-wake">
       <title>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</title>
       <para>Der Pool und die Gruppe wecken über Pipes, und richtig bleibt das
@@ -1217,6 +1249,43 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         das Byte des Letzten geht an einen Deskriptor, der geschlossen ist oder,
         schlimmer noch, schon wieder vergeben wurde. Die zweite Hälfte sichert
         <filename>tests/fiber/taskgroup_dispose.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-scaling-must-guard">
+      <title>Die Schutzseite eines Fiber-Stacks bleibt, wo sie ist</title>
+      <para><indexterm><primary>Fibers</primary></indexterm>Die Schutzseite ist die unterste Seite des Stacks, und zwei Stellen
+        verlassen sich darauf. <function>fiber_guard_hit</function>
+        entscheidet anhand der Basis des Stacks, ob ein Zugriffsfehler ein
+        Überlauf ist. Und der Pool der Stacks führt seine Liste in den
+        Stacks selbst: Der Eintrag eines Stacks, der auf seinen nächsten
+        Fiber wartet, besteht aus zwei Wörtern unmittelbar über der
+        Schutzseite (<methodname>Fiber.dispose</methodname> schreibt sie,
+        <methodname>Fiber.take_pooled_stack</methodname> liest sie). Eine
+        Schutzseite, die um eine Seite nach oben rückt, liegt auf diesem
+        Eintrag, und jeder Fiber, der endet, läuft hinein – während ein
+        Test, der nur den Überlauf prüft, weiterhin gelingt.</para>
+      <para><indexterm><primary>Schutzseite eines Fiber-Stacks</primary></indexterm>Unter Windows wird die Seite mit <code>PAGE_GUARD</code> geschützt und
+        nicht, wie es das Gegenstück für POSIX nahelegt, mit
+        <code>PAGE_NOACCESS</code>. Das System baut den Datensatz der
+        Ausnahme auf eben dem Stack auf, der gerade zu Ende ging; die erste
+        Berührung einer Seite mit <code>PAGE_GUARD</code> hebt den Schutz
+        auf, und so ist Platz dafür da, während eine unzugängliche Seite den
+        Prozess beenden würde, bevor ein Handler läuft. Dem Handler bleibt
+        der Rest dieser Seite, einige hundert Bytes, und er ruft nichts auf,
+        was mehr braucht. Passt der Datensatz nicht hinein, so reicht er in
+        einen Streifen unter der Schutzseite, den das
+        <function>mmap</function> aus
+        <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>
+        unter jeder Zuordnung reserviert; dort liegt der Streifen und nicht
+        in <function>scaly_stack_guard</function>, damit sich keine Adresse
+        ändert, die Scaly berechnet. Die Kommentare an beiden Stellen werden
+        gelesen, bevor eine davon angerührt wird.
+        <filename>tests/fiber/guard_overflow.scaly</filename> sichert die
+        Meldung und den Status,
+        <filename>tests/fiber/guard_overflow_sweep.scaly</filename>
+        verschiebt mit einem Argument die Stelle, an der der Stack in die
+        Schutzseite eintritt, und
+        <filename>tests/fiber/pool.scaly</filename> sichert den Pool.</para>
     </section>
 
     <section xml:id="dev-scaling-must-twice">
@@ -1444,6 +1513,29 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         dasselbe durch, indem er einen Namen als Argument des Sendens ablehnt
         (<xref linkend="scaling-machines-messages"/>); im Laufzeitsystem sorgt
         nichts außer dieser Reihenfolge dafür.</para>
+    </section>
+
+    <section xml:id="dev-scaling-must-late-frame">
+      <title>Das Laufzeitsystem sendet in keinen Kanal, den ein anderer Thread geschlossen haben kann</title>
+      <para><indexterm><primary>Kanäle</primary></indexterm>Das Senden in einen geschlossenen Kanal beendet ein Programm, denn es ist
+        ein Fehler dessen, der den Kanal hält. Hält ihn das Laufzeitsystem,
+        so ist es keiner: Ein Frame kann ankommen, nachdem diese Seite die
+        Verbindung geschlossen hat, denn die andere kann davon nichts
+        wissen, bevor die Verabschiedung sie erreicht.
+        <methodname>Cluster.dispatch</methodname> liefert einen Frame
+        deshalb unter der Sperre seiner Gegenstelle aus, und nur, solange
+        sie lebt; sonst wird die Nachricht verworfen, wie eine, die an eine
+        ausgefallene Gegenstelle gesendet wird.
+        <methodname>Cluster.teardown</methodname> nimmt dieselbe Sperre, um
+        die Gegenstelle als tot zu vermerken, bevor es die Kanäle schließt.
+        Entweder steht die Nachricht vor dem Schließen in der Warteschlange,
+        und der Empfänger findet sie, oder sie wird verworfen; das Senden
+        kann unter der Sperre nicht warten, denn der Kanal eines Knotens hat
+        keine Obergrenze. Neuer Code des Laufzeitsystems, der aus einem
+        eigenen Thread ausliefert, hält sich an dieselbe Reihenfolge.
+        <filename>tests/cluster/lateframe.scaly</filename> sichert das, mit
+        einer Seite, die mitten in einem Strom schließt,
+        zweihundertmal.</para>
     </section>
 
     <section xml:id="dev-scaling-must-alone">

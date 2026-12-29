@@ -1155,6 +1155,35 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         any fixture with a parallel loop holds it.</para>
     </section>
 
+    <section xml:id="dev-scaling-must-atomic">
+      <title>A <code>shared atomic</code> Cell Is Written by the Atomic Operations Alone</title>
+      <para><indexterm><primary><code>shared</code> (keyword)</primary></indexterm>A <code>mutable</code> global is one cell for each thread. A
+        <code>shared</code> one is one for the process, and whoever declares
+        it answers for the races: it is written while there is only one
+        thread, or with the operations
+        <function>scaly_atomic_store_u64</function>,
+        <function>scaly_atomic_add_u64</function>,
+        <function>scaly_atomic_cas_u64</function> and their kin, which the
+        emitter turns into instructions
+        (<methodname>Emitter.emit_atomic_call</methodname>). With
+        <code>shared atomic</code> the compiler watches over that: the write
+        census refuses a plain store with
+        <literal>writes atomic global counter other than through scaly_atomic_*</literal>,
+        because it would race every atomic operation on the cell. In return
+        no signature has to name the cell as written. A
+        <literal>function</literal> may not even read it, as with every
+        global that can change.</para>
+      <para>The operations take an address, and
+        <literal>&amp;counter</literal> is the address of the global only
+        where its type is an integer. For any other global the emitter hands
+        on the value it loaded, and the compiler says nothing: a cell for
+        these operations is a <literal>u64</literal>.
+        <filename>tests/regress/atomic_global_address.scaly</filename> holds
+        the address and that no clause is needed,
+        <filename>tests/regress/xfail_purity_atomic_plain_write.scaly</filename>
+        the refusal.</para>
+    </section>
+
     <section xml:id="dev-scaling-must-wake">
       <title>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</title>
       <para>The pool and the group wake through pipes, and the order of
@@ -1173,6 +1202,39 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         is closed or, worse, was given out again.
         <filename>tests/fiber/taskgroup_dispose.scaly</filename> holds
         the second half.</para>
+    </section>
+
+    <section xml:id="dev-scaling-must-guard">
+      <title>The Guard Page of a Fiber's Stack Stays Where It Is</title>
+      <para><indexterm><primary>fibers</primary></indexterm>The guard page is the lowest page of the stack, and two sides count on that.
+        <function>fiber_guard_hit</function> decides by the stack's base
+        whether a fault is an overflow. And the pool of stacks keeps its
+        list in the stacks themselves: the entry of a stack that waits for
+        its next fiber is two words right above the guard page
+        (<methodname>Fiber.dispose</methodname> writes them,
+        <methodname>Fiber.take_pooled_stack</methodname> reads them). A
+        guard moved up by a page lies on that entry, and every fiber that
+        ends runs into it — while a test of the overflow alone still
+        passes.</para>
+      <para><indexterm><primary>guard page of a fiber's stack</primary></indexterm>On Windows the page is guarded with <code>PAGE_GUARD</code> and not, as the
+        POSIX side would suggest, with <code>PAGE_NOACCESS</code>. The
+        system builds the record of the exception on the stack that just ran
+        out; the first touch of a <code>PAGE_GUARD</code> page takes the
+        guard off, so there is room for it, where an inaccessible page would
+        end the process before any handler ran. The handler has what is left
+        of that page, a few hundred bytes, and calls nothing that needs
+        more. Where the record does not fit, it runs into a band below the
+        guard page, which the <function>mmap</function> of
+        <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>
+        reserves under every mapping; the band is there, and not in
+        <function>scaly_stack_guard</function>, so that no address changes
+        that Scaly computes. The comments at both places are read before
+        either is touched.
+        <filename>tests/fiber/guard_overflow.scaly</filename> holds the
+        message and the status,
+        <filename>tests/fiber/guard_overflow_sweep.scaly</filename> with an
+        argument moves the place where the stack enters the guard page, and
+        <filename>tests/fiber/pool.scaly</filename> holds the pool.</para>
     </section>
 
     <section xml:id="dev-scaling-must-twice">
@@ -1391,6 +1453,26 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         same by refusing a name as the argument of a send
         (<xref linkend="scaling-machines-messages"/>); inside the run
         time nothing enforces it but this order.</para>
+    </section>
+
+    <section xml:id="dev-scaling-must-late-frame">
+      <title>The Run Time Sends Into No Channel That Another Thread May Have Closed</title>
+      <para><indexterm><primary>channels</primary></indexterm>A send into a closed channel ends a program, because it is a mistake of
+        whoever holds the channel. Where the holder is the run time, it is
+        none: a frame may arrive after this side has closed the connection,
+        since the other side cannot know of it before the goodbye reaches
+        it. So <methodname>Cluster.dispatch</methodname> delivers a frame
+        under the lock of its peer and only while the peer is alive; else
+        the message is dropped, as one sent to a peer that is gone.
+        <methodname>Cluster.teardown</methodname> takes the same lock to
+        mark the peer dead before it closes the channels. Either the message
+        is queued before the close, and the receiver finds it, or it is
+        dropped; the send cannot wait under the lock, because the channel of
+        a node has no limit. New code of the run time that delivers from a
+        thread of its own keeps to the same order.
+        <filename>tests/cluster/lateframe.scaly</filename> holds it, with
+        one side that closes in the middle of a stream, two hundred
+        times.</para>
     </section>
 
     <section xml:id="dev-scaling-must-alone">

@@ -4,7 +4,7 @@
 ; C++ program instead of LLVM IR, for one purpose: the compiler as a program
 ; any C++ compiler builds, so that whoever distrusts the seed can build a
 ; compiler from text and let it emit the seed again (diverse double-compiling;
-; the plan lives in the private notes as "trust the trustee").
+; trust/README.md says what that proves and what stays trusted).
 ;
 ; What the C++ must be:
 ;   * EXACT where the output of the compiler depends on it -- integer widths,

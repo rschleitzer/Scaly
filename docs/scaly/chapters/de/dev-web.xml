@@ -1546,6 +1546,27 @@ node web/repl/serve.mjs play 8791</programlisting>
         es ausprobiert wird, und fehlt auf der Website. Das sichert kein Test:
         Die Seite wird angesehen, nachdem sie veröffentlicht ist.</para>
     </section>
+
+    <section xml:id="dev-web-must-fast-calls">
+      <title>Unter dem eigenen WASI von node sind V8s schnelle Aufrufe ausgeschaltet</title>
+      <para><indexterm><primary><literal>--no-turbo-fast-api-calls</literal></primary></indexterm><filename>tests/wasm/run.mjs</filename> übergibt V8 das Flag
+        <literal>--no-turbo-fast-api-calls</literal>, bevor es das Modul
+        kompiliert, und diese Zeile bleibt. V8 kann eine Funktion aus dem WASI
+        von node aus WebAssembly auf einem kürzeren Weg aufrufen; beginnt in
+        einem solchen Aufruf eine Garbage Collection, so stürzt node selbst
+        ab. Dazu genügt ein Programm, dessen Speicher gewachsen ist und das
+        etwas ausgibt. Die Suite sähe Status 139 bei einem Programm, das
+        richtig ist, in manchen Läufen oder in allen.</para>
+      <para>Das Flag wirkt nur auf das, was danach kompiliert wird. Ein
+        neues Skript, das ein Modul unter <literal>node:wasi</literal>
+        ausführt, übernimmt deshalb beide Zeilen, den Import und den Aufruf,
+        an seinen Anfang. Die Hosts in
+        <filename>packages/scaly/0.2.1/web/</filename> brauchen sie nicht,
+        denn ihr WASI ist JavaScript. Das sichert
+        <filename>tests/wasm/grow_writes.scaly</filename>, das
+        <filename>tests/wasm/run.sh</filename> unter dem WASI von node und
+        unter dem der Standardbibliothek ausführt.</para>
+    </section>
   </section>
 
   <section xml:id="dev-web-tests">

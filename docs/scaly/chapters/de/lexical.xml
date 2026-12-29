@@ -177,12 +177,12 @@ if x = 43                 ; tests if x equals 43
         (<literal>if (x = 42)</literal> gegenüber
         <literal>if (x == 42)</literal>).</para>
       <note>
-        <para>Weil <literal>=</literal> ein Operator wie jeder andere ist,
-          könnte die Standardbibliothek einen unären Operator
-          <literal>=</literal> definieren, der sein Argument unverändert
-          zurückgibt. Dann ließe sich <literal>let x = 42</literal> als
-          <literal>let x (= 42)</literal> parsen – für alle, denen die
-          herkömmliche Schreibweise von Deklarationen lieber ist.</para>
+        <para>Weil <literal>=</literal> ein Operator wie jeder andere ist, kann
+          es als Präfix vor einem Wert stehen. Am Anfang einer Operation
+          bewirkt es nichts: <literal>let x = 42</literal> wird als
+          <literal>let x (= 42)</literal> gelesen und bindet 42 – für alle,
+          denen die herkömmliche Schreibweise von Deklarationen lieber
+          ist.</para>
       </note>
     </section>
 

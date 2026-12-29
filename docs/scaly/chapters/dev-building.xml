@@ -1041,6 +1041,29 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         (<xref linkend="dev-overview-generated-edit"/>).</para>
     </section>
 
+    <section xml:id="dev-building-build-twice">
+      <title>After a Change of the Language, a Failed Engine Build Means: Build Again</title>
+      <para><indexterm><primary>DSSSL engine</primary><secondary>built by the compiler of the build before</secondary></indexterm><indexterm><primary>building</primary><secondary>twice, after a change of the language</secondary></indexterm><filename>build.sh</filename> runs
+        <filename>mkp</filename> before it builds the compiler, and
+        <filename>mkp</filename> builds the engine with the compiler
+        that lies at
+        <filename role="made">scalyc/build/scalyc</filename>: the one
+        the build before left. When the tree has come to use
+        something new in the language since then, after a merge for
+        example, that old compiler meets the new standard package and
+        reports errors in it. The script says
+        <literal>mkp: engine build FAILED</literal>, shows the end of
+        <filename role="made">/tmp/mkp-dazzle-build.log</filename> and
+        goes on with what it has
+        (<xref linkend="dev-building-mkp"/>); then the new compiler is
+        built from the seed.</para>
+      <para>That is no fault of the engine or of the tree, and nothing
+        is lost, since the generated files that are committed are
+        valid. A second <command>./build.sh</command> finds the new
+        compiler in its place and builds the engine. Only a build that
+        fails again is a fault. No test holds this.</para>
+    </section>
+
     <section xml:id="dev-building-no-objects-in-tree">
       <title>No Ready-Made Native Object Lies in the Source Tree</title>
       <para><indexterm><primary>native objects</primary><secondary>never in a checkout</secondary></indexterm>The directories
@@ -1155,6 +1178,23 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         (<option>-stack:</option>, not the form with the slash),
         as <filename>tools/win-link.sh</filename> does
         throughout.</para>
+    </section>
+
+    <section xml:id="dev-building-windows-exe">
+      <title>In Git Bash a Script Beside a Program Does Not Have the Program's Name Without <literal>.exe</literal></title>
+      <para><indexterm><primary>Git Bash</primary></indexterm>Git Bash takes a path without an extension for the
+        <literal>.exe</literal> of that name where there is one, and
+        does so for writing too. A script that links
+        <filename role="made">tool.exe</filename> and then writes a
+        small shell script to <filename role="made">tool</filename>
+        to start it writes that text into the program it has just
+        linked, and what is left calls itself.</para>
+      <para>The two therefore get different names. The script with
+        which dazzle builds its command for its suites
+        (<literal>tests/dazzle/build-cli.sh</literal> there) links
+        <filename role="made">dazzle-native.exe</filename> beside a
+        script <filename role="made">dazzle</filename>. No test here
+        holds the rule.</para>
     </section>
   </section>
 

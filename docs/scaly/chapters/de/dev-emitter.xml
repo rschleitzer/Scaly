@@ -459,7 +459,18 @@ declare i32 @abs(i32)</screen>
           Rekursion in diesem Stil darf keine Option brauchen, um mit
           ihrem Stack auszukommen. Die Schleife behält den einen Frame der
           Routine; was ihre Runden anlegen, bleibt also, bis die Routine
-          wirklich zurückkehrt.</para></listitem>
+          wirklich zurückkehrt. Der Aufruf muss nicht mit
+          <code>return</code> geschrieben sein: Ist er der Wert, mit dem
+          der Rumpf endet, oder der letzte Wert eines Blocks oder eines
+          Zweigs, so hat
+          <function>Planner.self_tail_to_return</function> daraus schon im
+          Plan das <code>return</code> gemacht. Ein Argument, das sich der
+          nächsten Runde nicht übergeben lässt, beendet das Kompilieren
+          mit Status 20, denn mit einem Parameter, der seinen alten Wert
+          behält, könnte die Schleife endlos laufen. Den Sprung sichern
+          <filename>tests/regress/tail_self_call.scaly</filename> und
+          <filename>tests/regress/tail_self_call_implicit.scaly</filename>,
+          den Status sichert kein Test.</para></listitem>
       </itemizedlist>
       <para><indexterm><primary>Auffangpunkt</primary><secondary>wie der Emitter einen schreibt</secondary></indexterm><indexterm><primary><function>emit_try_panic_catch</function></primary></indexterm>Ein <code>try</code> um etwas, das wirft, liest das Statusbyte im
         Ergebnis der aufgerufenen Routine. Ein <code>try</code> um etwas,
@@ -714,6 +725,33 @@ entry:
         lässt der Linker die Debug-Information in der Objektdatei und
         verweist nur auf sie, und die Objektdatei ist die temporäre Datei,
         die gleich entfernt wird.</para>
+    </section>
+
+    <section xml:id="dev-emitter-phases">
+      <title>Wo die Zeit beim Kompilieren bleibt</title>
+      <para><indexterm><primary><envar>SCALYC_PHASE_TIMES</envar></primary></indexterm><indexterm><primary>Compiler</primary><secondary>die Zeit, die seine Phasen brauchen</secondary></indexterm>Ist <envar>SCALYC_PHASE_TIMES</envar> gesetzt, gleich auf welchen
+        Wert, so schreibt der Compiler an jeder seiner Messstellen eine
+        Zeile auf die Standardfehlerausgabe: das Wort
+        <literal>phase</literal>, den Namen der Messstelle und die Zeit
+        einer Uhr in Nanosekunden. Die Zeit allein sagt nichts; der
+        Unterschied zwischen zwei Zeilen ist das, was die Arbeit dazwischen
+        gebraucht hat. Eine Messstelle in einer Schleife schreibt ihre
+        Zeile in jeder Runde.</para>
+      <para>Der Buchstabe, mit dem ein Name beginnt, ordnet die
+        Messstellen: <literal>A</literal> bis <literal>D</literal> gehören
+        dem Planner (<function>Planner.phase_mark</function>), von
+        <literal>A0-plan-start</literal> bis
+        <literal>D3-moves-and-use-paths</literal>; <literal>E</literal>
+        ist die Reinheitsprüfung und das Erzeugen, das mit
+        <literal>E2-emitted</literal> endet; und <literal>F</literal> ist
+        das, was LLVM mit dem Modul tut, in
+        <function>write_object_to_file</function>:
+        <literal>F0-opt-start</literal>, <literal>F1-optimised</literal>
+        und <literal>F2-object-written</literal>. Mit <option>-S</option>
+        wird keine Objektdatei geschrieben, und die letzte Messstelle ist
+        <literal>E2-emitted</literal>; mit <option>--jit</option> ist es
+        <literal>E1-purity-gate</literal>. Das Linken hat keine
+        Messstelle. Kein Test sichert die Namen.</para>
     </section>
   </section>
 
@@ -1190,8 +1228,8 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
       <listitem><para>Typen: die Zahlen
         (<function>di_basic_type</function>), Records mit ihren Feldern an
         den Offsets des Planners (<function>di_struct_type</function>) und
-        Unions als Kennung und Nutzlast. Die Kennung ist ein
-        Aufzählungstyp über alle Varianten, auch die ohne Nutzlast, sodass
+        Unions als Kennung und Nutzdaten. Die Kennung ist ein
+        Aufzählungstyp über alle Varianten, auch die ohne Nutzdaten, sodass
         ein Debugger den Namen der Variante von selbst ausgibt
         (<function>di_union_type</function>). Ein Record, der auf sich
         selbst verweist, wird zuerst als Vorwärtsdeklaration angelegt und
@@ -1638,6 +1676,42 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         der Bibliothek prüfen.</para>
       <para>Das sichert, für <classname>StringBuilder</classname>,
         <filename>tests/regress/stringbuilder_field.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-emitter-must-field-order">
+      <title>Die Felder eines Records bleiben in der Reihenfolge ihrer Deklaration</title>
+      <para><indexterm><primary>Felder</primary></indexterm>Der Emitter legt einen Record so an, wie es seine Definition
+        sagt, und verschiebt kein Feld, auch dann nicht, wenn die
+        Reihenfolge eine Lücke lässt: Ein <code>bool</code> zwischen zwei
+        <code>int</code> braucht acht Byte, weil das <code>int</code>
+        dahinter an acht Byte ausgerichtet ist. Auf die Reihenfolge
+        verlässt sich, wer den Record sonst noch liest.
+        <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename>
+        füllt den Record einer verweigerten Ressource,
+        <classname>ResourceExhaustedFault</classname>, über ein Struct in
+        C mit denselben zwei Feldern. Ein Emitter, der die Felder nach
+        ihrer Größe sortierte, gäbe einem Record zwei Datenlayouts, und
+        nichts würde das melden.</para>
+      <para><indexterm><primary><filename>tools/layout-report.py</filename></primary></indexterm>Ein Record, den es in großer Zahl gibt, wird deshalb im Quelltext
+        dicht gepackt: zuerst die Felder mit acht Byte, zuletzt die
+        einzelnen Bytes. <filename>tools/layout-report.py</filename> liest
+        den Text, den <option>-S</option> schreibt, und zählt die Records
+        auf, deren Felder weniger Platz brauchten, wenn sie nach ihrer
+        Ausrichtung sortiert wären. Bei einem Programm mit einem Record
+        <classname role="made">Row</classname> aus einem
+        <code>bool</code>, einem <code>int</code>, einem <code>bool</code>
+        und einem <code>int</code>:</para>
+      <programlisting language="sh">scalyc -S -o holes.ll holes.scaly
+python3 tools/layout-report.py holes.ll</programlisting>
+      <screen>save   now    packed flds  record
+8      32     24     4     %_Z3Row
+
+records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
+      <para>Gespart wird je Instanz: Bei einem Record, den es nur einmal
+        gibt, lohnt eine Lücke keine Änderung. Die Reihenfolge als solche
+        sichert kein Test;
+        <filename>tests/fiber/resource_caught.scaly</filename> liest, was
+        die C-Datei eingetragen hat.</para>
     </section>
 
     <section xml:id="dev-emitter-must-main">
