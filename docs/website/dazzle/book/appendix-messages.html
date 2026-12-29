@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../book-look.css">
 <link rel="home" href="index.html" title="The dazzle Book">
-<link rel="up" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-user.html" title="User's Guide">
 <link rel="prev" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics">
 <link rel="next" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle">
 <link rel="index" href="index-index.html" title="Index">
@@ -19,9 +19,9 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Appendix C. Messages</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Appendix C. Messages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="appendix-messages" class="appendix">
@@ -126,22 +126,22 @@
       what it changed, and on a stylesheet of one rule:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
+ 16 
+ 17 
 </pre><pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
 <span class="d">&#60;!DOCTYPE</span> memo [
@@ -908,7 +908,13 @@ dazzle:memo.xml:16:2:E: node matches more than one pattern with the same specifi
 <dd class="listitem"><p class="para"><span id="appendix-messages-run-indexterm-3" class="indexterm"></span>The rule for a node processed that same node again in the
             same mode, directly as here or through other rules: a reference
             whose text is made by processing an element that contains the
-            reference. The place is that of the node in the document.</p>
+            reference. Whichever procedure leads back to the node, the
+            answer is this message:
+            <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code> with the ID of
+            the rule's own element is reported like the
+            <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> below. The run goes
+            on behind the message, and its status is 1. The place is
+            that of the node in the document.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">element</span> memo
   (process-node-list (current-node)))</code></pre>
@@ -1063,7 +1069,11 @@ dazzle:E: unknown option "htm" of output type "sgml"</pre>
             because its directory does not exist (<a class="xref" href="files.html#files-directory">Section 29.4</a>), and its content is then written to
             the standard output. The same message for the file of
             <code class="option"><span class="nb">-o</span></code> ends the run before anything is
-            processed.</p>
+            processed. The HTML backend says it of a file it writes
+            beside that one, and the MIF backend, with
+            <samp class="computeroutput">MIF:</samp> before the words, of
+            a file of a book (<a class="xref" href="backends.html#backends-mif">Section 35.8</a>). Whoever
+            says it, the status of the run is 1.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
   <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)

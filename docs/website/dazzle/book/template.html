@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 26. From a Template to a Generator</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 26. From a Template to a Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html" title="Chapter 25. A Prototype, a Model and a Metamodel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extending.html" title="Chapter 27. Extending the Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -257,7 +257,7 @@ Only in shop: index.html</pre>
       on every page from here on.
       <code class="literal">(current<span class="nb">-n</span>ode)</code> is the element the rule is
       being applied to, here one record after the other
-      (<a class="xref" href="tree.html#tree-current">Section 7.7</a>).
+      (<a class="xref" href="tree.html#tree-current">Section 7.8</a>).
       <code class="literal">attribute-<wbr>string</code> gives the value of an
       attribute of a node, as a string
       (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>).
@@ -660,16 +660,16 @@ Only in shop: index.html</pre>
       (<code class="filename">s12<span class="nb">/c</span>heck.dsl</code>):</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
+ 11 
 </pre><pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (check-file)
   (create-file
@@ -782,24 +782,24 @@ quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specif
       (<code class="filename">s16<span class="nb">/p</span>age.dsl</code>):</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
 </pre><pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (page-file)
   (create-file

@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. Processing: Styles, Sosofos and the Process Context – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-language.html" title="Part III. The Language">
+<link rel="prev" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes">
+<link rel="next" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 10. Processing: Styles, Sosofos and the Process Context</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-processing" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>Processing: Styles, Sosofos and the Process Context</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-processing.html#dev-processing-context"><span class="label">10.1. </span>One Context for a Run</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-node"><span class="label">10.2. </span>A Node Processed</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-children"><span class="label">10.2.1. </span>Children, Node Lists and the Next Match</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-modes"><span class="label">10.2.2. </span>Two Modes, and Which One a Sosofo Has</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-sosofo"><span class="label">10.3. </span>What a Rule Gives, and How It Is Carried Out</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-flow-object"><span class="label">10.4. </span>A Flow Object Carried Out</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-nics"><span class="label">10.4.1. </span>The Characteristics of One Flow Object</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-styles"><span class="label">10.5. </span>Characteristics and the Style Stack</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-style-values"><span class="label">10.5.1. </span>A Style Is Specifications, the Variables They Need and a Node</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-stack"><span class="label">10.5.2. </span>The Stack</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-asking"><span class="label">10.5.3. </span>Asking: <code class="literal">inherited-</code> and <code class="literal">actual-</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-ports"><span class="label">10.6. </span>Ports and Connections</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-tables"><span class="label">10.7. </span>Tables</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pages"><span class="label">10.8. </span>Page Sequences, the Page Type and Indirect Sosofos</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-again"><span class="label">10.9. </span>An Element Processed Again by Itself</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-hold"><span class="label">10.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-bracket"><span class="label">10.10.1. </span>What the Evaluation of a Node Allocates Dies With Its Bracket: What Must Outlive It Is Copied Out or Made on the Run Arena</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>A Record That Is Added To by Nodes Further In Allocates on Its Own <code class="property">host</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>A Style That Is Pushed After Its Bracket Is Done Keeps the Bracket</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>The Region of a Bracket Stays if an Element in It Was Captured, and No Element Is Captured in a Bracket That Was Not</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Whatever a Context Carries From an Element Into Its Content, or From One Sibling to the Next, Is in <code class="classname">NodeCapture</code> or Is a Reason Not to Capture</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>An Element That Is Taken Is Not Processed at All: A State That Runs From Sibling to Sibling Is a Reason to Refuse</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-aside"><span class="label">10.10.7. </span>Content Leaves the Order of the Document Only Through <code class="methodname">FotSink<wbr>.set_save</code>, and Comes Back Only Through <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>The Rule of a Node Is Told Behind <code class="methodname">FotSink<wbr>.start_node</code>, Goes Through a Port With the Content, and Is Told Again When a Rule Hands Back</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>A New Kind of Characteristic Is an Arm in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> and Its Inverse in <code class="methodname">VM.ic_value_of</code>, and Two More in the Language Server</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-ignored"><span class="label">10.10.10. </span>A Characteristic of the Kind <code class="constant">IC_IGNORED</code> Is Kept and Told Like Any Other: That Nothing Is Made of It Is Each Backend's Doing</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>What a Backend Reads of a Characteristic's Record Must Be Copied by <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>What Evaluates a Characteristic Lies in <code class="classname">VM</code>, and Every Such Evaluation Has a Machine of Its Own</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>There Is One Dispatch for All Backends: A New Class Is One Arm, and What a Backend Does Not Do Ends in the Sink</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>A Record of Non-Inherited Characteristics Is Copied Before It Is Written, Once for a <code class="literal">make</code> and Once for Each Time It Is Carried Out</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>A Style That Is Pushed Is Popped on Every Path, With the Same Emptiness</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>The Style Stack Is Asked for Through <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>, Never Read From the Field</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>A Sosofo That Processes Nodes Carries the Mode of Its Evaluation, and Is Not Made Without One</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-loop"><span class="label">10.10.18. </span>A Node Is Not Processed Inside Its Own Processing: A New Way to Aim Processing at a Node Goes Through <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-tests"><span class="label">10.11. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-processing-indexterm-1" class="indexterm"></span><span id="dev-processing-indexterm-2" class="indexterm"></span>When a specification is loaded
+    (<a class="xref" href="dev-rules.html">Chapter 9</a>) the engine holds three things: a grove,
+    the modes with their rules compiled to instructions, and a backend
+    that waits to be called. Everything between them is the work of one
+    object, the process context. It walks the grove, finds the rule of
+    each node, has the rule evaluated to a sosofo, and carries the sosofo
+    out as calls of the builder interface
+    (<a class="xref" href="dev-fot.html#dev-fot-interface">Section 11.1</a>); and it keeps the stack of
+    styles from which every inherited characteristic is answered. The
+    context is
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>.
+    The characteristics, their conversions and the style stack are
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code>, and the
+    part of them that has to evaluate code lies at the end of
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>VM<wbr>.scaly</code>.</p>
+<p class="para">What a stylesheet sees of all this is told in the user's book:
+    the order in which nodes are processed in
+    <a class="xref" href="processing.html">Chapter 15, “Rules and the Processing Model” in <cite>User's Guide</cite></a>, sosofos as values in
+    <a class="xref" href="sosofos.html">Chapter 10, “Sosofos Are Values” in <cite>User's Guide</cite></a>, inheritance in
+    <a class="xref" href="characteristics.html">Chapter 9, “Characteristics and Inheritance” in <cite>User's Guide</cite></a>, modes in
+    <a class="xref" href="modes.html">Chapter 11, “Modes” in <cite>User's Guide</cite></a>. This chapter says how the code does it, for
+    whoever has to change the code. The processing loop, the style stack
+    and the ports are OpenJade's, kept with their structure and, where
+    the comments name them, their names (<a class="xref" href="dev-port.html">Chapter 4</a>).
+    Three things are not in the original, and most of the rules at the end
+    of the chapter are about them: the regions of memory that take the
+    place of a garbage collector, what a context keeps at an element so
+    that the element can be processed again by itself, and the rule that
+    is told to a backend for every node.</p>
+<section id="dev-processing-context" class="section">
+<h2 class="title"><span class="label">10.1. </span>One Context for a Run</h2>
+<p class="para"><span id="dev-processing-context-indexterm-1" class="indexterm"></span>The command line makes a backend, then a context around it, and
+      calls <code class="methodname">ProcessContext<wbr>.process</code> with the root
+      of the grove (<a class="xref" href="dev-cli.html">Chapter 16</a>). There is a constructor
+      for each backend (<code class="methodname">ProcessContext.make</code> for
+      the transformation backend,
+      <code class="methodname">ProcessContext<wbr>.make_fot</code>,
+      <code class="methodname">ProcessContext<wbr>.make_rtf</code>,
+      <code class="methodname">ProcessContext<wbr>.make_tex</code>,
+      <code class="methodname">ProcessContext<wbr>.make_html</code>,
+      <code class="methodname">ProcessContext<wbr>.make_mif</code>,
+      <code class="methodname">ProcessContext<wbr>.make_pdf</code>), and each does one
+      thing: it wraps its builder in a <code class="classname">FotSink</code>
+      (<a class="xref" href="dev-fot.html#dev-fot-sink">Section 11.6.1</a>) and hands that to
+      <code class="methodname">ProcessContext<wbr>.make_<wbr>styled</code>. From there on
+      the context knows no backend. The field that holds the sink is
+      called <code class="property">sgml_fotb</code> and the accessor
+      <code class="methodname">ProcessContext<wbr>.sgml_sink</code>, whatever backend
+      is behind it: the names are of the time when the flow object tree
+      backend was the only one with a sink.</p>
+<p class="para">A context is one record, and its fields are best read in
+      groups:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What is being evaluated</dt>
+<dd class="listitem"><p class="para"><code class="property">interp</code>, the loaded specification;
+            <code class="property">vm</code>, the machine the rules are run on
+            (<a class="xref" href="dev-interpreter.html">Chapter 7</a>), which also holds the
+            current node; <code class="property">mode</code>, the mode the node
+            open is processed in; <code class="property">match_spec</code>, how
+            far the search for its rule has come.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Where the calls go</dt>
+<dd class="listitem"><p class="para"><code class="property">sgml_fotb</code>, the sink;
+            <code class="property">connection_<wbr>stack</code>,
+            <code class="property">connectable_<wbr>stack</code>,
+            <code class="property">connectable_<wbr>level</code>,
+            <code class="property">flow_obj_<wbr>level</code> and
+            <code class="property">principal_<wbr>queues</code>, the ports
+            (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is inherited</dt>
+<dd class="listitem"><p class="para"><code class="property">style_<wbr>stack</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-styles">Section 10.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A table open</dt>
+<dd class="listitem"><p class="para"><code class="property">table_<wbr>stack</code> and
+            <code class="property">keep_until</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-tables">Section 10.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Pages</dt>
+<dd class="listitem"><p class="para"><code class="property">have_page_type</code> and
+            <code class="property">page_type</code>;
+            <code class="property">sequences</code> and
+            <code class="property">part_sequence</code>;
+            <code class="property">layout</code>,
+            <code class="property">indirect_<wbr>pending</code> and
+            <code class="property">indirect_told</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-pages">Section 10.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A loop</dt>
+<dd class="listitem"><p class="para"><code class="property">node_stack</code> and
+            <code class="property">node_stack_<wbr>depth</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-loop">Section 10.10.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A host that keeps the engine</dt>
+<dd class="listitem"><p class="para"><code class="property">captures</code>,
+            <code class="property">capture_host</code>,
+            <code class="property">uncaptured</code> and
+            <code class="property">captured_<wbr>count</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-again">Section 10.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A backend that says which rule made what</dt>
+<dd class="listitem"><p class="para"><code class="property">ruled</code> and
+            <code class="property">rule_use</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-rule">Section 10.10.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-processing-context-indexterm-2" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process</code> is short. It asks
+      the interpreter for the initial mode and for the initial style: the
+      values a stylesheet declared with
+      <code class="literal">declare-<wbr>initial-<wbr>value</code>
+      (<a class="xref" href="characteristics.html#characteristics-initial">Section 9.5, “Setting the initial values” in <cite>User's Guide</cite></a>), compiled into one
+      style when the specification was loaded. Where there is one, it is
+      pushed and the whole run is one sequence inside it, under every
+      backend. Then the root is handed to
+      <code class="methodname">ProcessContext<wbr>.process_node</code> in the initial
+      mode, and the rest is recursion.</p>
+<p class="para">For the PDF backend the command line knows two more ways in.
+      <code class="methodname">ProcessContext<wbr>.resume</code> processes one element
+      in a context put back to what it was when that element was first
+      met (<a class="xref" href="dev-processing.html#dev-processing-again">Section 10.9</a>). And where the
+      document holds an indirect sosofo, the document is processed twice,
+      the second time by a context that was given the pages of the first
+      with <code class="methodname">ProcessContext<wbr>.set_<wbr>layout</code>
+      (<a class="xref" href="dev-processing.html#dev-processing-pages">Section 10.8</a>).</p>
+</section>
+<section id="dev-processing-node" class="section">
+<h2 class="title"><span class="label">10.2. </span>A Node Processed</h2>
+<p class="para"><span id="dev-processing-node-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_node</code> takes a node
+      and a mode. What it does, in the order of the code:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Text is no matter for a rule.</em> A data
+          node gives its characters, from the character the node stands
+          for to the end of its chunk, to the sink
+          (<code class="methodname">ProcessContext<wbr>.emit_<wbr>characters_node</code>,
+          which takes a view of the grove's own characters and copies
+          nothing); a node of an SDATA entity gives the one character the
+          entity was mapped to. A processing instruction, an external
+          data entity, a subdocument and a non-SGML character make
+          nothing and are looked up in no mode: the default rule does not
+          fire for them.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The backend may have it already.</em>
+          Outside a table the sink is asked
+          <code class="methodname">FotSink<wbr>.take_node</code>; where it answers
+          true, what the element made in the run before has been put in
+          place and nothing more is done
+          (<a class="xref" href="dev-processing.html#dev-processing-again">Section 10.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What the context is now may be kept</em>,
+          in a <code class="classname">NodeCapture</code>, where the backend asks
+          for it (the same section).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A bracket of memory is opened</em>: a fresh
+          region for everything the evaluation of this node allocates
+          (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The node becomes the current one.</em> The
+          current node of the machine, <code class="property">match_spec</code>,
+          <code class="property">mode</code> and the machine's processing mode are
+          saved; the machine is given the node and the mode, and the
+          cursor begins anew.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The sink is told the node</em>:
+          <code class="methodname">FotSink<wbr>.start_node</code> with the node and
+          the name of the mode. A backend makes of that what it wants: an
+          anchor, a mark on the page, the beginning of a record.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The rule is looked for and carried out</em>
+          (below).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Everything is put back</em>:
+          <code class="methodname">FotSink<wbr>.end_node</code>, the saved values of
+          step 5, the regions of the bracket around, and the region of
+          this bracket is freed -- unless something that outlives the
+          node points into it
+          (<a class="xref" href="dev-processing.html#dev-processing-captured-region">Section 10.10.4</a>,
+          <a class="xref" href="dev-processing.html#dev-processing-column-style">Section 10.10.3</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-processing-node-indexterm-2" class="indexterm"></span>The search of step 7 is a loop, because a node may have several
+      rules that all apply.
+      <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code>
+      (<a class="xref" href="dev-rules.html#dev-rules-match">Section 9.9</a>) answers the next rule that
+      matches the node and moves the cursor
+      <code class="property">match_spec</code>, a
+      <code class="classname">Specificity</code>, behind it. The cursor walks the
+      style rules of the mode first and its construction rules after
+      them, and falls through to the initial mode where a named mode has
+      no rule (<a class="xref" href="modes.html#modes-fallback">Section 11.3, “A mode says only what is different” in <cite>User's Guide</cite></a>); it says which of the
+      two kinds the last answer was
+      (<code class="methodname">Specificity<wbr>.is_<wbr>style</code>) and whether it fell
+      through (<code class="property">to_initial</code>). Condensed, the loop
+      is:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">repeat</span>
+{
+    <span class="k">let</span> rule: ref[Rule]? mode.find_match(node, host, <span class="n">this</span>.interp, &#38;<span class="n">this</span>.match_spec)
+    <span class="k">if</span> rule = <span class="n">null</span>
+    {
+        <span class="c">; no rule: the level of the style rules is closed, the children are processed</span>
+        <span class="n">this</span>.process_children(mode)
+        <span class="k">break</span>
+    }
+    <span class="k">if</span> <span class="n">this</span>.match_spec.is_style() = <span class="n">false</span>
+    {
+        <span class="c">; a construction rule: evaluated to a sosofo, the sosofo carried out</span>
+        <span class="k">let</span> obj <span class="n">this</span>.vm.eval(rule.get_rule_insn(), <span class="n">null</span>, <span class="n">null</span>)
+        <span class="k">if</span> <span class="n">this</span>.interp.is_error(obj)
+        {
+            <span class="k">if</span> mode.get_name().get_size() = <span class="n">0</span>
+                <span class="n">this</span>.process_children(mode)
+        }
+        <span class="k">else</span>
+            <span class="n">this</span>.process_sosofo(obj)
+        <span class="k">break</span>
+    }
+    <span class="c">; a style rule: evaluated to a style, pushed, and the loop goes on</span>
+    <span class="k">let</span> sobj <span class="n">this</span>.vm.eval(rule.get_rule_insn(), <span class="n">null</span>, <span class="n">null</span>)
+    ss.push_continue(sobj, <span class="n">this</span>.interp.get_host(), rule, <span class="n">this</span>.interp)
+}</code></pre>
+<p class="para">A style rule is a rule whose body begins with a keyword; the
+      reader takes it only with the option <code class="option"><span class="nb">-2</span></code>
+      (<a class="xref" href="conformance.html#conformance-style-rules">Section 36.7.1, “Rules” in <cite>User's Guide</cite></a>). Every style rule that
+      matches is evaluated and its style pushed, all into one level of
+      the style stack, which the first of them opens
+      (<code class="methodname">StyleStack<wbr>.push_<wbr>start</code>) and which is closed
+      once (<code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code>, then
+      <code class="methodname">FotSink<wbr>.start_<wbr>sequence</code>) before the
+      construction rule builds anything; behind the node the sequence is
+      ended and the level popped. A stylesheet without style rules never
+      enters that arm, and for it the loop runs once.</p>
+<p class="para">Three outcomes of the construction rule are worth knowing by
+      heart. No rule at all processes the children
+      (<a class="xref" href="processing.html#processing-builtin">Section 15.7, “The built-in rules” in <cite>User's Guide</cite></a>). A rule whose evaluation
+      ends in an error processes the children too, but only in the
+      initial mode; in a named mode it makes nothing. And a rule that
+      gives a sosofo has that sosofo carried out, which is the next
+      section.</p>
+<section id="dev-processing-children" class="section">
+<h3 class="title"><span class="label">10.2.1. </span>Children, Node Lists and the Next Match</h3>
+<p class="para"><span id="dev-processing-children-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>children</code> goes over
+        the children axis of the current node and calls
+        <code class="methodname">ProcessContext<wbr>.process_node</code> for each.
+        The document node has no children axis; for it, and only for it,
+        the document element is taken. So
+        <code class="literal">(process-<wbr>children)</code> in a
+        <code class="literal">root</code> rule reaches the document element and
+        nothing else, and the processing instructions before and behind
+        it are never processed there.
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>children_trim</code> is
+        the same walk with the data handed through directly and the white
+        space at both ends of the content left out; it has no such
+        fallback, so at the document node it makes nothing. Its trimming
+        at the end looks ahead over the siblings
+        (<code class="methodname">ProcessContext<wbr>.only_<wbr>whitespace_<wbr>follows</code>:
+        an element ends the look, a processing instruction does not) and
+        then returns from the walk.</p>
+<p class="para"><span id="dev-processing-children-indexterm-2" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>node_list</code> walks a
+        node list chunk by chunk: a list that names every character of a
+        run of data separately gives the run once, as a whole, and not
+        once for every character. Each of its nodes goes through
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code>, the
+        guard against a loop (<a class="xref" href="dev-processing.html#dev-processing-loop">Section 10.10.18</a>).</p>
+<p class="para"><span id="dev-processing-children-indexterm-3" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.next_<wbr>match</code> is why the
+        cursor is a field of the context and not a local of the loop: it
+        calls <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code> again
+        with the cursor as the rule being evaluated left it, carries out
+        what it finds as step 7 does, and puts the cursor back. Nothing
+        else of the context changes; the node, the mode and the bracket
+        are those of the rule that asked
+        (<a class="xref" href="processing.html#processing-next">Section 15.5, “Handing on: <code class="literal">next<span class="nb">-m</span>atch</code>” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-processing-modes" class="section">
+<h3 class="title"><span class="label">10.2.2. </span>Two Modes, and Which One a Sosofo Has</h3>
+<p class="para"><span id="dev-processing-modes-indexterm-1" class="indexterm"></span>There are two places that hold "the mode", and they are not
+        the same thing. <code class="property">mode</code> of the context is the
+        mode the node open is being processed in: it is what
+        <code class="methodname">ProcessContext<wbr>.next_<wbr>match</code> searches, and
+        what a node without a rule processes its children in.
+        <code class="property">processing_mode</code> of the machine is the mode
+        the expression being evaluated stands in.
+        <code class="literal">with<span class="nb">-m</span>ode</code> changes only the second: it is
+        compiled to a <code class="classname">PushModeInsn</code> before its body
+        and a <code class="classname">PopModeInsn</code> behind it, which call
+        <code class="methodname">VM.push_mode</code> and
+        <code class="methodname">VM.pop_mode</code>
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>).</p>
+<p class="para">A procedure that asks for nodes to be processed --
+        <code class="literal">process-<wbr>children</code>,
+        <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> and the others of
+        <a class="xref" href="processing.html#processing-procedures">Section 15.6, “Asking for nodes to be processed” in <cite>User's Guide</cite></a> -- reads the machine's
+        mode when it is <em class="emphasis">called</em> and stores it in the
+        sosofo it gives; where the machine has none, because the
+        expression is evaluated outside of any rule, the call is an
+        error. When the sosofo is carried out, possibly much later and
+        under another node's rule,
+        <code class="methodname">ProcessContext<wbr>.sosofo_mode</code> reads the mode
+        back. That is the whole mechanism of
+        <code class="literal">with<span class="nb">-m</span>ode</code>: no mode is "pushed" in the context;
+        a mode travels inside each sosofo, and
+        <code class="methodname">ProcessContext<wbr>.process_node</code> makes it the
+        context's mode for the node it is called with. The same holds
+        for the content a <code class="literal">make</code> without content
+        defaults to, which is a <code class="literal">(process-<wbr>children)</code>
+        made where the <code class="literal">make</code> is evaluated.</p>
+</section>
+</section>
+<section id="dev-processing-sosofo" class="section">
+<h2 class="title"><span class="label">10.3. </span>What a Rule Gives, and How It Is Carried Out</h2>
+<p class="para"><span id="dev-processing-sosofo-indexterm-1" class="indexterm"></span><span id="dev-processing-sosofo-indexterm-2" class="indexterm"></span>The evaluation of a rule calls no backend. It runs instructions
+      on the machine and leaves one value, a sosofo: a small tree that
+      says what is to be made (<a class="xref" href="sosofos.html#sosofos-why">Section 10.5, “Why it is made this way” in <cite>User's Guide</cite></a>). A sosofo
+      is one kind of value with a number that says which of sixteen it
+      is (<code class="constant">SOSO_APPEND</code> to
+      <code class="constant">SOSO_NUMBER_<wbr>INDIRECT</code>, in
+      <code class="classname">ELObj</code>) and two slots,
+      <code class="property">parts</code> and <code class="property">aux</code>, whose
+      meaning the number decides; as a value it is the subject of
+      <a class="xref" href="dev-values.html">Chapter 8</a>. Here it is what the context reads.
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> is a chain
+      of comparisons on the kind:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Made by</th>
+<th class="entry" scope="col">Carried out as</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SOSO_APPEND</code></td>
+<td class="entry"><code class="literal">sosofo-<wbr>append</code>, <code class="literal">(empty-<wbr>sosofo)</code></td>
+<td class="entry">its parts, one after the other</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LITERAL</code></td>
+<td class="entry"><code class="literal">literal</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.characters</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_<wbr>CHILDREN</code>, <code class="constant">SOSO_PROCESS_<wbr>CHILDREN_TRIM</code></td>
+<td class="entry"><code class="literal">process-<wbr>children</code>, <code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code>, a <code class="literal">make</code> without content</td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>children</code>, <code class="methodname">ProcessContext<wbr>.process_<wbr>children_trim</code>, in the sosofo's mode</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_<wbr>NODE_LIST</code></td>
+<td class="entry"><code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code>, <code class="literal">process-<wbr>matching-<wbr>children</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>node_list</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_NODE</code></td>
+<td class="entry"><code class="literal">process-<wbr>first-<wbr>descendant</code>, <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_node</code> for the one node</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_NEXT_<wbr>MATCH</code></td>
+<td class="entry"><code class="literal">next<span class="nb">-m</span>atch</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.next_<wbr>match</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_FLOWOBJ</code></td>
+<td class="entry"><code class="literal">make</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_obj</code> (the next section)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LABEL</code>, <code class="constant">SOSO_CONTENT_MAP</code>, <code class="constant">SOSO_DISCARD_<wbr>LABELED</code></td>
+<td class="entry"><code class="literal">label:</code> and <code class="literal">content<span class="nb">-m</span>ap:</code> of a <code class="literal">make</code>, <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code></td>
+<td class="entry">a connection opened around the content (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PAGE_<wbr>NUMBER</code>, <code class="constant">SOSO_CURRENT_<wbr>NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>sosofo</code>, <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.page_<wbr>number</code>, <code class="methodname">FotSink<wbr>.current_<wbr>node_<wbr>page_<wbr>number</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PAGE_TYPE</code></td>
+<td class="entry">the external procedures <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> and <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code></td>
+<td class="entry">one of its two parts, by the page type (<a class="xref" href="dev-processing.html#dev-processing-pages">Section 10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_GENERAL_<wbr>INDIRECT</code>, <code class="constant">SOSO_NUMBER_<wbr>INDIRECT</code></td>
+<td class="entry"><code class="literal">general-<wbr>indirect-<wbr>sosofo</code>, <code class="literal">number-<wbr>indirect-<wbr>sosofo</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>indirect</code> (the same section)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-processing-sosofo-indexterm-3" class="indexterm"></span><span id="dev-processing-sosofo-indexterm-4" class="indexterm"></span>The kind that matters most is <code class="constant">SOSO_FLOWOBJ</code>.
+      A <code class="literal">make</code> is compiled to one instruction, a
+      <code class="classname">MakeFlowObjInsn</code>, which carries everything
+      the compiler could work out: the class as a number
+      (<code class="constant">FOC_PARAGRAPH</code> and the other constants of
+      that prefix in <code class="classname">ELObj</code>), the non-inherited characteristics
+      whose values are constants, already converted into records, and
+      the inherited characteristics as two arrays of specifications
+      (which keyword of which class goes where is decided at compile
+      time: <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>). When the
+      instruction is executed it makes a
+      <code class="classname">FlowObj</code>, a record of the class
+      (<code class="property">foc</code>), the style
+      (<code class="property">style</code>), the display characteristics
+      (<code class="property">dnic</code>), the class's own record
+      (<code class="property">nic</code>), the instructions for the
+      characteristics that are not constants
+      (<code class="property">nic_code</code>), and the six header and footer
+      sosofos of a simple page sequence (<code class="property">hf</code>); and
+      it puts the record into a sosofo beside the content, which is the
+      sosofos its content expressions gave, or one
+      <code class="literal">(process-<wbr>children)</code> where there are none and the
+      class takes content. Nothing else happens then. The paragraph is
+      "made" when the context comes to that sosofo, which may be at once,
+      later, twice or never.</p>
+</section>
+<section id="dev-processing-flow-object" class="section">
+<h2 class="title"><span class="label">10.4. </span>A Flow Object Carried Out</h2>
+<p class="para"><span id="dev-processing-flow-object-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_obj</code> counts
+      the flow object in and out
+      (<code class="methodname">ProcessContext<wbr>.start_<wbr>flow_obj</code>,
+      <code class="methodname">ProcessContext<wbr>.end_<wbr>flow_obj</code>:
+      <code class="property">flow_obj_<wbr>level</code>) and between the two calls
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code>, one
+      long chain of arms, an arm for every class. Nearly every arm has
+      the shape of the one for a paragraph:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">if</span> foc = FOC_PARAGRAPH
+{
+    <span class="n">this</span>.push_fo_style(fo)
+    <span class="k">var</span> rfo: ref[FlowObj]? fo
+    <span class="k">if</span> fo.get_nic_code() &#60;&#62; <span class="n">null</span>
+        rfo := <span class="n">this</span>.resolve_nics(fo)
+    <span class="k">if</span> rfo &#60;&#62; <span class="n">null</span>
+    {
+        <span class="k">var</span> dnic_v rfo.get_dnic()
+        <span class="k">if</span> dnic_v = <span class="n">null</span>
+            dnic_v := DisplayNIC.make(<span class="n">this</span>.interp.get_host())
+        sg.start_paragraph(dnic_v)
+        <span class="n">this</span>.process_flow_obj_content(sosofo)
+        sg.end_paragraph()
+    }
+    <span class="n">this</span>.pop_fo_style(fo)
+    <span class="k">return</span>
+}</code></pre>
+<p class="para">Read it as four steps. The style of the flow object is pushed,
+      and with that the backend is told every inherited characteristic
+      the flow object specifies
+      (<a class="xref" href="dev-processing.html#dev-processing-styles">Section 10.5</a>). The characteristics that
+      are not constants are worked out
+      (<code class="methodname">ProcessContext<wbr>.resolve_nics</code>, below).
+      The backend is called to begin the flow object, with the records
+      of its non-inherited characteristics; the content is carried out,
+      which is
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> for each
+      part and so, as a rule, the recursion into the children of the
+      node; the backend is called to end it. And the style is popped. An
+      atomic class has one call in the place of the pair and no content;
+      a class without characteristics of its own skips the second
+      step.</p>
+<p class="para">So the calls a backend gets for an element are, in order:
+      <code class="methodname">FotSink<wbr>.start_node</code>; where the backend
+      says rules, <code class="methodname">FotSink<wbr>.node_rule</code>; a
+      <code class="methodname">FotSink<wbr>.set_ic</code> for each characteristic the
+      flow object's style specifies; the call that begins the flow
+      object; whatever the content makes; the call that ends it; and
+      <code class="methodname">FotSink<wbr>.end_node</code>. For this rule and
+      document</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">12pt</span>
+    <span class="a">space-before:</span> (* <span class="n">2</span> (actual-font-size))
+    (process-children)))
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> (inherited-font-size))
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Set &#60;<span class="t">em</span>&#62;this&#60;/<span class="t">em</span>&#62; larger.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;</code></pre>
+<p class="para">the backend of <code class="option"><span class="nb">-t f</span>ot</code>, which writes every
+      call down as it comes, gives:</p>
+<pre class="screen">
+&#60;paragraph space-before="24pt" font-size="12pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;Set &#60;/text&#62;
+&#60;sequence font-size="18pt" font-posture="italic"&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;this&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; larger.&#60;/text&#62;
+&#60;/paragraph&#62;</pre>
+<p class="para">The two anchors before the first text are the
+      <code class="methodname">FotSink<wbr>.start_node</code> of
+      <code class="tag">note</code>, which has no rule and made nothing, and of
+      <code class="tag">p</code>: that backend holds an anchor until something is
+      written. The 24pt and the 18pt were worked out while the styles
+      were pushed, by the mechanism of
+      <a class="xref" href="dev-processing.html#dev-processing-asking">Section 10.5.3</a>.</p>
+<section id="dev-processing-nics" class="section">
+<h3 class="title"><span class="label">10.4.1. </span>The Characteristics of One Flow Object</h3>
+<p class="para"><span id="dev-processing-nics-indexterm-1" class="indexterm"></span><span id="dev-processing-nics-indexterm-2" class="indexterm"></span>The characteristics that are not inherited
+        (<a class="xref" href="characteristics.html#characteristics-own">Section 9.2, “What is not inherited” in <cite>User's Guide</cite></a>) reach a backend as
+        records, and the records are declared in
+        <code class="classname">Style</code> after the structures of OpenJade's
+        builder interface. <code class="classname">DisplayNIC</code> has what
+        every displayed flow object takes: the keeps, the breaks and the
+        space before and after, each a
+        <code class="classname">DisplaySpace</code> of three lengths, a priority
+        and two flags. Beside it there are twenty-two records for the
+        classes that have characteristics of their own:
+        <code class="classname">TableNIC</code>,
+        <code class="classname">TableColumnNIC</code>,
+        <code class="classname">TableCellNIC</code>,
+        <code class="classname">RuleNIC</code>,
+        <code class="classname">LineFieldNIC</code>,
+        <code class="classname">CharacterNIC</code>,
+        <code class="classname">AnchorNIC</code>,
+        <code class="classname">GlyphAnnotationNIC</code>,
+        <code class="classname">EmphasizingMarkNIC</code>,
+        <code class="classname">GridNIC</code>,
+        <code class="classname">GridCellNIC</code>,
+        <code class="classname">EmbeddedTextNIC</code>,
+        <code class="classname">IncludedContainerAreaNIC</code>,
+        <code class="classname">BoxNIC</code>,
+        <code class="classname">LeaderNIC</code>,
+        <code class="classname">ExternalGraphicNIC</code>, and six for which the
+        original has no structure of that name:
+        <code class="classname">LinkNIC</code>,
+        <code class="classname">ScoreNIC</code>,
+        <code class="classname">PageFloatNIC</code>,
+        <code class="classname">IndexEntryNIC</code>,
+        <code class="classname">RadicalNIC</code> and
+        <code class="classname">MultiModeNIC</code>. Each has
+        <code class="function">make</code>, which gives the values the class has
+        where a stylesheet says nothing, and <code class="function">copy</code>.</p>
+<p class="para">The original gives each class of flow object a member of its
+        own type. Here there is one <code class="classname">FlowObj</code> record
+        for all classes, so the class's record lies behind one slot of an
+        erased type: <code class="property">nic</code> is a
+        <code class="classname">NICRef</code>, a pointer to the empty declaration
+        <code class="classname">NIC</code>, and whoever reads it casts it to the
+        type the class has (<code class="literal">fo.get_nic() as
+        ref[TableNIC]</code>). The class number
+        <code class="property">foc</code> is the only thing that says which cast
+        is right. <code class="classname">NICRef</code> is the one declaration of
+        that kind of pointer; the procedures of
+        <code class="classname">Convert</code> that fill a record
+        (<code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code>,
+        <code class="methodname">Convert<wbr>.apply_<wbr>table_nic</code>,
+        <code class="methodname">Convert<wbr>.apply_<wbr>rule_nic</code>) take one and
+        answer one, made where there was none.</p>
+<p class="para"><span id="dev-processing-nics-indexterm-3" class="indexterm"></span><span id="dev-processing-nics-indexterm-4" class="indexterm"></span>A characteristic whose value is a constant is converted when
+        the rule is compiled, and a mistake in it is reported once. One
+        whose value has to be computed is compiled into a side chain of
+        <code class="classname">SetNicInsn</code>, which the flow object carries
+        as <code class="property">nic_code</code>.
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> runs that
+        chain every time the flow object is carried out, on a copy: the
+        <code class="classname">FlowObj</code> is copied
+        (<code class="methodname">FlowObj<wbr>.shallow_copy</code>), its records are
+        copied (<code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code> and the
+        records' own <code class="function">copy</code>), a machine is made for
+        the one evaluation, given the node and the variables the
+        <code class="literal">make</code> was evaluated with (they are kept in the
+        flow object's style) and the style stack as it stands
+        <em class="emphasis">after</em> the push; each
+        <code class="classname">SetNicInsn</code> pops a value and converts it
+        into the copy (<code class="methodname">Insn.exec_<wbr>set_nic</code>). A
+        value that cannot be converted is reported and the default
+        stays. A value that is an error ends the chain:
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> answers
+        null, and the flow object makes nothing at all, content
+        included.</p>
+<p class="para">Because the stack is the one after the push, an expression
+        such as <code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code> in a
+        non-inherited characteristic reads what the flow object itself
+        specifies: in the example above the space before the paragraph
+        is twice the 12pt of the same <code class="literal">make</code>.
+        <code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code> at that place reads what
+        was in force outside the flow object.</p>
+<p class="para">A few classes are not of that shape, and their arms say why
+        in their comments. A flow object macro
+        (<code class="constant">FOC_MACRO</code>) is a sequence around what its
+        body gives when it is evaluated with the characteristics bound
+        (<code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code>, on the
+        context's own machine, so that the body sees the current node and
+        mode). The classes with ports record part of their content and
+        hand it over in another order
+        (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>), the table classes keep
+        a state between them (<a class="xref" href="dev-processing.html#dev-processing-tables">Section 10.7</a>),
+        the page sequences process what is not content
+        (<a class="xref" href="dev-processing.html#dev-processing-pages">Section 10.8</a>). An
+        <code class="literal">entity</code> of the transformation backend opens a
+        bracket of memory of its own
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>). And a class the
+        backend at work does not have is bound as
+        <code class="constant">FOC_UNKNOWN</code>: it falls out of the chain at
+        its end and is nothing but its content, which for a
+        <code class="literal">make</code> without content is the children of the
+        node.</p>
+</section>
+</section>
+<section id="dev-processing-styles" class="section">
+<h2 class="title"><span class="label">10.5. </span>Characteristics and the Style Stack</h2>
+<p class="para"><span id="dev-processing-styles-indexterm-1" class="indexterm"></span>An inherited characteristic is, everywhere in the engine, an
+      <code class="classname">InheritedC</code>: one record with a
+      <code class="property">kind</code>, where the original has a class
+      hierarchy. The same record serves in three roles.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The prototype</dt>
+<dd class="listitem"><p class="para">One for each characteristic the engine knows, made when
+            the interpreter installs them
+            (<a class="xref" href="dev-rules.html">Chapter 9</a>) and reached from the
+            identifier of the name
+            (<code class="methodname">Identifier<wbr>.get_<wbr>inherited_c</code>). It
+            holds the kind, the <code class="property">index</code> -- the place
+            of the characteristic in every table that is kept by
+            characteristic, the style stack's among them --, the name a
+            backend prints (<code class="property">print_name</code>), and the
+            initial value in the payload.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A specification with a constant value</dt>
+<dd class="listitem"><p class="para">What <code class="literal">font<span class="nb">-s</span>ize: 12pt</code> becomes when the
+            rule is compiled:
+            <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> takes the
+            prototype and the value and answers a new record with the
+            value converted into the payload of the kind
+            (<code class="property">bval</code>, <code class="property">lval</code>,
+            <code class="property">sym</code>, <code class="property">sval</code>,
+            <code class="property">ls</code>, <code class="property">obj</code> or
+            <code class="property">gst</code>), or reports "invalid value for
+            ... characteristic" and answers null.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A specification with a value to be computed</dt>
+<dd class="listitem"><p class="para">What <code class="literal">font<span class="nb">-s</span>ize: (* 1.5
+            (inherited-<wbr>font<span class="nb">-s</span>ize))</code> becomes:
+            <code class="methodname">InheritedC<wbr>.make_var</code> keeps the
+            prototype (<code class="property">proto</code>), the instructions of
+            the expression (<code class="property">code</code>) and the place it
+            was written (<code class="property">loc</code>).
+            <code class="methodname">InheritedC<wbr>.is_var</code> tells the two
+            apart.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The kinds are the constants <code class="constant">IC_BOOL</code> to
+      <code class="constant">IC_OPT_CHAR</code> at the head of
+      <code class="classname">Style</code>. A length in a record is a whole
+      number of the engine's unit, which is a thousandth of a point
+      under every backend but that of RTF, where it is a twentieth
+      (<a class="xref" href="dev-cli.html">Chapter 16</a>); a
+      <code class="classname">LengthSpec</code> is such a length and a factor
+      of the display size.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">A value is</th>
+<th class="entry" scope="col">Kept in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">IC_BOOL</code></td>
+<td class="entry"><code class="literal">#t</code> or <code class="literal">#f</code>, nothing else</td>
+<td class="entry"><code class="property">bval</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_LENGTH</code></td>
+<td class="entry">a length</td>
+<td class="entry"><code class="property">lval</code>, in the engine's units</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_LENGTH_SPEC</code>, <code class="constant">IC_OPT_<wbr>LENGTH_SPEC</code></td>
+<td class="entry">a length or a length with a share of the display size; the second also <code class="literal">#f</code></td>
+<td class="entry"><code class="property">ls</code>, a <code class="classname">LengthSpec</code>; <code class="property">bval</code> true for <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_SYMBOL</code></td>
+<td class="entry"><code class="literal">#f</code>, <code class="literal">#t</code> or a symbol the builder interface has a number for</td>
+<td class="entry"><code class="property">sym</code>, a <code class="classname">FotSym</code> of number and name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_STRING</code>, <code class="constant">IC_PUBLIC_ID</code>, <code class="constant">IC_LETTER2</code></td>
+<td class="entry">a string; a string or <code class="literal">#f</code>; two capital letters or <code class="literal">#f</code></td>
+<td class="entry"><code class="property">sval</code>; <code class="property">bval</code> true for <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_INT</code>, <code class="constant">IC_MAYBE_INT</code></td>
+<td class="entry">an integer; a positive integer or <code class="literal">#f</code></td>
+<td class="entry"><code class="property">lval</code>, 0 for <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_OPT_CHAR</code></td>
+<td class="entry">a character or <code class="literal">#f</code></td>
+<td class="entry"><code class="property">lval</code>, 0 for none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_COLOR</code>, <code class="constant">IC_OPT_<wbr>COLOR</code></td>
+<td class="entry">a colour; a colour or <code class="literal">#f</code></td>
+<td class="entry"><code class="property">obj</code>, null for <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_INLINE_<wbr>SPACE</code>, <code class="constant">IC_OPT_<wbr>INLINE_<wbr>SPACE</code></td>
+<td class="entry">an inline space or a length; the second also <code class="literal">#f</code></td>
+<td class="entry"><code class="property">obj</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_BORDER</code>, <code class="constant">IC_RULE</code></td>
+<td class="entry">a <code class="literal">table-<wbr>border</code> sosofo or a truth value; a <code class="literal">rule</code> sosofo</td>
+<td class="entry"><code class="property">obj</code>; the context asks for it where a border or a bar is made</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_GST</code></td>
+<td class="entry">a glyph substitution table, a list of them or <code class="literal">#f</code></td>
+<td class="entry"><code class="property">gst</code>; <code class="property">bval</code> true for a list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_PAGE_<wbr>MODELS</code>, <code class="constant">IC_COLUMN_<wbr>SET_<wbr>MODEL</code>, <code class="constant">IC_LINE_DASH</code></td>
+<td class="entry">a list of page models; a column set model or <code class="literal">#f</code>; a list of lengths</td>
+<td class="entry"><code class="property">obj</code>, the lists made again on the run arena</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_IGNORED</code></td>
+<td class="entry">anything</td>
+<td class="entry"><code class="property">obj</code>, as given (<a class="xref" href="dev-processing.html#dev-processing-ignored">Section 10.10.10</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-processing-styles-indexterm-2" class="indexterm"></span>The conversions themselves are the procedures of
+      <code class="classname">Convert</code>
+      (<code class="methodname">Convert<wbr>.convert_<wbr>length</code>,
+      <code class="methodname">Convert<wbr>.convert_<wbr>length_spec</code>,
+      <code class="methodname">Convert<wbr>.convert_<wbr>boolean</code>,
+      <code class="methodname">Convert<wbr>.convert_enum</code> and so on), ports of
+      the original's with its strictness: a truth value is one of the two
+      objects and not "anything but <code class="literal">#f</code>", a length has
+      the dimension of a length, a length is cut off and a length
+      specification rounded. Under <code class="option"><span class="nb">-2</span></code> a string may
+      stand for a number, a symbol or a truth value where the
+      conversion says so (<code class="constant">CONVERT_<wbr>ALLOW_<wbr>NUMBER</code>,
+      <code class="constant">CONVERT_<wbr>ALLOW_<wbr>SYMBOL</code>,
+      <code class="constant">CONVERT_<wbr>ALLOW_<wbr>BOOLEAN</code>). The same procedures
+      convert the non-inherited characteristics into their
+      records.</p>
+<section id="dev-processing-style-values" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>A Style Is Specifications, the Variables They Need and a Node</h3>
+<p class="para"><span id="dev-processing-style-values-indexterm-1" class="indexterm"></span>A style value -- what <code class="literal">(style ...)</code> gives
+        (<code class="classname">MakeStyleInsn</code>,
+        <a class="xref" href="characteristics.html#characteristics-style">Section 9.4, “Styles with a name” in <cite>User's Guide</cite></a>) and what every
+        <code class="literal">make</code> attaches to its flow object -- is a
+        <code class="classname">StyleObjRec</code> of three things: its own
+        specifications (<code class="property">spec</code>), the style named with
+        <code class="literal">use:</code> (<code class="property">use_chain</code>), and,
+        for the value of <code class="literal">merge-<wbr>style</code> alone, the styles
+        it merges (<code class="property">merged</code>). The specifications are
+        a <code class="classname">VarStyleRec</code>: the two arrays of
+        <code class="classname">InheritedC</code> the compiler built, those
+        written with <code class="literal">force!</code> and the others
+        (<code class="property">force_<wbr>specs</code>, <code class="property">specs</code>),
+        and what a computed value will need when it is evaluated at
+        last: <code class="property">display</code>, the values of the variables
+        its expressions refer to, taken from the machine's stack when the
+        style was made, and <code class="property">node</code>, the node that was
+        current then. A style is therefore a closure. Its expressions
+        are not evaluated when it is made, and may be evaluated many
+        times.</p>
+</section>
+<section id="dev-processing-stack" class="section">
+<h3 class="title"><span class="label">10.5.2. </span>The Stack</h3>
+<p class="para"><span id="dev-processing-stack-indexterm-1" class="indexterm"></span><span id="dev-processing-stack-indexterm-2" class="indexterm"></span><span id="dev-processing-stack-indexterm-3" class="indexterm"></span>A <code class="classname">StyleStack</code> is not a stack of styles. It
+        is an array, <code class="property">info</code>, with a slot for each
+        characteristic by its <code class="property">index</code>, and in each
+        slot the specification now in force for that characteristic: an
+        <code class="classname">InheritedCInfo</code>, which points
+        (<code class="property">prev</code>) to the one it shadows. Beside the
+        array are a number, <code class="property">level</code>, which counts the
+        flow objects open, and a chain of
+        <code class="classname">PopList</code>, one for each level that pushed
+        a style, with the indexes it specified
+        (<code class="property">list</code>).</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> InheritedCInfo
+(
+    spec: ref[InheritedC]           <span class="c">; the specification</span>
+    prev: ref[InheritedCInfo]?      <span class="c">; what it shadows</span>
+    val_level: int                  <span class="c">; the level this entry was put at</span>
+    spec_level: int                 <span class="c">; the level the specification was written at</span>
+    style: ref[VarStyleRec]         <span class="c">; the style it came from: variables and node</span>
+    <span class="k">var</span> cached_value: ref[ELObj]?   <span class="c">; the value, once it was computed</span>
+    dependencies: ref[Array[int]]   <span class="c">; the characteristics that value asked for</span>
+    rule: ref[Rule]?                <span class="c">; the style rule it came from, if one</span>
+)</code></pre>
+<p class="para">A push is three calls.
+        <code class="methodname">StyleStack<wbr>.push_<wbr>start</code> raises the level
+        and begins a <code class="classname">PopList</code>.
+        <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code> walks a style:
+        a merged style is its parts in their order; otherwise the
+        specifications with <code class="literal">force!</code>, then the others,
+        then the same of the style it uses, and so on down the chain.
+        For each, <code class="methodname">StyleStack<wbr>.push_spec</code> looks at
+        the slot: if the entry there was put at this level, the
+        characteristic is specified already and the new one is dropped.
+        The first wins, which is how a flow object's own characteristics
+        come before those of the style it uses. Otherwise a new entry
+        goes on top of the old one and its index into the list. (Two
+        style rules of the same specificity that specify one
+        characteristic are the one case that is reported:
+        "characteristic ... applied in style rule with same
+        specificity".)</p>
+<p class="para"><span id="dev-processing-stack-indexterm-4" class="indexterm"></span><span id="dev-processing-stack-indexterm-5" class="indexterm"></span>The third call is the context's,
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code>, and it is
+        where a backend hears of characteristics. It goes through the
+        indexes of the level in the order they were pushed and asks
+        <code class="methodname">VM.resolve_set</code> for each. A constant
+        specification is its own answer. A computed one is evaluated,
+        once, and the value kept in
+        <code class="property">cached_<wbr>value</code>; then
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> makes a constant
+        record of it, exactly as the compiler would have. What comes out
+        is handed to <code class="methodname">FotSink<wbr>.set_ic</code>. So a
+        backend never sees an expression: it gets records with converted
+        values, one call for each characteristic a flow object
+        specifies, before the call that begins the flow object, and
+        nothing when a flow object ends. Keeping the values of the flow
+        objects open, and going back to the outer ones, is the backend's
+        own work (for the PDF backend:
+        <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>).</p>
+<p class="para"><code class="methodname">StyleStack.pop</code> puts
+        <code class="property">prev</code> back into every slot of the level's
+        list and lowers the level. A flow object that has no style at
+        all only counts (<code class="methodname">StyleStack<wbr>.push_<wbr>empty</code>,
+        <code class="methodname">StyleStack<wbr>.pop_<wbr>empty</code>), so that levels
+        and flow objects stay in step.</p>
+<p class="para">The record of the stack and its array are made once, with the
+        context. Every entry and every
+        <code class="classname">PopList</code> is allocated in the region the
+        push is made in, which is the bracket of the node whose rule
+        made the flow object; they are popped before that bracket ends,
+        so the array never points into a region that is gone
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>).</p>
+</section>
+<section id="dev-processing-asking" class="section">
+<h3 class="title"><span class="label">10.5.3. </span>Asking: <code class="literal">inherited-</code> and <code class="literal">actual-</code></h3>
+<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span>For every characteristic the interpreter installs two
+        procedures, <code class="literal">inherited-</code> and
+        <code class="literal">actual-</code> with its name
+        (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3, “Asking for what is inherited” in <cite>User's Guide</cite></a>). Both are one
+        primitive that finds its characteristic by cutting the prefix
+        off its own name. They can be called only where the machine has
+        a style stack to ask (<code class="property">style_<wbr>stack</code> of
+        <code class="classname">VM</code>), and a machine has one only while it
+        evaluates the value of a characteristic; anywhere else the call
+        is "procedure can only be used in evaluation of characteristic
+        value". Three places give a machine the stack:
+        <code class="methodname">VM.eval_<wbr>spec_<wbr>value</code>, for an inherited
+        characteristic;
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code>, for a
+        non-inherited one; and
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code>, for the
+        body of a macro.</p>
+<p class="para"><code class="methodname">VM.stack_<wbr>inherited</code> answers what the
+        characteristic would be without the style whose value is being
+        computed. The asking specification knows the level it was
+        written at (<code class="property">spec_level</code>); the procedure goes
+        down the chain of the characteristic's slot to the first entry
+        written at a lower level, and takes the prototype, which is the
+        initial value, where there is none. If that entry has a value
+        computed already it is the answer; else the entry's own
+        expression is evaluated, with the variables and the node of the
+        entry's own style.</p>
+<p class="para"><code class="methodname">VM.stack_<wbr>actual</code> answers what the
+        characteristic is at the level being pushed: the top entry of
+        the slot, or the prototype. Since the top entry may be a
+        computed one that asks for an actual value itself, the procedure
+        keeps the list of characteristics the evaluation under way has
+        asked for, and a characteristic found in it a second time is
+        "circular use of actual value of characteristic ...".</p>
+<p class="para"><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>That list is more than a guard. It is the
+        <code class="property">dependencies</code> of the entry being evaluated,
+        and it decides how long the value holds. A value computed from
+        inherited values alone is right for as long as its entry is on
+        the stack. One that asked for an <em class="emphasis">actual</em>
+        value -- a line spacing of 1.2 times the actual font size, say
+        -- is wrong as soon as a flow object further in specifies that
+        other characteristic anew. So
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code> does two
+        more things. Behind each specification whose evaluation left
+        dependencies it calls
+        <code class="methodname">StyleStack<wbr>.note_<wbr>depending</code>, which writes
+        the index into the <code class="property">depending_list</code> of the
+        level. And before it renders a level it calls
+        <code class="methodname">StyleStack<wbr>.push_<wbr>end_<wbr>prologue</code>, which
+        looks at every characteristic the level before had in that list:
+        where one of its dependencies was specified at the new level,
+        the characteristic is pushed again -- a new entry with the same
+        specification, the same style and the same
+        <code class="property">spec_level</code>, but no value yet --, so that it
+        is evaluated anew and the backend is told the new value; where
+        none was, it is handed on to the new level's list and is looked
+        at again one level further in. This is the whole of "depends
+        on": a dependant follows the flow objects inwards, and costs
+        nothing where no such expression is written.</p>
+<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Whatever these procedures answer is a value of the expression
+        language again. For a computed specification that is the value
+        its expression gave. For a constant one the record has to be
+        turned back into a value, and that is
+        <code class="methodname">VM.ic_value_of</code>: the inverse of
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>, an arm for each
+        kind (<a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>).</p>
+<p class="para">The context asks too, for the characteristics whose value it
+        needs itself: <code class="methodname">ProcessContext<wbr>.border_<wbr>style_<wbr>actual</code>
+        for the borders of a table and its cells,
+        <code class="methodname">ProcessContext<wbr>.fraction_<wbr>bar_<wbr>style_<wbr>actual</code>,
+        and <code class="methodname">ProcessContext<wbr>.process_<wbr>page_<wbr>model_<wbr>parts</code>
+        for the page models of a page sequence. All three call
+        <code class="methodname">VM.stack_<wbr>actual</code> with the prototype they
+        looked up by name.</p>
+</section>
+</section>
+<section id="dev-processing-ports" class="section">
+<h2 class="title"><span class="label">10.6. </span>Ports and Connections</h2>
+<p class="para"><span id="dev-processing-ports-indexterm-1" class="indexterm"></span><span id="dev-processing-ports-indexterm-2" class="indexterm"></span><span id="dev-processing-ports-indexterm-3" class="indexterm"></span><span id="dev-processing-ports-indexterm-4" class="indexterm"></span>Some flow objects take their content in more than one place: a
+      table part has a header and a footer beside its rows, a fraction a
+      numerator and a denominator, a page sequence the regions of its
+      page models (<a class="xref" href="pages.html#pages-ports">Section 18.3.1, “What flows where” in <cite>User's Guide</cite></a>). The standard calls
+      those places ports. The content of a flow object goes to its
+      principal port unless a <code class="literal">label:</code> sends it to
+      another. A backend, however, is called in one order, and the
+      builder interface wants a table part as "the rows, then the header,
+      then the footer" wherever the stylesheet wrote the header. So the
+      context has to hold content back, and that is all the machinery of
+      this section does: it decides, for every call, whether it goes to
+      the backend now or onto a queue that is handed over later.</p>
+<p class="para">The queue is a <code class="classname">SaveFOTBuilder</code>, a list
+      of recorded calls (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>), and the switch
+      is <code class="methodname">FotSink<wbr>.set_save</code>: while the sink has a
+      queue, every call it gets is recorded there and no backend is
+      called. The context keeps two stacks to know what the switch has
+      to be.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">connectable_<wbr>stack</code></dt>
+<dd class="listitem"><p class="para">The flow objects open that have ports, innermost first.
+            A <code class="classname">ConnectableRec</code> holds its ports, each
+            a <code class="classname">PortRec</code> with the labels that lead to
+            it and its queue (<code class="property">save</code>); the labels
+            that lead to its principal port
+            (<code class="property">principal_<wbr>port_<wbr>labels</code>); the
+            <code class="property">flow_obj_<wbr>level</code> it was made at; and a
+            copy of the style stack as it was then
+            (<code class="property">style_<wbr>stack</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">connection_<wbr>stack</code></dt>
+<dd class="listitem"><p class="para">Where the calls go now. A
+            <code class="classname">ConnectionRec</code> names a queue
+            (<code class="property">save</code>, null for the backend itself) and
+            a style stack (<code class="property">style_<wbr>stack</code>, null for
+            the context's own). The bottom of the stack is the base
+            connection the constructor makes, with both null.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The arm of a class with ports does this, here for a table
+      part:</p>
+<pre class="programlisting">
+<code class="language-scaly">sg.start_table_part_serial(dnic_v)
+<span class="k">let</span> hdr_save SaveFOTBuilder.make(phost)
+<span class="k">let</span> ftr_save SaveFOTBuilder.make(phost)
+<span class="c">; labels: the symbols header and footer; saves: the two queues</span>
+<span class="n">this</span>.push_ports(labels, saves, phost)
+<span class="n">this</span>.process_flow_obj_content(sosofo)
+<span class="n">this</span>.pop_ports()
+sg.start_table_part_header()
+sg.emit_saved(hdr_save)
+sg.end_table_part_header()
+sg.start_table_part_footer()
+sg.emit_saved(ftr_save)
+sg.end_table_part_footer()
+sg.end_table_part_serial()</code></pre>
+<p class="para"><span id="dev-processing-ports-indexterm-5" class="indexterm"></span><span id="dev-processing-ports-indexterm-6" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.push_<wbr>ports</code> makes the
+      connectable. While the content is carried out, whatever has no
+      label goes on to the backend as before: that is the principal
+      port. A sosofo of the kind <code class="constant">SOSO_LABEL</code> calls
+      <code class="methodname">ProcessContext<wbr>.start_<wbr>connection</code> with its
+      symbol, which goes through the connectables from the innermost
+      outwards and through the labels of each (symbols are interned, so
+      the comparison is of two pointers). At the first port that has the
+      label, <code class="methodname">ProcessContext<wbr>.restore_<wbr>connection_port</code>
+      pushes a connection to that port's queue, and
+      <code class="methodname">ProcessContext<wbr>.apply_<wbr>conn_<wbr>target</code> throws
+      the switch. The labelled content is carried out into the queue,
+      between a <code class="methodname">FotSink<wbr>.start_node</code> and a
+      <code class="methodname">FotSink<wbr>.end_node</code> of the node that is
+      current. <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code>
+      pops the connection and throws the switch back. When all the
+      content is done the arm pops the connectable and plays each queue
+      back between the calls that say which port it is
+      (<code class="methodname">FotSink<wbr>.emit_<wbr>saved</code>). The same shape, with
+      other names, is the arm of <code class="literal">fraction</code>,
+      <code class="literal">script</code>, <code class="literal">mark</code>,
+      <code class="literal">fence</code>, <code class="literal">radical</code>,
+      <code class="literal">math<span class="nb">-o</span>perator</code>, <code class="literal">multi<span class="nb">-m</span>ode</code>
+      (whose ports are the modes its
+      <code class="literal">multi-<wbr>modes:</code> names, so that they are known only
+      when it is carried out) and <code class="literal">page<span class="nb">-s</span>equence</code>.</p>
+<p class="para">Four things complicate this, and each has its record.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What is sent to a port inherits through the port</dt>
+<dd class="listitem"><p class="para">A header written deep inside a row group must not take
+            the characteristics of the flow objects between it and the
+            table part: it is not their content. So a connection does
+            not use the context's style stack. It gets a copy of the
+            copy its connectable took when it was pushed, and every push
+            and pop while the connection is open is made on that copy.
+            <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>
+            answers the stack of the top connection, or the context's
+            own (<a class="xref" href="dev-processing.html#dev-processing-current-stack">Section 10.10.16</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A port may be connected twice at once</dt>
+<dd class="listitem"><p class="para">Content labelled for a port inside content labelled for
+            the same port cannot be recorded onto the queue that is
+            being filled. <code class="property">connected</code> of the port
+            counts the connections open; the second and further ones
+            record onto a queue of their own
+            (<code class="methodname">SaveFOTBuilder<wbr>.make_node</code>, which
+            also keeps the node and the mode to bracket the playing
+            back), kept in <code class="property">save_queue</code> of the port.
+            When the count is back at zero those are played into the
+            port's queue (<code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code>),
+            in the order they were begun.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A label may lead to the principal port</dt>
+<dd class="listitem"><p class="para"><span id="dev-processing-ports-indexterm-7" class="indexterm"></span><code class="literal">content<span class="nb">-m</span>ap:</code> gives the ports of a flow
+            object other labels, and with <code class="literal">#f</code> in the
+            place of a port it makes a label lead to the principal port.
+            <code class="methodname">ProcessContext<wbr>.start_<wbr>map_<wbr>content</code>
+            rewrites the labels of the nearest connectable of this
+            flow object level, and makes one without ports where there
+            is none. Content with such a label that stands directly in
+            the flow object simply goes where the calls go
+            (<code class="methodname">ProcessContext<wbr>.restore_<wbr>connection_<wbr>principal</code>).
+            From further in it cannot: other flow objects are open
+            between. It is recorded and the queue parked in a
+            <code class="classname">PrincipalQueueRec</code> under the level of
+            the connectable;
+            <code class="methodname">ProcessContext<wbr>.end_<wbr>flow_obj</code> plays it
+            when the level has come back there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A label may lead nowhere</dt>
+<dd class="listitem"><p class="para">Then <code class="methodname">ProcessContext<wbr>.start_<wbr>connection</code>
+            says "no port for label ..." and the content follows where
+            the calls go. Since no connection was pushed, the matching
+            <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code> must
+            pop none: <code class="property">n_bad_follow</code> of the top
+            connection counts such labels, and an end with a count above
+            zero only lowers it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two smaller relatives use the same parts.
+      <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>
+      (<code class="methodname">ProcessContext<wbr>.start_<wbr>discard_<wbr>labeled</code>) is
+      a connectable with one port whose queue is never played back.
+      And the <code class="literal">mark:</code> of an
+      <code class="literal">emphasizing<span class="nb">-m</span>ark</code> is a sosofo that must be handed
+      over before the content, so its arm pushes a bare connection to a
+      queue (<code class="methodname">ProcessContext<wbr>.push_<wbr>principal_port</code>:
+      no connectable, no copy of the styles, no node), carries the mark
+      out, pops it and plays the queue.</p>
+</section>
+<section id="dev-processing-tables" class="section">
+<h2 class="title"><span class="label">10.7. </span>Tables</h2>
+<p class="para"><span id="dev-processing-tables-indexterm-1" class="indexterm"></span><span id="dev-processing-tables-indexterm-2" class="indexterm"></span><span id="dev-processing-tables-indexterm-3" class="indexterm"></span>The five classes of a table
+      (<a class="xref" href="tables.html#tables-objects">Section 20.1, “The flow objects of a table” in <cite>User's Guide</cite></a>) are processed like others, but
+      they share a state, because a cell needs things that were said
+      elsewhere: the style of its column, the style of its row, and
+      which column it is in when it does not say.
+      <code class="property">table_<wbr>stack</code> is a chain of
+      <code class="classname">TableRec</code>, one for each table open (a table
+      in a cell is a second one):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> TableRec
+(
+    prev: ref[TableRec]?
+    host: ref[Page]                  <span class="c">; the region of the bracket the table was begun in</span>
+    <span class="k">var</span> row_style: ref[ELObj]?       <span class="c">; the style of the row open</span>
+    <span class="k">var</span> current_column: int          <span class="c">; where the next cell or column goes</span>
+    <span class="k">var</span> in_row: bool
+    <span class="k">var</span> n_columns: int               <span class="c">; the widest row so far</span>
+    <span class="k">var</span> row_connectable_level: int   <span class="c">; the ports open when the row began</span>
+    <span class="k">var</span> covered: ref[Array[int]]     <span class="c">; for each column: rows a spanning cell still covers</span>
+    <span class="k">var</span> column_styles: ref[Array[ref[Array[ref[ELObj]?]]?]]
+)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table</code></dt>
+<dd class="listitem"><p class="para">Pushes a <code class="classname">TableRec</code>, calls
+            <code class="methodname">FotSink<wbr>.start_<wbr>table</code>, and makes the
+            four borders of the table: for each, the style the
+            <code class="literal">make</code> gave or else the actual value of
+            <code class="literal">table-<wbr>border</code> is pushed, one call says the
+            border, and the style is popped
+            (<code class="methodname">ProcessContext<wbr>.emit_<wbr>table_<wbr>border</code>).
+            After the content it closes a row left open, fills the rows
+            that cells of the last rows still span
+            (<code class="methodname">ProcessContext<wbr>.cover_<wbr>spanned_rows</code>)
+            and pops the record.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-p</span>art</code></dt>
+<dd class="listitem"><p class="para">Begins the columns anew -- a part has its own -- and is
+            the flow object with the ports <code class="literal">header</code> and
+            <code class="literal">footer</code> shown above.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table-<wbr>column</code></dt>
+<dd class="listitem"><p class="para">Tells the backend the column
+            (<code class="methodname">FotSink<wbr>.table_<wbr>column</code>) and keeps
+            the style of the <code class="literal">make</code> for the cells:
+            <code class="methodname">ProcessContext<wbr>.add_<wbr>table_<wbr>column</code>
+            files it under the column and the number of columns it
+            spans. A column without a number takes
+            <code class="property">current_<wbr>column</code>, which then moves
+            on.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-r</span>ow</code></dt>
+<dd class="listitem"><p class="para">Pushes no style. The style is kept in
+            <code class="property">row_style</code> and pushed for every cell:
+            a row is no ancestor of its cells in what the backend is
+            told.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-c</span>ell</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-processing-tables-indexterm-4" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>table_cell</code>
+            begins a row where none is open, or where the cell says
+            <code class="literal">starts<span class="nb">-r</span>ow?:</code>. It pushes the style of the
+            column the cell is in, then the style of the row, each as a
+            sequence around the cell, then the cell's own; works out the
+            characteristic that may be computed
+            (<code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>); calls
+            <code class="methodname">FotSink<wbr>.start_<wbr>table_cell</code>; notes
+            which columns the cell covers and for how many rows
+            (<code class="methodname">ProcessContext<wbr>.note_<wbr>table_cell</code>);
+            makes the four borders of the cell from the actual values of
+            the four cell border characteristics; carries the content
+            out; and unwinds all of it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The column of a cell must be known before its styles are
+      pushed, and the styles before the computed characteristics are
+      worked out. That is why four characteristics of a cell --
+      <code class="literal">column-<wbr>number:</code>,
+      <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>,
+      <code class="literal">starts<span class="nb">-r</span>ow?:</code> and
+      <code class="literal">ends<span class="nb">-r</span>ow?:</code> -- are not in the side chain even
+      where they are computed: they are evaluated on the main chain when
+      the <code class="literal">make</code> is, and are in the record before the
+      context sees the flow object.</p>
+<p class="para"><code class="methodname">ProcessContext<wbr>.end_<wbr>table_row</code> is where
+      a table becomes a grid. For every column up to the widest row seen
+      it looks at <code class="property">covered</code>: a column that no cell of
+      this row and no spanning cell from above covers gets a cell made
+      here, with the defaults and no content, and one more cell, marked
+      <code class="property">missing</code>, is made behind the last column for
+      the backend to close the row with. Then every count goes down by
+      one. A row is also ended by
+      <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code>, when it
+      was begun under the connection that ends
+      (<code class="property">row_connectable_<wbr>level</code>): cells sent to a
+      port without a row around them do not leave their row open
+      behind the connection.</p>
+<p class="para">A row or a cell outside of any table is reported ("table-row
+      flow object not inside a table") and is its content. What the
+      layout makes of the calls is
+      <a class="xref" href="dev-layout.html#dev-layout-tables">Section 13.10</a>.</p>
+</section>
+<section id="dev-processing-pages" class="section">
+<h2 class="title"><span class="label">10.8. </span>Page Sequences, the Page Type and Indirect Sosofos</h2>
+<p class="para"><span id="dev-processing-pages-indexterm-1" class="indexterm"></span>A <code class="literal">simple-<wbr>page-<wbr>sequence</code>
+      (<a class="xref" href="pages.html#pages-simple">Section 18.1, “The simple page” in <cite>User's Guide</cite></a>) has six sosofos for its headers
+      and footers, and each may come out differently on a first page and
+      on a front page. The context does not know pages, so it carries
+      each of the six out four times, once for every combination, and
+      lets the backend choose:
+      <code class="property">have_page_type</code> is set,
+      <code class="property">page_type</code> goes from 0 to 3, and each part is
+      bracketed with
+      <code class="methodname">FotSink<wbr>.start_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>
+      and the number of its type and part. A sosofo of the kind
+      <code class="constant">SOSO_PAGE_TYPE</code>, which is what
+      <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> and
+      <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code> give, carries out one of its two
+      parts by the bit of <code class="property">page_type</code> it asks for.
+      Without a page type it makes nothing -- and that is true only
+      before the first simple page sequence of a document, for the
+      context never takes the page type back, exactly as the original
+      does not: in the content behind the headers, and in everything
+      after, such a sosofo answers for the last type, first and front
+      page.</p>
+<p class="para"><span id="dev-processing-pages-indexterm-2" class="indexterm"></span>A <code class="literal">page<span class="nb">-s</span>equence</code>
+      (<a class="xref" href="pages.html#pages-models">Section 18.3, “Page models” in <cite>User's Guide</cite></a>) has no characteristics of its own
+      to work out, but its page models hold sosofos.
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>page_<wbr>model_<wbr>parts</code>
+      asks for the actual values of the four characteristics that name
+      page models, and for each model, once, carries out what it
+      generates: the header and the footer of each region and the
+      decoration areas, each between
+      <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>model_part</code> and
+      <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>model_part</code> with a number
+      made of the part's serial and what it is
+      (<code class="constant">MODEL_<wbr>PART_<wbr>HEADER</code>,
+      <code class="constant">MODEL_<wbr>PART_<wbr>FOOTER</code>,
+      <code class="constant">MODEL_<wbr>PART_<wbr>DECORATION</code>). A model may hold a
+      procedure in the place of a sosofo; it is called here
+      (<code class="methodname">ProcessContext<wbr>.process_<wbr>model_<wbr>sosofo</code>),
+      so with the node of the page sequence as the current one
+      (<a class="xref" href="pages.html#pages-generated">Section 18.3.2, “Headers, footers and decoration” in <cite>User's Guide</cite></a>). The same walk collects the
+      ports the regions take. They become the ports of the page
+      sequence, whose content is then carried out as that of any flow
+      object with ports, each queue handed over as a part of the kind
+      <code class="constant">MODEL_<wbr>PART_PORT</code>.</p>
+<p class="para"><span id="dev-processing-pages-indexterm-3" class="indexterm"></span><span id="dev-processing-pages-indexterm-4" class="indexterm"></span>An indirect sosofo is one whose content depends on the page it
+      lands on: the number of that page, the number of pages there are.
+      The context cannot know either while it processes. It solves this
+      with a second run. Both kinds of page sequence number themselves
+      while their headers, footers and model parts are carried out
+      (<code class="property">part_sequence</code>, from
+      <code class="property">sequences</code>; -1 everywhere else).
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>indirect</code> then
+      has three cases. Outside of what a page model or a header
+      generates, or under a backend that sets no pages
+      (<code class="methodname">FotSink<wbr>.sets_<wbr>indirect</code>), it refuses, once
+      for a run, with a message. Without the pages of a first run
+      (<code class="property">layout</code> is null) it makes nothing and sets
+      <code class="property">indirect_<wbr>pending</code>; the command line sees
+      that when the context is done, asks the builder what its pages are
+      (<code class="methodname">PdfFOTBuilder<wbr>.measure</code>), and processes
+      the document again with a new builder and a new context that was
+      given those numbers
+      (<code class="methodname">ProcessContext<wbr>.set_<wbr>layout</code>). And with
+      them, it carries the sosofo out once for every page of its page
+      sequence, each time between
+      <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>choice</code> with the page
+      and <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>choice</code>, and the
+      backend sets the one of the page it is laying out. Since the
+      numbers come from a layout made without the sosofo, nothing it
+      makes may move a page break; that is the reason it is taken only
+      in headers, footers and decoration areas.</p>
+</section>
+<section id="dev-processing-again" class="section">
+<h2 class="title"><span class="label">10.9. </span>An Element Processed Again by Itself</h2>
+<p class="para"><span id="dev-processing-again-indexterm-1" class="indexterm"></span><span id="dev-processing-again-indexterm-2" class="indexterm"></span>An editor that keeps the engine between two settings of a
+      document (<a class="xref" href="dev-session.html">Chapter 15</a>) changes one paragraph and
+      wants its pages. Processing is the larger half of a run, and
+      nearly all of it would give what it gave before. The PDF backend
+      therefore keeps what each element made, and the context helps it
+      in two ways. Both are asked of the sink for every node, and a sink
+      without that backend, or one that is recording for a port,
+      answers no.</p>
+<p class="para"><em class="emphasis">An element that did not change is taken, not
+      processed.</em> In a run over a changed document
+      <code class="methodname">FotSink<wbr>.take_node</code> is asked before
+      anything else is done for a node. Where the builder has a record
+      of what that element made in that mode, and the element is not the
+      one that changed nor on the way to it, the builder puts the old
+      nodes of its tree where the new ones would go and answers true
+      (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>).
+      <code class="methodname">ProcessContext<wbr>.process_node</code> returns at
+      once: no bracket, no rule, no call.</p>
+<p class="para"><em class="emphasis">The element that changed is processed without what
+      it is in.</em> A change in a paragraph of a section of a
+      chapter would still mean evaluating the rules of the book, the
+      chapter and the section to come to the paragraph. To avoid that,
+      the context writes down what it is each time an element is about
+      to be processed:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> NodeCapture
+(
+    style: ref[StyleStack]            <span class="c">; a copy of the style stack</span>
+    flow_obj_level: int
+    connectable: ref[ConnectableRec]?
+    connectable_level: int
+    have_page_type: bool
+    page_type: int
+    sequences: int
+    part_sequence: int
+    rule_use: int                     <span class="c">; how the rule being evaluated was come to</span>
+)</code></pre>
+<p class="para">The command line gives the context an array for these and a
+      region to make them in
+      (<code class="methodname">ProcessContext<wbr>.set_<wbr>captures</code>); both
+      belong to what is kept between runs. In step 3 of
+      <code class="methodname">ProcessContext<wbr>.process_node</code> a capture is
+      made if the backend names a number for the element
+      (<code class="methodname">FotSink<wbr>.capture_id</code>: the number the
+      builder knows it by, <a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>) and if
+      the context is in a state a capture can describe
+      (<a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>). For a change, the
+      command line finds the innermost element that holds all that
+      changed and has a capture
+      (<code class="methodname">PdfFOTBuilder<wbr>.resume_at</code>), lets the
+      builder open the place its old nodes stood at, and calls
+      <code class="methodname">ProcessContext<wbr>.resume</code> with the node and
+      the capture. That procedure writes the fields of the capture back
+      into the context -- the style stack as a fresh copy -- and calls
+      <code class="methodname">ProcessContext<wbr>.process_node</code> in the
+      initial mode. The rule of the element then finds the styles, the
+      flow object level, the ports, the page type and the rule above it
+      as they were, and nothing around it was evaluated. Where no
+      element qualifies, the document is processed from its root, with
+      every element that did not change taken.</p>
+<p class="para">A run over a changed document is made by the interpreter and
+      the builder of the run before, on the memory that run left;
+      nothing either of them worked out for the document is given back
+      between the two (<a class="xref" href="dev-session.html#dev-session-kept">Section 15.2</a>). That is
+      what allows a capture, which lies on a page of the run that set
+      the document whole, to be read in a later one.</p>
+<p class="para">The capture is cheap because it copies little. The style stack
+      is an array of pointers; the entries they point to lie in the
+      regions of the brackets around the element, and those regions are
+      kept for exactly that reason
+      (<a class="xref" href="dev-processing.html#dev-processing-captured-region">Section 10.10.4</a>). The
+      connectables are not copied at all.</p>
+</section>
+<section id="dev-processing-hold" class="section">
+<h2 class="title"><span class="label">10.10. </span>What Must Hold</h2>
+<section id="dev-processing-bracket" class="section">
+<h3 class="title"><span class="label">10.10.1. </span>What the Evaluation of a Node Allocates Dies With Its Bracket: What Must Outlive It Is Copied Out or Made on the Run Arena</h3>
+<p class="para"><span id="dev-processing-bracket-indexterm-1" class="indexterm"></span><span id="dev-processing-bracket-indexterm-2" class="indexterm"></span><span id="dev-processing-bracket-indexterm-3" class="indexterm"></span>The original collects garbage. This engine allocates in
+        regions and frees a region as a whole
+        (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>), and processing is where
+        most of the garbage of a run is made: every intermediate value
+        of a rule, the tree of the sosofo, the records of the flow
+        objects, the styles, the machines made for single evaluations,
+        the entries of the style stack, the queues of the ports. All of
+        that is dead when the node is done, because by then it has been
+        turned into calls. So
+        <code class="methodname">ProcessContext<wbr>.process_node</code> brackets
+        each node:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> saved_region <span class="n">this</span>.interp.get_eval_region()
+<span class="k">let</span> parent <span class="n">this</span>.interp.get_host()
+<span class="k">let</span> scratch parent.allocate_exclusive_page()
+<span class="k">let</span> saved_memo_for <span class="n">this</span>.interp.get_memo_for()
+<span class="k">let</span> saved_memo <span class="n">this</span>.interp.get_memo_region()
+<span class="k">let</span> memo scratch.allocate_exclusive_page()
+<span class="k">let</span> saved_views <span class="n">this</span>.interp.get_view_region()
+<span class="k">let</span> views scratch.allocate_exclusive_page()
+<span class="n">this</span>.interp.set_eval_region(scratch)
+<span class="n">this</span>.interp.set_memo(scratch, memo)
+<span class="n">this</span>.interp.set_views(views)
+<span class="c">; ... the node is processed ...</span>
+<span class="n">this</span>.interp.set_eval_region(saved_region)
+<span class="n">this</span>.interp.set_memo(saved_memo_for, saved_memo)
+<span class="n">this</span>.interp.set_views(saved_views)
+parent.deallocate_exclusive_page(scratch)</code></pre>
+<p class="para"><code class="methodname">Interpreter<wbr>.get_host</code> is the page
+        every allocation "of the interpreter" is made on. Outside of
+        processing it is the run arena, which lives as long as the run.
+        Inside a bracket it is the bracket's region
+        (<code class="property">eval_region</code>). Brackets nest as the
+        recursion does, each region taken from the one around it, and
+        the one invariant that makes freeing safe is the direction of
+        the pointers: something in an inner region may point into an
+        outer one, never the other way.</p>
+<p class="para">A bracket is three regions. The second, the memo region, is
+        for what a value fills in lazily after it was made: the array a
+        node list works out on demand, the flat form of a string put
+        together from pieces. Such storage must not lie behind the
+        value in the value's own region, for reasons that are the frame
+        mark's (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>);
+        <code class="methodname">Interpreter<wbr>.memo_host</code> sends it to the
+        memo region of the bracket when the value was made in that
+        bracket, and to the run arena otherwise. The third, the view
+        region, holds the buffers of lazy node lists
+        (<code class="methodname">Interpreter<wbr>.view_host</code>), which the
+        frame mark takes back frame by frame. Both are taken from the
+        first and go with it.</p>
+<p class="para">What has to hold follows from that.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Whatever is allocated on
+            <code class="methodname">Interpreter<wbr>.get_host</code> while a node
+            is processed is gone when the node is done. A backend that
+            keeps something of a call copies it in the call; a queue
+            copies what it records onto its own page
+            (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">What the interpreter itself must keep is made on
+            <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code>, the run
+            arena whatever bracket is open: interned symbols and
+            identifiers, the value of a definition that is forced while
+            a rule runs, the number of a port of a page model
+            (<code class="methodname">Interpreter<wbr>.port_id</code>). A list a
+            characteristic's record keeps beyond the call is made again
+            there (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> for
+            page models and for <code class="literal">line<span class="nb">-d</span>ash:</code>): the list
+            the stylesheet's expression gave lies in the bracket.</p>
+</li>
+<li class="listitem"><p class="para">A new place that opens a bracket restores all three
+            regions and sets all three. There is one such place beside
+            <code class="methodname">ProcessContext<wbr>.process_node</code>: the
+            arm of <code class="literal">entity</code> gives the content of every
+            file it writes a bracket of its own, so that a rule that
+            writes a thousand files does not hold the garbage of all of
+            them until it returns. A bracket that sets the region and
+            forgets <code class="methodname">Interpreter<wbr>.set_memo</code> is not
+            wrong, only wasteful: its memos go to the run arena and stay
+            there.</p>
+</li>
+<li class="listitem"><p class="para">The region is changed only through
+            <code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code>, which
+            tells the frame mark; writing the field would leave the mark
+            believing in a region that is gone.</p>
+</li>
+</ul>
+</div>
+<p class="para">A pointer that breaks the rule reads freed memory. That is
+        often invisible: the page is still there, with its old content,
+        until something else is allocated on it. The engine's suites
+        therefore run parts of themselves with every released page
+        overwritten (<code class="envar">SCALY_<wbr>POISON</code>:
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code>,
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>); a change to
+        what lives where is run that way before it is believed.</p>
+</section>
+<section id="dev-processing-host" class="section">
+<h3 class="title"><span class="label">10.10.2. </span>A Record That Is Added To by Nodes Further In Allocates on Its Own <code class="property">host</code></h3>
+<p class="para">A <code class="classname">TableRec</code>, a
+        <code class="classname">ConnectableRec</code>, a
+        <code class="classname">PortRec</code> and a
+        <code class="classname">PrincipalQueueRec</code> are made in one bracket
+        and written to from brackets inside it: a cell three elements
+        further in adds to the coverage of its table, a label adds a
+        queue to a port. Each of these records has a field
+        <code class="property">host</code>, the region that was current when it
+        was made, and everything it comes to own later is allocated
+        there -- the new array of queues in
+        <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code>, the
+        queue of a second connection, the list of column styles -- and
+        not on <code class="methodname">Interpreter<wbr>.get_host</code>, which at
+        that moment is the inner bracket. An array made in the inner
+        bracket and hung into the outer record is the pointer from
+        outside in that the rule above forbids: it dangles as soon as
+        the inner node is done, and the next cell reads it.</p>
+<p class="para">The stack of the loop guard has no bracket to belong to; it
+        lies on the page of the context itself.</p>
+</section>
+<section id="dev-processing-column-style" class="section">
+<h3 class="title"><span class="label">10.10.3. </span>A Style That Is Pushed After Its Bracket Is Done Keeps the Bracket</h3>
+<p class="para"><span id="dev-processing-column-style-indexterm-1" class="indexterm"></span>A style lies in the bracket its <code class="literal">make</code> was
+        evaluated in, and that is enough as long as it is pushed and
+        popped while that bracket is open -- which is so for every flow
+        object but one. The style of a
+        <code class="literal">table-<wbr>column</code> is kept in the
+        <code class="classname">TableRec</code> and pushed by the cells, long
+        after the column was carried out. Where the columns are made by
+        the rule of the table itself that is the table's bracket and
+        still open. But a document may have an element for each column
+        beside its rows, and then the style lies in the bracket of that
+        element, which is done before the first cell comes.</p>
+<p class="para"><code class="methodname">ProcessContext<wbr>.add_<wbr>table_<wbr>column</code>
+        therefore sets <code class="property">keep_until</code> to the region of
+        the table's bracket whenever it files a style, and
+        <code class="methodname">ProcessContext<wbr>.process_node</code> looks at
+        the field before it frees: while it is set and is not this
+        bracket's own region, the region is not freed. The bracket of
+        the table clears the field and frees itself, and everything
+        taken from it goes along. The price is that from the first such
+        column to the end of the node that made the table nothing under
+        it is freed. The style of a row is used only while the row is
+        open and needs none of this.</p>
+<p class="para">Without the field the cells push a style out of a freed
+        region: the engine ends in
+        <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code>, or, with
+        released pages overwritten, does not end at all and loses the
+        characteristics of the column without a word. Anything new that
+        stores a value of a rule in a record of the context and uses it
+        after the node is done has the same choice: make it on the
+        record's <code class="property">host</code>, or keep the bracket.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>columnstyles.dsl</code> is
+        the document with such columns.</p>
+</section>
+<section id="dev-processing-captured-region" class="section">
+<h3 class="title"><span class="label">10.10.4. </span>The Region of a Bracket Stays if an Element in It Was Captured, and No Element Is Captured in a Bracket That Was Not</h3>
+<p class="para"><span id="dev-processing-captured-region-indexterm-1" class="indexterm"></span>A <code class="classname">NodeCapture</code> holds a copy of the style
+        stack's array, and the entries in it lie in the brackets of the
+        elements around the captured one: each was pushed by the rule of
+        one of them. A capture is used in a later run, when all those
+        brackets are long done. So they must not be freed.
+        <code class="methodname">ProcessContext<wbr>.process_node</code> counts every
+        capture in <code class="property">captured_<wbr>count</code>, remembers the
+        count when it opens a bracket, and at the end frees the region
+        only if the count is what it was: if no element inside was
+        captured, nothing points here. The leaves of the document, which
+        are most of its elements, are freed as ever.</p>
+<p class="para">The second half of the rule makes the first sufficient. An
+        element that is not captured -- because it is in a table, in a
+        mode, in a port -- raises <code class="property">uncaptured</code> for
+        as long as it is open, and nothing is captured while that is
+        above zero. Otherwise an element inside it could be captured
+        while the bracket of the uncaptured one, which does not look at
+        the count, is freed around it.</p>
+<p class="para">A run for a host that keeps the engine therefore does not
+        give back the regions of its inner elements; that is part of
+        what such a host pays (<a class="xref" href="dev-session.html#dev-session-memory">Section 15.11</a>). A
+        run that captures nothing, which is every run of the command
+        line by itself, frees every bracket but those of the rule
+        above.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> sets its changes
+        a second time with every released page overwritten, which is
+        what shows a capture whose bracket went.</p>
+</section>
+<section id="dev-processing-capture" class="section">
+<h3 class="title"><span class="label">10.10.5. </span>Whatever a Context Carries From an Element Into Its Content, or From One Sibling to the Next, Is in <code class="classname">NodeCapture</code> or Is a Reason Not to Capture</h3>
+<p class="para">An element that is processed by
+        <code class="methodname">ProcessContext<wbr>.resume</code> must find the
+        context as it found it in the whole run. Every field of the
+        context that is written while one node is processed and read
+        while another is has to be accounted for, and there are only
+        two ways: it is put into the capture and written back, or the
+        state in which it matters is a state in which no capture is
+        made. As the code stands:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What is carried</th>
+<th class="entry" scope="col">How it is accounted for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the style stack</td>
+<td class="entry">captured, as a copy; written back as a copy of the copy, since the run pushes onto it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">flow_obj_<wbr>level</code>, <code class="property">connectable_<wbr>stack</code>, <code class="property">connectable_<wbr>level</code></td>
+<td class="entry">captured</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">have_page_type</code>, <code class="property">page_type</code>, <code class="property">sequences</code>, <code class="property">part_sequence</code></td>
+<td class="entry">captured</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">rule_use</code></td>
+<td class="entry">captured (<a class="xref" href="dev-processing.html#dev-processing-rule">Section 10.10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the mode</td>
+<td class="entry">no capture in a named mode; <code class="methodname">ProcessContext<wbr>.resume</code> processes in the initial one</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">connection_<wbr>stack</code></td>
+<td class="entry">no capture unless the base connection is the only one: what goes to a port is not captured</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">table_<wbr>stack</code>, with it <code class="property">keep_until</code></td>
+<td class="entry">no capture in a table</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">principal_<wbr>queues</code></td>
+<td class="entry">no capture while a queue is parked</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">layout</code></td>
+<td class="entry">no capture in the second run for indirect sosofos</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">uncaptured</code></td>
+<td class="entry">no capture under an element that was not captured</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The rule for a change is a question, and it is the first one
+        to ask of a new field of
+        <code class="classname">ProcessContext</code>: is it read by a node
+        other than the one that wrote it? If so it goes into
+        <code class="classname">NodeCapture</code>, into the one place that
+        makes a capture and into
+        <code class="methodname">ProcessContext<wbr>.resume</code>; or a condition
+        goes into the <code class="literal">if</code> that decides whether a
+        capture is made. The same question is asked of the builder for
+        what it carries (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>) and of
+        the layout (<a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>).</p>
+<p class="para">One field is neither captured nor a reason: the stack of the
+        loop guard. A resumed element begins with the stack as the run
+        left it, so a loop that runs through an element above it may be
+        found a round later than a whole run finds it. That is a
+        difference only in a document whose stylesheet is in error
+        already.</p>
+<p class="para">A field that is forgotten gives a wrong page only after a
+        change, only for the element that was resumed, and only in
+        documents that use the state in question. No suite that sets
+        documents whole can see it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> can: it draws
+        changes by chance in a document of parts in parts, has each set
+        by a kept engine and by a whole run, and compares the pages
+        byte for byte, with the rules they say. It also counts
+        <code class="property">resumed</code>, the changes for which no rule
+        around the changed element was evaluated, against the changes
+        that were in a part, and fails if the two differ: a condition
+        added too generously would otherwise make every change a whole
+        run, which passes every comparison and costs the time of the
+        whole document for every key.</p>
+</section>
+<section id="dev-processing-taken" class="section">
+<h3 class="title"><span class="label">10.10.6. </span>An Element That Is Taken Is Not Processed at All: A State That Runs From Sibling to Sibling Is a Reason to Refuse</h3>
+<p class="para"><span id="dev-processing-taken-indexterm-1" class="indexterm"></span>When <code class="methodname">FotSink<wbr>.take_node</code> answers true,
+        <code class="methodname">ProcessContext<wbr>.process_node</code> has done
+        nothing for the element and does nothing more. Every counter
+        the context would have moved while processing it stands where
+        it stood. For most of the context that is right, because what
+        an element does to it is undone when the element ends. It is
+        wrong for anything that one sibling leaves for the next, and a
+        table is exactly that: <code class="property">current_<wbr>column</code> and
+        <code class="property">covered</code> of the
+        <code class="classname">TableRec</code> are moved by each cell for the
+        cells behind it. A cell that was taken would leave its
+        neighbour in the wrong column. So the context does not even
+        ask while <code class="property">table_<wbr>stack</code> is set: within a
+        table every element is processed, in every run.</p>
+<p class="para">A new state of that kind in the context -- a count of items,
+        a memory of the element before -- is either a second reason not
+        to ask, written beside the first, or it is told to the builder
+        and recorded there with the element. The builder has reasons of
+        its own to refuse, which are about what it recorded
+        (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>).</p>
+</section>
+<section id="dev-processing-aside" class="section">
+<h3 class="title"><span class="label">10.10.7. </span>Content Leaves the Order of the Document Only Through <code class="methodname">FotSink<wbr>.set_save</code>, and Comes Back Only Through <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code></h3>
+<p class="para">The PDF backend records what each element made as the calls
+        that arrive between the start and the end of its node. Content
+        that is sent to a port does not arrive there: it arrives later,
+        outside its element, when the queue is played. A record made
+        without knowing that would be taken in a later run as the whole
+        of the element and would lack, or double, what went aside. The
+        sink therefore marks every queue when it begins to fill and
+        tells the builder when it comes back, and the builder does not
+        record an element if a queue begun in it came back outside it,
+        or one begun before it came back in it
+        (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).</p>
+<p class="para">The context's part in this is small and strict. It changes
+        where the calls go in one procedure,
+        <code class="methodname">ProcessContext<wbr>.apply_<wbr>conn_<wbr>target</code>, which
+        calls <code class="methodname">FotSink<wbr>.set_save</code>; it brings
+        content back with <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code>
+        and <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> and in no
+        other way. A new class with ports is written with
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>ports</code> and those
+        calls, like the others. What must not be written is a second
+        mechanism: a sosofo put aside in a field and carried out later
+        under another node, or a queue of the context's own. The
+        content would reach the builder late without the builder being
+        told, and the first change in such a document would set a stale
+        page. The context also captures nothing while a connection is
+        open (<a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>), since an
+        element whose calls go to a queue has no place in the builder's
+        tree to be resumed at.</p>
+</section>
+<section id="dev-processing-rule" class="section">
+<h3 class="title"><span class="label">10.10.8. </span>The Rule of a Node Is Told Behind <code class="methodname">FotSink<wbr>.start_node</code>, Goes Through a Port With the Content, and Is Told Again When a Rule Hands Back</h3>
+<p class="para"><span id="dev-processing-rule-indexterm-1" class="indexterm"></span><span id="dev-processing-rule-indexterm-2" class="indexterm"></span>With <code class="option"><span class="nb">--o</span>rigins</code> the page description says for
+        every line, mark and run which construction rule of the
+        stylesheet made it, and from which rule that one was come to
+        (<a class="xref" href="page-description.html#page-description-rules">Section 24.3.5, “Which rule made it” in <cite>User's Guide</cite></a>,
+        <a class="xref" href="dev-pages.html#dev-pages-rules">Section 14.10</a>). The builder can say it only
+        because the context tells it. <code class="property">ruled</code> is set
+        when the sink says rules
+        (<code class="methodname">FotSink<wbr>.says_<wbr>rules</code>), and then, for
+        every node, the context does two things in the loop of
+        <code class="methodname">ProcessContext<wbr>.process_node</code>, as soon as
+        <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code> has answered
+        a construction rule or none:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.rule_use := <span class="n">this</span>.rule_taken(rule, mode,
+    <span class="n">this</span>.match_spec.to_initial <span class="k">and</span> mode.get_name().get_size() &#60;&#62; <span class="n">0</span>)
+<span class="k">if</span> sg0 &#60;&#62; <span class="n">null</span>
+    sg0.node_rule(<span class="n">this</span>.rule_use)</code></pre>
+<p class="para">What is told is not a rule but a <em class="emphasis">use</em>: a
+        rule together with the use it was come to from, so that the same
+        rule reached from two places is two uses and a page can say the
+        whole chain. The builder keeps the table of rules and of uses;
+        <code class="methodname">ProcessContext<wbr>.rule_<wbr>taken</code> asks it
+        whether this rule, under the use being evaluated
+        (<code class="property">rule_use</code>, -1 at the root), is known
+        (<code class="methodname">FotSink<wbr>.use_<wbr>known</code>), and adds it where
+        it is not. A rule is known by two addresses, of its action and
+        of the mode, and described once
+        (<code class="methodname">FotSink<wbr>.rule_add</code>): the file, line and
+        character its messages would name, the mode it is a rule of, its
+        kind -- <code class="literal">element</code>, <code class="literal">default</code>,
+        <code class="literal">id</code>, <code class="literal">root</code>, or
+        <code class="literal">none</code> where no rule matched and the children
+        are processed -- and, for a rule of the initial mode taken while
+        a named mode is being processed, the name of that mode. (There
+        is no kind for a query rule, since the engine has none, and a
+        rule written with <code class="literal">or<span class="nb">-e</span>lement</code> is an element
+        rule.) At the end of the node <code class="property">rule_use</code> is
+        what it was before.</p>
+<p class="para">Four things about the order must hold.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Behind the start of the node, before anything
+            of the rule.</em> The builder attaches a use to the
+            node that <code class="methodname">FotSink<wbr>.start_node</code>
+            opened, and the rule is not known when that call is made:
+            the search comes after it. So
+            <code class="methodname">FotSink<wbr>.node_rule</code> is a call of its
+            own, and it comes before
+            <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> or
+            <code class="methodname">ProcessContext<wbr>.process_<wbr>children</code>.
+            A style rule is not told; only what builds is.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Through a port, with the content.</em>
+            While the sink records, the call is recorded with the rest
+            (<code class="constant">SV_NODE_RULE</code>). Told to the builder at
+            once, it would name the rule for whatever the builder has
+            open, and the content, when it is played back, would have
+            the rule of whoever plays it. For the same reason
+            <code class="methodname">ProcessContext<wbr>.connection_<wbr>start_node</code>
+            says the use again behind the node it opens at the head of a
+            queue. The questions and the additions to the tables, on the
+            other hand, are never recorded: they are answered at once,
+            whatever the content does.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Again, when a rule hands back.</em>
+            <code class="methodname">ProcessContext<wbr>.next_<wbr>match</code> tells the
+            rule it goes on to, as come to from the rule that asked.
+            When that one is done it puts
+            <code class="property">rule_use</code> back <em class="emphasis">and tells the
+            sink the old use again</em>, for what the asking rule
+            makes behind its <code class="literal">(next<span class="nb">-m</span>atch)</code> is its own
+            once more.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">In the capture.</em> A resumed element
+            is processed under the use it had; without
+            <code class="property">rule_use</code> in
+            <code class="classname">NodeCapture</code> its rule would be told
+            as come to from nothing, and the chain of everything in it
+            would be cut.</p>
+</li>
+</ul>
+</div>
+<p class="para">A wrong order does not fail a run. It makes a page say
+        another rule than the one that set a line, and an editor shows
+        that rule to its user.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds each
+        way a rule can be come to, once, in the document
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>rules.dsl</code> is the
+        stylesheet of: a root rule, a rule in a mode asked for by
+        another, a mode that goes on with the rules of the initial one,
+        the rule of an ID, <code class="literal">next<span class="nb">-m</span>atch</code>, a default
+        rule, cells whose paragraphs the rule of their row made, and an
+        element without a rule. <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
+        holds the rules of a resumed element against a whole run.</p>
+<p class="para">One thing about the names: <code class="literal">use</code> is a
+        keyword of Scaly and cannot be a field or a parameter. The code
+        says <code class="property">rule_use</code> for the field, and
+        <code class="literal">how</code> and <code class="literal">under</code> where a use
+        is passed.</p>
+</section>
+<section id="dev-processing-characteristic" class="section">
+<h3 class="title"><span class="label">10.10.9. </span>A New Kind of Characteristic Is an Arm in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> and Its Inverse in <code class="methodname">VM.ic_value_of</code>, and Two More in the Language Server</h3>
+<p class="para"><span id="dev-processing-characteristic-indexterm-1" class="indexterm"></span><span id="dev-processing-characteristic-indexterm-2" class="indexterm"></span><span id="dev-processing-characteristic-indexterm-3" class="indexterm"></span>Most new characteristics need nothing of this chapter: they
+        are of a kind there is, and what they owe is in
+        <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>. A new
+        <em class="emphasis">kind</em> is needed when the values are of a
+        shape no kind takes; a character or <code class="literal">#f</code> is
+        the one that was added last. Then:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A constant behind <code class="constant">IC_OPT_CHAR</code>, with
+            the next number, at the head of
+            <code class="classname">Style</code>, with a comment that says what
+            a value is and which field of
+            <code class="classname">InheritedC</code> holds it. Take a field
+            there is; a new field is a new thing for
+            <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> to copy
+            (<a class="xref" href="dev-processing.html#dev-processing-saved">Section 10.10.11</a>).</p>
+</li>
+<li class="listitem"><p class="para">An arm in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>
+            that converts a value into that field and sets the local
+            <code class="literal">ok</code>. Without it the procedure falls
+            through to "invalid value for ... characteristic" for every
+            value there is.</p>
+</li>
+<li class="listitem"><p class="para">An arm in <code class="methodname">VM.ic_value_of</code> that
+            makes the value again from the field. Without it the
+            procedure falls through to its last line and
+            <code class="literal">inherited-</code> and
+            <code class="literal">actual-</code> answer <code class="literal">#f</code>, at
+            status 0.</p>
+</li>
+<li class="listitem"><p class="para">In the language server, by the number of the kind:
+            <code class="methodname">notes.kind</code> in
+            <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>notes<wbr>.scaly</code>,
+            the words for what a value is, and
+            <code class="methodname">Knowledge<wbr>.initial_of</code> in
+            <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>knowledge<wbr>.scaly</code>,
+            the initial value as one writes it
+            (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The two arms of the engine must be inverse to each other,
+        and not for tidiness.
+        <code class="methodname">VM.resolve_set</code> turns every computed
+        value into a record through
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>, and a
+        specification as plain as <code class="literal">x: (inherited<span class="nb">-x</span>)</code>
+        hands it what <code class="methodname">VM.ic_value_of</code> made of
+        the record below. If the round trip changes the value, a
+        characteristic changes by being inherited through an
+        expression. The lists of the kinds above show what else the
+        first arm may owe: a value that must outlive the bracket is made
+        again on the run arena.</p>
+<p class="para">The backends take a characteristic by what it is (its
+        <code class="property">index</code>, or <code class="property">ext_setter</code>
+        for an extension) and not by its kind, so a new kind adds
+        nothing to them by itself. Two things are by kind all the same.
+        The backend of <code class="option"><span class="nb">-t f</span>ot</code> writes every
+        characteristic it is told, the value by its kind; a kind it has
+        no arm for comes out as a name with an empty value. And each
+        backend's procedure begins by returning for the kinds that only
+        the PDF backend makes something of (the page models, the column
+        set model, the dashes of a line): a new kind of that sort is
+        added to those lines.</p>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> reads the
+        server's table, which is read from the engine's, and for every
+        extension characteristic has the engine refuse a value of
+        another kind; the value it tries is in its table
+        <code class="literal">WRONG</code> by the number of the kind, and
+        <code class="literal">(list)</code> for a kind that is not there -- so a
+        new kind that takes a list needs a line. The
+        <code class="literal">inherited-</code> and <code class="literal">actual-</code>
+        side is held by the stylesheets <code class="literal">toy5</code> and
+        <code class="literal">toy6</code> of
+        <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code> for the kinds the
+        original has.</p>
+</section>
+<section id="dev-processing-ignored" class="section">
+<h3 class="title"><span class="label">10.10.10. </span>A Characteristic of the Kind <code class="constant">IC_IGNORED</code> Is Kept and Told Like Any Other: That Nothing Is Made of It Is Each Backend's Doing</h3>
+<p class="para"><span id="dev-processing-ignored-indexterm-1" class="indexterm"></span>The name suggests that the engine drops such a characteristic.
+        It does not. <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>
+        takes any value for it and keeps the object
+        (<code class="property">obj</code>); the style stack pushes it;
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code> hands it
+        to <code class="methodname">FotSink<wbr>.set_ic</code>;
+        <code class="literal">inherited-</code> and <code class="literal">actual-</code>
+        answer the object. "Ignored" is what happens at the far end:
+        the procedure of each backend that takes characteristics has no
+        arm for it.</p>
+<p class="para">Two sorts of characteristics are of this kind. The original
+        accepts a number of characteristics of the standard and renders
+        none of them, and they are installed so here
+        (<code class="methodname">Interpreter<wbr>.iicobj</code>). And a
+        <code class="literal">declare-<wbr>characteristic</code> with a public
+        identifier that the backend at work does not know becomes one
+        (<code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>),
+        so that a stylesheet written for one backend loads under
+        another.</p>
+<p class="para">Because the characteristic arrives all the same, a backend
+        may read it: the PDF backend takes
+        <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>, which is of the first sort,
+        by its index and reads the character out of the object. That is
+        how something is made of a characteristic of the standard that
+        the original ignores without a change to any other backend:
+        with a kind of its own, the backend of
+        <code class="option"><span class="nb">-t f</span>ot</code> would write it, and the output of that
+        backend is held byte for byte against the original's. An extension characteristic, which the original
+        does not have, gets a real kind instead.</p>
+<p class="para">The rule is that the statement "nothing is made of it" is
+        true of a characteristic and a backend, not of the kind. The
+        language server makes that statement to whoever writes a
+        stylesheet, and it derives it from the kind less a table of its
+        own, <code class="methodname">Knowledge<wbr>.set_<wbr>under</code>, the one
+        thing it says of a characteristic that it does not read from the
+        engine. A backend that comes to read another characteristic of
+        this kind owes a line there.
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the table
+        against the engine: each of the thirteen characteristics of the
+        kind is set and not set in one stylesheet under each of six
+        backends, and what is written must differ exactly where the
+        table says a backend reads it. A new characteristic of the kind
+        fails that test by name until the test's table
+        <code class="literal">TRIED</code> has a value to try it with.</p>
+</section>
+<section id="dev-processing-saved" class="section">
+<h3 class="title"><span class="label">10.10.11. </span>What a Backend Reads of a Characteristic's Record Must Be Copied by <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code></h3>
+<p class="para"><span id="dev-processing-saved-indexterm-1" class="indexterm"></span>A record handed to <code class="methodname">FotSink<wbr>.set_ic</code>
+        lies in the bracket of the node. While the sink records for a
+        port the record must outlive the bracket, and
+        <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> makes the copy
+        that goes onto the queue: the scalar fields as they are, the
+        strings and the symbol's name pinned to the queue's page, the
+        list of glyph substitution tables as a new array. Of
+        <code class="property">obj</code> it copies what a backend reads, each
+        in the way its kind allows: a colour and an inline space are
+        made again on the queue's page; the list of
+        <code class="literal">line<span class="nb">-d</span>ash:</code>, the list of page models and a
+        column set model are handed on as they are, since they are
+        values of the specification that lie on the run's arena; the
+        character of <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> is made again.
+        Every other object is left out of the copy.</p>
+<p class="para">So a backend that reads <code class="property">obj</code> for a kind
+        this procedure does not name reads null in everything that
+        went through a port. Without the lines for the dashes and
+        for the character of a broken line, a dashed rule in the
+        header of a table part is drawn solid and a listing there is
+        broken without the stylesheet's sign, while the same flow
+        objects in the rows are right. Whoever adds a kind with an object, or
+        lets a backend read the object of a kind it did not read, adds
+        the kind to this procedure in the same change; and the fixture
+        for it puts the flow object into a header, because no test of
+        the principal port can see the difference.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>ports.dsl</code> is that
+        fixture for the two: a head row and a body row make the same
+        cell, and the suite counts two dashed rules and the sign at
+        the end of every broken line in both.</p>
+</section>
+<section id="dev-processing-glue" class="section">
+<h3 class="title"><span class="label">10.10.12. </span>What Evaluates a Characteristic Lies in <code class="classname">VM</code>, and Every Such Evaluation Has a Machine of Its Own</h3>
+<p class="para">Two facts of the code decide where a new procedure about
+        characteristics can go. The modules use each other in one
+        direction: the machine uses the instructions, and the
+        instructions use <code class="classname">Style</code>. So
+        <code class="classname">Style</code> has the records, the conversions
+        and the stack, and whatever has to run code -- the five
+        procedures from <code class="methodname">VM.ic_value_of</code> to
+        <code class="methodname">VM.resolve_set</code> -- is in
+        <code class="classname">VM</code>, though by its subject it belongs to
+        the style stack. (The same order is why the constants
+        <code class="constant">CONVERT_<wbr>ALLOW_<wbr>BOOLEAN</code> and its two
+        neighbours are declared in <code class="classname">Style</code> and not
+        beside the procedure of the interpreter that takes them: a
+        module reads only the constants of modules declared before it,
+        <a class="xref" href="dev-port.html">Chapter 4</a>.)</p>
+<p class="para">And <code class="methodname">VM.eval</code> begins by emptying the
+        machine's stack. A value of a characteristic is asked for from
+        inside a primitive, that is, in the middle of an evaluation, and
+        answering it means evaluating another expression. That cannot
+        be done on the machine that asks.
+        <code class="methodname">VM.eval_<wbr>spec_<wbr>value</code> and
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> therefore
+        make a machine for each evaluation
+        (<code class="methodname">VM.make</code>) and give it what it needs:
+        the node and the variables of the style, the style stack, the
+        level, the list of dependencies. The body of a flow object macro
+        is the one thing evaluated on the context's own machine with a
+        style stack lent to it, and it can be, because the context's
+        machine is at rest whenever a sosofo is being carried out.</p>
+<p class="para">Such a machine lives in the bracket, and its two stacks
+        with it. A machine that grows a stack while the frame mark is
+        at work is one of the cases the mark must be told of
+        (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>); the fixture for it is a
+        characteristic whose expression recurses forty deep,
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>,
+        and what it shows when the rule is broken is a paragraph that
+        lost a characteristic at status 0.</p>
+</section>
+<section id="dev-processing-dispatch" class="section">
+<h3 class="title"><span class="label">10.10.13. </span>There Is One Dispatch for All Backends: A New Class Is One Arm, and What a Backend Does Not Do Ends in the Sink</h3>
+<p class="para"><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code>
+        has no branch on the backend, and must get none. The
+        transformation backend takes the same road as the six
+        others: its flow objects have styles that are pushed, its content
+        may be labelled for ports, and a characteristic with a computed
+        value is evaluated there although no procedure of that backend
+        takes it -- which is why a mistake in such an expression is
+        reported under every backend alike. What a backend does not
+        have, it does not have in the sink: a call for which it has no
+        arm there does nothing (<a class="xref" href="dev-fot.html#dev-fot-sink">Section 11.6.1</a>).</p>
+<p class="para">A new class of flow object is, on this side, a number among
+        the <code class="constant">FOC_PARAGRAPH</code> constants, one arm in the
+        chain, written after the shape of its neighbours, and its entry
+        in <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code> if it takes
+        no content. The name and the backends it is bound under are
+        <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>, its keywords
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>, its records the next
+        rule. The arm is easy to forget because nothing complains: a
+        class without one falls to the end of the chain and is its
+        content, as a class of another backend is.
+        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code> has a stylesheet for
+        each family of classes and runs it under the backends that
+        differ.</p>
+</section>
+<section id="dev-processing-nic" class="section">
+<h3 class="title"><span class="label">10.10.14. </span>A Record of Non-Inherited Characteristics Is Copied Before It Is Written, Once for a <code class="literal">make</code> and Once for Each Time It Is Carried Out</h3>
+<p class="para">The record of a class lives in three places and is written
+        in none of them twice. The compiler makes one in the
+        instruction (<code class="property">nic</code> of
+        <code class="classname">MakeFlowObjInsn</code>), with the constants in
+        it; for a flow object macro the instruction carries a whole
+        flow object as the prototype
+        (<code class="property">macro_<wbr>proto</code>, copied with
+        <code class="methodname">FlowObj<wbr>.macro_copy</code>), since a macro's
+        characteristics are slots of the flow object and no record. Every execution of the
+        instruction copies it into the new
+        <code class="classname">FlowObj</code>, because the instruction is
+        shared by every node the rule is evaluated for. And
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> copies it
+        again before the side chain writes the computed values,
+        because one flow object may be carried out more than once -- a
+        header for four page types, an indirect sosofo for every page, a
+        sosofo bound to a name and used twice -- and the values read
+        the style stack, which is not the same each time. A record
+        written without the copy carries the values of one use into the
+        next.</p>
+<p class="para">A class with a new record therefore owes more than the
+        record:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the record with <code class="function">make</code> (the values
+            of the class where a stylesheet says nothing: the context
+            hands a backend the defaults, never null) and
+            <code class="function">copy</code> (every field; a string pinned to
+            the new page with
+            <code class="methodname">InheritedC<wbr>.pin_<wbr>string</code>);</p>
+</li>
+<li class="listitem"><p class="para">arms in <code class="methodname">Convert<wbr>.make_<wbr>fo_nic</code>,
+            <code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code>,
+            <code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code> and
+            <code class="methodname">Convert<wbr>.is_<wbr>fo_<wbr>nic_key</code>;</p>
+</li>
+<li class="listitem"><p class="para">a place in the test that decides which classes are
+            copied at all. It is written twice, in
+            <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code> and
+            in <code class="methodname">ProcessContext<wbr>.resolve_nics</code>, as
+            a range of class numbers from
+            <code class="constant">FOC_LINK</code> to
+            <code class="constant">FOC_COLUMN_<wbr>SET_<wbr>SEQUENCE</code> and
+            <code class="constant">FOC_LINE_<wbr>FIELD</code> beside it. A new class
+            gets a number behind the range, and without a change to
+            both tests its record is neither made nor copied;</p>
+</li>
+<li class="listitem"><p class="para">the cast in its arm of the dispatch, which is the only
+            thing that says what lies behind the
+            <code class="classname">NICRef</code>;</p>
+</li>
+<li class="listitem"><p class="para">and the copy a queue makes of it when the flow object
+            is recorded for a port
+            (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">The stylesheets <code class="literal">bad4</code> and
+        <code class="literal">bad5</code> of
+        <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code> hold the two times a
+        value is converted: a constant that is wrong is reported once,
+        where it is written, when the stylesheet is loaded; a computed
+        one once for every flow object it is worked out for.</p>
+</section>
+<section id="dev-processing-pushpop" class="section">
+<h3 class="title"><span class="label">10.10.15. </span>A Style That Is Pushed Is Popped on Every Path, With the Same Emptiness</h3>
+<p class="para">Every arm begins with
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>fo_<wbr>style</code> and ends
+        with <code class="methodname">ProcessContext<wbr>.pop_<wbr>fo_<wbr>style</code>, and
+        both decide by the same question, whether the flow object has a
+        style: <code class="methodname">StyleStack<wbr>.push_<wbr>empty</code> is
+        answered by <code class="methodname">StyleStack<wbr>.pop_<wbr>empty</code>, a
+        real push by <code class="methodname">StyleStack.pop</code>. Between
+        the two, the flow object may turn out to make nothing --
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> answered
+        null -- and the calls to the backend are skipped. The pop is
+        not. A cell that pushed the styles of its column and its row
+        counts them and pops as many.</p>
+<p class="para">The level of the stack is compared with the levels the
+        entries were written at whenever a value is asked for, so a
+        level too many shifts every answer of
+        <code class="literal">inherited-</code> from there on. And an entry that
+        is not taken off stays in the array after the bracket it lies in
+        is freed. When a new arm is written from an old one, the thing
+        to look for is a <code class="literal">return</code> between the push and
+        the pop.</p>
+</section>
+<section id="dev-processing-current-stack" class="section">
+<h3 class="title"><span class="label">10.10.16. </span>The Style Stack Is Asked for Through <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>, Never Read From the Field</h3>
+<p class="para"><span id="dev-processing-current-stack-indexterm-1" class="indexterm"></span><code class="property">style_<wbr>stack</code> of the context is the stack of
+        the base connection only. Under a
+        <code class="literal">label:</code> the stack in force is another, the
+        connection's copy of what its flow object saw
+        (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>). Every push, every pop,
+        every question for an actual value and the machine of
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> take the
+        stack from
+        <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>.
+        Code that reads the field works for every document without
+        labels, and under a label pushes onto a stack nobody reads: the
+        header of a table loses the characteristics of its own flow
+        objects, or takes those of the rows it was written among.</p>
+<p class="para">The field is read in two places on purpose, where a capture
+        is made and where it is written back: a capture is made only on
+        the base connection, and the stack it copies is that one.</p>
+</section>
+<section id="dev-processing-mode-captured" class="section">
+<h3 class="title"><span class="label">10.10.17. </span>A Sosofo That Processes Nodes Carries the Mode of Its Evaluation, and Is Not Made Without One</h3>
+<p class="para">A primitive that gives a sosofo of the kinds
+        <code class="constant">SOSO_PROCESS_<wbr>CHILDREN</code> to
+        <code class="constant">SOSO_PROCESS_NODE</code> reads the machine's mode
+        and stores it in the sosofo
+        (<a class="xref" href="dev-processing.html#dev-processing-modes">Section 10.2.2</a>). Where the machine has
+        none -- the expression is a definition evaluated when the
+        stylesheet is loaded, say -- it reports "attempt to process
+        node in illegal context" and gives an error, and it does that
+        before it looks at its arguments, so that the message of a call
+        that is wrong in both ways is the one about the context. A new
+        primitive of the family does the same in the same order.</p>
+<p class="para">The check is not there for the message. A sosofo with no
+        mode is not inert:
+        <code class="methodname">ProcessContext<wbr>.sosofo_mode</code> answers the
+        context's mode for it, and the nodes are processed, in whatever
+        mode the context happens to be in when the sosofo is carried
+        out. The text of a document then comes out twice. The
+        stylesheets <code class="literal">diag7</code>,
+        <code class="literal">diag7b</code> and <code class="literal">diag7c</code> of
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/</code> hold the message, its
+        order and the output.</p>
+</section>
+<section id="dev-processing-loop" class="section">
+<h3 class="title"><span class="label">10.10.18. </span>A Node Is Not Processed Inside Its Own Processing: A New Way to Aim Processing at a Node Goes Through <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></h3>
+<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span>The children of a node cannot contain the node, so processing
+        children always ends. <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> can
+        name any node, the current one and its ancestors among them,
+        and a rule that does so has no bottom.
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> keeps
+        the nodes that are being processed by way of a node list in
+        <code class="property">node_stack</code>, each as a
+        <code class="classname">NodeStackEntry</code> of the element's index,
+        the number of its grove and the mode -- the mode compared as a
+        pointer, since the same node in two modes is the ordinary use of
+        modes and no loop. A node that is found there is not processed;
+        "node processing loop detected" is said at its place in the
+        document. Nodes without an element index are not kept: nothing
+        can select them from inside themselves.</p>
+<p class="para">The array only grows. A node that is done is not taken out;
+        <code class="property">node_stack_<wbr>depth</code> is lowered and the slot
+        is written over by the next.</p>
+<p class="para">The guard is on both paths a stylesheet can aim at a node
+        by. A sosofo of the kind
+        <code class="constant">SOSO_PROCESS_NODE</code>, which is what
+        <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code> and
+        <code class="literal">process-<wbr>first-<wbr>descendant</code> give, goes through
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> as a
+        member of a node list does. In the original only the node list
+        is guarded: a rule that names the ID of the element it is
+        processing recurses there until the stack of the program is
+        used up, and the run ends in a memory fault without a
+        message. This is one of the places where the port does
+        not follow: the message is said, the node is not processed a
+        second time inside itself, and the status is 1. A new
+        procedure that lets a stylesheet choose the node to process is
+        given the guard. The stylesheets <code class="literal">diag4</code> and
+        <code class="literal">diag4b</code> of
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/</code> hold the message for
+        a node list and for an ID.</p>
+</section>
+</section>
+<section id="dev-processing-tests" class="section">
+<h2 class="title"><span class="label">10.11. </span>The Tests</h2>
+<p class="para"><span id="dev-processing-tests-indexterm-1" class="indexterm"></span><span id="dev-processing-tests-indexterm-2" class="indexterm"></span><span id="dev-processing-tests-indexterm-3" class="indexterm"></span><span id="dev-processing-tests-indexterm-4" class="indexterm"></span><span id="dev-processing-tests-indexterm-5" class="indexterm"></span><span id="dev-processing-tests-indexterm-6" class="indexterm"></span>Processing has no suite of its own; it is what every suite that
+      sets a document runs through. Those that hold the things of this
+      chapter most directly are the three that compare with the original
+      program, call for call, and three scripts under node that hold
+      what the original does not have. How a suite is started, and with
+      an engine that is built already, is
+      <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds of processing</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code></td>
+<td class="entry">The calls as <code class="option"><span class="nb">-t f</span>ot</code> writes them, against what the original writes. <code class="literal">toy5</code>, <code class="literal">toy6</code>: computed characteristics, <code class="literal">inherited-</code> and <code class="literal">actual-</code> over initial values and nested levels, the variables a style keeps, a dependant evaluated again further in, the circular use. <code class="literal">bad3</code>: the two procedures outside of a characteristic's value. <code class="literal">toy7</code>: the table classes, the styles of column and row around a cell, spans and the cells the context makes. <code class="literal">toy9</code>, <code class="literal">bad7</code>: labels, content maps, a port connected twice, a label to the principal port, the messages. <code class="literal">toy3</code>, <code class="literal">toy4</code>: headers and footers for the four page types. <code class="literal">bad4</code>, <code class="literal">bad5</code>: values that do not convert, constant and computed.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code></td>
+<td class="entry">A stylesheet for each family of classes, under the backends that differ. <code class="literal">math1</code> and <code class="literal">online1</code>: the classes with ports. <code class="literal">trans1</code>: the order of ports under the transformation backend. <code class="literal">trans2</code>: a style is pushed, and a computed characteristic evaluated, under every backend. <code class="literal">trans3</code>: flow objects of the transformation through a recorded port.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>engine/</code></td>
+<td class="entry"><code class="literal">style1</code> to <code class="literal">style5</code>: style rules, the order of those that are equally specific, the report of two that specify one characteristic. <code class="literal">diag4</code>: the loop. <code class="literal">diag7</code> to <code class="literal">diag7c</code>: a sosofo is not made without a mode.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/</code></td>
+<td class="entry"><code class="literal">chars3</code>: the nodes for which no rule is looked up.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code></td>
+<td class="entry"><code class="literal">oracle/<wbr>columnstyles</code>: columns that are elements of their own. <code class="literal">oracle/<wbr>regions</code>, <code class="literal">oracle/<wbr>generated</code>: what page models generate, and their ports. <code class="literal">oracle/<wbr>indirect</code>: the second run. <code class="filename">tests/<wbr>dazzle/<wbr>pdf<span class="nb">/t</span>old/</code>: what is refused, with its message (<code class="literal">indirect<span class="nb">-f</span>low</code>, <code class="literal">indirect<span class="nb">-n</span>ode</code>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code></td>
+<td class="entry">The document <code class="literal">rules</code>: every way a rule is come to, and the chain each part of the page says.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code></td>
+<td class="entry">Changes of a document set by a kept engine against whole runs: what a capture must hold, that captures are used, and all of it again with released pages overwritten.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code></td>
+<td class="entry">The kinds as the language server says them, and the characteristics of the ignored kind under each backend.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The three native suites say one line each when they hold
+      (<code class="literal">dazzle<span class="nb">-f</span>ot: PASS</code>). The scripts under node say
+      what they counted, and two of the counts are the ones to look at
+      after a change to this chapter's code. The session test ends, with
+      its usual hundred and fifty keys, in a line that has</p>
+<pre class="screen">
+114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated</pre>
+<p class="para">in it: the last two numbers are the changes that could be
+      resumed and those that were. And the knowledge test:</p>
+<pre class="screen">
+13 characteristics the engine keeps and hands to no backend, each set and not set under 6 backends: 1 that a backend reads all the same, as the server says</pre>
+<p class="para">A change to the dispatch, to a conversion or to the style
+      stack that alters a call shows first in
+      <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code>, whose output is the calls
+      themselves. A change to what lives how long shows in no output at
+      all until a page is reused; it is run with
+      <code class="envar">SCALY_<wbr>POISON</code> set, over a document large enough to
+      free and reuse regions, before the suites are believed.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. A Specification Loaded: Definitions, Rules and Modes</span></a><a rel="next" class="next" href="part-dev-backends.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. The Backends</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. The Parser – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One">
+<link rel="next" href="dev-parser.html" title="Chapter 5. The Parser">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Part II. The Parser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-parser.html" title="Chapter 5. The Parser"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="part-dev-parser" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>The Parser</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-parser.html"><span class="label">Chapter 5. </span>The Parser</a><ol>
+<li class="section"><a href="dev-parser.html#dev-parser-modules"><span class="label">5.1. </span>The Modules</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-run"><span class="label">5.2. </span>One Parse</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-entities"><span class="label">5.3. </span>Entities, Files and the Text Being Read</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-catalogs"><span class="label">5.4. </span>Catalogs</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-scanner"><span class="label">5.5. </span>The Declaration, the Syntax and the Scanner</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-names"><span class="label">5.6. </span>Names in Any Script</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dtd"><span class="label">5.7. </span>The Document Type and Its Automata</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-events"><span class="label">5.8. </span>Events</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-messages"><span class="label">5.9. </span>Messages</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-encodings"><span class="label">5.10. </span>Encodings, File Names and Line Ends</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-onsgmls"><span class="label">5.11. </span>The Program <b class="command">onsgmls</b></a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dazy"><span class="label">5.12. </span>What dazy Takes of the Parser</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-must"><span class="label">5.13. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-tests"><span class="label">5.14. </span>What Holds the Parser</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-grove.html"><span class="label">Chapter 6. </span>The Grove</a><ol>
+<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>One Record for Every Node</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-builder"><span class="label">6.2. </span>The Builder</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-axes"><span class="label">6.3. </span>Two Ways Up, and the Siblings</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-properties"><span class="label">6.4. </span>Classes and Properties by Name</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-manager"><span class="label">6.5. </span>More Than One Grove</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-origins"><span class="label">6.6. </span>From Nodes to Origins</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-session"><span class="label">6.7. </span>A Grove in a Session</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-must"><span class="label">6.8. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-tests"><span class="label">6.9. </span>What Holds the Grove</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-port.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. A Port, and How It Is Kept One</span></a><a rel="next" class="next" href="dev-parser.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Parser</span></a></nav>
+</footer>
+</body>
+</html>

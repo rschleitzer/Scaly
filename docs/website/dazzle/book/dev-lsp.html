@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18. The Language Server – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-around.html" title="Part V. Around the Engine">
+<link rel="prev" href="dev-web.html" title="Chapter 17. The Programs for a Web Page">
+<link rel="next" href="part-dev-release.html" title="Part VI. Releases and the Books">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-around.html">Part V. Around the Engine</a></li><li><span aria-current="page">Chapter 18. The Language Server</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-web.html" title="Chapter 17. The Programs for a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-lsp" class="chapter">
+<h1 class="title"><span class="label">Chapter 18. </span>The Language Server</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-lsp.html#dev-lsp-program"><span class="label">18.1. </span>The Program</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-modules"><span class="label">18.2. </span>The Modules</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-message"><span class="label">18.3. </span>A Message Answered</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-knowledge"><span class="label">18.4. </span>What It Knows of the Language</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-engine"><span class="label">18.5. </span>The Engine Started</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-page"><span class="label">18.6. </span>The Server in a Page</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extension"><span class="label">18.7. </span>The Extension for Visual Studio Code</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-rules"><span class="label">18.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-lsp.html#dev-lsp-asks-engine"><span class="label">18.8.1. </span>What the Server Knows of the Language It Asks the Engine</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extensions-list"><span class="label">18.8.2. </span>A Name the Engine Binds Is a Name in <code class="classname">Extensions</code></a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-set-under"><span class="label">18.8.3. </span>"The Engine Makes Nothing of It" Is Said Only Where No Backend Reads It</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extension-entries"><span class="label">18.8.4. </span>A Class of an Extension Is Known by Its Public Identifier, Not by a Name</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-sgml-first"><span class="label">18.8.5. </span>A Stylesheet Is Read as SGML Before It Is Read as Expressions</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-no-false-error"><span class="label">18.8.6. </span>No Error Where the Engine Has None</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-never-stops"><span class="label">18.8.7. </span>The Reader Never Stops, and Neither Does the Server</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-file-page"><span class="label">18.8.8. </span>What Is Held of a File Lives on That File's Page</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-one-spelling"><span class="label">18.8.9. </span>A Path Is Kept in One Spelling</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-one-protocol"><span class="label">18.8.10. </span>There Is One Protocol: the Program and the Library Answer by the Same Procedure</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-starts"><span class="label">18.8.11. </span>Whatever Starts a Program Asks <code class="property">starts</code></a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-system"><span class="label">18.8.12. </span>One Source Serves Every System, and the Engine Is Started Through a File</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-behind"><span class="label">18.8.13. </span>What the Engine Said Is Published Behind the Answer</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-kept-messages"><span class="label">18.8.14. </span><code class="classname">Server</code> Keeps What It Was Told From the Messages</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-knowledge-shape"><span class="label">18.8.15. </span>What <code class="option"><span class="nb">--k</span>nowledge</code> Prints Keeps Its Shape</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-markup-args"><span class="label">18.8.16. </span>Markup Between the Data of a List Is None of Them</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-indent"><span class="label">18.8.17. </span>Indentation Changes Only the White Space a Line Begins With</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-entry-thin"><span class="label">18.8.18. </span>The Extension's Entry Starts the Server and Decides Nothing About DSSSL</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-left"><span class="label">18.9. </span>What Is Left</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-tests"><span class="label">18.10. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-lsp-indexterm-1" class="indexterm"></span><span id="dev-lsp-indexterm-2" class="indexterm"></span><b class="command">dssslls</b> is the third program of this
+    repository: a language server for DSSSL stylesheets as the engine
+    reads them. An editor starts it, hands it the text of a stylesheet
+    as it is typed, and is told the problems of that text, where a name
+    is defined, what fits at the caret. What it does for whoever writes
+    a stylesheet is a chapter of the user's book
+    (<a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor” in <cite>User's Guide</cite></a>). This chapter says how it is
+    made: a package of thirteen modules in
+    <code class="filename">packages/<wbr>dssslls/</code> with the engine linked in,
+    the same server as a library for a web page
+    (<code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>,
+    <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>), the extension that starts it
+    in Visual Studio Code (<code class="filename">editors/<wbr>vscode/</code>), and
+    the suites that speak the protocol to it
+    (<code class="filename">tests<span class="nb">/l</span>sp/</code>).</p>
+<p class="para">One decision shapes all of it. The server does not describe
+    DSSSL a second time. What a procedure is called and how many
+    arguments it takes, which flow object classes there are and which
+    characteristics each takes, what an extension is under which
+    backend: all of that it asks the engine, at its start, by making an
+    interpreter and reading its tables. So the server cannot disagree
+    with the engine about the language, and it knows a new procedure
+    with its next build.</p>
+<section id="dev-lsp-program" class="section">
+<h2 class="title"><span class="label">18.1. </span>The Program</h2>
+<p class="para"><span id="dev-lsp-program-indexterm-1" class="indexterm"></span>The program is the <code class="function">main</code> of the package's
+      one program file, and the package is the server. It is started
+      four ways:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 70%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">dssslls</b></td>
+<td class="entry">the server, over its standard input and output;
+              <code class="option"><span class="nb">--s</span>tdio</code>, which some editors add, says the
+              same</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --k</span>nowledge</b></td>
+<td class="entry">prints what the engine told it of the language, as
+              JSON, and ends (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge">Section 18.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --s</span>tudy <var class="replaceable">file</var></b></td>
+<td class="entry">reads the specification the file belongs to and
+              prints three lines: its main file, how many files, bytes,
+              tokens, definitions, names and flaws it has, and the
+              milliseconds that took. An instrument, for a stylesheet
+              that seems slow</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --h</span>elp</b></td>
+<td class="entry">these four</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Anything else is said on the standard error output and ends
+      with the status 1. A server that sits and waits for an editor is
+      no answer to a mistyped option.</p>
+<p class="para">In every case <code class="function">main</code> first makes the
+      <code class="classname">Knowledge</code>, then a
+      <code class="classname">Workspace</code> around it, and for the server
+      calls <code class="methodname">server.run</code>, which answers
+      messages until the one that ends it.</p>
+<p class="para">The server's own version, which it answers an editor's first
+      request with beside its name, is one line of its own in the
+      <code class="literal">server</code> module
+      (<code class="function">dssslls_<wbr>version</code>).
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> rewrites that line
+      when the package gets its next version, and
+      <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> holds that the
+      line says the version of the package's directory
+      (<a class="xref" href="dev-release.html#dev-release-versions">Section 19.7</a>).</p>
+</section>
+<section id="dev-lsp-modules" class="section">
+<h2 class="title"><span class="label">18.2. </span>The Modules</h2>
+<p class="para"><span id="dev-lsp-modules-indexterm-1" class="indexterm"></span>The package declares the packages <code class="literal">scaly</code>,
+      <code class="literal">json</code>, <code class="literal">opensp</code> and
+      <code class="literal">dazzle</code>, and has these modules, here in the
+      order a message passes through them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">rpc</code></dt>
+<dd class="listitem"><p class="para">a message framed by a <code class="literal">Content-<wbr>Length</code>
+            header, read from the standard input
+            (<code class="methodname">rpc.read_<wbr>message</code>) and written to
+            the standard output
+            (<code class="methodname">rpc.write_<wbr>message</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">server</code></dt>
+<dd class="listitem"><p class="para">the messages of the protocol, each answered: what the
+            editor tells (<code class="methodname">server<wbr>.notified</code>),
+            what it asks (<code class="methodname">server<wbr>.asked</code>), the
+            problems of a file said without being asked
+            (<code class="methodname">server<wbr>.publish</code>), the settings,
+            and the engine started as a program
+            (<code class="methodname">server<wbr>.engine</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">tx</code></dt>
+<dd class="listitem"><p class="para">bytes, names, lines and positions. A text is held as
+            its UTF-8 bytes and a place in it is an offset; the
+            protocol speaks of a line and a count of UTF-16 code units
+            in it, and this module goes between the two. It also holds
+            the one spelling of a path
+            (<a class="xref" href="dev-lsp.html#dev-lsp-one-spelling">Section 18.8.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">reader</code></dt>
+<dd class="listitem"><p class="para">a stylesheet read as it stands. A specification is an
+            SGML document with the expression language in its body, and
+            the reader takes both in one pass: the document type
+            declaration and its entities, the tags, and the tokens of
+            the expressions, as one flat list of
+            <code class="classname">Tok</code> in which a parenthesis knows the
+            one that closes it. What it cannot read is a
+            <code class="classname">Flaw</code> with its place, and it goes on
+            behind it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">study</code></dt>
+<dd class="listitem"><p class="para">what a file defines and what it names: one walk over
+            the tokens that notes every definition at the top
+            (<code class="classname">Def</code>) and every name with the part
+            it plays (<code class="classname">Use</code>: a variable bound
+            around it, a name left to the specification, the class of a
+            <code class="literal">make</code>, a keyword, a mode, an element of a
+            pattern). The result is a
+            <code class="classname">FileInfo</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">sheet</code></dt>
+<dd class="listitem"><p class="para">the files of a specification taken together. A
+            <code class="classname">Workspace</code> keeps every file read and
+            every specification (<code class="classname">Sheet</code>): the
+            main file and what it takes in through entities, parameter
+            entities that declare more, external specifications found
+            through catalogs, and one index of what all of them
+            define.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">names</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">NameIndex</code>, from the hash of a
+            name to a number. It holds no names; whoever asks compares
+            the candidates.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">knowledge</code></dt>
+<dd class="listitem"><p class="para">what the engine knows of the language, asked of the
+            engine.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">answers</code></dt>
+<dd class="listitem"><p class="para">what is said of a file: its problems
+            (<code class="methodname">answers<wbr>.problems</code>), definitions
+            and uses, renaming, the outline, folding, the tokens by
+            meaning.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">assist</code></dt>
+<dd class="listitem"><p class="para">what is offered while one writes: completion, hover,
+            the arguments of a call, indentation
+            (<code class="methodname">assist<wbr>.format</code>), fixes
+            (<code class="methodname">assist<wbr>.actions</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">notes</code></dt>
+<dd class="listitem"><p class="para">a line on what a name of the language is for. These
+            are the server's own words, and the one place in it where
+            something about the language is written down by hand.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">dtd</code></dt>
+<dd class="listitem"><p class="para">the element and attribute names of the document type
+            of the configured document, read from its declarations for
+            the names alone. It is a reading, not a parser: what a
+            marked section leaves out is taken in all the same.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">calls</code></dt>
+<dd class="listitem"><p class="para">who calls a procedure, and whom it calls.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-lsp-message" class="section">
+<h2 class="title"><span class="label">18.3. </span>A Message Answered</h2>
+<p class="para"><span id="dev-lsp-message-indexterm-1" class="indexterm"></span><code class="methodname">server<wbr>.process_one</code> reads one message
+      and hands what stood behind its header to
+      <code class="methodname">server<wbr>.answer</code>. That procedure is the
+      whole server for one message, and it is the one a page calls too
+      (<a class="xref" href="dev-lsp.html#dev-lsp-one-protocol">Section 18.8.10</a>). A message without an
+      <code class="literal">id</code> is something told: a text opened, changed,
+      saved or closed, files that changed on the disk, new settings,
+      the end. One with an <code class="literal">id</code> is asked, and is
+      answered with a result or, where the request cannot be met, with
+      an error that says why.</p>
+<p class="para">A key typed costs this. The changed text replaces the file's
+      (<code class="methodname">Workspace.put</code>): it is read and studied
+      anew, by itself. The specification it belongs to
+      (<code class="methodname">Workspace<wbr>.sheet_of</code>) is brought up to
+      date (<code class="methodname">Workspace<wbr>.fresh</code>): if the key
+      changed what the file takes in, the specification is built
+      again; otherwise only the index of definitions is made again
+      from what the files say they define. Then the problems of every
+      open file of the specification are worked out and said, since a
+      definition taken away in one file is an unknown name in another.
+      With the seventy-five files of the DocBook print stylesheets
+      open, that was twelve milliseconds for a key in the largest of
+      them on the machine this chapter was written on.</p>
+<p class="para">What a problem is, and how grave, follows the engine
+      (<a class="xref" href="dev-lsp.html#dev-lsp-no-false-error">Section 18.8.6</a>). The severities are
+      the protocol's: 1 an error, 2 a warning, 3 a note. Each has a
+      <code class="literal">code</code>, a short name such as
+      <code class="literal">unknown-<wbr>class</code> or
+      <code class="literal">markup-<wbr>in-<wbr>string</code>, by which the fixes and the
+      tests know it.</p>
+<p class="para">Two requests are the server's own, of the program as of the
+      module: <code class="literal">dsssl/<wbr>files</code> answers the files of the
+      specification a file belongs to, the main file first, and
+      <code class="literal">dsssl/<wbr>rules</code> the places of the rules written
+      for an element of a name, in every file of the
+      specification.</p>
+</section>
+<section id="dev-lsp-knowledge" class="section">
+<h2 class="title"><span class="label">18.4. </span>What It Knows of the Language</h2>
+<p class="para"><span id="dev-lsp-knowledge-indexterm-1" class="indexterm"></span><span id="dev-lsp-knowledge-indexterm-2" class="indexterm"></span><code class="methodname">Knowledge.make</code> makes an interpreter as
+      the engine makes one for a stylesheet and walks its table of
+      identifiers once. For every name it notes what the engine binds
+      to it (<code class="classname">Known</code>): a special form, a procedure
+      with its required and optional arguments, a flow object class
+      with the characteristics that are its own, an inherited
+      characteristic with its kind and its initial value. The
+      procedures the engine defines in the language itself, in the
+      prolog it reads before every stylesheet, are read from that
+      prolog with the server's own reader
+      (<code class="methodname">Knowledge<wbr>.prolog</code>). Units, the named
+      characters, the symbols and the public identifiers of the
+      procedures are read the same way from the interpreter.</p>
+<p class="para">A name is one entry of the table, whatever it is: an entry
+      says what the name is as a set of kinds. That matters where the
+      prolog is read, last of all. A keyword that a class of an
+      extension takes is a name of the table by then, and
+      <code class="literal">source</code> is such a keyword and a procedure of
+      the prolog too. So for a procedure the prolog defines with its arguments
+      <code class="methodname">Knowledge<wbr>.prolog</code> asks
+      first whether the table has the name
+      (<code class="methodname">Knowledge<wbr>.position</code>): if it has, that
+      entry is made a procedure as well and given the arguments read;
+      only a name the table lacks gets a new entry. With two entries
+      of one name, <code class="methodname">Knowledge.find</code> would
+      answer one of them and never the other, and
+      <code class="literal">source</code> would be a keyword and no procedure,
+      or a procedure and no keyword. A procedure the prolog makes with another
+      (<code class="literal">char<span class="nb">-c</span>i=?</code> and its like) and the six forms of
+      <code class="option"><span class="nb">-2</span></code> (<code class="methodname">Knowledge<wbr>.extended</code>)
+      are added without the question, and none of them is a name the
+      table has; whatever else adds names to the table behind the
+      first walk asks <code class="methodname">Knowledge<wbr>.position</code>.
+      <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the keyword,
+      for its class under every backend; no suite asks for the
+      procedure by its name.</p>
+<p class="para">A second interpreter is made with the option
+      <code class="option"><span class="nb">-2</span></code>, for what only that option knows, and it is
+      asked about the extensions
+      (<code class="methodname">Knowledge<wbr>.extended_by</code>). The engine
+      binds an extension by comparing a public identifier in the
+      middle of a declaration, and no table of them can be walked. So
+      the engine has one list that decides nothing,
+      <code class="classname">Extensions</code> in the package
+      <code class="filename">packages/<wbr>dazzle/</code>: the identifiers of the
+      classes and characteristics a declaration can name, and the
+      keywords the classes of the transformation know by name. The
+      server takes the identifiers from there and then asks the
+      interpreter what it makes of each: it switches the interpreter to
+      one backend after the other, as the command line does for each
+      <code class="option"><span class="nb">-t</span></code>, declares a scratch name for the identifier
+      and looks at what the name is bound to. That is how it knows that
+      a class is one under <code class="option"><span class="nb">-t p</span>df</code> and a plain
+      sequence elsewhere.</p>
+<p class="para"><b class="command">dsssll<span class="nb">s --k</span>nowledge</b> prints the result
+      (<code class="methodname">Knowledge<wbr>.print</code>): an object with the
+      keys <code class="literal">names</code>, <code class="literal">units</code>,
+      <code class="literal">symbols</code>, <code class="literal">characters</code>,
+      <code class="literal">external-<wbr>procedures</code> and
+      <code class="literal">extensions</code>. An entry of
+      <code class="literal">names</code> has a <code class="literal">name</code> and one
+      of <code class="literal">form</code>, <code class="literal">procedure</code>,
+      <code class="literal">class</code>, <code class="literal">inherited</code>:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"name"</span>: <span class="s">"paragraph"</span>, <span class="s">"class"</span>: {<span class="s">"characteristics"</span>:
+   [<span class="s">"position-preference"</span>, <span class="s">"keep-with-previous?"</span>, <span class="s">"keep-with-next?"</span>, ...]}}
+{<span class="s">"name"</span>: <span class="s">"asis-wrap-char"</span>, <span class="s">"inherited"</span>: {<span class="s">"kind"</span>: <span class="n">9</span>, <span class="s">"initial"</span>: <span class="s">""</span>,
+   <span class="s">"set-under"</span>: [<span class="s">"pdf"</span>]}}
+{<span class="s">"name"</span>: <span class="s">"node-list-filter"</span>, <span class="s">"procedure"</span>: {<span class="s">"required"</span>: <span class="n">2</span>, <span class="s">"optional"</span>: <span class="n">0</span>,
+   <span class="s">"rest"</span>: <span class="n">false</span>, <span class="s">"prolog"</span>: <span class="n">true</span>}}</code></pre>
+<p class="para">It is the server's knowledge made a file, and others read it
+      (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Section 18.8.15</a>).</p>
+</section>
+<section id="dev-lsp-engine" class="section">
+<h2 class="title"><span class="label">18.5. </span>The Engine Started</h2>
+<p class="para"><span id="dev-lsp-engine-indexterm-1" class="indexterm"></span>What the server says by itself comes from reading. The engine's
+      own verdict comes from running it, and the server does that on
+      three commands and, where the settings say so, whenever a file
+      of the stylesheet is saved: <code class="literal">dsssl<wbr>.check</code> runs
+      <b class="command">dazzl<span class="nb">e -t f</span>ot</b> and throws the output away,
+      <code class="literal">dsssl<wbr>.buildPdf</code> and
+      <code class="literal">dsssl<wbr>.buildFot</code> keep it beside the main file,
+      under that file's name with the backend's behind it.
+      <code class="methodname">server<wbr>.engine</code> writes one command line:
+      go to the directory of the main file, say the encoding, start the
+      engine the settings name with the specification's main file, the
+      declaration and the document, and send everything it says into a
+      scratch file (<code class="methodname">server<wbr>.scratch_file</code>). It
+      reads that file, removes it, and takes every line that names a
+      file, a line and a column as a
+      <code class="classname">Finding</code>. The findings are then published
+      with the problems of their files, under the source
+      <code class="literal">dazzle</code>, and stay until the next run.</p>
+<p class="para">The document, the declaration and the engine come from the
+      settings (<code class="methodname">server<wbr>.settings</code>):
+      <code class="literal">engine</code>, <code class="literal">document</code>,
+      <code class="literal">declaration</code>, <code class="literal">stylesheet</code>,
+      <code class="literal">catalogs</code>, <code class="literal">checkOnSave</code> and
+      <code class="literal">lexical</code>, given at the start as initialization
+      options or later as a change of configuration under the key
+      <code class="literal">dsssl</code>. Without a document there is nothing to
+      run the engine on, and the command says so.</p>
+</section>
+<section id="dev-lsp-page" class="section">
+<h2 class="title"><span class="label">18.6. </span>The Server in a Page</h2>
+<p class="para"><span id="dev-lsp-page-indexterm-1" class="indexterm"></span><span id="dev-lsp-page-indexterm-2" class="indexterm"></span><span id="dev-lsp-page-indexterm-3" class="indexterm"></span><span id="dev-lsp-page-indexterm-4" class="indexterm"></span>An editor that is itself a web page has no process to start.
+      For it the server is built as a library
+      (<a class="xref" href="dev-web.html#dev-web-library">Section 17.4</a>), and the whole of that
+      library is one exported procedure in
+      <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> dssslls_message(message: pointer[u8], length: i32) <span class="k">returns</span> i32
+    <span class="k">mutable</span> workspace, xt_extensions_on <span class="k">extern</span> {
+    <span class="k">if</span> workspace = <span class="n">null</span>
+    {
+        ...
+        made.starts := <span class="n">false</span>
+        workspace := made
+    }
+    <span class="k">let</span> ws workspace <span class="k">as</span> ref[Workspace]
+    <span class="k">if</span> server.answer(ws, Slice[u8](length <span class="k">as</span> size_t, message))
+        <span class="k">return</span> <span class="n">1</span>
+    <span class="n">0</span>
+}</code></pre>
+<p class="para">It makes the knowledge and the workspace at its first call,
+      keeps the workspace in a global, and hands every message to
+      <code class="methodname">server<wbr>.answer</code>. What the server writes
+      it writes to the standard output, framed as for an editor, and
+      the host reads it there when the call returns.</p>
+<p class="para"><code class="classname">Server</code> of
+      <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code> is that host. Its
+      <code class="methodname">tell</code> takes one message of the protocol
+      as an object, lays it into the module, calls
+      <code class="function">dssslls_<wbr>message</code>, and answers the messages
+      the server wrote, which <code class="function">framed</code> cuts out of
+      the bytes. Messages are told one after the other: a second
+      <code class="methodname">tell</code> waits for the first. Over it are
+      conveniences that are the protocol's messages by name:
+      <code class="methodname">request</code> and
+      <code class="methodname">notify</code>,
+      <code class="methodname">start</code>,
+      <code class="methodname">configure</code>,
+      <code class="methodname">open</code>, <code class="methodname">change</code>,
+      <code class="methodname">close</code>, and
+      <code class="methodname">files_<wbr>changed</code> for files of the
+      module's file system that came, changed or went. What the server
+      says without being asked goes to the function the page put into
+      <code class="property">said</code>, and the problems it last said of each
+      file are kept in <code class="property">problems</code>.</p>
+<p class="para">The files of a specification the server reads from the files
+      the page gave it, the <code class="classname">MemoryFiles</code> the
+      page's engine reads too.</p>
+<p class="para">Such a server lacks what a process does. It names no command
+      among what it can do, runs nothing when a file is saved, and
+      refuses a command it is asked for all the same, with the reason.
+      The page has an engine and sets the document itself. And for an
+      editor without a grammar of its own there is the option
+      <code class="literal">lexical</code>: with it the tokens by meaning say
+      the strings, the numbers, the comments and the markup around the
+      expressions too, a token for a line, which Visual Studio Code
+      colours from its grammar and a page that draws its own text
+      cannot. The reader makes no token of a comment of the expression
+      language, so <code class="methodname">answers<wbr>.meanings</code> finds the
+      comments in the gaps between the tokens
+      (<code class="methodname">answers<wbr>.comments</code>), and it collects what
+      it says as marks before it writes them: the protocol wants the
+      tokens in the order of the text, each said from the one before
+      it, and one that goes over several lines line by line.</p>
+</section>
+<section id="dev-lsp-extension" class="section">
+<h2 class="title"><span class="label">18.7. </span>The Extension for Visual Studio Code</h2>
+<p class="para"><span id="dev-lsp-extension-indexterm-1" class="indexterm"></span><span id="dev-lsp-extension-indexterm-2" class="indexterm"></span>The extension is small on purpose. Its directory holds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>package.json</code></dt>
+<dd class="listitem"><p class="para">the manifest: the language <code class="literal">dsssl</code> for
+            files that end in <code class="filename made">.dsl</code> or
+            <code class="filename made">.dsssl</code> or begin with the
+            document type declaration of a stylesheet; four commands;
+            the settings, each with the sentence the editor shows; a
+            problem matcher <code class="literal">$dazzle</code> that reads the
+            engine's messages in a task; and that in a folder which is
+            not trusted the two settings that name programs are not
+            taken from the folder.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>extension.js</code></dt>
+<dd class="listitem"><p class="para">the entry, some seventy lines with their comments. It
+            starts the server and hands it the editor's client.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>dsssl<wbr>.tmLanguage.json</code>,
+          <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code></dt>
+<dd class="listitem"><p class="para">a grammar that colours a stylesheet before the server
+            has answered, and what the editor needs to know of brackets
+            and comments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>package-<wbr>lock.json</code></dt>
+<dd class="listitem"><p class="para">the eight packages the entry needs beside it, the
+            client library and what that needs, each pinned.
+            <b class="command">np<span class="nb">m c</span>i</b> in the directory fetches them;
+            they are not in the repository.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The entry decides three things and nothing else. Which
+      program is the server and which the engine
+      (<code class="function">program</code>): a setting that names one wins;
+      left at its default, the bare name, it means the program the
+      package brought along in
+      <code class="filename made">bin/</code>, else the one of the
+      search path. Which declaration is read before the document
+      (<code class="function">declaration</code>): a package made for a system
+      brings <code class="filename made">bin<span class="nb">/x</span>ml.dcl</code>, and that one
+      is read before a document whose name ends in
+      <code class="filename made">.xml</code> where no declaration is
+      named, and where an <code class="filename made">xml.dcl</code> is
+      named that the folder has not. And what the server is told of
+      the settings (<code class="function">settings</code>): at the start as
+      initialization options, and again whenever a setting changes, by
+      a notification the entry sends itself, so that the engine it
+      worked out goes with it both times.</p>
+<p class="para">To work on the extension, build the server, fetch the
+      packages and start the editor with the extension from the
+      checkout:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly \
+      --release -o ~/bin/dssslls
+(<span class="k">cd</span> editors/vscode &#38;&#38; npm ci)
+code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode directory</code></pre>
+<p class="para">The packages of a release, one for each system with that
+      system's programs in it, are made by
+      <code class="filename">tools/<wbr>release-<wbr>vsix.sh</code>
+      (<a class="xref" href="dev-release.html#dev-release-vsix">Section 19.5</a>).</p>
+</section>
+<section id="dev-lsp-rules" class="section">
+<h2 class="title"><span class="label">18.8. </span>What Must Hold</h2>
+<section id="dev-lsp-asks-engine" class="section">
+<h3 class="title"><span class="label">18.8.1. </span>What the Server Knows of the Language It Asks the Engine</h3>
+<p class="para"><span id="dev-lsp-asks-engine-indexterm-1" class="indexterm"></span>Nothing the engine's tables say is written down in the server
+        a second time. A list of procedures in the server would be
+        right on the day it was written and wrong after the next
+        change to the engine, and nobody would see it: the engine's
+        tests pass, the server's too, and an editor underlines a name
+        the engine knows.</p>
+<p class="para">Three things the engine decides in the middle of its work
+        and keeps in no table, and those the server works out itself,
+        with the engine's own predicates in the engine's order:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">which class takes which keyword in a
+            <code class="literal">make</code>
+            (<code class="methodname">Knowledge<wbr>.admits</code>, which repeats
+            the steps by which the engine compiles a
+            <code class="literal">make</code> expression);</p>
+</li>
+<li class="listitem"><p class="para">which class takes no content
+            (<code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code>, the
+            engine's);</p>
+</li>
+<li class="listitem"><p class="para">which first words are forms at the top of a
+            specification (<code class="methodname">Knowledge<wbr>.is_<wbr>form_name</code>
+            and <code class="methodname">Study<wbr>.top_form</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Each is a second saying of something, so each is held
+        against the engine's program by
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>. It writes a
+        stylesheet with a rule for every pair of a class and a
+        keyword, 2990 of them, runs the engine on it, and compares
+        which pairs the engine refuses with what the server says; the
+        same for a <code class="literal">make</code> of every class with content,
+        for every first word at the top, for every class and
+        characteristic of the extensions under every backend, and for
+        what the option <code class="option"><span class="nb">-2</span></code> adds. A change to how the
+        engine compiles a <code class="literal">make</code> is therefore a
+        change here, and that test says so by the name of the
+        pair.</p>
+</section>
+<section id="dev-lsp-extensions-list" class="section">
+<h3 class="title"><span class="label">18.8.2. </span>A Name the Engine Binds Is a Name in <code class="classname">Extensions</code></h3>
+<p class="para"><span id="dev-lsp-extensions-list-indexterm-1" class="indexterm"></span>The engine compares the public identifier of an extension in
+        a few procedures of its interpreter
+        (<code class="function">install_<wbr>extension_<wbr>inherited_c</code> with the
+        tables <code class="function">match_<wbr>rtf_<wbr>extension</code>,
+        <code class="function">match_<wbr>tex_<wbr>extension</code> and
+        <code class="function">match_<wbr>pdf_<wbr>extension</code>;
+        <code class="function">install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>), and
+        the keywords of the classes of the transformation by their
+        names (<code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>).
+        A name added in one of those is added to the list in
+        <code class="classname">Extensions</code>, or the server does not know
+        the extension exists, calls a declaration of it one the engine
+        binds nothing to, and offers none of its keywords.</p>
+<p class="para">The list decides nothing, so nothing in the engine fails
+        without the line. What fails is
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>, which reads the
+        source of those procedures by a pattern, for the identifiers
+        they compare, and says each one that is bound and not listed.
+        It also fails where one of those procedures was renamed or
+        parted, "compares nothing any more": the pattern is then
+        mended with the procedure.</p>
+<p class="para">A new class, characteristic or external procedure of the
+        engine owes four things beside the engine's own code: its line
+        in <code class="classname">Extensions</code>; a sentence in
+        <code class="methodname">notes<wbr>.extension</code>, without which that
+        test fails by name; the counts the suites hold
+        (<code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>); and the user's
+        book, whose two appendices of reference are made from what
+        the server says (<a class="xref" href="dev-books.html">Chapter 20</a>).</p>
+</section>
+<section id="dev-lsp-set-under" class="section">
+<h3 class="title"><span class="label">18.8.3. </span>"The Engine Makes Nothing of It" Is Said Only Where No Backend Reads It</h3>
+<p class="para">The engine has a kind of characteristic that is taken, kept
+        and handed to no backend (<code class="constant">IC_IGNORED</code>), and
+        the server says of such a one that the engine makes nothing of
+        it. But a backend may read a kept value all the same, by the
+        characteristic's number, in its own code: the PDF backend reads
+        <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har</code> so. That cannot be asked of
+        the engine's table, and it is the one thing the server says of
+        a characteristic from a table of its own,
+        <code class="methodname">Knowledge<wbr>.set_<wbr>under</code>.</p>
+<p class="para">Without the entry there, every line of a stylesheet that
+        sets such a characteristic carries a note saying it does
+        nothing, which is false and which an editor shows at each of
+        them. <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the
+        table against the engine: each characteristic of that kind is
+        set and not set under six backends, and the output must differ
+        exactly where the table says. A backend that comes to read
+        another one fails that test until the name is in the table, and
+        a new characteristic of the kind needs a value in the test's
+        own list, <code class="constant">TRIED</code>, which it asks for by
+        name. The test writes both variants, set and not set, under
+        one output name: one backend writes the name of its file into
+        the file, and two names would be a difference of their
+        own.</p>
+</section>
+<section id="dev-lsp-extension-entries" class="section">
+<h3 class="title"><span class="label">18.8.4. </span>A Class of an Extension Is Known by Its Public Identifier, Not by a Name</h3>
+<p class="para">A stylesheet gives the class of an extension a name of its
+        own when it declares it, so the server cannot keep such a class
+        under a name. It is an entry of the table
+        <code class="property">known</code> like the standard's, marked
+        <code class="constant">K_EXTENSION</code>, and its name there is its
+        public identifier. Two things follow for whoever writes a walk
+        over that table. A walk that looks for classes to offer, or to
+        print among the names, passes such an entry over: nobody can
+        write a public identifier where a class is expected. And "which
+        class does this <code class="literal">make</code> name" is never a
+        look-up of the name alone: it is
+        <code class="methodname">answers<wbr>.class_of</code>, which tries the
+        standard's classes first and then the stylesheet's own
+        declarations, by the identifier each was declared with.</p>
+<p class="para">Under a backend that does not bind it, such a class is what
+        the engine makes of it there, and the server says that and not
+        what one would wish: a plain sequence under the backends of the
+        transformation, and elsewhere a class the engine does not know,
+        which takes any keyword and passes its content on. And with the
+        option <code class="option"><span class="nb">-2</span></code> a keyword that ends in a question
+        mark is taken without it too; the keywords of the extension
+        classes are read from the second interpreter, and of such a
+        pair the server keeps the one with the mark. Held by
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>, whose model of
+        the engine says the same for every class under every
+        backend.</p>
+</section>
+<section id="dev-lsp-sgml-first" class="section">
+<h3 class="title"><span class="label">18.8.5. </span>A Stylesheet Is Read as SGML Before It Is Read as Expressions</h3>
+<p class="para"><span id="dev-lsp-sgml-first-indexterm-1" class="indexterm"></span>The engine hands a stylesheet to the SGML parser first, and
+        only what the parser makes of it is read as the expression
+        language. So a <code class="literal">&#60;</code> or an ampersand is
+        markup wherever it stands: in a string, behind the semicolon
+        of a comment, in the middle of a name. The user's book has the
+        traps (<a class="xref" href="language-server.html#language-server-traps">Section 38.3, “Traps” in <cite>User's Guide</cite></a>). The server's
+        reader finds them as flaws of their own kinds, from
+        <code class="constant">F_MARKUP_<wbr>IN_<wbr>STRING</code> on, and one procedure,
+        <code class="methodname">answers<wbr>.reading_<wbr>problem</code>, decides what
+        each is. Its decisions are the engine's behaviour, case by
+        case, and are easy to get wrong in either direction:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">In a file without a document type declaration that no
+            other file takes in, nothing is markup: the engine reads
+            such a file as expressions alone.</p>
+</li>
+<li class="listitem"><p class="para">A reference to an entity that is declared is no
+            problem in a string; behind a semicolon it is a warning,
+            for the entity is taken in there and only its first line
+            is in the comment. One that is not declared is an
+            error.</p>
+</li>
+<li class="listitem"><p class="para">Markup that ends where it stands, a whole marked
+            section of character data in a string, is taken out by
+            the parser and no more: a warning in a string, nothing in
+            a comment.</p>
+</li>
+<li class="listitem"><p class="para">The beginning of a tag, a declaration, a comment or a
+            processing instruction that does not end there is an
+            error: the parser goes on from it and the rest of the file
+            is not what it seems.</p>
+</li>
+<li class="listitem"><p class="para">Two names of the standard hold the beginning of a
+            processing instruction, <code class="literal">char&#60;?</code> and
+            <code class="literal">string&#60;?</code>. In a file read as SGML they
+            can be written only inside a marked section of character
+            data, and the server says so; it offers no fix by a
+            character reference, because the engine's reader does not
+            read one in a name.</p>
+</li>
+<li class="listitem"><p class="para">Two hyphens in an SGML comment end it. A character
+            beyond ASCII is a warning where the parser would stop at
+            it without an encoding, and a note otherwise.</p>
+</li>
+</ul>
+</div>
+<p class="para">A new case is added there, with its severity taken from
+        what the engine does with a file that has it, and with its line
+        in the stylesheet of traps that
+        <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> writes and
+        opens.</p>
+</section>
+<section id="dev-lsp-no-false-error" class="section">
+<h3 class="title"><span class="label">18.8.6. </span>No Error Where the Engine Has None</h3>
+<p class="para"><span id="dev-lsp-no-false-error-indexterm-1" class="indexterm"></span><span id="dev-lsp-no-false-error-indexterm-2" class="indexterm"></span>An error in an editor is a claim that the engine will not take
+        the stylesheet. A server that makes it of a stylesheet the
+        engine sets without a word teaches its user to stop reading
+        the red marks. So the severity follows the engine's
+        behaviour: what the engine says when it
+        <em class="emphasis">loads</em> a stylesheet is an error; what it
+        says only when a definition is used or a rule is carried out
+        is a warning, as is what holds under some backends and not
+        under others; what merely binds nothing is a note.</p>
+<p class="para">A new problem the server learns to find goes through
+        <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code> before it is an
+        error. That suite opens the stylesheets of the book's examples,
+        373 of them, each directory with what the engine said when the
+        examples were recorded, and fails on a stylesheet the server
+        finds an error in that the engine set without one. Where the
+        DocBook print stylesheets lie on the machine
+        (<code class="envar">DSSSL_<wbr>STYLESHEETS</code> names their directory, else
+        <code class="filename made">book<span class="nb">/d</span>sssl-<wbr>stylesheets</code>; they
+        are not in the repository and the part is skipped by name
+        without them), it opens those as well, and there it allows no
+        error and no warning at all, but for the warnings listed in
+        its <code class="constant">TRUE</code>, which are true of those
+        stylesheets. It also holds two times: two seconds to open the
+        specification, a quarter of a second for a key.</p>
+</section>
+<section id="dev-lsp-never-stops" class="section">
+<h3 class="title"><span class="label">18.8.7. </span>The Reader Never Stops, and Neither Does the Server</h3>
+<p class="para"><span id="dev-lsp-never-stops-indexterm-1" class="indexterm"></span>Most of the time the text a server is handed is not a
+        stylesheet: a parenthesis is open, a string has begun, half a
+        tag stands at the caret. The reader takes whatever stands there
+        in one pass and says what it cannot read; nothing behind it may
+        assume a token that is not there, a parenthesis that has a
+        mate, a definition that has a name. A server that ends on such
+        a text takes every answer with it until the editor starts it
+        again.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code>: three
+        hundred strokes a file, pieces of text put in and taken out at
+        places drawn by chance, parentheses, quotes, the beginnings of
+        markup and characters of several bytes among them, and after
+        each stroke every kind of question at a place drawn by chance.
+        Every question must be answered, the server must still be
+        there, and the text put back must have the problems it had.
+        <code class="envar">TYPING_SEED</code> draws other places. A new request,
+        or a new walk over the tokens, is added to the questions that
+        test asks.</p>
+</section>
+<section id="dev-lsp-file-page" class="section">
+<h3 class="title"><span class="label">18.8.8. </span>What Is Held of a File Lives on That File's Page</h3>
+<p class="para"><span id="dev-lsp-file-page-indexterm-1" class="indexterm"></span>The server runs for as long as the editor does, and every key
+        makes a new reading of a file. In Scaly memory is given back by
+        the region, and the server's regions are laid out for that:
+        <code class="methodname">study.file</code> makes a page of its own for
+        one reading of one file, and everything of that reading, the
+        text, the tokens, the definitions, the uses, lies on it.
+        <code class="methodname">Workspace.put</code> puts the new reading in
+        the place of the old and gives the old page back whole. A
+        specification has a page for its list of files and one for its
+        index; what the engine last said has one; the names of the
+        document type have one. What a single message needs is on the
+        page of the routine that answers it and goes with it.</p>
+<p class="para">The rule that follows: nothing that outlives a message may
+        point into a file's page from outside it. A definition is
+        kept as the number of a file and a number in that file's list,
+        never as a reference; a text that must stay is copied onto the
+        page it is to stay on. The compiler refuses most slips of this
+        kind; the rest show as a server that grows, or one that reads
+        what is gone. <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code> is the
+        suite that would meet either.</p>
+</section>
+<section id="dev-lsp-one-spelling" class="section">
+<h3 class="title"><span class="label">18.8.9. </span>A Path Is Kept in One Spelling</h3>
+<p class="para"><span id="dev-lsp-one-spelling-indexterm-1" class="indexterm"></span><span id="dev-lsp-one-spelling-indexterm-2" class="indexterm"></span>The workspace knows a file by its path, compared byte for
+        byte. A file that came in under two spellings would be two
+        files: one the editor holds, with the text as typed, and one
+        read from the disk as it was saved, each with its own
+        problems. So every name that comes in, out of a uri, a setting,
+        an argument or a line of the engine, goes through
+        <code class="methodname">tx.canonical</code> or
+        <code class="methodname">tx.path_<wbr>of_uri</code> first, and a name is
+        put together from two by <code class="methodname">tx.resolve</code>.
+        The spelling is: slashes, and the letter of a drive small. It
+        is the one Visual Studio Code writes a uri in, so the uris the
+        server writes are that editor's own, byte for byte.</p>
+<p class="para">A path that begins with a letter and a colon is taken as
+        one with a drive on every system. A backslash is a separator
+        only where the parser says file names are those of MS-DOS: on
+        Windows, or with <code class="envar">SP_FILENAMES</code> set to
+        <code class="literal">msdos</code>. That switch is what lets
+        <code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code> hold the rule on any
+        machine: it starts the server with it in a directory that holds
+        one called <code class="filename made">c:</code>, so that
+        <code class="filename made">c:<span class="nb">/w</span>ork/<wbr>main.dsl</code> is a relative
+        name the disk has, and asks with a uri in both spellings
+        editors write, with backslashes in the settings, with a server
+        before a path, and with line ends of two characters. On Windows
+        the same test runs with that system's own names and starts the
+        engine.</p>
+</section>
+<section id="dev-lsp-one-protocol" class="section">
+<h3 class="title"><span class="label">18.8.10. </span>There Is One Protocol: the Program and the Library Answer by the Same Procedure</h3>
+<p class="para">The library has no interface of its own. Its one export
+        hands the body of a message to
+        <code class="methodname">server<wbr>.answer</code>, which is what
+        <code class="methodname">server<wbr>.process_one</code> calls behind the
+        framing. A feature added to the server is therefore in the
+        page with the next build, and there is nothing to keep in
+        step. The price is paid once, in
+        <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>, which frames and
+        unframes.</p>
+<p class="para">What must not happen is a second entry: an export that
+        answers "just this one question" more cheaply for a page. It
+        would be a second protocol with one user and no editor to test
+        it. A question a page needs that the protocol lacks becomes a
+        request of the server's own, as
+        <code class="literal">dsssl/<wbr>files</code> and
+        <code class="literal">dsssl/<wbr>rules</code> did, and the program answers it
+        too. Held by <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, which
+        gives the module the suites of the program, through the same
+        client: <code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code> speaks to a
+        program whose name ends in
+        <code class="filename made">.wasm</code> through
+        <code class="classname">Server</code>. One thing in that client is
+        easy to break: its promise <code class="property">exited</code>, by
+        which a suite knows that a server is gone, is the end of the
+        process for a program, and for a server that is kept it must
+        stay open until the server is stopped. Resolved at once, it
+        makes every suite read a kept server as one that
+        ended.</p>
+</section>
+<section id="dev-lsp-starts" class="section">
+<h3 class="title"><span class="label">18.8.11. </span>Whatever Starts a Program Asks <code class="property">starts</code></h3>
+<p class="para"><span id="dev-lsp-starts-indexterm-1" class="indexterm"></span>A page can start nothing. The server starts the engine with
+        the C library's <code class="function">system</code>, declared in the
+        <code class="literal">server</code> module; a module for a page must
+        still link, so <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> defines a
+        procedure of that name which answers that nothing started. And
+        so that it is never called, the workspace has a switch,
+        <code class="property">starts</code>, true for the program and set
+        false by the library's entry. Three places ask it today: the
+        commands, which are refused with a reason; the capabilities,
+        which then name no command; and saving, which then runs
+        nothing.</p>
+<p class="para">A new place that starts a process asks it too. Otherwise
+        the program is right, every native test passes, and in a page
+        the feature answers that the engine could not be started, or
+        with whatever the stand-in gives. Held by
+        <code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code>, run against the
+        module: no command named, and one asked refused.</p>
+</section>
+<section id="dev-lsp-system" class="section">
+<h3 class="title"><span class="label">18.8.12. </span>One Source Serves Every System, and the Engine Is Started Through a File</h3>
+<p class="para"><span id="dev-lsp-system-indexterm-1" class="indexterm"></span>The server is one source for macOS, Linux, Windows and a
+        page, with nothing decided when it is compiled. That rules out
+        the obvious way to start a program and read what it says, a
+        pipe: the routine for it has one name on POSIX and another on
+        Windows, and a declaration of either breaks the link on the
+        other. <code class="function">system</code> has one name everywhere.
+        So the engine is started by a command line that sends its
+        output into a file, and the file is read. The command line is
+        quoted for the shell of the system it runs on
+        (<code class="methodname">server<wbr>.quoted</code>), which
+        <code class="methodname">tx.msdos</code> says. The server's own
+        standard streams need no care: those of a program written in
+        Scaly are binary on Windows too, which the framing of the
+        protocol, counted in bytes, depends on.</p>
+<p class="para">The same care is owed to every routine of the C library a
+        package declares for itself. What exists under one name on
+        three systems may be an inline of a header on one of them and
+        no symbol at all; the server takes the time from the runtime
+        (<code class="function">scaly_<wbr>eio_<wbr>now_ns</code>) for that reason. There
+        is a way to read what a package asks of the C library on
+        Windows without a Windows machine: a build for that target on
+        another system compiles every package to object files before
+        it stops at the runtime's C sources, and the undefined names of
+        those objects, less the language's own, are the list.</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_CACHE=scratch scaly build --target x86_64-pc-windows-msvc \
+    packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly
+llvm-nm -u scratch/dssslls-*.o</code></pre>
+<p class="para">Held where it can be: by
+        <code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code> for the names and the
+        quoting, on Windows with the engine started, and by the proof
+        of a release on each of the six systems, which starts the
+        server as an editor does and has it run the engine
+        (<a class="xref" href="dev-release.html#dev-release-proof">Section 19.11</a>).</p>
+</section>
+<section id="dev-lsp-behind" class="section">
+<h3 class="title"><span class="label">18.8.13. </span>What the Engine Said Is Published Behind the Answer</h3>
+<p class="para">A command that runs the engine is answered with a sentence,
+        "the engine said 3 things; they stand at their places", and
+        the things themselves are published as problems of their files
+        <em class="emphasis">after</em> that answer
+        (<code class="methodname">server<wbr>.publish_all</code>, at the end of
+        <code class="methodname">server<wbr>.answer</code>). A client that reads
+        the problems as soon as it has the answer may read the old
+        ones: the answer says nothing of whether the problems have
+        arrived. Whoever waits for
+        them asks one more question first and reads then: the server
+        answers in order, so the answer to that question comes behind
+        the problems. A test that reads them without that question
+        passes on one run and fails on another. <code class="methodname">problemsOf</code> of the test
+        client does it, and so does the proof of a release.</p>
+</section>
+<section id="dev-lsp-kept-messages" class="section">
+<h3 class="title"><span class="label">18.8.14. </span><code class="classname">Server</code> Keeps What It Was Told From the Messages</h3>
+<p class="para">A call that ends the module leaves nothing of the server
+        (<a class="xref" href="dev-web.html#dev-web-ended">Section 17.7.6</a>). The next message gets a new
+        instance, and <code class="classname">Server</code> tells it first
+        what the one before it was told: how it was started, its
+        settings, and every text that is open, with the version it
+        has. It can do that because it has kept a record.</p>
+<p class="para">The record is read from the <em class="emphasis">messages</em>
+        as they pass through <code class="methodname">tell</code>
+        (<code class="methodname">#keep</code>), not written by the
+        conveniences above it. A page that keeps the server in a
+        worker hands raw messages of the protocol through
+        <code class="methodname">tell</code> and never calls
+        <code class="methodname">open</code>; a record kept by
+        <code class="methodname">open</code> would be empty for it, and the
+        new instance would know no text. A change that makes
+        <code class="classname">Server</code> remember something more reads it
+        from the message, there. <code class="property">lost</code> counts the
+        instances that ended.</p>
+</section>
+<section id="dev-lsp-knowledge-shape" class="section">
+<h3 class="title"><span class="label">18.8.15. </span>What <code class="option"><span class="nb">--k</span>nowledge</code> Prints Keeps Its Shape</h3>
+<p class="para">The output of <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> is read
+        by programs: by the tool that makes the two appendices of
+        reference of the user's book and by the one that makes its
+        index, from a copy recorded with the examples
+        (<a class="xref" href="dev-books.html">Chapter 20</a>); by
+        <code class="filename">tools/<wbr>release.sh</code> and the proof of a
+        release, which look into it for the names of the three kinds
+        and for the engine's extensions; and by whoever builds a tool
+        on the list of the language, which is what it is printed
+        for. It is an interface like the command line
+        (<a class="xref" href="dev-change.html#dev-change-readers">Section 21.3</a>).</p>
+<p class="para">So it grows by keys and never changes one. A new fact
+        about a name is a new key in its entry
+        (<code class="literal">set<span class="nb">-u</span>nder</code>, <code class="literal">option2</code> and
+        <code class="literal">prolog</code> came so), a new kind of thing a new
+        key at the top or under <code class="literal">extensions</code>; the keys
+        that are there keep their names and what they hold. And a
+        change to what is printed owes the book its recorded copy
+        again, in the same round: a list that grew while the recorded
+        one did not is a reference that lacks what the engine
+        has.</p>
+</section>
+<section id="dev-lsp-markup-args" class="section">
+<h3 class="title"><span class="label">18.8.16. </span>Markup Between the Data of a List Is None of Them</h3>
+<p class="para"><span id="dev-lsp-markup-args-indexterm-1" class="indexterm"></span>A stylesheet is SGML, and a marked section or a comment may
+        stand anywhere white space may: between two arguments, behind
+        the head of a form, between a keyword and its value, as the
+        first thing in a list of bindings.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(two <span class="n">1</span> &#60;![CDATA[ <span class="s">"&#60;b&#62;"</span> ]]&#62;)
+(<span class="k">define</span> &#60;!-- what it is --&#62; (twice n) (* <span class="n">2</span> n))</code></pre>
+<p class="para">The reader makes tokens of the comment and of the
+        delimiters of the marked section, and a walk that takes the
+        next token for the next datum counts four arguments in the
+        first line where the engine sees two, and finds no definition
+        in the second: <code class="literal">twice</code> is then a name nothing
+        defines wherever it is called. The study therefore has two
+        steps and no other: <code class="methodname">Study<wbr>.after</code>, the
+        datum behind a datum, and <code class="methodname">Study.into</code>,
+        the first datum of a list. Both pass over markup, and the
+        walks of the study go by them -- the forms, the bindings, the
+        formal arguments, the clauses, the keywords of a
+        <code class="literal">make</code> with their values. The place the caret
+        is at in a call (<code class="methodname">assist<wbr>.place_in</code>) and
+        the label of a signature are walks of their own and pass over
+        markup themselves, the label by
+        <code class="methodname">answers<wbr>.past_<wbr>markup</code>.</p>
+<p class="para">The same holds where no list is walked and only its head
+        is asked for. A comment may stand before the head too:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(&#60;!-- what it is --&#62; <span class="k">define</span> (twice n) (* <span class="n">2</span> n))</code></pre>
+<p class="para">What a form is -- a definition, a rule, a
+        <code class="literal">make</code>, a <code class="literal">lambda</code> -- is
+        asked of <code class="methodname">answers<wbr>.head_of</code>, the first
+        datum behind the parenthesis, and the datum behind a name or a
+        keyword of <code class="methodname">answers<wbr>.behind</code>; both pass
+        over markup. Whoever takes the token behind the parenthesis
+        instead takes the comment for the head: a form with a comment
+        before its head is then no form the engine knows, said at the
+        comment; the outline names a rule "element element"; a call
+        shows no arguments, a <code class="literal">make</code> offers no
+        characteristics, and the file is indented one column
+        in.</p>
+<p class="para">A new walk over the data of a list goes by those two
+        steps, and a new question about a form by those two
+        procedures, never by the number of a token plus one. Held by
+        two rounds of <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>. One
+        is over a stylesheet with markup between the data: no problem
+        is said, the definitions are in the outline, a call of one
+        shows its formal arguments, a variable bound behind a comment
+        is found where it is used. The other is over a stylesheet with
+        a comment before the head of every form, and the same
+        stylesheet without the comments: the problems, the outline,
+        the arguments of a call, what a <code class="literal">make</code> offers
+        and the indentation are the same for both.</p>
+<p class="para">One walk of the study does not go by the steps.
+        <code class="methodname">Study<wbr>.inner</code> knows a definition inside
+        a body, which the engine does not read, by the token behind
+        its parenthesis. Written
+        <code class="literal">(define m 2)</code> in the body of a procedure it
+        is one problem, an error with the code
+        <code class="literal">inner-<wbr>define</code>; with a comment before
+        <code class="literal">define</code> the server says instead that
+        <code class="literal">define</code> and <code class="literal">m</code> are names
+        nothing defines, as warnings. The engine reads neither as a definition, with the comment
+        or without. Where an expression follows in the body, as it
+        does wherever a definition inside is meant, the engine says
+        when it loads that a closing parenthesis is missing, a body
+        being one expression; where the form is the whole body it
+        says nothing until the body is evaluated, and then that
+        <code class="literal">define</code> and <code class="literal">m</code> are
+        variables nothing defines.
+        The stylesheet with a comment before every head has no
+        definition inside a body, so no test holds it.</p>
+</section>
+<section id="dev-lsp-indent" class="section">
+<h3 class="title"><span class="label">18.8.17. </span>Indentation Changes Only the White Space a Line Begins With</h3>
+<p class="para"><span id="dev-lsp-indent-indexterm-1" class="indexterm"></span>The server indents a file, a range, and the line just begun,
+        all by <code class="methodname">assist<wbr>.format</code>. Whatever it is
+        asked, it answers edits of the white space at the beginning of
+        lines and of nothing else, and of no line that begins inside a
+        string or inside markup: an indentation that changed a token
+        would change the stylesheet. An empty line is left empty, with
+        one exception. The line the Enter key has just begun is empty
+        too, and must get the room of what will be written in it, or
+        the caret stands at the margin. The procedure's argument
+        <var class="parameter">begun</var> names that line, and it is named
+        only by the request an editor sends behind a typed line end; a
+        caller that formats a file or a range passes -1.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code>, which
+        formats every file of the large stylesheet and fails where
+        more than the white space at the beginnings of lines changed,
+        and by <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> for the
+        line just begun.</p>
+</section>
+<section id="dev-lsp-entry-thin" class="section">
+<h3 class="title"><span class="label">18.8.18. </span>The Extension's Entry Starts the Server and Decides Nothing About DSSSL</h3>
+<p class="para"><span id="dev-lsp-entry-thin-indexterm-1" class="indexterm"></span><span id="dev-lsp-entry-thin-indexterm-2" class="indexterm"></span>Everything the extension knows of the language is in the
+        server. The entry is not the place for a feature: what it did
+        there would be missing in every other editor that starts the
+        server, and in a page. It finds two programs and a declaration
+        and passes the settings on.</p>
+<p class="para">Those three decisions are held without an editor by
+        <code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>, which loads the
+        entry with the editor and the client library stood in for and
+        looks at what it hands the client: the programs of
+        <code class="filename made">bin/</code> where a package brought
+        them, those of the search path where it brought none, whatever
+        the settings name before either, and the same again in the
+        notification after a setting changed.
+        <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code> runs the extension in
+        a real Visual Studio Code named by <code class="envar">VSCODE</code>, with
+        a profile of its own in a scratch directory; it opens a window
+        and is therefore not in <code class="filename">tests/<wbr>run.sh</code>.</p>
+<p class="para">Two things of the manifest are easy to forget. The
+        settings are listed three times, in the manifest, in the list
+        the entry reads and in <code class="methodname">server<wbr>.settings</code>:
+        a new one is added to all three. And the version in the
+        manifest names the packages of a release
+        (<code class="filename made">dsssl-<wbr><var class="replaceable">version</var>-<wbr><var class="replaceable">target</var>.vsix</code>);
+        an editor takes a package of a version it has for one it has,
+        so the number is raised whenever a changed extension is to
+        reach whoever installed the one before.</p>
+</section>
+</section>
+<section id="dev-lsp-left" class="section">
+<h2 class="title"><span class="label">18.9. </span>What Is Left</h2>
+<p class="para">The README says under "In an editor" what the server does
+      not do, and that list is the record. Five things from it and
+      beside it that a developer meets first. The server does not know
+      which backend a stylesheet is written for: what is an extension
+      under one backend and not under another it says in words, as a
+      warning. It knows nothing of the types of values. Procedures
+      that need a declared language, <code class="literal">string<span class="nb">-c</span>i=?</code>
+      and its like, stop the engine with "no current language" where
+      none is declared, and the server does not say so. And a file
+      that another takes in, opened alone, with no main file open and
+      none found beside or above it, is judged as a specification of
+      its own; the setting <code class="literal">stylesheet</code> names the
+      main file for such a case. And a definition inside a body is not
+      known for one where a comment stands before its
+      <code class="literal">define</code>
+      (<a class="xref" href="dev-lsp.html#dev-lsp-markup-args">Section 18.8.16</a>).</p>
+</section>
+<section id="dev-lsp-tests" class="section">
+<h2 class="title"><span class="label">18.10. </span>The Tests That Hold It</h2>
+<p class="para"><span id="dev-lsp-tests-indexterm-1" class="indexterm"></span><span id="dev-lsp-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> builds the server and the
+      engine (<code class="envar">DAZZLE_<wbr>PREBUILT</code> names an engine to take
+      instead) and runs seven suites under node, each a client that
+      starts the server and speaks the protocol to it over its
+      standard input and output
+      (<code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code>). Without a node that
+      starts it is skipped by name. It writes nothing into the tree:
+      the fixture, three files that are one stylesheet under
+      <code class="filename">tests/<wbr>lsp<span class="nb">/d</span>ata/</code>, is copied to a scratch
+      directory first. Run for this chapter, it said:</p>
+<pre class="screen">
+dssslls-knowledge: PASS (46 forms, 658 procedures, 46 flow object classes, 170 inherited characteristics, 118 symbols, 894 named characters read from the engine; 2990 pairs of a class and a keyword asked of the engine, 204 taken, as the server says; ...)
+dssslls-features: PASS (159 checks: ...)
+dssslls-page: PASS (18 checks: ...)
+dssslls-names: PASS (12 checks: ...)
+dssslls-extension: PASS (22 checks: ...)
+dssslls-typing: PASS (900 strokes at places drawn by chance in 3 files, 5400 questions between them: ...)
+dssslls-corpus: PASS (373 stylesheets of the book's examples: 295 without an error for the engine and for the server, 41 with one for both, 37 with one only the engine finds when it runs, none with one only the server finds; ...)</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code></dt>
+<dd class="listitem"><p class="para">what the server knows against the engine's program
+            (<a class="xref" href="dev-lsp.html#dev-lsp-asks-engine">Section 18.8.1</a>,
+            <a class="xref" href="dev-lsp.html#dev-lsp-extensions-list">Section 18.8.2</a>,
+            <a class="xref" href="dev-lsp.html#dev-lsp-set-under">Section 18.8.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code></dt>
+<dd class="listitem"><p class="para">every feature on the fixture: a main file, a file its
+            body takes in by an entity, and an external specification
+            found through a catalog. With an engine, the three
+            commands too.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code></dt>
+<dd class="listitem"><p class="para">what an editor without a grammar and without a process
+            asks: the option <code class="literal">lexical</code>, the two
+            requests of the server's own, and of the module that it
+            starts nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code></dt>
+<dd class="listitem"><p class="para">as said under the rules they hold.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code> builds the library
+      with <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b> into a scratch
+      directory and gives the module four of those suites, features,
+      page, typing and corpus, through the same client. It needs a
+      wasi-sdk and node and is skipped by name without either. The
+      features are fewer there by the commands that start the
+      engine.</p>
+<p class="para">The corpus can be run by itself against any server, built or
+      installed, and against the module:</p>
+<pre class="programlisting">
+<code class="language-sh">node tests/lsp/corpus.mjs dssslls book/examples
+node tests/lsp/corpus.mjs dssslls book/examples \
+     stylesheets/print/docbook.dsl</code></pre>
+<p class="para">With a main file of a large stylesheet as its third argument
+      it reads every stylesheet file under the directory above that
+      file's and says the times. The server reads beside the files it
+      is given, so the suites hand it a copy.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-web.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 17. The Programs for a Web Page</span></a><a rel="next" class="next" href="part-dev-release.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part VI. Releases and the Books</span></a></nav>
+</footer>
+</body>
+</html>

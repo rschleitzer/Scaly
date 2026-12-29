@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13. The Layout of Pages – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="prev" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines">
+<link rel="next" href="dev-pages.html" title="Chapter 14. Writing the Page Description">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 13. The Layout of Pages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-pages.html" title="Chapter 14. Writing the Page Description"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-layout" class="chapter">
+<h1 class="title"><span class="label">Chapter 13. </span>The Layout of Pages</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-layout.html#dev-layout-tree"><span class="label">13.1. </span>The Tree the Calls Build</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-ops"><span class="label">13.2. </span>Everything Placed Is Nine Numbers</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-passes"><span class="label">13.3. </span>The Passes</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-sequences"><span class="label">13.4. </span>A Page Sequence, Simple or With Models</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-sequences-simple"><span class="label">13.4.1. </span>A Simple Page Sequence</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-sequences-models"><span class="label">13.4.2. </span>Page Models, Regions and Ports</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-layout.html#dev-layout-flow"><span class="label">13.5. </span>The Flow: Containers, Blocks, and the Space Between Them</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-areas"><span class="label">13.6. </span>An Area, and Every Way It Is Left</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-keeps"><span class="label">13.7. </span>What Stays Together</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-keeps-next"><span class="label">13.7.1. </span>Staying With What Follows: <code class="property">keep_at</code></a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-keeps-whole"><span class="label">13.7.2. </span>Staying in One Area: a Block Measured First</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-keeps-other"><span class="label">13.7.3. </span>What Else Is Held Together, and by What</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-layout.html#dev-layout-columns"><span class="label">13.8. </span>Columns and Their Balance</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-columns-heading"><span class="label">13.8.1. </span>A Heading Before the Columns</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-columns-balance"><span class="label">13.8.2. </span>The Balance: a Height Found by Laying Out Again</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-layout.html#dev-layout-notes"><span class="label">13.9. </span>Footnotes at the Foot of a Page</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-tables"><span class="label">13.10. </span>Tables, and a Row in Parts</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-boxes"><span class="label">13.11. </span>Boxes: One Frame an Area</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-fixed"><span class="label">13.12. </span>Rules, Graphics, and Areas of a Fixed Size</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-marks"><span class="label">13.13. </span>Marks: Where an Element Begins</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-written"><span class="label">13.14. </span>The File Written</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-fonts"><span class="label">13.15. </span>Fonts and Images</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-hold"><span class="label">13.16. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-alone"><span class="label">13.16.1. </span>The Layout Asks the Document for Nothing but the Fonts and Images It Measures With</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-carried"><span class="label">13.16.2. </span>A Field the Flow Carries Is Reset in <code class="function">layout</code>, Saved Wherever the Flow Is Set Aside, and Said to <code class="function">bound_<wbr>state</code></a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-leaving"><span class="label">13.16.3. </span>Every Way to Leave an Area Parts the Boxes, Settles the Marks and Says What It Wanted</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-recount"><span class="label">13.16.4. </span>What an Area Owes Its Foot Is Counted From Its Operations: Whoever Cuts Some Off or Puts Some Back Calls <code class="function">settle_<wbr>notes</code></a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-fits"><span class="label">13.16.5. </span>Whoever Asks Whether Something Fits Adds What Its Footnotes Need</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-stays"><span class="label">13.16.6. </span><code class="function">stays</code> Is the One Question Whether an Area May End Behind a Block</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">13.16.7. </span>"Unless That Is Half an Area" Measures What Goes Along, Never the Block That Moves Anyway</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-want"><span class="label">13.16.8. </span>Whoever Calls <code class="function">new_page</code> Says Where the Thing Would Have Ended, and Whoever Gives Up a Keep in a Shortened Column Says So</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-movers"><span class="label">13.16.9. </span>A Routine That Moves Operations Down Moves Three Numbers: y, the Second y of a Line, the Baseline of a Mark in a Line</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-nobreak"><span class="label">13.16.10. </span>What Must Not Be Parted Raises <code class="property">nobreak</code>, and Where Something May Be Parted Is Recorded at One Level of It</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-first"><span class="label">13.16.11. </span>A Table Draws Its Own Lines at a Break Only Where It Has a Row Before the Break</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-again"><span class="label">13.16.12. </span>What Is Set on More Than One Page Says So: It Calls No Footnote, Keeps No Mark, and Its Lines Are Told Apart</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-nopage"><span class="label">13.16.13. </span>A Paragraph Without Content Makes No Page</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-numbers"><span class="label">13.16.14. </span>The Page Numbers Go On Behind a Sequence That Restarted Them</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-cs-top"><span class="label">13.16.15. </span>In a Column Set the Top of an Area Is <code class="property">cs_top</code>, and Its Whole Height Is Measured From There</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-told"><span class="label">13.16.16. </span>What Cannot Be Set Is Set as Well as It Can Be, Told Once, and Tested by What Is Said</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured"><span class="label">13.17. </span>What a Change to the Layout Is Measured By</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-measured-goldens"><span class="label">13.17.1. </span>The Suite's Goldens Are the Engine's Own Pages, Looked At Before They Are Frozen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured-oracle"><span class="label">13.17.2. </span>Another Implementation of the Same Layout</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured-told"><span class="label">13.17.3. </span>What Is Said, and Where the Elements Are</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured-again"><span class="label">13.17.4. </span>The Layout Run Again and Again</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured-book"><span class="label">13.17.5. </span>A Long Book: Its Pages, and Its Pages Under Half Full</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-layout-indexterm-1" class="indexterm"></span><span id="dev-layout-indexterm-2" class="indexterm"></span>The backend behind <code class="option"><span class="nb">-t p</span>df</code> and
+    <code class="option"><span class="nb">-t c</span>anvas</code> is one module,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>,
+    and it is no port: the original has no backend that sets pages. The
+    calls of the builder interface (<a class="xref" href="dev-fot.html#dev-fot-interface">Section 11.1</a>)
+    build a tree in it, the tree is laid out into pages, each page a list
+    of numbers, and only then is anything written -- a PDF file through
+    the package <code class="filename made">pdf</code>, or the same pages as
+    a page description (<a class="xref" href="dev-pages.html">Chapter 14</a>). What the backend
+    sets and what it leaves out is said for a writer of stylesheets in
+    <a class="xref" href="backends.html#backends-pdf">Section 35.4, “PDF” in <cite>User's Guide</cite></a>; this chapter and the one before it say
+    how it does it.</p>
+<p class="para">The two chapters divide the module at the line of text.
+    <a class="xref" href="dev-lines.html">Chapter 12</a> has what is collected as far as text goes
+    (the snapshots of the characteristics, the text and where it comes
+    from) and how a paragraph becomes lines: atoms, the places a line may
+    end at, hyphenation, the line breaker, a line set. This chapter has
+    everything around the line: the tree as far as it is blocks, the
+    passes of the layout, page sequences and their models, how an area is
+    filled and how it is left, what stays together, columns and their
+    balance, footnotes at the foot of a page, tables and rows in parts,
+    boxes, the marks of elements as the layout places them, fonts and
+    images, and the file written. The seam between the two is one
+    procedure, <code class="function">flush_<wbr>lines</code>: how it finds a line is
+    said there (<a class="xref" href="dev-lines.html#dev-lines-break">Section 12.6</a>), and that it asks
+    whether the line has room in the area, and what it does when the line
+    has none, is said here.</p>
+<p class="para">The layout is meant to be simple. Blocks flow down an area, a
+    paragraph is broken greedily into lines, nothing is optimised over a
+    page. What makes it more than a loop is that a page may be left in
+    many places and that several things must be put right in every one of
+    them. Most of this chapter is about those places, and its rules
+    (<a class="xref" href="dev-layout.html#dev-layout-hold">Section 13.16</a>) are nearly all of the form "a new
+    way to do X owes Y".</p>
+<section id="dev-layout-tree" class="section">
+<h2 class="title"><span class="label">13.1. </span>The Tree the Calls Build</h2>
+<p class="para"><span id="dev-layout-tree-indexterm-1" class="indexterm"></span>The builder does not stream. Every call that begins a flow object
+      makes a <code class="classname">PdfNode</code> under the container that is
+      open (<code class="property">cur</code>), and a call that ends one goes back
+      to the parent. A node is a record of plain numbers:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> PdfNode
+(
+    kind: int                      <span class="c">; PN_GROUP, PN_PARAGRAPH, ...</span>
+    <span class="k">var</span> next, first, last, parent  <span class="c">; the tree</span>
+    <span class="k">var</span> chars: ref[PdfChars]       <span class="c">; the characteristics it was made under</span>
+    <span class="k">var</span> text_at, text_length       <span class="c">; its text in the builder's pool</span>
+    <span class="k">var</span> space_before, space_after, space_before_cond, space_after_cond
+    <span class="k">var</span> keep_with_next, keep_with_previous, keep_whole
+    <span class="k">var</span> break_before, break_after, column_before, column_after
+    <span class="k">var</span> i0 ... i15                 <span class="c">; what the kind says</span>
+    <span class="k">var</span> element, seen, came        <span class="c">; whose paragraph, and for the kept engine and the rules</span>
+)</code></pre>
+<p class="para"><code class="property">chars</code> is the snapshot of the inherited
+      characteristics that were set for the flow object
+      (<a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>): the layout never asks the
+      style stack, the interpreter or the grove for anything. The display
+      characteristics of a block are copied out of the
+      <code class="classname">DisplayNIC</code> by <code class="function">display</code>:
+      the nominal lengths of <code class="literal">space-<wbr>before:</code> and
+      <code class="literal">space-<wbr>after:</code> with whether each is conditional,
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>,
+      <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, whether
+      <code class="literal">keep:</code> is anything but <code class="literal">#f</code>
+      (<code class="property">keep_whole</code>: the layout knows one kind of area
+      to keep a block in, the one it is set in), and of
+      <code class="literal">break-<wbr>before:</code> and <code class="literal">break-<wbr>after:</code>
+      the values <code class="literal">'page</code> and <code class="literal">'column</code>.
+      Everything else a kind needs is in the sixteen numbers
+      <code class="property">i0</code> to <code class="property">i15</code>, whose meaning
+      is written at the constant of the kind.</p>
+<p class="para"><span id="dev-layout-tree-indexterm-2" class="indexterm"></span>The kinds the layout of blocks works with:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Made by</th>
+<th class="entry" scope="col">What its numbers say</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PN_GROUP</code></td>
+<td class="entry"><code class="function">start_<wbr>display_<wbr>group</code>, <code class="function">start_<wbr>scroll</code>, <code class="function">start_box</code> of a box that is displayed, <code class="function">start_<wbr>column_<wbr>set_<wbr>sequence</code>; the root</td>
+<td class="entry"><code class="property">i0</code> where its columns are in <code class="property">colspecs</code> (-1: none), <code class="property">i1</code> 1 where they are balanced, <code class="property">i2</code> 1 for a <code class="literal">column-<wbr>set-<wbr>sequence</code>, <code class="property">i3</code> 1 for a box with a frame</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PARAGRAPH</code></td>
+<td class="entry"><code class="function">start_<wbr>paragraph</code></td>
+<td class="entry"><code class="property">element</code>: the element it was made for, -1 for none, below -1 for one made while an element was processed in a mode</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_BREAK</code></td>
+<td class="entry"><code class="function">paragraph_<wbr>break</code></td>
+<td class="entry">nothing: the lines collected so far are set, and the next line is a first line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_RULE</code>, <code class="constant">PN_GRAPHIC</code>, <code class="constant">PN_CONTAINER</code></td>
+<td class="entry"><code class="function">rule</code>, <code class="function">external_<wbr>graphic</code>, <code class="function">start_<wbr>included_<wbr>container_area</code></td>
+<td class="entry">whether it is displayed or stands in a line, its length or its sizes, scale and turn; a graphic has the name of its file as its text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_TABLE</code></td>
+<td class="entry"><code class="function">start_<wbr>table</code></td>
+<td class="entry"><code class="property">i0</code> to <code class="property">i3</code> the thickness of its four borders (-1: none), <code class="property">i4</code> to <code class="property">i7</code> their colours, <code class="property">i12</code> to <code class="property">i15</code> their dashes, <code class="property">i9</code> and <code class="property">i10</code> a width of its own</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_COLUMN</code>, <code class="constant">PN_ROW</code>, <code class="constant">PN_CELL</code></td>
+<td class="entry"><code class="function">table_<wbr>column</code>, <code class="function">start_<wbr>table_row</code>, <code class="function">start_<wbr>table_cell</code></td>
+<td class="entry">a column's number, span and width; of a row <code class="property">i0</code> 0 body, 1 header, 2 footer; a cell's column, the columns and rows it spans, whether the table made it up for a hole, and its borders as the table has them</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PAGE_<wbr>SEQUENCE</code></td>
+<td class="entry"><code class="function">start_<wbr>simple_<wbr>page_<wbr>sequence</code>, <code class="function">start_<wbr>page_<wbr>sequence</code></td>
+<td class="entry"><code class="property">i0</code> 1 for a <code class="literal">page<span class="nb">-s</span>equence</code> with page models, then <code class="property">i1</code> and <code class="property">i2</code> its initial and repeat models; of a simple one <code class="property">i3</code> and <code class="property">i4</code> the columns of <code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_HEADER_<wbr>FOOTER</code></td>
+<td class="entry"><code class="function">start_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>, <code class="function">start_<wbr>page_<wbr>model_part</code></td>
+<td class="entry"><code class="property">i0</code> the flags (<code class="constant">PHF_FIRST</code>, <code class="constant">PHF_FRONT</code>, <code class="constant">PHF_HEADER</code>, <code class="constant">PHF_CENTER</code>, <code class="constant">PHF_RIGHT</code>), or <code class="constant">PHF_MODEL</code> with the part's serial and what it is in <code class="property">i1</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_NOTE</code></td>
+<td class="entry"><code class="function">start_<wbr>page_<wbr>footnote</code></td>
+<td class="entry"><code class="property">element</code>: the element whose rule made the footnote</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
+<td class="entry"><code class="function">start_node</code>, <code class="function">start_<wbr>paragraph</code> for a heading</td>
+<td class="entry"><code class="property">i0</code> the element that begins here (a number that stays, <a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>), or -2 less the number of a heading of the outline</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_CHOICE</code></td>
+<td class="entry"><code class="function">start_<wbr>page_<wbr>choice</code></td>
+<td class="entry"><code class="property">i0</code> the one page, counted over the document, on which what it holds is set</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The kinds of a line (<code class="constant">PN_TEXT</code>,
+      <code class="constant">PN_SEQUENCE</code>, <code class="constant">PN_FIELD</code>,
+      <code class="constant">PN_LEADER</code>, the page numbers, the kinds of a
+      formula) are the subject of <a class="xref" href="dev-lines.html#dev-lines-atoms">Section 12.3</a>. The
+      tree makes no difference between a block and something in a line
+      except by the kind: <code class="function">flow_node</code> decides for each
+      child of a container whether it becomes atoms of the line being
+      collected or ends that line and is set as a block.</p>
+<p class="para">Some calls make no node, and a reader who looks for one loses
+      time. The parts of a table are a field of the builder,
+      <code class="property">section</code> (0 body, 1 header, 2 footer), which
+      every row copies into its <code class="property">i0</code>; a row of the head
+      is known by that number alone (what a stylesheet says for it is
+      <code class="literal">label: 'header</code>,
+      <a class="xref" href="tables.html#tables-parts">Section 20.6, “Long tables: headers and footers” in <cite>User's Guide</cite></a>). The sequence the engine wraps the
+      cells of a row in is only a level of the flow-object bracket. The
+      eight border calls of a table and of a cell are atomic flow objects
+      that write the thickness, the dash and the colour set for them into
+      the table or the cell that is open. And the classes the backend does
+      nothing of its own with -- <code class="literal">sideline</code>,
+      <code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>, <code class="literal">grid</code>,
+      <code class="literal">multi<span class="nb">-m</span>ode</code>, <code class="literal">page<span class="nb">-f</span>loat</code> and the
+      others at the end of the module -- are a bracket around their
+      content, which is set where it stands
+      (<a class="xref" href="backends.html#backends-pdf-classes">Section 35.4.2, “What it makes of each class” in <cite>User's Guide</cite></a>).</p>
+<p class="para"><span id="dev-layout-tree-indexterm-3" class="indexterm"></span>An element that begins makes a <code class="constant">PN_MARK</code> in
+      the container that is open. Between the cells of a table that
+      container is the table or a row, where a mark would be set after the
+      whole table; such a mark waits in <code class="property">table_<wbr>marks</code>
+      and goes into the next cell that is not made up for a hole
+      (<code class="function">put_table_<wbr>marks</code>), so that a row element is
+      marked on the page of its row.</p>
+<p class="para">The root of the tree is a group. What a stylesheet makes outside
+      every page sequence is set on pages all the same, with the
+      characteristics of the root as those of a page sequence that says
+      nothing of itself.</p>
+</section>
+<section id="dev-layout-ops" class="section">
+<h2 class="title"><span class="label">13.2. </span>Everything Placed Is Nine Numbers</h2>
+<p class="para"><span id="dev-layout-ops-indexterm-1" class="indexterm"></span><span id="dev-layout-ops-indexterm-2" class="indexterm"></span>The layout draws nothing. Whatever it places goes as a
+      <em class="emphasis">drawing operation</em> into a flat list of integers,
+      <code class="property">ops</code>: nine numbers each
+      (<code class="constant">POP_SIZE</code>), the kind, x, y and six operands,
+      absolute on the page in thousandths of a point, y downwards.
+      <code class="property">ops</code> holds the page being set. When the page is
+      closed its operations are appended to <code class="property">page_ops</code>
+      and six numbers are noted for it in <code class="property">pages</code>
+      (<code class="constant">PPG_SIZE</code>: width, height, the style of its
+      page label and the first number it shows, where its operations
+      begin and how many numbers they are). The layout ends with every
+      page as data, and only then is anything written.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">POP_TEXT</code></td>
+<td class="entry">a text at its baseline: font, size, colour, where the text is in the pool and how long, the space after every character</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_LINE</code>, <code class="constant">POP_RECTANGLE</code>, <code class="constant">POP_CIRCLE</code>, <code class="constant">POP_PATH</code></td>
+<td class="entry">a stroked line to a second point (x in operand one, y in operand two), a filled rectangle, a circle, a path whose points are in <code class="property">paths</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_IMAGE</code></td>
+<td class="entry">an image of the document at a size</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_CLIP</code>, <code class="constant">POP_TRANSFORM</code>, <code class="constant">POP_RESTORE</code></td>
+<td class="entry">what is drawn up to the matching <code class="constant">POP_RESTORE</code> is cut off at a rectangle, or scaled and turned</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_LINK</code></td>
+<td class="entry">a rectangle that opens an address and draws nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_MARK</code></td>
+<td class="entry">an element begins here (<a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_LINE_<wbr>BEGIN</code>, <code class="constant">POP_LINE_END</code>, <code class="constant">POP_SPACE</code>, <code class="constant">POP_NOTES</code></td>
+<td class="entry">made only where the origins are asked for and drawn by no output: a line of text begins and ends, a space of it, a part of a footnote (<a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>, <a class="xref" href="dev-pages.html#dev-pages-notes">Section 14.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_NOTE</code></td>
+<td class="entry">a footnote is called in this line; never written to a page (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_BOX</code></td>
+<td class="entry">the frame of a displayed box in one area; written to a page as a rectangle and lines (<a class="xref" href="dev-layout.html#dev-layout-boxes">Section 13.11</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The reason for plain numbers is that a run of them can still be
+      moved. A heading that must stay with the paragraph behind it is
+      already among the operations of a page when that paragraph turns out
+      not to fit; the layout cuts the heading's operations off the list,
+      opens the next page, and puts them down again lower or higher by a
+      difference in y. A row of a table, the lines of a paragraph that
+      must not be left alone, a footnote set aside and the content of an
+      area of a fixed size all travel the same way. The operations that
+      are neither drawn nor written -- a line's begin and end, a mark, the
+      call of a footnote, the frame of a box -- are operations exactly so
+      that they travel with what they belong to.</p>
+<p class="para"><span id="dev-layout-ops-indexterm-3" class="indexterm"></span>Seven routines move operations: <code class="function">put_back</code>
+      (from the scratch space back onto the page),
+      <code class="function">shift_ops</code> and
+      <code class="function">shift_<wbr>ops_<wbr>between</code> (where they are),
+      <code class="function">move_ops</code> (a decoration area to its point),
+      <code class="function">put_hold</code> (the content of an area of a fixed
+      size), <code class="function">put_note</code> (a part of a footnote) and
+      <code class="function">row_back</code> (a part of a row). They have one rule
+      in common, which is easy to get wrong in an eighth
+      (<a class="xref" href="dev-layout.html#dev-layout-movers">Section 13.16.9</a>).</p>
+<p class="para"><span id="dev-layout-ops-indexterm-4" class="indexterm"></span>All these lists are <code class="classname">PdfInts</code>, a growing
+      array of integers that can be cut back to a length
+      (<code class="methodname">PdfInts.cut</code>). One of them,
+      <code class="property">scratch</code>, is the layout's working space: a
+      routine notes its length, pushes what it needs -- operations that go
+      along to the next page, the widths of a table's columns, twenty-one
+      numbers for every cell of a row group -- and cuts back to the length
+      it noted. A routine that leaves the scratch space longer than it
+      found it has broken whoever called it.</p>
+</section>
+<section id="dev-layout-passes" class="section">
+<h2 class="title"><span class="label">13.3. </span>The Passes</h2>
+<p class="para"><span id="dev-layout-passes-indexterm-1" class="indexterm"></span><span id="dev-layout-passes-indexterm-2" class="indexterm"></span>When the document is processed the command line calls
+      <code class="function">finish</code>, which is four lines:
+      <code class="function">set_pages</code> lays the tree out; the places of the
+      elements with an ID are written where <code class="option"><span class="nb">--l</span>ocations</code>
+      asked for them; then either <code class="function">write_<wbr>canvas</code> says
+      the pages as a page description, or
+      <code class="function">write_<wbr>pages</code> and
+      <code class="function">write_<wbr>outline</code> hand them to the document of the
+      package <code class="filename made">pdf</code>, which writes the
+      file.</p>
+<p class="para"><span id="dev-layout-passes-indexterm-3" class="indexterm"></span>One pass over the tree is <code class="function">layout</code>. It
+      counts <code class="property">pass</code> up, empties every list and resets
+      every field the layout carries, sets the body of a page for the
+      root (<code class="function">set_frame</code>), flows the children of the
+      root (<code class="function">flow_children</code>), closes the page that is
+      still open and adds pages for what is left of a footnote
+      (<code class="function">note_pages</code>). Its long head of assignments is
+      one of the places a new field of the layout must be entered
+      (<a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>).</p>
+<p class="para"><span id="dev-layout-passes-indexterm-4" class="indexterm"></span>The tree is laid out at least twice, because two things a line
+      may show are known only when the pages are set:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-layout-passes-indexterm-5" class="indexterm"></span>The page an element begins on, which
+          <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> shows (a
+          <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code> with the element in
+          <code class="property">i0</code>). <code class="function">emit_page</code> notes
+          for every mark among the operations of a page that its element
+          begins there (<code class="function">note_element</code>, into
+          <code class="property">element_page</code>,
+          <code class="property">element_x</code> and
+          <code class="property">element_y</code>), once for each pass: the first
+          place an element is met in a pass counts, so the head of a
+          table set again on a later page does not move its row.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-layout-passes-indexterm-6" class="indexterm"></span>The number a page shows and the format of that number, which
+          depend on the page sequence the page is in
+          (<code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code>,
+          <code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code>).
+          <code class="function">begin_page</code> keeps both by the page's count
+          over the document, in <code class="property">page_shown</code> and
+          <code class="property">page_format</code>, so that a line of the contents
+          can say "xii" or "37" of a page the pass has not come to
+          yet.</p>
+</li>
+</ul>
+</div>
+<p class="para">The first pass therefore only measures
+      (<code class="property">measuring</code>). A number it does not know takes
+      the room of two digits; an image is read for its size and not taken
+      into the document; and the pages it makes are thrown away
+      (<code class="methodname">PdfDocument<wbr>.clear</code>, which keeps the fonts
+      that were found). <code class="function">set_pages</code> copies
+      <code class="property">element_page</code> into <code class="property">known</code>
+      when it ends: every later pass starts from those pages
+      (<code class="function">restore_<wbr>pages</code>), whatever a pass between has
+      written there. The second pass sets the pages that are
+      written.</p>
+<p class="para">The layout does not go round until nothing moves. In the second
+      pass a number that refers back to a page already closed is the page
+      of this pass; one that refers forward is the page the first pass
+      found. Where the numbers now set break lines otherwise than the two
+      digits of the first pass did, and an element comes to stand on
+      another page for it, a reference forward to that element says the
+      page of the first pass. In a line of a contents whose number stands
+      behind a leader the difference is taken up by the leader; the case
+      needs a number in running text and an element near the end of a
+      page.</p>
+<p class="para">Between the two passes stand the rounds of the balance: for
+      every column set that is balanced the document, or the page sequence
+      the set is in, is laid out again for each height that is tried
+      (<code class="function">balance_<wbr>columns</code>,
+      <a class="xref" href="dev-layout.html#dev-layout-columns">Section 13.8</a>). They run with
+      <code class="property">measuring</code> still set.</p>
+<p class="para">Three more things lay the tree out, and each relies on
+      <code class="function">layout</code> being a procedure that can be called
+      again with the same result:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-layout-passes-indexterm-7" class="indexterm"></span>A stylesheet with indirect sosofos needs the number of pages
+          and the pages of every page sequence before its rules can be
+          evaluated. The command line then calls
+          <code class="function">measure</code>, one measuring pass that answers
+          the count of pages and <code class="property">seq_facts</code> (for each
+          page sequence its first page, its last and the page it counts
+          from), and runs the document again; what an indirect sosofo
+          made for one page arrives as a <code class="constant">PN_CHOICE</code>
+          (<a class="xref" href="pages.html#pages-generated">Section 18.3.2, “Headers, footers and decoration” in <cite>User's Guide</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">An engine that is kept between two calls sets the pages
+          again for a text that is another and for a document that
+          changed, with <code class="function">set_pages</code> or, where it can,
+          one page sequence by itself
+          (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">The balance, as said.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-layout-passes-indexterm-8" class="indexterm"></span>For the last two, a layout of the whole document notes what it is
+      at the head and at the end of every page sequence that is in no
+      other (<code class="property">bounding</code>,
+      <code class="property">bounds</code>, <code class="property">bound_<wbr>nodes</code>):
+      there a page has just been written and nothing waits, so the whole
+      state of the layout is a list of numbers
+      (<code class="function">bound_<wbr>state</code>).
+      <code class="function">set_pages</code> keeps what the measuring pass noted
+      beside what the final pass noted (<code class="property">bounds_m</code>),
+      and a kept builder may set a sequence by itself only where both
+      came to the same sequences alike
+      (<code class="function">bounds_<wbr>alike</code>, <code class="property">quick</code>).
+      What the layout owes that mechanism is one rule
+      (<a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>); the mechanism itself is
+      <a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>.</p>
+<p class="para"><code class="property">laid</code> counts the pages
+      <code class="function">emit_page</code> closes, over all passes. It is the
+      work of the layout as a kept engine answers it, a number that is the
+      same on every machine.</p>
+</section>
+<section id="dev-layout-sequences" class="section">
+<h2 class="title"><span class="label">13.4. </span>A Page Sequence, Simple or With Models</h2>
+<p class="para"><span id="dev-layout-sequences-indexterm-1" class="indexterm"></span>Pages come from page sequences
+      (<a class="xref" href="pages.html">Chapter 18, “Pages” in <cite>User's Guide</cite></a>). When <code class="function">flow_block</code>
+      meets a <code class="constant">PN_PAGE_<wbr>SEQUENCE</code> it calls
+      <code class="function">flow_sequence</code>, which does this:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It closes the page that is open
+          (<code class="function">settle_<wbr>marks</code>,
+          <code class="function">emit_page</code>) and adds the pages a footnote
+          of before still needs (<code class="function">note_pages</code>): a page
+          sequence begins a page.</p>
+</li>
+<li class="listitem"><p class="para">Where the sequence is in no other and the layout is one of
+          the whole document, it notes the state of the layout
+          (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">The sequence becomes the one being set
+          (<code class="property">seq</code>, <code class="property">seq_chars</code>,
+          <code class="property">seq_first</code> true,
+          <code class="property">seq_page</code> 0). With
+          <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code> the page it counts from
+          becomes the page before its first
+          (<code class="property">seq_base</code>). Three numbers go into
+          <code class="property">seq_facts</code>.</p>
+</li>
+<li class="listitem"><p class="para">Of a sequence with page models the ports other than the
+          principal one are set first (<code class="function">flow_ports</code>).</p>
+</li>
+<li class="listitem"><p class="para">Its content is flowed: in the columns of
+          <code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code>
+          (<code class="function">flow_columns</code>) or plainly
+          (<code class="function">flow_children</code>).</p>
+</li>
+<li class="listitem"><p class="para">The last page is closed, after the marks that still wait
+          are put on it (<code class="function">settle_<wbr>marks</code>,
+          <code class="function">leave_<wbr>marks</code>), pages are added for what is
+          left of a footnote and for what the other ports set beyond the
+          last page of the principal one
+          (<code class="function">put_side_<wbr>pages</code>), and with
+          <code class="literal">force-<wbr>last<span class="nb">-p</span>age:</code> a blank page where the last
+          one is not the front or the back page asked for.</p>
+</li>
+<li class="listitem"><p class="para">The sequence around it, if there is one, is the one being
+          set again, and the state is noted a second time.</p>
+</li>
+</ol>
+</div>
+<p class="para">No page is opened in any of this. A page is opened by whatever
+      first needs room on one (<code class="function">open_page</code>, called by
+      <code class="function">make_room</code> and by
+      <code class="function">flush_<wbr>lines</code> before a first line is broken), so
+      a page sequence that sets nothing has no page.</p>
+<section id="dev-layout-sequences-simple" class="section">
+<h3 class="title"><span class="label">13.4.1. </span>A Simple Page Sequence</h3>
+<p class="para"><span id="dev-layout-sequences-simple-indexterm-1" class="indexterm"></span><span id="dev-layout-sequences-simple-indexterm-2" class="indexterm"></span><code class="function">open_page</code> counts the page
+        (<code class="function">begin_page</code>), sets its body and its headers,
+        and enters the body (<code class="function">enter_body</code>). For a
+        <code class="literal">simple-<wbr>page-<wbr>sequence</code>
+        <code class="function">set_body</code> takes the body from the
+        characteristics of the sequence: the page less its margins, on the
+        first page of the sequence the first-page margins where they are
+        given. <code class="function">set_headers</code> then sets the header and
+        footer parts whose flags are the page's -- first page of the
+        sequence or not, front page or back page, a front page being one
+        whose shown number is odd --, up to six of them, the left, the
+        centre and the right of each. Each part is an area of its
+        own (<code class="function">set_header_part</code>): as wide as the body,
+        its blocks one below the other from 0, with
+        <code class="property">nobreak</code> raised so that no page is broken in
+        it and <code class="property">again</code> raised so that its lines say
+        they are set again; then its operations are moved into the margin
+        (the header's top at <code class="literal">header-<wbr>margin:</code>, the
+        footer's end at <code class="literal">footer-<wbr>margin:</code>, without a
+        margin in the middle of the page's margin) and its marks are taken
+        out. The headers are among the page's operations before anything
+        of the body, and <code class="property">page_fixed</code> is set behind
+        them by <code class="function">enter_body</code>: nothing before that
+        place is ever moved.</p>
+<p class="para"><span id="dev-layout-sequences-simple-indexterm-3" class="indexterm"></span>The number a page shows is its count over the document less
+        <code class="property">seq_base</code>. A sequence that does not restart
+        the numbers goes on with those of the sequence before it, also
+        where that one restarted them
+        (<a class="xref" href="dev-layout.html#dev-layout-numbers">Section 13.16.14</a>). The first page of every
+        sequence gets a page label in the PDF, by the format of its
+        numbers. <code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code>,
+        <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code> and the three
+        characteristics of the columns of a page are extensions of the
+        backend for RTF; the command line binds them for this backend
+        too (<code class="function">set_rtf_<wbr>extensions</code>) beside the
+        backend's own (<code class="function">set_pdf_<wbr>extensions</code>), and
+        where a new one is entered is
+        <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>.</p>
+</section>
+<section id="dev-layout-sequences-models" class="section">
+<h3 class="title"><span class="label">13.4.2. </span>Page Models, Regions and Ports</h3>
+<p class="para"><span id="dev-layout-sequences-models-indexterm-1" class="indexterm"></span><span id="dev-layout-sequences-models-indexterm-2" class="indexterm"></span>A <code class="literal">page<span class="nb">-s</span>equence</code> has its pages from page
+        models (<a class="xref" href="pages.html#pages-models">Section 18.3, “Page models” in <cite>User's Guide</cite></a>). When the characteristics
+        <code class="literal">initial-<wbr>page-<wbr>models:</code> and
+        <code class="literal">repeat-<wbr>page-<wbr>models:</code> are set,
+        <code class="function">page_models_of</code> copies the models out of the
+        values into two lists of numbers: <code class="property">page_models</code>
+        (a count, then for each model <code class="constant">PM_SIZE</code>
+        numbers: the page's width and height, where its regions and its
+        decoration areas are) and <code class="property">model_<wbr>parts</code> (for
+        each region <code class="constant">PR_SIZE</code> numbers: origin and
+        size, with the origin at the lower left and y going up as the
+        standard has it, its serial, the heights, widths and alignment of
+        its header and footer, the ports it takes, its decoration areas).
+        The node of the sequence keeps where the two lists of models
+        are. <code class="function">page_model_at</code> answers the model of the
+        k-th page: the k-th of the initial models, behind them round the
+        repeat models; a page without a model is an error that is
+        told.</p>
+<p class="para"><span id="dev-layout-sequences-models-indexterm-3" class="indexterm"></span>With a model the body of a page is a region:
+        <code class="function">set_body</code> finds the first region that takes
+        the port being set (<code class="function">region_for</code>) and
+        <code class="function">enter_<wbr>region</code> makes it the body, less what
+        its header takes at its top and its footer at its bottom
+        (<code class="function">region_<wbr>part_<wbr>height</code>: the height given, or
+        the height of what the part generates, found by setting it once
+        and cutting the operations away again). What the model puts on a
+        page -- the decoration areas of the page and of each region,
+        the header and the footer of each region -- is set by
+        <code class="function">set_model_<wbr>parts</code> when the page is opened. A
+        decoration area is one inline area: it is set as a line of no
+        width limit, with <code class="property">decorating</code> set, and moved
+        so that the beginning of its first line's placement path lies on
+        the placement point (<code class="function">set_decoration</code>); more
+        than a line, or a block, is told and left out.</p>
+<p class="para"><span id="dev-layout-sequences-models-indexterm-4" class="indexterm"></span>The content of a port other than the principal one arrives as
+        a <code class="constant">PN_HEADER_<wbr>FOOTER</code> node of the sequence with
+        the port's number. <code class="function">flow_ports</code> sets each of
+        them before the principal port, through the same flow, with
+        <code class="property">flow_port</code> saying which port it is: the pages
+        are counted, the body is each time the region that takes that
+        port, but <code class="function">emit_page</code> does not write a page for
+        such a port. It lays the operations aside, by the number of the
+        page in the sequence (<code class="property">side</code>,
+        <code class="property">side_ops</code>), and the counters go back to where
+        they were. When the principal port then writes that page,
+        <code class="function">put_side_ops</code> adds them.</p>
+<p class="para"><span id="dev-layout-sequences-models-indexterm-5" class="indexterm"></span>Three corners of this have code of their own.
+        <code class="function">open_page</code> asks how many pages on the next
+        page is whose model has a region for the port
+        (<code class="function">pages_<wbr>to_<wbr>region</code>); the pages before it are
+        written without anything of the port
+        (<code class="function">bare_page</code>). Where no page to come takes
+        what is left of a port, that is told once, and the rest is set
+        "nowhere": <code class="property">flow_lost</code> is true, the area has
+        no end (<code class="constant">PDF_NOWHERE</code>) and
+        <code class="function">emit_page</code> throws its operations away, so the
+        flow runs to its end without a special case anywhere else. And
+        where a region of a page is full, the flow goes on in the next
+        region of the same page that takes the port
+        (<code class="function">next_region</code>) before it goes to the next
+        page.</p>
+</section>
+</section>
+<section id="dev-layout-flow" class="section">
+<h2 class="title"><span class="label">13.5. </span>The Flow: Containers, Blocks, and the Space Between Them</h2>
+<p class="para"><span id="dev-layout-flow-indexterm-1" class="indexterm"></span><span id="dev-layout-flow-indexterm-2" class="indexterm"></span><span id="dev-layout-flow-indexterm-3" class="indexterm"></span>Three procedures walk the tree.
+      <code class="function">flow_children</code> sets what a container holds: it
+      begins a paragraph's worth of atoms (<code class="property">para_base</code>,
+      the characteristics the lines are broken under, whether the lines
+      stay with what follows), hands every child to
+      <code class="function">flow_node</code>, and sets the lines that are still
+      collected when the children end
+      (<code class="function">flush_<wbr>lines</code>). It saves the fields of the
+      paragraph that was being collected around it and puts them back, so
+      containers nest. <code class="function">flow_node</code> looks at the kind:
+      what stands in a line becomes atoms and nothing is set yet; anything
+      else ends the line being collected
+      (<code class="function">flush_<wbr>lines</code>) and goes to
+      <code class="function">flow_block</code>.</p>
+<p class="para"><code class="function">flow_block</code> is the same four steps for every
+      block:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.block_start(n)         <span class="c">; its break before, its space before</span>
+<span class="k">if</span> n.keep_whole
+    <span class="n">this</span>.keep_whole(n)      <span class="c">; measured first, and perhaps the next area begun</span>
+<span class="c">; ... by its kind: flow_children, flow_column_set, flow_box, flow_rule,</span>
+<span class="c">;     flow_graphic, flow_table, flow_container</span>
+<span class="n">this</span>.block_end(n)           <span class="c">; its space after, its break after</span></code></pre>
+<p class="para"><span id="dev-layout-flow-indexterm-4" class="indexterm"></span><span id="dev-layout-flow-indexterm-5" class="indexterm"></span>Space between blocks is not put in when a block is met. It
+      waits in two fields, <code class="property">pending_cond</code> for space
+      that is conditional and <code class="property">pending_<wbr>fixed</code> for space
+      that is not, and <code class="function">add_pending</code> keeps the larger
+      of what is there and what comes: the space after a block and the
+      space before the next collapse to the larger of the two
+      (<a class="xref" href="paragraphs.html#paragraphs-space">Section 17.3, “Space between paragraphs” in <cite>User's Guide</cite></a>).
+      <code class="function">pending_<wbr>space</code> answers what is to be left before
+      the next thing set: at the top of an area
+      (<code class="property">at_top</code>) only the space that is not
+      conditional, else the larger of both. Entering an area drops the
+      conditional space. The space is turned into a step of
+      <code class="property">y</code> in one place only.</p>
+<p class="para"><span id="dev-layout-flow-indexterm-6" class="indexterm"></span>That place is <code class="function">make_room</code>, the door
+      everything goes through before it writes an operation: a line of a
+      paragraph (<code class="function">set_line</code>), a rule, a graphic, the
+      frame of a box, a group of rows, an area of a fixed size. It is
+      called with the height of what is to be set and with whether that
+      stays with what follows, and it does six things in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It opens a page if none is open.</p>
+</li>
+<li class="listitem"><p class="para">Inside a footnote that is being held, or a cell of a row
+          that may be set in parts, it records that something begins here:
+          a place the footnote or the row can later be parted at
+          (<a class="xref" href="dev-layout.html#dev-layout-nobreak">Section 13.16.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">Where the height, with the pending space before it, does not
+          fit above <code class="property">body_bottom</code>, the area is not at
+          its top and <code class="property">nobreak</code> is 0, it puts the
+          marks that belong on this page there
+          (<code class="function">settle_<wbr>marks</code>), says where the thing would
+          have ended (<code class="property">want_bottom</code>) and calls
+          <code class="function">new_page</code>.</p>
+</li>
+<li class="listitem"><p class="para">It adds the pending space to <code class="property">y</code> and
+          clears both fields.</p>
+</li>
+<li class="listitem"><p class="para">It notes or forgets where what stays together begins
+          (<code class="property">keep_at</code>,
+          <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">It puts the marks of the elements that waited for something
+          to be set at this place (<code class="function">put_mark</code>,
+          <a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>), and the area is no longer at
+          its top.</p>
+</li>
+</ol>
+</div>
+<p class="para">The caller then writes its operations at
+      <code class="property">y</code> and moves <code class="property">y</code> down by
+      what it set. <code class="function">make_room</code> does not ask whether a
+      footnote called by what is set fits too; who calls it with something
+      that may call one asks that first
+      (<a class="xref" href="dev-layout.html#dev-layout-fits">Section 13.16.5</a>).</p>
+</section>
+<section id="dev-layout-areas" class="section">
+<h2 class="title"><span class="label">13.6. </span>An Area, and Every Way It Is Left</h2>
+<p class="para"><span id="dev-layout-areas-indexterm-1" class="indexterm"></span>An <em class="emphasis">area</em> is where the flow is: the body of a
+      page, a region of a page model, a column of a column set, or one of
+      the areas of an <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> that
+      repeats. It is a handful of fields:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">frame_x</code>, <code class="property">frame_<wbr>width</code></dt>
+<dd class="listitem"><p class="para">where blocks are set across. A cell, a column, a container
+            narrow it and put it back.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">body_top</code>, <code class="property">body_bottom</code>, <code class="property">page_bottom</code></dt>
+<dd class="listitem"><p class="para">where the area begins and ends down the page.
+            <code class="property">body_bottom</code> is the bottom of the area the
+            flow is in; <code class="property">page_bottom</code> the bottom of the
+            body of the page. The two differ only in a column that the
+            balance shortened. Both move up when a footnote is called
+            (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>). In a column set the top
+            is <code class="property">cs_top</code>, not
+            <code class="property">body_top</code>
+            (<a class="xref" href="dev-layout.html#dev-layout-cs-top">Section 13.16.15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">y</code>, <code class="property">at_top</code></dt>
+<dd class="listitem"><p class="para">where the next block goes, and whether nothing has been
+            set in the area yet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">page_fixed</code></dt>
+<dd class="listitem"><p class="para">the place among the operations before which nothing is
+            moved: the headers of the page, what earlier columns set, the
+            frame of a box that came from the area before.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">areas</code></dt>
+<dd class="listitem"><p class="para">a counter of the areas entered. Whoever kept something of
+            "this area" (a line of the paragraph being set, the place a
+            paragraph without content would begin, what was kept before a
+            table) compares it to know that the flow has gone on.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">nobreak</code></dt>
+<dd class="listitem"><p class="para">above 0 where no area may end: in a cell of a table, a
+            header or footer, a decoration area, a footnote that is being
+            held, an area of a fixed size that does not repeat, a block
+            that is set only to be measured. Everything that leaves an
+            area asks it first.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-layout-areas-indexterm-2" class="indexterm"></span>An area is entered by <code class="function">enter_body</code> (a page, a
+      region) or <code class="function">next_column</code> (a column):
+      <code class="property">areas</code> goes up, <code class="property">at_top</code> is
+      true, the conditional space and <code class="property">keep_at</code> are
+      dropped, <code class="property">y</code> is the top,
+      <code class="property">page_fixed</code> is the end of the operations, and
+      the frames of the boxes that are open begin again
+      (<code class="function">boxes_on</code>). A page and a region also set up
+      their foot for footnotes, with what the area before left over
+      (<code class="function">enter_<wbr>notes</code>); a column has no foot of its
+      own.</p>
+<p class="para"><span id="dev-layout-areas-indexterm-3" class="indexterm"></span><span id="dev-layout-areas-indexterm-4" class="indexterm"></span>Leaving goes down a ladder. <code class="function">new_page</code> is
+      the top of it: it takes what must go along off the page
+      (<a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a>), goes to the next column of a
+      column set (<code class="function">next_column</code>) and, where there is
+      none, to the next area (<code class="function">next_area</code>), and puts
+      what went along down again. <code class="function">next_area</code> is the
+      next area of a container that repeats
+      (<code class="function">container_<wbr>break</code>), else the next region of the
+      page that takes the port (<code class="function">next_region</code>), else
+      the next page: <code class="function">emit_page</code> and
+      <code class="function">open_page</code>. <code class="function">emit_page</code>
+      closes the page: it ends the frames of the open boxes
+      (<code class="function">boxes_part</code>), puts the footnotes at the foot
+      (<code class="function">place_<wbr>notes</code>), notes six numbers in
+      <code class="property">pages</code>, copies the operations to
+      <code class="property">page_ops</code> -- noting for every mark the page of
+      its element, turning a <code class="constant">POP_BOX</code> into the
+      rectangle and the lines it is, leaving a
+      <code class="constant">POP_NOTE</code> out -- and empties
+      <code class="property">ops</code>.</p>
+<p class="para">These are all the places from which an area is left, with what
+      each does before it goes. A new one is added to this table in the
+      mind of whoever writes it, and to
+      <a class="xref" href="dev-layout.html#dev-layout-leaving">Section 13.16.3</a> in fact.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Where</th>
+<th class="entry" scope="col">When</th>
+<th class="entry" scope="col">How it goes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">make_room</code></td>
+<td class="entry">what is to be set does not fit, the area is not at its top</td>
+<td class="entry"><code class="function">settle_<wbr>marks</code>, <code class="property">want_bottom</code>, <code class="function">new_page</code>; and <code class="function">new_page</code> again as long as the next column of a set that begins below the top of its page is as short</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">flush_<wbr>lines</code></td>
+<td class="entry">the next line, with what a footnote it calls needs at the foot, does not fit</td>
+<td class="entry">takes lines of this area back for the widow and orphan counts (the operations cut, <code class="function">settle_<wbr>notes</code>), then <code class="property">want_bottom</code> and <code class="function">new_page</code>; the line is broken again where the next area is of another width</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">keep_whole</code></td>
+<td class="entry">a block with <code class="literal">keep:</code> was measured and does not fit in what is left, and a whole area holds it</td>
+<td class="entry"><code class="property">want_bottom</code>, <code class="function">new_page</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">flow_group</code></td>
+<td class="entry">a group of rows, set already, ends below the area</td>
+<td class="entry">cuts its operations off, with what is kept before it or without; <code class="function">settle_<wbr>notes</code>, <code class="function">boxes_part</code>, <code class="function">next_area</code>, <code class="function">put_back</code>, <code class="function">unsettle_<wbr>notes</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">part_row</code></td>
+<td class="entry">behind every part of a row that no area holds</td>
+<td class="entry"><code class="function">settle_<wbr>notes</code> for the part, <code class="function">boxes_part</code>, <code class="function">next_area</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">block_<wbr>start</code>, <code class="function">block_end</code></td>
+<td class="entry"><code class="literal">break-<wbr>before:</code> or <code class="literal">break-<wbr>after:</code> says <code class="literal">'page</code> or <code class="literal">'column</code></td>
+<td class="entry">for a page <code class="function">settle_<wbr>marks</code> and <code class="function">emit_page</code> (the next page is opened by what needs it); for a column <code class="function">column_<wbr>break</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">flow_sequence</code></td>
+<td class="entry">a page sequence begins or ends</td>
+<td class="entry"><code class="function">settle_<wbr>marks</code>, at its end <code class="function">leave_<wbr>marks</code>, <code class="function">emit_page</code>, <code class="function">note_pages</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">layout</code>, <code class="function">flow_ports</code></td>
+<td class="entry">the tree, or the content of a port, has ended</td>
+<td class="entry"><code class="function">emit_page</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">note_pages</code></td>
+<td class="entry">a footnote has parts left when a flow has ended</td>
+<td class="entry"><code class="function">open_page</code>, <code class="function">emit_page</code>, as often as it takes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two things follow from <code class="property">at_top</code> being part of
+      every test. Nothing is ever sent on from the top of an area: what
+      does not fit there would not fit in the next one either, so it is
+      set where it stands and runs over the foot. A paragraph longer than
+      a page breaks between its lines, since every line asks for room by
+      itself; a single thing higher than an area (a graphic, a group of
+      rows that span each other) does not. In a region of a page model
+      and in an area of a fixed size that case is told as an error
+      (<a class="xref" href="pages.html#pages-fit">Section 18.6, “What does not fit” in <cite>User's Guide</cite></a>); in the body of a simple page it is
+      silent. And a break that a stylesheet asks for at the top of a page
+      makes no empty page: <code class="function">block_<wbr>start</code> closes a page
+      only where something is on it.</p>
+<p class="para"><code class="function">new_page</code> has that name for the simple case.
+      It is called for every area that is full, and it may well end in the
+      next column of the same page.</p>
+</section>
+<section id="dev-layout-keeps" class="section">
+<h2 class="title"><span class="label">13.7. </span>What Stays Together</h2>
+<p class="para"><span id="dev-layout-keeps-indexterm-1" class="indexterm"></span>A block can say three things about the end of an area
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5, “Keeping lines together” in <cite>User's Guide</cite></a>): that none ends between it and
+      the block behind it (<code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>), none
+      between it and the block before it
+      (<code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>), and none in it
+      (<code class="literal">keep:</code>). The layout has one mechanism for the
+      first two and another for the third.</p>
+<section id="dev-layout-keeps-next" class="section">
+<h3 class="title"><span class="label">13.7.1. </span>Staying With What Follows: <code class="property">keep_at</code></h3>
+<p class="para"><span id="dev-layout-keeps-next-indexterm-1" class="indexterm"></span><code class="function">stays</code> answers for a block whether an area
+        may end behind it. It may not where the block says
+        <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>; where what follows it says
+        <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, the next block, or the
+        first block in that if it is a group, marks between them passed
+        over; or where the block is the last of a group for which either
+        holds, and so on outwards through groups. The answer travels as
+        the argument <code class="property">keep</code> into
+        <code class="function">make_room</code>: for a paragraph through
+        <code class="function">flow_children</code> and
+        <code class="function">set_line</code>, once for every line; for a rule, a
+        graphic, a box and an area directly.</p>
+<p class="para"><span id="dev-layout-keeps-next-indexterm-2" class="indexterm"></span><code class="function">make_room</code> turns it into a place among the
+        operations. With <code class="property">keep</code> true and nothing kept
+        yet, <code class="property">keep_at</code> becomes the end of the
+        operations and <code class="property">keep_y</code> the place down the
+        page, both after the space before the block was put in. With
+        <code class="property">keep</code> true and something kept already, both
+        stay: a heading, a second heading and their paragraph are one run.
+        With <code class="property">keep</code> false,
+        <code class="property">keep_at</code> becomes -1 -- but only at the end,
+        after the test whether the thing fits. So when a block that says
+        nothing itself does not fit, <code class="property">keep_at</code> still
+        names the run that was to stay with it, and
+        <code class="function">new_page</code> takes that run along:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> goes from &#62;= <span class="n">this</span>.page_fixed <span class="k">and</span> from &#60; <span class="n">this</span>.ops.count <span class="k">and</span> from_y &#62; top
+         <span class="k">and</span> (old_y - from_y) * <span class="n">2</span> &#60; <span class="n">this</span>.body_bottom - top</code></pre>
+<p class="para">Here <code class="property">from</code> and <code class="property">from_y</code>
+        are <code class="property">keep_at</code> and <code class="property">keep_y</code>,
+        <code class="property">old_y</code> is where the flow stands and
+        <code class="property">top</code> the top of the area. The operations from
+        <code class="property">from</code> on are copied to the scratch space and
+        cut off the page; the footnotes they call are no longer this
+        area's (<code class="function">settle_<wbr>notes</code>) and the frames of the
+        open boxes end above them (<code class="function">boxes_part</code>); the
+        next area is entered; and <code class="function">put_back</code> writes
+        them at its top, moved across by the difference of the two frames
+        and down by the difference of the two tops. The flow then stands
+        below them, the area is not at its top any more, and
+        <code class="property">keep_at</code> names the run in its new place.</p>
+<p class="para">The condition says when a keep is given up, and each part of
+        it has a reason:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What is kept stands at the top of the area (<code class="literal">from_y &#62; top</code>)</dt>
+<dd class="listitem"><p class="para">Taken along it would stand at the top of the next area
+              with the same block not fitting under it, and so on for
+              ever. The block goes on alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is kept is half an area or more</dt>
+<dd class="listitem"><p class="para">Moving it would leave half a page empty for a keep. What
+              is measured is the run that would go along, from
+              <code class="property">keep_y</code> to where the flow stands -- not
+              the block that does not fit, which goes in any case
+              (<a class="xref" href="dev-layout.html#dev-layout-half">Section 13.16.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is kept lies before <code class="property">page_fixed</code></dt>
+<dd class="listitem"><p class="para">It belongs to something that is not moved: an earlier
+              column, the head of the page.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">There is one exception to the first, in a column set that
+        begins below the top of its page: what is kept at the head of a
+        column goes along all the same, from column to column, each as low
+        as the first, and on to the next page, which has room. Without it
+        the letter of an index stays at the head of a column and only its
+        first entry goes. It is not made in a column the balance
+        shortened; there the keep is reported instead
+        (<code class="function">balance_<wbr>gives</code>,
+        <a class="xref" href="dev-layout.html#dev-layout-columns">Section 13.8</a>).</p>
+<p class="para"><span id="dev-layout-keeps-next-indexterm-3" class="indexterm"></span>A block that stays only because what follows says
+        <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code> is stayed with at its end.
+        <code class="function">says_next</code> tells the two cases apart, and for
+        a paragraph of the second kind <code class="property">para_end</code> is
+        set while its lines are broken: only its last lines, as many as
+        <code class="literal">widow-<wbr>count:</code> holds together anyway, are set
+        with <code class="property">keep</code> true, and an area may end in the
+        paragraph before them (<a class="xref" href="dev-lines.html#dev-lines-break">Section 12.6</a>). A
+        paragraph that says itself that it stays goes along whole, as a
+        heading must.</p>
+<p class="para">Where the conditional space before a block was waiting when
+        the block went on to the next area with something kept before it,
+        <code class="function">new_page</code> puts that space back
+        (<code class="property">old_cond</code>): entering an area drops
+        conditional space because the area is at its top, and this block
+        is not at the top -- its heading is. Without that a heading taken
+        along stands closer to its paragraph than one in the middle of a
+        page. The space is not put back where what went along has no
+        height, the edge of a box that goes along with its first line:
+        that line is the first of its page. The fixture
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>room.sgml</code> holds this.</p>
+</section>
+<section id="dev-layout-keeps-whole" class="section">
+<h3 class="title"><span class="label">13.7.2. </span>Staying in One Area: a Block Measured First</h3>
+<p class="para"><span id="dev-layout-keeps-whole-indexterm-1" class="indexterm"></span><span id="dev-layout-keeps-whole-indexterm-2" class="indexterm"></span>For <code class="literal">keep:</code> the layout must know how high a
+        block is before it sets it. <code class="function">keep_whole</code> finds
+        out by setting it: <code class="function">height_of</code> raises
+        <code class="property">sizing</code> and <code class="property">nobreak</code>,
+        flows the block where the flow stands, takes the difference of
+        <code class="property">y</code>, cuts the operations away and puts back
+        everything the flow touched
+        (<a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>). Then:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the block fits in what is left of the area: it is set
+            there;</p>
+</li>
+<li class="listitem"><p class="para">it does not, and a whole area would hold it:
+            <code class="function">new_page</code>, with what is kept with the
+            block, since <code class="property">keep_at</code> still names
+            that;</p>
+</li>
+<li class="listitem"><p class="para">it is higher than a whole area: it is set where it stands
+            and broken where it must be.</p>
+</li>
+</ul>
+</div>
+<p class="para">Nothing is measured at the top of an area (the block is set
+        there in any case), in an area that does not break, or for a block
+        that is not <code class="function">plain</code>: one that holds an area of
+        a fixed size, a column set or a page sequence is set by more than
+        operations and cannot be taken away again. Only paragraphs, groups
+        (a displayed box is one) and tables are asked.</p>
+<p class="para"><span id="dev-layout-keeps-whole-indexterm-3" class="indexterm"></span>Two names here are easily confused.
+        <code class="property">measuring</code> is the first pass of the layout
+        (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>);
+        <code class="property">sizing</code> is above 0 while one block is set to
+        be measured. While <code class="property">sizing</code>, an error of the
+        layout is not recorded (<code class="function">error</code>): it is told
+        when the block is set for good, once.</p>
+</section>
+<section id="dev-layout-keeps-other" class="section">
+<h3 class="title"><span class="label">13.7.3. </span>What Else Is Held Together, and by What</h3>
+<p class="para">Several things stay together without a characteristic saying
+        so, each by the same two fields:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The frame of a box and the first thing in it:
+            <code class="function">flow_box</code> makes room for nothing with
+            <code class="property">keep</code> true before it writes the
+            frame.</p>
+</li>
+<li class="listitem"><p class="para">The head of a table and the first row of its body:
+            <code class="function">flow_group</code> ends a group of head rows
+            with <code class="property">keep_at</code> at the group, or at what
+            was kept before it, so that a heading, the head and the first
+            row go together.</p>
+</li>
+<li class="listitem"><p class="para">A heading and the first lines of a column set behind it
+            (<code class="property">cs_keep_at</code>,
+            <a class="xref" href="dev-layout.html#dev-layout-columns">Section 13.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">The first and the last lines of a paragraph
+            (<code class="literal">orphan-<wbr>count:</code>,
+            <code class="literal">widow-<wbr>count:</code>):
+            <code class="function">flush_<wbr>lines</code> takes lines back and lets
+            them go along, and each line's record has the
+            <code class="property">keep_at</code> of before it, so that a heading
+            goes with the lines taken back.</p>
+</li>
+<li class="listitem"><p class="para">The rows that cells span together, and any group of rows:
+            a group is set as one thing and moved as one
+            (<a class="xref" href="dev-layout.html#dev-layout-tables">Section 13.10</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">And a keep is dropped, beyond the three conditions above, at
+        every entry into an area that is not made by
+        <code class="function">new_page</code> with something moved
+        (<code class="function">enter_body</code>,
+        <code class="function">next_column</code>), at the end of a column set (the
+        last block of the set does not stay with what follows the set),
+        and before a group of rows where the flow has gone on since the
+        keep began. The fixtures
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code> and
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>heads.sgml</code> have a case for
+        each sentence of this section.</p>
+</section>
+</section>
+<section id="dev-layout-columns" class="section">
+<h2 class="title"><span class="label">13.8. </span>Columns and Their Balance</h2>
+<p class="para"><span id="dev-layout-columns-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-indexterm-2" class="indexterm"></span>Columns come from three places
+      (<a class="xref" href="pages.html#pages-columns">Section 18.4, “Columns” in <cite>User's Guide</cite></a>,
+      <a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1, “Columns, and the first page” in <cite>User's Guide</cite></a>): the characteristic
+      <code class="literal">column<span class="nb">-s</span>et:</code> on a display group, whose string of
+      numbers <code class="function">parse_<wbr>column_set</code> reads;
+      <code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code> on a
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>, whose equal columns
+      <code class="function">start_<wbr>simple_<wbr>page_<wbr>sequence</code> works out; and a
+      <code class="literal">column-<wbr>set-<wbr>sequence</code> with its model. All three
+      end as the same thing, a place in <code class="property">colspecs</code>:
+      the number of columns, then for each where it begins from the start
+      of the area and how wide it is. A display group is a column set
+      only where the characteristic was set on the group itself: the
+      snapshot carries <code class="property">column_<wbr>set_here</code>, which
+      <code class="function">open</code> clears for what a container holds.</p>
+<p class="para"><span id="dev-layout-columns-indexterm-3" class="indexterm"></span>The layout has one column set at a time.
+      <code class="function">flow_block</code> sets a group with columns as an
+      ordinary group where a set is active already, where no area may end
+      (a cell, a header) or in an area of a fixed size. Else
+      <code class="function">flow_columns</code> makes the set the place of the
+      flow:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">cs_active</code>, <code class="property">cs_index</code>, <code class="property">cs_spec</code>, <code class="property">cs_balance</code></dt>
+<dd class="listitem"><p class="para">a set is being set; its number among the sets begun in
+            this pass (<code class="property">set_count</code>), by which the
+            balance knows it again in the next pass; where its columns
+            are; whether it is balanced.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">cs_outer_x</code>, <code class="property">cs_outer_<wbr>width</code></dt>
+<dd class="listitem"><p class="para">the area outside the set, which the frame goes back to
+            when the set ends.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">cs_top</code>, <code class="property">cs_column</code>, <code class="property">cs_ends</code>, <code class="property">cs_hard</code></dt>
+<dd class="listitem"><p class="para">the top of the set on the page being set, the column the
+            flow is in, where each column ends on this page, and whether
+            a column break was made on it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The space that waits before the set is put in above all of its
+      columns, and the set begins there: <code class="property">cs_top</code> is
+      <code class="property">y</code>. <code class="function">enter_<wbr>column</code> makes a
+      column the frame and puts <code class="property">y</code> at
+      <code class="property">cs_top</code>; <code class="property">page_fixed</code> is set
+      so that nothing above the set is ever moved. Then the group's
+      children are flowed. Where a column is full,
+      <code class="function">new_page</code> calls
+      <code class="function">next_column</code>, which ends the frames of the open
+      boxes, notes where the column ended and enters the next as a new
+      area; after the last column the next page is opened, where
+      <code class="function">enter_body</code> puts the set at the top of the body
+      and the flow in its first column. The groups of a table do not go
+      that way: they go on through <code class="function">next_area</code>,
+      which knows no next column, so a table in a column set goes on
+      in the first column of the next page
+      (<a class="xref" href="dev-layout.html#dev-layout-tables">Section 13.10</a>). When the group ends, the set ends
+      below its longest column on that page, and five numbers and the
+      ends of its columns are noted for the balance
+      (<code class="property">set_ends</code>, found by the set's number through
+      <code class="property">set_at</code>): the page, its top, whether it is
+      balanced, whether it had a column break, how many columns.</p>
+<p class="para">A set that begins in the middle of a page has columns shorter
+      than those of the next page, and that makes the one case in which
+      something is sent on from the top of an area:
+      <code class="function">make_room</code> goes on calling
+      <code class="function">new_page</code> while what is to be set does not fit
+      and <code class="property">cs_top</code> is below
+      <code class="property">body_top</code>. Every further column of such a page
+      is as short as the first; the next page has the room.</p>
+<p class="para"><span id="dev-layout-columns-indexterm-4" class="indexterm"></span><code class="literal">break-<wbr>before: 'column</code> and its twin after a
+      block go to <code class="function">column_<wbr>break</code>: the next column of
+      the set, behind the last the next area, and outside a set the next
+      page. A break made in a set is remembered in
+      <code class="property">cs_hard</code>.</p>
+<section id="dev-layout-columns-heading" class="section">
+<h3 class="title"><span class="label">13.8.1. </span>A Heading Before the Columns</h3>
+<p class="para"><span id="dev-layout-columns-heading-indexterm-1" class="indexterm"></span>A heading that says <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> and
+        stands above a column set is of no column: it goes across. The
+        set must set <code class="property">page_fixed</code> behind it, which
+        would end the keep. <code class="function">flow_columns</code> therefore
+        lays the keep aside instead of dropping it:
+        <code class="property">cs_keep_at</code> and
+        <code class="property">cs_keep_y</code> are where the heading begins, and
+        <code class="property">cs_begin</code> where the operations of the set
+        begin. As long as the set has put nothing on the page it began on
+        (the operations still end at <code class="property">cs_begin</code>), the
+        heading waits. If <code class="function">new_page</code> is then called in
+        the last column -- the first lines of the columns had room in
+        none of them -- the heading's operations are taken off the page,
+        the next page is opened, the heading is put down at the top of
+        its body and the set under it: <code class="property">cs_top</code> moves
+        down by the heading's room and the flow begins again in the first
+        column. Once the set has something on its page, or has gone to a
+        further one, nothing waits any more.</p>
+<p class="para">The heading is not taken along where it is half a page, where
+        a box is open around it, in an area of a fixed size, or in a
+        footnote. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>heads.sgml</code> has a
+        heading that goes, one that stays, a letter that stands first in
+        the columns and goes with its first entry while the heading goes
+        with both, a heading of two lines, and two headings one under the
+        other.</p>
+</section>
+<section id="dev-layout-columns-balance" class="section">
+<h3 class="title"><span class="label">13.8.2. </span>The Balance: a Height Found by Laying Out Again</h3>
+<p class="para"><span id="dev-layout-columns-balance-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-2" class="indexterm"></span>On the last page of a set that is balanced the columns but the
+        last end at a height above the foot, so that all are about equally
+        long, the first ones rather the longer.
+        <code class="property">balance</code> has for every set, by its number,
+        the page and the height; <code class="function">enter_<wbr>column</code> reads
+        it, and in a column it shortens <code class="property">body_bottom</code>
+        is that height below <code class="property">cs_top</code> and
+        <code class="property">cs_limited</code> is true. Nothing else in the flow
+        knows of the balance: a shortened column is an area like
+        another.</p>
+<p class="para">The height cannot be computed, because how much a column
+        holds depends on what breaks where. It is found by trying.
+        <code class="function">balance_<wbr>columns</code> runs between the two passes,
+        over the sets in the order they begin:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It reads where the set ended in the last layout. A set
+            that is not balanced, has one column, ended on no page or had
+            a column break on its last page is left alone.</p>
+</li>
+<li class="listitem"><p class="para">The first height is the content of the last page -- the
+            lengths of its columns added -- divided by the number of
+            columns.</p>
+</li>
+<li class="listitem"><p class="para">It writes page and height into
+            <code class="property">balance</code>, clears
+            <code class="property">balance_gave</code>, and lays out: the first
+            time the whole document, from the pages the measuring pass
+            found (<code class="function">restore_<wbr>pages</code>); every further
+            time only the page sequence the set is in
+            (<code class="function">lay_part</code>), where
+            <code class="function">bound_<wbr>of_set</code> finds one that can be set
+            by itself and as long as that sequence ends as it did, so
+            that everything behind it is known to stand
+            (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>). A round in which
+            the sequence set by itself ended otherwise is read all the
+            same -- what is said of the set holds --, and the round
+            behind it lays out the whole document again.</p>
+</li>
+<li class="listitem"><p class="para">If the set now ends on another page or has a column
+            break there, or forty rounds are done, the set is given up:
+            its entry is cleared and it is set as without the
+            balance.</p>
+</li>
+<li class="listitem"><p class="para">If the last column is not longer than the height (within
+            a thousandth of a point) and no keep was given up, the height
+            is taken. Where that is a round whose sequence did not end
+            as it did, the whole document is laid out once more with
+            the height (<code class="function">restore_<wbr>pages</code>,
+            <code class="function">layout</code>): where the sets behind this
+            one end is known only from a layout of the document, and
+            they are balanced against it.</p>
+</li>
+<li class="listitem"><p class="para">Else the height goes up by half of what the last column
+            is too long, by at least half a point -- or, where a keep
+            was given up, by what the column was too short for it, if
+            that is more -- and the round begins again at the third
+            step.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-layout-columns-balance-indexterm-3" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-4" class="indexterm"></span>The fifth step's second condition is what keeps the balance
+        from parting what stays together. A column as short as the
+        balance makes it is an area like another, and at the top of an
+        area a block kept with the next is not taken along; so at many a
+        height the letter of an index stands at the head of the first
+        column and its entries in the second, with the last column no
+        longer than the first. Such a height is none. Whoever gives up a
+        keep in a column that is <code class="property">cs_limited</code> says so
+        with <code class="function">balance_<wbr>gives</code>, which sets
+        <code class="property">balance_gave</code> and, the first time in a
+        layout, notes in <code class="property">balance_<wbr>short</code> how much
+        higher the column would have had to be for the thing to stand in
+        it. Two places do: <code class="function">new_page</code>, where
+        something is kept and does not go along; and
+        <code class="function">keep_whole</code>, where a block that is to stay
+        whole stands at the top of a shortened column, does not fit in
+        it and would fit in the column at its full height. For the
+        latter <code class="function">keep_whole</code> measures at the top of an
+        area too, and before the page is opened, but only in a set that
+        is being balanced. Both need to know where the thing would have
+        ended: that is <code class="property">want_bottom</code>, which every
+        caller of <code class="function">new_page</code> sets
+        (<a class="xref" href="dev-layout.html#dev-layout-want">Section 13.16.8</a>).</p>
+<p class="para">Three things are not there. A table in balanced columns does
+        not report: where <code class="function">flow_group</code> or
+        <code class="function">part_row</code> leave behind what was kept with a
+        row, the balance takes the height. A block that is to stay
+        whole and comes to the top of a shortened column from the area
+        before it does not report either:
+        <code class="function">keep_whole</code> asks at the top of an area only
+        where it meets the block there, and a block it has sent on
+        itself with <code class="function">new_page</code> is set in the next
+        area without a second question. Where that area is the first
+        column of the last page of a balanced set, the balance takes a
+        height at which the block is parted over the columns, and the
+        same set without the balance has it whole; no fixture has the
+        case. (One block is not whole without the balance either: a
+        group that is to stay whole inside a group with
+        <code class="literal">column<span class="nb">-s</span>et:</code>, where it is not the first
+        thing of that group, is set and parted like any other. A
+        paragraph that stays whole there is whole, and so is such a
+        group in a column set sequence and in the columns of a page.
+        In <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>balance.sgml</code> every
+        group that stays whole is the first thing of its set.) And the
+        search goes upward
+        from the mean by halves, so the height it takes is the first it
+        meets at which the last column is not longer, which may leave
+        the first column a line shorter than the best height
+        would.</p>
+<p class="para"><code class="function">set_pages</code> empties
+        <code class="property">balance</code> before the measuring pass. A builder
+        that is kept would otherwise measure with the heights of the
+        setting before, and the columns of a document set again would be
+        balanced otherwise than those of a first run. The fixtures are
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>balance.sgml</code> (what stays
+        together in balanced columns) and
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code> (an index in
+        two balanced columns of a page sequence, a list in three columns
+        under its heading).</p>
+</section>
+</section>
+<section id="dev-layout-notes" class="section">
+<h2 class="title"><span class="label">13.9. </span>Footnotes at the Foot of a Page</h2>
+<p class="para"><span id="dev-layout-notes-indexterm-1" class="indexterm"></span><span id="dev-layout-notes-indexterm-2" class="indexterm"></span>What a <code class="literal">page<span class="nb">-f</span>ootnote</code> holds stands at the foot
+      of the page its call comes to stand on
+      (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6, “Footnotes” in <cite>User's Guide</cite></a>). The difficulty is in the
+      last words: where the call comes to stand is not known when the
+      footnote is met, and it may change several times afterwards, as
+      lines are taken back, headings go along and rows move. The design
+      answers that with three decisions.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The footnote is set aside when its line is collected</dt>
+<dd class="listitem"><p class="para">When <code class="function">flow_node</code> meets a
+            <code class="constant">PN_NOTE</code> in a flow that has a foot,
+            <code class="function">hold_note</code> sets what it holds by itself:
+            from 0, as wide as the body of the page, with
+            <code class="property">nobreak</code> raised, the state of the flow
+            saved around it. The result goes into three lists.
+            <code class="property">note_ops</code> has its operations, relative to
+            its top left corner. <code class="property">note_breaks</code> has the
+            places it can be parted at, three numbers each (where what is
+            above ends, where what is below begins, where the operations
+            of that begin): <code class="function">make_room</code> records one
+            wherever a block or a line of the footnote itself begins.
+            <code class="property">notes</code> has <code class="constant">NR_SIZE</code>
+            numbers for the footnote: where those two are, its height,
+            its characteristics and the element it was made under.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The call is an operation of the line</dt>
+<dd class="listitem"><p class="para">The line gets an atom, <code class="constant">PAT_NOTE</code>,
+            that takes no room, and <code class="function">set_atoms</code> writes
+            it as a <code class="constant">POP_NOTE</code> among the line's
+            operations: the footnote's place in
+            <code class="property">notes</code>, how many of its parts stand at
+            the foot of this area (-1: not settled yet) and the room they
+            take. Wherever the line's operations go, the call goes.
+            <code class="function">emit_page</code> writes no page with it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What an area owes its foot is counted from its operations</dt>
+<dd class="listitem"><p class="para">There is no list of "the footnotes of this page" beside
+            the page. <code class="function">settle_<wbr>notes</code> walks the
+            operations of the area from where it began
+            (<code class="property">note_from</code>), settles every call that is
+            not settled, adds up the room and moves
+            <code class="property">page_bottom</code> and
+            <code class="property">body_bottom</code> by the difference to what
+            it had counted before (<code class="property">note_room</code>). Cut
+            operations off the page and call it again, and the foot
+            shrinks by what the lines that went had asked for.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-layout-notes-indexterm-3" class="indexterm"></span>Settling a call means deciding how many parts of its footnote
+      stand in this area. The flow is at the end of the line that called
+      it, so what is left is the foot of the area
+      (<code class="property">note_foot</code>) less <code class="property">y</code>, less
+      the room counted so far, less the separator if this is the first
+      footnote of the area; as many parts as fit there stand here, and
+      the rest goes on in the next area (<code class="property">note_over</code>).
+      A footnote that is parted leaves the text the room of the lines
+      that must stay with the calling line for
+      <code class="literal">orphan-<wbr>count:</code>
+      (<code class="property">note_spare</code>, which
+      <code class="function">flush_<wbr>lines</code> sets around the call), unless no
+      part of it would then stand here. And once one footnote of an area
+      goes on in the next, none after it gets a part here.</p>
+<p class="para"><span id="dev-layout-notes-indexterm-4" class="indexterm"></span><span id="dev-layout-notes-indexterm-5" class="indexterm"></span>The foot is written when the area is left for good:
+      <code class="function">emit_page</code> and
+      <code class="function">next_region</code> call
+      <code class="function">place_<wbr>notes</code>, which settles once more and puts
+      down, from <code class="property">page_bottom</code>, first what the area
+      before left over, then the parts of the footnotes called here in
+      the order of their calls, below the separator the first of them
+      asks for (<code class="function">put_separator</code>,
+      <code class="function">put_note</code>). What did not stand here goes into
+      <code class="property">note_carry</code>, pairs of a footnote and the part
+      it goes on with. <code class="function">enter_<wbr>notes</code>, called when the
+      next page or region is entered, takes from it as much as leaves a
+      fifth of the area to the text, of the first one at least a part,
+      and shortens the body by that before anything is set. Where a flow
+      ends with something still carried,
+      <code class="function">note_pages</code> adds pages of nothing but
+      footnotes.</p>
+<p class="para">A footnote is floated to the foot only where the flow has one:
+      in the principal port, outside areas of a fixed size, outside
+      another footnote, where the flow is not lost. Elsewhere
+      <code class="function">flow_block</code> sets it where it is called, as a
+      group. And in what is set again -- a header, a footer, a
+      decoration area, the head of a table repeated on a later page
+      (<code class="property">again</code> above 0, or
+      <code class="property">decorating</code>) -- it is left out: the call was
+      set the first time.</p>
+<p class="para">In a column set the foot is the page's, across its whole width,
+      not the column's: <code class="function">next_column</code> places nothing.
+      A footnote called in a later column shortens the body for what
+      follows, and what an earlier column has already set down there it
+      meets. A foot for each column is not built
+      (<a class="xref" href="extensions.html#extensions-footnotes-others">Section 37.6.6, “The other backends, floats, and columns” in <cite>User's Guide</cite></a>).</p>
+<p class="para">What the layout guarantees others about the notes -- that the
+      operations of a page are the same with and without the origins,
+      what a page description says of parts and calls -- is
+      <a class="xref" href="dev-pages.html#dev-pages-notes">Section 14.8</a>; that the kept engine never takes
+      a footnote by itself is <a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>. The
+      fixture is <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>footnotes.sgml</code>:
+      several notes on a page, calls in a list, in a heading that stays
+      with its paragraph, in cells and in the head of a table that goes
+      on, a line that goes to the next page with its note, a note parted
+      over two pages, one whose rest has a page of its own, one called in
+      another, one called in the head of the pages.</p>
+</section>
+<section id="dev-layout-tables" class="section">
+<h2 class="title"><span class="label">13.10. </span>Tables, and a Row in Parts</h2>
+<p class="para"><span id="dev-layout-tables-indexterm-1" class="indexterm"></span><span id="dev-layout-tables-indexterm-2" class="indexterm"></span>A table is set in three layers
+      (<a class="xref" href="tables.html">Chapter 20, “Tables” in <cite>User's Guide</cite></a> for what a stylesheet says).
+      <code class="function">flow_table</code> finds the widths of the columns: a
+      column that gives a length has it, what is left of the table's
+      width (the area less the indents, or the width the table gives
+      itself) is shared by the table units, and a column that says
+      nothing has one unit; a table narrower than the area stands where
+      <code class="literal">display-<wbr>alignment:</code> says.
+      <code class="function">flow_section</code> then goes through the rows of the
+      head, of the body and of the foot, in that order, and cuts each
+      into <em class="emphasis">groups</em>: a row that no cell above reaches
+      into begins a group, so a group is one row, or the rows that cells
+      spanning rows hold together. <code class="function">flow_group</code> sets a
+      group.</p>
+<p class="para">A group is set where the flow stands, before it is known
+      whether it fits. Every cell is an area of its own from the top of
+      the group: the frame is the cell less its margins,
+      <code class="property">nobreak</code> is raised,
+      <code class="property">marks_base</code> is moved so that the cell's marks
+      are its own, and <code class="function">flow_children</code> sets what it
+      holds. For each cell twenty-one numbers stay in the scratch space
+      (<code class="constant">PDF_BOX</code>): its row and how many it spans, its
+      place and width, where its background and its content are among the
+      operations, how high it is, its alignment in the row and its four
+      borders. When all cells are set the heights of the rows are known
+      -- the highest cell of each, <code class="literal">row<span class="nb">-h</span>eight:</code> and
+      <code class="literal">min<span class="nb">-r</span>ow-<wbr>height:</code> having the last word, a cell
+      that spans rows making its last row higher where it needs to --
+      and only then are the backgrounds given their height, the content
+      of each cell moved down to its row and its alignment
+      (<code class="function">shift_<wbr>ops_<wbr>between</code>), and the borders
+      drawn.</p>
+<p class="para">Then the group is looked at as a whole, and there are three
+      ways on:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">It fits, or stands at the top of its area</dt>
+<dd class="listitem"><p class="para">It stays. The footnotes its cells call are settled.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It ends below the area</dt>
+<dd class="listitem"><p class="para">Its operations are cut off and it goes to the next area
+            whole, however high it is. If something was kept before it
+            and that is not half an area, both go, as
+            <code class="function">new_page</code> would take them. If nothing
+            goes along, the table goes on: its line after the last row
+            is drawn here, its line before the first row there, and
+            where the group is of the body the rows of the head are set
+            again above it (<code class="function">flow_section</code> for
+            section 1, with <code class="property">again</code> raised).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It is one row, of no given height, higher than a whole area</dt>
+<dd class="listitem"><p class="para"><code class="function">part_row</code> sets it in parts.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A group goes on through <code class="function">next_area</code>, not
+      through <code class="function">new_page</code>: in a column set a group that
+      does not fit goes to the next page, not to the next column. That is
+      a limit of the layout as it is, and a reason not to set long tables
+      in columns.</p>
+<p class="para"><span id="dev-layout-tables-indexterm-3" class="indexterm"></span><span id="dev-layout-tables-indexterm-4" class="indexterm"></span>For a row in parts the layout needs to know where each cell
+      can be parted, and it learns that the way a footnote does. While
+      the cells of a group of one row are set,
+      <code class="property">row_nobreak</code> is the level of
+      <code class="property">nobreak</code> the cell's own blocks are at, and
+      <code class="function">make_room</code> records in
+      <code class="property">row_breaks</code> every place at that level where
+      something begins: where what is set ends, where what follows
+      begins, and where that is among the operations.
+      <code class="property">row_cells</code> has for each cell which of those are
+      its own and its margins before and after the row. If the row then
+      turns out higher than an area, <code class="function">part_row</code> takes
+      its operations out of the page into <code class="property">row_ops</code>
+      and puts them back part by part
+      (<code class="function">row_back</code>): of every cell as much as the area
+      holds, up to the last recorded place that fits. A part is as high
+      as the most one of its cells has in it; the cells have their side
+      borders in every part, the border before the row over the first
+      part and the one after it under the last; the table's own lines
+      and its head come as for a group that goes on. Where an area that
+      something stands in already has room for nothing of the row, the
+      row begins in the next, with what was kept before it; at the top
+      of an area a cell takes at least what stands before its first
+      place, so the loop always moves.</p>
+<p class="para">Not there, and said in the comment of
+      <code class="function">part_row</code>: rows that cells span together are
+      set whole, over the foot of the page where they are higher; a row
+      with <code class="literal">row<span class="nb">-h</span>eight:</code> is not parted; the content of a
+      cell begins at the top of every part, whatever its alignment; and
+      the frame of a box in a cell that is parted is in the part it
+      begins in. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>tables.sgml</code> holds
+      the table's lines at a break and a row higher than a page with a
+      listing and a table in its cells;
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code> what stays with a
+      row that is parted or moved.</p>
+</section>
+<section id="dev-layout-boxes" class="section">
+<h2 class="title"><span class="label">13.11. </span>Boxes: One Frame an Area</h2>
+<p class="para"><span id="dev-layout-boxes-indexterm-1" class="indexterm"></span><span id="dev-layout-boxes-indexterm-2" class="indexterm"></span>A <code class="literal">box</code> that is displayed has a frame around
+      what it holds (<a class="xref" href="paragraphs.html#paragraphs-boxes">Section 17.11, “Frames and grounds: the box” in <cite>User's Guide</cite></a>): from
+      <code class="literal">start-<wbr>indent:</code> to <code class="literal">end<span class="nb">-i</span>ndent:</code>
+      of the box across the area, from where the box begins, below the
+      space before it, down to where its content ends, with the space the
+      last thing in it asks for behind itself. A box in a line is a
+      sequence and has no frame.</p>
+<p class="para">The height of the frame is known when the box ends, and the box
+      may end in another area than it began in, after its first lines
+      have travelled to yet another with a heading. So the frame is an
+      operation like the rest: <code class="function">flow_box</code> writes a
+      <code class="constant">POP_BOX</code> of height 0 before anything of the box,
+      with the box's characteristics (the number of their snapshot) and a
+      serial number (<code class="property">box_serial</code>), and notes the box
+      as open in <code class="property">boxes</code>, three numbers each
+      (<code class="constant">BX_SIZE</code>). When the content is set it looks
+      the operation up again by the serial
+      (<code class="function">box_op</code>) and writes its height. Standing
+      before what the box holds, the frame is drawn under it and goes
+      where it goes.</p>
+<p class="para"><span id="dev-layout-boxes-indexterm-3" class="indexterm"></span><span id="dev-layout-boxes-indexterm-4" class="indexterm"></span>A box that goes on in the next area has a frame in each.
+      Whatever leaves an area calls <code class="function">boxes_part</code> with
+      the place the area is left at: every open box's frame in this area
+      gets its height, the flag that it goes on, and its record the state
+      "closed here, to begin again". <code class="function">boxes_on</code>, called
+      when the next area is entered, writes a new
+      <code class="constant">POP_BOX</code> for each such box, with a new serial
+      and the flag that it came from the area before, and sets
+      <code class="property">page_fixed</code> behind it: a frame that begins an
+      area is not moved with what is kept.</p>
+<p class="para"><span id="dev-layout-boxes-indexterm-5" class="indexterm"></span>Only <code class="function">emit_page</code> makes ink of a frame.
+      <code class="function">put_box</code> writes the background as one rectangle
+      and the border as four lines, the top line left out where the box
+      came from the area before and the bottom line where it goes on, if
+      <code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code> says so; the lines are longer by
+      half their thickness at each end, so that they meet in the corners.
+      A frame of no height is nothing. While a box that fills its frame
+      with a colour is open, <code class="property">box_back</code> is that
+      colour, and <code class="function">set_line</code> leaves out the rectangle
+      a paragraph of the same background would draw for each of its
+      lines.</p>
+<p class="para">Not there: rounded corners, <code class="literal">box<span class="nb">-b</span>order-<wbr>alignment:</code>
+      (the middle of the line is on the edge), and a frame across the
+      areas of an <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> that
+      repeats. The fixture is
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>boxes.sgml</code>.</p>
+</section>
+<section id="dev-layout-fixed" class="section">
+<h2 class="title"><span class="label">13.12. </span>Rules, Graphics, and Areas of a Fixed Size</h2>
+<p class="para"><span id="dev-layout-fixed-indexterm-1" class="indexterm"></span><span id="dev-layout-fixed-indexterm-2" class="indexterm"></span>The remaining blocks are short. A rule that is displayed
+      (<code class="function">flow_rule</code>) makes room for its thickness and
+      writes a line across the area or of its length; a rule of no length
+      is a place and no ink. An external graphic that is displayed
+      (<code class="function">flow_graphic</code>) is read
+      (<a class="xref" href="dev-layout.html#dev-layout-fonts">Section 13.15</a>), sized
+      (<code class="function">graphic_size</code>,
+      <a class="xref" href="graphics.html#graphics-size">Section 22.2, “Size and place” in <cite>User's Guide</cite></a>), given room for its height and
+      written as a <code class="constant">POP_IMAGE</code>, or, where its file is
+      SVG, drawn as the page's own paths and texts
+      (<code class="function">draw_svg</code>, <a class="xref" href="graphics.html#graphics-svg">Section 22.3, “What of SVG is drawn” in <cite>User's Guide</cite></a>).
+      Both call <code class="function">make_room</code> with
+      <code class="function">stays</code> of their node.</p>
+<p class="para"><span id="dev-layout-fixed-indexterm-3" class="indexterm"></span>An <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code>
+      (<a class="xref" href="pages.html#pages-areas">Section 18.5, “Areas of a fixed size” in <cite>User's Guide</cite></a>) is the other thing, beside a
+      footnote, that is set aside before it is placed.
+      <code class="function">hold_container</code> saves the state of the flow,
+      sets the contents from 0 in an area as wide as the container asks,
+      and keeps their operations in <code class="property">held</code> with
+      thirteen numbers for each area in <code class="property">holds</code>
+      (<code class="constant">HR_SIZE</code>). Where the container has a height
+      and <code class="literal">overflow-<wbr>action:</code> is <code class="literal">'repeat</code>,
+      the contents may go on in a further area of the same size: no
+      <code class="property">nobreak</code> then,
+      <code class="property">in_container</code> is true, and
+      <code class="function">next_area</code> ends an area by
+      <code class="function">container_<wbr>break</code>, which only notes where the
+      operations of the next begin (<code class="property">chunks</code>).
+      <code class="function">put_hold</code> puts an area where it stands, between
+      a <code class="constant">POP_CLIP</code> or a
+      <code class="constant">POP_TRANSFORM</code> and its
+      <code class="constant">POP_RESTORE</code> where the contents are cut off,
+      turned or scaled. A container that is displayed, says no height and
+      neither turns nor scales is no area of its own at all: its contents
+      are flowed where the flow is, in a narrower frame.</p>
+</section>
+<section id="dev-layout-marks" class="section">
+<h2 class="title"><span class="label">13.13. </span>Marks: Where an Element Begins</h2>
+<p class="para"><span id="dev-layout-marks-indexterm-1" class="indexterm"></span>The layout must be able to say where on the pages every element
+      begins. Four things read it: the number
+      <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> shows, the file
+      <code class="option"><span class="nb">--l</span>ocations</code> writes, the destinations a link and
+      an entry of the outline go to in the PDF, and, with the origins,
+      the marks of a page description, by which an editor finds an
+      element that has no character (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>).
+      All four come from one operation,
+      <code class="constant">POP_MARK</code>, and this section is about how it
+      gets to its place.</p>
+<p class="para">A <code class="constant">PN_MARK</code> is met by
+      <code class="function">flow_node</code> like a character: it becomes an atom
+      of the line being collected (<code class="constant">PAT_MARK</code>), and
+      <code class="function">set_atoms</code> writes the operation where it stands
+      in its line, with the size, the baseline and the posture of the
+      text there. It is an operation of that line and goes where the line
+      goes.</p>
+<p class="para"><span id="dev-layout-marks-indexterm-2" class="indexterm"></span><span id="dev-layout-marks-indexterm-3" class="indexterm"></span>Many marks have no line. The mark of a section stands before
+      its first paragraph; an element whose rule makes nothing has only
+      its mark. When <code class="function">flush_<wbr>lines</code> finds that the
+      atoms collected hold nothing that shows, it moves their marks into
+      <code class="property">marks</code>, where they <em class="emphasis">wait</em>,
+      and the next thing set takes them:
+      <code class="function">make_room</code> writes each
+      (<code class="function">put_mark</code>) at the left of the frame and at
+      <code class="property">y</code>, after the space before that thing. So a
+      section begins where its heading begins, on the heading's
+      page.</p>
+<p class="para">What is set as an area of its own has marks of its own.
+      <code class="property">marks_base</code> is where they begin in the list,
+      and a cell of a table, a footnote, a header, a decoration area, a
+      port and a container each move it up while they are set. What
+      still waits when such an area ends is either put where its content
+      has got to or dropped. It is put there in a cell, in a footnote,
+      in an included-container-area (<code class="function">hold_container</code>)
+      and at the end of the content of a port that is not the principal
+      one (<code class="function">flow_ports</code>, through
+      <code class="function">leave_<wbr>marks</code>), so that a paragraph still to be
+      written, under one that is written, is marked under it
+      (<code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>cells.sgml</code> for a cell,
+      <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>held.sgml</code> for a
+      container and a port). An area that is filled by itself and
+      drops them leaves an element without a line that stands last in
+      it with no mark at all: the pages say nothing of it, and its page
+      is not known. It is
+      dropped in everything that is set on every page, since no element
+      begins in a running head. One element is marked twice, and that
+      is a limit: an element whose rule sends its content to a port
+      with <code class="literal">label:</code>. Its content is carried into the
+      port in a node bracket of its own
+      (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>), each bracket makes a
+      mark, and the element is marked in the region of the port, where
+      its content begins, and in the principal flow, where its rule was
+      carried out (the element <code class="literal">side</code> of
+      <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>held.sgml</code>).
+      <code class="function">note_element</code> takes the page of the mark it
+      meets first in a pass. A new kind of area that is filled by
+      itself says its waiting marks before it gives up
+      <code class="property">marks_base</code>, unless it is set again on every
+      page.</p>
+<p class="para"><span id="dev-layout-marks-indexterm-4" class="indexterm"></span>The mark of a paragraph that set nothing says more than a
+      place. An editor must show a caret in an empty paragraph as the
+      first character typed there would stand, so
+      <code class="function">flow_block</code> notes for every paragraph of an
+      element that wrote no operation and moved nothing
+      (<code class="property">shapes</code>, four numbers: the element, the
+      snapshot of the paragraph, where its first line would begin, and
+      the area), and <code class="function">put_mark</code>, when it comes to the
+      mark of such an element, writes it as a mark in a line is written:
+      at the x the line would begin at by the paragraph's indents and
+      quadding, at the y noted, with the font size, the baseline, the
+      posture, and in the ninth number the height of that line -- as a
+      negative number where the line would have no room in the area
+      (<a class="xref" href="dev-layout.html#dev-layout-nopage">Section 13.16.13</a>).</p>
+<p class="para"><span id="dev-layout-marks-indexterm-5" class="indexterm"></span><span id="dev-layout-marks-indexterm-6" class="indexterm"></span>Waiting has a consequence at the end of an area. If the flow
+      leaves a page for what is set next, every mark that waits goes to
+      the next page with it; but an empty paragraph whose line would
+      still have fitted on this page belongs here -- type a character
+      into it and it is here. <code class="function">settle_<wbr>marks</code> puts the
+      waiting marks on the page being left, up to the last paragraph
+      without content whose line has room on it, and leaves the rest
+      waiting. And at the end of a page sequence nothing follows that
+      could take the marks, so <code class="function">leave_<wbr>marks</code> says them
+      all where the sequence ends.</p>
+<p class="para">When a page is closed, <code class="function">emit_page</code> calls
+      <code class="function">note_element</code> for every mark on it
+      (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>). Two kinds of mark name a
+      destination in the PDF: the mark of an element some link goes to
+      (<code class="property">link_targets</code>; its name is the element's ID,
+      or <code class="literal">e:</code> and its number), and the mark
+      <code class="function">start_<wbr>paragraph</code> makes before the first line of
+      a paragraph with a <code class="literal">heading-<wbr>level:</code> above 0, whose
+      element number is below -1 and whose destination is
+      <code class="literal">h:</code> and the number of the heading
+      (<a class="xref" href="numbering.html#numbering-outline">Section 21.7, “The outline and named destinations” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-layout-written" class="section">
+<h2 class="title"><span class="label">13.14. </span>The File Written</h2>
+<p class="para"><span id="dev-layout-written-indexterm-1" class="indexterm"></span><span id="dev-layout-written-indexterm-2" class="indexterm"></span>The package <code class="filename made">pdf</code> is a repository
+      of its own, linked into this one as
+      <code class="filename made">packages<span class="nb">/p</span>df</code>
+      (<a class="xref" href="dev-building.html">Chapter 2</a>). To the backend it is three
+      things: <code class="classname">PdfDocument</code>, a PDF file written page
+      by page, with lengths in thousandths of a point from the top left
+      corner as the layout has them; <code class="classname">PdfFont</code>, the
+      twelve standard fonts and their metrics; and
+      <code class="classname">PdfFontFiles</code>, which knows the font files of
+      a directory by the family and style each states. The layout asks
+      the document for what it measures with (the width of a text, the
+      advance and the kerning of characters, a font's descent and line
+      height, whether a font has a character) and for nothing else until
+      the pages are set.</p>
+<p class="para"><code class="function">write_<wbr>pages</code> is then a loop without a
+      decision in it. For every page it calls
+      <code class="methodname">PdfDocument<wbr>.begin_page</code> with the page's
+      size, adds the page label where the page has one, and goes through
+      the operations: a text is
+      <code class="methodname">PdfDocument<wbr>.spaced_text</code> (or
+      <code class="methodname">PdfDocument<wbr>.unkerned_text</code> where the
+      colour's operand has <code class="constant">PTC_UNKERNED</code>), a line,
+      a rectangle, a circle, an image, a clip, a turn and a path the
+      calls of those names, a <code class="constant">POP_LINK</code> a link
+      annotation (<code class="methodname">PdfDocument<wbr>.add_goto</code> for an
+      address that begins with <code class="literal">#</code>, a destination of
+      this document; <code class="methodname">PdfDocument<wbr>.add_link</code> for
+      any other), and a mark that names a destination
+      <code class="methodname">PdfDocument<wbr>.add_<wbr>destination</code>. The operations
+      of the origins and every other mark are passed over.
+      <code class="function">write_<wbr>outline</code> adds the entries of the outline,
+      and <code class="methodname">PdfDocument<wbr>.write</code> writes the file. The
+      file has no date and no identifier in it: the same tree and the
+      same fonts give the same bytes, which is what lets the suite
+      compare files.</p>
+<p class="para"><span id="dev-layout-written-indexterm-3" class="indexterm"></span>What the layout could not set as the stylesheet asked -- a
+      flow no region takes, content higher than its region, a decoration
+      area that is more than a line -- it has set as well as it can and
+      noted in <code class="property">errors</code>, each text once
+      (<code class="function">error</code>). The command line prints them after
+      <code class="function">finish</code> and ends with status 1, the file
+      written all the same (<a class="xref" href="dev-cli.html#dev-cli-status">Section 16.10.1</a>,
+      <a class="xref" href="pages.html#pages-fit">Section 18.6, “What does not fit” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-layout-fonts" class="section">
+<h2 class="title"><span class="label">13.15. </span>Fonts and Images</h2>
+<p class="para"><span id="dev-layout-fonts-indexterm-1" class="indexterm"></span><span id="dev-layout-fonts-indexterm-2" class="indexterm"></span><span id="dev-layout-fonts-indexterm-3" class="indexterm"></span>A snapshot of characteristics names its font family by a number
+      into <code class="property">families</code>, which has for each family
+      named its name and four fonts of the document, regular, bold,
+      italic and bold italic, each -1 until it is asked for.
+      <code class="function">font_of</code> answers the font for a snapshot
+      (<code class="function">font_of_<wbr>style</code> for another weight or posture
+      than its own). The first time a style of a family is asked
+      for:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">If no family was asked for before,
+          <code class="function">scan_fonts</code> reads which font files there
+          are: in the directories <code class="envar">DAZZLE_<wbr>FONTS</code> names,
+          separated by colons -- set but empty means no files at all --,
+          else in the places the systems keep their fonts.
+          <code class="methodname">PdfFontFiles.scan</code> takes the files
+          whose names end in <code class="literal">.ttf</code> or
+          <code class="literal">.otf</code> and reads of each only its name
+          table and its style. A font collection
+          (<code class="literal">.ttc</code>) is not among them: a family a
+          machine has only in a collection is not found, and is looked
+          for further as one that no file has.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">font_file</code> finds the file: the family's
+          own in that style, else that of a family usually installed in
+          its place, by what the name says -- for a serif Times New
+          Roman, Liberation Serif, DejaVu Serif; for a typewriter face
+          Courier New, Liberation Mono, DejaVu Sans Mono; for a name
+          that ends in " Narrow" Arial Narrow, Liberation Sans Narrow;
+          for anything else Arial, Liberation Sans, DejaVu Sans.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">load_font</code> reads the file and gives it
+          to the document
+          (<code class="methodname">PdfDocument<wbr>.add_font</code>), once for each
+          path (<code class="property">loaded</code>). A font with TrueType
+          outlines is embedded with the glyphs the pages use and no
+          others. One with PostScript outlines, an OpenType file with
+          a <code class="literal">CFF</code> table, is embedded whole, as the
+          file it is: the pdf package cuts no such table down, so a
+          document that takes one word from such a font carries all
+          of it. The fixture <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>math.sgml</code>
+          is set in one.</p>
+</li>
+<li class="listitem"><p class="para">With no file, <code class="methodname">PdfFont<wbr>.select</code>
+          answers the standard font nearest to the family's name, which
+          no file is embedded for and which has the characters of one
+          code page.</p>
+</li>
+</ol>
+</div>
+<p class="para">The user's side of this, with the order of the directories, is
+      <a class="xref" href="fonts.html#fonts-finding">Section 19.2, “How a family is found” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="fonts.html#fonts-directories">Section 19.2.1, “Fonts of one's own” in <cite>User's Guide</cite></a>; a character the font lacks,
+      taken from another font atom by atom, is
+      <a class="xref" href="dev-lines.html#dev-lines-atoms">Section 12.3</a>. The fonts are found once for a
+      builder: the document that the measuring pass filled is emptied of
+      its pages between the passes and keeps its fonts, and a builder
+      that is kept keeps them for every later setting.</p>
+<p class="para"><span id="dev-layout-fonts-indexterm-4" class="indexterm"></span>An image is read by <code class="function">image_of</code> when its
+      graphic is first sized in a pass: the file is probed for its size
+      in pixels and the resolution it states (a PDF for the size of its
+      page), and eight numbers are kept for it in
+      <code class="property">images</code> (<code class="constant">PIM_SIZE</code>), which
+      every pass begins empty. In the measuring pass the image is not
+      taken into the document; in the pass that sets the pages it is
+      added as a JPEG, a PNG or a PDF, whichever the document
+      accepts. A file that cannot be read, or is none of those, makes no
+      image and no message: the graphic sets nothing.</p>
+</section>
+<section id="dev-layout-hold" class="section">
+<h2 class="title"><span class="label">13.16. </span>What Must Hold</h2>
+<section id="dev-layout-alone" class="section">
+<h3 class="title"><span class="label">13.16.1. </span>The Layout Asks the Document for Nothing but the Fonts and Images It Measures With</h3>
+<p class="para"><code class="function">layout</code> reads the tree, the snapshots
+        and the pool, and writes lists of numbers. It does not call the
+        interpreter, the style stack or the grove, and it changes the
+        tree nowhere. That is what lets it run twice for the page
+        numbers, forty times for a balance, and again for every key of an
+        editor, each time with the same result for the same tree.</p>
+<p class="para">So whatever a new feature needs to know of the document is
+        put into the tree while the calls arrive -- a number in
+        <code class="property">i0</code> to <code class="property">i15</code> of a node, a
+        field of the snapshot, a list of the builder filled by
+        <code class="function">set_ic</code> -- and the layout reads it there.
+        Something evaluated during the layout would be evaluated in the
+        measuring pass with numbers that are not known yet, would be
+        evaluated again for every round of a balance, and could not be
+        had at all for a key of an editor, which is set from the tree
+        that was kept with no rule evaluated
+        (<a class="xref" href="dev-session.html#dev-session-type">Section 15.5</a>). What the layout makes up
+        itself (the
+        text of a page number, a leader's pattern) it appends to the
+        pool and names by its place there.</p>
+</section>
+<section id="dev-layout-carried" class="section">
+<h3 class="title"><span class="label">13.16.2. </span>A Field the Flow Carries Is Reset in <code class="function">layout</code>, Saved Wherever the Flow Is Set Aside, and Said to <code class="function">bound_<wbr>state</code></h3>
+<p class="para"><span id="dev-layout-carried-indexterm-1" class="indexterm"></span>The state of the flow is fields of the builder, more than a
+        hundred of them. A new one -- a counter, a list, a "pending"
+        something that one block leaves for the next -- is right in every
+        simple document as soon as the code that uses it is written, and
+        wrong in four kinds of place until it is entered in each.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The head of <code class="function">layout</code></dt>
+<dd class="listitem"><p class="para">Every pass begins from nothing. A field that is not
+              reset there carries the end of the measuring pass into the
+              pass that sets the pages.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">height_of</code></dt>
+<dd class="listitem"><p class="para">A block with <code class="literal">keep:</code> is flowed once to
+              be measured and once for good. Everything the first flow
+              touched is put back: the operations,
+              <code class="property">y</code>, both pending spaces,
+              <code class="property">at_top</code>, <code class="property">keep_at</code>
+              and <code class="property">keep_y</code>, the footnotes held
+              (<code class="property">notes</code>, <code class="property">note_ops</code>,
+              <code class="property">note_breaks</code>,
+              <code class="property">note_calls</code>), the lines of the
+              paragraph being set (<code class="property">lines</code>),
+              <code class="property">deco_blocks</code>, the open boxes
+              (<code class="property">boxes</code>,
+              <code class="property">box_back</code>), and the marks that waited,
+              which the first thing set took and which wait again
+              afterwards. A field that is missing there is written
+              twice or lost: without the lists of the footnotes a
+              footnote in a kept block is held twice, without the marks
+              an element that waited before a kept block is marked
+              nowhere. Two lists are not put back, and nothing shown
+              depends on it: an entry more in
+              <code class="property">shapes</code> is found again, and the
+              numbers of a drawing's paths
+              (<code class="property">paths</code>) lie there a second time
+              with no operation that names them, until the next layout
+              of the document begins the list anew.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The routines that set something as an area of its own</dt>
+<dd class="listitem"><p class="para"><code class="function">hold_note</code>,
+              <code class="function">hold_container</code>,
+              <code class="function">set_header_part</code>,
+              <code class="function">flow_area_part</code>,
+              <code class="function">set_decoration</code>,
+              <code class="function">flow_ports</code> and the loop over the cells
+              in <code class="function">flow_group</code> each save by hand the
+              fields that say where the flow is (the frame,
+              <code class="property">y</code>, the pending spaces,
+              <code class="property">keep_at</code>, <code class="property">at_top</code>,
+              <code class="property">area_align</code>,
+              <code class="property">marks_base</code>, and those of them that
+              leave the page also <code class="property">page_open</code>,
+              <code class="property">page_fixed</code>,
+              <code class="property">cs_active</code> and the bounds of the
+              body), set their own, and put the old ones back. A new
+              field of that kind is saved in each of them, or what is
+              set aside begins with the value of the text around
+              it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">bound_<wbr>state</code> and <code class="function">bound_<wbr>restore</code></dt>
+<dd class="listitem"><p class="para">A page sequence is set again by itself from the numbers
+              the layout noted at its head, and taken to stand where the
+              numbers at its end are the same
+              (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>). The two
+              procedures are one list written twice,
+              <code class="constant">PB_SIZE</code> numbers in the same order; the
+              first <code class="constant">PB_LIVE</code> of them are what the
+              layout behind a sequence stands on and are compared at its
+              end (<code class="function">bound_same</code>), the others are only
+              put back at its head. A new field goes into both at the
+              same place, among the live ones if anything behind the
+              sequence could come out otherwise for it; the constants
+              that name a place in the list
+              (<code class="constant">PB_PAGES</code>,
+              <code class="constant">PB_PAGE_NO</code>,
+              <code class="constant">PB_SET_<wbr>COUNT</code> and their like) move
+              with what is put in before them. A field that cannot be
+              said as a number at such a place is a reason for
+              <code class="function">bound_<wbr>plain</code> to answer no, which makes
+              the sequence one that is never set by itself. A live field
+              left out is wrong pages behind an edited chapter; a field
+              made live that does not matter costs a layout of the whole
+              document for every key that adds a line.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A field that lives inside one routine needs none of this:
+        <code class="property">cs_keep_at</code> is set and cleared within
+        <code class="function">flow_columns</code> and is -1 at every place a
+        sequence begins or ends. The rule for the two lists, with what
+        makes a field live or dead, is said from the side of the engine
+        that keeps in <a class="xref" href="dev-session.html#dev-session-state">Section 15.13.11</a>. The other
+        half of the same contract, what the process context must capture
+        so that one element can be processed again, is
+        <a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>. The tests that find a
+        missing entry are those that lay out again:
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code> for
+        <code class="function">height_of</code>, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> and
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>, which hold the pages
+        of a sequence set by itself against those of a whole run.</p>
+</section>
+<section id="dev-layout-leaving" class="section">
+<h3 class="title"><span class="label">13.16.3. </span>Every Way to Leave an Area Parts the Boxes, Settles the Marks and Says What It Wanted</h3>
+<p class="para">The table in <a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a> has nine
+        places from which an area is left. A tenth -- a new kind of block
+        that moves itself, a new kind of break -- owes what they
+        do:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">boxes_part</code> with the place the area
+            is left at, before it is left.
+            <code class="function">next_column</code>,
+            <code class="function">next_region</code> and
+            <code class="function">emit_page</code> call it with
+            <code class="property">y</code>; a caller that has cut operations off
+            the page first calls it itself with the place above what
+            went. Without it the part of an open box in this area has no
+            frame and none begins in the next; or, where the page goes
+            on in another column, the frame takes its height from where
+            the box ends there.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">settle_<wbr>marks</code>, where marks may be
+            waiting and the flow goes on for what is set
+            <em class="emphasis">next</em>. Without it the mark of an empty
+            paragraph that would have had room on this page is put on
+            the next one, and an editor shows its caret there.</p>
+</li>
+<li class="listitem"><p class="para"><code class="property">want_bottom</code>, where it goes through
+            <code class="function">new_page</code>
+            (<a class="xref" href="dev-layout.html#dev-layout-want">Section 13.16.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">and for the operations it takes off the page or puts
+            back, the next rule.</p>
+</li>
+</ul>
+</div>
+<p class="para">Entering is done for it: <code class="function">enter_body</code> and
+        <code class="function">next_column</code> call
+        <code class="function">boxes_on</code> and reset what an area begins
+        with.</p>
+</section>
+<section id="dev-layout-recount" class="section">
+<h3 class="title"><span class="label">13.16.4. </span>What an Area Owes Its Foot Is Counted From Its Operations: Whoever Cuts Some Off or Puts Some Back Calls <code class="function">settle_<wbr>notes</code></h3>
+<p class="para"><span id="dev-layout-recount-indexterm-1" class="indexterm"></span>The room the footnotes take is never kept beside the lines
+        that call them; it is counted from the
+        <code class="constant">POP_NOTE</code> operations that are on the page
+        now. The count is only as good as its last run. A routine that
+        cuts operations off the page -- lines taken back, a heading that
+        goes along, a row moved -- calls
+        <code class="function">settle_<wbr>notes</code> behind the cut, and the foot
+        gives back what the calls that went had taken. A mover that
+        forgets it leaves <code class="property">page_bottom</code> where those
+        lines had put it: the page ends early, with white above the
+        footnotes that are left.</p>
+<p class="para">Operations that come back from another area bring their
+        calls settled for that area: how many parts stood there.
+        <code class="function">unsettle_<wbr>notes</code> from where they were put
+        back makes them unsettled, and the next
+        <code class="function">settle_<wbr>notes</code> settles them for this one.
+        <code class="function">put_back</code> and <code class="function">row_back</code>
+        set <code class="property">note_calls</code> when they bring a call,
+        because <code class="function">settle_<wbr>notes</code> returns at once while
+        no call was written in the area. The order in
+        <code class="function">new_page</code> is the pattern: cut,
+        <code class="function">settle_<wbr>notes</code>, leave, put back,
+        <code class="function">unsettle_<wbr>notes</code>,
+        <code class="function">settle_<wbr>notes</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>footnotes.sgml</code> has a call
+        in a heading that goes along and calls in rows that move.</p>
+</section>
+<section id="dev-layout-fits" class="section">
+<h3 class="title"><span class="label">13.16.5. </span>Whoever Asks Whether Something Fits Adds What Its Footnotes Need</h3>
+<p class="para"><span id="dev-layout-fits-indexterm-1" class="indexterm"></span>A line that calls a footnote fits only where the footnote can
+        begin under it. <code class="function">make_room</code> does not know
+        what it is making room for, so the question is asked before it:
+        <code class="function">flush_<wbr>lines</code> adds
+        <code class="function">line_notes</code> of the line's atoms to the height
+        it tests, and <code class="function">flow_group</code> adds
+        <code class="function">ops_notes</code> of the group's operations. Both
+        answer <code class="function">note_need</code> of the first call that is
+        not settled: the height of the footnote's first part, with the
+        separator if it would be the first of the area -- and as much as
+        never fits (<code class="constant">PDF_NOWHERE</code>) where a footnote of
+        this area already goes on in the next, so that nothing more is
+        called on a page that could not hold all of one. A new block that
+        is set as a whole and may hold a call asks the same way, or its
+        footnote begins on the page after its call.</p>
+</section>
+<section id="dev-layout-stays" class="section">
+<h3 class="title"><span class="label">13.16.6. </span><code class="function">stays</code> Is the One Question Whether an Area May End Behind a Block</h3>
+<p class="para">A place that calls <code class="function">make_room</code> or
+        <code class="function">flow_children</code> for a block passes
+        <code class="function">stays</code> of that block, never the block's own
+        <code class="property">keep_with_next</code>. The field is one of three
+        reasons: the block behind may say
+        <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, directly or as the first
+        block of a group, with marks between; and the block may be the
+        last of a group that stays. A new kind of block that reads the
+        field itself keeps with the next in the simple case and not in
+        the other two: a stylesheet that says the keep on a group around
+        it, or <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code> on a caption
+        behind it, finds the two parted at the foot of a page. Whether
+        the block says it itself is
+        asked only to decide how much of a paragraph stays
+        (<code class="function">says_next</code>).</p>
+</section>
+<section id="dev-layout-half" class="section">
+<h3 class="title"><span class="label">13.16.7. </span>"Unless That Is Half an Area" Measures What Goes Along, Never the Block That Moves Anyway</h3>
+<p class="para">Three places take a kept run along and give it up where it is
+        half an area: <code class="function">new_page</code>,
+        <code class="function">flow_group</code> and
+        <code class="function">part_row</code>. In each the height compared is
+        from <code class="property">keep_y</code> to where the kept run ends --
+        in <code class="function">flow_group</code> the top of the group, not the
+        place the flow has reached behind the group, which is set already
+        when the question is asked. A group goes to the next area however
+        high it is; counting its height into the test means that a
+        paragraph announcing a long listing stays behind at the foot
+        whenever the listing is higher than half a page, which is when
+        the keep matters most. A fourth place gets the same measure: from
+        where what is kept begins to where what moves begins.</p>
+</section>
+<section id="dev-layout-want" class="section">
+<h3 class="title"><span class="label">13.16.8. </span>Whoever Calls <code class="function">new_page</code> Says Where the Thing Would Have Ended, and Whoever Gives Up a Keep in a Shortened Column Says So</h3>
+<p class="para">The balance of a column set finds its height by rounds, and
+        a round in which a keep was given up tells it by how much the
+        column was too short (<a class="xref" href="dev-layout.html#dev-layout-columns-balance">Section 13.8.2</a>).
+        That number is <code class="property">want_bottom</code> less the bottom
+        of the column, and <code class="function">new_page</code> clears
+        <code class="property">want_bottom</code> every time it is called. So each
+        caller sets it just before: <code class="function">make_room</code>,
+        <code class="function">flush_<wbr>lines</code> and
+        <code class="function">keep_whole</code> do. A caller that does not leaves
+        the balance to go up by half a point a round, forty rounds, and
+        then to give the set up unbalanced.</p>
+<p class="para">And a new place that leaves something behind which was to
+        stay -- in any area, since it cannot know which are shortened --
+        asks <code class="property">cs_limited</code> and calls
+        <code class="function">balance_<wbr>gives</code>. The flag it sets,
+        <code class="property">balance_gave</code>, is of one layout: the loop of
+        <code class="function">balance_<wbr>columns</code> clears it before each, and
+        it means nothing in the two passes of
+        <code class="function">set_pages</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>balance.sgml</code> holds a letter
+        of an index with its first entry and a block that stays whole,
+        each in a set under a title and on the last page of a sequence in
+        two columns.</p>
+</section>
+<section id="dev-layout-movers" class="section">
+<h3 class="title"><span class="label">13.16.9. </span>A Routine That Moves Operations Down Moves Three Numbers: y, the Second y of a Line, the Baseline of a Mark in a Line</h3>
+<p class="para">An operation has its y in the third number, and two kinds
+        have a second one elsewhere: a <code class="constant">POP_LINE</code> the
+        y of its other end in the fifth, and a
+        <code class="constant">POP_MARK</code> written in a line of text (its
+        fifth number, the size, above 0) the baseline of that text in the
+        sixth. Across, a line has its second x in the fourth. All seven
+        movers (<a class="xref" href="dev-layout.html#dev-layout-ops">Section 13.2</a>) have the same
+        test:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">if</span> k = <span class="n">2</span> <span class="k">or</span> (k = <span class="n">4</span> <span class="k">and</span> kind = POP_LINE) <span class="k">or</span> (k = <span class="n">5</span> <span class="k">and</span> kind = POP_MARK <span class="k">and</span> <span class="n">this</span>.scratch.at(i + <span class="n">4</span>) &#62; <span class="n">0</span>)
+    v := v + dy
+<span class="k">else</span> <span class="k">if</span> k = <span class="n">1</span> <span class="k">or</span> (k = <span class="n">3</span> <span class="k">and</span> kind = POP_LINE)
+    v := v + dx</code></pre>
+<p class="para">That is the test of <code class="function">put_back</code>; each of
+        the others has it for the list it reads. A mover without the
+        last clause leaves the baseline a mark says where its line was
+        before it moved: nothing is seen in the PDF, and whoever reads
+        the page description for the shape of a caret draws it at the
+        old height. A new
+        kind of operation with a coordinate in an operand gets a clause
+        in all seven, and a new mover copies the test. The points of a
+        path are relative to its operation and need none.</p>
+</section>
+<section id="dev-layout-nobreak" class="section">
+<h3 class="title"><span class="label">13.16.10. </span>What Must Not Be Parted Raises <code class="property">nobreak</code>, and Where Something May Be Parted Is Recorded at One Level of It</h3>
+<p class="para"><span id="dev-layout-nobreak-indexterm-1" class="indexterm"></span><code class="property">nobreak</code> is a count, not a flag: a table
+        in a cell in a header raises it three times. Every test that
+        would leave an area asks whether it is 0. A footnote that is held
+        and a row that may be set in parts are set with it raised too,
+        and still want to know where they could be parted. Each
+        remembers the level its own blocks are set at
+        (<code class="property">note_nobreak</code>,
+        <code class="property">row_nobreak</code>), and
+        <code class="function">make_room</code> records a place only where
+        <code class="property">nobreak</code> is exactly that level. What stands
+        deeper -- a table in the footnote, a cell of a table in the cell
+        -- has raised it further and records nothing, so it is never
+        parted inside.</p>
+<p class="para">A new block that must stay in one piece inside a cell or a
+        footnote therefore raises <code class="property">nobreak</code> around its
+        content as ever, and needs nothing else. A new thing that is to
+        be set aside and parted later takes a level and a list of its
+        own; <code class="property">row_nobreak</code> is 0 while the row cannot
+        be parted (a group of several rows, a cell in a cell or in a
+        header, an area of a fixed size), and both levels are among the
+        numbers of <code class="function">bound_<wbr>state</code>.</p>
+</section>
+<section id="dev-layout-first" class="section">
+<h3 class="title"><span class="label">13.16.11. </span>A Table Draws Its Own Lines at a Break Only Where It Has a Row Before the Break</h3>
+<p class="para">A table that goes on has its border after the last row under
+        the rows of the page it leaves and its border before the first
+        row over its head on the page it comes to.
+        <code class="function">flow_group</code> draws both only where
+        <code class="property">first</code> is false, and
+        <code class="function">part_row</code> where that or a part of the row is
+        set already. The first group of a table that does not fit moves
+        to the next page with nothing of the table left behind: the
+        table begins there, and a closing line at the foot of the page
+        before would be a rule under nothing. A new way for a table to
+        go on asks the same question before it draws.</p>
+</section>
+<section id="dev-layout-again" class="section">
+<h3 class="title"><span class="label">13.16.12. </span>What Is Set on More Than One Page Says So: It Calls No Footnote, Keeps No Mark, and Its Lines Are Told Apart</h3>
+<p class="para"><span id="dev-layout-again-indexterm-1" class="indexterm"></span>The headers and footers of a page, the parts of a page model
+        and the head of a table repeated on a later page are flowed once
+        for every page they stand on, from the same nodes.
+        <code class="property">again</code> is above 0 while that happens, and
+        three things read it. <code class="function">flow_node</code> leaves a
+        footnote out, which was called where the node was first set, or
+        in a header has no first time at all.
+        <code class="function">set_line</code> says with the origins that the line
+        is set again, so that a reader of the page description does not
+        take a running head for the place of its title
+        (<a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>). And
+        <code class="function">flow_group</code> does not make the repeated head
+        stay with a first row as the head did. The marks of such parts
+        are dropped by the routines that place them, or, for the head of
+        a table, do not move the element:
+        <code class="function">note_element</code> takes the first place of a
+        pass. Something new that is set on several pages raises
+        <code class="property">again</code> around its flow and drops its
+        marks.</p>
+</section>
+<section id="dev-layout-nopage" class="section">
+<h3 class="title"><span class="label">13.16.13. </span>A Paragraph Without Content Makes No Page</h3>
+<p class="para">The line an empty paragraph would have is said with its
+        mark, not set. Where that line has no room in the area the mark
+        is put in -- the paragraph ends a page sequence on a full page,
+        or only something lower than a line follows it -- the mark
+        stands there all the same, under the last line, and says so: the
+        ninth number of its operation is the height as a negative
+        number, which a page description says as an eleventh number, 1
+        (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>). A character typed there
+        begins the next page. Opening a page for the line would be
+        wrong: a letter that ends with an empty paragraph nobody
+        sees would print a blank sheet.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>ends.sgml</code> has three
+        paragraphs without content at the ends of page sequences, the
+        third behind a page that is full, and a fourth chapter that is
+        the third with a letter in that paragraph, whose line is the
+        first of a page more;
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds all
+        four.</p>
+</section>
+<section id="dev-layout-numbers" class="section">
+<h3 class="title"><span class="label">13.16.14. </span>The Page Numbers Go On Behind a Sequence That Restarted Them</h3>
+<p class="para"><code class="property">seq_base</code> is set where a sequence says
+        <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code> and is not put back when
+        that sequence ends. A book whose front matter counts i, ii and
+        whose first chapter restarts at 1 has its second chapter go on
+        at the page after the first chapter's last, without saying
+        anything; the sequence that began the numbers anew began them
+        for those behind it too. Whoever wants the number of a page "by
+        its place in the document" again must restart them explicitly.
+        The same field decides what a front page is
+        (<code class="function">set_headers</code>,
+        <code class="literal">force-<wbr>last<span class="nb">-p</span>age:</code>): a page whose shown number
+        is odd. It is one of the numbers
+        <code class="function">bound_<wbr>state</code> carries, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code> has the
+        chapters and a contents that says both kinds of
+        number.</p>
+</section>
+<section id="dev-layout-cs-top" class="section">
+<h3 class="title"><span class="label">13.16.15. </span>In a Column Set the Top of an Area Is <code class="property">cs_top</code>, and Its Whole Height Is Measured From There</h3>
+<p class="para">Code that asks how high a whole area is, or whether
+        something stands at the top of one, uses
+        <code class="property">body_top</code> outside a column set and
+        <code class="property">cs_top</code> inside:
+        <code class="function">new_page</code> and
+        <code class="function">keep_whole</code> for the top,
+        <code class="function">flow_group</code> and
+        <code class="function">part_row</code> for the height an area has
+        (<code class="literal">page_bottom - cs_top</code>). With
+        <code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code>
+        <code class="property">cs_active</code> is true for the whole flow of a
+        page sequence, so this is not a corner: a test written with
+        <code class="property">body_top</code> alone is right in every fixture
+        with one column and wrong in every index. On the page a set
+        begins on below a heading the two differ by the heading's
+        height, which is enough to part a row that would have fitted or
+        to keep one that does not.</p>
+</section>
+<section id="dev-layout-told" class="section">
+<h3 class="title"><span class="label">13.16.16. </span>What Cannot Be Set Is Set as Well as It Can Be, Told Once, and Tested by What Is Said</h3>
+<p class="para">The layout never stops. Where a stylesheet asks for what it
+        cannot do, it does the nearest thing, calls
+        <code class="function">error</code> with a sentence that names the page,
+        and goes on; the command line prints the sentences and ends with
+        status 1. <code class="function">error</code> keeps each text once and is
+        silent while a block is only measured, so a message is not
+        doubled by the passes or by a keep. A new message gets a
+        stylesheet in <code class="filename">tests/<wbr>dazzle/<wbr>pdf<span class="nb">/t</span>old/</code>, whose
+        golden is the exit code and what was said, and the sentence is
+        written so that it is the same in every pass: it may name a
+        page, a port, a length, never something that differs between the
+        measuring pass and the final one.</p>
+</section>
+</section>
+<section id="dev-layout-measured" class="section">
+<h2 class="title"><span class="label">13.17. </span>What a Change to the Layout Is Measured By</h2>
+<p class="para">Every other backend is held against files the original
+      program wrote. This one has no original, so nothing outside can say
+      that a page is right. What there is are five yardsticks, each for
+      another question, and a change to the layout is taken through them
+      in this order.</p>
+<section id="dev-layout-measured-goldens" class="section">
+<h3 class="title"><span class="label">13.17.1. </span>The Suite's Goldens Are the Engine's Own Pages, Looked At Before They Are Frozen</h3>
+<p class="para"><span id="dev-layout-measured-goldens-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-goldens-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> sets twenty-two
+        documents, each made for one part of the layout; its head
+        describes every one. For each it runs the engine twice, with
+        <code class="option"><span class="nb">-t p</span>df</code> and with <code class="option"><span class="nb">-t c</span>anvas</code>,
+        compares both outputs byte for byte with
+        <code class="filename made">name.expected.pdf</code> and
+        <code class="filename made">name.expected.json</code> beside the
+        document, and then holds the two against each other: as many
+        pages, and one text operation in the description for every text
+        the PDF shows, so that the two outputs are known to be one
+        layout. The fixtures run without font files
+        (<code class="envar">DAZZLE_<wbr>FONTS</code> set and empty), in the standard
+        fonts, so that they do not depend on the machine; those that
+        need a real font take the synthetic ones of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> and
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>mathfonts/</code>, and the patterns
+        of <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>patterns/</code> are of no
+        language.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Fixture</th>
+<th class="entry" scope="col">What of this chapter it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code></td>
+<td class="entry">two page sequences with headers, footers and their numbers, a contents with page numbers, headings kept, a table whose head is repeated, a rule and an image</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>room.sgml</code></td>
+<td class="entry">every kind of keep, and the conditional space before a block that brought something along</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>balance.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>heads.sgml</code></td>
+<td class="entry">page numbers over sequences, columns of a page and of a group, the balance and what it keeps, a heading before columns</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>footnotes.sgml</code></td>
+<td class="entry">footnotes at the foot, parted, carried, in rows and in headings that move</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>tables.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>boxes.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>areas.sgml</code></td>
+<td class="entry">a table over pages and a row in parts; frames over the end of a page; areas of a fixed size</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>goto.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>outline.sgml</code></td>
+<td class="entry">the destinations of links and the outline</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The goldens are what the engine set on the day each was
+        frozen, after somebody looked at the pages. The suite therefore
+        proves one thing, that the output does not change unnoticed, and
+        the value of a golden is the look it was given. A change to the
+        layout that moves goldens is handled so:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/dazzle/pdf/run.sh              <span class="c"># stops at the first fixture that differs</span>
+BLESS=<span class="n">1</span> tests/dazzle/pdf/run.sh      <span class="c"># in a copy of the checkout: writes every golden anew</span>
+git status --short tests/dazzle/pdf  <span class="c"># there: all the goldens that moved</span></code></pre>
+<p class="para">For every golden that moved, the pages of the PDF before and
+        after are looked at, side by side, until each difference is one
+        the change was meant to make; a difference nobody can explain is
+        a defect, in the change or, now and then, in the golden. Only
+        then is <code class="literal">BLESS=1</code> run in the checkout, and the
+        commit says which goldens moved and why. A golden frozen
+        unlooked-at turns a defect into the expected output, and the
+        next change is then held to it. With an engine that is built
+        already the suite takes it from <code class="envar">DAZZLE_<wbr>PREBUILT</code>
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>):</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/pdf/run.sh</kbd>
+dazzle-pdf: PASS</pre>
+<p class="para">The page descriptions the user's book prints are recorded
+        outputs of the same engine
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>,
+        <a class="xref" href="dev-books.html">Chapter 20</a>): a change that moves a line moves
+        some of those too, and they are looked at the same way.</p>
+</section>
+<section id="dev-layout-measured-oracle" class="section">
+<h3 class="title"><span class="label">13.17.2. </span>Another Implementation of the Same Layout</h3>
+<p class="para"><span id="dev-layout-measured-oracle-indexterm-1" class="indexterm"></span>Much of this layout was carried over from Dazzle.Pdf, a
+        backend in C# that sets pages for the same flow objects, and has
+        grown beyond it since. For what both set, the other is a second
+        opinion. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> has
+        twenty-seven documents with their stylesheets, one for each part
+        that was carried over (lines, spacing, line heights, tables,
+        headers, columns, page models, scores, graphics, links). The
+        suite sets each with <code class="option"><span class="nb">-t c</span>anvas</code> and
+        <code class="option"><span class="nb">--l</span>ocations</code> and compares with goldens, which
+        are this engine's own again. That the two implementations agree
+        is shown by another tool, which no suite runs:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/oracle/compare.py tests/dazzle/pdf/oracle/lines.xml tests/dazzle/pdf/oracle/lines.dsl</code></pre>
+<p class="para"><code class="filename">tools/<wbr>oracle/<wbr>compare.py</code> sets the
+        document with this engine and with the other
+        (<code class="filename">tools/<wbr>oracle/<wbr>Program.cs</code>, built with
+        <b class="command">dotnet</b> on first use), both with the same font
+        files, and compares what the pages show: every word with its
+        box, page by page in reading order; the sizes of the pages;
+        every stroked line with its thickness, every filled rectangle
+        and where each image stands; every link with its rectangle; and
+        where every element with an ID begins. Anything more than half a
+        point apart is reported, and the status is 1. It needs
+        <b class="command">pdftotext</b> and the Python package
+        <code class="literal">pypdf</code>.</p>
+<p class="para">Several of the documents go beyond what the other
+        implementation sets, on purpose: a line at the top of a page of
+        another width broken for that width, regions and ports,
+        widow and orphan counts, areas of a fixed size, indirect
+        sosofos, <code class="literal">force-<wbr>last<span class="nb">-p</span>age:</code>. The head of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> lists them, and a
+        difference the tool reports there is expected. For a change to
+        a part both have, the tool is run before and after: a
+        difference that appears is a regression, or a divergence to be
+        added to that list with its reason.</p>
+</section>
+<section id="dev-layout-measured-told" class="section">
+<h3 class="title"><span class="label">13.17.3. </span>What Is Said, and Where the Elements Are</h3>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>pdf<span class="nb">/t</span>old/</code> holds the
+        messages of the layout: twenty stylesheets over one document,
+        each not set as it stands, with the exit code and what was said
+        as its golden (<a class="xref" href="dev-layout.html#dev-layout-told">Section 13.16.16</a>).
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> holds what a page
+        description says of lines and marks
+        (<a class="xref" href="dev-pages.html">Chapter 14</a>), and with it three things of this
+        chapter: that the operations of a page are the same with and
+        without the origins, where the marks of elements without a line
+        are put (<code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>cells.sgml</code>,
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>ends.sgml</code>,
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>held.sgml</code>), and that
+        every element of <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all.sgml</code>
+        is marked once. Its one golden,
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all<wbr>.expected.json</code>, is
+        written anew with <code class="literal">ORIGINS_<wbr>UPDATE=1</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/origins.sh</kbd>
+dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made in a mode, 24912 runs, 62086 characters of the documents at their place; 104 marks in a line say how their element sets its text, 7 marks of paragraphs that set nothing how they would, as a line of a paragraph like them has it (6); 34 elements marked on the last page of their page sequence, what sets nothing at its end among them, 1 paragraph without content behind a full page marked there and saying that its line has no room; 4 elements that set nothing at the end of an included-container-area and of a port's region marked in it; ...)</pre>
+</section>
+<section id="dev-layout-measured-again" class="section">
+<h3 class="title"><span class="label">13.17.4. </span>The Layout Run Again and Again</h3>
+<p class="para"><span id="dev-layout-measured-again-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-again-indexterm-2" class="indexterm"></span>Three suites run the engine as a page keeps it, built for
+        WebAssembly, and each holds something of the layout that a single
+        run cannot show (<a class="xref" href="dev-session.html">Chapter 15</a> has them in
+        full). <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code> sets
+        fourteen documents of the PDF suite a hundred times each, those
+        that share their font files in one instance, and compares the page descriptions with the same goldens: a
+        field that <code class="function">layout</code> does not reset shows as
+        a second setting that differs from the first.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> types keys drawn
+        by chance and makes changes that are more than text, sets each
+        from what the engine kept, and holds the pages against a run of
+        the whole document.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> does it in a book of
+        thirty chapters, each a page sequence, with an index in two
+        balanced columns, and counts the pages laid out
+        (<code class="property">laid</code>): a key lays out its chapter and not
+        the book, and the pages are those of a whole run. A field
+        missing from <code class="function">bound_<wbr>state</code>, or one made live
+        that should not be, fails there -- the first as pages that
+        differ, the second as a count that is a hundred times too
+        high.</p>
+</section>
+<section id="dev-layout-measured-book" class="section">
+<h3 class="title"><span class="label">13.17.5. </span>A Long Book: Its Pages, and Its Pages Under Half Full</h3>
+<p class="para"><span id="dev-layout-measured-book-indexterm-1" class="indexterm"></span>The fixtures say that a keep is kept. They do not say what it
+        costs. Everything that goes along to the next page leaves white
+        behind, and a rule that looks right on a page of the fixture may
+        add pages to a book or leave many of them half empty. A change
+        to what stays together, to where an area ends or to the balance
+        is therefore also measured on a long document set with real
+        stylesheets, and this repository has one: its own book. Set
+        before and after the change, from the same sources, three numbers
+        are compared: the pages, the pages under half full, and how often
+        the thing the change is for still happens (a heading alone at
+        the foot, a letter of the index parted from its entry -- counted
+        from the page description by whatever a few lines of script can
+        tell).</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> book
+SP_ENCODING=utf-<span class="n">8</span> dazzle -t canvas --apart -o /tmp/pages.json \
+    -d style/dazzle-book.dsl docbook/xml.dcl dazzle-book.xml</code></pre>
+<p class="para">With <code class="option"><span class="nb">--a</span>part</code> the description has a line for
+        its head and a line for every page, so the count needs no more
+        than this, which calls a page under half full where the lowest
+        text above the foot of the page stands in its upper half:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">const</span> lines = readFileSync(process.argv[<span class="n">2</span>], <span class="s">'utf8'</span>).split(<span class="s">'\n'</span>).filter(l =&#62; l !== <span class="s">''</span>).slice(<span class="n">1</span>);
+<span class="k">let</span> half = <span class="n">0</span>;
+<span class="k">for</span> (<span class="k">const</span> line <span class="k">of</span> lines) {
+  <span class="k">const</span> page = JSON.parse(line);
+  <span class="k">const</span> body = page.ops.filter(op =&#62; op[<span class="n">0</span>] === <span class="s">'text'</span> &#38;&#38; op[<span class="n">2</span>] &#62; page.height * <span class="n">0</span>.<span class="n">08</span> &#38;&#38; op[<span class="n">2</span>] &#60; page.height * <span class="n">0</span>.<span class="n">9</span>);
+  <span class="k">if</span> (body.length &#62; <span class="n">0</span> &#38;&#38; Math.max(...body.map(op =&#62; op[<span class="n">2</span>])) &#60; page.height / <span class="n">2</span>) half += <span class="n">1</span>;
+}
+console.log(<span class="s">`${lines.length} pages, ${half} of them under half full`</span>);</code></pre>
+<p class="para">For the book as it was before this guide came into it:</p>
+<pre class="screen">
+558 pages, 27 of them under half full</pre>
+<p class="para">Most of the twenty-seven are the last pages of chapters, which
+        are meant to end where they end; what counts is the difference a
+        change makes. The numbers are of one set of fonts: the book is
+        set with those of the machine, so before and after are measured
+        on the same machine, and from one snapshot of the book's files.
+        A rule for a keep that cannot be decided by looking -- how many
+        lines of a listing must stay together, whether a paragraph that
+        announces a listing stays with it -- is decided this way, and
+        the numbers go into the commit.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-lines.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. Paragraphs and Lines</span></a><a rel="next" class="next" href="dev-pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. Writing the Page Description</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. The Archive for a Web Page – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-editor.html" title="Chapter 4. The Language Server in an Editor">
+<link rel="next" href="install-keeping.html" title="Chapter 6. A Newer Release, and Taking dazzle Away">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 5. The Archive for a Web Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-editor.html" title="Chapter 4. The Language Server in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-keeping.html" title="Chapter 6. A Newer Release, and Taking dazzle Away"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-web" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>The Archive for a Web Page</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-web.html#appendix-building-web"><span class="label">5.1. </span>The modules for a web page</a></li>
+<li class="section"><a href="install-web.html#install-web-node"><span class="label">5.2. </span>Trying it under node</a></li>
+<li class="section"><a href="install-web.html#install-web-page"><span class="label">5.3. </span>Into a page</a></li>
+<li class="section"><a href="install-web.html#install-web-newer"><span class="label">5.4. </span>A newer archive</a></li>
+</ol>
+</nav>
+<p class="para">The engine, the parser and the language server run in a web
+    page and under node, as modules of WebAssembly. A release has them
+    as one archive, the same for every system. This chapter says what
+    the archive holds and how it gets to where a page takes it in;
+    what a page then does with the modules is the subject of a chapter
+    of the <cite class="citetitle">User's Guide</cite>
+    (<a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page” in <cite>User's Guide</cite></a>).</p>
+<section id="appendix-building-web" class="section">
+<h2 class="title"><span class="label">5.1. </span>The modules for a web page</h2>
+<p class="para"><span id="appendix-building-web-indexterm-1" class="indexterm"></span>The archive is
+      <code class="filename">dazzle-<wbr><var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>web<wbr>.tar.gz</code>,
+      with its checksum beside it as every file of a release has. It
+      is the same for every system, since a module of WebAssembly runs
+      wherever a browser or node does. It unpacks into a directory of
+      its own name:</p>
+<pre class="screen">
+$ <kbd class="userinput">shasum -a 256 -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.tar.gz.sha256</kbd>
+$ <kbd class="userinput">tar -xzf dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.tar.gz</kbd></pre>
+<p class="para">The directory holds:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle.wasm</code>,
+              <code class="filename">onsgmls.wasm</code></td>
+<td class="entry">the two programs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">engine.wasm</code>,
+              <code class="filename">engine.mjs</code></td>
+<td class="entry">the engine as a library, and the module that keeps
+              it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dssslls.wasm</code>,
+              <code class="filename">dssslls.mjs</code></td>
+<td class="entry">the language server as a library, and the module
+              that keeps it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">wasi.mjs</code>,
+              <code class="filename">library.mjs</code></td>
+<td class="entry">what answers a program and a library in a page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">run.mjs</code></td>
+<td class="entry">runs a program module on the command line, under
+              node, over the files of the disk</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">pages.mjs</code></td>
+<td class="entry">draws pages on a canvas from the engine's page
+              description (<a class="xref" href="browser.html#browser-drawing">Section 39.6, “Drawing the pages” in <cite>User's Guide</cite></a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">xml.dcl</code></td>
+<td class="entry">the SGML declaration for XML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">VERSION</code>,
+              <code class="filename">LICENSE</code>,
+              <code class="filename">README.md</code></td>
+<td class="entry">what this build is, the licence, and the lines by
+              which a page takes the engine in</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two lines above need a release and were not run for this
+      book. From the sources the same modules are built by one script,
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code>, which the
+      <cite class="citetitle">Developer's Guide</cite> describes
+      (<a class="xref" href="dev-web.html">Chapter 17, “The Programs for a Web Page” in <cite>Developer's Guide</cite></a>); the directory it writes holds the
+      files of the first five rows.</p>
+</section>
+<section id="install-web-node" class="section">
+<h2 class="title"><span class="label">5.2. </span>Trying it under node</h2>
+<p class="para"><span id="install-web-node-indexterm-1" class="indexterm"></span>Nothing of the archive is installed. Under node a program
+      module is run where it lies, by <code class="filename">run.mjs</code>,
+      with the arguments of the program behind the module. The first
+      run of <a class="xref" href="install-working.html#install-working-first">Section 3.1</a>, with the
+      directory of the modules named by a variable
+      <code class="literal">DAZZLE_WEB</code>, as the examples of these books
+      name it:</p>
+<pre class="screen">
+$ <kbd class="userinput">node "$DAZZLE_WEB/run.mjs" --argv0 dazzle "$DAZZLE_WEB/dazzle.wasm" -t sgml -d hello.dsl xml.dcl hello.xml; echo</kbd>
+The engine was built, and six times seven is 42.</pre>
+<p class="para">The option <code class="option"><span class="nb">--a</span>rgv0</code> says the name the
+      program is to call itself in its messages. This is the engine of
+      the command line on any machine that has a node, one no archive
+      is made for among them: it reads and writes the files of the
+      disk, and sets pages in the fonts it finds there.</p>
+</section>
+<section id="install-web-page" class="section">
+<h2 class="title"><span class="label">5.3. </span>Into a page</h2>
+<p class="para"><span id="install-web-page-indexterm-1" class="indexterm"></span>A page takes the modules from the server it comes from. The
+      directory is served over HTTP as it is, or its files are laid
+      among those of the page; a browser loads no module from a file
+      opened directly, so a page is tried through a server from the
+      first moment, and the one every installation of Python has
+      serves:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 -m http.server -d dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web</kbd></pre>
+<p class="para">The names of the files stay as they are: the modules fetch
+      one another by name. A server has to send a
+      <code class="filename">.wasm</code> file with the type
+      <code class="literal">application<span class="nb">/w</span>asm</code>: the lines by which a page
+      takes a module in compile it while it arrives, and a browser
+      does that for no other type. What a page then
+      writes to take the engine in is a dozen lines, which the
+      archive's <code class="filename">README.md</code> has and
+      <a class="xref" href="browser.html#browser-engine">Section 39.4, “A library, run again and again” in <cite>User's Guide</cite></a> explains. The line was not run
+      for this book: it serves until it is stopped.</p>
+<p class="para">A page has no disk. The document, the stylesheet,
+      <code class="filename">xml.dcl</code> and, for pages in the fonts of
+      one's choice, the font files are handed to the engine as the
+      files of a run, and the variables of
+      <a class="xref" href="install-working.html">Chapter 3</a> as its environment
+      (<a class="xref" href="browser.html#browser-how">Section 39.1, “How a program gets into a page” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-web-newer" class="section">
+<h2 class="title"><span class="label">5.4. </span>A newer archive</h2>
+<p class="para"><span id="install-web-newer-indexterm-1" class="indexterm"></span>A newer release is another directory. Its files are laid in
+      the place of the old ones, all of them together: the modules of
+      one release belong together, and a
+      <code class="filename">engine.mjs</code> of one with the
+      <code class="filename">engine.wasm</code> of another is not a thing that
+      was ever tried. The file <code class="filename">VERSION</code> in the
+      directory says which release lies there, in the words
+      <b class="command">dazzl<span class="nb">e -v</span></b> says them. A browser keeps what it
+      fetched; where a page is served with long-lived caching, the
+      files of a release are best served under a path that names the
+      release.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-editor.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. The Language Server in an Editor</span></a><a rel="next" class="next" href="install-keeping.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. A Newer Release, and Taking dazzle Away</span></a></nav>
+</footer>
+</body>
+</html>

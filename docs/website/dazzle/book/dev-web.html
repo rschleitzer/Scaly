@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17. The Programs for a Web Page – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-around.html" title="Part V. Around the Engine">
+<link rel="prev" href="part-dev-around.html" title="Part V. Around the Engine">
+<link rel="next" href="dev-lsp.html" title="Chapter 18. The Language Server">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-around.html">Part V. Around the Engine</a></li><li><span aria-current="page">Chapter 17. The Programs for a Web Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-lsp.html" title="Chapter 18. The Language Server"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-web" class="chapter">
+<h1 class="title"><span class="label">Chapter 17. </span>The Programs for a Web Page</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-web.html#dev-web-pieces"><span class="label">17.1. </span>What Is Built, and From What</a></li>
+<li class="section"><a href="dev-web.html#dev-web-build"><span class="label">17.2. </span>The Build</a></li>
+<li class="section"><a href="dev-web.html#dev-web-host"><span class="label">17.3. </span>The Host</a></li>
+<li class="section"><a href="dev-web.html#dev-web-library"><span class="label">17.4. </span>A Program Made a Library</a></li>
+<li class="section"><a href="dev-web.html#dev-web-files"><span class="label">17.5. </span>Files and the Environment of an Instance</a></li>
+<li class="section"><a href="dev-web.html#dev-web-two-pages"><span class="label">17.6. </span>The Two Pages</a></li>
+<li class="section"><a href="dev-web.html#dev-web-rules"><span class="label">17.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-web.html#dev-web-same-program"><span class="label">17.7.1. </span>The Program in a Page Is the Program</a></li>
+<li class="section"><a href="dev-web.html#dev-web-names"><span class="label">17.7.2. </span>The Names of the Files, and of What They Export, Stay</a></li>
+<li class="section"><a href="dev-web.html#dev-web-host-scalys"><span class="label">17.7.3. </span>The Host Is Scaly's, and the Build Copies It</a></li>
+<li class="section"><a href="dev-web.html#dev-web-no-wait"><span class="label">17.7.4. </span>A Module Never Waits</a></li>
+<li class="section"><a href="dev-web.html#dev-web-once"><span class="label">17.7.5. </span>The Environment and the Working Directory Are the Constructor's</a></li>
+<li class="section"><a href="dev-web.html#dev-web-ended"><span class="label">17.7.6. </span>An Instance That Ended Is Dropped</a></li>
+<li class="section"><a href="dev-web.html#dev-web-memory"><span class="label">17.7.7. </span>A Run Gives Back What It Took</a></li>
+<li class="section"><a href="dev-web.html#dev-web-entries"><span class="label">17.7.8. </span>An Entry of a Library Says Every Global It Writes</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.html#dev-web-tests"><span class="label">17.8. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-web-indexterm-1" class="indexterm"></span><span id="dev-web-indexterm-2" class="indexterm"></span>The three programs of this repository run in a web page as they
+    run on a command line: compiled to WebAssembly, with a file system
+    the page holds in memory in the place of the disk. What a page does
+    with them is the subject of a chapter of the user's book
+    (<a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page” in <cite>User's Guide</cite></a>). This chapter is about the directory
+    <code class="filename">web/</code>: what is built there and from what, the
+    few files that are written for a page and the many that are not,
+    the host a module runs on and where it comes from, how a program is
+    made a library that stays, what an instance is given of files and
+    environment, and what must hold when any of it is changed. The
+    engine that <em class="emphasis">keeps</em> a document between two
+    calls, for a page that edits what it sets, is built on what is said
+    here and has a chapter of its own
+    (<a class="xref" href="dev-session.html">Chapter 15</a>); the language server as a page
+    keeps it is in <a class="xref" href="dev-lsp.html#dev-lsp-page">Section 18.6</a>.</p>
+<section id="dev-web-pieces" class="section">
+<h2 class="title"><span class="label">17.1. </span>What Is Built, and From What</h2>
+<p class="para"><span id="dev-web-pieces-indexterm-1" class="indexterm"></span>A directory a page is served from holds modules of WebAssembly
+      and modules of JavaScript. Every one of them is either built from
+      a source that is also the source of a native program, copied from
+      this repository, or copied from the installation of Scaly the
+      build ran with:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 21%"><col style="width: 36%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">file</th>
+<th class="entry" scope="col">from</th>
+<th class="entry" scope="col">what it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">dazzle.wasm</code></td>
+<td class="entry">the program of the package
+              <code class="filename">packages/<wbr>dazzle/</code>,
+              <code class="filename made">programs/<wbr>dazzle<wbr>.scaly</code> of its
+              version</td>
+<td class="entry">the engine as the program it is on a command line:
+              started, run once, ended</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">onsgmls.wasm</code></td>
+<td class="entry">the program of <code class="filename">packages/<wbr>opensp/</code>,
+              <code class="filename made">programs/<wbr>onsgmls<wbr>.scaly</code></td>
+<td class="entry">the parser, likewise</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.wasm</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code></td>
+<td class="entry">the engine as a library: one instance, called for
+              every run</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ngine.mjs</code>, copied</td>
+<td class="entry">what a page holds of that library:
+              <code class="classname">Engine</code> and
+              <code class="classname">Session</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.wasm</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code></td>
+<td class="entry">the language server as a library</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>, copied</td>
+<td class="entry">what a page holds of it:
+              <code class="classname">Server</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">wasi.mjs</code>,
+              <code class="filename made">library.mjs</code>,
+              <code class="filename made">run.mjs</code></td>
+<td class="entry">the standard library of the Scaly installation,
+              copied</td>
+<td class="entry">the host: what answers a program, what keeps a
+              library, and what drives a program from a command line
+              under node</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">pages.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code></td>
+<td class="entry">pages drawn on a canvas from the engine's page
+              description</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two things in this table are worth a second look. No package
+      has a line that is there for a page: the two programs are built
+      from the very files the native programs are built from, for
+      another target, and the two libraries are sixty and two hundred
+      and sixty lines of Scaly that call into the packages. And three
+      of the files a page cannot do without are not in this repository
+      at all (<a class="xref" href="dev-web.html#dev-web-host-scalys">Section 17.7.3</a>).</p>
+<p class="para">Beside these lie the two pages that come with dazzle,
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>index.html</code> and
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>index.html</code>, each with a script
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code> and
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>build.sh</code> of two lines that builds
+      into the page's own directory
+      (<a class="xref" href="dev-web.html#dev-web-two-pages">Section 17.6</a>).</p>
+</section>
+<section id="dev-web-build" class="section">
+<h2 class="title"><span class="label">17.2. </span>The Build</h2>
+<p class="para"><span id="dev-web-build-indexterm-1" class="indexterm"></span><span id="dev-web-build-indexterm-2" class="indexterm"></span><span id="dev-web-build-indexterm-3" class="indexterm"></span>One script builds all of it,
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code>, a program at a time:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+web/build.sh onsgmls out      <span class="c"># onsgmls.wasm, wasi.mjs, run.mjs</span>
+web/build.sh dazzle  out      <span class="c"># dazzle.wasm, engine.wasm, engine.mjs,</span>
+                              <span class="c"># wasi.mjs, run.mjs, library.mjs</span>
+web/build.sh dssslls out      <span class="c"># dssslls.wasm, dssslls.mjs, wasi.mjs,</span>
+                              <span class="c"># library.mjs</span></code></pre>
+<p class="para">A third argument names the compiler; without one the script
+      takes what <code class="filename">tests/<wbr>toolchain.sh</code> finds, as every
+      script of the tests does (<a class="xref" href="dev-building.html">Chapter 2</a>). What it
+      does, in order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It finds a wasi-sdk: the directory
+          <code class="envar">WASI_SDK</code> names, else the last
+          <code class="filename made">wasi<span class="nb">-s</span>dk<span class="nb">-*</span></code> under
+          <code class="filename made">opt</code> in the home directory.
+          Without one it says so and ends with the status 3, which
+          every suite that builds for a page reads as "skip, by
+          name".</p>
+</li>
+<li class="listitem"><p class="para">It finds the directory
+          <code class="filename made">web</code> of the standard library in
+          the installation of Scaly: under <code class="envar">SCALY_HOME</code>, or
+          under the installation the runtime archive
+          <code class="envar">LIBSCALY</code> lies in, the highest version of the
+          package there. No <code class="filename made">wasi.mjs</code> in
+          it is a failure with the status 1.</p>
+</li>
+<li class="listitem"><p class="para">It makes the tool's C compiler the clang of the wasi-sdk
+          over that sdk's own system root, by a script of two lines in a
+          scratch directory which <code class="envar">SCALY_CC</code> names. (On
+          Windows it names the clang itself: the tool starts the C
+          compiler through the system's command interpreter, which runs
+          no shell script, and the configuration beside that clang
+          names the same root.) The packages have C beside their Scaly,
+          and the runtime is C; all of it is compiled for the page by
+          this compiler.</p>
+</li>
+<li class="listitem"><p class="para">It builds. A program is
+          <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t w</span>asm32-<wbr>wasip<span class="nb">1 --r</span>elease</b>
+          of the program's source, whose version directory
+          <code class="filename">tools/<wbr>version.sh</code> says; a library is the
+          same with <code class="option"><span class="nb">--l</span>ibrary</code> and one of the two
+          sources under <code class="filename">web/</code>. For
+          <code class="literal">dazzle</code> it does both, one after the other:
+          the engine is compiled twice.</p>
+</li>
+<li class="listitem"><p class="para">It copies the host beside what it built, and the module
+          of this repository that keeps a library.</p>
+</li>
+</ol>
+</div>
+<p class="para">The stack must be raised before it, as before every build of
+      the engine: compiling the package recurses deeper than the usual
+      eight megabytes hold. The script does not do it itself; the
+      scripts of the tests that call it do.</p>
+<p class="para">The script writes nothing into the tree unless it is told to:
+      the directory it builds into is its second argument. The two
+      scripts of the pages name the page's own directory there, and
+      what they leave in it is no file of the repository.</p>
+</section>
+<section id="dev-web-host" class="section">
+<h2 class="title"><span class="label">17.3. </span>The Host</h2>
+<p class="para"><span id="dev-web-host-indexterm-1" class="indexterm"></span><span id="dev-web-host-indexterm-2" class="indexterm"></span><span id="dev-web-host-indexterm-3" class="indexterm"></span><span id="dev-web-host-indexterm-4" class="indexterm"></span>A module built for <code class="literal">wasm32-<wbr>wasip1</code> reaches the
+      world through the few dozen calls of WASI preview 1 and through
+      nothing else. Whoever instantiates it must answer them. The three
+      files that do are Scaly's, and are the same for every program
+      written in that language:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">wasi.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">MemoryFiles</code> is the file system: a
+            map from absolute paths to bytes. A page writes into it
+            before a run and reads from it afterwards, and it notes in
+            <code class="property">written</code>, <code class="property">made</code> and
+            <code class="property">removed</code> what the program created.
+            Asked for a path it does not have, it asks three functions
+            the page may give it, <code class="property">fallback</code>,
+            <code class="property">fallback_list</code> and
+            <code class="property">fallback_kind</code>, and keeps what they
+            answer. <code class="classname">Wasi</code> is one run of a
+            program: its arguments, its environment, its working
+            directory, its files, its standard input as bytes. It gives
+            the imports a module wants, starts the instance and answers
+            the exit status; what the program wrote to its standard
+            output and error is read from it afterwards
+            (<code class="methodname">stdout_text</code>,
+            <code class="methodname">stderr_text</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">library.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Library</code> keeps the instance of a
+            module that has no start of its own and calls what the
+            module exports. It lays the host's bytes into the module's
+            memory for one call (<code class="methodname">put</code>), reads
+            what a call wrote to the standard streams, and drops the
+            instance where a call ended the program
+            (<a class="xref" href="dev-web.html#dev-web-ended">Section 17.7.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">run.mjs</code></dt>
+<dd class="listitem"><p class="para">runs a program module from a command line, under node,
+            on that same host: the files the program names are read
+            from the disk into a <code class="classname">MemoryFiles</code> as
+            they are named, and what it wrote goes back to the disk
+            when it ends. It is how the suites give a module the tests
+            of the native program (<a class="xref" href="dev-web.html#dev-web-tests">Section 17.8</a>),
+            and how a module is tried by hand:</p>
+<pre class="programlisting">
+<code class="language-sh">node out/run.mjs --argv0 dazzle out/dazzle.wasm \
+     -t fot -d hello.dsl xml.dcl hello.xml</code></pre>
+<p class="para"><code class="option"><span class="nb">--a</span>rgv0</code> says the name the program
+            takes for its own, which begins every message it
+            writes.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The two programs need nothing more. A page instantiates the
+      module once for every run, since the memory of an instance holds
+      what its run left behind:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> files = <span class="k">new</span> MemoryFiles({ <span class="s">'/work/doc.sgm'</span>: text, <span class="s">'/work/doc.dtd'</span>: dtd });
+<span class="k">const</span> wasi = <span class="k">new</span> Wasi({ args: [<span class="s">'onsgmls'</span>, <span class="s">'doc.sgm'</span>], cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> instance = <span class="k">await</span> WebAssembly.instantiate(module, wasi.imports());
+<span class="k">const</span> status = wasi.start(instance);</code></pre>
+<p class="para">The module itself is compiled once and kept.</p>
+</section>
+<section id="dev-web-library" class="section">
+<h2 class="title"><span class="label">17.4. </span>A Program Made a Library</h2>
+<p class="para"><span id="dev-web-library-indexterm-1" class="indexterm"></span><span id="dev-web-library-indexterm-2" class="indexterm"></span><span id="dev-web-library-indexterm-3" class="indexterm"></span><span id="dev-web-library-indexterm-4" class="indexterm"></span>A page that sets a document again at every change would
+      instantiate the program every time, and with the instance
+      everything the program builds before it gets to its work. So the
+      engine is built a second time, as a library. The source of that
+      library, <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>, declares the
+      packages it uses and defines procedures that are marked
+      <code class="literal">extern</code> and have a body: those are what the
+      module exports. The first of them is the whole program as one
+      call:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> dazzle_run(arguments: pointer[u8], count: i32) <span class="k">returns</span> i32
+    <span class="k">mutable</span> APP_INPUT_CS, OUTPUT_ENC, STDERR_ENC, html_prog, mif_prog,
+            msg_prog, tex_prog, tfb_prog, xt_extensions_on <span class="k">extern</span> {
+    ...
+    dazzle.Cli.run((n + <span class="n">1</span>) <span class="k">as</span> int, arguments_of_run) <span class="k">as</span> i32
+}</code></pre>
+<p class="para">The arguments come as one stretch of bytes, each argument
+      ended by a zero byte, and <var class="parameter">count</var> says how
+      many there are. The procedure makes of them the vector a program
+      is started with, the name <code class="literal">dazzle</code> before them
+      and a null behind, and calls <code class="methodname">Cli.run</code>, the
+      procedure the program's own <code class="function">main</code> calls. It
+      answers what the program would have ended with. Nothing of the
+      command line is written a second time: an option the program
+      learns, the library has with its next build
+      (<a class="xref" href="dev-cli.html">Chapter 16</a>).</p>
+<p class="para">On the other side, <code class="classname">Engine</code> of
+      <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> is some thirty lines around a
+      <code class="classname">Library</code>:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> engine = <span class="k">new</span> Engine(module, { env, cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> { status, stdout, stderr } =
+  <span class="k">await</span> engine.run([<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'-o'</span>, <span class="s">'a.json'</span>, <span class="s">'-d'</span>, <span class="s">'a.dsl'</span>, <span class="s">'a.xml'</span>]);
+files.read(<span class="s">'/work/a.json'</span>);        <span class="c">// what the run wrote</span>
+files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the next document</span>
+<span class="k">await</span> engine.run([...]);           <span class="c">// the same instance</span></code></pre>
+<p class="para"><code class="methodname">Engine.run</code> refuses an argument that
+      holds a zero character, joins the arguments with zeros between,
+      lays them into the module's memory and calls
+      <code class="function">dazzle_run</code>. Its
+      <code class="property">status</code> is the number the program would have
+      ended with; where the call did not return, it is the exit code
+      or a text that begins <code class="literal">trap:</code>
+      (<a class="xref" href="dev-web.html#dev-web-ended">Section 17.7.6</a>). The texts are those of this
+      run alone. <code class="methodname">Engine<wbr>.memory_<wbr>bytes</code> says how
+      large the memory of the instance is,
+      <code class="property">instances</code> how many instances there were,
+      and <code class="methodname">Engine.drop</code> lets the instance go, so
+      that the next run makes a new one.</p>
+<p class="para">The other exports of <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>,
+      from <code class="function">dazzle_<wbr>prepare</code> to
+      <code class="function">dazzle_<wbr>reserve</code>, and the class
+      <code class="classname">Session</code> over them, keep a stylesheet
+      loaded and a layout standing between two calls. They are the
+      subject of <a class="xref" href="dev-session.html">Chapter 15</a>. The language server is
+      made a library the same way, with one export,
+      <code class="function">dssslls_<wbr>message</code>
+      (<a class="xref" href="dev-lsp.html#dev-lsp-page">Section 18.6</a>).</p>
+</section>
+<section id="dev-web-files" class="section">
+<h2 class="title"><span class="label">17.5. </span>Files and the Environment of an Instance</h2>
+<p class="para"><span id="dev-web-files-indexterm-1" class="indexterm"></span><span id="dev-web-files-indexterm-2" class="indexterm"></span>A program in a page finds what the page gave it, and it finds
+      it where a program on a disk would look. That is all there is to
+      know, and it has consequences one meets in turn:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Paths are absolute, and there is one
+          root.</em> The page chooses a working directory, by
+          habit <code class="filename made"><span class="nb">/w</span>ork</code>, lays the
+          document, the stylesheet and what they take in under it, and
+          names them in the arguments as a command line would, from
+          there.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What the parser looks for beside a file must be
+          there or be known not to be.</em> It asks for a file
+          <code class="filename made">catalog</code> beside every file it
+          reads (<a class="xref" href="dev-parser.html">Chapter 5</a>). In a
+          <code class="classname">MemoryFiles</code> without a fallback a path
+          that is not there is simply not there, which is right; a
+          fallback that fetches must answer such a question quickly and
+          with nothing.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The engine writes files of its own.</em>
+          It carries the catalog and the document types that read a
+          stylesheet, and lays them out at its first run under the
+          directory <code class="envar">HOME</code> names, in
+          <code class="filename made">.cache/<wbr>dazzle</code>
+          (<a class="xref" href="dev-cli.html">Chapter 16</a>). In a page they go into the
+          memory. The page of the engine gives every run a home for it,
+          <code class="literal">HOME: '<span class="nb">/h</span>ome'</code>, and makes that directory in
+          its files; an engine that is kept writes them once and finds
+          them at the next run.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Fonts are files in a directory the environment
+          names.</em> The engine lists the directory of
+          <code class="envar">DAZZLE_<wbr>FONTS</code> and reads what it needs of it;
+          the patterns that part words likewise lie under
+          <code class="envar">DAZZLE_<wbr>HYPHENATION</code>. A page lays the files
+          there and says the directory when it makes the instance. With
+          no font files the engine sets in the fourteen standard fonts
+          of a PDF, whose measures it carries.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The encoding is said, as on a command
+          line.</em> <code class="envar">SP_ENCODING</code> with the value
+          <code class="literal">utf<span class="nb">-8</span></code> for a document in XML; the page
+          of the engine begins with
+          <code class="literal">SP_CHARSET_<wbr>FIXED=YES SP_ENCODING=XML</code> in the
+          field a reader may change, which is what the suites of the
+          engine say. The user's book has the
+          variables (<a class="xref" href="command-line.html#command-line-environment">Section 33.12, “The environment” in <cite>User's Guide</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What a run wrote is read from the same
+          files.</em> The output named with <code class="option"><span class="nb">-o</span></code>,
+          every file a transformation wrote, and with
+          <code class="option"><span class="nb">--a</span>part</code> the pages one by one.</p>
+</li>
+</ul>
+</div>
+<p class="para">The environment and the working directory are given once, to
+      the constructor (<a class="xref" href="dev-web.html#dev-web-once">Section 17.7.5</a>). The files stay
+      with the engine and may change between two runs: a run reads what
+      is in them then.</p>
+</section>
+<section id="dev-web-two-pages" class="section">
+<h2 class="title"><span class="label">17.6. </span>The Two Pages</h2>
+<p class="para"><span id="dev-web-two-pages-indexterm-1" class="indexterm"></span><span id="dev-web-two-pages-indexterm-2" class="indexterm"></span><span id="dev-web-two-pages-indexterm-3" class="indexterm"></span><code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>index.html</code> is the parser with a
+      few files to type into: it runs <b class="command">onsgmls</b> with
+      the arguments of a line the reader may change and shows the ESIS,
+      the messages and the files the run wrote.
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>index.html</code> is the engine setting
+      pages: it runs <b class="command">dazzl<span class="nb">e -t c</span>anvas</b> as a program,
+      a new instance for every run, and draws the page description with
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>. Both are one file of
+      HTML with its script in it, and neither uses the library: they
+      show the programs as they are, and are the smallest page there
+      is to read before writing another.</p>
+<p class="para"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> is the one module
+      of the two pages that others take. It exports
+      <code class="function">load_fonts</code>,
+      <code class="function">load_images</code>,
+      <code class="function">page_size</code>,
+      <code class="function">page_links</code> and
+      <code class="function">draw_page</code>, and draws every character where
+      the layout put it, by the advances the description says, one at
+      a time: never where the browser's own shaping would put it. That
+      is what keeps a page on a canvas the page of the PDF, and it has
+      a condition the module cannot check: a font the layout measured
+      must be drawn with the same file. What the description holds is
+      in <a class="xref" href="dev-pages.html">Chapter 14</a>.</p>
+<p class="para">A page is served over HTTP. A browser loads no module from
+      an address that begins <code class="literal">file:</code>, so opening the
+      file shows an empty page and a message in the console only.</p>
+</section>
+<section id="dev-web-rules" class="section">
+<h2 class="title"><span class="label">17.7. </span>What Must Hold</h2>
+<section id="dev-web-same-program" class="section">
+<h3 class="title"><span class="label">17.7.1. </span>The Program in a Page Is the Program</h3>
+<p class="para"><span id="dev-web-same-program-indexterm-1" class="indexterm"></span>No file of the packages asks whether it runs in a page, and
+        none is to begin. What differs in a page is the host's to
+        answer: where a file is, what time it is, that nothing can be
+        started. The reason is the tests. The suites of the engine and
+        the corpus of the parser run a second time against the modules,
+        through <code class="filename made">run.mjs</code>, with the
+        fixtures and the recorded outputs of the native programs: a PDF
+        or a page description made in a page is, byte for byte, the one
+        made on the command line. A branch for the page would be code
+        that half of those runs never reach.</p>
+<p class="para">Where a page truly cannot do what a process does, the
+        difference is made where the library is made, not in the
+        package: <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> defines the one
+        routine of the C library the server would start a program with,
+        and sets a switch the server asks
+        (<a class="xref" href="dev-lsp.html#dev-lsp-starts">Section 18.8.11</a>). Held by
+        <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> and
+        <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>.</p>
+</section>
+<section id="dev-web-names" class="section">
+<h3 class="title"><span class="label">17.7.2. </span>The Names of the Files, and of What They Export, Stay</h3>
+<p class="para"><span id="dev-web-names-indexterm-1" class="indexterm"></span>A page takes these files by name, from wherever it unpacked
+        the archive of a release or built them, and nobody here sees
+        that page. dazy, the editor built on this engine, is the public
+        example: it builds the engine from a checkout of dazzle at a
+        commit it names, with <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>azzle</b>
+        and <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b>, takes
+        <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> by that path, and
+        hands nine files on by their names:
+        <code class="filename made">dazzle.wasm</code>,
+        <code class="filename made">engine.wasm</code>,
+        <code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code>,
+        <code class="filename made">engine.mjs</code>,
+        <code class="filename made">run.mjs</code>,
+        <code class="filename made">pages.mjs</code>,
+        <code class="filename made">dssslls.wasm</code> and
+        <code class="filename made">dssslls.mjs</code>.</p>
+<p class="para">So four things are not changed without a word, and when
+        they must change, the commit and the README say it
+        (<a class="xref" href="dev-change.html#dev-change-readers">Section 21.3</a>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the names of those files, and that
+            <b class="command">web<span class="nb">/b</span>uild.sh</b> with a program and a
+            directory writes them there;</p>
+</li>
+<li class="listitem"><p class="para">what the modules of JavaScript export:
+            <code class="classname">Engine</code>,
+            <code class="classname">Session</code> and
+            <code class="function">shift_page</code> of
+            <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>;
+            <code class="classname">Server</code> and
+            <code class="function">framed</code> of
+            <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>; the five functions of
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>;</p>
+</li>
+<li class="listitem"><p class="para">the fields of what their methods answer
+            (<code class="property">status</code>, <code class="property">stdout</code>,
+            <code class="property">stderr</code> of a run, and those of a
+            session's answer, which
+            <a class="xref" href="dev-session.html">Chapter 15</a> lists);</p>
+</li>
+<li class="listitem"><p class="para">the routines the two libraries export, for a page that
+            keeps a library with a host of its own.</p>
+</li>
+</ul>
+</div>
+<p class="para">What is new lies beside what was: a new export, a new field
+        of an answer, a new file. A page written for an older engine
+        then still runs, and a page that wants the new thing asks
+        whether it is there. Nothing in the tests holds a name as
+        such; what holds them is that the suites import by these names,
+        and that <code class="filename">tools/<wbr>release-<wbr>web.sh</code> lists the
+        files it packs.</p>
+</section>
+<section id="dev-web-host-scalys" class="section">
+<h3 class="title"><span class="label">17.7.3. </span>The Host Is Scaly's, and the Build Copies It</h3>
+<p class="para"><span id="dev-web-host-scalys-indexterm-1" class="indexterm"></span><code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code> and
+        <code class="filename made">run.mjs</code> are not in this
+        repository. They belong to the standard library of Scaly, lie
+        in its installation, and are copied by
+        <code class="filename">web<span class="nb">/b</span>uild.sh</code> beside what it builds. The
+        runtime in a module and the host under it are two halves of one
+        thing, and they are taken from one installation so that they
+        fit.</p>
+<p class="para">What follows from it. A fault in the host, or a call of
+        WASI it does not answer, is mended in Scaly and comes here with
+        the next version of it. A directory built with one Scaly holds
+        that Scaly's host: files of two builds are not mixed. And a
+        release of the modules says in its
+        <code class="filename made">VERSION</code> which dazzle it is,
+        but the host in it is that of the Scaly the build machine
+        fetched (<a class="xref" href="dev-release.html#dev-release-web">Section 19.4</a>). The script fails
+        by name where the installation has no
+        <code class="filename made">library.mjs</code>, which is a Scaly
+        from before it built libraries.</p>
+</section>
+<section id="dev-web-no-wait" class="section">
+<h3 class="title"><span class="label">17.7.4. </span>A Module Never Waits</h3>
+<p class="para">Every call of WASI is answered at once: the host has no
+        way to let a module sleep on the main thread of a page, and a
+        module cannot be left in the middle of a call. Three things
+        follow.</p>
+<p class="para">A file the program opens is in the
+        <code class="classname">MemoryFiles</code> before the run, or one of
+        the fallbacks answers for it without waiting. A page that
+        fetches its files fetches them first.</p>
+<p class="para">A program that waits for its input cannot be a program in a
+        page. That is why the language server is built as a library
+        only: the program reads its standard input and waits there for
+        the next message, and the library is handed one message at a
+        time and returns (<a class="xref" href="dev-lsp.html#dev-lsp-page">Section 18.6</a>).</p>
+<p class="para">And nothing new in the packages may wait: a sleep, a read
+        from a pipe, a program started and waited for. Such a thing
+        works in every native test and stops the page. Held by the
+        suites run against the modules; a suite that exists only
+        natively does not hold it.</p>
+</section>
+<section id="dev-web-once" class="section">
+<h3 class="title"><span class="label">17.7.5. </span>The Environment and the Working Directory Are the Constructor's</h3>
+<p class="para"><span id="dev-web-once-indexterm-1" class="indexterm"></span>The C library in a module reads the environment and the
+        working directory once, when the instance is made. A library's
+        instance stays; so what a run of it sees of both is what the
+        first one saw. <code class="classname">Engine</code>,
+        <code class="classname">Session</code> and
+        <code class="classname">Server</code> therefore take
+        <code class="property">env</code> and <code class="property">cwd</code> in their
+        constructors and nowhere else, and a page that wants the fonts
+        of another directory or another encoding makes another
+        engine.</p>
+<p class="para">The trap is the method that seems to be missing. An option
+        of <code class="methodname">Engine.run</code> that took an
+        environment would look right and change nothing after the
+        first run. The suites that keep an engine show the pattern: the
+        documents of <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> are
+        set in groups, one instance for those that share their font
+        files, because the directory of the fonts is the
+        instance's.</p>
+</section>
+<section id="dev-web-ended" class="section">
+<h3 class="title"><span class="label">17.7.6. </span>An Instance That Ended Is Dropped</h3>
+<p class="para"><span id="dev-web-ended-indexterm-1" class="indexterm"></span>A call that ends the program, by an exit, a trap or a panic
+        of the runtime, leaves the instance where it stopped, its stack
+        not unwound and its memory in no state to go on from. The host
+        drops it; the next call gets a new one, whose globals are as
+        the source writes them. The caller is told by the status: the
+        exit code, or a text that begins <code class="literal">trap:</code>.
+        Whatever a module of this repository keeps beside the instance
+        must then be made again, and both do: a session sets the
+        document whole (<a class="xref" href="dev-session.html">Chapter 15</a>), and the server
+        of a page is told again what the instance before it was told
+        (<a class="xref" href="dev-lsp.html#dev-lsp-kept-messages">Section 18.8.14</a>).</p>
+<p class="para">A memory of WebAssembly grows and never shrinks. A page
+        that set one very large document keeps its memory for good
+        unless it says otherwise:
+        <code class="property">recycle_<wbr>above</code>, in bytes, drops an
+        instance after a run that left its memory larger than that.
+        It is off unless given, and it is for an engine that keeps
+        nothing between two runs.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: a
+        document that is none answers its status and its messages, the
+        run after it is the recorded one again without a message, and
+        after a drop a new instance sets the same pages.</p>
+</section>
+<section id="dev-web-memory" class="section">
+<h3 class="title"><span class="label">17.7.7. </span>A Run Gives Back What It Took</h3>
+<p class="para"><span id="dev-web-memory-indexterm-1" class="indexterm"></span><span id="dev-web-memory-indexterm-2" class="indexterm"></span>The reason to keep an instance is that it costs nothing to
+        keep: what a run allocated it has given back when the call
+        returns, so the memory a thousand runs take is the memory the
+        largest of them took. This is the language's doing, whose
+        regions end with the procedure that made them, and it holds
+        only while nothing in the engine keeps a thing in a global
+        from one run for the next without meaning to. A page that sets
+        at every key would find such a leak within the hour.</p>
+<p class="para">With one thing on top, which is the runtime's and bounded.
+        Of the blocks larger than a page that a run released, Scaly's
+        runtime keeps up to four, two megabytes together, for whoever
+        asks next, and which four depends on the order they were
+        released in. So the memory of an instance that is kept is the
+        memory of its largest run and at most those two megabytes
+        more, and it comes to rest late, in steps of some pages of the
+        module's memory, at a round that moves with everything allocated
+        before: the build, the length of a directory's name, the
+        environment the instance copies. Where the runtime is told to
+        keep nothing (<code class="envar">SCALY_<wbr>POISON</code> in the environment
+        of the instance, which is for tests and costs time), every
+        block is handed back at once and the memory is one
+        number.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>, which
+        sets fourteen documents of the PDF suite a hundred times each,
+        those that share their font files in one instance, each
+        after another in the same memory, and holds every page
+        description against its recorded one. (<code class="envar">ROUNDS</code>
+        sets another number.) It says two things of the memory, and
+        neither depends on the shell the test is started from.
+        <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> takes
+        <code class="envar">SCALY_<wbr>POISON</code> out of the environment it hands on
+        and gives it to the instances it measures itself: with nothing
+        kept, the memory after the last round is the memory after the
+        tenth, to the byte. And it sets one group, the three documents set with the
+        directory <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code>, once
+        more as a page has it, without the variable and with a long
+        variable more in the environment: there the memory after the
+        last round may be larger than after the tenth by the two
+        megabytes the runtime may keep, and no more, and the pages are
+        the same.</p>
+<p class="para">A failure of the first statement is therefore a leak: a
+        global of the engine that keeps something from one run for
+        the next. It grows with the rounds, and
+        <code class="envar">ROUNDS</code> set three times as high shows it three
+        times as large. The second statement alone would let a small
+        leak pass, and a measure that asked for no growth while the
+        runtime keeps would fail at one round or another by a step
+        that is no leak. So a new measure of memory is made one of
+        these two ways: where it is to say "no growth", the keeping is
+        switched off in the instance that is measured, by the test and
+        not by the shell; where it is to speak of an instance as a
+        page has it, it says a bound
+        (<a class="xref" href="dev-testing.html#dev-testing-environment">Section 3.11.7</a>).</p>
+</section>
+<section id="dev-web-entries" class="section">
+<h3 class="title"><span class="label">17.7.8. </span>An Entry of a Library Says Every Global It Writes</h3>
+<p class="para"><span id="dev-web-entries-indexterm-1" class="indexterm"></span>Scaly checks what a procedure writes. A global that is written
+        somewhere below a procedure is named in that procedure's
+        <code class="literal">mutable</code> clause, and in the clause of every
+        procedure above it, up to the top. For a program the top is
+        <code class="function">main</code>; for a library it is each exported
+        procedure. That is the long clause of
+        <code class="function">dazzle_run</code> above, repeated on every
+        export of <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> that reaches
+        the command line, and the
+        <code class="literal">mutable workspace, xt_extensions_on</code> of
+        <code class="function">dssslls_<wbr>message</code>.</p>
+<p class="para">So a new global of the engine that a run writes makes the
+        native program build and the build for a page fail, with a
+        message that names the entry and the global. The mend is one
+        word in each clause the compiler names, in
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> and, where the server
+        reaches it, in <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>. Nothing
+        but the build of the libraries finds it, which is one more
+        reason the suites for a page are in
+        <code class="filename">tests/<wbr>run.sh</code>.</p>
+<p class="para">A second thing of the same place: a routine of the C
+        library that such a file declares for itself is declared with C's
+        types, <code class="literal">c_size</code> for a size, as
+        <code class="function">malloc</code> is in
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>. The language's own type
+        for a size is not C's on this target, and a declaration with it
+        links and then traps.</p>
+</section>
+</section>
+<section id="dev-web-tests" class="section">
+<h2 class="title"><span class="label">17.8. </span>The Tests That Hold It</h2>
+<p class="para"><span id="dev-web-tests-indexterm-1" class="indexterm"></span><span id="dev-web-tests-indexterm-2" class="indexterm"></span><span id="dev-web-tests-indexterm-3" class="indexterm"></span>All of these are in <code class="filename">tests/<wbr>run.sh</code>, and each
+      is skipped by name where its tool is missing: a wasi-sdk, a node
+      that starts (<code class="filename">tests/<wbr>node.sh</code> asks by running
+      it), for the last two a Chrome. <a class="xref" href="dev-testing.html">Chapter 3</a>
+      has the suites themselves.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">the corpus of the parser against
+            <code class="filename made">onsgmls.wasm</code> under
+            <code class="filename made">run.mjs</code>: the same ESIS as
+            the native program writes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">thirteen of the engine's suites with
+            <code class="filename made">dazzle.wasm</code> as their
+            program, by a front end of one line that starts node with
+            <code class="filename made">run.mjs</code> and hands the
+            program's name on. The one suite left out is that of
+            <code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code>, which holds
+            the memory of a frame given back and the two switches for
+            it (<a class="xref" href="dev-testing.html#dev-testing-engine">Section 3.5</a>) and is run with
+            the native program alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></dt>
+<dd class="listitem"><p class="para">the library kept: <code class="classname">Engine</code> over
+            <code class="filename made">engine.wasm</code>, as said
+            above.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></dt>
+<dd class="listitem"><p class="para">the session (<a class="xref" href="dev-session.html">Chapter 15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">the language server as a library
+            (<a class="xref" href="dev-lsp.html#dev-lsp-tests">Section 18.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>page.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">the two pages themselves in a Chrome without a window.
+            Each builds its page into a scratch directory, serves it on
+            a free port of the machine alone, and loads a page of the
+            tests (<code class="filename">tests/<wbr>sgml/<wbr>page/<wbr>check.html</code>,
+            <code class="filename">tests/<wbr>dazzle/<wbr>page/<wbr>check.html</code>) that
+            drives the real one in a frame as a reader would and writes
+            a line for each check; <code class="filename">tests/<wbr>dump-<wbr>dom.sh</code>
+            reads them from the document Chrome ends with, and ends a
+            Chrome that does not end by itself.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">And <code class="filename">tools/<wbr>release-<wbr>web.sh</code> checks what it
+      packs before it packs it: the engine's module sets the first
+      document of the user's book to the flow object tree the book
+      shows, says the version it was stamped with, and the language
+      server's module answers <code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code>
+      (<a class="xref" href="dev-release.html#dev-release-web">Section 19.4</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-around.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part V. Around the Engine</span></a><a rel="next" class="next" href="dev-lsp.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 18. The Language Server</span></a></nav>
+</footer>
+</body>
+</html>

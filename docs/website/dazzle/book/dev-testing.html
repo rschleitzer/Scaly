@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Tests – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-building.html" title="Chapter 2. Building dazzle">
+<link rel="next" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Building dazzle"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Tests</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-run"><span class="label">3.1. </span>One Command</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-reference"><span class="label">3.2. </span>The Measure: What the Original Wrote</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-corpus"><span class="label">3.3. </span>The Parser's Suites</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unit"><span class="label">3.4. </span>The Tests the Modules Carry</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-engine"><span class="label">3.5. </span>The Engine against the Original</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own"><span class="label">3.6. </span>What Has No Original</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-others"><span class="label">3.7. </span>The Language Server, a Release, the Books</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-oracle"><span class="label">3.8. </span>A Second Measure for PDF</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skipped"><span class="label">3.9. </span>What Is Skipped, and What Is Not Run</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-browser"><span class="label">3.10. </span>Node and a Browser</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-recorded"><span class="label">3.11.1. </span>An expected result is written by the original, never by the port</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-deviations"><span class="label">3.11.2. </span>A difference from the original that is meant has a test that fails when it disappears</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-poison"><span class="label">3.11.3. </span>The suites run with released memory overwritten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-one-program"><span class="label">3.11.4. </span>Every suite tests the one program that was built, on every system</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip-read"><span class="label">3.11.5. </span>A skip is read, not counted as a pass</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-scratch"><span class="label">3.11.6. </span>A suite writes into a scratch directory</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>A measure of memory says what the runtime may keep, or switches it off</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-documents"><span class="label">3.11.8. </span>Only documents made for the purpose are in the tree</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-change"><span class="label">3.12. </span>Which Suites a Change Owes</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>dazzle is held by thirty-three suites behind one command. Most
+    of them do the same thing: they run a program on a document and
+    compare, byte for byte, what it wrote, what it said and the
+    status it ended with against what the C++ original wrote for the
+    same document. That is what makes a port a port
+    (<a class="xref" href="dev-port.html#dev-port-reference">Section 4.7.1</a>), and it is why there are
+    few tests here that state in words what should come out. This
+    chapter says how the suites are run, where the expected results
+    come from, what each suite holds, what is skipped where a
+    machine lacks something, and what must hold when a test is
+    added or a result recorded anew.</p>
+<section id="dev-testing-run" class="section">
+<h2 class="title"><span class="label">3.1. </span>One Command</h2>
+<p class="para"><span id="dev-testing-run-indexterm-1" class="indexterm"></span>From the root of the checkout, with Scaly installed
+      (<a class="xref" href="dev-building.html#dev-building-need">Section 2.1</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh</code></pre>
+<p class="para">It builds the engine once, runs the fourteen suites of
+      the engine side by side with that program, then one after the
+      other the suites that build for themselves or build nothing,
+      then builds <b class="command">onsgmls</b> and runs the parser's.
+      Each of the thirty-five steps -- the two builds and the
+      thirty-three suites -- prints one line, its name and the last
+      line the suite wrote, cut at a hundred characters. These are
+      some of them, and the line the run ends with, from a run on a laptop with ten cores
+      (an Apple M1 Pro), with a wasi-sdk, node and Chrome on it
+      and nothing compiled before:</p>
+<pre class="screen">
+dazzle-cli: dazzle-cli: PASS
+dazzle-coding: dazzle-coding: PASS (192 cells)
+dazzle-fot: dazzle-fot: PASS
+dazzle-grove: dazzle-grove: PASS
+dazzle-pdf: dazzle-pdf: PASS
+dazzle-unit: dazzle: PASS
+dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
+generated: generated: PASS (19 tables are what their scripts write)
+release-layout: release-layout: PASS (88 checks)
+release-versions: release-versions: PASS (26 checks)
+dazzle-page: page: all 19 checks PASS
+sgml: 386 of 386 models ESIS-identical
+opensp: opensp: PASS (42 passed)
+sgml-wasm: 386 of 386 models ESIS-identical
+page: page: all 11 checks PASS
+tests: all suites PASS</pre>
+<p class="para">That run took four minutes and six seconds. Most of it is
+      compiling: the engine is built once for the machine, once by
+      the tool's test runner, and for WebAssembly by each of the
+      suites that run it there; with those builds in the cache, the
+      suites themselves are a matter of seconds each, as the
+      sections below say.</p>
+<p class="para">The status is 0 when every suite passed. A suite that
+      failed has the word FAIL in its line and the path of its log;
+      the logs lie in a scratch directory that is removed when all
+      passed and named in the last line when not.</p>
+<p class="para">A single suite is run the same way, by its script. Those
+      of the engine build the program themselves unless they are
+      handed one, by its full path, and the parser's take the
+      program as their argument:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=<span class="e">$PWD</span>/dazzle tests/dazzle/fot/run.sh
+tests/sgml/run.sh <span class="e">$PWD</span>/onsgmls</code></pre>
+<p class="para"><span id="dev-testing-run-indexterm-2" class="indexterm"></span>The argument of the corpus is not to be left out. Without
+      one <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code> runs whatever
+      <b class="command">onsgmls</b> the <code class="envar">PATH</code> has: the
+      original where that is installed, the port of a release where
+      that is, and never the port that was just built. Against the
+      original such a run holds the corpus -- it
+      ends with <code class="literal">382 of 382 models ESIS<span class="nb">-i</span>dentical</code>
+      and names the four entries it did not compare
+      (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>) -- and says nothing of
+      the port.</p>
+<p class="para">Every script takes the compiler as its last argument where
+      another than the installed one is to be tried
+      (<code class="filename">tests/<wbr>toolchain.sh</code>).</p>
+</section>
+<section id="dev-testing-reference" class="section">
+<h2 class="title"><span class="label">3.2. </span>The Measure: What the Original Wrote</h2>
+<p class="para"><span id="dev-testing-reference-indexterm-1" class="indexterm"></span><span id="dev-testing-reference-indexterm-2" class="indexterm"></span>A test of this kind is three things in a directory: a
+      document, often a stylesheet, and the expected result. The
+      result was not written by hand and not by the port. It is
+      what the original's program printed when it was run on the
+      same files: the C++ under <code class="filename">upstream/</code>,
+      built and installed
+      (<a class="xref" href="dev-building.html#dev-building-original">Section 2.6</a>). It is in the tree
+      beside its test, so a run of the suites needs no C++ compiler
+      and no second program; the original is needed by whoever
+      records a result, and only then.</p>
+<p class="para">The files have a few names, by suite:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it records</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">expected.esis</code>, <code class="filename made">expected.err</code>, <code class="filename made">expected.exit</code></td>
+<td class="entry">in an entry of the parser's corpus: the output, the messages and the status of <b class="command">onsgmls</b></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">name</var>.expected</code></td>
+<td class="entry">in a suite of the engine: what the backend wrote for the stylesheet of that name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">name</var>.expected.err</code>, <code class="filename made"><var class="replaceable">name</var>.experr</code></td>
+<td class="entry">the messages of that run, with the name of the program taken out of each line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>coding/<wbr>expected.txt</code>, <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>expected.txt</code></td>
+<td class="entry">a whole matrix in one file: every encoding against every document or backend</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">name</var>.expected.pdf</code>, <code class="filename made"><var class="replaceable">name</var>.expected.json</code></td>
+<td class="entry">in <code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code>: a PDF and a page description -- dazzle's own, the one exception (<a class="xref" href="dev-testing.html#dev-testing-own">Section 3.6</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">What the status of a run should be is not recorded for
+      the engine's suites. It follows from the messages:
+      <code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code> gives each suite a
+      function that reads the expected messages and answers 1 where
+      one of them is an error, 0 else. The original ends with 0
+      after an error of a stylesheet; dazzle does not, on purpose
+      (<a class="xref" href="dev-cli.html">Chapter 16</a>), and this is how the suites can
+      hold every byte of the original's output and its messages and
+      still ask for dazzle's status.</p>
+<p class="para">A result is recorded anew only when a test is added or
+      when what the original does was misread. The suites with a
+      matrix do it themselves when asked, from the original's
+      program on the <code class="envar">PATH</code> or in
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/sgml/run.sh --bless --filter <span class="s">'synth-catalog*'</span> /usr/<span class="k">local</span>/bin/onsgmls
+tests/dazzle/coding/run.sh --bless</code></pre>
+<p class="para">For the others the original is run by hand on the files
+      of the test and its output laid beside them. Either way the
+      program that writes the file is the original, and the scripts
+      that record refuse the port's
+      (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>).</p>
+</section>
+<section id="dev-testing-corpus" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Parser's Suites</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>: the corpus</dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-corpus-indexterm-1" class="indexterm"></span>386 documents, each a directory under
+            <code class="filename">tests/<wbr>sgml/<wbr>corpus/</code> with its
+            document type, its catalogs and whatever else it
+            reads. Five are real: the grammar of the Scaly
+            language and four test suites of its compiler, all
+            written in SGML. The others are small and made for one thing each
+            -- their names begin with <code class="literal">synth-</code> and
+            say which: a catalog in every position, short
+            references, a link type, marked sections, an ambiguous
+            content model, names in Greek, Cyrillic and Han, every
+            message that could be provoked. A
+            file <code class="filename made">manifest</code> in the
+            entry says how it is run: the document, the directory
+            to run in, options
+            (<code class="literal">EXTRA_<wbr>ARGS="<span class="nb">-c</span> base.cat"</code>),
+            variables of the environment,
+            <code class="literal">RAST=1</code> where the other output format
+            is compared, and <code class="literal">OWN=1</code> in the four
+            entries whose result is the port's on purpose
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>). <code class="filename">tests/<wbr>sgml/<wbr>run.py</code> is
+            the driver; it runs the entries side by side and takes
+            a second. The program it runs is its argument, and
+            without one the <b class="command">onsgmls</b> of the
+            <code class="envar">PATH</code> (<a class="xref" href="dev-testing.html#dev-testing-run">Section 3.1</a>).</p>
+<p class="para"><span id="dev-testing-corpus-indexterm-2" class="indexterm"></span>The file <code class="filename">tests/<wbr>sgml/<wbr>expected-<wbr>models</code>
+            holds the number 386, and the run fails where it finds
+            fewer entries or more: a directory that was not checked
+            in, or one lost in a merge, does not pass for a smaller
+            corpus. An entry added raises the number in the same
+            commit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>: the modules' own tests</dt>
+<dd class="listitem"><p class="para">See <a class="xref" href="dev-testing.html#dev-testing-unit">Section 3.4</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>cmscratch/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The memory of a content model's analysis
+            (<a class="xref" href="dev-parser.html#dev-parser-dtd">Section 5.7</a>): ten documents with
+            large document types parsed with the scratch page and
+            without, the same output both ways, and the peak of
+            memory lower with it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>quiet/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para"><b class="command">onsgml<span class="nb">s -s</span></b>: nothing on the
+            standard output, and the messages and the status as
+            without the option.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The scripts that record an expected result refuse
+            the port's own program, and the entries that are the
+            port's own are recorded by it alone
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">The corpus once more, against the parser built for
+            WebAssembly and run under node as a page runs it; and
+            the parser's sample page in a browser
+            (<a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>run.sh</code>: not in the run</dt>
+<dd class="listitem"><p class="para">Every decoder and encoder the environment can choose,
+            against eleven small documents the script writes byte
+            by byte: 231 cells in one file.
+            It is not among the suites of
+            <code class="filename">tests/<wbr>run.sh</code>, and takes twelve
+            seconds by itself:</p>
+<pre class="screen">
+<kbd class="userinput">tests/sgml/coding/run.sh $PWD/onsgmls</kbd>
+coding: PASS (231 cells)</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-unit" class="section">
+<h2 class="title"><span class="label">3.4. </span>The Tests the Modules Carry</h2>
+<p class="para"><span id="dev-testing-unit-indexterm-1" class="indexterm"></span>Most modules end with a routine named
+      <code class="function">test</code> that tries the module by itself --
+      a trie built and searched, an automaton compiled and walked,
+      a catalog read from a string -- and answers 0, or a number
+      that says which of its checks failed. The root of a package
+      calls them one after the other
+      (<code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp<wbr>.scaly</code>), and
+      <b class="command">scal<span class="nb">y t</span>est</b> compiles the package and runs
+      that chain in its own process, without a program being
+      linked:</p>
+<pre class="screen">
+<kbd class="userinput">tests/opensp/run.sh</kbd>
+opensp: PASS (42 passed)</pre>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code> is the same for
+      the engine. These are the only tests that say in code what
+      should come out, and the place for a check of something the
+      original has no way to show: the inside of a table, a page of
+      memory given back. They take two and five seconds when the
+      packages are compiled.</p>
+</section>
+<section id="dev-testing-engine" class="section">
+<h2 class="title"><span class="label">3.5. </span>The Engine against the Original</h2>
+<p class="para"><span id="dev-testing-engine-indexterm-1" class="indexterm"></span>Fourteen directories under
+      <code class="filename">tests/<wbr>dazzle/</code>, each with a script
+      <code class="filename made">run.sh</code> whose head says in
+      detail what its fixtures are for. Side by side, with the engine built, the fourteen
+      take nine seconds here.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 74%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/c</span>li/</code></td>
+<td class="entry">the command line from end to end: the options, the variables of <code class="option"><span class="nb">-V</span></code>, several documents, output to a file, the data the program carries; and, with the environment saying so, the file names and line ends of Windows</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>coding/</code></td>
+<td class="entry">192 cells: what every backend writes under every encoding the environment and <code class="option"><span class="nb">-b</span></code> can choose</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>engine/</code></td>
+<td class="entry">how a specification is read: every form of declaration and definition, the keywords, the parts of a specification and their use of each other, the qualifiers of a pattern, the query rules -- each with the messages the original gives for a wrong one</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>prims/</code></td>
+<td class="entry">the procedures of the language: numbers and quantities, strings and characters, lists, the node lists, the procedures of numbering, the languages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/</code></td>
+<td class="entry">the grove: classes, properties, axes, declarations, second documents (<a class="xref" href="dev-grove.html#dev-grove-tests">Section 6.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code></td>
+<td class="entry">every flow object class under every backend that knows it, with the characteristics each takes and the messages for those it does not</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code></td>
+<td class="entry">the flow object tree written out (<code class="option"><span class="nb">-t f</span>ot</code>): the most direct view of what the processing made, and the suite most changes to the interpreter are seen in first</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/h</span>tml/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/r</span>tf/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/t</span>ex/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/m</span>if/</code></td>
+<td class="entry">the four backends of the original for a format: the files each writes for a set of stylesheets, HTML with its stylesheet of CSS</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/</code></td>
+<td class="entry">the memory of a specification's parse given back (<a class="xref" href="dev-port.html#dev-port-memory">Section 4.5</a>): five stylesheets, the same output with it and without</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code></td>
+<td class="entry">the memory of a frame given back: a code generator of some size run with it, against the output and the checksum of the original; that it is on by default, and that both switches turn it off; a vector that procedures store into from their own frames (<code class="option"><span class="nb">-2</span></code>), the same flow object tree with the mark on, with released memory overwritten, and off</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code></td>
+<td class="entry">the backend for pages: see below</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-testing-own" class="section">
+<h2 class="title"><span class="label">3.6. </span>What Has No Original</h2>
+<p class="para"><span id="dev-testing-own-indexterm-1" class="indexterm"></span>The original sets no pages. For the backend that does,
+      and for the engine as a page keeps it, the expected results
+      are dazzle's own, or there are none and the test compares two
+      ways of getting the same thing.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Twenty-two documents, each set to a PDF and to a
+            page description, both compared byte for byte with
+            files that were looked at page by page when they were
+            recorded: a small book, fonts found and embedded,
+            kerning, formulas, links, bookmarks, pictures in SVG
+            and PNG, footnotes, keeps, boxes, tables, columns. The
+            suite proves that nothing changes unnoticed, not that
+            the pages are right; a change that is meant shows as a
+            difference, is looked at, and is then recorded with
+            <code class="envar">BLESS</code><code class="literal">=1</code>. It sets with
+            no font files of the machine: two small fonts of its
+            own under <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code>,
+            whose glyphs are rectangles, and the standard fonts by
+            their built-in widths. A PDF made here has no date and
+            no identifier in it, so the same input gives the same
+            bytes on every machine.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code></dt>
+<dd class="listitem"><p class="para">Where the text of a page is from
+            (<a class="xref" href="dev-grove.html#dev-grove-origins">Section 6.6</a>): for eighteen
+            documents every run of every line is held against the
+            characters of its element, which the engine is asked
+            for a second way, through a stylesheet that prints
+            them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">Thirteen of the fourteen suites above once more
+            (all but the frame mark's),
+            with the engine built for WebAssembly as their program,
+            run under node by the same module that runs it in a
+            page: the same fixtures, the same expected files. A PDF
+            made in a page is the PDF of the command line, to the
+            byte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></dt>
+<dd class="listitem"><p class="para">The engine as a library, one instance called again
+            and again: fourteen documents of the PDF suite a hundred
+            times each, every page description the recorded one,
+            and the memory of the instance after the last round
+            what it was after the tenth, to the byte
+            (<a class="xref" href="dev-testing.html#dev-testing-environment">Section 3.11.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></dt>
+<dd class="listitem"><p class="para">The engine that keeps
+            (<a class="xref" href="dev-session.html">Chapter 15</a>): documents changed by
+            keys and commands drawn by chance, each setting from
+            what was kept held against a setting of the whole
+            document; and a book of 125 pages set with the
+            stylesheets these books are set with, where a key must
+            lay out its chapter and not the book, and three hundred
+            changes must leave the memory where it was.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">The engine's sample page in a browser: a document
+            set and drawn, a stylesheet with an error, the scale
+            changed (<a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-others" class="section">
+<h2 class="title"><span class="label">3.7. </span>The Language Server, a Release, the Books</h2>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> builds
+      <b class="command">dssslls</b>, starts it and speaks to it as an
+      editor does, over its standard input and output: what it
+      knows of the language against the engine that is linked into
+      it, every feature on a small specification of three files,
+      file names of Windows, and the 373 stylesheets of the books'
+      examples, for which it must find no error the engine does not
+      have. <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code> asks the same of
+      the server built as a library for a page, and types into a
+      stylesheet at places drawn by chance.
+      <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code>, which starts a real
+      editor with the extension, is not among the suites: an editor
+      to start is nobody's to assume
+      (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
+<p class="para"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code> holds the
+      scripts that plan a release and lay it out, against a
+      stand-in for the hub that keeps a release as a directory: 88
+      checks of what is built, what goes out, and what happens
+      where one system failed. It builds nothing.
+      <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> tries
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> on a copy of the
+      packages in a repository of its own: the directory, every
+      declaration, and the number a program says for itself
+      (<a class="xref" href="dev-release.html#dev-release-versions">Section 19.7</a>). And
+      <code class="filename">tests/<wbr>generated.sh</code> makes every table a
+      script wrote again and compares it with what is checked in
+      (<a class="xref" href="dev-port.html#dev-port-generated">Section 4.4</a>).
+      <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> is another kind
+      of test: it installs an archive of a release on a machine as
+      a user would and does what the first chapter of the
+      <cite class="citetitle">User's Guide</cite> does; the workflow runs
+      it on each of the six systems before anything is laid out
+      (<a class="xref" href="dev-release.html">Chapter 19</a>).</p>
+<p class="para">And every command these books show is run again when the
+      books are built, its output held against what is printed:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
+      (<a class="xref" href="dev-books.html">Chapter 20</a>). It is the widest test of the
+      engine there is, and the one a change to a message or to a
+      default meets first.</p>
+</section>
+<section id="dev-testing-oracle" class="section">
+<h2 class="title"><span class="label">3.8. </span>A Second Measure for PDF</h2>
+<p class="para"><span id="dev-testing-oracle-indexterm-1" class="indexterm"></span>There is one more program a PDF of dazzle can be held
+      against: a backend for PDF written in C#, from which parts of
+      this layout were carried over, and which is published as a
+      package. <code class="filename">tools/<wbr>oracle/</code> is a small
+      program of .NET around that package and a script,
+      <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code>, that sets one
+      document with both and compares what can be compared between
+      two programs that do not write the same bytes: the words with
+      the boxes they stand in, the lines and rectangles drawn, the
+      links. It was the measure while those parts were carried over:
+      the documents under
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> are one for
+      each of them, and the PDF suite holds their page descriptions
+      as it holds its others. It is not part of the port, no suite builds it, and it needs a .NET and two tools
+      for PDF that the rest does not.</p>
+</section>
+<section id="dev-testing-skipped" class="section">
+<h2 class="title"><span class="label">3.9. </span>What Is Skipped, and What Is Not Run</h2>
+<p class="para"><span id="dev-testing-skipped-indexterm-1" class="indexterm"></span>A suite that needs something the machine does not have
+      does not fail. It prints one line with the word SKIP and the
+      thing that is missing, and ends with the status 0:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Without</th>
+<th class="entry" scope="col">Skipped</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a wasi-sdk</td>
+<td class="entry">everything that builds for WebAssembly: <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>, <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>, and the two pages</td>
+</tr>
+<tr class="row"><td class="entry">a node that starts</td>
+<td class="entry">those of them that run under node (all but the two pages), and <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> and <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, whose checks are written in JavaScript</td>
+</tr>
+<tr class="row"><td class="entry">Chrome or Chromium, or python</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>page.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">python</td>
+<td class="entry"><code class="filename">tests/<wbr>generated.sh</code>, which runs the scripts that write the tables</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">git</b></td>
+<td class="entry"><code class="filename">tests/<wbr>release/<wbr>versions.sh</code>, which makes a repository of its own</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So on a machine with Scaly, <b class="command">git</b> and
+      python and nothing else the run ends with "all suites PASS" and
+      has tested the two programs as they run on a desk, and nothing
+      of a page (<a class="xref" href="dev-testing.html#dev-testing-skip-read">Section 3.11.5</a>). Python is what the run does not skip for: the driver of the
+      parser's corpus is written in python, and without one
+      <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code> ends with the status 2;
+      <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> and
+      <code class="filename">tests/<wbr>dazzle/<wbr>coding/<wbr>run.sh</code> run a driver in
+      python and <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> asks
+      <code class="filename">tools/<wbr>dssslgen.py</code>, and each of them fails
+      without one -- four steps, and the corpus under WebAssembly
+      where that is run.</p>
+<p class="para">Some scripts under <code class="filename">tests/</code> are not
+      suites and are not run by the command:
+      <code class="filename">tests/<wbr>dazzle/<wbr>perf-<wbr>survey.sh</code>,
+      <code class="filename">tests/<wbr>dazzle/<wbr>memhw.sh</code> and
+      <code class="filename">tests/<wbr>dazzle/<wbr>nsweep/</code> measure time and
+      memory against the original and take minutes -- from outside,
+      by the clock and by the peak of memory the system reports for
+      a run of the program as it is built: nothing in the sources of
+      the two programs times a run or measures its memory, and the two options that
+      print a count (<code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code>,
+      <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code>) are the proof two suites
+      ask for that a page was given back, not a measure;
+      <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>run.sh</code> was named
+      above; and <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>deviation.sh</code>
+      needs the original's program to say all it has to say
+      (<a class="xref" href="dev-testing.html#dev-testing-deviations">Section 3.11.2</a>).</p>
+</section>
+<section id="dev-testing-browser" class="section">
+<h2 class="title"><span class="label">3.10. </span>Node and a Browser</h2>
+<p class="para"><span id="dev-testing-browser-indexterm-1" class="indexterm"></span>Whatever is built for WebAssembly is run under node, by
+      the modules a page uses: the file system of the program is
+      the memory of the page's host, filled from the disk as the
+      program names a file. A script does not ask whether there is
+      a node; it asks <code class="filename">tests/<wbr>node.sh</code> for one
+      that starts -- <code class="envar">NODE</code>, the one on the
+      <code class="envar">PATH</code>, then others where they are usually
+      installed, each tried by running it. A node that is found
+      and ends in its loader, taken for a node, fails every entry of
+      the corpus under WebAssembly where one line that says SKIP is
+      the truth.</p>
+<p class="para">The two suites of a page need a browser, because what
+      they hold is the page: that it loads its modules, draws, and
+      answers a hand. Each builds its page into a scratch
+      directory, serves it on a port the system chooses, and loads
+      a second page (<code class="filename">tests/<wbr>dazzle/<wbr>page/<wbr>check.html</code>)
+      that holds the first in a frame and drives it as a reader
+      would. <code class="filename">tests/<wbr>dump-<wbr>dom.sh</code> starts Chrome
+      for that without a window, with a profile of its own in the
+      scratch directory, and ends it when the page has written its
+      verdict into the document, one line for each check. The
+      browser is the one named by <code class="envar">CHROME</code>, else
+      Google Chrome or Chromium where they are usually installed;
+      nobody's own browser and profile are touched.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.11. </span>What Must Hold</h2>
+<section id="dev-testing-recorded" class="section">
+<h3 class="title"><span class="label">3.11.1. </span>An expected result is written by the original, never by the port</h3>
+<p class="para"><span id="dev-testing-recorded-indexterm-1" class="indexterm"></span>When a suite fails after a change, the tempting way out
+        is one command away: record what the port writes now. For
+        every suite that compares with the original that is
+        forbidden, and the scripts that record hold it: the corpus
+        driver (<code class="filename">tests/<wbr>sgml/<wbr>run.py</code>) and the two
+        suites with a matrix end with the status 2 and write nothing
+        when their <code class="option"><span class="nb">--b</span>less</code> is handed the port's own
+        program. They cannot ask the program -- both say
+        <code class="literal">"OpenSP" version "1.5.2"</code> -- so they look at
+        what it is made of: a program built with Scaly carries the
+        name of a variable its runtime reads
+        (<code class="filename">tests/<wbr>original.sh</code>, and
+        <code class="function">is_port</code> of the driver). A result that
+        the port wrote holds nothing; it says that the port does
+        what the port does. If the original's own result is in
+        doubt, it is run again by hand on the files of the test and
+        looked at.</p>
+<p class="para">Four entries of the corpus are the other way round: what
+        <b class="command">onsgmls</b> does where a command is wrong is
+        the port's own, on purpose (<a class="xref" href="dev-testing.html#dev-testing-deviations">Section 3.11.2</a>).
+        Their manifests say <code class="literal">OWN=1</code> with the reason
+        above it. <code class="option"><span class="nb">--b</span>less</code> leaves such an entry as it
+        is, <code class="option"><span class="nb">--b</span>less<span class="nb">-o</span>wn</code> records it and no other and
+        takes the port's program alone, and a run of the corpus
+        against the original names the four and does not count them.
+        <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> holds all of
+        it.</p>
+<p class="para">The results that are dazzle's own -- the PDF suite, the
+        golden file of origins, the pinned differences -- are
+        recorded from the port, since there is nothing else, and
+        for them the rule is another: a difference is looked at
+        before it is recorded, page by page where it is pages, and
+        the commit says what changed and why it should.</p>
+</section>
+<section id="dev-testing-deviations" class="section">
+<h3 class="title"><span class="label">3.11.2. </span>A difference from the original that is meant has a test that fails when it disappears</h3>
+<p class="para"><span id="dev-testing-deviations-indexterm-1" class="indexterm"></span>There are places where dazzle does not do what the
+        original does, on purpose. Each is pinned, so that it can
+        neither spread nor vanish unseen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>deviation.sh</code>:
+            with a fixed character set and
+            <code class="envar">SP_ENCODING</code> naming UTF-16, the original
+            runs its own messages and its command line through that
+            coding system and garbles both. The port decodes and
+            encodes the documents as the original does and leaves
+            its messages readable. Eight cells record what the port
+            does.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code>:
+            where a long run of character data is cut into pieces
+            in <code class="option"><span class="nb">-t f</span>ot</code>
+            (<a class="xref" href="dev-grove.html#dev-grove-chunks">Section 6.8.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code>: the
+            status after an error of the stylesheet, as said
+            above.</p>
+</li>
+<li class="listitem"><p class="para">four entries of the parser's corpus
+            (<code class="literal">synth-<wbr>bctf-<wbr>unknown</code>,
+            <code class="literal">synth-<wbr>cli-<wbr>error-<wbr>limit<span class="nb">-b</span>ad</code>,
+            <code class="literal">synth-<wbr>encoding-<wbr>unknown</code>,
+            <code class="literal">synth-<wbr>warn-<wbr>unknown</code>): an option of
+            <b class="command">onsgmls</b> whose argument is not
+            understood ends the run with the status 1 and no
+            output, where the original goes on. Their manifests
+            say <code class="literal">OWN=1</code>
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">The first two do more than compare with a file. Where
+        the original's program is on the machine, they run it too
+        and fail if its output has become the same as the port's:
+        then the difference is gone, by a change on either side,
+        and the test with its file is to be taken out, not kept.
+        A new difference that is meant gets such a test, a
+        paragraph in the file <code class="filename">README.md</code>, and
+        nothing less; a difference without them is a defect
+        (<a class="xref" href="dev-port.html#dev-port-reference">Section 4.7.1</a>).</p>
+<pre class="screen">
+<kbd class="userinput">tests/sgml/coding/deviation.sh $PWD/onsgmls</kbd>
+deviation: PASS (8 cells pin OUR behaviour)
+deviation: confirmed — the reference still differs (100 golden lines)</pre>
+</section>
+<section id="dev-testing-poison" class="section">
+<h3 class="title"><span class="label">3.11.3. </span>The suites run with released memory overwritten</h3>
+<p class="para"><span id="dev-testing-poison-indexterm-1" class="indexterm"></span>The programs give pages of memory back while they run
+        (<a class="xref" href="dev-port.html#dev-port-regions">Section 4.7.7</a>), and a read of a page
+        that was given back usually finds what was there. With
+        <code class="envar">SCALY_<wbr>POISON</code><code class="literal">=1</code> in the
+        environment both programs have every such page overwritten
+        first, and the read fails at once.
+        <code class="filename">tests/<wbr>run.sh</code> sets it for the suites
+        of the engine, for the corpus and for the same under
+        WebAssembly. A suite started by hand does not have it
+        unless the hand sets it -- and a change that gives memory
+        back earlier is tried with it, by hand, before the whole
+        run:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_POISON=<span class="n">1</span> DAZZLE_PREBUILT=<span class="e">$PWD</span>/dazzle tests/dazzle/fot/run.sh</code></pre>
+</section>
+<section id="dev-testing-one-program" class="section">
+<h3 class="title"><span class="label">3.11.4. </span>Every suite tests the one program that was built, on every system</h3>
+<p class="para">The engine is built in one place,
+        <code class="filename">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code>, and every
+        suite gets that program, on a desk or under node
+        (<code class="envar">DAZZLE_<wbr>PREBUILT</code>). The same scripts, the
+        same fixtures and the same expected files serve Linux,
+        macOS, Windows and WebAssembly: where a system needs
+        something done otherwise -- a line end taken out of what a
+        program printed, a name with <code class="literal">.exe</code> -- it
+        is done in <code class="filename">tests/<wbr>platform.sh</code> or in
+        the wrapper under <code class="filename">tests/<wbr>win32/</code>, and
+        the suite reads the same. A suite written again for one
+        system, or an expected file for one, would be a second
+        measure, and two measures can each be satisfied
+        alone.</p>
+</section>
+<section id="dev-testing-skip-read" class="section">
+<h3 class="title"><span class="label">3.11.5. </span>A skip is read, not counted as a pass</h3>
+<p class="para">A skipped suite ends with the status 0 so that a
+        machine without a browser can still run the rest; the
+        price is that "all suites PASS" may stand under eight lines
+        that say SKIP, and under ten on a machine without a node that
+        starts. Whoever changes something a page uses --
+        the engine's library, anything about memory, a routine of C
+        (<a class="xref" href="dev-building.html#dev-building-both">Section 2.7.4</a>) -- reads the lines,
+        and runs the change where they do not say SKIP. And a suite
+        skips only for what the machine lacks, said by name: a
+        check inside a suite that cannot be made is a failure, or a
+        line of its own, never a quiet omission. The workflow of a
+        release runs on machines that have everything, so nothing
+        is released that was skipped everywhere.</p>
+</section>
+<section id="dev-testing-scratch" class="section">
+<h3 class="title"><span class="label">3.11.6. </span>A suite writes into a scratch directory</h3>
+<p class="para">Every script makes a directory of its own with
+        <b class="command">mktemp</b>, copies its fixtures there, runs
+        the program there and removes it at its end. Nothing is
+        written beside a fixture: a file left in the tree would be
+        read as a fixture by the next run, checked in by accident,
+        or -- a file named <code class="filename made">catalog</code>
+        -- change what every later parse in that directory finds
+        (<a class="xref" href="dev-parser.html#dev-parser-catalog-beside">Section 5.13.1</a>). The suites
+        of the engine run side by side, so two of them writing into
+        one directory would also fail one another now and
+        then.</p>
+</section>
+<section id="dev-testing-environment" class="section">
+<h3 class="title"><span class="label">3.11.7. </span>A measure of memory says what the runtime may keep, or switches it off</h3>
+<p class="para"><span id="dev-testing-environment-indexterm-1" class="indexterm"></span><span id="dev-testing-environment-indexterm-2" class="indexterm"></span>A run gives back every page it took, and the memory of
+        an instance in a page is then still not one number. Scaly's
+        runtime keeps up to four of the blocks larger than a page
+        that were released last, two megabytes together, for
+        whoever asks next. Which four it has depends on the order
+        they were released in, so the memory comes to rest late and
+        in steps, some pages of the module's memory at a time, at a round that moves with
+        everything allocated before: the build, the length of the
+        directory's name, the copy of the environment. With
+        <code class="envar">SCALY_<wbr>POISON</code> in the environment the runtime
+        keeps nothing and hands each block back at once.</p>
+<p class="para">A test that asks of an instance with the environment of
+        the shell that its memory be no more after the last round than
+        after the tenth therefore has a verdict that depends on the
+        shell: it passes where the variable is set, as under
+        <code class="filename">tests/<wbr>run.sh</code>, and started by hand it may
+        fail by one such step, which is no leak.
+        <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code> says two things
+        instead, and neither depends on the shell. The instances it
+        measures are given the variable by the test itself
+        (<code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>), whatever the
+        shell has: with nothing kept, the memory after the last round
+        is the memory after the tenth to the byte, and a difference is
+        something that was not given back. And one group of documents
+        with font files is set once more as a page has them, without
+        the variable and with a long variable more: there the memory
+        may be larger at the end by the two megabytes the runtime may
+        keep, and no more. A failure of the first is read with more
+        rounds (<code class="envar">ROUNDS</code>) before anything else: what is
+        not given back grows with them.</p>
+<p class="para">A new measure of memory is made the same way. Where it
+        is to say "no growth", what the runtime keeps is switched
+        off in the process that is measured; where it is to speak
+        of a program as it runs, it says a bound. And a comparison
+        of memory between two states of the engine is made in one
+        shell, with one environment, the engine of before
+        first.</p>
+</section>
+<section id="dev-testing-own-documents" class="section">
+<h3 class="title"><span class="label">3.11.8. </span>Only documents made for the purpose are in the tree</h3>
+<p class="para">A parser is tested best with documents nobody wrote for
+        a test, and those belong to somebody. The corpus has none
+        but the five of the Scaly project; everything else was made
+        for it. Whoever has documents of their own to hold the
+        programs against lays them where
+        <b class="command">git</b> is told not to look:
+        <code class="filename made">tests/<wbr>sgml/<wbr>corpus-<wbr>private/</code>
+        is run with the corpus when it is there, in the same form,
+        and is never committed, and the survey of time and memory
+        reads paths of the machine from a file of the same kind.
+        The count of the corpus is of the public entries alone. A
+        defect found with such a document comes into the tree as a
+        small document that shows it, made anew.</p>
+</section>
+</section>
+<section id="dev-testing-change" class="section">
+<h2 class="title"><span class="label">3.12. </span>Which Suites a Change Owes</h2>
+<p class="para">All of them, before it is released; the whole run is four
+      minutes. While working, the suite nearest to the change
+      answers in seconds once the program is built:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">A change to</th>
+<th class="entry" scope="col">First</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the parser</td>
+<td class="entry"><code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>; then <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code>, since a stylesheet is parsed too</td>
+</tr>
+<tr class="row"><td class="entry">the grove</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">the language or the processing</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>prims/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">a backend of the original</td>
+<td class="entry">its own suite and <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">the layout of pages</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>, then <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code> and <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">memory: a page given back, a region</td>
+<td class="entry">the nearest suite with <code class="envar">SCALY_<wbr>POISON</code>, then <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">the command line, a message</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, and the examples of the books</td>
+</tr>
+<tr class="row"><td class="entry">anything a language server could know</td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><a class="xref" href="dev-change.html">Chapter 21</a> says what else a change owes:
+      the README, these books, and the programs of others that read
+      what dazzle writes.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Building dazzle</span></a><a rel="next" class="next" href="dev-port.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. A Port, and How It Is Kept One</span></a></nav>
+</footer>
+</body>
+</html>

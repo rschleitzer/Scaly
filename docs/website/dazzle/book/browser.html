@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 39. The Engine in a Web Page</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 39. The Engine in a Web Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-procedures.html" title="Appendix A. The Procedures of the Expression Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -75,8 +75,9 @@
       your own does not have to build them: every release of dazzle has
       them in one archive, the same for all systems, with the modules
       of JavaScript that drive them and a few lines that show how a page
-      takes them in (<a class="xref" href="appendix-building.html#appendix-building-web">Section D.4</a> says what
-      the archive holds, and how the modules are built):</p>
+      takes them in (<a class="xref" href="install-web.html#appendix-building-web">Section 5.1, “The modules for a web page” in <cite>Installation</cite></a> says what
+      the archive holds, and <a class="xref" href="dev-web.html">Chapter 17, “The Programs for a Web Page” in <cite>Developer's Guide</cite></a> how the modules
+      are built):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -206,7 +207,7 @@ $ <kbd class="userinput">web/dazzle/build.sh  &#38;&#38; python3 -m http.server 
         <code class="uri">http:<span class="nb">//l</span>ocalhost:8000/</code>. These two lines are not among
         the recorded commands of this book: they take their time to build
         and then serve until they are stopped. What they need
-        is in <a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a>. The two pages
+        is in <a class="xref" href="dev-building.html">Chapter 2, “Building dazzle” in <cite>Developer's Guide</cite></a>. The two pages
         themselves are in the sources alone; the archive of a release
         has the modules they are made of, for a page of your
         own.</p>
@@ -365,9 +366,12 @@ instances: 1</pre>
 <li class="listitem"><p class="para">The environment and the working directory are given once,
           when the engine is made, not for each run.</p>
 </li>
-<li class="listitem"><p class="para">Any backend runs this way. The PDF of the fourth step is
-          bytes in the memory of the page, which a page would offer for
-          download.</p>
+<li class="listitem"><p class="para">Any backend runs this way, and one after another in the
+          same instance: a run is given what its own output type has,
+          whatever the type of the run before it was, so that a page
+          may ask one engine for pages and for a transformation by
+          turns. The PDF of the fourth step is bytes in the memory of
+          the page, which a page would offer for download.</p>
 </li>
 <li class="listitem"><p class="para">All four runs were made by one instance. What a run
           allocated it has given back when it returns, so many runs take
@@ -586,8 +590,14 @@ left behind: 0 - stylesheet read 1 time</pre>
 <p class="para">Where a key cannot be set from what is kept, the answer has
         the status <code class="literal">'whole'</code> and nothing has changed:
         before the first setting, as the example shows, where the
-        stretch of text was empty, or where the stylesheet shows it in
-        pieces. The page then calls <code class="literal">set</code>.</p>
+        stretch of text was empty beside a child element, or where the
+        stylesheet shows it in pieces. The page then calls
+        <code class="literal">set</code>. (The first text of an element that had
+        none, a paragraph just made, is a key like another, from 0
+        with a count of 0.) A key is thus answered with 0 or with
+        <code class="literal">'whole'</code>; any other status is a failure of
+        the run itself, and the session is good for nothing but a
+        setting after it.</p>
 </section>
 <section id="browser-session-provisional" class="section">
 <h3 class="title"><span class="label">39.5.3. </span>What is provisional</h3>
@@ -649,10 +659,13 @@ left behind: 0 - stylesheet read 1 time</pre>
         back. <code class="literal">left_behind</code> says how much that is at
         the moment. A session reserves room for it when it is made
         (<code class="literal">room</code>, half a gigabyte unless told
-        otherwise), and <code class="literal">change</code> answers
-        <code class="literal">'whole'</code> when the room is used up. A page
-        that would rather set at a moment of its choosing than be told
-        so asks <code class="literal">left_behind</code> now and then.</p>
+        otherwise), and when the room is used up
+        <code class="literal">change</code> sets the document whole itself and
+        says so: <code class="literal">whole</code> of its answer is true, and
+        the pages said are, as after any change, those that are other
+        than the pages the session held. A page that would rather set at a moment
+        of its choosing than at the change that finds the room used
+        up asks <code class="literal">left_behind</code> now and then.</p>
 <p class="para"><span id="browser-session-change-indexterm-3" class="indexterm"></span>dazzle's own figures, measured on the standard this book is
         about, 314 pages with a large stylesheet: a run of the program's
         kind 960 milliseconds, a setting in a session 750, a key 42

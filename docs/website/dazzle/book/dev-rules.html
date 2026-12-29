@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. A Specification Loaded: Definitions, Rules and Modes – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-language.html" title="Part III. The Language">
+<link rel="prev" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives">
+<link rel="next" href="dev-processing.html" title="Chapter 10. Processing: Styles, Sosofos and the Process Context">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 9. A Specification Loaded: Definitions, Rules and Modes</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-processing.html" title="Chapter 10. Processing: Styles, Sosofos and the Process Context"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-rules" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>A Specification Loaded: Definitions, Rules and Modes</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-rules.html#dev-rules-way"><span class="label">9.1. </span>From <code class="option"><span class="nb">-d</span></code> to a Loaded Specification</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-data"><span class="label">9.2. </span>The DSSSL Data the Program Carries</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-document"><span class="label">9.3. </span>A Specification Read as a Document</a><ol>
+<li class="section"><a href="dev-rules.html#dev-rules-document-arch"><span class="label">9.3.1. </span>The Architecture: a Gate, Then Another Stream</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-document-records"><span class="label">9.3.2. </span>Documents, Headers, Parts</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-document-list"><span class="label">9.3.3. </span>The List of Parts</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-rules.html#dev-rules-declarations"><span class="label">9.4. </span>Declarations Before Any Body</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-interpreter"><span class="label">9.5. </span>The Interpreter's Tables</a><ol>
+<li class="section"><a href="dev-rules.html#dev-rules-identifier"><span class="label">9.5.1. </span>One Cell for a Name</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-keys"><span class="label">9.5.2. </span>Syntactic Keys, and What <code class="option"><span class="nb">-2</span></code> Adds to Them</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-classes"><span class="label">9.5.3. </span>Flow Object Classes Are Values</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-characteristics"><span class="label">9.5.4. </span>The Registry of Inherited Characteristics</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-backends"><span class="label">9.5.5. </span>What Each Backend Binds Beyond the Standard</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-rules.html#dev-rules-definitions"><span class="label">9.6. </span>Definitions: Kept at Load, Compiled and Evaluated at First Use</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-modes"><span class="label">9.7. </span>Rules and Modes</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-patterns"><span class="label">9.8. </span>Patterns</a><ol>
+<li class="section"><a href="dev-rules.html#dev-rules-specificity"><span class="label">9.8.1. </span>Specificity Is Nine Numbers in a Fixed Order</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-rules.html#dev-rules-match"><span class="label">9.9. </span>How the Rule for a Node Is Found</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-extension"><span class="label">9.10. </span>A New Characteristic or Flow Object Class of a Backend</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-hold"><span class="label">9.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-rules.html#dev-rules-generated"><span class="label">9.11.1. </span>A File of <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> That Changed Owes the Generator</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-gate"><span class="label">9.11.2. </span>The Architecture Is Asked Before the Events Are Replaced, for Every Document</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-pinned"><span class="label">9.11.3. </span>What the Walk Keeps Is Copied Out of the Parse, and a Pointer Into It Holds the Region</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-chunks"><span class="label">9.11.4. </span>The Table of a Body's Places Has an Entry for a Run, Not for a Character</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-twice"><span class="label">9.11.5. </span>A Part Reached by Two Ways Is in the List Twice</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-first"><span class="label">9.11.6. </span>The First Part of a Document Is the First Header Made for It</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-parts"><span class="label">9.11.7. </span>The Earlier Part Wins, by a Gate That Each Form Has for Itself</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-external"><span class="label">9.11.8. </span>A Specification That Is Used Is Parsed With What the Command Line Gave the One That Is Named</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-content"><span class="label">9.11.9. </span>A Body Named by <code class="tag">content</code> Is Read Only From an Internal Entity</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-perm"><span class="label">9.11.10. </span>What a Loaded Specification Keeps Is Made on the Run's Page</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-order"><span class="label">9.11.11. </span>The Tables Are Filled in the Order Their Values Need</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-index"><span class="label">9.11.12. </span>A Characteristic Is Known to a Backend by Its Index or Its Setter, and Neither Is Given Twice</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-shared"><span class="label">9.11.13. </span>The Switch for the Transformation's Classes Belongs to the Process, Not to the Interpreter</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-atomic"><span class="label">9.11.14. </span>A Class Without Content Is Bound Under Every Backend</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-listed"><span class="label">9.11.15. </span>What the Tables Compare Is Listed in <code class="classname">Extensions</code>, and the Tables Keep Their Names</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-counted"><span class="label">9.11.16. </span>Every Parse of a Specification's Document Adds Its Errors, and Says Them Into the Hold</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-tie"><span class="label">9.11.17. </span>Of Equal Construction Rules the First Read Is Taken and the Tie Is Said; Equal Style Rules All Apply, the Last Read First</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-bucket"><span class="label">9.11.18. </span>The List for a Name Is the Sorted List With Rules Left Out</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-width"><span class="label">9.11.19. </span>The Key of a Rule and the Specificity of a Pattern Are One Width</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-fold"><span class="label">9.11.20. </span>A Name in a Pattern Is Folded as the Node's Grove Folds Names, on One Side</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-two"><span class="label">9.11.21. </span>What <code class="option"><span class="nb">-2</span></code> Adds Is Asked of One Flag Where a Thing Is Installed or Read, and <code class="literal">query</code> Rules Are Not There at All</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-rules.html#dev-rules-tests"><span class="label">9.12. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-rules-indexterm-1" class="indexterm"></span>A stylesheet is three things, one after the other. On the disk
+    it is an SGML document, perhaps several. Read, it is a list of
+    <em class="emphasis">parts</em>, each a piece of text in the expression
+    language. Loaded, it is the state the processing of a document runs
+    on: names with their definitions, units, characteristics with their
+    initial values, flow object classes, and construction rules sorted
+    into modes. This chapter follows a stylesheet through the three, from
+    the option <code class="option"><span class="nb">-d</span></code> to the moment the first node is
+    processed, and then says how the rule for a node is found among the
+    rules that were loaded.</p>
+<p class="para">Five modules of the engine do this work, all in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/</code>:
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslSpecEventHandler<wbr>.scaly</code>
+    makes the list of parts from the parsed document;
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslData<wbr>.scaly</code>
+    is the data the program carries for that, generated from
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code>;
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Interpreter<wbr>.scaly</code>
+    holds every table of a loaded specification;
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessingMode<wbr>.scaly</code>
+    holds the rules of one mode and finds one for a node;
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Pattern<wbr>.scaly</code>
+    is what a rule is matched by. The routine that calls them in order,
+    <code class="function">load_stylesheet</code>, lies in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>.</p>
+<p class="para">Three neighbours are named here and explained elsewhere. The
+    reader that turns the text of a part into forms, and decides what a
+    form at the top of a part is, is
+    <a class="xref" href="dev-interpreter.html#dev-interpreter-reader">Section 7.2</a>; what a definition or the
+    body of a rule is compiled to is
+    <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>. What happens to a node
+    once its rule is found -- the evaluation, the style stack, the flow
+    objects -- is <a class="xref" href="dev-processing.html">Chapter 10</a>. And the stylesheet
+    as its author sees it is the user's book:
+    <a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents” in <cite>User's Guide</cite></a> for the document,
+    <a class="xref" href="rules.html">Chapter 8, “Construction Rules” in <cite>User's Guide</cite></a>, <a class="xref" href="modes.html">Chapter 11, “Modes” in <cite>User's Guide</cite></a> and
+    <a class="xref" href="extensions.html">Chapter 37, “Extensions” in <cite>User's Guide</cite></a> for what is in it.</p>
+<section id="dev-rules-way" class="section">
+<h2 class="title"><span class="label">9.1. </span>From <code class="option"><span class="nb">-d</span></code> to a Loaded Specification</h2>
+<p class="para"><span id="dev-rules-way-indexterm-1" class="indexterm"></span>A run loads its stylesheet before it reads its document. The
+    parse of a specification holds all its events until the parts are
+    made of them, many times the size of the text; loaded behind the
+    document, that would lie on top of the grove at the moment the run
+    needs the most memory. So the order in
+    <code class="classname">Cli</code> is: the interpreter, the stylesheet, the
+    document, and only then the compiling of the rules. Step by step,
+    with the names to look for:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The command line writes the switch of the
+          transformation first
+          (<code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code>, with
+          <code class="literal">true</code> for the transformation and
+          <code class="literal">false</code> for every other backend).
+          <code class="methodname">Interpreter.make</code> then makes the
+          interpreter and fills the tables every stylesheet finds
+          ready (<a class="xref" href="dev-rules.html#dev-rules-interpreter">Section 9.5</a>), and the
+          command line tells a new one which backend's
+          characteristics the run has:
+          <code class="methodname">Interpreter<wbr>.set_<wbr>rtf_<wbr>extensions</code> and
+          its four siblings
+          (<a class="xref" href="dev-rules.html#dev-rules-backends">Section 9.5.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">install_<wbr>builtins</code> reads the prolog,
+          <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>builtins.dsl</code>,
+          out of the program's own data
+          (<a class="xref" href="dev-rules.html#dev-rules-data">Section 9.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">load_stylesheet</code> reads the file named
+          with <code class="option"><span class="nb">-d</span></code>. A file whose first character that
+          is no white space is not <code class="literal">&#60;</code> is taken as
+          bare expressions (<code class="function">is_sgml_<wbr>stylesheet</code>):
+          it is read by one <code class="classname">SchemeParser</code> and has
+          no parts. Everything below is for the other case, a
+          document.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Parser<wbr>.parse_spec</code> parses the
+          document, with the catalog of the program's own data
+          behind those of the command line. What the parser reports as
+          an error is counted into
+          <code class="property">sheet_<wbr>errors</code> of the interpreter.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">DssslSpecEventHandler.load</code> walks
+          the events and answers the list of parts: the specification
+          asked for and, behind it, every specification it uses
+          (<a class="xref" href="dev-rules.html#dev-rules-document">Section 9.3</a>). A list without a
+          part ends the run: the load has said why, nothing is read or
+          written, the status is 1.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.parse_<wbr>declarations</code>
+          carries out the declaration elements of all parts
+          (<a class="xref" href="dev-rules.html#dev-rules-declarations">Section 9.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">parse_<wbr>cmdline_part</code> reads the
+          definitions of the options <code class="option"><span class="nb">-V</span></code> as a part of
+          their own, before any part of the stylesheet.</p>
+</li>
+<li class="listitem"><p class="para">For each part in the order of the list, and for each body
+          of the part,
+          <code class="methodname">DssslSpecEventHandler<wbr>.make_<wbr>input_<wbr>source</code>
+          makes a text to read and a
+          <code class="classname">SchemeParser</code> of its own reads it:
+          every form at the top enters a definition, a rule or a
+          declaration into the interpreter. Behind each part
+          <code class="methodname">Interpreter<wbr>.end_part</code> counts the
+          part index on.</p>
+</li>
+<li class="listitem"><p class="para">The document is parsed into its grove
+          (<a class="xref" href="dev-grove.html">Chapter 6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.compile</code> makes the
+          initial style of the declared initial values, evaluates the
+          declared default language, compiles the body of every rule
+          and puts the rules of every mode into the order they are
+          tried in
+          (<a class="xref" href="dev-rules.html#dev-rules-modes">Section 9.7</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A stylesheet of two specifications shows what the steps leave
+      behind:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"book"</span> <span class="a">use</span>=<span class="s">"common"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+(define %body-size% 11pt)
+(element title
+  (make paragraph font-size: (* 2 %body-size%) (process-children)))
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"common"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+(define %body-size% 10pt)
+(element para
+  (make paragraph font-size: %body-size% (process-children)))
+(element title
+  (make paragraph (process-children)))
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
+<p class="para">The list of parts is <code class="literal">book</code>, then
+      <code class="literal">common</code>; they are read under the part indexes 0
+      and 1. The identifier <code class="literal">%body<span class="nb">-s</span>ize%</code> has one
+      definition afterwards, that of part 0: the second form found a
+      definition of an earlier part and left it alone, without a
+      word. The initial mode has three element rules. Two of them are
+      for <code class="tag">title</code>, and they differ in nothing but their part,
+      which is the first thing two rules are compared by: the rule of
+      <code class="literal">book</code> is tried first, and a
+      <code class="literal">next<span class="nb">-m</span>atch</code> in it would go on to the rule of
+      <code class="literal">common</code>. The paragraph of a
+      <code class="tag">para</code> is set in 11 points, though its rule stands in
+      the part that says 10. Run with
+      <code class="option"><span class="nb">-d</span></code> <code class="literal">two.dsl#common</code> the list
+      has one part, and with a definition of the command line the
+      three are parts 0, 1 and 2.</p>
+<p class="para">The user's book says the same from outside in
+      <a class="xref" href="specifications.html#specifications-use">Section 34.4, “What a specification gets from those it uses” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="organising.html#organising-command-line">Section 23.5, “From the command line” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-rules-data" class="section">
+<h2 class="title"><span class="label">9.2. </span>The DSSSL Data the Program Carries</h2>
+<p class="para"><span id="dev-rules-data-indexterm-1" class="indexterm"></span><span id="dev-rules-data-indexterm-2" class="indexterm"></span><span id="dev-rules-data-indexterm-3" class="indexterm"></span>A stylesheet cannot be read with the stylesheet alone. Its
+      document type declaration names a document type by a public
+      identifier, that document type names the DSSSL architecture, and
+      before any stylesheet the engine reads a prolog of its own. In
+      the original these files lie in a data directory whose path is
+      compiled into the program. Here the program carries them, so
+      that it runs from any directory and nothing has to be installed
+      beside it.</p>
+<p class="para">The source is the directory
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code>, five
+      files:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 28%"><col style="width: 72%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>builtins.dsl</code></td>
+<td class="entry">the prolog: the procedures of the standard that are written in the expression language itself (<a class="xref" href="specifications.html#specifications-prolog">Section 34.9, “The prolog” in <cite>User's Guide</cite></a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>catalog</code></td>
+<td class="entry">five entries: the public identifiers of the three document types below (that of stylesheets under James Clark's name and under OpenJade's), and the system identifier of the prolog</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>style-<wbr>sheet.dtd</code></td>
+<td class="entry">the document type most stylesheets name. It declares the elements of a stylesheet and, at its end, the architecture: the processing instruction <code class="literal">IS10744 ArcBase DSSSL</code>, the notation <code class="literal">DSSSL</code>, and where the architecture's own document type is found</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>dsssl.dtd</code></td>
+<td class="entry">the document type of the DSSSL architecture, with <code class="tag">dsssl-<wbr>specification</code> as its document element: what the elements of any stylesheet are mapped onto (<a class="xref" href="specifications.html#specifications-own">Section 34.8, “A stylesheet in a document type of your own” in <cite>User's Guide</cite></a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>fot.dtd</code></td>
+<td class="entry">the document type of what <code class="option"><span class="nb">-t f</span>ot</code> writes. No run reads it; it is there for whoever validates a flow object tree</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">tools/<wbr>dssslgen.py</code> writes the five into
+      the module <code class="classname">DssslData</code> as strings, behind
+      four functions: <code class="function">dsssl_<wbr>data_<wbr>count</code>,
+      <code class="function">dsssl_<wbr>data_name</code> and
+      <code class="function">dsssl_<wbr>data_text</code> for the number of files,
+      the name and the text of each, and
+      <code class="function">dsssl_<wbr>data_<wbr>stamp</code>, the first sixteen digits
+      of a SHA-256 over all the texts. The files must be ASCII; the
+      generator stops at anything else. With
+      <code class="option"><span class="nb">--c</span>heck</code> it writes nothing and says whether the
+      module is what the files give.</p>
+<p class="para">The two kinds of file reach the engine by two ways. The
+      prolog is read out of memory:
+      <code class="function">install_<wbr>builtins</code> takes
+      <code class="literal">dsssl_<wbr>data_<wbr>text(0)</code> and gives it to a
+      <code class="classname">SchemeParser</code>. The catalog and the
+      document types are not, because the parser takes a catalog,
+      and whatever a catalog names, as files
+      (<a class="xref" href="dev-parser.html">Chapter 5</a>), and a file that exists only in
+      memory would have changed every path by which the parser reads.
+      So <code class="function">dsssl_<wbr>directory</code> lays them down once, in
+      a directory of the user's own that is named after the
+      stamp:</p>
+<pre class="screen">
+.cache/dazzle/dsssl-bd6b0f2064496c96/builtins.dsl
+.cache/dazzle/dsssl-bd6b0f2064496c96/catalog
+.cache/dazzle/dsssl-bd6b0f2064496c96/dsssl.dtd
+.cache/dazzle/dsssl-bd6b0f2064496c96/fot.dtd
+.cache/dazzle/dsssl-bd6b0f2064496c96/style-sheet.dtd</pre>
+<p class="para">The directory lies under <code class="envar">HOME</code>, under
+      <code class="envar">USERPROFILE</code> where there is no such variable, and
+      in the directory for scratch files
+      (<code class="methodname">TestScratch.dir</code>) where there is
+      neither. A file that is there is taken as it is. A file that is
+      missing is written under another name beside its place and
+      renamed into it, so that two runs started at once meet a whole
+      file or none. Because the name of the directory is a function of
+      the texts, a program with other data lays a directory of its
+      own and never reads the files of an older one.
+      <code class="function">load_stylesheet</code> hands the path of that
+      catalog to the parser as the last of its catalogs, behind
+      those of the option <code class="option"><span class="nb">-c</span></code>. Where the directory
+      cannot be made the engine says so and goes on: a stylesheet that
+      names its document type by a public identifier is then not
+      read, one that declares everything itself is.</p>
+<p class="para">Two options of the command line touch this
+      (<a class="xref" href="command-line.html#command-line-search">Section 33.8, “Search directories and restricted reading” in <cite>User's Guide</cite></a>). The catalog names its
+      document types by relative names, and with a search directory
+      (<code class="option"><span class="nb">-D</span></code>) the parser puts off resolving a relative
+      name until the file is opened: the system identifier becomes
+      <code class="literal">&#60;OSFILE SOIBASE='<var class="replaceable">catalog</var>'&#62;dsssl.dtd</code>.
+      <code class="classname">ArcEngine</code>, which opens the architecture's
+      document type itself, therefore looks for such a name beside the
+      file that says it and then in each search directory; if it did
+      not, a search directory would make every stylesheet unreadable.
+      And with <code class="option"><span class="nb">-R</span></code>, which lets the parser read only
+      under the directories named with <code class="option"><span class="nb">-D</span></code>,
+      <code class="function">load_stylesheet</code> adds the directory of the
+      data to the search directories of the specification's parse.
+      It adds it there alone: the directory is the program's own, and
+      it is no place a document may send the parser to.</p>
+<p class="para">The variable <code class="envar">SCALY_HOME</code>, which the suites
+      still set, means nothing to the engine.</p>
+</section>
+<section id="dev-rules-document" class="section">
+<h2 class="title"><span class="label">9.3. </span>A Specification Read as a Document</h2>
+<p class="para"><span id="dev-rules-document-indexterm-1" class="indexterm"></span><code class="classname">DssslSpecEventHandler</code> is, in spite of
+      its name, no handler that is called while the parser runs. It
+      is a pass over the events of a finished parse
+      (<code class="methodname">DssslSpecEventHandler.walk</code>), and what
+      it leaves is a small structure of records on its own page that
+      no longer points into the parse.</p>
+<section id="dev-rules-document-arch" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>The Architecture: a Gate, Then Another Stream</h3>
+<p class="para"><span id="dev-rules-document-arch-indexterm-1" class="indexterm"></span>A stylesheet need not be written in the document type the
+        engine brings. What the standard asks is that the document
+        have the DSSSL architecture as a base architecture, and the
+        walk must then see the document as the architecture sees it:
+        an element of any name that maps onto
+        <code class="tag">style-<wbr>specification</code> is one. Two calls do this, in
+        this order.
+        <code class="methodname">DssslSpecEventHandler<wbr>.check_<wbr>dsssl_arch</code>
+        asks the parser's
+        <code class="methodname">ArcEngine<wbr>.declares_<wbr>base_<wbr>architecture</code>
+        whether the document has both a processing instruction
+        <code class="literal">IS10744 ArcBase</code> that names an architecture
+        and a notation of that name with the public identifier
+        <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//</span><wbr>NOTATION DSSSL Architecture
+        Definition Document<span class="nb">//E</span>N</code>. If not, the message is
+        "specification document does not have the DSSSL architecture
+        as a base architecture" and the document gives no part. If
+        so,
+        <code class="methodname">DssslSpecEventHandler<wbr>.route_<wbr>through_arch</code>
+        calls <code class="methodname">ArcEngine<wbr>.transform</code>, which
+        replaces the events of the parse by those of the architectural
+        document, and the walk reads those.</p>
+<p class="para">The walk knows the elements by the names of the
+        architecture, in capitals, as the parser folds them:
+        <code class="tag">style-<wbr>specification</code>,
+        <code class="tag">style-<wbr>specification<span class="nb">-b</span>ody</code>,
+        <code class="tag">external-<wbr>specification</code> and the eleven declaration
+        elements (<code class="function">decl_type_of</code>). Everything else
+        in the document is passed over, which is what lets a
+        stylesheet be a text about itself.</p>
+</section>
+<section id="dev-rules-document-records" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>Documents, Headers, Parts</h3>
+<p class="para">The records are those of the original, under its
+        names:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Doc</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-rules-document-records-indexterm-1" class="indexterm"></span>One file: its system identifier (empty for the file of
+              <code class="option"><span class="nb">-d</span></code>), whether it was loaded, the
+              declaration elements that stand outside any
+              specification, and its headers in the order they were
+              made. <code class="methodname">DssslSpecEventHandler<wbr>.find_doc</code>
+              keeps one for each system identifier.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">PartHeader</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-rules-document-records-indexterm-2" class="indexterm"></span>An ID of a document, and what it stands for once that
+              is known (<code class="property">spec_part</code>). A header is
+              made the first time its ID is met, by
+              <code class="methodname">Doc.ref_part</code>, and that may be a
+              reference: the header of a specification that is named
+              in <code class="tag">use</code> before it stands in
+              the text is made by the reference and filled in later.
+              It keeps the place of its first reference
+              (<code class="property">ref_loc</code>), for the message about an
+              ID nothing stands behind.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">SpecPart</code></dt>
+<dd class="listitem"><p class="para">What a header stands for, one of three: a part of
+              this document (<code class="literal">Concrete</code>), a header of
+              another document
+              (<code class="literal">External</code>: an
+              <code class="tag">external-<wbr>specification</code> with a
+              <code class="tag">specid</code>), or the first part
+              of another document
+              (<code class="literal">ExternalFirst</code>: one without).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Part</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-rules-document-records-indexterm-3" class="indexterm"></span>One <code class="tag">style-<wbr>specification</code>: its declaration
+              elements, its bodies, the headers its
+              <code class="tag">use</code> names, the document it
+              is of, and a mark for the walk through what uses
+              what.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">BodyElement</code></dt>
+<dd class="listitem"><p class="para">One <code class="tag">style-<wbr>specification<span class="nb">-b</span>ody</code>, of two
+              kinds: the text that stood in the element, gathered
+              (<code class="classname">ImmediateBody</code>), or the entity
+              its attribute <code class="tag">content</code>
+              names (<code class="classname">EntityBody</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">DeclarationElement</code></dt>
+<dd class="listitem"><p class="para">One declaration element: its kind
+              (<code class="constant">DECL_FEATURES</code> to
+              <code class="constant">DECL_SGML_<wbr>GROVE_PLAN</code>), its gathered
+              content, and the attributes
+              <code class="tag">name</code>,
+              <code class="tag">text</code>,
+              <code class="tag">modadd</code> and
+              <code class="tag">desc</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The text of a body is gathered from the data events
+        between its tags into one buffer. Entities are expanded by the
+        parser, so a body that is nothing but a reference to a file of
+        expressions arrives as the text of that file. Beside the text
+        the walk keeps a table of
+        <code class="classname">TextChunk</code> records, each the offset in
+        the gathered text at which a run begins and the place in the
+        source the run came from. A new record is made only where a
+        run does not go on where the last one ended: the same origin,
+        and the index in it that follows. This table is what a message
+        about an expression is located by: the reader gets the text
+        with an origin made of the table
+        (<code class="methodname">Origin<wbr>.make_text</code>), and a place in
+        the gathered text resolves to the file and line it was typed
+        in, also inside an entity.</p>
+</section>
+<section id="dev-rules-document-list" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>The List of Parts</h3>
+<p class="para"><span id="dev-rules-document-list-indexterm-1" class="indexterm"></span><code class="methodname">DssslSpecEventHandler.load</code> walks
+        the file of <code class="option"><span class="nb">-d</span></code>, then asks for one part: the
+        one behind the ID that stood after the <code class="literal">#</code>
+        (<code class="methodname">Doc.ref_part</code>, then
+        <code class="methodname">PartHeader<wbr>.resolve</code>), or without an ID
+        <code class="methodname">Doc.resolve_<wbr>first_part</code>. The command
+        line has folded the ID to capitals, as the parser folds the
+        IDs of the document.
+        <code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
+        then makes the list. It adds the part, and for each header of
+        its <code class="tag">use</code>, from left to right,
+        resolves the header and calls itself with the result. The list
+        is therefore in the order of a walk that goes into each used
+        specification before it goes on to the next name. A part that
+        is met while it is still being walked through is a loop: the
+        message is "circular use of specification parts", and the walk
+        goes no further there.</p>
+<p class="para">Resolving a header is where other files are read.
+        <code class="methodname">PartHeader<wbr>.resolve</code> first makes sure
+        the header's document is loaded
+        (<code class="methodname">Doc.load</code>): for a document with a
+        system identifier that is
+        <code class="methodname">DssslSpecEventHandler<wbr>.load_<wbr>external_doc</code>,
+        which parses the file, asks it for the architecture and walks
+        it, with the handler's fields for the current document, part
+        and body saved around it, since such loads nest. A header that
+        still stands for nothing afterwards is reported at the place
+        of its first reference: "no style-specification or
+        external-specification with ID ...". A document is loaded when
+        a header of it is first resolved and not before; an
+        <code class="tag">external-<wbr>specification</code> that no
+        <code class="tag">use</code> on the way names costs
+        nothing.</p>
+<p class="para">Each document is parsed on a region of its own
+        (<code class="methodname">DssslSpecEventHandler<wbr>.spec_<wbr>arena</code>)
+        that is given back when its walk is done
+        (<a class="xref" href="dev-rules.html#dev-rules-pinned">Section 9.11.3</a>). The DocBook
+        stylesheets are thirty-eight documents, of which the first
+        declares the other thirty-seven as external specifications,
+        and their parses, kept to the end of the run, would be most of
+        the memory the run asks for.</p>
+</section>
+</section>
+<section id="dev-rules-declarations" class="section">
+<h2 class="title"><span class="label">9.4. </span>Declarations Before Any Body</h2>
+<p class="para"><span id="dev-rules-declarations-indexterm-1" class="indexterm"></span>The declaration elements of a specification
+      (<a class="xref" href="conformance.html#conformance-specifications">Section 36.2, “Clause 7: specifications” in <cite>User's Guide</cite></a>) change how the
+      bodies are read: they name characters, and they add to the
+      characters a name may consist of. So they are carried out for
+      all parts before the first body of any part is read, in two
+      passes over the list.</p>
+<p class="para">The first pass takes <code class="tag">char<span class="nb">-r</span>epertoire</code> and
+      <code class="tag">standard-<wbr>chars</code>, the second everything else. A
+      <code class="tag">map<span class="nb">-s</span>data-<wbr>entity</code> in the first part may name a
+      character that <code class="tag">standard-<wbr>chars</code> of the last part
+      defines, so the table of characters must be whole before
+      anything looks into it. In each pass, for each part, the
+      declarations of the part's document come first and then the
+      part's own, and behind each part
+      <code class="methodname">Interpreter<wbr>.d_<wbr>end_part</code> counts
+      <code class="property">d_part_<wbr>index</code> on. That is a second counter
+      beside the one of the bodies: the declaration phase goes over
+      the list twice before the bodies go over it once, and the two
+      countings cannot be one.</p>
+<p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.run_<wbr>declaration</code>
+      does one declaration.
+      <code class="tag">char<span class="nb">-r</span>epertoire</code> goes to
+      <code class="methodname">Interpreter<wbr>.set_<wbr>char_<wbr>repertoire</code>, which
+      knows one repertoire by name. The four with content are read by
+      a <code class="classname">SchemeParser</code> of their own over that
+      content, through
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>standard_<wbr>chars</code>,
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>map_<wbr>sdata_<wbr>entity</code>,
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>name_<wbr>chars</code> and
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>separator_<wbr>chars</code>,
+      which end in
+      <code class="methodname">Interpreter<wbr>.add_<wbr>standard_char</code>,
+      <code class="methodname">Interpreter<wbr>.add_<wbr>sdata_<wbr>entity</code>,
+      <code class="methodname">Interpreter<wbr>.add_<wbr>name_char</code> and
+      <code class="methodname">Interpreter<wbr>.add_<wbr>separator_char</code>. Every
+      other kind is answered with the warning "unsupported declaration
+      will be ignored", which has no place: the original says it
+      without one.</p>
+</section>
+<section id="dev-rules-interpreter" class="section">
+<h2 class="title"><span class="label">9.5. </span>The Interpreter's Tables</h2>
+<p class="para"><span id="dev-rules-interpreter-indexterm-1" class="indexterm"></span><code class="classname">Interpreter</code> is one record for a run. It
+      holds no document and evaluates nothing itself (the machine that
+      does is a <code class="classname">VM</code>,
+      <a class="xref" href="dev-interpreter.html">Chapter 7</a>); it is the place where every
+      name of the language is looked up, and where a message of the
+      language is said and counted
+      (<a class="xref" href="dev-interpreter.html#dev-interpreter-messages">Section 7.7</a>).
+      <code class="methodname">Interpreter.make</code> takes five things from
+      the command line -- the page it lives on, the units in an inch
+      (72000 for every backend but <code class="option"><span class="nb">-t r</span>tf</code>, which
+      counts in twentieths of a point), and the three switches
+      <code class="option"><span class="nb">-G</span></code>, <code class="option"><span class="nb">-2</span></code> and
+      <code class="option"><span class="nb">-s</span></code> -- and fills the tables in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>units</code>: the
+          units of length, each as so many units of the inch.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_keys</code>:
+          the words that are syntax, and at its end the class
+          <code class="literal">sequence</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>c_<wbr>value_<wbr>symbols</code>:
+          the symbols a characteristic may have as its value, each
+          with the number a backend knows it by.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>flow_objs</code>:
+          the flow object classes of the standard.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>inherited_cs</code>:
+          the inherited characteristics with their initial
+          values.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>primitives</code>:
+          the procedures built into the engine
+          (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">CharNames<wbr>.install</code>,
+          <code class="methodname">Sdata<wbr>.install</code> and
+          <code class="methodname">CharProps<wbr>.install</code>: the names of
+          characters, the SDATA entities that stand for characters,
+          and the properties of characters, from generated tables
+          (<a class="xref" href="dev-values.html">Chapter 8</a>). The first two are left out
+          with <code class="option"><span class="nb">-s</span></code>.</p>
+</li>
+<li class="listitem"><p class="para">the table that says of each character what it is to the
+          reader: a letter, a digit, a delimiter, white space
+          (<code class="property">lex_category_<wbr>table</code>,
+          <a class="xref" href="dev-interpreter.html#dev-interpreter-reader">Section 7.2</a>).</p>
+</li>
+</ol>
+</div>
+<section id="dev-rules-identifier" class="section">
+<h3 class="title"><span class="label">9.5.1. </span>One Cell for a Name</h3>
+<p class="para"><span id="dev-rules-identifier-indexterm-1" class="indexterm"></span><code class="methodname">Interpreter<wbr>.lookup</code> answers the
+        <code class="classname">Identifier</code> of a name and makes it at
+        the first asking; there is one for each name the run ever
+        meets, in an array in the order they came
+        (<code class="property">ident_<wbr>table</code>) with a hash index beside it
+        (<code class="property">ident_<wbr>index</code>, a
+        <code class="classname">NamedTable</code>). The record is declared in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ELObj<wbr>.scaly</code>,
+        and it is where the standard's separate name spaces meet: a
+        name can be several things at once, and each has its own
+        field.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 34%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What a name is</th>
+<th class="entry" scope="col">Fields</th>
+<th class="entry" scope="col">Who writes them</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a variable: a procedure, a constant, a flow object class, a language</td>
+<td class="entry"><code class="property">value</code>, or <code class="property">expr</code> with <code class="property">insn</code>; <code class="property">def_part</code>, <code class="property">def_loc</code>, <code class="property">is_defined</code></td>
+<td class="entry"><code class="methodname">Identifier<wbr>.set_<wbr>definition</code> for a value that is ready (a primitive, a class), <code class="methodname">Identifier<wbr>.set_<wbr>expression</code> for a <code class="literal">define</code></td>
+</tr>
+<tr class="row"><td class="entry">a word of the syntax</td>
+<td class="entry"><code class="property">syn_key</code>, one of the constants <code class="constant">SK_DEFINE</code> ... (<code class="constant">SK_NOTKEY</code>: none)</td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key</code></td>
+</tr>
+<tr class="row"><td class="entry">an inherited characteristic</td>
+<td class="entry"><code class="property">inherited_c</code>, the prototype</td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.finish_ic</code></td>
+</tr>
+<tr class="row"><td class="entry">a characteristic of the class <code class="literal">character</code> that a stylesheet declared</td>
+<td class="entry"><code class="property">char_nic</code> with its part and place</td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>char_nic</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So <code class="literal">rule</code> is a flow object class by its
+        value; <code class="literal">font<span class="nb">-s</span>ize</code> is a characteristic, and
+        <code class="literal">inherited-<wbr>font<span class="nb">-s</span>ize</code> is a variable under an
+        identifier of its own; <code class="literal">element</code> is a word of
+        the syntax and, as long as nothing defines it, no
+        variable. Nothing in the record says which of these a
+        use means: the reader and the compiler decide by where the
+        name stands.</p>
+<p class="para">Symbols are interned the same way
+        (<code class="methodname">Interpreter<wbr>.make_<wbr>symbol</code>,
+        <code class="property">symbol_<wbr>table</code>), one object for a name, so
+        that two symbols are the same if they are the same object. A
+        keyword is a fresh object each time and is known by the
+        <code class="classname">Identifier</code> it holds.</p>
+</section>
+<section id="dev-rules-keys" class="section">
+<h3 class="title"><span class="label">9.5.2. </span>Syntactic Keys, and What <code class="option"><span class="nb">-2</span></code> Adds to Them</h3>
+<p class="para"><span id="dev-rules-keys-indexterm-1" class="indexterm"></span>The reader does not compare spellings. It looks the first
+        word of a form up and asks its identifier for a key; a form at
+        the top of a part with no key, or with a key that means
+        nothing there, is "unknown top level form". The table in
+        <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_keys</code>
+        is the original's, name for name, and it has more in it than
+        forms: the keywords of the characteristics a class has for
+        itself (<code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code>,
+        <code class="literal">column-<wbr>number</code>), of the qualifiers of a
+        pattern, of the arguments of <code class="literal">display-<wbr>space</code>.
+        Some keys are installed though nothing asks for them; they are
+        there because the table is taken over whole, and a comment
+        beside each says so.</p>
+<p class="para">The option <code class="option"><span class="nb">-2</span></code> is asked in two places of
+        this table.
+        <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key2</code>
+        installs a key only with the option:
+        <code class="literal">begin</code>, <code class="literal">set!</code>,
+        <code class="literal">or<span class="nb">-e</span>lement</code>,
+        <code class="literal">declare-<wbr>class-<wbr>attribute</code>,
+        <code class="literal">declare-<wbr>id-<wbr>attribute</code> and
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code>. And
+        <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key</code>,
+        with the option, installs every key whose name ends in a
+        question mark a second time without the mark. The same switch
+        is asked where primitives are installed
+        (<code class="methodname">Interpreter<wbr>.install_<wbr>primitive2</code>),
+        where the unit <code class="literal">pc</code> is, and in the reader and
+        the pattern converter
+        (<a class="xref" href="dev-rules.html#dev-rules-two">Section 9.11.21</a>).</p>
+</section>
+<section id="dev-rules-classes" class="section">
+<h3 class="title"><span class="label">9.5.3. </span>Flow Object Classes Are Values</h3>
+<p class="para"><span id="dev-rules-classes-indexterm-1" class="indexterm"></span>A flow object class is a number, one of the constants
+        <code class="constant">FOC_SEQUENCE</code>,
+        <code class="constant">FOC_PARAGRAPH</code> ... in
+        <code class="classname">ELObj</code>, and it is bound to its name as
+        the name's value:
+        <code class="methodname">Interpreter<wbr>.bind_<wbr>flow_<wbr>object_<wbr>class</code>
+        makes a <code class="classname">FlowObj</code> of that number, puts it
+        into a value
+        (<code class="methodname">ELObj<wbr>.make_<wbr>flowobj_box</code>) and defines
+        the identifier with it, under the part index of what is built
+        in. <code class="methodname">Interpreter<wbr>.install_<wbr>flow_objs</code>
+        does this for the forty-five classes of the standard the
+        engine has. A <code class="literal">make</code> keeps the identifier of
+        its class and asks for the value only when it is compiled
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>), after every part
+        is read, so a <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> may
+        stand behind the rules that use the class.</p>
+<p class="para">A class of an extension is bound by the same call, from
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>;
+        which number a public identifier gets depends on the backend
+        (<a class="xref" href="dev-rules.html#dev-rules-backends">Section 9.5.5</a>).</p>
+<p class="para">That call asks one thing, whether the public identifier
+        is an extension of the run's backend, and binds the name to
+        the answer whatever the name was bound to before. The public
+        identifier of a class of the standard is no extension of any
+        backend. So a stylesheet that declares a class the engine has
+        takes it away from itself:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> included-container-area
+  <span class="s">"ISO/IEC 10179:1996//Flow Object Class::included-container-area"</span>)</code></pre>
+<p class="para">Behind this declaration a <code class="literal">make</code> of
+        <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> is, under a backend
+        that formats, the unknown class: its keywords are taken, its
+        content is set as if the <code class="literal">make</code> were not
+        there, no area is made, nothing is said and the status is 0.
+        The original answers the same. Under the transformation the
+        name is bound to <code class="constant">FOC_SEQUENCE</code>, and a
+        keyword a sequence does not take, <code class="literal">width:</code>
+        for one, is "not a valid keyword in a make expression" and
+        the status 1; there the original takes every keyword. A class
+        of the standard needs no declaration, and none is the way to
+        have it.</p>
+</section>
+<section id="dev-rules-characteristics" class="section">
+<h3 class="title"><span class="label">9.5.4. </span>The Registry of Inherited Characteristics</h3>
+<p class="para"><span id="dev-rules-characteristics-indexterm-1" class="indexterm"></span><span id="dev-rules-characteristics-indexterm-2" class="indexterm"></span>An inherited characteristic is an
+        <code class="classname">InheritedC</code>
+        (<a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>): a kind
+        (<code class="constant">IC_LENGTH</code>,
+        <code class="constant">IC_SYMBOL</code> ...), the identifier, an index,
+        the name it is printed under in a flow object tree, and a
+        value in the field of its kind. The one that hangs on the
+        identifier is the <em class="emphasis">prototype</em>: its value is
+        the initial value of the characteristic, and every value a
+        stylesheet gives is a copy of the prototype with another
+        value.</p>
+<p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>inherited_cs</code>
+        makes the 170 prototypes of the engine, one call each, through
+        a small family that differs in what the initial value is:
+        <code class="methodname">Interpreter.iic</code> (nothing: false, zero,
+        empty), <code class="methodname">Interpreter.iicn</code> (a number),
+        <code class="methodname">Interpreter<wbr>.iicsym</code> (a symbol),
+        <code class="methodname">Interpreter<wbr>.iicstr</code> (a string),
+        <code class="methodname">Interpreter<wbr>.iicobj</code> (any value, for a
+        characteristic that is taken and that no backend has an arm
+        for), and
+        for the few of a kind of their own
+        <code class="methodname">Interpreter<wbr>.make_<wbr>proto_ic</code> with
+        <code class="methodname">Interpreter<wbr>.finish_ic</code> behind it. The
+        lengths among the initial values are worked out from the units
+        in an inch, so they are right for every backend. The index is
+        written out in each call, 0 for
+        <code class="literal">font<span class="nb">-s</span>ize</code> to 164 for
+        <code class="literal">glyph-<wbr>subst-<wbr>table</code> in the order of the
+        original, and 165 to 169 for the five characteristics of the
+        page model that the original does not have;
+        <code class="property">next_ic_<wbr>index</code> stands at 170 afterwards,
+        for what a stylesheet declares.</p>
+<p class="para"><code class="methodname">Interpreter<wbr>.finish_ic</code> does two
+        things for a prototype. It hangs it on its identifier, and it
+        defines two procedures without arguments,
+        <code class="literal">inherited-</code> and <code class="literal">actual-</code>
+        before the name, as the primitives
+        <code class="constant">PRIM_INHERITED_C</code> and
+        <code class="constant">PRIM_ACTUAL_C</code>, which find their
+        characteristic by taking the prefix off their own name. A
+        characteristic that comes in later, by a declaration, gets the
+        two the same way.</p>
+</section>
+<section id="dev-rules-backends" class="section">
+<h3 class="title"><span class="label">9.5.5. </span>What Each Backend Binds Beyond the Standard</h3>
+<p class="para"><span id="dev-rules-backends-indexterm-1" class="indexterm"></span><span id="dev-rules-backends-indexterm-2" class="indexterm"></span><span id="dev-rules-backends-indexterm-3" class="indexterm"></span>A stylesheet names an extension by a public identifier, in a
+        <code class="literal">declare-<wbr>characteristic</code> or a
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>
+        (<a class="xref" href="extensions.html#extensions-door">Section 37.1, “Asking for an extension” in <cite>User's Guide</cite></a>). What the identifier is
+        bound to is decided by comparing it, string against string, in
+        two procedures of the interpreter, and by six switches that
+        say which backend the run is for. The command line sets them
+        before the stylesheet is read: the five of the backends'
+        characteristics once, when the interpreter is made, and
+        <code class="property">xt_extensions_on</code> in every run, to true
+        or to false:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 38%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Output type</th>
+<th class="entry" scope="col">Switches</th>
+<th class="entry" scope="col">Bound</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code> and their kin</td>
+<td class="entry"><code class="property">xt_extensions_on</code> true</td>
+<td class="entry">the nine classes of the transformation; no characteristic</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">fot</code></td>
+<td class="entry"><code class="property">xt_extensions_on</code> false</td>
+<td class="entry"><code class="literal">formatting-<wbr>instruction</code> and <code class="literal">file<span class="nb">-c</span>opy</code>, as under every backend</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rtf</code></td>
+<td class="entry"><code class="property">rtf_extensions</code></td>
+<td class="entry">twelve characteristics (<code class="methodname">Interpreter<wbr>.match_<wbr>rtf_<wbr>extension</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">tex</code></td>
+<td class="entry"><code class="property">tex_extensions</code></td>
+<td class="entry">fifteen characteristics (<code class="methodname">Interpreter<wbr>.match_<wbr>tex_<wbr>extension</code>); the classes <code class="literal">page<span class="nb">-f</span>loat</code> and <code class="literal">page<span class="nb">-f</span>ootnote</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">html</code></td>
+<td class="entry"><code class="property">html_extensions</code></td>
+<td class="entry">one characteristic, <code class="literal">scroll-<wbr>title</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mif</code></td>
+<td class="entry"><code class="property">mif_extensions</code></td>
+<td class="entry">three characteristics; the class <code class="literal">index-<wbr>entry</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pdf</code>, <code class="literal">canvas</code></td>
+<td class="entry"><code class="property">rtf_extensions</code> and <code class="property">pdf_extensions</code></td>
+<td class="entry">the twelve of <code class="literal">rtf</code>, of which the backend reads six, and twenty-six of its own (<code class="methodname">Interpreter<wbr>.match_<wbr>pdf_<wbr>extension</code>); the class <code class="literal">page<span class="nb">-f</span>ootnote</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">For a characteristic,
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>
+        asks the tables of the backends that are switched on, in a
+        fixed order: <code class="literal">rtf</code>, <code class="literal">pdf</code>,
+        <code class="literal">html</code>, <code class="literal">mif</code>,
+        <code class="literal">tex</code>. A table answers with a kind and a
+        number, the <em class="emphasis">setter</em>; the procedure makes a
+        prototype of that kind with the next free index, writes the
+        number into its field <code class="property">ext_setter</code>, and
+        finishes it as any characteristic. The backend's
+        <code class="function">set_ic</code> looks at that field first: a
+        number that is not 0 is one of its own, and it reads the value
+        from the field of the kind
+        (<a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a> for the PDF backend). An
+        identifier no table knows -- any identifier under
+        <code class="literal">sgml</code> or <code class="literal">fot</code> -- becomes a
+        characteristic of the kind <code class="constant">IC_IGNORED</code>: it
+        can be given any value anywhere, is inherited, can be asked
+        with <code class="literal">inherited-</code>, and no backend makes
+        anything of it. It is told to the builder like any other; what
+        is missing is an arm for it at the far end
+        (<a class="xref" href="dev-processing.html#dev-processing-ignored">Section 10.10.10</a>).</p>
+<p class="para">For a class,
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>
+        has two halves. With <code class="property">xt_extensions_on</code>
+        the identifier is one of the transformation's nine
+        (<code class="constant">FOC_ELEMENT</code> ...
+        <code class="constant">FOC_DIRECTORY</code>,
+        <code class="constant">FOC_FILE_COPY</code>), and any other is bound to
+        <code class="constant">FOC_SEQUENCE</code>. Without it the identifier
+        is bound to <code class="constant">FOC_UNKNOWN</code>, a class that
+        takes every keyword and puts nothing around its content,
+        unless it is one of two that are bound everywhere, or one the
+        backend of the run has. The flag
+        <code class="property">xt_extensions_on</code> is no field of the
+        interpreter: it is a cell of the module, shared by everything
+        in the process
+        (<a class="xref" href="dev-rules.html#dev-rules-shared">Section 9.11.13</a>).</p>
+<p class="para">The keywords that the classes of the transformation take
+        for themselves (<code class="literal">gi:</code>,
+        <code class="literal">attributes:</code>,
+        <code class="literal">system<span class="nb">-i</span>d:</code> ...) are in no table at all.
+        They are known by their names in
+        <code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>, as the
+        original compares them, because a class of an extension cannot
+        add to the syntactic keys.</p>
+<p class="para">External procedures have a table of their own,
+        <code class="property">external_<wbr>proc_<wbr>table</code>: every primitive of
+        the standard is entered under
+        <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//</span><wbr>Procedure::</code> and its
+        name by <code class="methodname">Interpreter<wbr>.install_<wbr>primitive</code>,
+        and a procedure that is an extension under its own public
+        identifier, without being bound to a name
+        (<code class="methodname">Interpreter<wbr>.install_<wbr>x_<wbr>primitive</code>).
+        They do not depend on the backend
+        (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>).</p>
+</section>
+</section>
+<section id="dev-rules-definitions" class="section">
+<h2 class="title"><span class="label">9.6. </span>Definitions: Kept at Load, Compiled and Evaluated at First Use</h2>
+<p class="para"><span id="dev-rules-definitions-indexterm-1" class="indexterm"></span><span id="dev-rules-definitions-indexterm-2" class="indexterm"></span>Reading a part does little.
+      <code class="methodname">SchemeParser<wbr>.do_<wbr>define</code> parses the form
+      into an <code class="classname">Expression</code> -- a procedure
+      definition into a lambda expression -- and stores it on the
+      identifier with the part it was read in and its place
+      (<code class="methodname">Identifier<wbr>.set_<wbr>expression</code>). Nothing is
+      compiled and nothing evaluated. What reading does decide is
+      which of several definitions stays:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a name defined by what is built in (a primitive, a
+          procedure of the prolog, a class) has the part index
+          <code class="literal">0xFFFFFFFF</code>, and any definition replaces
+          it;</p>
+</li>
+<li class="listitem"><p class="para">a name defined in an earlier part keeps that definition,
+          and nothing is said (<a class="xref" href="definitions.html#definitions-once">Section 3.2, “A name stands for one value” in <cite>User's Guide</cite></a>,
+          <a class="xref" href="specifications.html#specifications-use">Section 34.4, “What a specification gets from those it uses” in <cite>User's Guide</cite></a>);</p>
+</li>
+<li class="listitem"><p class="para">a name defined in the same part is an error, "identifier
+          ... already defined in same part", with a second line that
+          says where the first definition was
+          (<code class="methodname">Interpreter<wbr>.emit_aux</code>), and the
+          first stays.</p>
+</li>
+</ul>
+</div>
+<p class="para">The value comes later, from
+      <code class="methodname">Identifier<wbr>.compute_<wbr>value</code>, which has one
+      argument that matters, <code class="literal">force</code>. It answers the
+      value if there is one. Otherwise it compiles the expression,
+      once, and evaluates it on a <code class="classname">VM</code> of its own
+      if it was told to force, or if the expression can be evaluated
+      without a node and without anything that is not known yet
+      (<code class="methodname">Expression<wbr>.can_eval</code>). The value is
+      kept on the identifier for the rest of the run, an error value
+      too. A definition that is asked for while it is being computed
+      refers to itself: "loop in specification of value of ...".</p>
+<p class="para">It is called from two places. Where a reference to a name of
+      the top level is compiled, without force: a definition that is a
+      constant becomes a constant in the code that refers to it, and
+      a name nothing defines is "reference to undefined variable"
+      there. And where the instruction for such a reference runs,
+      with force, for what could not be evaluated before. Since the
+      bodies of the rules are compiled in
+      <code class="methodname">Interpreter<wbr>.compile</code>, three moments
+      follow at which an error of a stylesheet is said:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">While the stylesheet is read</dt>
+<dd class="listitem"><p class="para">What the parser says of the document, what the reader
+            says of a form (a parenthesis, an unknown form at the
+            top), a second definition in one part, a malformed
+            pattern, a declaration that is refused.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">When the rules are compiled, behind the document's parse</dt>
+<dd class="listitem"><p class="para">A name nothing defines, in the body of a rule and in
+            every definition a rule reaches, however deep and whether
+            or not any node will ever take that way; an error in a
+            definition that is a constant, such as
+            <code class="literal">(define bad (car 1))</code>, once; and behind
+            all of those an initial value that its characteristic does
+            not take.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">While a node is processed</dt>
+<dd class="listitem"><p class="para">Everything that depends on the node or on a procedure
+            being called; said each time it happens
+            (<a class="xref" href="appendix-messages.html#appendix-messages-run">Section C.5, “The engine, processing a document” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A definition that no rule reaches is never compiled, and
+      what is wrong in it is never said. The stylesheet
+      <code class="filename made">late.dsl</code> has four definitions and
+      two rules, of which the second uses
+      <code class="literal">bad</code> for one of two paragraphs. This is its
+      body, which begins in the fifth line of the file:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> never (car nowhere))
+(<span class="k">define</span> twice <span class="n">1</span>)
+(<span class="k">define</span> twice <span class="n">2</span>)
+(<span class="k">define</span> bad (car <span class="n">1</span>))
+(<span class="k">element</span> doc (<span class="k">make</span> sequence (literal <span class="s">"doc:"</span>) (process-children)))
+(<span class="k">element</span> p
+  (<span class="k">make</span> sequence
+    (literal (<span class="k">if</span> (equal? (attribute-string <span class="s">"kind"</span>) <span class="s">"x"</span>) bad <span class="s">"ok"</span>))
+    (literal <span class="s">"."</span>)))</code></pre>
+<pre class="screen">
+dazzle:late.dsl:7:15:E: identifier "twice" already defined in same part
+dazzle:late.dsl:6:1: first definition was here
+dazzle:late.dsl:8:12:E: 1st argument for primitive "car" of wrong type: "1" not a pair
+doc:ok.two</pre>
+<p class="para">Nothing is said of <code class="literal">never</code>. The error in
+      <code class="literal">bad</code> is said once, before the first node is
+      processed, and the paragraph that needs it is then processed as
+      if it had no rule.</p>
+<p class="para"><span id="dev-rules-definitions-indexterm-3" class="indexterm"></span>The interpreter counts in two fields.
+      <code class="property">sheet_<wbr>errors</code> is what the parses of the
+      specification's documents reported, added up by
+      <code class="function">load_stylesheet</code> and
+      <code class="methodname">DssslSpecEventHandler<wbr>.load_<wbr>external_doc</code>.
+      <code class="property">error_<wbr>count</code> is every message of the
+      severity error that the interpreter itself said, at any of the
+      three moments (<code class="methodname">Interpreter.emit</code>).
+      <code class="function">status_of</code> ends a run with 1 if either is
+      not 0; the output is written all the same, as far as the rules
+      stand (<a class="xref" href="dev-cli.html#dev-cli-status">Section 16.10.1</a>). While the stylesheet
+      is read the interpreter's field
+      <code class="property">msg_hold</code> is set, and both the parser and
+      the interpreter lay their messages into it instead of writing
+      them; the command line writes them behind the messages of the
+      document's parse, where the original has them. What the
+      compiling says comes after that.</p>
+<p class="para">Three more things are kept at load and settled later in the
+      same way.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Units</dt>
+<dd class="listitem"><p class="para"><span id="dev-rules-definitions-indexterm-4" class="indexterm"></span>A <code class="literal">define<span class="nb">-u</span>nit</code>
+            (<code class="methodname">SchemeParser<wbr>.do_<wbr>define_unit</code>)
+            stores its expression on a <code class="classname">Unit</code>
+            with part and place, under the same three rules as a
+            definition. <code class="methodname">Unit.try_<wbr>compute</code>
+            evaluates it when a number with that unit is first
+            resolved, and answers "loop in specification of value of unit ..." or "bad value specified for unit ..." then.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Initial values</dt>
+<dd class="listitem"><p class="para"><span id="dev-rules-definitions-indexterm-5" class="indexterm"></span>A <code class="literal">declare-<wbr>initial-<wbr>value</code>, and the last
+            argument of a <code class="literal">declare-<wbr>characteristic</code>,
+            go to
+            <code class="methodname">Interpreter<wbr>.install_<wbr>initial_<wbr>value</code>,
+            which keeps the identifier and the expression in two
+            arrays side by side. The first expression for a
+            characteristic stays; a second in the same part is
+            "initial value already declared for characteristic ... in same part".
+            <code class="methodname">Interpreter<wbr>.compile_<wbr>initial_<wbr>values</code>
+            turns each into a characteristic -- a value the optimizer
+            has resolved through the converter of its kind
+            (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>), anything
+            else as code that is evaluated where the value is asked
+            for -- and makes of all of them one style,
+            <code class="property">initial_<wbr>style_obj</code>, which the
+            processing lays around the whole document
+            (<a class="xref" href="characteristics.html#characteristics-initial">Section 9.5, “Setting the initial values” in <cite>User's Guide</cite></a>). A literal
+            goes the second way too, so a value of the wrong kind is
+            reported once, when the style is first laid down: behind
+            everything the compiling of the rules says.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The default language</dt>
+<dd class="listitem"><p class="para">A <code class="literal">declare-<wbr>default-<wbr>language</code> keeps
+            its expression;
+            <code class="methodname">Interpreter<wbr>.compile_<wbr>default_<wbr>language</code>
+            evaluates it and refuses what is no language.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-rules-modes" class="section">
+<h2 class="title"><span class="label">9.7. </span>Rules and Modes</h2>
+<p class="para"><span id="dev-rules-modes-indexterm-1" class="indexterm"></span><span id="dev-rules-modes-indexterm-2" class="indexterm"></span>A <code class="classname">ProcessingMode</code> is the rules of one
+      mode. The interpreter has one without a name, the initial mode
+      (<code class="property">initial_mode</code>), and makes a named one the
+      first time its name is met, in a <code class="literal">mode</code> form or
+      in a <code class="literal">with<span class="nb">-m</span>ode</code>
+      (<code class="methodname">Interpreter<wbr>.lookup_<wbr>processing_mode</code>).
+      Every named mode has the initial mode as its
+      <code class="property">initial</code>; the initial mode has none. A mode
+      that was only ever named in a <code class="literal">with<span class="nb">-m</span>ode</code> is
+      not <code class="methodname">ProcessingMode<wbr>.defined</code>, and
+      <code class="methodname">Interpreter<wbr>.check_<wbr>mode_<wbr>defined</code> says
+      so.</p>
+<p class="para">The reader has a current mode,
+      <code class="property">def_mode</code>, which is the initial mode outside
+      a <code class="literal">mode</code> form and the form's mode inside it
+      (<code class="methodname">SchemeParser<wbr>.do_mode</code>). Five forms add
+      a rule to it, each through
+      <code class="methodname">ProcessingMode<wbr>.add_rule</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 48%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">What is added</th>
+<th class="entry" scope="col">Written as</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">element</code></td>
+<td class="entry">one rule with the pattern <code class="methodname">Pattern<wbr>.convert</code> makes of what stands behind the word</td>
+<td class="entry"><code class="constant">RF_ELEMENT</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">or<span class="nb">-e</span>lement</code> (with <code class="option"><span class="nb">-2</span></code>)</td>
+<td class="entry">one rule for each pattern of the list, all with the same action</td>
+<td class="entry"><code class="constant">RF_ELEMENT</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">default</code></td>
+<td class="entry">one rule whose pattern is an element of any name</td>
+<td class="entry"><code class="constant">RF_DEFAULT</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">id</code></td>
+<td class="entry">one rule whose pattern is an element of any name with a qualifier for its ID</td>
+<td class="entry"><code class="constant">RF_ID</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">root</code></td>
+<td class="entry">a root rule: no pattern</td>
+<td class="entry"><code class="constant">RF_ROOT</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-rules-modes-indexterm-3" class="indexterm"></span><span id="dev-rules-modes-indexterm-4" class="indexterm"></span>A rule is two records. The <code class="classname">Action</code> is
+      its body: the expression, the instructions compiled from it,
+      the part it was read in (<code class="property">part_index</code>), its
+      place, and the form it was written as, which a backend that
+      says which rule made what needs
+      (<a class="xref" href="dev-processing.html#dev-processing-rule">Section 10.10.8</a>). The
+      <code class="classname">Rule</code> is an action with a pattern, or with
+      none for a root rule. Several rules may share one action;
+      <code class="methodname">Action<wbr>.compile</code> compiles it at the first
+      asking and not again.</p>
+<p class="para"><span id="dev-rules-modes-indexterm-5" class="indexterm"></span>There is a second kind of rule. With <code class="option"><span class="nb">-2</span></code> a
+      body that begins with a keyword is no expression but a list of
+      characteristics, and the rule is a <em class="emphasis">style
+      rule</em> (<code class="methodname">SchemeParser<wbr>.parse_<wbr>rule_body</code>,
+      <a class="xref" href="conformance.html#conformance-style-rules">Section 36.7.1, “Rules” in <cite>User's Guide</cite></a>): it makes no flow
+      object, it sets characteristics for whatever the construction
+      rule of the node makes. The kind is
+      <code class="constant">RT_STYLE</code> or
+      <code class="constant">RT_CONSTRUCTION</code>, and a mode keeps the two
+      apart in two sets of the same four lists: the root rules, the
+      element rules as they came, the element rules sorted, and the
+      index over the sorted ones. A stylesheet without style rules
+      never makes the second set, and nothing of it is looked
+      at.</p>
+<p class="para"><code class="methodname">ProcessingMode<wbr>.add_rule</code> appends an
+      element rule to the list as it came. A root rule it puts into
+      its place at once, by comparing it with those before it, and
+      where a construction rule meets another of the same part it
+      says "root rule already defined in same part with same importance". The element rules are put in order
+      later, by <code class="methodname">Interpreter<wbr>.compile</code>, which
+      for each mode calls
+      <code class="methodname">ProcessingMode<wbr>.compile</code> and
+      <code class="methodname">ProcessingMode<wbr>.build_<wbr>sorted</code>.</p>
+<p class="para"><code class="methodname">ProcessingMode<wbr>.compile</code> compiles the
+      actions: the style rules before the construction rules, the root
+      rules before the element rules, and the element rules from the
+      last to the first, as the original does because its list grows
+      at the front. The order shows in the order of the messages a
+      compilation gives. The body of a construction rule is compiled
+      with a check behind it that its value is a sosofo
+      (<code class="methodname">Insn.make_<wbr>check_<wbr>sosofo</code>); a style
+      rule's is not.</p>
+<p class="para"><span id="dev-rules-modes-indexterm-6" class="indexterm"></span><code class="methodname">ProcessingMode<wbr>.build_<wbr>sorted</code> copies the
+      element rules and sorts the copy
+      (<code class="methodname">ProcessingMode<wbr>.sort_<wbr>rules</code>). For every
+      rule it first works out a key of eleven numbers
+      (<code class="constant">KEY_STRIDE</code>): the part, whether there is a
+      pattern, and the nine numbers of the pattern's specificity
+      (<a class="xref" href="dev-rules.html#dev-rules-specificity">Section 9.8.1</a>). Then it sorts the
+      numbers of the rules by their keys with a merge sort that keeps
+      the order of what compares equal.
+      <code class="methodname">ProcessingMode<wbr>.compare_keys</code> puts the
+      smaller part first and, within a part, the larger number in the
+      first place of the specificity that differs.</p>
+<p class="para"><span id="dev-rules-modes-indexterm-7" class="indexterm"></span>Sorted, the rules of the DocBook stylesheets are some two
+      thousand in one list, and trying a node against each would be a
+      thousand patterns a node. So over the sorted list lies an index
+      by the name of the element,
+      <code class="classname">GroveRules</code>, made the first time a node
+      of a grove asks
+      (<code class="methodname">ProcessingMode<wbr>.grove_<wbr>rules_for</code>).
+      <code class="methodname">GroveRules<wbr>.build</code> goes through the
+      sorted list once. A rule whose pattern can only match an element
+      of one name (<code class="methodname">Pattern<wbr>.must_<wbr>have_gi</code>) goes
+      into the list of that name, an
+      <code class="classname">ElementRules</code>; a rule that could match any
+      element goes into every list there is so far and into the list
+      of the others, <code class="property">other_<wbr>rules</code>, with which
+      every new list begins.
+      <code class="methodname">GroveRules<wbr>.rules_for</code> answers the list
+      for a node's name, or the list of the others where no rule names
+      it. The index is one for each grove, because a name of a pattern
+      is folded as the document it is held against folds names
+      (<a class="xref" href="dev-rules.html#dev-rules-fold">Section 9.11.20</a>), and a run may have several
+      groves.</p>
+</section>
+<section id="dev-rules-patterns" class="section">
+<h2 class="title"><span class="label">9.8. </span>Patterns</h2>
+<p class="para"><span id="dev-rules-patterns-indexterm-1" class="indexterm"></span><span id="dev-rules-patterns-indexterm-2" class="indexterm"></span>A <code class="classname">Pattern</code> is a chain of
+      <code class="classname">Element</code> records,
+      <code class="property">ancestors</code>: the first is for the node
+      itself, the second for its parent, and so on. An element is a
+      name (empty: any), how often it may stand in the chain
+      (<code class="property">min_repeat</code>,
+      <code class="property">max_repeat</code>; once, unless the pattern says
+      otherwise), and a list of
+      <code class="classname">Qualifier</code> records. A qualifier is one
+      record for all ten kinds of the original, told apart by
+      <code class="property">kind</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 40%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Satisfied by a node</th>
+<th class="entry" scope="col">Written</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">QK_ATTR</code></td>
+<td class="entry">whose attribute of that name has that value</td>
+<td class="entry">a list of names and values behind the element's name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_ATTR_HAS</code>, <code class="constant">QK_ATTR_<wbr>MISSING</code></td>
+<td class="entry">that has a value for the attribute, or has none</td>
+<td class="entry"><code class="literal">#t</code> or <code class="literal">#f</code> in the place of the value</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_ID</code></td>
+<td class="entry">whose ID is that, or whose attribute declared with <code class="literal">declare-<wbr>id-<wbr>attribute</code> has that value</td>
+<td class="entry"><code class="literal">id:</code>, and the form <code class="literal">id</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_CLASS</code></td>
+<td class="entry">whose attribute declared with <code class="literal">declare-<wbr>class-<wbr>attribute</code> has that value; never, with none declared</td>
+<td class="entry"><code class="literal">class:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_POSITION</code></td>
+<td class="entry">that is the first or the last among its siblings, of its name or of any</td>
+<td class="entry"><code class="literal">position:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_ONLY</code></td>
+<td class="entry">that is the only one among its siblings, of its name or of any</td>
+<td class="entry"><code class="literal">only:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_CHILDREN</code></td>
+<td class="entry">that has, for every element of the list, a child that matches it</td>
+<td class="entry"><code class="literal">children:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">QK_PRIORITY</code>, <code class="constant">QK_IMPORTANCE</code></td>
+<td class="entry">every node: they only count in the specificity</td>
+<td class="entry"><code class="literal">priority:</code>, <code class="literal">importance:</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="methodname">Pattern<wbr>.convert</code> makes a pattern of
+      the datum the reader read behind <code class="literal">element</code>: a
+      string or a symbol is one element of that name, the value
+      <code class="literal">#t</code> one of any name, a list a chain. In a list
+      the names stand as the document nests them, the node's own name
+      last, so the converter collects the elements in that order and
+      adds them to the pattern backwards. A list inside the list
+      gives attribute qualifiers to the name before it. Everything
+      written with a keyword, and <code class="literal">#t</code> as a member of
+      a list, is taken only with <code class="option"><span class="nb">-2</span></code>; without it a
+      keyword in a pattern is "... cannot occur in a pattern", the
+      rule is not added, and its body is read all the same. The
+      converter has nine messages for what is malformed, and the
+      fixture <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>pat3.dsl</code> walks
+      all of them.</p>
+<p class="para"><span id="dev-rules-patterns-indexterm-3" class="indexterm"></span><code class="methodname">Pattern<wbr>.matches</code> holds the chain
+      against a node, and
+      <code class="methodname">Pattern<wbr>.match_<wbr>ancestors1</code> does the
+      work: an element must match the node and then, as often as its
+      least number asks, the nodes above it; behind that the rest of
+      the chain is tried at each further step up to the largest
+      number. <code class="methodname">Element<wbr>.matches</code> asks three
+      things: that the node is an element, that its name is the
+      pattern's if the pattern has one, and every qualifier
+      (<code class="methodname">Qualifier<wbr>.satisfies</code>). The names of
+      elements and attributes are compared as
+      <a class="xref" href="dev-rules.html#dev-rules-fold">Section 9.11.20</a> says.</p>
+<section id="dev-rules-specificity" class="section">
+<h3 class="title"><span class="label">9.8.1. </span>Specificity Is Nine Numbers in a Fixed Order</h3>
+<p class="para"><span id="dev-rules-specificity-indexterm-1" class="indexterm"></span><code class="methodname">Pattern<wbr>.compute_<wbr>specificity</code> fills
+        nine numbers, to which every element of the chain adds
+        (<code class="methodname">Element<wbr>.contribute_<wbr>specificity</code>,
+        <code class="methodname">Qualifier<wbr>.qualifier_<wbr>specificity</code>).
+        They are compared from the first to the last, and the larger
+        number in the first place that differs makes the more
+        specific pattern:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Place</th>
+<th class="entry" scope="col">What counts into it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SPEC_IMPORTANCE</code></td>
+<td class="entry">the numbers given with <code class="literal">importance:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_ID</code></td>
+<td class="entry">one for each ID qualifier</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_CLASS</code></td>
+<td class="entry">one for each class qualifier</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_GI</code></td>
+<td class="entry">for each element with a name, its least number of repeats: the length of the chain</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_REPEAT</code></td>
+<td class="entry">one less for each element that may repeat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_PRIORITY</code></td>
+<td class="entry">the numbers given with <code class="literal">priority:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_ONLY</code></td>
+<td class="entry">one for each qualifier <code class="literal">only:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_POSITION</code></td>
+<td class="entry">one for each qualifier <code class="literal">position:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SPEC_ATTRIBUTE</code></td>
+<td class="entry">one for each attribute qualifier</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So a longer chain of names beats any number of attributes,
+        and an attribute decides only between patterns that name the
+        same number of elements. The elements of a
+        <code class="literal">children:</code> list count as if they stood in
+        the chain. The pattern of a <code class="literal">default</code> rule
+        has nine zeros and is less specific than any pattern with a
+        name.</p>
+</section>
+</section>
+<section id="dev-rules-match" class="section">
+<h2 class="title"><span class="label">9.9. </span>How the Rule for a Node Is Found</h2>
+<p class="para"><span id="dev-rules-match-indexterm-1" class="indexterm"></span><span id="dev-rules-match-indexterm-2" class="indexterm"></span>The processing asks one question, again and again:
+      <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code> with a node
+      and a cursor. The cursor is a
+      <code class="classname">Specificity</code>, three fields: which kind of
+      rule is being looked through (<code class="property">rule_type</code>),
+      whether the search has left the mode for the initial mode
+      (<code class="property">to_initial</code>), and the place in the list
+      where it goes on (<code class="property">next_rule_<wbr>index</code>). A fresh
+      cursor stands at the first style rule of the mode itself. Each
+      call answers the next rule that applies and moves the cursor
+      behind it, so that the same call again answers the one after;
+      it answers nothing when there is no further rule. The
+      processing calls it in a loop for each node, pushing every style
+      rule it gets and stopping at the first construction rule, and
+      <code class="literal">next<span class="nb">-m</span>atch</code> calls it once more with the
+      cursor where that left it
+      (<a class="xref" href="dev-processing.html">Chapter 10</a>).</p>
+<p class="para">For an element the search runs through four lists, in this
+      order, and each is a list that
+      <code class="methodname">GroveRules<wbr>.rules_for</code> gave for the
+      node's name:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">the style rules of the mode;</p>
+</li>
+<li class="listitem"><p class="para">the style rules of the initial mode, if the mode has a
+          name;</p>
+</li>
+<li class="listitem"><p class="para">the construction rules of the mode;</p>
+</li>
+<li class="listitem"><p class="para">the construction rules of the initial mode, if the mode
+          has a name.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="methodname">ProcessingMode<wbr>.find_<wbr>element_<wbr>match</code>
+      steps from the style rules to the construction rules,
+      <code class="methodname">ProcessingMode<wbr>.find_<wbr>element_<wbr>match_one</code>
+      from the mode to the initial mode, and
+      <code class="methodname">ProcessingMode<wbr>.scan_<wbr>element_<wbr>rules</code> goes
+      through one list from the cursor on and takes the first rule
+      whose pattern matches. Within a list the order is the order of
+      the sort, so of the construction rules of a mode that match a
+      node, the one that is taken is decided by these, each only where
+      those before it are equal:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">the part: a rule of a part that comes earlier in the
+          list of parts wins over any rule of a later part, however
+          specific that one is;</p>
+</li>
+<li class="listitem"><p class="para">the specificity of the pattern, place by place
+          (<a class="xref" href="dev-rules.html#dev-rules-specificity">Section 9.8.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">the order in which the rules were read: the first
+          wins, and the tie is reported
+          (<a class="xref" href="dev-rules.html#dev-rules-tie">Section 9.11.17</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The mode comes before all three: a rule of the mode a node
+      is processed in is taken before any rule of the initial mode,
+      also before one of an earlier part
+      (<a class="xref" href="modes.html#modes-fallback">Section 11.3, “A mode says only what is different” in <cite>User's Guide</cite></a>). And the rule of the user's
+      book that the rule which says the most about a node wins
+      (<a class="xref" href="rules.html#rules-which">Section 8.4, “Which rule applies” in <cite>User's Guide</cite></a>) is the second line, true within
+      a part.</p>
+<p class="para"><span id="dev-rules-match-indexterm-3" class="indexterm"></span>Where the cursor stands after a hit is decided by
+      <code class="methodname">ProcessingMode<wbr>.element_<wbr>rule_<wbr>advance</code>.
+      After a style rule it stands at the next rule: every style rule
+      that matches is meant to apply. After a construction rule it
+      stands behind the whole run of rules that are as specific as the
+      one taken, so that <code class="literal">next<span class="nb">-m</span>atch</code> goes on to a
+      rule that is less specific, never to a twin. On its way through
+      that run the procedure tries each of them against the node, and
+      if one matches it says, at the place of the element in the
+      document:</p>
+<pre class="screen">
+dazzle:doc.sgml:6:5:E: node matches more than one pattern with the same specificity</pre>
+<p class="para">For a node that is no element there is little to find. The
+      root of a grove gets the root rules
+      (<code class="methodname">ProcessingMode<wbr>.find_<wbr>root_<wbr>match</code>), by
+      the same four steps; they are few, kept in order as they are
+      added, and need no pattern. Any other node -- a character, a
+      processing instruction -- gets no rule from
+      <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code>, and what the
+      processing does with a node without a rule is
+      <a class="xref" href="rules.html#rules-none">Section 8.2, “No rules at all” in <cite>User's Guide</cite></a>.</p>
+<p class="para">To find out why a rule was or was not taken for a node, this
+      is what there is to look at. A rule that is not in the lists was
+      not added: the reader said why while it read (a pattern, a form
+      of <code class="option"><span class="nb">-2</span></code> without the option). A rule that is there
+      and loses, loses by one of the three lines above, and the first
+      of them is the one that surprises: a rule in a specification
+      that is used can never beat a rule for the same node in the
+      specification that uses it. A rule that should have matched and
+      did not is a question of names and attributes
+      (<a class="xref" href="dev-rules.html#dev-rules-fold">Section 9.11.20</a>). And a backend that writes
+      pages can say for every line of a page which rule made it and
+      from which rule that one was reached
+      (<a class="xref" href="dev-pages.html#dev-pages-rules">Section 14.10</a>).</p>
+</section>
+<section id="dev-rules-extension" class="section">
+<h2 class="title"><span class="label">9.10. </span>A New Characteristic or Flow Object Class of a Backend</h2>
+<p class="para"><span id="dev-rules-extension-indexterm-1" class="indexterm"></span>An extension is bound in one place and said in five. The
+      binding decides what a stylesheet gets; the other places are
+      lists and sentences that would be wrong without it, and each has
+      a test that fails when it is forgotten. The order below is the
+      order in which to do it.</p>
+<p class="para">For a characteristic, with the PDF backend as the
+      example:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The table.</em> A branch in
+          <code class="methodname">Interpreter<wbr>.match_<wbr>pdf_<wbr>extension</code>:
+          the last part of the public identifier, the kind of its
+          value, and the next setter number. The other backends have
+          <code class="methodname">Interpreter<wbr>.match_<wbr>rtf_<wbr>extension</code> and
+          <code class="methodname">Interpreter<wbr>.match_<wbr>tex_<wbr>extension</code>;
+          those of <code class="literal">html</code> and
+          <code class="literal">mif</code> are compared in
+          <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>
+          itself. The kind is one of those there are; a value of a
+          kind there is not yet is another piece of work
+          (<a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The backend.</em> A branch for the
+          setter number in the backend's reader:
+          <code class="methodname">PdfFOTBuilder<wbr>.set_ic</code>, which writes
+          the value into a field of the characteristics it is
+          collecting (<code class="classname">PdfChars</code>,
+          <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>);
+          <code class="methodname">RtfFOTBuilder<wbr>.set_<wbr>extension_ic</code>,
+          <code class="methodname">TeXFOTBuilder<wbr>.set_<wbr>extension_ic</code>,
+          <code class="methodname">MifFOTBuilder<wbr>.set_<wbr>extension_ic</code> and
+          <code class="methodname">HtmlFOTBuilder<wbr>.set_ic</code> for the
+          others. For content that is recorded and played back
+          (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>) a recorded characteristic is
+          copied with its setter and the fields a truth value, a
+          number, a symbol, a string or a length lies in
+          (<code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code>); a value
+          the backend reads as an object is copied only for the kinds
+          that routine names -- a colour, an inline space, the list of
+          dashes, the page models, a column set model, a character of
+          an ignored kind -- and one of another kind owes it a line
+          (<a class="xref" href="dev-processing.html#dev-processing-saved">Section 10.10.11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The list.</em> The whole public
+          identifier as a line of
+          <code class="methodname">Extensions<wbr>.characteristics</code>
+          (<a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>). The language
+          server learns from this list what there is to ask the
+          interpreter about;
+          <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> fails on a name
+          the tables compare and the list has not.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The language server.</em> A sentence on
+          what it is for, by the last part of the identifier, in
+          <code class="methodname">notes<wbr>.extension</code>
+          (<code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>notes<wbr>.scaly</code>);
+          without it the same test says "nothing said of what it is
+          for". And the number of identifiers that are offered inside
+          a <code class="literal">declare-<wbr>characteristic</code>, which
+          <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> holds exactly:
+          forty-two at this writing
+          (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The book.</em> The two appendices of
+          reference are made from what
+          <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> printed when the
+          examples were recorded,
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>37-<wbr>reference/<wbr>expected/<wbr>knowledge.out</code>:
+          it is recorded anew
+          (<b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h --r</span>ecor<span class="nb">d 3</span>7<span class="nb">-r</span>eference</b>),
+          and <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> makes the
+          chapters again. A line of the book's own on the new name
+          goes into <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code> under
+          <code class="literal">[extension-<wbr>characteristic]</code>; a name without
+          one takes the language server's sentence.
+          <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code> stops at a line
+          for a name the engine does not have
+          (<a class="xref" href="dev-books.html">Chapter 20</a>). What the characteristic does
+          is said in the chapter on extensions
+          (<a class="xref" href="extensions.html#extensions-own">Section 37.5, “dazzle's own” in <cite>User's Guide</cite></a>) and in the README, which
+          is the record of what the engine has
+          (<a class="xref" href="dev-change.html">Chapter 21</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A fixture.</em> One in the backend's own
+          suite that sets the characteristic and shows what it changes
+          (<a class="xref" href="dev-layout.html#dev-layout-measured">Section 13.17</a> for pages).</p>
+</li>
+</ol>
+</div>
+<p class="para">One thing about the declaration belongs to whoever writes
+      the sentence for the user. The third argument of a
+      <code class="literal">declare-<wbr>characteristic</code> is the initial value,
+      and it goes through the converter of the kind before the first
+      node is processed. A value the kind does not take is an error
+      of every stylesheet that declares the characteristic so, whether
+      or not it ever sets it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> break-after-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-after-chars"</span> <span class="n">#f</span>)</code></pre>
+<pre class="screen">
+dazzle:char.dsl:6:60:E: invalid value for "break-after-chars" characteristic</pre>
+<p class="para">The kind of this one is a string, and the value that means
+      "none" is the empty string; the pages are written all the same,
+      and the status is 1. Under a backend that does not bind
+      the identifier the same declaration says nothing, since a
+      characteristic that is ignored takes any value.</p>
+<p class="para">For a flow object class more is owed, because a class is
+      more than a name:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The number.</em> A constant
+          <code class="literal">FOC_...</code> in
+          <code class="classname">ELObj</code>, and
+          <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code> if the
+          class takes no content.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The binding.</em> A comparison of the
+          public identifier in
+          <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>,
+          under the switch of the backend that has the class -- and,
+          for a class without content, under every backend
+          (<a class="xref" href="dev-rules.html#dev-rules-atomic">Section 9.11.14</a>). A class of the
+          transformation is also named in
+          <code class="methodname">Convert<wbr>.is_<wbr>transform_foc</code>, and its
+          keywords in
+          <code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What it takes and does.</em> Which
+          keywords the class has for itself and where their values are
+          kept (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>); how a
+          flow object of the class is carried out
+          (<code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code>,
+          <a class="xref" href="dev-processing.html">Chapter 10</a>); a call of the builder
+          interface with an arm for every backend
+          (<a class="xref" href="dev-fot.html#dev-fot-sink">Section 11.6.1</a>) and a record for when it is
+          played back (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The question.</em> The external
+          procedure <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> asks the
+          declaration itself what an identifier would be bound to
+          (<code class="methodname">Primitive<wbr>.flow_<wbr>object_<wbr>class_prim</code>),
+          so it knows a new class of an extension without a change.
+          It tells the classes of the standard from those of the
+          backends by their numbers: a new number in the range of the
+          standard's that is a backend's own is named there.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The lists, the server, the book.</em> As
+          for a characteristic:
+          <code class="methodname">Extensions<wbr>.flow_<wbr>object_<wbr>classes</code>, and
+          <code class="methodname">Extensions<wbr>.keywords</code> for a keyword
+          known by its name; a sentence in
+          <code class="methodname">notes<wbr>.extension</code>; the number of
+          classes <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> counts,
+          twelve at this writing; the reference recorded anew, and a
+          line under <code class="literal">[extension-<wbr>class]</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para">A procedure that is an extension is the subject of
+      <a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>; of this chapter's places
+      it owes the book's, under
+      <code class="literal">[extension-<wbr>procedure]</code>.</p>
+</section>
+<section id="dev-rules-hold" class="section">
+<h2 class="title"><span class="label">9.11. </span>What Must Hold</h2>
+<section id="dev-rules-generated" class="section">
+<h3 class="title"><span class="label">9.11.1. </span>A File of <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> That Changed Owes the Generator</h3>
+<p class="para">The engine never reads the files of that directory; it
+        reads the strings in <code class="classname">DssslData</code>. After
+        any change there, <b class="command">python<span class="nb">3 t</span>ools/<wbr>dssslgen.py</b>
+        is run and the module committed with the file. A module that
+        is not what the files give is a prolog or a document type
+        that differs from its source without anyone seeing it, so
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> runs the
+        generator with <code class="option"><span class="nb">--c</span>heck</code> and fails.</p>
+<p class="para">Two things follow from how the data is laid down. The
+        files stay ASCII, which the generator enforces. And the stamp
+        must change whenever a text does -- it is a hash over all of
+        them for that reason -- because a directory that is there is
+        taken as it is: with a name that did not follow the texts, a
+        new program would read the document types of an old one. The
+        same test starts the engine from an empty directory, with a
+        home of its own and without <code class="envar">SCALY_HOME</code>, and
+        asks that a stylesheet which uses the prolog and one that
+        names its document type by a public identifier give what they
+        give in the tree.</p>
+</section>
+<section id="dev-rules-gate" class="section">
+<h3 class="title"><span class="label">9.11.2. </span>The Architecture Is Asked Before the Events Are Replaced, for Every Document</h3>
+<p class="para">The gate reads the processing instruction
+        <code class="literal">IS10744 ArcBase</code> out of the events of the
+        parse, and <code class="methodname">ArcEngine<wbr>.transform</code> takes
+        exactly those events away. So
+        <code class="methodname">DssslSpecEventHandler<wbr>.check_<wbr>dsssl_arch</code>
+        stands before
+        <code class="methodname">DssslSpecEventHandler<wbr>.route_<wbr>through_arch</code>
+        in both places that have the pair,
+        <code class="methodname">DssslSpecEventHandler.load</code> and
+        <code class="methodname">DssslSpecEventHandler<wbr>.load_<wbr>external_doc</code>,
+        and a third place that reads a specification's document does
+        the same.</p>
+<p class="para">The gate asks for both the processing instruction and the
+        notation. A document that declares the notation and never
+        names it as a base architecture is no specification;
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>notarc.dsl</code> is such a
+        file, and the self-test of the handler has both kinds of
+        refusal. What comes after the refusal is the engine's own:
+        the run ends with the message and the status 1 and writes
+        nothing, where the original goes on and processes the document
+        without rules.</p>
+</section>
+<section id="dev-rules-pinned" class="section">
+<h3 class="title"><span class="label">9.11.3. </span>What the Walk Keeps Is Copied Out of the Parse, and a Pointer Into It Holds the Region</h3>
+<p class="para"><span id="dev-rules-pinned-indexterm-1" class="indexterm"></span>The parse of each document of a specification lies on a
+        region that
+        <code class="methodname">DssslSpecEventHandler<wbr>.release_<wbr>spec_<wbr>arena</code>
+        gives back when the document's walk is over. Everything the
+        walk keeps therefore lies on the handler's page and points to
+        nothing in the parse: the text of a body is copied; an
+        attribute's string, which the parser lends, is copied where
+        it is stored (<code class="methodname">DssslSpecEventHandler<wbr>.declaration_<wbr>start</code>);
+        and every place that is kept -- the first reference of a
+        header, the place of a document, each record of a body's
+        table -- goes through
+        <code class="methodname">Origin<wbr>.pin_<wbr>location</code>, which copies the
+        chain of origins behind a place, once for each origin.</p>
+<p class="para">These places are read long after the parse: by the message
+        about a missing part, and by every message about an
+        expression, at load or while a node is processed. A new field
+        that keeps something of the parse is pinned or copied the same
+        way. If it is not, nothing fails until a message is printed,
+        and then its place is read from memory that was given
+        back.</p>
+<p class="para">One thing is not copied: a body that names its text by the
+        attribute <code class="tag">content</code> keeps the
+        entity itself, which is the parser's. The walk sets
+        <code class="property">keeps_<wbr>parse</code> for such a document and its
+        region is held. Whoever adds another pointer into the parse
+        either pins it or sets that flag.</p>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code> holds
+        this from outside. Its five fixtures are five messages, since
+        a message is what reads a place after the parse that made it;
+        each is run with the region given back and, with
+        <code class="envar">DZ_SPEC_<wbr>ARENA</code> set to <code class="literal">0</code>, kept
+        to the end, against the same expected output. The hidden
+        option <code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code> prints the
+        handler's counters, and the test asks them too, so that a
+        mechanism that silently stopped working does not pass:</p>
+<pre class="screen">
+specarena: documents released 1, held 0
+specarena: chunks kept 6 of 255 gathered chars</pre>
+</section>
+<section id="dev-rules-chunks" class="section">
+<h3 class="title"><span class="label">9.11.4. </span>The Table of a Body's Places Has an Entry for a Run, Not for a Character</h3>
+<p class="para">The walk adds a <code class="classname">TextChunk</code> only
+        where the text does not go on from the last one: another
+        origin, or an index that does not follow. This is the test the
+        original's text object makes when characters are added to it,
+        and it is not there for speed alone. The parser may deliver a
+        body in very small pieces, down to one event a character, and
+        an entry for each piece is two dozen bytes for every character
+        of a stylesheet, kept to the end of the run. The resolving of
+        a place reads the table the same way either way (the last
+        entry that begins at or before the offset, and so far beyond
+        its place), so nothing a run prints shows whether the test is
+        there. That is why the handler's self-test asks the ratio of
+        entries to characters, and the option above prints it.</p>
+<p class="para">The record that is added is one local variable whose
+        fields are set, not a record made in the argument of the call.
+        Whether the compiler puts a record made there on the stack or
+        on the page depends on the rest of the routine, and on the page
+        it is an allocation for each event: nothing to rely on where
+        the parser makes an event for every character.</p>
+</section>
+<section id="dev-rules-twice" class="section">
+<h3 class="title"><span class="label">9.11.5. </span>A Part Reached by Two Ways Is in the List Twice</h3>
+<p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
+        marks a part only while it walks through what the part uses.
+        The mark finds a loop; it does not remember that a part was
+        seen. A specification that two others use is therefore added
+        to the list each time it is reached, and its bodies are read
+        each time, under another part index.</p>
+<p class="para">For definitions this cannot be seen: the second reading
+        finds every name defined in an earlier part and leaves it. For
+        rules it can. Every rule of such a part is in its mode twice,
+        the second time with a later part, and the copy is what
+        <code class="literal">next<span class="nb">-m</span>atch</code> finds behind the original. In a
+        stylesheet where <code class="literal">top</code> uses
+        <code class="literal">a</code> and <code class="literal">b</code>, both of which
+        use <code class="literal">c</code>, the rule</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p (<span class="k">make</span> sequence (literal <span class="s">"[c "</span> who <span class="s">"]"</span>) (next-match)))</code></pre>
+<p class="para">of <code class="literal">c</code> gives</p>
+<pre class="screen">
+[c a][c a]one[c a][c a]two</pre>
+<p class="para">for two paragraphs. The original builds its list the same
+        way. A change that reads each part once is a change of what
+        stylesheets give, and is made knowingly or not at all; the
+        cost of reading twice, on the other hand, is real for a large
+        part that many use.</p>
+</section>
+<section id="dev-rules-first" class="section">
+<h3 class="title"><span class="label">9.11.6. </span>The First Part of a Document Is the First Header Made for It</h3>
+<p class="para"><code class="methodname">Doc.resolve_<wbr>first_part</code> resolves
+        the first header in the document's list, and headers are made
+        when an ID is first met, by a reference as well as by the
+        specification itself. For the file of <code class="option"><span class="nb">-d</span></code> the
+        walk has run before anyone asks, so the first header is that
+        of the first specification in the text unless an element
+        before it refers to a later one. For another file the headers
+        made by references exist before the file is read at all: an
+        <code class="tag">external-<wbr>specification</code> with a
+        <code class="tag">specid</code> makes one. An
+        <code class="tag">external-<wbr>specification</code> without
+        <code class="tag">specid</code>, which means the first
+        specification of the document, then gets the one the other
+        element named:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"named"</span> <span class="a">document</span>=<span class="s">"lib"</span> <span class="a">specid</span>=<span class="s">"second"</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"plain"</span> <span class="a">document</span>=<span class="s">"lib"</span>&#62;</code></pre>
+<p class="para">With both elements, <code class="literal">plain</code> is the
+        specification <code class="literal">second</code> of the file; with the
+        second element alone it is the first. The original
+        does the same. It is said here so that nobody takes "the first
+        header" for "the first specification" when changing
+        <code class="methodname">Doc.ref_part</code>: making headers in
+        another order changes which specification a stylesheet
+        gets.</p>
+</section>
+<section id="dev-rules-parts" class="section">
+<h3 class="title"><span class="label">9.11.7. </span>The Earlier Part Wins, by a Gate That Each Form Has for Itself</h3>
+<p class="para"><span id="dev-rules-parts-indexterm-1" class="indexterm"></span>That a specification overrides those it uses is no property of
+        the list of parts. It is made, form by form, by comparing the
+        part a thing was defined in with
+        <code class="methodname">Interpreter<wbr>.current_<wbr>part_<wbr>index</code> where
+        the form is read, and the forms do not all compare
+        alike:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 35%"><col style="width: 35%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">Met again in a later part</th>
+<th class="entry" scope="col">Met again in the same part</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">define</code>, <code class="literal">define<span class="nb">-u</span>nit</code></td>
+<td class="entry">the first stays, nothing said</td>
+<td class="entry">an error with the place of the first; the first stays</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>initial-<wbr>value</code>, <code class="literal">declare-<wbr>default-<wbr>language</code></td>
+<td class="entry">the first stays</td>
+<td class="entry">an error; the first stays</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>characteristic</code></td>
+<td class="entry">the first stays; a characteristic the engine has built in may be declared anew</td>
+<td class="entry">an error; the first stays</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>char-<wbr>property</code>, <code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code></td>
+<td class="entry">the first stays</td>
+<td class="entry">an error where the value differs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>language</code></td>
+<td class="entry">the later one replaces the first</td>
+<td class="entry">an error; the first stays</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>, <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code></td>
+<td class="entry">the later one replaces the first, unless an earlier part declared the name as a characteristic</td>
+<td class="entry">the later one replaces the first; only a name the part declared as a characteristic is an error, and stays a characteristic</td>
+</tr>
+<tr class="row"><td class="entry">a rule</td>
+<td class="entry">both are kept; the earlier is tried first</td>
+<td class="entry">both are kept; a tie is said when a node meets it</td>
+</tr>
+<tr class="row"><td class="entry">a declaration element for a character</td>
+<td class="entry">the first stays, by <code class="property">d_part_<wbr>index</code></td>
+<td class="entry">an error where the value differs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two rows that turn the order round are the ones to
+        know. A class that two parts declare under one name with two
+        public identifiers is the class of the part read
+        <em class="emphasis">last</em>, the one furthest down in what is
+        used, because the declaration has no gate of parts of its own
+        and simply binds the name. A new form takes its gate from the
+        form it is most like, and its fixture declares the thing in
+        two parts, both ways round.</p>
+<p class="para">The part index is state that whoever reads forms keeps in
+        step. What is built in is read under
+        <code class="literal">0xFFFFFFFF</code>:
+        <code class="function">install_<wbr>builtins</code> sets that index around
+        the prolog and 0 behind it, and the primitives, classes and
+        characteristics are installed with it, which is how every gate
+        above lets a stylesheet replace them. The definitions of the
+        command line are read as a part before the stylesheet's first
+        and so win over all of them. A bare file of expressions is one
+        part. A new source of forms -- a second prolog, a file a host
+        hands in -- decides which part it is and calls
+        <code class="methodname">Interpreter<wbr>.end_part</code> behind it;
+        without that call its definitions are of the same part as the
+        next source's, and a name both define is an error instead of
+        an override.
+        <code class="methodname">Interpreter<wbr>.end_part</code> also closes the
+        window in which a second initial value is a duplicate
+        (<code class="property">current_<wbr>part_<wbr>first_<wbr>initial_<wbr>value</code>).</p>
+<p class="para">The declaration elements count by a counter of their own,
+        <code class="property">d_part_<wbr>index</code>, which begins at 1 and is
+        counted on by
+        <code class="methodname">Interpreter<wbr>.d_<wbr>end_part</code> behind every
+        part in each of the two passes. It is compared only with
+        itself, so that it runs twice over the list does no
+        harm.</p>
+</section>
+<section id="dev-rules-external" class="section">
+<h3 class="title"><span class="label">9.11.8. </span>A Specification That Is Used Is Parsed With What the Command Line Gave the One That Is Named</h3>
+<p class="para">The file of <code class="option"><span class="nb">-d</span></code> is parsed by
+        <code class="methodname">Parser<wbr>.parse_spec</code> with everything the
+        command line gave for it: the catalogs of
+        <code class="option"><span class="nb">-c</span></code>, the search directories and the
+        restriction of <code class="option"><span class="nb">-D</span></code> and <code class="option"><span class="nb">-R</span></code>,
+        and a set of parser options of its own that carries the names
+        of <code class="option"><span class="nb">-i</span></code> and <code class="option"><span class="nb">-w</span></code>
+        (<code class="property">spec_opts</code> in
+        <code class="classname">Cli</code>). That set is made anew for the
+        specification, because a parse writes what its SGML
+        declaration says into its options, and the document's
+        declaration is another.</p>
+<p class="para">A file that an <code class="tag">external-<wbr>specification</code> names is
+        parsed by
+        <code class="methodname">DssslSpecEventHandler<wbr>.load_<wbr>external_doc</code>
+        through the same <code class="methodname">Parser<wbr>.parse_spec</code>,
+        with the same catalogs, directories and restriction, and with
+        options of its own again: <code class="function">load_stylesheet</code>
+        hands the handler all of it
+        (<code class="methodname">DssslSpecEventHandler<wbr>.set_<wbr>parse</code>),
+        the options as a copy no parse has written into
+        (<code class="methodname">ParserOptions.copy</code>), and every parse
+        of a file that is used takes a copy of that copy. So
+        <code class="option"><span class="nb">-i</span></code> reaches a marked section of a file the
+        file of <code class="option"><span class="nb">-d</span></code> uses, as the original has it,
+        which derives the parser of such a file from the parser of
+        the first:</p>
+<pre class="screen">
+$ dazzle -t sgml -d itop.dsl doc.sgml
+top plain lib plain
+$ dazzle -i fancy -t sgml -d itop.dsl doc.sgml
+top fancy lib fancy</pre>
+<p class="para">The directories handed on are those of the first parse,
+        the directory of the engine's data among them when reading is
+        restricted (<a class="xref" href="dev-rules.html#dev-rules-data">Section 9.2</a>): a file that is
+        used is read under <code class="option"><span class="nb">-R</span></code> only where it lies
+        under a search directory, as the file that is named is.</p>
+<p class="para">The name of the file is the entity's effective system
+        identifier, a storage specification in one of two forms, and
+        <code class="methodname">DssslSpecEventHandler<wbr>.file_of</code> reads
+        both. <code class="literal">&#60;OSFILE&#62;</code> before a path is a
+        path the parser has resolved against the file that declares
+        the entity. With a search directory the parser puts the
+        resolving off (<a class="xref" href="dev-rules.html#dev-rules-data">Section 9.2</a>), the
+        specification is
+        <code class="literal">&#60;OSFILE SOIBASE='<var class="replaceable">file</var>'&#62;lib.dsl</code>,
+        and the file is looked for beside the base and then in each
+        search directory, as <code class="classname">ArcEngine</code> looks
+        for the document type of the architecture and the parser for
+        an entity. The name behind the first
+        <code class="literal">&#62;</code>, opened as it stands, would be a name
+        from the directory the engine is started in: with
+        <code class="option"><span class="nb">-D</span></code>, started away from the stylesheet, the
+        file would not be found.</p>
+<p class="para">A new thing the command line gives the parse of a
+        specification is handed on in
+        <code class="methodname">DssslSpecEventHandler<wbr>.set_<wbr>parse</code> too.
+        Held by the cases "an external specification, ..." of
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, over the files
+        of <code class="filename">tests/<wbr>dazzle/<wbr>cli<span class="nb">/e</span>xt/</code>:
+        <code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">-c</span></code>, a file found in a
+        search directory, the engine started in another directory, a
+        warning of <code class="option"><span class="nb">-w</span></code> said by each of the two parses,
+        and
+        <code class="option"><span class="nb">-R</span></code> with the file under a search directory and
+        outside. The first five are what the original answers; under
+        <code class="option"><span class="nb">-R</span></code> the original reads no specification at
+        all.</p>
+</section>
+<section id="dev-rules-content" class="section">
+<h3 class="title"><span class="label">9.11.9. </span>A Body Named by <code class="tag">content</code> Is Read Only From an Internal Entity</h3>
+<p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.make_<wbr>input_<wbr>source</code>
+        answers a text for a gathered body and for a body whose
+        <code class="tag">content</code> names an entity with
+        text of its own. For an entity that is a file it answers
+        nothing, and the loop in
+        <code class="function">load_stylesheet</code> passes a body without a
+        text over: such a specification is loaded without that body
+        and nothing is said. A stylesheet that keeps its expressions
+        in a file refers to the file as a text entity inside the body
+        (<a class="xref" href="specifications.html#specifications-entities">Section 34.6, “Parts of a body in files, and parts left out” in <cite>User's Guide</cite></a>), which is the
+        way every stylesheet in use takes. Whoever wires the missing
+        case opens the entity through the entity manager, as the
+        original does, and then owes the region rule above: the entity
+        is the parser's.</p>
+</section>
+<section id="dev-rules-perm" class="section">
+<h3 class="title"><span class="label">9.11.10. </span>What a Loaded Specification Keeps Is Made on the Run's Page</h3>
+<p class="para"><span id="dev-rules-perm-indexterm-1" class="indexterm"></span><code class="methodname">Interpreter<wbr>.get_host</code> is where code
+        that has an interpreter allocates. While a node is processed
+        it answers the region of that node's evaluation, which is
+        given back when the node is done
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>);
+        <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code> always
+        answers the page of the run. Whatever outlives a node is made
+        on the second, and three things of this chapter are made late
+        enough for the difference to matter:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The value of a definition, with the code compiled for
+            it. <code class="methodname">Identifier<wbr>.compute_<wbr>value</code> may
+            be called in the middle of a rule; it takes the region out
+            of play for as long as it works
+            (<code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code> with
+            nothing) and puts it back.</p>
+</li>
+<li class="listitem"><p class="para">The sorted lists of a mode.
+            <code class="methodname">Interpreter<wbr>.compile</code> builds them
+            for every mode before the first node, and not at the
+            first search, for this reason alone.</p>
+</li>
+<li class="listitem"><p class="para">The index of a grove's rules, which is made at the
+            first search in that grove:
+            <code class="methodname">ProcessingMode<wbr>.grove_<wbr>rules_for</code>
+            asks for the run's page by name.</p>
+</li>
+</ul>
+</div>
+<p class="para">A table made on the wrong page works for the node that
+        made it and is garbage for the next; the run ends somewhere
+        else, later. Interned names (identifiers, symbols, units) are
+        made with the interpreter's own page for the same reason, and
+        the regions a value's memo goes to
+        (<code class="methodname">Interpreter<wbr>.memo_host</code>,
+        <code class="methodname">Interpreter<wbr>.view_host</code>) are the
+        subject of <a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>.</p>
+</section>
+<section id="dev-rules-order" class="section">
+<h3 class="title"><span class="label">9.11.11. </span>The Tables Are Filled in the Order Their Values Need</h3>
+<p class="para">The calls in <code class="methodname">Interpreter.make</code> are
+        not in an order of convenience. The symbols come before the
+        characteristics, because an initial value that is a symbol is
+        looked up and must already carry its number. The flow object
+        classes come before the characteristics, because the initial
+        value of <code class="literal">fraction<span class="nb">-b</span>ar</code> is the value the name
+        <code class="literal">rule</code> is bound to. The characteristic
+        <code class="literal">border-<wbr>present?</code> comes before the two styles
+        that a border given as a truth value stands for
+        (<code class="methodname">Interpreter<wbr>.make_<wbr>border_<wbr>style</code>),
+        which copy its prototype. A table moved up reads a value that
+        is not there yet and installs nothing in its place, without a
+        message.</p>
+</section>
+<section id="dev-rules-index" class="section">
+<h3 class="title"><span class="label">9.11.12. </span>A Characteristic Is Known to a Backend by Its Index or Its Setter, and Neither Is Given Twice</h3>
+<p class="para">No backend looks a characteristic up by its name. A
+        backend's <code class="function">set_ic</code> branches on the index
+        for a characteristic of the standard and on the setter for one
+        of an extension, and both are plain numbers written in two
+        files that nothing ties together but this rule.</p>
+<p class="para">The indexes 0 to 164 are those of the original's registry,
+        in its order, and a backend that branches on an index writes
+        it as a number. A characteristic of the standard that is added gets
+        the next number at the end, and
+        <code class="property">next_ic_<wbr>index</code> is set behind it; an index
+        is never inserted in the middle or used again. The indexes
+        from 170 on are given to declarations in the order they are
+        read and mean nothing to a backend.</p>
+<p class="para">A setter is unique among the tables one backend reads.
+        The PDF backend reads the table of <code class="literal">rtf</code> and
+        its own, so its numbers go on where the other's end, at 13.
+        The table of <code class="literal">tex</code> has a 13 too, for
+        another characteristic; that does no harm only because no run
+        switches both on. A backend that came to read a second table
+        would first look at the numbers of both.</p>
+<p class="para">The name a characteristic is printed under in a flow
+        object tree is a field of its own
+        (<code class="property">print_name</code>) and differs from the
+        characteristic's name in places, as in the original; the
+        expected outputs of <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code>
+        hold them.</p>
+</section>
+<section id="dev-rules-shared" class="section">
+<h3 class="title"><span class="label">9.11.13. </span>The Switch for the Transformation's Classes Belongs to the Process, Not to the Interpreter</h3>
+<p class="para"><span id="dev-rules-shared-indexterm-1" class="indexterm"></span><code class="property">xt_extensions_on</code> is a cell of the module
+        <code class="classname">Interpreter</code>, true when a program
+        starts. It is read by every interpreter of the process when a
+        class is declared, and written by
+        <code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code>. A
+        procedure that writes it says so in its signature
+        (<code class="literal">mutable xt_extensions_on</code>), and so does
+        every procedure that calls one, up to the entry of the
+        program.</p>
+<p class="para">Whoever sets it for one use sets it back for the next. The
+        language server does: it asks an interpreter what each
+        extension is under each backend, sets the cell for each
+        question (<code class="methodname">Knowledge<wbr>.backend</code>) and
+        leaves it true. The command line writes it in every run, both
+        ways: <code class="classname">Cli</code> calls
+        <code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code> with
+        true for the output types of the transformation and with
+        false for every other, before the interpreter of the run is
+        made or taken. A program that runs once would get by with
+        setting it to false alone. A process that runs the engine more
+        than once in one instance -- the library a page keeps
+        (<a class="xref" href="dev-session.html">Chapter 15</a>) -- finds the cell as the run
+        before left it: were it set one way only, a run with
+        <code class="option"><span class="nb">-t s</span>gml</code> behind a run for pages would bind
+        every class of the transformation as an unknown class, and its
+        output would have the text without the elements, with no
+        message and the status 0. So one instance serves one output
+        type after another. <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
+        holds it ("two output types in one instance"): seven runs of
+        <code class="literal">sgml</code>, <code class="literal">canvas</code>,
+        <code class="literal">fot</code>, <code class="literal">xml</code> and
+        <code class="literal">sgml<span class="nb">-h</span>tml</code> in one instance, each writing
+        what the same run writes in an instance of its own.</p>
+<p class="para">The five switches for the backends' characteristics are
+        fields of the interpreter and have no such trap.</p>
+</section>
+<section id="dev-rules-atomic" class="section">
+<h3 class="title"><span class="label">9.11.14. </span>A Class Without Content Is Bound Under Every Backend</h3>
+<p class="para">Under a backend that does not have it, a declared class is
+        <code class="constant">FOC_UNKNOWN</code>: every keyword is taken, and
+        the content is processed as if the <code class="literal">make</code>
+        were not there. For a class with content that is the right
+        nothing. For a class that never has content it is wrong,
+        because a <code class="literal">make</code> without content gets the
+        default content, the children of the current node: a
+        stylesheet that copies a file with
+        <code class="literal">file<span class="nb">-c</span>opy</code> would, under
+        <code class="option"><span class="nb">-t p</span>df</code>, set the children of the node it is
+        at in the place of every copy.</p>
+<p class="para">So <code class="literal">formatting-<wbr>instruction</code> and
+        <code class="literal">file<span class="nb">-c</span>opy</code> are bound to their own numbers
+        before the backends are asked, and it is the builder interface
+        that does nothing with them where there is no transformation
+        (<a class="xref" href="dev-fot.html#dev-fot-file-copy">Section 11.5.3</a>). A new class of an
+        extension that takes no content goes the same way: bound in
+        the first half of
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>
+        for every backend, named in
+        <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code>, and made a
+        nothing at the interface.</p>
+</section>
+<section id="dev-rules-listed" class="section">
+<h3 class="title"><span class="label">9.11.15. </span>What the Tables Compare Is Listed in <code class="classname">Extensions</code>, and the Tables Keep Their Names</h3>
+<p class="para">The tables of this chapter are chains of comparisons; no
+        program can walk them. What there is, as a list, is in
+        <code class="classname">Extensions</code>, which decides nothing
+        (<a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>). The two are held
+        together by a test that reads the source:
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> takes the text of
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Interpreter<wbr>.scaly</code>
+        between the line that begins the procedure
+        <code class="function">match_<wbr>rtf_<wbr>extension</code>,
+        <code class="function">match_<wbr>pdf_<wbr>extension</code>,
+        <code class="function">match_<wbr>tex_<wbr>extension</code>,
+        <code class="function">install_<wbr>extension_<wbr>inherited_c</code> or
+        <code class="function">install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code> and
+        the next procedure, finds every string that is compared there,
+        and fails for one that is not in the lists. It reads a sixth
+        body in the same way, that of
+        <code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code> in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code>,
+        for the keywords the classes of the transformation take for
+        themselves (<a class="xref" href="dev-rules.html#dev-rules-backends">Section 9.5.5</a>), and fails
+        for a keyword that the lists say of no class.</p>
+<p class="para">That binds the shape of the code as well as its content.
+        A name must be compared in the form
+        <code class="literal">equals(StringC("..."))</code> inside one of those
+        six bodies. One of the five tables that is renamed, or parted
+        into two procedures, makes the test say that it "compares
+        nothing any more", and a comparison moved into a helper is no
+        longer seen: the test passes and no longer holds what it was
+        written for. For the function of the keywords there is no such
+        line: renamed, it is read as a function that compares nothing,
+        and the test passes. A table for another backend is added to
+        the list of procedures in the test.</p>
+</section>
+<section id="dev-rules-counted" class="section">
+<h3 class="title"><span class="label">9.11.16. </span>Every Parse of a Specification's Document Adds Its Errors, and Says Them Into the Hold</h3>
+<p class="para">The status of a run asks two counters
+        (<a class="xref" href="dev-rules.html#dev-rules-definitions">Section 9.6</a>), and the one for the
+        specification's SGML is filled by hand: behind each parse,
+        <code class="literal">ps.get_<wbr>n_<wbr>errors()</code> is added to
+        <code class="property">sheet_<wbr>errors</code>. There are two such places.
+        A third that forgot the line would make a stylesheet with an
+        error in its markup end with the status 0.</p>
+<p class="para">The same two places hand the parser
+        <code class="property">msg_hold</code> of the interpreter, so that what
+        the parse says is laid beside what the interpreter says while
+        the stylesheet is read and comes out in one piece, in the
+        order it was said, behind the document's messages. A parse
+        that is not given the hold writes at once, and its messages
+        stand before the document's.</p>
+</section>
+<section id="dev-rules-tie" class="section">
+<h3 class="title"><span class="label">9.11.17. </span>Of Equal Construction Rules the First Read Is Taken and the Tie Is Said; Equal Style Rules All Apply, the Last Read First</h3>
+<p class="para">Two construction rules of one part whose patterns are
+        equally specific and both match a node are an error of the
+        stylesheet, and the engine says so at the node. Which of the
+        two it then takes is not defined by the standard, and the
+        original leaves it to a sort that does not keep order. Here
+        the sort keeps order, so it is the rule read first. Nothing
+        may lean on that beyond the message: the message is what makes
+        the case visible, and
+        <code class="methodname">ProcessingMode<wbr>.element_<wbr>rule_<wbr>advance</code>
+        is a complete detector for it, since two equal rules matter
+        only when one node matches both.</p>
+<p class="para">That detector tests the match itself, where the original
+        tests "is trivial, or matches". The short cut is right only
+        while a list holds nothing but the rules of one element name
+        and the rules of none; in any other list a rule for another
+        name would count as a twin, so the test here does not lean on
+        how the list was made. The fixture
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>pat4.dsl</code> has a tie
+        that is reported, so the detector is known to be alive, and
+        its two tied rules print the same text on purpose.</p>
+<p class="para">For style rules the order within a tie is a contract,
+        because every matching rule is applied and the order decides
+        which value of a characteristic stands. The original applies
+        them last read first.
+        <code class="methodname">ProcessingMode<wbr>.build_<wbr>sorted_<wbr>style</code>
+        therefore turns the list round before the stable sort, into a
+        second array, since the sort reads one array while it writes
+        the other. <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>style2.dsl</code>
+        holds the order with four equal rules.</p>
+</section>
+<section id="dev-rules-bucket" class="section">
+<h3 class="title"><span class="label">9.11.18. </span>The List for a Name Is the Sorted List With Rules Left Out</h3>
+<p class="para">The index by element name exists to try fewer patterns; it
+        must never change which rule a node gets.
+        <code class="methodname">GroveRules<wbr>.build</code> guarantees that by
+        how it fills the lists: in one pass over the sorted list, so
+        that every list is the sorted list with the rules for other
+        names left out, in the same order. Two things would break it.
+        Sorting each list by itself, as the original does, gives the
+        same order only where no two rules are equal. And putting a
+        rule into the wrong list -- deciding that a pattern needs a
+        name when it does not -- hides the rule from every other
+        element: <code class="methodname">Element<wbr>.must_<wbr>have_gi</code> says no
+        for an element without a name and for one that may repeat
+        zero times, since such a pattern matches nodes of other
+        names.</p>
+<p class="para">A rule added after a list was made would not be in it;
+        <code class="methodname">ProcessingMode<wbr>.add_rule</code> drops the
+        index and the sorted list, though no rule is added once
+        processing has begun.</p>
+</section>
+<section id="dev-rules-width" class="section">
+<h3 class="title"><span class="label">9.11.19. </span>The Key of a Rule and the Specificity of a Pattern Are One Width</h3>
+<p class="para">The nine places of a specificity are written in three
+        places: the constant <code class="constant">N_SPECIFICITY</code> in
+        <code class="classname">Pattern</code>, the two arrays of nine in
+        <code class="methodname">Pattern<wbr>.compare_<wbr>specificity</code>, which
+        the language wants as a literal number, and
+        <code class="constant">KEY_STRIDE</code> in
+        <code class="classname">ProcessingMode</code>, which is that number
+        and two. A place more is a change in all three, and in the
+        order of the constants <code class="constant">SPEC_IMPORTANCE</code>
+        ... <code class="constant">SPEC_ATTRIBUTE</code>, which is the order of
+        comparison. The loops read the constant, so a number that was
+        changed in one place only reads beyond an array at once and
+        does not sort wrongly in silence.</p>
+<p class="para">The key is worked out once for a rule and compared many
+        times. <code class="methodname">ProcessingMode<wbr>.compare_keys</code>
+        must answer exactly what
+        <code class="methodname">Rule.compare_<wbr>specificity</code> answers for
+        the same two rules, which
+        <code class="methodname">ProcessingMode<wbr>.element_<wbr>rule_<wbr>advance</code>
+        still calls: the sort and the detection of a tie are two
+        readers of one order.</p>
+</section>
+<section id="dev-rules-fold" class="section">
+<h3 class="title"><span class="label">9.11.20. </span>A Name in a Pattern Is Folded as the Node's Grove Folds Names, on One Side</h3>
+<p class="para"><span id="dev-rules-fold-indexterm-1" class="indexterm"></span>The parser stores the name of an element as the SGML
+        declaration of its document says: in capitals for a document
+        that folds names, as written for XML. A pattern is written in
+        a stylesheet, which knows nothing of that. So the name in the
+        pattern is folded through the table of the grove the node is
+        of (<code class="methodname">Pattern<wbr>.normalize_<wbr>general</code>) and
+        compared, character for character, with the stored name
+        (<code class="methodname">Pattern<wbr>.gi_<wbr>matches</code>). The same holds
+        for the name of an attribute, for an ID, and for the value of
+        an attribute that is a name or a list of names
+        (<code class="methodname">Pattern<wbr>.match_<wbr>attribute</code>); the value
+        of a character data attribute is compared as it is.</p>
+<p class="para">Three consequences:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">In an XML document a pattern is case sensitive,
+            because the table is the identity. The helpers
+            <code class="classname">GiMatch</code> and
+            <code class="classname">AttrLookup</code> in the same file,
+            through which the primitives compare a name, fold one side
+            through the grove's table as the pattern does
+            (<code class="methodname">GiMatch<wbr>.equal</code>,
+            <code class="methodname">AttrLookup<wbr>.index_of</code>), so a
+            primitive and a pattern agree about every name: in an XML
+            document <code class="literal">(attribute-<wbr>string "KIND")</code> does
+            not find the attribute <code class="literal">kind</code>, and in a
+            document that folds names it does. Folding both sides
+            would make <code class="literal">(element Title ...)</code> match
+            <code class="tag">title</code>.</p>
+</li>
+<li class="listitem"><p class="para">A grove without a table matches nothing. The table is
+            written into the grove right behind its parse
+            (<code class="methodname">GroveManager<wbr>.fill_<wbr>from_<wbr>parse</code>,
+            <a class="xref" href="dev-grove.html">Chapter 6</a>); a grove that is processed
+            before that has no rule for any element, and says
+            nothing. The two helpers of the primitives fold nothing
+            where there is no table and compare the name as it was
+            written; a grove made by hand, as the tests inside the
+            modules make them, is such a grove.</p>
+</li>
+<li class="listitem"><p class="para">The index by name is one for each grove, and its keys
+            are folded with the grove it is for. A document loaded
+            with <code class="literal">sgml<span class="nb">-p</span>arse</code> under another
+            declaration gets lists of its own from the same
+            rules.</p>
+</li>
+</ul>
+</div>
+<p class="para">An attribute without a value never satisfies an attribute
+        qualifier, not even one that asks for the empty string; and a
+        defaulted attribute is not one without a value.
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>pat2.dsl</code> is the
+        matrix of what matches.</p>
+</section>
+<section id="dev-rules-two" class="section">
+<h3 class="title"><span class="label">9.11.21. </span>What <code class="option"><span class="nb">-2</span></code> Adds Is Asked of One Flag Where a Thing Is Installed or Read, and <code class="literal">query</code> Rules Are Not There at All</h3>
+<p class="para"><span id="dev-rules-two-indexterm-1" class="indexterm"></span>The forms of the second edition of the standard are not a
+        mode of the engine. Each is switched by the interpreter's
+        flag (<code class="methodname">Interpreter<wbr>.is_<wbr>dsssl2</code>) at the
+        one place where it comes into being, and in this chapter's
+        code those are: the keys of
+        <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key2</code>
+        and the twin without a question mark; the primitives of
+        <code class="methodname">Interpreter<wbr>.install_<wbr>primitive2</code> and
+        the unit <code class="literal">pc</code>; in
+        <code class="methodname">Pattern<wbr>.convert_list</code> the keyword
+        qualifiers and <code class="literal">#t</code> as a member of a list,
+        and in
+        <code class="methodname">Pattern<wbr>.add_<wbr>attribute_<wbr>qualifiers</code>
+        the truth values in the place of a value; the style rule in
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>rule_body</code>; and
+        <code class="methodname">Interpreter<wbr>.convert_<wbr>from_<wbr>string</code>,
+        which lets a string stand for the number, symbol or truth
+        value a characteristic wants.</p>
+<p class="para">What is not switched on says so in the words of the
+        original, and the words differ by where the flag is asked. A
+        key that is not installed is an unknown word:
+        <code class="literal">or<span class="nb">-e</span>lement</code> without the option is "unknown
+        top level form". A key that is installed and not taken has a
+        message of its own: a qualifier keyword without the option is
+        "... cannot occur in a pattern", because the keys of the
+        qualifiers are installed either way. A new form of the option
+        is placed with that in mind, and the suite runs its fixture
+        twice, with and without the option, against two expected
+        outputs (<code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>pat1.dsl</code>
+        and <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>pat2.dsl</code> are one
+        stylesheet in two files for that reason).</p>
+<p class="para">One form is in the table and nowhere else. The key for
+        <code class="literal">query</code> is installed, as in the original,
+        and no reader of forms asks for it: a
+        <code class="literal">query</code> rule is an unknown form with or
+        without the option, and the engine has no rules but those of
+        patterns (<a class="xref" href="conformance.html#conformance-query">Section 36.5, “Clause 10: the query language” in <cite>User's Guide</cite></a>). Whoever
+        builds them adds a third kind of rule to
+        <code class="classname">ProcessingMode</code>, with a place in the
+        order of <a class="xref" href="dev-rules.html#dev-rules-match">Section 9.9</a>.</p>
+</section>
+</section>
+<section id="dev-rules-tests" class="section">
+<h2 class="title"><span class="label">9.12. </span>The Tests</h2>
+<p class="para"><span id="dev-rules-tests-indexterm-1" class="indexterm"></span><span id="dev-rules-tests-indexterm-2" class="indexterm"></span>Loading has no suite to itself; it is held by seven that each
+      take it from another side. All but the first run the program
+      over fixtures and compare what it writes and what it says with
+      expected files, most of which are the output of the original
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 68%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds of this chapter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code></td>
+<td class="entry">the self-tests of the package: <code class="methodname">Interpreter.test</code> (numbers, quantities in the built-in units, the names of characters), <code class="methodname">DssslSpecEventHandler.test</code> (a specification through the architecture into a part and through the reader; both refusals of the gate; the table of places in runs)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code></td>
+<td class="entry">fifty-six cases: the table of keys with and without <code class="option"><span class="nb">-2</span></code> (<code class="literal">key</code>), the patterns, their messages, specificity and the tie (<code class="literal">pat</code>), the declaration elements in both passes (<code class="literal">decl</code>), style rules and their order (<code class="literal">style</code>), the
+            declarations of macros, classes and character properties with their gates (<code class="literal">macro</code>, <code class="literal">ccp</code>, <code class="literal">prop</code>), what a string may stand for with <code class="option"><span class="nb">-2</span></code> (<code class="literal">conv</code>), and <code class="literal">id</code> rules among the messages that must not be silent (<code class="literal">diag</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code></td>
+<td class="entry">the places kept from a parse, with the region given back and held; a missing part, a document without parts, a <code class="tag">specid</code> across files, an error at run time in an entity of an external specification, a body named by <code class="tag">content</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code></td>
+<td class="entry">the gate (<code class="literal">notarc</code>), the catalog and the document type by public identifier (<code class="literal">public</code>), the choice of a specification by its ID (<code class="literal">wrapped</code>), definitions of the command line as a part (<code class="literal">vdef</code>), a place inside an entity (<code class="literal">trace</code>), a class declared behind its use (<code class="literal">focfwd</code>), the search directories and the restriction with a stylesheet, a specification that is used under the options of the command line (the files of <code class="filename">tests/<wbr>dazzle/<wbr>cli<span class="nb">/e</span>xt/</code>), the data away from the tree, and the generator's check</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code></td>
+<td class="entry">every class of the standard as the interpreter binds it, under the backends that differ</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>, <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code></td>
+<td class="entry">the tables of extensions against the lists, each extension under each backend, and the counts (<a class="xref" href="dev-rules.html#dev-rules-listed">Section 9.11.15</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">what the user's book shows of parts, of what wins, of rules and modes: the directories <code class="filename">book<span class="nb">/e</span>xamples/<wbr>31-<wbr>specifications/</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>08-<wbr>rules/</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>11-<wbr>modes/</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>23-<wbr>organising/</code> and <code class="filename">book<span class="nb">/e</span>xamples/<wbr>33-<wbr>conformance/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The four suites of the engine take a compiler or a program
+      that is built already:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/engine/run.sh
+DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/specarena/run.sh
+DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/cli/run.sh
+DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/flowobj/run.sh</code></pre>
+<pre class="screen">
+dazzle-engine: PASS
+specarena: PASS (5 fixtures x 2 modes; arena engaged, condition (b) holds, chunks coalesced, DZ_SPEC_ARENA=0 disables)
+dazzle-cli: PASS
+dazzle-flowobj: PASS</pre>
+<p class="para">A suite of the engine stops at its first failure, so a
+      fixture that fails early hides every one behind it; after a
+      change to the tables the whole of
+      <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code> is run again
+      once the first failure is mended. Its fixtures are marked
+      sections inside the stylesheet and not files of expressions
+      taken in as entities, because a name like
+      <code class="literal">char&#60;?</code> in an entity that is read as SGML
+      begins a processing instruction; and they are ASCII, since a
+      stylesheet is read in a character set of eight bits and one
+      other character in a comment is an error of the original that
+      the comparison would then be about.</p>
+<p class="para">No fixture of these suites is about: the order of the calls in
+      <code class="methodname">Interpreter.make</code> except by what fails
+      when it is wrong; a part that is used twice
+      (<a class="xref" href="dev-rules.html#dev-rules-twice">Section 9.11.5</a>); a class declared in two
+      parts (<a class="xref" href="dev-rules.html#dev-rules-parts">Section 9.11.7</a>); and a class of the
+      standard declared by its public identifier
+      (<a class="xref" href="dev-rules.html#dev-rules-classes">Section 9.5.3</a>). A change near one of
+      these brings its fixture with it. The switch of the process
+      across two runs is held by a suite of another chapter,
+      <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
+      (<a class="xref" href="dev-rules.html#dev-rules-shared">Section 9.11.13</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-values.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Values, Their Memory, and the Primitives</span></a><a rel="next" class="next" href="dev-processing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Processing: Styles, Sosofos and the Process Context</span></a></nav>
+</footer>
+</body>
+</html>

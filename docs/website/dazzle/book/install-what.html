@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What There Is to Install – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-programs.html" title="Chapter 2. Installing the Programs">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 1. What There Is to Install</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-programs.html" title="Chapter 2. Installing the Programs"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What There Is to Install</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-forms"><span class="label">1.1. </span>The forms dazzle comes in</a></li>
+<li class="section"><a href="install-what.html#appendix-building-install-release"><span class="label">1.2. </span>What a release holds</a></li>
+<li class="section"><a href="install-what.html#install-what-needs"><span class="label">1.3. </span>What a machine needs</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-what-indexterm-1" class="indexterm"></span><span id="install-what-indexterm-2" class="indexterm"></span><span id="install-what-indexterm-3" class="indexterm"></span><span id="install-what-indexterm-4" class="indexterm"></span><span id="install-what-indexterm-5" class="indexterm"></span><span id="install-what-indexterm-6" class="indexterm"></span><span id="install-what-indexterm-7" class="indexterm"></span><span id="install-what-indexterm-8" class="indexterm"></span><span id="install-what-indexterm-9" class="indexterm"></span>dazzle is handed out built. Nothing of it has to be compiled,
+    and nothing has to be installed before it: no runtime, no TeX, no
+    library of the system beyond the one every program uses. This
+    chapter says what there is to install and for which machines, and
+    what a release holds; the chapters after it install the pieces one
+    by one, make the machine a place dazzle works on, and take
+    everything away again.</p>
+<section id="install-what-forms" class="section">
+<h2 class="title"><span class="label">1.1. </span>The forms dazzle comes in</h2>
+<p class="para"><span id="install-what-forms-indexterm-1" class="indexterm"></span>dazzle is three programs. <b class="command">dazzle</b> is the
+      engine: it reads a document and a stylesheet and sets pages or
+      writes text. <b class="command">onsgmls</b> is its parser alone, which
+      says what it read of an SGML or XML document.
+      <b class="command">dssslls</b> is the language server, which an
+      editor starts to check a stylesheet while it is written. A
+      release hands them out in four forms, and each is installed by
+      itself:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 31%"><col style="width: 46%"><col style="width: 23%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">For whom</th>
+<th class="entry" scope="col">Installed in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">The three programs for a command line, an archive
+              for each of six systems</td>
+<td class="entry">whoever sets documents or generates code, by hand
+              or from a build</td>
+<td class="entry"><a class="xref" href="install-programs.html">Chapter 2</a></td>
+</tr>
+<tr class="row"><td class="entry">The extension for Visual Studio Code, a package for
+              each system with the language server and the engine in
+              it</td>
+<td class="entry">whoever writes stylesheets in that editor; it needs
+              no programs installed beside it</td>
+<td class="entry"><a class="xref" href="install-editor.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry">The programs as WebAssembly, one archive for every
+              system</td>
+<td class="entry">whoever puts the engine, the parser or the language
+              server into a web page, or runs them under node</td>
+<td class="entry"><a class="xref" href="install-web.html">Chapter 5</a></td>
+</tr>
+<tr class="row"><td class="entry">These books, a PDF each</td>
+<td class="entry">whoever reads them away from the network</td>
+<td class="entry"><a class="xref" href="install-what.html#appendix-building-install-release">Section 1.2</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A fifth form is the sources. The programs are built from them
+      with the tools of the language they are written in, Scaly, and
+      that is the way for a system no archive is made for
+      (<a class="xref" href="install-programs.html#appendix-building-install-scaly">Section 2.6</a>); the
+      <cite class="citetitle">Developer's Guide</cite> builds them from a
+      checkout (<a class="xref" href="dev-building.html">Chapter 2, “Building dazzle” in <cite>Developer's Guide</cite></a>).</p>
+</section>
+<section id="appendix-building-install-release" class="section">
+<h2 class="title"><span class="label">1.2. </span>What a release holds</h2>
+<p class="para"><span id="appendix-building-install-release-indexterm-1" class="indexterm"></span><span id="appendix-building-install-release-indexterm-2" class="indexterm"></span>The releases are on the page
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle/<wbr>releases</code>. One
+      is named by the day and the commit of the sources it was built
+      from,
+      <code class="literal"><var class="replaceable">day</var>-<var class="replaceable">commit</var></code>,
+      and so are its files. The versions of the packages do not tell
+      two releases apart: a version is published with a release and
+      worked on in between. A program of a release says all three,
+      its version, the day and the commit, where one built by hand
+      says the version alone.</p>
+<p class="para">A release has an archive of the programs for each of six
+      systems:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">The archive's name ends in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS 26 on Apple silicon</td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">macOS 15 and newer on Intel</td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux on x86-64 with the C library glibc 2.34 or
+              newer (RHEL 9 and its rebuilds, Debian 12, Ubuntu 22.04
+              and later)</td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x86_64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux on arm64, the same</td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>aarch64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 10 and newer on x64</td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>x86_64.zip</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 11 on arm64</td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>arm64.zip</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each begins
+      <code class="filename">dazzle-<wbr><var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var></code>
+      and unpacks into one directory of its own name, with these
+      files:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle</code>,
+              <code class="filename">onsgmls</code>,
+              <code class="filename">dssslls</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-3" class="indexterm"></span>the engine, the parser and the language server;
+              on Windows each with <code class="filename">.exe</code> behind
+              its name. They need nothing beside them and may lie
+              anywhere.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">xml.dcl</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-4" class="indexterm"></span>the SGML declaration for XML, the file named
+              before an XML document on every command line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dsssl/</code></td>
+<td class="entry">the catalog and the three document types that read
+              a stylesheet, with the prolog of definitions. The
+              engine carries all of them inside itself and needs no
+              file; they are here for <b class="command">onsgmls</b> and
+              for any other SGML tool that is to read a stylesheet,
+              which is told of them by
+              <span id="appendix-building-install-release-indexterm-5" class="indexterm"></span><code class="literal">SGML_CATALOG_<wbr>FILES</code>
+              (<a class="xref" href="install-working.html#install-working-catalogs">Section 3.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">VERSION</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-6" class="indexterm"></span>what this build is: the engine's version, the day,
+              the commit and the system in its first line, and in its
+              second the version of the package that writes PDF, with
+              the state of its sources. A third line names what the
+              programs were trained on: <span class="quote">“profiles trained on
+              https://github.com/rschleitzer/Scaly at”</span> and a
+              commit of that repository. An archive whose programs
+              were built with what another system measured
+              (<a class="xref" href="dev-release.html">Chapter 19, “A Release” in <cite>Developer's Guide</cite></a>) says that
+              in a line more.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">README.txt</code>,
+              <code class="filename">LICENSE</code></td>
+<td class="entry">what lies in the archive, in a dozen lines, and
+              the licence (<a class="xref" href="appendix-heritage.html#appendix-heritage-licence">Section E.4, “The licence” in <cite>User's Guide</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="appendix-building-install-release-indexterm-7" class="indexterm"></span>Beside the six archives a release has the same programs for
+      a web page (<a class="xref" href="install-web.html#appendix-building-web">Section 5.1</a>), the
+      extension for Visual Studio Code as seven packages
+      (<a class="xref" href="install-editor.html#appendix-building-editor">Section 4.1</a>), and these books as
+      three PDFs, set by the engine of that release:
+      <code class="filename">dazzle-<wbr><var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>install.pdf</code>,
+      this book, and the same name ending in
+      <code class="filename"><span class="nb">-u</span>ser.pdf</code> and
+      <code class="filename"><span class="nb">-d</span>eveloper.pdf</code> for the <cite class="citetitle">User's
+      Guide</cite> and the <cite class="citetitle">Developer's
+      Guide</cite>. Every file has a second one beside it, its
+      name with <code class="filename">.sha256</code> behind, that holds its
+      checksum, and a file <code class="filename">SHA256SUMS</code> has the
+      checksums of all of them.</p>
+<p class="para">The books are read on the network too, as pages, at
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>dazzle<span class="nb">/b</span>ook/</code>; those are the books of
+      the newest release, where the PDFs of a release are the books as
+      they were when it was made.</p>
+</section>
+<section id="install-what-needs" class="section">
+<h2 class="title"><span class="label">1.3. </span>What a machine needs</h2>
+<p class="para"><span id="install-what-needs-indexterm-1" class="indexterm"></span>One of the six systems of the table, and room for some ten
+      megabytes. The scripts that install the programs ask for no
+      password and no administrator rights, and need the network only
+      to fetch one archive and its checksum; an archive carried to a
+      machine without a network is installed from the directory it lies
+      in (<a class="xref" href="install-programs.html#appendix-building-install-checksum">Section 2.4</a>). The
+      programs themselves never use the network.</p>
+<p class="para">Three things are not dazzle's to bring, and a machine has
+      them or is given them once
+      (<a class="xref" href="install-working.html">Chapter 3</a>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Fonts</em>, for pages. The engine sets a
+          PDF in the fonts the machine has, and without any in the
+          fourteen every PDF reader knows.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Hyphenation patterns</em>, for words
+          divided at the end of a line. They are somebody's work for
+          each language, under licences of their own, and none comes
+          with dazzle.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Document types</em>. The engine brings
+          the one that reads a stylesheet; the document type of the
+          documents, DocBook's or one's own, lies where the documents
+          say or where a catalog sends the parser.</p>
+</li>
+</ul>
+</div>
+<p class="para">A machine that is none of the six builds the programs. That
+      needs the Scaly tools and git;
+      <a class="xref" href="dev-building.html">Chapter 2, “Building dazzle” in <cite>Developer's Guide</cite></a> says what else.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-programs.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Installing the Programs</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. Paragraphs and Lines – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="prev" href="dev-fot.html" title="Chapter 11. The Flow Object Tree and Its Backends">
+<link rel="next" href="dev-layout.html" title="Chapter 13. The Layout of Pages">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 12. Paragraphs and Lines</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-fot.html" title="Chapter 11. The Flow Object Tree and Its Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-layout.html" title="Chapter 13. The Layout of Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-lines" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>Paragraphs and Lines</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-lines.html#dev-lines-divide"><span class="label">12.1. </span>Two Chapters, One Module</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected"><span class="label">12.2. </span>What the Calls Leave Behind</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-bracket"><span class="label">12.2.1. </span>The Bracket and the Snapshot</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-nodes"><span class="label">12.2.2. </span>The Nodes of a Line</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-text"><span class="label">12.2.3. </span>Text Into the Pool</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-sources"><span class="label">12.2.4. </span>Where the Text Comes From</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-whose"><span class="label">12.2.5. </span>Whose Paragraph It Is</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-atoms"><span class="label">12.3. </span>Atoms</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-places"><span class="label">12.4. </span>The Places a Line May End At</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hyphenation"><span class="label">12.5. </span>Hyphenation</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break"><span class="label">12.6. </span>From Atoms to Lines</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-break-first"><span class="label">12.6.1. </span>The Breaker Takes the First Fit</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break-after"><span class="label">12.6.2. </span>What <code class="function">flush_<wbr>lines</code> Decides Behind the Breaker</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break-area"><span class="label">12.6.3. </span>The Line and Its Area</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-set"><span class="label">12.7. </span>A Line Set</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-walk"><span class="label">12.8. </span>A Paragraph of Three Sequences, From Call to Operation</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-new"><span class="label">12.9. </span>A New Characteristic for a Line, a New Kind of Place</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hold"><span class="label">12.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-snap"><span class="label">12.10.1. </span>Whatever Writes <code class="property">next</code> Clears <code class="property">snap</code>, and a Field of <code class="classname">PdfChars</code> Is Written in Four Places</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-blocks"><span class="label">12.10.2. </span>The Pages Do Not Depend on Where the Parser Cut the Text</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-pool"><span class="label">12.10.3. </span>The Pool Only Grows, Text Is Named by Bytes, and What the Layout Writes Has No Source</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-source-one"><span class="label">12.10.4. </span>A Source Has One Character of the Document for Each Character in the Pool, Except the One Blank That Stands for a Run</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-blank"><span class="label">12.10.5. </span>A Place Is a <code class="constant">PAT_SPACE</code> of No Width and No Text, and Whoever Means a Blank of the Document Asks <code class="property">b</code></a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-bits"><span class="label">12.10.6. </span>The Readers of the Flags Test Bits, and Two of the Bits Are Good for One Line</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-bound"><span class="label">12.10.7. </span>A Place in a Sequence That Inhibits Is Made and Marked, Never Left Out</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-names-stay"><span class="label">12.10.8. </span>The Places a Sequence Names Itself Stay, and "Itself" Is What <code class="function">set_ic</code> Was Called for Since the Bracket Began</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-run"><span class="label">12.10.9. </span>The Places of a Name Are Found in One Loop, Which Looks Back Across Texts and Never Forward</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-weak"><span class="label">12.10.10. </span>A Place of Last Resort Is Made All the Same, so a Text Is Set in a Piece for Every Place</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-sign"><span class="label">12.10.11. </span>The Sign at the End of a Line Is No Atom, and <code class="function">ends_in_word</code> Finds Its Text the Way <code class="function">part_word</code> Does</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-dry"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> Changes No Atom, and Only <code class="function">flush_<wbr>lines</code> Parts a Word</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>A Line That Was Set May Be Taken Back, and What Setting It Changed Is in Its Record</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-once"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> Compares the Text of Two Numbers Among the Atoms Being Collected</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-patterns"><span class="label">12.10.15. </span>No Pattern File Is in the Repository, and a Language Without One Says Nothing</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-asis"><span class="label">12.10.16. </span>The Indent Behind a Broken Line Is Worked Out Twice, and <code class="literal">'asis<span class="nb">-t</span>runcate</code> Is Not Built</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-font"><span class="label">12.10.17. </span>An Atom Has One Font, so a Word May Be Several Atoms With No Place Between Them</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-kern"><span class="label">12.10.18. </span>A Text Is Measured the Way It Is Written, Kerned or Not</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-tests"><span class="label">12.11. </span>The Tests, and What a Change to the Breaker Is Measured By</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-lines-indexterm-1" class="indexterm"></span><span id="dev-lines-indexterm-2" class="indexterm"></span>The PDF backend is one module,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>,
+    and it is no port: Jade has no backend that writes PDF, so the
+    layout in this file has no original to be held against. It also
+    does not work as the other backends do. They write while the
+    flow object tree is said to them (<a class="xref" href="dev-fot.html">Chapter 11</a>). This one
+    keeps what it is told -- a tree of nodes, each with the
+    characteristics it was made under, and the text of all of them in one
+    buffer -- and lays the pages out when the last call has come. Both
+    <code class="option"><span class="nb">-t p</span>df</code> and <code class="option"><span class="nb">-t c</span>anvas</code> are this
+    module: one layout, written as a file of PDF or as a page
+    description.</p>
+<p class="para">This chapter follows the text. It says what the calls of the
+    builder interface leave behind as far as text goes, how the content
+    of a paragraph becomes a list of atoms, at which of them a line may
+    end, how the line breaker chooses among those places, and how a line
+    that is chosen becomes drawing operations. It stops where a line asks
+    the page for room. What a stylesheet sees of all this is
+    <a class="xref" href="paragraphs.html">Chapter 17, “Paragraphs and Lines” in <cite>User's Guide</cite></a>, with an example for every sentence; the
+    chapter here does not repeat it. It says how the code does it, by the
+    names of the code, and what a change must leave as it is.</p>
+<section id="dev-lines-divide" class="section">
+<h2 class="title"><span class="label">12.1. </span>Two Chapters, One Module</h2>
+<p class="para">The module is long because pages are, and two chapters of this
+      guide share it. The division is by what a reader is after, not by a
+      place in the file:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What</th>
+<th class="entry" scope="col">Where it is said</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the characteristics a flow object is made under: <code class="classname">PdfChars</code>, <code class="function">set_ic</code>, <code class="function">snapshot</code>, <code class="function">fo_start</code>, <code class="function">fo_end</code>, <code class="function">fo_atomic</code></td>
+<td class="entry">here, <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a></td>
+</tr>
+<tr class="row"><td class="entry">text and where it comes from: <code class="function">characters</code>, <code class="function">put_characters</code>, the pool, <code class="function">note_source</code>, <code class="function">source_at</code>, <code class="function">take_paragraph</code>, <code class="function">adopt_<wbr>paragraph</code></td>
+<td class="entry">here, <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a></td>
+</tr>
+<tr class="row"><td class="entry">what stands in a line: sequences, line fields, leaders, links and scores as calls; page numbers; a formula, a picture, an area, a rule and a footnote call as one thing of a line each</td>
+<td class="entry">here, <a class="xref" href="dev-lines.html#dev-lines-atoms">Section 12.3</a></td>
+</tr>
+<tr class="row"><td class="entry">from <code class="function">text_atoms</code> to <code class="function">set_atoms</code>: places, hyphenation, the line breaker, a line set</td>
+<td class="entry">here, <a class="xref" href="dev-lines.html#dev-lines-places">Section 12.4</a> to <a class="xref" href="dev-lines.html#dev-lines-set">Section 12.7</a></td>
+</tr>
+<tr class="row"><td class="entry">the display side of the tree, the passes of the layout, page sequences and page models, areas, what stays together, columns, footnotes at the foot, tables, boxes, marks as the layout places them, fonts found and loaded, the file written</td>
+<td class="entry"><a class="xref" href="dev-layout.html">Chapter 13</a></td>
+</tr>
+<tr class="row"><td class="entry">the page description and what <code class="option"><span class="nb">--o</span>rigins</code> adds to it</td>
+<td class="entry"><a class="xref" href="dev-pages.html">Chapter 14</a></td>
+</tr>
+<tr class="row"><td class="entry">what an engine that keeps its tree does with nodes and text behind a key or a change</td>
+<td class="entry"><a class="xref" href="dev-session.html">Chapter 15</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two chapters meet in <code class="function">flush_<wbr>lines</code>.
+      Breaking a paragraph and asking whether the area has room for the
+      next line are one loop there, because a line that goes on in an
+      area of another width is broken again for that width. This chapter
+      has the loop. It treats the page as the calls the loop makes --
+      <code class="function">open_page</code>, <code class="function">make_room</code>,
+      <code class="function">new_page</code>, <code class="function">settle_<wbr>notes</code>
+      -- and leaves what happens inside them to
+      <a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a> and
+      <a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>.</p>
+</section>
+<section id="dev-lines-collected" class="section">
+<h2 class="title"><span class="label">12.2. </span>What the Calls Leave Behind</h2>
+<p class="para">While the document is processed, nothing is measured and no
+      line is broken. Every call of the interface
+      (<a class="xref" href="dev-fot.html#dev-fot-interface">Section 11.1</a>) either changes the
+      characteristics of the flow object that comes next, or adds a node
+      to the tree, or appends text to the pool. Four things are kept:
+      snapshots of characteristics, nodes, text, and -- only where the
+      page description is to say it -- where each character of that text
+      stands in the document.</p>
+<section id="dev-lines-collected-bracket" class="section">
+<h3 class="title"><span class="label">12.2.1. </span>The Bracket and the Snapshot</h3>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-2" class="indexterm"></span>Characteristics arrive before the flow object they are for.
+        The process context calls <code class="function">set_ic</code> once for
+        every characteristic the style of a flow object says, and then
+        the call that starts the flow object
+        (<a class="xref" href="dev-processing.html">Chapter 10</a>). The builder therefore holds
+        one record of the characteristics of the <em class="emphasis">next</em>
+        flow object, the field <code class="property">next</code>, a
+        <code class="classname">PdfChars</code>: a plain record of a hundred and
+        five fields, one for each thing the layout reads -- the size of
+        the font, its family, weight and posture, colours, indents, the
+        line spacing, the quadding, the sizes and margins of the page,
+        down to the three numbers of the separator above the footnotes.
+        <code class="function">set_ic</code> writes one field of it. Where no
+        style says a characteristic, the field has the value
+        <code class="methodname">PdfChars.init</code> gave it; those values are
+        the builder's own and not in every case the initial values of
+        the standard (white space is collapsed where nothing is said,
+        <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6, “White space, line ends, and where a line breaks” in <cite>User's Guide</cite></a>).</p>
+<p class="para"><code class="function">set_ic</code> is given an
+        <code class="classname">InheritedC</code> and finds the field in one of
+        three ways. Where <code class="property">ext_setter</code> is not 0, the
+        characteristic is an extension, and the number is the one its
+        table gave it when the stylesheet declared it
+        (<code class="methodname">Interpreter<wbr>.match_<wbr>pdf_<wbr>extension</code> for
+        dazzle's own, the table of the RTF backend for
+        <code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code> and its like;
+        <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>). Three kinds whose value
+        is an object are told by the kind
+        (<code class="constant">IC_PAGE_<wbr>MODELS</code>,
+        <code class="constant">IC_LINE_DASH</code>,
+        <code class="constant">IC_COLUMN_<wbr>SET_<wbr>MODEL</code>). Every other one is
+        told by the index it has in the interpreter's table of
+        characteristics (<code class="methodname">InheritedC<wbr>.get_<wbr>index</code>):
+        0 is <code class="literal">font<span class="nb">-s</span>ize:</code>, 43 is
+        <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code>. A characteristic the
+        procedure has no branch for is taken and does nothing. These are
+        the ones a line reads:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Told by</th>
+<th class="entry" scope="col">Characteristic</th>
+<th class="entry" scope="col">Field of <code class="classname">PdfChars</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">index 0, 1, 2, 3</td>
+<td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code>, <code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code>, <code class="literal">font<span class="nb">-w</span>eight:</code>, <code class="literal">font<span class="nb">-p</span>osture:</code></td>
+<td class="entry"><code class="property">font_size</code>, <code class="property">family</code> (a place in the builder's list of families, <code class="function">family_of</code>), <code class="property">bold</code>, <code class="property">italic</code></td>
+</tr>
+<tr class="row"><td class="entry">4, 6, 13</td>
+<td class="entry"><code class="literal">quadding:</code>, <code class="literal">field-<wbr>align:</code>, <code class="literal">field-<wbr>width:</code></td>
+<td class="entry"><code class="property">quadding</code>, <code class="property">field_<wbr>align</code>, <code class="property">field_<wbr>width</code></td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry"><code class="literal">lines:</code></td>
+<td class="entry"><code class="property">asis</code> (one of the three values that begin with <code class="literal">asis</code>) and <code class="property">wraps</code> (<code class="literal">'wrap</code> or <code class="literal">'asis<span class="nb">-w</span>rap</code>)</td>
+</tr>
+<tr class="row"><td class="entry">8, 9, 10, 12</td>
+<td class="entry"><code class="literal">start-<wbr>indent:</code>, <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code>, <code class="literal">end<span class="nb">-i</span>ndent:</code>, <code class="literal">line<span class="nb">-s</span>pacing:</code></td>
+<td class="entry"><code class="property">start_<wbr>indent</code>, <code class="property">first_<wbr>line_<wbr>indent</code>, <code class="property">end_indent</code>, <code class="property">line_spacing</code></td>
+</tr>
+<tr class="row"><td class="entry">157, 158, 159</td>
+<td class="entry"><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing:</code>, <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing:</code>, <code class="literal">min<span class="nb">-l</span>eading:</code></td>
+<td class="entry"><code class="property">min_pre</code>, <code class="property">min_post</code>, <code class="property">min_leading</code>, each with a flag that it is not <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry">31, 45, 47</td>
+<td class="entry"><code class="literal">position-<wbr>point-<wbr>shift:</code>, <code class="literal">kern?:</code>, <code class="literal">score-<wbr>spaces?:</code></td>
+<td class="entry"><code class="property">shift</code>, <code class="property">kern</code>, <code class="property">score_<wbr>spaces</code></td>
+</tr>
+<tr class="row"><td class="entry">70</td>
+<td class="entry"><code class="literal">input-<wbr>whitespace-<wbr>treatment:</code></td>
+<td class="entry"><code class="property">preserve</code></td>
+</tr>
+<tr class="row"><td class="entry">35, 140</td>
+<td class="entry"><code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent:</code>, <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></td>
+<td class="entry"><code class="property">asis_wrap_<wbr>indent</code>, <code class="property">asis_wrap_char</code></td>
+</tr>
+<tr class="row"><td class="entry">43</td>
+<td class="entry"><code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code></td>
+<td class="entry"><code class="property">inhibit</code>, and with it <code class="property">names_stay</code> (<a class="xref" href="dev-lines.html#dev-lines-names-stay">Section 12.10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry">44, 132, 133, 101, 102, 135</td>
+<td class="entry"><code class="literal">hyphenate?:</code>, <code class="literal">language:</code>, <code class="literal">country:</code>, <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code>, <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code>, <code class="literal">hyphenation-<wbr>ladder-<wbr>count:</code></td>
+<td class="entry"><code class="property">hyphenate</code>, <code class="property">language</code>, <code class="property">country</code>, <code class="property">hyphen_<wbr>remain</code>, <code class="property">hyphen_push</code>, <code class="property">hyphenation_<wbr>ladder_<wbr>count</code></td>
+</tr>
+<tr class="row"><td class="entry">103, 104</td>
+<td class="entry"><code class="literal">widow-<wbr>count:</code>, <code class="literal">orphan-<wbr>count:</code></td>
+<td class="entry"><code class="property">widow_<wbr>count</code>, <code class="property">orphan_<wbr>count</code></td>
+</tr>
+<tr class="row"><td class="entry">155, 156</td>
+<td class="entry"><code class="literal">color:</code>, <code class="literal">background-<wbr>color:</code></td>
+<td class="entry"><code class="property">color</code>, <code class="property">background</code> with <code class="property">has_background</code></td>
+</tr>
+<tr class="row"><td class="entry">extension 15, 16</td>
+<td class="entry"><code class="literal">grows<span class="nb">-l</span>ine?:</code>, <code class="literal">letter-<wbr>spacing:</code></td>
+<td class="entry"><code class="property">grows_line</code>, <code class="property">letter_<wbr>spacing</code></td>
+</tr>
+<tr class="row"><td class="entry">extension 21, 22, 23</td>
+<td class="entry"><code class="literal">text<span class="nb">-l</span>ine-<wbr>height:</code>, <code class="literal">text<span class="nb">-d</span>escent:</code>, <code class="literal">line<span class="nb">-h</span>eight-<wbr>factor:</code></td>
+<td class="entry"><code class="property">text_line_<wbr>height</code>, <code class="property">text_descent</code>, <code class="property">line_height_<wbr>factor</code></td>
+</tr>
+<tr class="row"><td class="entry">extension 24 to 31</td>
+<td class="entry"><code class="literal">justify-<wbr>squeeze:</code> with its two bounds, <code class="literal">hyphenation<span class="nb">-z</span>one:</code> with its two switches, <code class="literal">hyphenation-<wbr>stretch:</code>, <code class="literal">hyphenation-<wbr>next<span class="nb">-c</span>har?:</code></td>
+<td class="entry"><code class="property">justify_<wbr>squeeze</code>, <code class="property">justify_<wbr>squeeze_word</code>, <code class="property">justify_<wbr>squeeze_<wbr>hyphen</code>, <code class="property">hyphenation_zone</code>, <code class="property">hyphenation_<wbr>zone_<wbr>space</code>, <code class="property">hyphenation_<wbr>zone_<wbr>indent</code>, <code class="property">hyphenation_<wbr>stretch</code>, <code class="property">hyphenation_<wbr>next_char</code></td>
+</tr>
+<tr class="row"><td class="entry">extension 35</td>
+<td class="entry"><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code></td>
+<td class="entry"><code class="property">number_once</code></td>
+</tr>
+<tr class="row"><td class="entry">extension 36, 38, 37</td>
+<td class="entry"><code class="literal">break-<wbr>after-<wbr>chars:</code>, <code class="literal">break-<wbr>before-<wbr>chars:</code>, <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></td>
+<td class="entry"><code class="property">break_<wbr>after</code> and <code class="property">break_<wbr>before</code> (each a place in <code class="property">break_sets</code> and one, 0 for none: <code class="function">break_set</code>), <code class="property">word_wrap_char</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-3" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-4" class="indexterm"></span>A node does not copy the record. It points to a
+        <em class="emphasis">snapshot</em>: <code class="function">snapshot</code>
+        answers a <code class="classname">PdfChars</code> on the builder's page
+        that is equal to <code class="property">next</code>, and makes a new one
+        only where it must. It answers the one in hand
+        (<code class="property">snap</code>) while nothing was set since that was
+        taken; the open flow object's own, the top of
+        <code class="property">stack</code>, where <code class="property">next</code> has
+        come back to it (<code class="methodname">PdfChars.same</code>
+        compares every field); and else a copy, which gets its place in
+        the list <code class="property">snaps</code> as its
+        <code class="property">id</code>. That number is what an atom of a line
+        and a mark carry for "these characteristics", and
+        <code class="function">atom_chars</code> turns it back into the record.
+        A paragraph of plain text has one snapshot however many calls
+        made its text.</p>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-5" class="indexterm"></span><code class="function">fo_start</code> pushes the snapshot of the flow
+        object that opens onto <code class="property">stack</code>.
+        <code class="function">fo_end</code> pops it and calls
+        <code class="function">fo_atomic</code>, which copies the new top of the
+        stack back into <code class="property">next</code>
+        (<code class="methodname">PdfChars.copy</code>): the next flow object is
+        made under the open one's characteristics again, until
+        <code class="function">set_ic</code> says otherwise. That is all of
+        inheritance the builder knows. The style stack proper is the
+        process context's, and the values the builder is told are
+        resolved ones.</p>
+<p class="para">Two flow object classes are not nodes at all, only brackets
+        that change <code class="property">next</code>:
+        <code class="function">start_link</code> writes where the address is kept
+        into <code class="property">link</code> and
+        <code class="function">start_<wbr>score</code> the kind of the score into
+        <code class="property">score_type</code> (or its length into
+        <code class="property">score_<wbr>length</code>), and each then calls
+        <code class="function">fo_start</code>. Whatever text is made inside has
+        the link or the score in its snapshot, and the line draws both
+        from there (<a class="xref" href="dev-lines.html#dev-lines-set">Section 12.7</a>).</p>
+</section>
+<section id="dev-lines-collected-nodes" class="section">
+<h3 class="title"><span class="label">12.2.2. </span>The Nodes of a Line</h3>
+<p class="para"><span id="dev-lines-collected-nodes-indexterm-1" class="indexterm"></span><code class="function">add</code> makes a <code class="classname">PdfNode</code>
+        of a kind under the container <code class="property">cur</code>, with the
+        snapshot of that moment. <code class="function">open</code> makes the node
+        the container and calls <code class="function">fo_start</code>;
+        <code class="function">close</code> goes back to its parent and calls
+        <code class="function">fo_end</code>. A node has its kind, its links to
+        <code class="property">next</code>, <code class="property">first</code>,
+        <code class="property">last</code> and <code class="property">parent</code>, its
+        <code class="property">chars</code>, where its text is in the pool
+        (<code class="property">text_at</code>, <code class="property">text_length</code>),
+        sixteen numbers <code class="property">i0</code> to
+        <code class="property">i15</code> that mean what the kind says, and the
+        display characteristics of a block. The kinds that display
+        something are <a class="xref" href="dev-layout.html#dev-layout-tree">Section 13.1</a>; these are the
+        ones a line is made of:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Made by</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PN_PARAGRAPH</code></td>
+<td class="entry"><code class="function">start_<wbr>paragraph</code></td>
+<td class="entry">the container whose content becomes lines; <code class="property">element</code> says for which element of the document it was made</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_SEQUENCE</code></td>
+<td class="entry"><code class="function">start_<wbr>sequence</code></td>
+<td class="entry">nothing but its children and its snapshot; under a table or a row, where the engine wraps cells in a sequence, no node is made</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_TEXT</code></td>
+<td class="entry"><code class="function">characters</code></td>
+<td class="entry">a run of text in the pool</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
+<td class="entry"><code class="function">start_node</code>, and for a heading <code class="function">start_<wbr>paragraph</code></td>
+<td class="entry"><code class="property">i0</code> the element that begins here; <code class="property">i1</code> how that element sets its text (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_FIELD</code></td>
+<td class="entry"><code class="function">start_<wbr>line_<wbr>field</code></td>
+<td class="entry"><code class="property">i0</code> the width of the field; its content is its children</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_LEADER</code></td>
+<td class="entry"><code class="function">start_<wbr>leader</code></td>
+<td class="entry">its first text child is the pattern</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_BREAK</code></td>
+<td class="entry"><code class="function">paragraph_<wbr>break</code></td>
+<td class="entry">nothing: the lines so far end here</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PAGE_<wbr>NUMBER</code>, <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry"><code class="function">page_number</code>, <code class="function">current_<wbr>node_<wbr>page_<wbr>number</code></td>
+<td class="entry">no text: the layout makes it when it knows the page; <code class="property">i0</code> the element whose page is asked for</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_RULE</code> with <code class="property">i0</code> 2 or 3, <code class="constant">PN_GRAPHIC</code> and <code class="constant">PN_CONTAINER</code> with <code class="property">i0</code> 0, <code class="constant">PN_MATH</code> and the kinds behind it, <code class="constant">PN_NOTE</code></td>
+<td class="entry"><code class="function">rule</code>, <code class="function">external_<wbr>graphic</code>, <code class="function">start_<wbr>included_<wbr>container_area</code>, <code class="function">start_<wbr>math_<wbr>sequence</code>, <code class="function">start_<wbr>page_<wbr>footnote</code></td>
+<td class="entry">a rule in the line, a picture that is not displayed, an area in the line, a formula, a footnote called: one thing of a line each</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Whether a node is of a line or a block of its own is not
+        said in the tree. It is decided by the walk of the layout
+        (<code class="function">flow_node</code>,
+        <a class="xref" href="dev-lines.html#dev-lines-atoms">Section 12.3</a>): what it knows as a thing of
+        a line becomes atoms, and everything else ends the lines
+        collected so far and is set as a block.</p>
+</section>
+<section id="dev-lines-collected-text" class="section">
+<h3 class="title"><span class="label">12.2.3. </span>Text Into the Pool</h3>
+<p class="para"><span id="dev-lines-collected-text-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-text-indexterm-2" class="indexterm"></span>All text is in one buffer of bytes, the field
+        <code class="property">pool</code>, as UTF-8
+        (<code class="methodname">PdfFont<wbr>.append</code> writes a character,
+        <code class="methodname">PdfFont<wbr>.decode</code> and
+        <code class="methodname">PdfFont<wbr>.decoded</code> read one and say how
+        many bytes it took). A text node, an atom and a text operation
+        all name text the same way: where it begins in the pool and how
+        many bytes it is. The pool holds more than the document's text:
+        the IDs of elements, the addresses of links, the titles of the
+        outline, the name of a picture's file, and whatever the layout
+        makes up later (<a class="xref" href="dev-lines.html#dev-lines-pool">Section 12.10.3</a>).</p>
+<p class="para"><code class="function">characters</code> is the call for text of the
+        stylesheet's own, <code class="function">characters_<wbr>from_node</code> the
+        one for a data node of the document; both end in
+        <code class="function">characters_of</code>, which decides three
+        things.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What is kept of white space</dt>
+<dd class="listitem"><p class="para">The text is <em class="emphasis">verbatim</em> where its
+              snapshot says <code class="property">asis</code> or
+              <code class="property">preserve</code>. There
+              <code class="function">put_characters</code> keeps blanks and tabs
+              and writes every record end, alone or with its line feed,
+              as one U+000A. Everywhere else a blank, a tab and a line
+              end go through <code class="function">add_space</code>, which
+              writes one blank unless the run already ends in one: a run
+              of white space is one byte of the pool before any atom is
+              made.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is not set at all</dt>
+<dd class="listitem"><p class="para">The two joiners U+200C and U+200D and the byte order
+              mark are left out. Other control characters below U+0020
+              are too. A soft hyphen and a zero width space
+              <em class="emphasis">stay</em> in the pool: they are places for
+              the line breaker and are taken out of the text only when
+              atoms are made.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Whether this is a new node</dt>
+<dd class="listitem"><p class="para">A text that goes on where the last text node of the
+              container ends -- the same snapshot, and the pool not
+              grown since -- is that node, made longer
+              (<a class="xref" href="dev-lines.html#dev-lines-blocks">Section 12.10.2</a>). Otherwise a
+              <code class="constant">PN_TEXT</code> is added.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Inside a formula (<code class="property">math_depth</code> above 0)
+        no text node is made: every character that is not white space
+        is a node of its own, <code class="constant">PN_MCHAR</code>. The flow
+        object <code class="literal">character</code> ends in
+        <code class="function">characters</code> with its one character, so its
+        text is like a literal's and has no source.</p>
+</section>
+<section id="dev-lines-collected-sources" class="section">
+<h3 class="title"><span class="label">12.2.4. </span>Where the Text Comes From</h3>
+<p class="para"><span id="dev-lines-collected-sources-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-sources-indexterm-2" class="indexterm"></span>With <code class="option"><span class="nb">--o</span>rigins</code> the builder also keeps, for
+        the text of the document, which character of which element each
+        piece of the pool is. An element is named by its index in the
+        order of the document (through <code class="function">id_of</code>,
+        <a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>), a character by its
+        offset among that element's <em class="emphasis">own</em> characters:
+        those of its data children one after the other, a reference to
+        an SDATA entity counting as one.</p>
+<p class="para"><code class="function">characters_<wbr>from_node</code> finds both. The
+        slice it is given points into the data of the node's chunk, so
+        the offset within the chunk is a difference of two addresses;
+        <code class="function">characters_<wbr>before</code> adds the characters of
+        the element's data children before that chunk, and goes on from
+        the child it stopped at last time, since text comes in the order
+        of the document. Text that is no data of an element -- or any
+        text while the origins are not asked for -- goes to
+        <code class="function">characters</code> and has no source.</p>
+<p class="para">The list <code class="property">sources</code> has six numbers a
+        source (<code class="constant">PSRC_SIZE</code>): where the text begins
+        in the pool and how many bytes it is, the element, the offset of
+        its first character, how many characters of the document it
+        stands for, and flags. <code class="function">put_characters</code> calls
+        <code class="function">note_source</code> for every character it wrote,
+        and that makes the last source longer where the new character
+        goes on from it in the pool and in the document under the same
+        flags. So a source is as long as a stretch of text that was
+        written without a gap, and the list is in the order of the pool:
+        <code class="function">source_at</code> finds the source of a place by
+        halving, and counts in <code class="property">found_<wbr>chars</code> how many
+        characters of that source lie before the place.</p>
+<p class="para">The flags are <code class="constant">PSF_MODE</code> (the text was
+        processed in a mode other than the initial one, which may be a
+        second showing of it), <code class="constant">PSF_COLLAPSED</code>
+        (<a class="xref" href="dev-lines.html#dev-lines-source-one">Section 12.10.4</a>), and above
+        <code class="constant">PSF_USE</code> bits the rule by which the text got
+        here. What the page description makes of a source is
+        <a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>; a reader's view of it is
+        <a class="xref" href="page-description.html#page-description-origins">Section 24.3, “Where the text comes from” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-lines-collected-whose" class="section">
+<h3 class="title"><span class="label">12.2.5. </span>Whose Paragraph It Is</h3>
+<p class="para"><span id="dev-lines-collected-whose-indexterm-1" class="indexterm"></span><code class="function">start_<wbr>paragraph</code> adds a
+        <code class="constant">PN_PARAGRAPH</code>, gives it the display
+        characteristics of its call (<code class="function">display</code>:
+        space before and after, the keeps, the breaks -- all of them
+        <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a>) and opens it. Its
+        <code class="property">element</code> is the element whose rule is being
+        carried out in the initial mode, the top of
+        <code class="property">node_elements</code>; for one processed in
+        another mode it is -2 less that element's number, which every
+        reader takes as "no element's" and the lines say as "made in a
+        mode". <code class="property">paragraph_made</code> counts the paragraphs
+        made for each element.</p>
+<p class="para"><span id="dev-lines-collected-whose-indexterm-2" class="indexterm"></span><span id="dev-lines-collected-whose-indexterm-3" class="indexterm"></span>Two procedures put right whose paragraph it is where the
+        rule that made it is not the rule of the element whose text it
+        holds. <code class="function">take_paragraph</code> is for a paragraph
+        made in the rule of a row or a table around the content of an
+        entry: when the first content arrives and it is content of an
+        element <em class="emphasis">inside</em> the one the paragraph was
+        made for, the paragraph becomes that inner element's, and a mark
+        of it is added. <code class="function">adopt_<wbr>paragraph</code> is for a
+        paragraph the rule of a section makes around its title, or the
+        rule of an item around its first paragraph: the element then
+        processed in a mode takes the open paragraph over from its
+        parent, provided the parent has no data of its own. Both exist
+        for whoever edits the document on its pages, and what the pages
+        then say is <a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a> and
+        <a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>. For the lines themselves the
+        element is one number that <code class="function">set_line</code> writes
+        with each line.</p>
+</section>
+</section>
+<section id="dev-lines-atoms" class="section">
+<h2 class="title"><span class="label">12.3. </span>Atoms</h2>
+<p class="para"><span id="dev-lines-atoms-indexterm-1" class="indexterm"></span><span id="dev-lines-atoms-indexterm-2" class="indexterm"></span>The layout walks the tree
+      (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>). Where it comes to a node
+      that may hold content of lines it calls
+      <code class="function">flow_children</code>, and that procedure is the frame
+      of everything in this chapter. It notes where the atoms of this
+      container begin (<code class="property">para_base</code>), whose
+      characteristics its lines have (<code class="property">para_chars</code>:
+      the paragraph's snapshot; none for a display group, a page
+      sequence or a cell, in which text may stand without a paragraph),
+      that its first line is still to come
+      (<code class="property">para_first</code>), whether it stays with what
+      follows (<code class="property">para_keep</code>) and for which element its
+      lines are (<code class="property">para_element</code>). Then it hands every
+      child to <code class="function">flow_node</code> and at the end calls
+      <code class="function">flush_<wbr>lines</code>, which makes lines of whatever
+      atoms were collected.</p>
+<p class="para"><code class="function">flow_node</code> decides by the kind of the node
+      what stands in a line:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Node</th>
+<th class="entry" scope="col">What <code class="function">flow_node</code> does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PN_TEXT</code></td>
+<td class="entry"><code class="function">text_atoms</code> over its text, with its snapshot</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_SEQUENCE</code></td>
+<td class="entry">its children, one after the other (<code class="function">flow_inside</code>): a sequence is nothing in a line but the snapshots of what is in it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
+<td class="entry">a <code class="constant">PAT_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_FIELD</code></td>
+<td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code> with the field's width, its children, <code class="constant">PAT_FIELD_END</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_LEADER</code></td>
+<td class="entry"><code class="function">leader_atom</code>: one <code class="constant">PAT_LEADER</code> whose text is the pattern, a full stop appended to the pool where the leader holds no text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PAGE_<wbr>NUMBER</code>, <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry">the number written into the pool by <code class="function">number_text</code> in the format of the page sequence, then <code class="function">text_atoms</code> over it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_BREAK</code></td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, and the next line is a first line again</td>
+</tr>
+<tr class="row"><td class="entry">a formula, a picture in the line, an area in the line, a rule in the line</td>
+<td class="entry"><code class="function">math_atom</code>, <code class="function">image_atom</code>, <code class="function">container_<wbr>atoms</code>, a <code class="constant">PAT_RULE</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_NOTE</code></td>
+<td class="entry"><code class="function">hold_note</code> sets what the footnote holds by itself and keeps it; the line gets a <code class="constant">PAT_NOTE</code> that says where it is called (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">anything else</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, then <code class="function">flow_block</code>: a block in the middle of text ends the lines before it, and the text behind it goes on as further lines of the same container</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">An atom is seven numbers in the list
+      <code class="property">atoms</code> (<code class="constant">PAT_SIZE</code>),
+      pushed by <code class="function">atom</code>: the kind, the number of its
+      snapshot, two operands called <code class="property">a</code> and
+      <code class="property">b</code> here as in the code that reads them, its
+      width, a font, and flags.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col"><code class="property">a</code>, <code class="property">b</code></th>
+<th class="entry" scope="col">Width</th>
+<th class="entry" scope="col">Sixth number</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAT_TEXT</code></td>
+<td class="entry">its text in the pool: where, how many bytes</td>
+<td class="entry">of the text as it is set</td>
+<td class="entry">the font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SPACE</code></td>
+<td class="entry">the white space of the pool it is; 0 and 0 for a place that is no character</td>
+<td class="entry">of a blank; 0 for a zero width space and for a place</td>
+<td class="entry">the font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NEWLINE</code></td>
+<td class="entry">0, 0</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_TAB</code></td>
+<td class="entry">the tab in the pool</td>
+<td class="entry">0: it reaches to the next stop, every <code class="constant">PDF_DEFAULT_TAB</code> (36 pt) from the start of the area</td>
+<td class="entry">the font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SOFT_<wbr>HYPHEN</code></td>
+<td class="entry">where the one hyphen of the pool is (<code class="function">hyphen_text</code>), 1</td>
+<td class="entry">of the hyphen: counted and drawn only where the atom is the last of its line</td>
+<td class="entry">the font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_LEADER</code></td>
+<td class="entry">the pattern in the pool</td>
+<td class="entry">of one pattern</td>
+<td class="entry">the font</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MARK</code></td>
+<td class="entry">the element; the snapshot its first sequence was made with and one, 0 for none</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code>, <code class="constant">PAT_FIELD_END</code></td>
+<td class="entry">0, 0</td>
+<td class="entry">of the start: the width of the field</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_IMAGE</code></td>
+<td class="entry">the image of the document, or the drawing read; its height</td>
+<td class="entry">its width</td>
+<td class="entry">1 for a drawing (SVG), 0 for an image</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MATH</code></td>
+<td class="entry">where its operations are in <code class="property">mops</code>; its height above the placement path</td>
+<td class="entry">its width</td>
+<td class="entry">its depth below the placement path</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_RULE</code></td>
+<td class="entry">its length; 0 along the line, 1 across it</td>
+<td class="entry">its length along the line, 0 across it</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_AREA</code></td>
+<td class="entry">where its content is held in <code class="property">holds</code>; its height above the placement path</td>
+<td class="entry">its width behind its position point</td>
+<td class="entry">its depth below the placement path</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NOTE</code></td>
+<td class="entry">where the footnote is held in <code class="property">notes</code>; 0</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The sixth number is a font for the kinds that have text and
+      something else for three others. Whoever reads it as a font asks
+      the kind first, as <code class="function">line_metrics</code> does.</p>
+<p class="para"><span id="dev-lines-atoms-indexterm-3" class="indexterm"></span>The flags are bits, and only a <code class="constant">PAT_SPACE</code>
+      and a <code class="constant">PAT_SOFT_<wbr>HYPHEN</code> ever have one:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Flag</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAF_BREAKABLE</code></td>
+<td class="entry">a line may end here</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_STRETCHES</code></td>
+<td class="entry">a blank that justification widens</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_HOLDS</code></td>
+<td class="entry">a zero width space: it is not passed over at the start of a line, and a paragraph that holds nothing else still has a line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_WEAK</code></td>
+<td class="entry">a place of a name with fewer letters on one side than its text asks for: a place of last resort</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_BOUND</code>, <code class="constant">PAF_BOUND_WEAK</code></td>
+<td class="entry">it would be a place, or one of last resort, were it not in a sequence that says <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-atoms-indexterm-4" class="indexterm"></span><span id="dev-lines-atoms-indexterm-5" class="indexterm"></span>Nearly all atoms come from <code class="function">text_atoms</code>,
+      which goes through the characters of one text once. It cuts the
+      text into words at the places of the next section and hands each
+      word to <code class="function">word_atoms</code>. Without hyphenation that
+      is <code class="function">word_runs</code>: one
+      <code class="constant">PAT_TEXT</code> for the word -- or several, because
+      an atom has one font. For every character above U+007E the
+      document's font is asked whether it has it, and where it does not,
+      <code class="function">other_font</code> looks for one that has; where the
+      font changes, the atom ends and the next begins, with no place
+      between the two.</p>
+<p class="para"><span id="dev-lines-atoms-indexterm-6" class="indexterm"></span><span id="dev-lines-atoms-indexterm-7" class="indexterm"></span><code class="function">other_font</code> has a fixed list of families:
+      the usual faces of the systems first, then the ones made to have
+      everything. It asks them in that order and takes the first whose
+      file is found, is embedded (a standard font is none: its number
+      is below <code class="constant">PDF_FONT_<wbr>COUNT</code>) and has the
+      character; a family's file is read only when a character comes
+      that far. With none, the atom stays in the font asked for, and
+      what is then printed is <a class="xref" href="fonts.html#fonts-missing">Section 19.6.1, “A character the font does not have” in <cite>User's Guide</cite></a>. The list
+      is part of what a page looks like on a machine. An editor that
+      lays the machine's fonts under a page in a browser (dazy) names
+      the same families so that its pages are the ones
+      <code class="option"><span class="nb">-t p</span>df</code> writes there; a family added here is
+      added there.</p>
+<p class="para">The width of a text atom is
+      <code class="function">spaced_<wbr>width</code>: the width
+      <code class="function">run_width</code> asks of the pdf package -- with
+      the kerning of its pairs where the snapshot says
+      <code class="property">kern</code>, else every character at its own advance
+      -- and <code class="property">letter_<wbr>spacing</code> behind each
+      character.</p>
+<p class="para">A page number is text like any other once it is written, so a
+      number may be parted from a word before it only at a place a text
+      has. <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code> reads the page from
+      <code class="property">element_page</code>, which the first pass of the
+      layout fills (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>); while the
+      page is not known it writes two zeros, the room of a number.
+      With <code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> it also drops a number
+      that repeats the one before it
+      (<a class="xref" href="dev-lines.html#dev-lines-once">Section 12.10.14</a>).</p>
+<p class="para">The other kinds are each set apart first and then stand in the
+      line as one box. <code class="function">math_atom</code> sets a formula
+      into operations of its own, relative to the origin of its box
+      (<code class="function">math_box</code>; in the display style where the
+      formula is all its paragraph holds), and the atom says where they
+      are and the box's height, width and depth
+      (<a class="xref" href="graphics.html#graphics-math">Section 22.4, “Formulas” in <cite>User's Guide</cite></a>).
+      <code class="function">image_atom</code> works out the size of a picture
+      against the width of the area; a file that is SVG is read as a
+      drawing (<code class="function">svg_of</code>) and drawn later as lines
+      and curves of the page (<a class="xref" href="graphics.html#graphics-svg">Section 22.3, “What of SVG is drawn” in <cite>User's Guide</cite></a>).
+      <code class="function">container_<wbr>atoms</code> has
+      <code class="function">hold_container</code> set the content of an
+      included container area and makes an atom of each area it
+      filled. For an area, and for a footnote, the list
+      <code class="property">atoms</code> is used as a stack: setting what
+      either holds is a
+      <code class="function">flow_children</code> of its own, with its own
+      <code class="property">para_base</code> above the atoms of the paragraph
+      that waits, and those are found untouched when it returns.</p>
+</section>
+<section id="dev-lines-places" class="section">
+<h2 class="title"><span class="label">12.4. </span>The Places a Line May End At</h2>
+<p class="para"><span id="dev-lines-places-indexterm-1" class="indexterm"></span>A line may end between any two atoms when nothing else can be
+      done. A <em class="emphasis">place</em> is where it may end without
+      force, and with one exception every place is an atom of its own:
+      a <code class="constant">PAT_SPACE</code> with
+      <code class="constant">PAF_BREAKABLE</code>, or a
+      <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>. The exception is a
+      <code class="constant">PAT_NEWLINE</code>, at which a line must end. All
+      of them are made in the one loop of
+      <code class="function">text_atoms</code>, so that is where a new kind of
+      place goes. The behaviour, seen from a stylesheet, is
+      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6, “White space, line ends, and where a line breaks” in <cite>User's Guide</cite></a>,
+      <a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8, “Hyphenation” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9, “A long name in a line” in <cite>User's Guide</cite></a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A blank</dt>
+<dd class="listitem"><p class="para">A blank, a tab or a line end of text that is not
+            verbatim ends the word before it and becomes a
+            <code class="constant">PAT_SPACE</code> as wide as a blank of the
+            font, with <code class="constant">PAF_STRETCHES</code> and
+            <code class="constant">PAF_BREAKABLE</code>. Its
+            <code class="property">a</code> and <code class="property">b</code> name the
+            byte in the pool, which is how the page description later
+            says which character of the document the gap is. One thing
+            more is decided here: where the atom right before is
+            already a <code class="constant">PAT_SPACE</code> of text that is
+            not verbatim, no second one is made. The pool has one blank
+            for a run of white space only within one text; this joins
+            the blank that ends one text with the blank that begins the
+            next, for instance of two literals in a row. The test looks
+            at the last atom and no further, so where an element begins
+            between two blanks, its mark stands between them and both
+            are set.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">White space in verbatim text</dt>
+<dd class="listitem"><p class="para">Every blank is an atom, and it is breakable only where
+            the lines wrap (<code class="literal">lines: 'asis<span class="nb">-w</span>rap</code>). A
+            line end is a <code class="constant">PAT_NEWLINE</code>, which ends
+            its line whatever the width. A tab is a
+            <code class="constant">PAT_TAB</code> and no place.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A zero width space</dt>
+<dd class="listitem"><p class="para">U+200B is a <code class="constant">PAT_SPACE</code> of no width
+            with <code class="constant">PAF_BREAKABLE</code> and
+            <code class="constant">PAF_HOLDS</code>. It is a character of the
+            document: its <code class="property">b</code> is its three
+            bytes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A soft hyphen</dt>
+<dd class="listitem"><p class="para">U+00AD is a <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>. Its
+            text is not the character of the document but the one
+            hyphen-minus <code class="function">hyphen_text</code> appends to the
+            pool, and its width is that hyphen's. Whether a line ends
+            there is not a matter of fitting alone
+            (<a class="xref" href="dev-lines.html#dev-lines-break">Section 12.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Behind a hyphen between two letters</dt>
+<dd class="listitem"><p class="para">A hyphen-minus with a letter before it and a letter
+            behind it (<code class="function">is_letter</code>: Latin, Greek and
+            Cyrillic) lets the line end behind it, as in a compound
+            word. No character of the text is that place, so an atom is
+            put in for it: a <code class="constant">PAT_SPACE</code> with
+            <code class="property">a</code> 0, <code class="property">b</code> 0, no
+            width, and <code class="constant">PAF_BREAKABLE</code>. The word is
+            then two text atoms with that atom between them. The letter
+            before the hyphen, or the hyphen too, may be in the text
+            before this one (a word that goes on across an element's
+            boundary):
+            <code class="function">text_atoms</code> looks back over marks for
+            the last atom before it and reads how that text ends.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">At a character a name may be broken at</dt>
+<dd class="listitem"><p class="para">A text whose snapshot has a set in
+            <code class="property">break_<wbr>after</code> or
+            <code class="property">break_<wbr>before</code>, wraps and is not
+            verbatim is a <em class="emphasis">name</em>. The loop keeps
+            count of the run of such characters it is in
+            (<code class="property">run</code>), whether the run stands behind a
+            letter or a digit (<code class="property">run_ok</code>), where its
+            last character is and whether that is another than the one
+            before it (<code class="property">last_at</code>,
+            <code class="property">run_same</code>), and where the first
+            character of <code class="literal">break-<wbr>before-<wbr>chars:</code> is in it
+            (<code class="property">lead_at</code>). At the first letter or
+            digit behind such a run it decides: a run that stood behind
+            a letter or digit, and is not between two digits, has
+            <em class="emphasis">one</em> place -- before its first
+            character of <code class="literal">break-<wbr>before-<wbr>chars:</code>, else
+            behind the run, or before its last character where that
+            differs from the one before it (<code class="property">split_at</code>).
+            The place is the same atom as behind a hyphen: a
+            <code class="constant">PAT_SPACE</code> of nothing. It is
+            <code class="constant">PAF_BREAKABLE</code> where at least
+            <code class="property">hyphen_<wbr>remain</code> letters and digits of the
+            word stand before it and <code class="property">hyphen_push</code>
+            behind it, and <code class="constant">PAF_WEAK</code> where not. In a
+            name a hyphen between two letters is no place by itself; it
+            is one where the text names the hyphen, under these
+            counts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Where the patterns of a language part a word</dt>
+<dd class="listitem"><p class="para">A <code class="constant">PAT_SOFT_<wbr>HYPHEN</code> again, made by
+            <code class="function">parted_<wbr>atoms</code>
+            (<a class="xref" href="dev-lines.html#dev-lines-hyphenation">Section 12.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-lines-places-indexterm-2" class="indexterm"></span><span id="dev-lines-places-indexterm-3" class="indexterm"></span>Text in a sequence that says
+      <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code> has all of these atoms
+      too, with other flags. Every place is given its flags through
+      <code class="function">bound</code>, which for a snapshot that inhibits
+      turns <code class="constant">PAF_BREAKABLE</code> into
+      <code class="constant">PAF_BOUND</code> and <code class="constant">PAF_WEAK</code>
+      into <code class="constant">PAF_BOUND_WEAK</code>; a soft hyphen there gets
+      <code class="constant">PAF_BOUND</code> from
+      <code class="function">bound_<wbr>hyphen</code>. Such an atom is no place while
+      its sequence has room in a line. The line breaker says for each
+      line whether it has: <code class="function">bind_span</code> takes the
+      atoms around a bound one whose text inhibits as one thing,
+      measures it without the white space at its ends, and where it is
+      wider than the line's room puts
+      <code class="constant">PAF_BREAKABLE</code> and
+      <code class="constant">PAF_WEAK</code> back on its bound atoms, else takes
+      them off. A sequence that cannot be kept whole is so broken as if
+      nothing were said, and never runs over the edge; what is left of
+      it is looked at again for the next line and stays whole where it
+      has room there.</p>
+<p class="para">The places a sequence that inhibits names itself, with
+      <code class="literal">break-<wbr>after-<wbr>chars:</code> or
+      <code class="literal">break-<wbr>before-<wbr>chars:</code>, are not bound: its blanks
+      are held and its long names broken. That is the one case in which
+      <code class="function">text_atoms</code> does not call
+      <code class="function">bound</code> (<a class="xref" href="dev-lines.html#dev-lines-names-stay">Section 12.10.8</a>).</p>
+</section>
+<section id="dev-lines-hyphenation" class="section">
+<h2 class="title"><span class="label">12.5. </span>Hyphenation</h2>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-1" class="indexterm"></span><span id="dev-lines-hyphenation-indexterm-2" class="indexterm"></span><code class="function">word_atoms</code> is where a word either stays
+      whole or is parted by patterns. It is parted where its snapshot
+      says <code class="property">hyphenate</code> and a
+      <code class="property">language</code>, wraps, is not verbatim and is no
+      name, and where patterns for that language are found. Everything
+      else goes to <code class="function">word_runs</code> as it is.</p>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-3" class="indexterm"></span>The engine carries no patterns. <code class="function">patterns_of</code>
+      answers the root of the patterns of a language and country, and
+      asks <code class="function">read_patterns</code> the first time: that
+      goes through the directories <code class="envar">DAZZLE_<wbr>HYPHENATION</code>
+      names, separated by colons, first for
+      <code class="filename made">hyph-<var class="replaceable">language</var>-<wbr><var class="replaceable">country</var><wbr>.pat.txt</code>
+      in all of them where a country is said, then for
+      <code class="filename made">hyph-<var class="replaceable">language</var><wbr>.pat.txt</code>,
+      the names in lower case. The first file that is there and not
+      empty is taken, and with it
+      <code class="filename made">.hyp.txt</code> of the same name beside
+      it, for words that are parted otherwise than the patterns part
+      them. What was found is kept in <code class="property">hy_langs</code> as
+      three numbers a language; a language without a file is kept there
+      with the root -1, so the directories are read once for it and
+      its words stay whole without a message.</p>
+<p class="para"><code class="function">take_patterns</code> reads a file a line a
+      pattern (a line that begins with a percent sign or a number sign
+      is none) into a tree of letters, the list <code class="property">hy</code>:
+      four numbers a node -- the letter, its first child, its next
+      sibling, and where the numbers of the pattern that ends at this
+      node are in <code class="property">hy_digits</code>. The patterns are
+      Liang's, as the files of TeX's hyph-utf8 have them: letters with
+      digits between them, a full stop for the end of a word. A word of
+      the second file is written with its hyphens and becomes a pattern
+      of the whole word between two full stops, with a 9 at every
+      hyphen and an 8 between every other pair of letters, so that it
+      overrules whatever else matches.</p>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-4" class="indexterm"></span><code class="function">parted_<wbr>atoms</code> takes every run of letters
+      in the word, in lower case (<code class="function">lower_<wbr>letter</code>),
+      with a full stop at either end, and lets every pattern that
+      occurs in it give its numbers to the gaps between the letters,
+      the largest winning. A gap with an odd number, at least
+      <code class="property">hyphen_<wbr>remain</code> letters from the start of the
+      run and <code class="property">hyphen_push</code> from its end, is a
+      place: the text up to it goes to <code class="function">word_runs</code>,
+      and a <code class="constant">PAT_SOFT_<wbr>HYPHEN</code> follows, with the flags
+      <code class="function">bound_<wbr>hyphen</code> gives. A run shorter than the
+      two counts together is not looked at. What is no letter -- a
+      digit, a sign -- stays in the text around it.</p>
+<p class="para">From here on such a place is a soft hyphen like one the
+      document has, and nothing later knows which it was. Whether a line
+      ends at it is decided by the line breaker for both alike.</p>
+<p class="para"><code class="literal">language:</code> and <code class="literal">country:</code>
+      reach <code class="function">set_ic</code> as two capital letters, or not
+      at all: the conversion of the value
+      (<code class="methodname">Convert<wbr>.convert_<wbr>letter2</code>) takes a string
+      or a symbol of exactly two letters from A to Z, as the original
+      does, and <code class="function">two_letters</code> makes one number of
+      their small letters, which is also how the file is named.</p>
+</section>
+<section id="dev-lines-break" class="section">
+<h2 class="title"><span class="label">12.6. </span>From Atoms to Lines</h2>
+<p class="para"><span id="dev-lines-break-indexterm-1" class="indexterm"></span><span id="dev-lines-break-indexterm-2" class="indexterm"></span><code class="function">flush_<wbr>lines</code> makes lines of the atoms from
+      <code class="property">para_base</code> to the end of the list, one line
+      for each round of its loop, and cuts the list back to
+      <code class="property">para_base</code> when it is done. The
+      characteristics of the lines, <code class="property">p</code> in the code,
+      are those of the paragraph, or for text that stands in no
+      paragraph those of the first atom that shows something. Where no
+      atom shows anything -- only marks, or blanks that would be passed
+      over -- there is no line: the elements of the marks are pushed
+      onto <code class="property">marks</code>, where they wait for the next
+      thing that is set (<a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>).</p>
+<p class="para">A round does these things in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">line_start</code> passes over blanks: a line
+          does not begin with one. In verbatim text blanks are kept,
+          except the breakable ones right behind a line that was broken
+          for its width; a zero width space is never passed over.</p>
+</li>
+<li class="listitem"><p class="para">The room of the line is worked out. Its indent is
+          <code class="property">start_<wbr>indent</code>, with
+          <code class="property">first_<wbr>line_<wbr>indent</code> while
+          <code class="property">para_first</code> is true and with
+          <code class="property">asis_wrap_<wbr>indent</code> behind a line of
+          verbatim text that was broken; <code class="property">available</code>
+          is the width of the area less that indent and
+          <code class="property">end_indent</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">line_break</code> finds where the line ends
+          (<code class="property">to</code>), where the next begins
+          (<code class="property">next</code>) and whether a line end of the
+          document ended it (<code class="property">ended</code>).</p>
+</li>
+<li class="listitem"><p class="para">What only <code class="function">flush_<wbr>lines</code> decides is
+          decided: a place of last resort kept or given up, a word
+          parted, the sign at the end of the line.</p>
+</li>
+<li class="listitem"><p class="para">The area is asked whether it has room for the line. Where
+          it has not, lines already set may be taken back, the flow
+          goes on in the next area, and where that changes anything the
+          round begins again.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">set_line</code> sets the line, and the next
+          round begins at <code class="property">next</code>.</p>
+</li>
+</ol>
+</div>
+<section id="dev-lines-break-first" class="section">
+<h3 class="title"><span class="label">12.6.1. </span>The Breaker Takes the First Fit</h3>
+<p class="para"><span id="dev-lines-break-first-indexterm-1" class="indexterm"></span><code class="function">line_break</code> is greedy. It goes through the
+        atoms from the start of the line, remembers the last place it
+        passed (<code class="property">break_at</code>, with
+        <code class="property">break_next</code> for where the next line would
+        begin) and the last blank (<code class="property">space_at</code>), and
+        stops at the first of three things:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a <code class="constant">PAT_NEWLINE</code>: the line ends before
+            it and the next begins behind it;</p>
+</li>
+<li class="listitem"><p class="para">an atom with which the line would be wider than
+            <code class="property">available</code>: the line ends at the place
+            remembered, or, with none behind the start of the line,
+            before this atom;</p>
+</li>
+<li class="listitem"><p class="para">the end of the atoms.</p>
+</li>
+</ul>
+</div>
+<p class="para">Four conditions are in the second case. The paragraph must
+        wrap (<code class="property">wraps</code>): with
+        <code class="literal">lines: 'asis</code> only a line end ends a line.
+        The line must hold something already
+        (<code class="property">held</code>; a mark and a footnote call do not
+        count), so that a first word wider than the line stays in it
+        and is dealt with afterwards, where otherwise a line of a mark
+        alone would be left. The atom must not be a breakable blank: a
+        blank is never measured against the edge, so the blanks at the
+        end of a full line hang over it and are not carried to the
+        next. And the width compared is
+        <code class="function">line_width</code> -- which counts a leader as one
+        pattern, a line field as at least its width, a tab to its stop
+        and a soft hyphen only where it is the last atom -- against
+        <code class="property">available</code> and what
+        <code class="function">squeeze</code> allows a justified line to run
+        over (<a class="xref" href="extensions.html#extensions-own-squeeze">Section 37.5.3, “Justified lines that give a little” in <cite>User's Guide</cite></a>).</p>
+<p class="para">A breakable blank becomes the place remembered as it is
+        passed. The blank a line ends at is in neither line:
+        <code class="property">to</code> is the blank and
+        <code class="property">next</code> the atom behind it. A soft hyphen
+        becomes the place remembered -- behind it, the hyphen stays on
+        the line -- only where it is not bound, the line with the
+        hyphen fits, and <code class="function">hyphen_<wbr>breaks</code> agrees:
+        not more lines in a row than
+        <code class="property">hyphenation_<wbr>ladder_<wbr>count</code> end at a hyphen
+        (the caller counts them in <code class="property">hyphen_<wbr>lines</code>),
+        the character behind the hyphen fits as well where that is
+        asked, and, where a blank stands before the word in this line,
+        the room that would be left without the word is more than the
+        zone or the stretch says
+        (<a class="xref" href="extensions.html#extensions-own-hyphen">Section 37.5.4, “When to break at a soft hyphen” in <cite>User's Guide</cite></a>).</p>
+<p class="para">For sequences that inhibit line breaks the breaker calls
+        <code class="function">bind_span</code> when it comes to the first bound
+        atom of a span, and then reads the flags
+        <code class="function">bind_span</code> wrote. Nothing of it runs in a
+        document where no text says the characteristic
+        (<code class="property">bound_any</code>).</p>
+<p class="para">The breaker does not know a place of last resort from no
+        place, never parts a word, and knows nothing of signs. It
+        leaves a line that ends between two atoms, or one that is too
+        wide, and <code class="function">flush_<wbr>lines</code> makes of it what the
+        next section says.</p>
+</section>
+<section id="dev-lines-break-after" class="section">
+<h3 class="title"><span class="label">12.6.2. </span>What <code class="function">flush_<wbr>lines</code> Decides Behind the Breaker</h3>
+<p class="para"><span id="dev-lines-break-after-indexterm-1" class="indexterm"></span><span id="dev-lines-break-after-indexterm-2" class="indexterm"></span>Three corrections follow, in this order, for a paragraph that
+        wraps.</p>
+<p class="para"><em class="emphasis">A place of last resort.</em> Where the
+        breaker ended the line between two atoms, the atom behind is a
+        text and the one before is a place with
+        <code class="constant">PAF_WEAK</code>, the line ends at that place only
+        if it saves a parting: <code class="function">rest_width</code> measures
+        what is left of the word, up to the next breakable blank or
+        line end, and where that has no room in a line either, the
+        line takes the next text as well and is then too wide.</p>
+<p class="para"><em class="emphasis">The sign.</em>
+        <code class="function">ends_in_word</code> answers the text atom the line
+        is going to end <em class="emphasis">in</em>: where the line fits,
+        the text before <code class="property">to</code> if the line ends between
+        two texts with nothing but marks between them
+        (<code class="function">between_<wbr>texts</code>); where it is too wide, the
+        text that will be parted. If the snapshot of that text has a
+        <code class="property">word_wrap_char</code>,
+        <code class="function">word_glyph</code> writes the character into the
+        pool, finds its font and answers its width, and the line has
+        that much less room. A sign as wide as the line or wider is
+        left out.</p>
+<p class="para"><em class="emphasis">A word wider than its line.</em>
+        <code class="function">part_word</code> acts where the line is wider
+        than its room and nothing before the atom that runs over could
+        have ended it: no breakable blank, no line field, tab or
+        leader. That atom must be a text. As many of its characters
+        stay as the room holds -- one at least where nothing stands
+        before it; where not one fits and something does stand before
+        it, the whole text begins the next line -- and the atom becomes
+        two: seven numbers are added to the list, everything behind is
+        moved up, and the second atom is the rest of the text with the
+        same snapshot, font and flags. The line then ends between the
+        two. The sign is shown only where, after all this, the line
+        does end between two texts
+        (<code class="property">glyph_at</code>,
+        <code class="property">glyph_<wbr>length</code>: what
+        <code class="function">set_line</code> is to add).</p>
+<p class="para">A paragraph of verbatim text that wraps and has an
+        <code class="property">asis_wrap_char</code> goes another way. Its sign
+        belongs to every line that was broken for its width, wherever
+        it ends: such a line is broken a second time, by
+        <code class="function">line_break</code> and
+        <code class="function">part_word</code>, with room less the sign
+        (<code class="function">wrap_glyph</code>), and the next line is indented
+        (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7, “A line kept as it is, and too long” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-lines-break-area" class="section">
+<h3 class="title"><span class="label">12.6.3. </span>The Line and Its Area</h3>
+<p class="para"><span id="dev-lines-break-area-indexterm-1" class="indexterm"></span><span id="dev-lines-break-area-indexterm-2" class="indexterm"></span>Before a line is set, the loop asks whether it has room:
+        <code class="function">line_metrics</code> gives its height, and it has
+        none where <code class="property">y</code>, the space pending before
+        it, that height and what a footnote called in it needs at the
+        foot (<code class="function">line_notes</code>) reach below
+        <code class="property">body_bottom</code>. The question is not asked at
+        the top of an area, where whatever comes is set, nor inside
+        something that is not broken (<code class="property">nobreak</code>
+        above 0: a cell, a block that stays whole).</p>
+<p class="para">Without room the paragraph goes on in the next area, and
+        how many of its lines go is a matter of
+        <code class="property">widow_<wbr>count</code> and
+        <code class="property">orphan_<wbr>count</code>. For every line it sets in an
+        area, <code class="function">flush_<wbr>lines</code> pushes a record of
+        twelve numbers onto <code class="property">lines</code>
+        (<code class="constant">LR_SIZE</code>): the line's first atom, where
+        its operations begin, and what the flow was before it was set
+        -- <code class="property">y</code>, the two pending spaces,
+        <code class="property">at_top</code>, <code class="property">para_first</code>,
+        whether the line before was broken for its width, the count of
+        lines at a hyphen, <code class="property">keep_at</code> and
+        <code class="property">keep_y</code>, and how many marks waited. With
+        these it tries taking back no line, then one, then two: enough
+        lines must stay here for the orphans, and
+        <code class="function">lines_<wbr>ahead</code> must count enough lines for
+        the widows from where the paragraph would go on, in the width
+        of the next area (<code class="function">next_frame_<wbr>width</code>).
+        Taking a line back is cutting <code class="property">ops</code> at its
+        record, putting its marks back to wait, and restoring the flow
+        from the record; the atoms are still there, since the list is
+        cut only when the paragraph is done. Then
+        <code class="function">new_page</code> leaves the area
+        (<a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>). Where lines were taken
+        back, or the new area has another width, the round begins
+        again and the line is broken anew; otherwise the line stands
+        as it was broken, at the top of the new area.</p>
+<p class="para"><code class="function">lines_<wbr>ahead</code> is a dry run of the same
+        loop -- <code class="function">line_start</code>, the indent,
+        <code class="function">line_break</code>, the second break for a sign of
+        verbatim text -- that counts lines up to a number and sets
+        nothing. The loop uses it for the widows, and for a paragraph
+        that what follows stays with: such a paragraph is stayed with
+        at its last lines, not at all of them, and
+        <code class="function">lines_<wbr>ahead</code> says whether the line about to
+        be set is one of those (<code class="property">tail</code>), or whether
+        the paragraph is so short that all of it goes along
+        (<code class="property">whole</code>). What staying together means on
+        the page is <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a> and
+        <a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5, “Keeping lines together” in <cite>User's Guide</cite></a>.</p>
+<p class="para">So the decisions about a line are made in four places, and
+        a change belongs in the one that owns the decision:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Decision</th>
+<th class="entry" scope="col">Where it is made</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">where a place is, and of which kind</td>
+<td class="entry"><code class="function">text_atoms</code>, <code class="function">parted_<wbr>atoms</code>, when the atoms are made</td>
+</tr>
+<tr class="row"><td class="entry">whether a bound place is a place in this line</td>
+<td class="entry"><code class="function">bind_span</code>, called by <code class="function">line_break</code></td>
+</tr>
+<tr class="row"><td class="entry">at which place the line ends; a soft hyphen taken or passed; how far a justified line may run over</td>
+<td class="entry"><code class="function">line_break</code></td>
+</tr>
+<tr class="row"><td class="entry">a place of last resort kept or given up; a word parted for its width; the sign at the end; a wrapped line of verbatim text broken again</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, behind the breaker</td>
+</tr>
+<tr class="row"><td class="entry">the line here or in the next area; lines taken back for orphans and widows; the line broken again for another width</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code> with <code class="function">lines_<wbr>ahead</code>, then <code class="function">new_page</code></td>
+</tr>
+<tr class="row"><td class="entry">the space before the line, what stays with it, the marks that waited, the footnotes it calls</td>
+<td class="entry"><code class="function">make_room</code> and <code class="function">settle_<wbr>notes</code>: the page's (<a class="xref" href="dev-layout.html">Chapter 13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">where things stand within the line</td>
+<td class="entry"><code class="function">set_line</code> and <code class="function">set_atoms</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="dev-lines-set" class="section">
+<h2 class="title"><span class="label">12.7. </span>A Line Set</h2>
+<p class="para"><span id="dev-lines-set-indexterm-1" class="indexterm"></span><span id="dev-lines-set-indexterm-2" class="indexterm"></span><code class="function">line_metrics</code> says how high a line is and
+      where its placement path lies. It takes the line height and the
+      descent of the tallest font among the texts, leaders, blanks and
+      soft hyphens of the line (<code class="function">text_line_<wbr>height</code>,
+      <code class="function">text_descent</code>: the font's own unless the
+      snapshot gives others), a lowered text counting with its shift;
+      the height of a picture that grows its line and of a formula or
+      an area; and, with no text at all, the font of the paragraph. The
+      height of the line is <code class="property">line_spacing</code>, more
+      where <code class="property">min_leading</code> or a tall box asks for
+      it; <code class="property">below</code> is how far it reaches under the
+      placement path, and <code class="property">past</code> how much of that
+      may lie beyond the end of an area. It also counts what the
+      justification needs: the stretching blanks that are not the first
+      atom of the line, and the leaders. The rules behind the numbers
+      are <a class="xref" href="paragraphs.html#paragraphs-heights">Section 17.4, “The height of a line” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="extensions.html#extensions-own-type">Section 37.5.2, “Letter spacing and line heights” in <cite>User's Guide</cite></a>.</p>
+<p class="para"><code class="function">set_line</code> first calls
+      <code class="function">make_room</code> with the height less
+      <code class="property">past</code>. That call adds the space pending before the
+      line to <code class="property">y</code>, puts the marks that waited and
+      notes what must stay with the next block
+      (<a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>); when it returns,
+      <code class="property">y</code> is the top of the line. Then the line is placed within its room:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">with a leader in it, every leader gets an equal share of
+          the room left (<code class="property">fill</code>), and the quadding
+          does not matter;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'end</code> and <code class="literal">'center</code>
+          move the start of the line;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'justify</code> gives every stretching blank
+          an equal share of the room left (<code class="property">extra</code>),
+          in every line but the last of the paragraph and but one that
+          a line end of the document ended; a justified line that was
+          allowed to run over gets a negative share, which narrows its
+          blanks;</p>
+</li>
+<li class="listitem"><p class="para">in a part of a header or footer, a paragraph that says
+          <code class="literal">'start</code> has the alignment of its part
+          (<code class="property">area_align</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A paragraph with a background colour gets a rectangle as high
+      as the line. With <code class="option"><span class="nb">--o</span>rigins</code> the operations of the
+      line are put between a <code class="constant">POP_LINE_<wbr>BEGIN</code> and a
+      <code class="constant">POP_LINE_END</code>, which draw nothing and are
+      operations only so that they go wherever the line is moved
+      (<a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>). Behind the atoms comes the
+      sign, where one was asked for: one more text operation at the end
+      of the line, in the snapshot of the text the line ends in
+      (<code class="property">glyph_<wbr>chars</code>) or, for a line of verbatim
+      text, the paragraph's. Last, the areas that stand in the line are
+      put where their atoms came to stand
+      (<code class="function">put_hold</code>), and <code class="property">y</code>
+      becomes the bottom of the line.</p>
+<p class="para"><span id="dev-lines-set-indexterm-3" class="indexterm"></span><code class="function">set_atoms</code> goes through the atoms of the
+      line once more with an <code class="property">x</code> that grows, and
+      writes operations into <code class="property">ops</code>
+      (<code class="function">op</code>: a kind, x, y and six operands;
+      <a class="xref" href="dev-layout.html">Chapter 13</a> has the operations as a whole):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Atom</th>
+<th class="entry" scope="col">What is written</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAT_TEXT</code></td>
+<td class="entry">a <code class="constant">POP_TEXT</code> at the baseline less the shift: font, size, colour, the text in the pool, and the letter spacing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SPACE</code></td>
+<td class="entry">nothing drawn: <code class="property">x</code> grows by its width, and by <code class="property">extra</code> where it stretches and is not the first atom. With the origins and <code class="property">b</code> above 0, a <code class="constant">POP_SPACE</code> that says which white space of the pool the gap is</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_TAB</code></td>
+<td class="entry"><code class="property">x</code> goes to the next stop; a <code class="constant">POP_SPACE</code> as for a blank</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SOFT_<wbr>HYPHEN</code></td>
+<td class="entry">where it is the last atom of the line, a <code class="constant">POP_TEXT</code> of the hyphen; else nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_LEADER</code></td>
+<td class="entry">as many patterns as fit into its width and its share of the room, written into the pool one behind the other and set as one text, flush with the end of that room</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_IMAGE</code></td>
+<td class="entry">a <code class="constant">POP_IMAGE</code>, or the operations <code class="function">draw_svg</code> makes of a drawing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MATH</code></td>
+<td class="entry">the operations of the formula from <code class="property">mops</code>, moved to where the box stands</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_AREA</code></td>
+<td class="entry">noted in <code class="property">line_holds</code>, put when the line is at its end</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_RULE</code></td>
+<td class="entry">a <code class="constant">POP_LINE</code> along the line or across it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MARK</code></td>
+<td class="entry">a <code class="constant">POP_MARK</code> for the element at this x, with the size, the baseline and the posture and weight of the snapshot the mark names (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code>, <code class="constant">PAT_FIELD_END</code></td>
+<td class="entry">nothing drawn: content narrower than the field is moved to its end or its middle by <code class="property">field_<wbr>align</code>, and behind the field <code class="property">x</code> is at least the field's end</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NOTE</code></td>
+<td class="entry">a <code class="constant">POP_NOTE</code>, which goes wherever the line goes and is settled by the page (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two things are drawn across atoms. A score is one line from
+      the first scored text to the last
+      (<code class="function">draw_score</code>), across the blanks between them
+      where <code class="property">score_<wbr>spaces</code> holds, and it ends where
+      the kind, the length or the colour of the score changes
+      (<code class="function">same_score</code>) or something that is no text
+      comes. A link is one rectangle, a
+      <code class="constant">POP_LINK</code>, over each stretch of atoms whose
+      snapshots name the same link. Both read nothing but the
+      snapshots, which is why a link and a score need no node.</p>
+<p class="para">The colour of a text operation carries one bit more,
+      <code class="constant">PTC_UNKERNED</code>
+      (<code class="function">text_color</code>), where the pairs of the text
+      do not kern: whoever writes the text out sets it as it was
+      measured (<a class="xref" href="dev-lines.html#dev-lines-kern">Section 12.10.18</a>).</p>
+</section>
+<section id="dev-lines-walk" class="section">
+<h2 class="title"><span class="label">12.8. </span>A Paragraph of Three Sequences, From Call to Operation</h2>
+<p class="para">A small document shows the whole way. Its one paragraph holds
+      a name in a typewriter face, a word in italics, and an option
+      with its argument that is to stay on one line:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">doc</span>&#62;&#60;<span class="t">p</span>&#62;The tool &#60;<span class="t">code</span>&#62;tools/release.sh&#60;/<span class="t">code</span>&#62; builds a   release, &#60;<span class="t">em</span>&#62;every&#60;/<span class="t">em</span>&#62; day &#60;<span class="t">opt</span>&#62;-t pdf&#60;/<span class="t">opt</span>&#62;.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> break-after-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-after-chars"</span> <span class="s">""</span>)
+(<span class="k">root</span> (<span class="k">make</span> simple-page-sequence <span class="a">page-width:</span> <span class="n">120pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+        <span class="a">left-margin:</span> <span class="n">10pt</span> <span class="a">right-margin:</span> <span class="n">10pt</span> <span class="a">top-margin:</span> <span class="n">10pt</span> <span class="a">bottom-margin:</span> <span class="n">10pt</span>
+        (process-children)))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">12pt</span> (process-children)))
+(<span class="k">element</span> em (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))
+(<span class="k">element</span> code (<span class="k">make</span> sequence <span class="a">font-family-name:</span> <span class="s">"Courier"</span> <span class="a">break-after-chars:</span> <span class="s">"/._"</span>
+                (process-children)))
+(<span class="k">element</span> opt (<span class="k">make</span> sequence <span class="a">font-family-name:</span> <span class="s">"Courier"</span> <span class="a">inhibit-line-breaks?:</span> <span class="n">#t</span>
+               (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_FONTS= dazzle -t canvas --origins -o three.json -d three.dsl three.sgml</code></pre>
+<p class="para"><em class="emphasis">The calls.</em> For <code class="tag">p</code>,
+      <code class="function">start_node</code> adds a mark to the page sequence;
+      <code class="function">set_ic</code> is called for the size and the line
+      spacing, and <code class="function">start_<wbr>paragraph</code> adds the
+      paragraph with a new snapshot.
+      <code class="function">characters_<wbr>from_node</code> brings "The tool ":
+      nine bytes into the pool, one text node, one source (element 1,
+      offset 0, nine characters). For <code class="tag">code</code>, a mark goes into
+      the paragraph, <code class="function">set_ic</code> is called for the
+      family and, as extension 36, for the set of characters, and
+      <code class="function">start_<wbr>sequence</code> adds a sequence with a second
+      snapshot; its text is a second text node, and
+      <code class="function">end_sequence</code> puts <code class="property">next</code>
+      back to the paragraph's. The text behind it has the paragraph's
+      snapshot again, the one object:
+      <code class="function">fo_atomic</code> took it from the stack. Its three
+      blanks behind "a" are one byte of the pool:
+      <code class="function">add_space</code> wrote the first, and
+      <code class="function">note_collapsed</code> made a source of its own for
+      that byte, which stands for three characters. <code class="tag">em</code> and
+      <code class="tag">opt</code> are like <code class="tag">code</code>, each with a snapshot of
+      its own; for <code class="tag">opt</code> the branch of
+      <code class="function">set_ic</code> for index 43 also sets
+      <code class="property">bound_any</code>. When the paragraph ends it has
+      ten children: four texts, and a mark and a sequence for each of
+      the three elements.</p>
+<p class="para"><em class="emphasis">The atoms.</em> When the layout comes to the
+      paragraph, <code class="function">flow_children</code> hands the children
+      to <code class="function">flow_node</code>, and
+      <code class="function">text_atoms</code> makes of them: text "The", a
+      blank, text "tool", a blank, the mark of <code class="tag">code</code>, text
+      "tools/", a place, text "release.", a place, text "sh", a blank,
+      text "builds", a blank, text "a", a blank, text "release,", a
+      blank, the mark of <code class="tag">em</code>, text "every", a blank, text
+      "day", a blank, the mark of <code class="tag">opt</code>, text "-t", a bound
+      blank, text "pdf", and text ".". The two places are atoms of no
+      width and no text behind the slash and behind the full stop of
+      the name, each with a letter before its run and at least two
+      letters on either side. The blank in the option is as wide as a
+      blank of its font and has <code class="constant">PAF_BOUND</code> where
+      the others have <code class="constant">PAF_BREAKABLE</code>.</p>
+<p class="para"><em class="emphasis">The lines.</em> The area is 100 pt wide. In
+      the first round <code class="function">line_break</code> passes two
+      blanks and the place behind the slash and stops at "release.",
+      with which the line would be 122.9 pt wide; it goes back to the
+      place, and the line is "The tool tools/". The second round
+      begins at "release.", passes the second place without need of it
+      and ends at the blank behind "a". In the third the breaker comes
+      to the bound blank and asks <code class="function">bind_span</code>: the
+      span is "-t", the blank and "pdf", 36 pt, which has room in a
+      line, so the blank stays no place; "pdf" then runs over, and the
+      line goes back to the last place it passed, the blank before the
+      option. The fourth round takes the option whole and the full
+      stop. Nothing is parted, no sign is asked for, and the page has
+      room for all four lines, so <code class="function">set_line</code> is
+      called four times. These are the text operations of the page,
+      each with its x, its baseline, its font (0 is Helvetica, 8
+      Courier, 2 Helvetica-Oblique), its size, and the advance of every
+      character:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">19930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"The"</span>,[<span class="n">611</span>,<span class="n">556</span>,<span class="n">556</span>]]
+[<span class="s">"text"</span>,<span class="n">30010</span>,<span class="n">19930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"tool"</span>,[<span class="n">278</span>,<span class="n">556</span>,<span class="n">556</span>,<span class="n">222</span>]]
+[<span class="s">"text"</span>,<span class="n">48910</span>,<span class="n">19930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"tools/"</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">31930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"release."</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">58000</span>,<span class="n">31930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"sh"</span>,[<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">72780</span>,<span class="n">31930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"builds"</span>,[<span class="n">556</span>,<span class="n">556</span>,<span class="n">222</span>,<span class="n">222</span>,<span class="n">556</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">101680</span>,<span class="n">31930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"a"</span>,[<span class="n">556</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">43930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"release,"</span>,[<span class="n">333</span>,<span class="n">556</span>,<span class="n">222</span>,<span class="n">556</span>,<span class="n">556</span>,<span class="n">500</span>,<span class="n">556</span>,<span class="n">278</span>]]
+[<span class="s">"text"</span>,<span class="n">48350</span>,<span class="n">43930</span>,<span class="n">2</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"every"</span>,[<span class="n">556</span>,<span class="n">500</span>,<span class="n">556</span>,<span class="n">333</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">75580</span>,<span class="n">43930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"day"</span>,[<span class="n">556</span>,<span class="n">556</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">55930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"-t"</span>,[<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">28000</span>,<span class="n">55930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"pdf"</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">46000</span>,<span class="n">55930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"."</span>,[<span class="n">278</span>]]</code></pre>
+<p class="para">With <code class="literal">#f</code> in the place of
+      <code class="literal">#t</code> the third line takes "-t" as well, at
+      94.48 pt, and the fourth begins with "pdf". The name is three
+      operations though only one of its places ended a line: a text is
+      set in a piece for every place
+      (<a class="xref" href="dev-lines.html#dev-lines-weak">Section 12.10.10</a>). The second line, as the
+      origins say it, shows what became of the atoms -- a run for each
+      text, a run without an operation for each blank, and none for
+      the places and for the blank the line ended at:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">10000</span>,<span class="n">22000</span>,<span class="n">97240</span>,<span class="n">12000</span>,<span class="n">31930</span>,
+ [[<span class="n">10000</span>,<span class="n">48000</span>,<span class="n">3</span>,<span class="n">0</span>,<span class="n">8</span>,<span class="n">2</span>,<span class="n">6</span>],[<span class="n">58000</span>,<span class="n">12000</span>,<span class="n">4</span>,<span class="n">0</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">14</span>],[<span class="n">70000</span>,<span class="n">2780</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">9</span>],
+  [<span class="n">72780</span>,<span class="n">26120</span>,<span class="n">5</span>,<span class="n">0</span>,<span class="n">6</span>,<span class="n">1</span>,<span class="n">10</span>],[<span class="n">98900</span>,<span class="n">2780</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">16</span>],[<span class="n">101680</span>,<span class="n">5560</span>,<span class="n">6</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">17</span>]],<span class="n">1</span>]</code></pre>
+</section>
+<section id="dev-lines-new" class="section">
+<h2 class="title"><span class="label">12.9. </span>A New Characteristic for a Line, a New Kind of Place</h2>
+<p class="para">A characteristic the line is to read has these stations in
+      this module, once the interpreter knows it
+      (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a> for a characteristic of
+      the backend's own, with every other place such a one owes;
+      <a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a> where its value
+      is of a kind no characteristic had so far):</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">a field of <code class="classname">PdfChars</code>, in four
+          places: the definition, <code class="methodname">PdfChars.init</code>
+          with the value where nothing is said,
+          <code class="methodname">PdfChars.copy</code> and
+          <code class="methodname">PdfChars.same</code>
+          (<a class="xref" href="dev-lines.html#dev-lines-snap">Section 12.10.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">its branch in <code class="function">set_ic</code>, by the number
+          of its extension or by its index;</p>
+</li>
+<li class="listitem"><p class="para">the reader. What changes where a line may end is read in
+          <code class="function">text_atoms</code> and becomes atoms or flags;
+          what changes which place is taken is read in
+          <code class="function">line_break</code> from
+          <code class="property">p</code>, the characteristics of the lines;
+          what changes a line's height or where things stand in it is
+          read in <code class="function">line_metrics</code>,
+          <code class="function">set_line</code> or
+          <code class="function">set_atoms</code>. A characteristic read from
+          <code class="property">p</code> is the paragraph's and the same for
+          the whole line; one read from
+          <code class="function">atom_chars</code> is the text's own and may
+          differ from atom to atom.</p>
+</li>
+<li class="listitem"><p class="para">where it changes the width of a line or the number of
+          lines, the same reading in <code class="function">lines_<wbr>ahead</code>
+          (<a class="xref" href="dev-lines.html#dev-lines-dry">Section 12.10.12</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A new kind of place is a branch in the loop of
+      <code class="function">text_atoms</code> that ends the word so far
+      (<code class="function">word_atoms</code> up to the place) and pushes a
+      <code class="constant">PAT_SPACE</code> of no width and no text -- or, for
+      a place that shows a hyphen when taken, a
+      <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>. Its flags go through
+      <code class="function">bound</code> or <code class="function">bound_<wbr>hyphen</code>
+      (<a class="xref" href="dev-lines.html#dev-lines-bound">Section 12.10.7</a>). Made so, the place needs
+      nothing else: the breaker, the justification, the parting of
+      words and the page description take it for what the atom says. A
+      place that needs more than an atom of those two kinds is a
+      change to every reader in <a class="xref" href="dev-lines.html#dev-lines-blank">Section 12.10.5</a>.</p>
+</section>
+<section id="dev-lines-hold" class="section">
+<h2 class="title"><span class="label">12.10. </span>What Must Hold</h2>
+<section id="dev-lines-snap" class="section">
+<h3 class="title"><span class="label">12.10.1. </span>Whatever Writes <code class="property">next</code> Clears <code class="property">snap</code>, and a Field of <code class="classname">PdfChars</code> Is Written in Four Places</h3>
+<p class="para"><span id="dev-lines-snap-indexterm-1" class="indexterm"></span><span id="dev-lines-snap-indexterm-2" class="indexterm"></span><code class="function">snapshot</code> answers the snapshot in hand
+        without looking at <code class="property">next</code>. That is what
+        makes a paragraph of a thousand words one snapshot, and it is
+        right only as long as every writer of <code class="property">next</code>
+        sets <code class="property">snap</code> to null before it writes:
+        <code class="function">set_ic</code> does so in its first line,
+        <code class="function">start_link</code> and
+        <code class="function">start_<wbr>score</code> do. (<code class="function">open</code>
+        writes one field without it, a switch for columns that is read
+        from <code class="property">next</code> alone and from no snapshot.) A
+        new call that changes a
+        characteristic without it makes its flow object with the
+        snapshot of before, and the characteristic is simply not
+        there.</p>
+<p class="para">A field of the record is written in four places besides
+        its branch in <code class="function">set_ic</code>: the definition,
+        <code class="methodname">PdfChars.init</code>,
+        <code class="methodname">PdfChars.copy</code> and
+        <code class="methodname">PdfChars.same</code>. Each one left out fails
+        in its own way. A field that <code class="methodname">PdfChars.copy</code>
+        does not copy is lost at the first
+        <code class="function">fo_atomic</code>: the characteristic holds for
+        the first thing in a paragraph and for nothing behind it. A
+        field that <code class="methodname">PdfChars.same</code> does not
+        compare lets <code class="function">snapshot</code> take the open flow
+        object's snapshot for equal: a sequence that says only that one
+        characteristic is set as if it said nothing. A field without a
+        line in <code class="methodname">PdfChars.init</code> has whatever the
+        memory held. No test counts the fields; a fixture that sets the
+        new characteristic on a sequence alone, behind another sequence,
+        shows all three.</p>
+</section>
+<section id="dev-lines-blocks" class="section">
+<h3 class="title"><span class="label">12.10.2. </span>The Pages Do Not Depend on Where the Parser Cut the Text</h3>
+<p class="para"><span id="dev-lines-blocks-indexterm-1" class="indexterm"></span>The parser hands the data of an element over in pieces, and a
+        piece ends where a block it read from the file ends. The size
+        of a block is the file system's: 4096 bytes on one disk, 8192
+        under WASI. So the same document reaches the builder as other
+        calls in the program and in a page, and the pages must be the
+        same.</p>
+<p class="para">Three things see to that.
+        <code class="function">characters_of</code> makes no new node for a
+        text that goes on where the last text node of its container
+        ends, in the same snapshot, with nothing written into the pool
+        in between: it makes that node longer. The collapsing of white
+        space counts from where that node began
+        (<code class="property">run_at</code>), so a blank that ends one piece
+        and one that begins the next are one. And the offset of a
+        character among its element's own is counted over the data
+        children by <code class="function">characters_<wbr>before</code>, whatever
+        the chunks are, so <code class="function">note_source</code> finds the
+        new piece going on from the last source and makes that
+        longer.</p>
+<p class="para">A change that makes a node for every call, or resets the
+        collapsing with every call, is right for every small document
+        and wrong for a long paragraph that happens to lie across a
+        block: a word that is cut there is two atoms, so two text
+        operations where there was one, with no kerning between them;
+        and white space that is cut there is two bytes of the pool with
+        a source each, of which one has no place on the page. <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>
+        holds it: it runs the suite of the PDF backend with the program
+        built for WebAssembly against the goldens of the native one,
+        and <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code> is longer
+        than three blocks of either size.</p>
+</section>
+<section id="dev-lines-pool" class="section">
+<h3 class="title"><span class="label">12.10.3. </span>The Pool Only Grows, Text Is Named by Bytes, and What the Layout Writes Has No Source</h3>
+<p class="para"><span id="dev-lines-pool-indexterm-1" class="indexterm"></span>A text node, an atom, a text operation and a source all point
+        into the pool by a place and a number of bytes, and the pages
+        are kept as operations until they are written. Nothing is
+        therefore ever taken out of the pool or moved in it. The pool
+        is UTF-8, and a text is cut only between characters:
+        <code class="function">part_word</code> goes forward by
+        <code class="methodname">PdfFont<wbr>.decoded</code>, and what walks
+        backward (<code class="function">char_before</code>) passes over bytes
+        that continue a character.</p>
+<p class="para">The layout appends to the pool as well: the text of every
+        page number (<code class="function">number_text</code>), the patterns a
+        leader was filled with, the full stop of a leader without
+        text, the one hyphen of all soft hyphens
+        (<code class="function">hyphen_text</code>), the signs
+        (<code class="function">wrap_glyph</code>,
+        <code class="function">word_glyph</code>). It does so in every pass, so
+        the pool of a document that was laid out twice holds its page
+        numbers twice. None of that text has a source:
+        <code class="function">source_at</code> answers -1 for it, and the page
+        description says a run of no element, which is how a reader of
+        the pages knows text the document does not have
+        (<a class="xref" href="page-description.html#page-description-shown">Section 24.3.3, “Text the document does not have, and text shown twice” in <cite>User's Guide</cite></a>).</p>
+<p class="para">The rule for a change: text the layout makes up is appended
+        and never given a source. <code class="function">source_at</code> finds a
+        source by halving and so needs the sources in the order of the
+        pool, which holds because both lists grow together while the
+        document is processed; a source added later for text written
+        earlier would break the search for everything behind it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds for eighteen
+        documents that every run of an element is that element's
+        characters, and that the signs and the numbers are runs of no
+        element.</p>
+</section>
+<section id="dev-lines-source-one" class="section">
+<h3 class="title"><span class="label">12.10.4. </span>A Source Has One Character of the Document for Each Character in the Pool, Except the One Blank That Stands for a Run</h3>
+<p class="para"><span id="dev-lines-source-one-indexterm-1" class="indexterm"></span><span id="dev-lines-source-one-indexterm-2" class="indexterm"></span>Within a source, the n-th character of the pool is the
+        character of the document at the source's offset plus n. That
+        is what lets the page description say for any part of a text
+        operation which characters of the document it is, by counting
+        (<code class="function">source_at</code>,
+        <code class="property">found_<wbr>chars</code>).</p>
+<p class="para">Collapsed white space would break the count: three blanks
+        of the document are one byte of the pool.
+        <code class="function">note_collapsed</code> therefore cuts that one
+        blank off the source it ended and gives it a source of its own,
+        with <code class="constant">PSF_COLLAPSED</code>, whose count of
+        characters grows with every further white space character that
+        wrote nothing. Every other source keeps one for one. A
+        character that is left out altogether, a joiner, needs nothing:
+        the text behind it does not go on from the last source in the
+        document, so a new source begins.</p>
+<p class="para">Whatever comes to change text on its way into the pool
+        keeps to this or gets a flag of its own that the writer of the
+        runs knows (<a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>): a character
+        written as two, or two as one, inside a source moves every
+        character behind it by one, and an editor then types one
+        character beside where its caret stands. The check that a run
+        is its element's characters, one for one, and white space where
+        the run is a blank, is the heart of
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>.</p>
+</section>
+<section id="dev-lines-blank" class="section">
+<h3 class="title"><span class="label">12.10.5. </span>A Place Is a <code class="constant">PAT_SPACE</code> of No Width and No Text, and Whoever Means a Blank of the Document Asks <code class="property">b</code></h3>
+<p class="para"><span id="dev-lines-blank-indexterm-1" class="indexterm"></span>Three different things are a
+        <code class="constant">PAT_SPACE</code>: a blank (a byte of the pool,
+        the width of a blank, <code class="constant">PAF_STRETCHES</code>), a
+        zero width space (three bytes of the pool, no width,
+        <code class="constant">PAF_HOLDS</code>) and a place that is no
+        character at all (<code class="property">a</code> 0,
+        <code class="property">b</code> 0, no width). The third was made so on
+        purpose: it is what the place behind a hyphen between two
+        letters has always been, so when the places of a name came,
+        the breaker, the justification and the page description had
+        nothing new to learn.</p>
+<p class="para">The price is that the kind alone says little, and each
+        reader asks for what it means:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Who means</th>
+<th class="entry" scope="col">asks</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a place a line may end at (<code class="function">line_break</code>, <code class="function">rest_width</code>, <code class="function">ends_in_word</code>, <code class="function">part_word</code>)</td>
+<td class="entry">the kind and <code class="constant">PAF_BREAKABLE</code></td>
+</tr>
+<tr class="row"><td class="entry">a blank that justification widens (<code class="function">line_metrics</code>, <code class="function">set_atoms</code>, <code class="function">space_<wbr>width_<wbr>between</code>, <code class="function">hyphen_<wbr>breaks</code>)</td>
+<td class="entry">the kind and <code class="constant">PAF_STRETCHES</code>, and that it is not the first atom of the line</td>
+</tr>
+<tr class="row"><td class="entry">a character of the document, to be said with the origins (<code class="function">set_atoms</code>)</td>
+<td class="entry"><code class="property">b</code> above 0</td>
+</tr>
+<tr class="row"><td class="entry">what a line does not begin with (<code class="function">line_start</code>)</td>
+<td class="entry">the kind, not <code class="constant">PAF_HOLDS</code>, and for verbatim text that the line before was broken at it</td>
+</tr>
+<tr class="row"><td class="entry">whether a container has a line at all (<code class="function">flush_<wbr>lines</code>)</td>
+<td class="entry">for this kind: verbatim text, or <code class="constant">PAF_HOLDS</code></td>
+</tr>
+<tr class="row"><td class="entry">a blank that ends a word, looking back over the atoms (<code class="function">text_atoms</code>)</td>
+<td class="entry">the kind and <code class="property">b</code> not 0: a place is passed, the word goes on before it</td>
+</tr>
+<tr class="row"><td class="entry">white space that goes on across two texts, to be one blank (<code class="function">text_atoms</code>)</td>
+<td class="entry">the kind and <code class="constant">PAF_STRETCHES</code>: a zero width space is no white space that a blank behind it is more of</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A new reader that walks the atoms and means "a blank" asks
+        <code class="property">b</code>, the width, or
+        <code class="constant">PAF_STRETCHES</code>, and not the kind. The last
+        row of the table is what happens otherwise. A test that asks
+        only whether the last atom is a
+        <code class="constant">PAT_SPACE</code> of text that is not verbatim
+        takes a zero width space for one, and a blank directly behind
+        it for more of the same white space, which is not set:
+        <code class="literal">zero&#38;#8203; width</code> has its second word
+        where the first ends. (A place is never the last
+        atom when a blank comes: it is made only before a letter or a
+        digit, and that character is an atom by then.)
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>spaces.sgml</code> has the
+        blank behind a zero width space, before one, on both sides of
+        one, and in the text before the one that begins with a zero
+        width space; <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        wants every such blank to have one place, the lines with a zero
+        width space before or behind their blank to be as wide as the
+        line with the blank alone, and the line with a blank on both
+        sides to be wider.</p>
+<p class="para">That a place puts nothing on the page is held where the
+        pages are read: in <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        a line of <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code> that
+        ends behind a character a name may be broken at has no text
+        that is not the document's, and the runs of an operation are
+        its characters, each once.</p>
+</section>
+<section id="dev-lines-bits" class="section">
+<h3 class="title"><span class="label">12.10.6. </span>The Readers of the Flags Test Bits, and Two of the Bits Are Good for One Line</h3>
+<p class="para"><span id="dev-lines-bits-indexterm-1" class="indexterm"></span>No reader compares the seventh number of an atom with a
+        value. Each tests the bit it means, so an atom may be breakable
+        and stretch and hold, and a new flag is the next bit, with no
+        reader of the others to change. The writers that derive flags
+        from flags keep to it as well: <code class="function">bound</code> and
+        <code class="function">bind_span</code> test a bit before they take it
+        off, and <code class="function">part_word</code> gives both halves of a
+        text the flags of the whole.</p>
+<p class="para">Two bits are not a property of the atom but of the atom in
+        the line being broken. <code class="function">bind_span</code> writes
+        <code class="constant">PAF_BREAKABLE</code> and
+        <code class="constant">PAF_WEAK</code> onto bound atoms, or takes them
+        off, every time <code class="function">line_break</code> comes to their
+        span, for the room of that line. <code class="function">lines_<wbr>ahead</code>
+        calls the breaker too, with the width of another area, and so
+        leaves them as that width made them. This is sound because
+        what reads the two bits of a bound atom reads them behind the
+        <code class="function">line_break</code> of the line it is deciding
+        about -- the parting of a word, the measure of what is left of
+        one -- and <code class="function">set_line</code> reads neither. A new
+        reader of <code class="constant">PAF_BREAKABLE</code> outside that
+        stretch, one that looks at the atoms of a line already set or
+        ahead at a line not yet broken, reads the answer for another
+        line. (<code class="function">line_start</code> is such a reader
+        today, for the blanks at the head of a line of verbatim text,
+        and is right only as far as bound text is not verbatim.)</p>
+</section>
+<section id="dev-lines-bound" class="section">
+<h3 class="title"><span class="label">12.10.7. </span>A Place in a Sequence That Inhibits Is Made and Marked, Never Left Out</h3>
+<p class="para"><span id="dev-lines-bound-indexterm-1" class="indexterm"></span><span id="dev-lines-bound-indexterm-2" class="indexterm"></span>The obvious way to keep a sequence on one line is to make no
+        places in it. It fails for the sequence that is wider than its
+        line: with no place it runs over the edge, into the margin or
+        the next cell. Whether a sequence has room is known only when a
+        line is broken, and the same atoms are broken for areas of
+        several widths. So the atoms of the places are made, with
+        <code class="constant">PAF_BOUND</code> or
+        <code class="constant">PAF_BOUND_WEAK</code> where an ordinary text has
+        <code class="constant">PAF_BREAKABLE</code> or
+        <code class="constant">PAF_WEAK</code>, and the decision is
+        <code class="function">bind_span</code>'s, line by line.</p>
+<p class="para">Because <code class="function">bind_span</code> writes the ordinary
+        flags back, everything behind the breaker in that line -- the
+        parting of a word, the search for the text a line ends in, the
+        measure of what is left of a word -- reads the atoms as ever
+        and knows nothing of sequences. What a change owes:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a new kind of place gets its flags through
+            <code class="function">bound</code>, or through
+            <code class="function">bound_<wbr>hyphen</code> if it is a soft hyphen;
+            made with <code class="constant">PAF_BREAKABLE</code> directly, it
+            is the one place at which an option is parted from its
+            argument;</p>
+</li>
+<li class="listitem"><p class="para">a new reader of a soft hyphen as a place asks as
+            <code class="function">line_break</code> does: not
+            <code class="constant">PAF_BOUND</code>, or
+            <code class="constant">PAF_BREAKABLE</code> put back;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">bind_span</code> does not go across a
+            <code class="constant">PAT_NEWLINE</code> and does not count white
+            space at the ends of the span into its width; a new atom
+            kind that should end a span, or not count, is said
+            there.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="property">bound_any</code> is set when any text says
+        the characteristic with <code class="literal">#t</code>, and the breaker
+        asks nothing of bound atoms before that: a document that never
+        says it is broken exactly as before the characteristic was
+        built. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code> has the
+        cases: an option with its argument and the keys of a
+        combination, beside the same paragraph with nothing said; a
+        hyphen between letters, a soft hyphen and a place of the
+        patterns, none of them a place there; a sequence wider than its
+        line; one in one, and one in it that says
+        <code class="literal">#f</code>; the cells of a table.</p>
+</section>
+<section id="dev-lines-names-stay" class="section">
+<h3 class="title"><span class="label">12.10.8. </span>The Places a Sequence Names Itself Stay, and "Itself" Is What <code class="function">set_ic</code> Was Called for Since the Bracket Began</h3>
+<p class="para"><span id="dev-lines-names-stay-indexterm-1" class="indexterm"></span>The standard forbids every line break in a flow object that
+        says <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code>, and the
+        places a sequence inherits from around it are bound
+        accordingly. But a stylesheet says the characteristic on the
+        very sequence that sets a name, together with
+        <code class="literal">break-<wbr>after-<wbr>chars:</code>, and means: hold the
+        blanks, and break a long path where it may be broken. A
+        sequence that says both, or says the characters inside one that
+        inhibits, is taken to ask for that, and the places of its names
+        are not bound (<code class="property">names_stay</code> of the
+        snapshot).</p>
+<p class="para">The builder has no view of the stylesheet. It knows which
+        characteristics a flow object said itself only by the calls of
+        <code class="function">set_ic</code> since the last
+        <code class="function">fo_start</code> or <code class="function">fo_atomic</code>,
+        which both clear <code class="property">said_names</code>. The two may
+        come in either order: the branch for
+        <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code> sets
+        <code class="property">names_stay</code> if the characters were said
+        already, and <code class="function">names_said</code>, called by the
+        branches of the two sets, sets it if
+        <code class="property">next</code> inhibits already -- which is also
+        true inside a sequence that inhibits, so a sequence in it that
+        names characters has them as places.</p>
+<p class="para">Two things follow for a change. A new characteristic that
+        names places calls <code class="function">names_said</code>. And
+        "called" must go on meaning "said by this flow object": a
+        characteristic whose value depends on another one is worked
+        out again at deeper levels and told to the builder again
+        (<a class="xref" href="dev-processing.html">Chapter 10</a>). The two sets are strings
+        that depend on nothing; if one were ever given by an expression
+        that reads an inherited value, every flow object inside would
+        count as naming it. The fixture is
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code> again: the
+        places of <code class="literal">break-<wbr>after-<wbr>chars:</code> are none where
+        the sequence inherits them, and places where it names them
+        itself, its blank held.</p>
+</section>
+<section id="dev-lines-run" class="section">
+<h3 class="title"><span class="label">12.10.9. </span>The Places of a Name Are Found in One Loop, Which Looks Back Across Texts and Never Forward</h3>
+<p class="para"><span id="dev-lines-run-indexterm-1" class="indexterm"></span>A name does not come as one text. An element may begin in the
+        middle of it, and the stylesheet may set its parts in two ways;
+        each part is a call of <code class="function">text_atoms</code> of its
+        own. The loop therefore begins by reading what the word was so
+        far, walking back over the atoms of the paragraph: the run of
+        name characters the text before ends with, by that text's own
+        sets, and the letters and digits before this text with nothing
+        between them but marks and places
+        (<code class="property">earlier</code>).</p>
+<p class="para">It cannot look the other way. The texts behind this one are
+        not atoms yet, so the letters behind a place are counted as far
+        as this text holds the word
+        (<code class="function">word_count</code>); and a place cannot be put
+        before a character that is already an atom of the text before,
+        so where the first character of
+        <code class="literal">break-<wbr>before-<wbr>chars:</code> of a run lies there
+        (<code class="property">lead_far</code>), the run has no place, and
+        where only the run's last character does
+        (<code class="property">last_at</code> before the start of the word),
+        the place is behind the run and not before that character. These are limits of the
+        design and not oversights: the alternative is to make the atoms
+        of a paragraph in two passes.</p>
+<p class="para">The conditions of a place are one expression in that loop,
+        at the first letter or digit behind a run, and the rule of the
+        hyphen between letters stands in the same loop because the two
+        exclude each other: in a text that names characters a hyphen
+        is a place only as one of them. A new condition is a term of
+        that expression; a new kind of character that may carry a place
+        joins the run where <code class="property">leads</code> is worked out.
+        Changing one of the two rules without reading the other is how
+        a hyphen comes to stand at the end of a line of a name although
+        the counts forbid it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code> has a narrow
+        cell of a table for each case, as wide as twelve characters of
+        its typewriter face, so that a case is made by counting
+        letters.</p>
+</section>
+<section id="dev-lines-weak" class="section">
+<h3 class="title"><span class="label">12.10.10. </span>A Place of Last Resort Is Made All the Same, so a Text Is Set in a Piece for Every Place</h3>
+<p class="para"><span id="dev-lines-weak-indexterm-1" class="indexterm"></span>A place of a name with fewer letters on one side than
+        <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code> and
+        <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code> ask for is not
+        dropped. It is made as an atom with
+        <code class="constant">PAF_WEAK</code> and without
+        <code class="constant">PAF_BREAKABLE</code>, which the breaker takes for
+        no place: a short name goes to the next line whole. Only where
+        the word is wider than its line, and the breaker has nothing
+        better than to end the line between two atoms, does the line
+        come to end at such an atom, and
+        <code class="function">flush_<wbr>lines</code> keeps that end where it saves
+        a parting (<a class="xref" href="dev-lines.html#dev-lines-break-after">Section 12.6.2</a>). In a
+        column too narrow for a name, the name is then still parted
+        where a reader would part it.</p>
+<p class="para">The consequence reaches further than line breaking. Every
+        place, weak ones too, ends a text atom, and an atom is a text
+        operation: a name is set in as many pieces as it has places,
+        whether a line ends at any of them or not
+        (<a class="xref" href="dev-lines.html#dev-lines-walk">Section 12.8</a>). Pairs do not kern across
+        two operations. And whoever looks for an operation whose text
+        <em class="emphasis">is</em> a name -- a test, a tool that reads the
+        page description -- finds none and must put the line together
+        from its pieces. A change that adds places to ordinary text
+        moves the goldens of every document for that reason alone, and
+        costs operations in every file.</p>
+</section>
+<section id="dev-lines-sign" class="section">
+<h3 class="title"><span class="label">12.10.11. </span>The Sign at the End of a Line Is No Atom, and <code class="function">ends_in_word</code> Finds Its Text the Way <code class="function">part_word</code> Does</h3>
+<p class="para"><span id="dev-lines-sign-indexterm-1" class="indexterm"></span>Both signs, <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> and
+        <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>, are of a line and not of
+        the text: the same atoms broken for another width have the
+        sign elsewhere or not at all. An atom put into the list for it
+        would be found again when lines are taken back and broken
+        anew, as text. So the sign is three fields --
+        <code class="property">glyph_at</code>, <code class="property">glyph_<wbr>length</code>
+        and <code class="property">glyph_<wbr>width</code>, with
+        <code class="property">glyph_font</code> and
+        <code class="property">glyph_<wbr>chars</code> for how it is set -- that
+        <code class="function">flush_<wbr>lines</code> clears at the beginning of
+        every round and <code class="function">set_line</code> clears when it
+        has read them: they are good for the next line set and no
+        other.</p>
+<p class="para">The room for the sign has to be taken off before the word
+        is parted, and whether there is a sign depends on the text the
+        line will end in, which <code class="function">part_word</code> is about
+        to choose. <code class="function">ends_in_word</code> therefore repeats
+        the search of <code class="function">part_word</code>: the same walk
+        from the start of the line, stopped by the same atoms, to the
+        first one that runs over. The two loops are written twice and
+        must stay alike. Where they differ, a line is given room for a
+        sign and then ends elsewhere, or is parted with no room left
+        for the sign it then gets, and that sign stands in the margin.
+        In <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> every line of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code> and of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code> that has a
+        sign has it as the last run, a run of no element, within the
+        room of the line, and no line of a paragraph runs over its
+        edge.</p>
+</section>
+<section id="dev-lines-dry" class="section">
+<h3 class="title"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> Changes No Atom, and Only <code class="function">flush_<wbr>lines</code> Parts a Word</h3>
+<p class="para"><code class="function">lines_<wbr>ahead</code> is asked how many lines
+        the rest of a paragraph will make, sometimes several times for
+        one line, and for a width the paragraph may never be set in.
+        It may therefore change nothing that the answer does not
+        depend on anyway. <code class="function">part_word</code> changes the
+        atoms: it adds one, and everything behind moves by seven
+        numbers. So it is called from <code class="function">flush_<wbr>lines</code>
+        alone, where the end of the atoms is a variable that is read
+        again after every parting, and <code class="function">lines_<wbr>ahead</code>
+        does without: it knows neither the parting nor the signs nor
+        the places of last resort, and its count may be a line off for
+        a paragraph with a word wider than its line. That is accepted,
+        because the count decides only how many lines go along to the
+        next area.</p>
+<p class="para">What <code class="function">lines_<wbr>ahead</code> does share with the
+        loop it must share exactly, since a count that is off for
+        ordinary text moves page breaks: the start of a line, the
+        indent with its three parts, the breaker, and the second break
+        of a wrapped line of verbatim text. A change to one of those in
+        <code class="function">flush_<wbr>lines</code> is made in both. The fixtures
+        that set lines back are
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>widows.xml</code> and
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>.</p>
+</section>
+<section id="dev-lines-back" class="section">
+<h3 class="title"><span class="label">12.10.13. </span>A Line That Was Set May Be Taken Back, and What Setting It Changed Is in Its Record</h3>
+<p class="para"><span id="dev-lines-back-indexterm-1" class="indexterm"></span>Until a paragraph is done, each of its lines in the area the
+        flow is in can still be undone
+        (<a class="xref" href="dev-lines.html#dev-lines-break-area">Section 12.6.3</a>). Undoing works by the
+        record of twelve numbers pushed before the line was set, and by
+        nothing else: the operations behind the place noted are cut,
+        and the flow is what the record says it was. The marks are the
+        one thing put back by hand: those that went onto the page with
+        the line are read out of its first operations and wait
+        again.</p>
+<p class="para">So whatever <code class="function">set_line</code> or
+        <code class="function">make_room</code> comes to change that is not an
+        operation of the page needs a number in that record, and a line
+        to restore it where the lines are taken back; else a paragraph
+        that moved two lines to the next page carries the changed
+        value with it. The records are of one area only: where the
+        counter <code class="property">areas</code> has moved, they are dropped,
+        and a line that went on alone is the first of its new area.
+        The same holds one level up for a block that is set only to be
+        measured, which is <a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>.</p>
+<p class="para">It also follows that the atoms of a paragraph outlive its
+        lines. The list is cut when the last line is set and not
+        before, and a round that begins again finds the atoms as
+        <code class="function">text_atoms</code> made them, but for the texts
+        that were parted: a text cut in two stays two atoms, with no
+        place between them.</p>
+</section>
+<section id="dev-lines-once" class="section">
+<h3 class="title"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> Compares the Text of Two Numbers Among the Atoms Being Collected</h3>
+<p class="para"><span id="dev-lines-once-indexterm-1" class="indexterm"></span>An index entry lists the pages of its terms, and two terms on
+        one page should say the page once
+        (<a class="xref" href="extensions.html#extensions-own-once">Section 37.5.5, “A page number said once” in <cite>User's Guide</cite></a>). When
+        <code class="function">flow_node</code> has written the number of a
+        <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code> whose snapshot says
+        <code class="property">number_once</code>, it compares that text with
+        the text of the number before it in the same lines
+        (<code class="property">once_text</code>,
+        <code class="property">once_length</code>). Where they are the same,
+        the new number is not made into atoms, and everything collected
+        since the last number -- the comma, the dash of a range -- is
+        cut off, back to <code class="property">once_at</code>; only marks and
+        footnote calls among it stay, so that an element that begins
+        there still begins somewhere.</p>
+<p class="para">Two things hold it together. It compares what a reader
+        would see, the text in its format, not page numbers.
+        And <code class="property">once_at</code> is a place in the list of
+        atoms, so it is put to -1 wherever that list begins anew or is
+        cut: in <code class="function">flow_children</code> and at both ends of
+        <code class="function">flush_<wbr>lines</code>. A new place that cuts atoms,
+        or sets <code class="property">para_base</code>, does the same, or a
+        number is compared with one of another paragraph and its
+        comma is cut out of atoms that are no longer there.</p>
+<p class="para">In the first pass of the layout the pages are not known,
+        a number is two zeros, and nothing is left out: a number not
+        known is like no other. The lines of an index may therefore
+        be longer in the pass that finds the pages than in the pass
+        that sets them; what the layout does about pages that move
+        between its passes is
+        <a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code> has an entry
+        that says a page once for two terms, and a range on one page as
+        that page.</p>
+</section>
+<section id="dev-lines-patterns" class="section">
+<h3 class="title"><span class="label">12.10.15. </span>No Pattern File Is in the Repository, and a Language Without One Says Nothing</h3>
+<p class="para"><span id="dev-lines-patterns-indexterm-1" class="indexterm"></span>The patterns of a language are somebody's work under a licence
+        of its own, and there is one set for every language. The engine
+        reads them where <code class="envar">DAZZLE_<wbr>HYPHENATION</code> points and
+        brings none. The three files under
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>patterns/</code> are the
+        suite's own, a handful of patterns written for the words of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>hyphens.sgml</code> under a
+        language code that is no language's, and they stay the only
+        ones in the tree.</p>
+<p class="para">That a missing file is silent is deliberate too: a
+        stylesheet says <code class="literal">hyphenate?: #t</code> for every
+        reader, and most machines have no patterns. The price is that
+        the pages of one document differ from machine to machine
+        without a word, in the number of lines and so of pages. A test
+        that sets a document with a real stylesheet says the variable,
+        empty or pointing at the suite's files, as
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> does for every
+        fixture.</p>
+<p class="para">A place of the patterns is an atom like a soft hyphen of
+        the document, with the flags of
+        <code class="function">bound_<wbr>hyphen</code>. Making it anything else --
+        a flag that says "from a pattern", a kind of its own -- would
+        ask every reader of soft hyphens to learn it. And a name is
+        never handed to the patterns
+        (<code class="function">word_atoms</code> asks
+        <code class="property">break_<wbr>after</code> and
+        <code class="property">break_<wbr>before</code>): a hyphen put into a path
+        would be read as one of its characters. The last paragraph of
+        the fixture holds that.</p>
+</section>
+<section id="dev-lines-asis" class="section">
+<h3 class="title"><span class="label">12.10.16. </span>The Indent Behind a Broken Line Is Worked Out Twice, and <code class="literal">'asis<span class="nb">-t</span>runcate</code> Is Not Built</h3>
+<p class="para"><span id="dev-lines-asis-indexterm-1" class="indexterm"></span>A line of verbatim text that was broken for its width is
+        followed by one that begins
+        <code class="property">asis_wrap_<wbr>indent</code> further in. The condition
+        -- the line before was broken, the paragraph is verbatim and
+        wraps -- and the sum stand in
+        <code class="function">flush_<wbr>lines</code> and again in
+        <code class="function">lines_<wbr>ahead</code>, and so does the second break
+        with room for the sign. Whether the line before was broken is
+        kept in the record of a line, so that a line taken back is
+        indented as it was.</p>
+<p class="para"><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> reaches
+        <code class="function">set_ic</code> by its index with its value as an
+        object, a character or <code class="literal">#f</code>, although the
+        interpreter's table has it among the characteristics the
+        original ignores; the branch reads the character out of the
+        object.</p>
+<p class="para"><code class="literal">lines: 'asis<span class="nb">-t</span>runcate</code> sets
+        <code class="property">asis</code> and not <code class="property">wraps</code>,
+        which is exactly <code class="literal">'asis</code>: a line that is too
+        long runs over the edge. Cutting it off there is not built, and
+        not for want of a clipping operation: the characters that are
+        cut, and the elements that begin among them, would be in the
+        document and nowhere on its pages, and the origins have no way
+        to say that. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code>
+        has a listing with neither the indent nor the sign, with
+        either and with both, a line of one word, which is broken
+        behind its hyphens, and a listing in the cell of a table.</p>
+<p class="para">One case is not right, and no fixture has it: a word that
+        is wider than the line and has no place in it, in a paragraph
+        with the sign. <code class="function">flush_<wbr>lines</code> calls
+        <code class="function">part_word</code> for the width of the line and
+        then, the line being one that is broken, breaks it again and
+        calls <code class="function">part_word</code> for the width less the
+        sign. The first call has cut the atom, so the second cuts off
+        the part that was made to fill the line what the sign needs,
+        one letter as a rule, and nothing joins that letter to the
+        rest of the word: the next line is the letter and the sign.
+        Such a word is set as a full line and a line of one letter in
+        turn. A word that has places, like the one of the fixture, is
+        not parted and does not meet the case.</p>
+</section>
+<section id="dev-lines-font" class="section">
+<h3 class="title"><span class="label">12.10.17. </span>An Atom Has One Font, so a Word May Be Several Atoms With No Place Between Them</h3>
+<p class="para"><span id="dev-lines-font-indexterm-1" class="indexterm"></span>Because a character the font lacks is taken from another font
+        atom by atom, a text atom is not a word. A word is the atoms up
+        to the next place, and they may be of several fonts, with marks
+        among them where elements begin inside the word. Code that
+        needs the word goes by places:
+        <code class="function">rest_width</code> measures to the next breakable
+        blank, the walk back in <code class="function">text_atoms</code> passes
+        marks and places, and <code class="function">between_<wbr>texts</code> calls
+        a line that ends between two text atoms with only marks
+        between them a line that ends in a word, whatever their
+        fonts.</p>
+<p class="para">The other side of it: the breaker may end a line between
+        two such atoms when nothing else can be done, exactly as
+        between the two halves of a parted word, and
+        <code class="function">part_word</code> parts one atom, not the word. A
+        word of mixed fonts that is wider than its line is therefore
+        cut at the change of font before it is cut by width. And
+        <code class="function">other_font</code> is asked only for characters
+        above U+007E, so a font that lacks a letter of ASCII sets it as
+        the font does (<a class="xref" href="fonts.html#fonts-missing">Section 19.6.1, “A character the font does not have” in <cite>User's Guide</cite></a>).
+        No fixture holds the fallback itself: the fonts it falls back to
+        are a machine's, and the suite sets with no font files or with
+        its own, where there is nothing to fall back to: four
+        synthetic fonts, three with TrueType outlines in
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> and one with
+        PostScript outlines in
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>mathfonts/</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts.sgml</code> holds the
+        other half, characters far beyond code page 1252 measured and
+        set from an embedded font.</p>
+</section>
+<section id="dev-lines-kern" class="section">
+<h3 class="title"><span class="label">12.10.18. </span>A Text Is Measured the Way It Is Written, Kerned or Not</h3>
+<p class="para"><span id="dev-lines-kern-indexterm-1" class="indexterm"></span>The width of every atom is asked of the pdf package when the
+        atom is made, and the same package writes the text when the
+        page is written. With <code class="literal">kern?: #t</code> the pairs of
+        a text come closer as its font says; without it every character
+        stands at its own advance
+        (<a class="xref" href="fonts.html#fonts-embedding">Section 19.7, “Embedding and kerning” in <cite>User's Guide</cite></a>). The two must be decided
+        alike or a justified line misses its edge by the sum of its
+        kerns. <code class="function">run_width</code> asks
+        <code class="property">kern</code> of the snapshot for the width, and
+        <code class="function">text_color</code> puts
+        <code class="constant">PTC_UNKERNED</code> into the colour of the
+        operation, where both outputs read it. A new place that
+        measures text goes through <code class="function">run_width</code> or
+        <code class="function">spaced_<wbr>width</code>, never to the package
+        directly, and a new place that writes a text operation takes
+        its colour from <code class="function">text_color</code>.</p>
+<p class="para">Kerning is of one operation. Two atoms of one word do not
+        kern across their gap, which is one more way in which a new
+        place changes the width of a line that does not end at it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>kern.sgml</code> sets a
+        paragraph that says nothing, the same with
+        <code class="literal">kern?: #t</code>, which takes a word more into its
+        first line, and a sequence that kerns in a paragraph that does
+        not.</p>
+<p class="para"><span id="dev-lines-kern-indexterm-2" class="indexterm"></span>Kerning is all the shaping there is. A character is set as
+        the glyph its font's character map names for it, one glyph for
+        one character: no ligature is made, and the pdf package reads
+        no table of a font that puts one glyph in the place of
+        others. <code class="literal">ligature?:</code> and
+        <code class="literal">allowed-<wbr>ligatures:</code> are characteristics the
+        interpreter knows, and <code class="function">set_ic</code> has no
+        branch for either: a stylesheet that sets them changes no
+        page, and says nothing.</p>
+</section>
+</section>
+<section id="dev-lines-tests" class="section">
+<h2 class="title"><span class="label">12.11. </span>The Tests, and What a Change to the Breaker Is Measured By</h2>
+<p class="para"><span id="dev-lines-tests-indexterm-1" class="indexterm"></span><span id="dev-lines-tests-indexterm-2" class="indexterm"></span>The suite of the backend is
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>, and its head
+      describes every fixture. It sets each fixture twice, with
+      <code class="option"><span class="nb">-t p</span>df</code> and with <code class="option"><span class="nb">-t c</span>anvas</code>, and
+      compares the bytes of both with a golden beside the fixture
+      (<code class="filename made"><var class="replaceable">name</var>.expected.pdf</code>,
+      <code class="filename made"><var class="replaceable">name</var>.expected.json</code>).
+      There is no reference to take a golden from. The goldens are this
+      backend's own output, looked at page by page when they were
+      frozen, and what the suite proves is that the pages do not change
+      unnoticed. <code class="envar">BLESS</code> set to 1 writes them anew. The
+      suite also holds the two outputs against each other: as many
+      pages, and one text operation in the page description for every
+      text the PDF shows. The fixtures run with
+      <code class="envar">DAZZLE_<wbr>FONTS</code> empty or naming the suite's own
+      synthetic fonts, so that no golden depends on the fonts of a
+      machine (<a class="xref" href="dev-layout.html#dev-layout-fonts">Section 13.15</a>).</p>
+<p class="para">These fixtures are about lines:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Fixture</th>
+<th class="entry" scope="col">What it holds of this chapter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code></td>
+<td class="entry">the ordinary case: justified paragraphs, leaders and page numbers in a table of contents, line fields, verbatim text, over nine pages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>hyphens.sgml</code> with <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>patterns/</code></td>
+<td class="entry">words parted by patterns, the two counts, a language without patterns, no two hyphens in a row, the patterns of a country, a word parted otherwise, a name that is not parted</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code></td>
+<td class="entry">the places of a name and what is none, the sign of a word parted for its width, with neither, either and both, justified, in narrow cells</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code></td>
+<td class="entry">sequences in which no line ends</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code></td>
+<td class="entry">verbatim lines broken for their width, their indent and their sign</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>kern.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>math.sgml</code></td>
+<td class="entry">widths with and without kerning; text measured from an embedded font, with characters far beyond code page 1252; a formula as one box of a line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>tables.sgml</code></td>
+<td class="entry">a page number said once; a word wider than its column parted where its line ends</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>room.sgml</code></td>
+<td class="entry">lines taken back and the last lines of a paragraph that go along (with <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code>: <code class="literal">lines</code>, <code class="literal">lineheights</code>, <code class="literal">spacing</code>, <code class="literal">squeeze</code>, <code class="literal">hyphenation</code>, <code class="literal">score</code>, <code class="literal">widows</code></td>
+<td class="entry">the height of a line and its baseline; letter spacing and pictures in a line; justified lines that give; when a line ends at a soft hyphen; scores; widows and orphans</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-tests-indexterm-3" class="indexterm"></span>The documents under
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> have a second
+      measure. Each stands for a part of the layout that was carried
+      over from Dazzle.Pdf, a backend written in C#, and
+      <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code> sets a document with
+      both, with the same font files, and compares what the pages show:
+      every word with its box, the lines and rectangles drawn, the
+      links, and where the elements with an ID begin, within half a
+      point. The suite itself compares those documents with their own
+      goldens only; the script is run by hand, and needs dotnet,
+      pdftotext and pypdf.</p>
+<p class="para"><span id="dev-lines-tests-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> reads the page
+      descriptions of eighteen documents with
+      <code class="option"><span class="nb">--o</span>rigins</code> and holds what this chapter promises
+      about text: the pages are the same with and without the origins;
+      a run lies in its line and not before the run before it; the
+      runs of an operation are its characters, each once and in order;
+      a run of an element is that element's characters at the run's
+      offset, which it asks of the engine a second way, through the
+      style language; a line that was broken in a word has the sign as
+      its last run, of no element; a line that ends at a place of a
+      name has nothing put in. Its last line says how much it saw:</p>
+<pre class="screen">
+dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made in a mode, 24912 runs, 62086 characters of the documents at their place; ... 20 lines of a listing that were broken with the stylesheet's character at their end, no character of the document, and 21 lines indented behind one that was broken; 19 lines that end in a word parted for its width with the stylesheet's character at their end, 37 that end behind a character a name may be broken behind and 3 before one, with nothing put in; ...)</pre>
+<p class="para">A change to the breaker, or to the places, is measured in
+      this order.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Which goldens move.</em> Run the suite
+          without <code class="envar">BLESS</code> first; it stops at the first
+          fixture that differs, so set the others by hand to see them
+          all. A change meant for one kind of place should move the
+          fixtures of that kind and no other. If
+          <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code> moves, every
+          document set with the engine moves, the books included, and
+          the change is that large whatever it was meant to be.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What moved in them.</em> Compare the page
+          description, not the PDF: it is text, one operation an
+          array. Three things tell changes apart. The texts of the
+          operations in their order show whether the atoms changed (a
+          word in more pieces, or fewer). The baselines show whether a
+          line ends elsewhere. The number of pages shows whether that
+          reached the page breaks. A change to places that was meant
+          to change no line shows only the first; a change to the
+          breaker shows the second without the first.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What the origins count.</em> The numbers
+          in the last line of
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> are not held
+          against constants, but a change that was not meant to touch
+          names and moves "37 that end behind a character" has done
+          more than it meant.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The other program.</em>
+          <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> runs the same
+          goldens with the engine a page runs
+          (<a class="xref" href="dev-lines.html#dev-lines-blocks">Section 12.10.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The engine that keeps.</em> A key typed
+          into a paragraph has the paragraph's lines broken again from
+          what was kept, and the suites of the session hold the pages
+          so made against the pages of a whole run
+          (<a class="xref" href="dev-session.html#dev-session-type">Section 15.5</a>). A breaker that reads
+          anything but the atoms, the characteristics of the lines and
+          the width of the area fails there first.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The books.</em> The recorded outputs of
+          the user's examples are page descriptions too, and the books
+          are set with the engine; what a change to the layout is
+          measured by beyond its own suite is
+          <a class="xref" href="dev-layout.html#dev-layout-measured">Section 13.17</a>, and how the examples
+          are recorded anew <a class="xref" href="dev-books.html">Chapter 20</a>.</p>
+</li>
+</ol>
+</div>
+<p class="para">Only then are the goldens frozen, the fixtures that moved
+      looked at as pages, and the README told what the backend does now
+      (<a class="xref" href="dev-change.html">Chapter 21</a>). A new kind of place or a new
+      characteristic gets a fixture of its own in the manner of
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code>: the same
+      paragraph without it and with it, the cases that are places and
+      the cases that are none side by side, each made narrow enough
+      that the outcome can be counted.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-fot.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. The Flow Object Tree and Its Backends</span></a><a rel="next" class="next" href="dev-layout.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. The Layout of Pages</span></a></nav>
+</footer>
+</body>
+</html>

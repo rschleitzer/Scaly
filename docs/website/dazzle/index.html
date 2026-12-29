@@ -69,7 +69,7 @@
             <a href="vscode/">In an editor</a>
             <a href="web/">In your page</a>
             <a href="install/">Install</a>
-            <a href="book/">Book</a>
+            <a href="book/">Handbooks</a>
             <span class="sep" aria-hidden="true"></span>
             <a href="../dazy/">dazy</a>
         </nav>
@@ -275,7 +275,7 @@
         <p class="section-label" id="pages">What it sets</p>
         <figure class="shot">
             <img src="img/book-pages.png" width="1800" height="851" loading="lazy" alt="Three pages of The dazzle Book side by side: the opening of chapter 1 with numbered section headings and commands in a typewriter face, a page of chapter 8 with listings under a running head, and the first page of the index, set in two columns.">
-            <figcaption>Three pages of The dazzle Book, set by the engine from DocBook: the opening of a chapter, a page of listings under its running head, the index in two columns. The whole book, 558 pages, is one run of <code>dazzle -t pdf</code>.</figcaption>
+            <figcaption>Three pages of The dazzle Book, set by the engine from DocBook: the opening of a chapter, a page of listings under its running head, the index in two columns. Its User's Guide, 543 pages, is one run of <code>dazzle -t pdf</code>.</figcaption>
         </figure>
     </section>
 
@@ -292,13 +292,39 @@
         <p class="facts-note">All of them are stated in the <a href="https://github.com/rschleitzer/dazzle#readme">README</a>, with the machine and how each was measured: an Apple M4, but the language server's on an M1 Pro.</p>
     </section>
 
-    <section aria-labelledby="book">
-        <p class="section-label" id="book">The book</p>
-        <h2>The dazzle Book</h2>
-        <p>558 pages, a first draft, in four parts. A tutorial that assumes no Scheme, from a first run through expressions, lists, the document as a tree, construction rules and modes to a complete stylesheet, each chapter with exercises and their solutions. Typesetting with the engine as it is. Transformation and code generation, with a generator built in steps that are each run. And the reference: the command line, the backends, the engine against the standard clause by clause, the language server.</p>
-        <p>Every command the book shows lies in the repository with what the engine gave, and a script runs them all again and compares: 369 stylesheets. The book is itself a DocBook document, set by the engine.</p>
-        <p><a class="tag" href="book/">Read it here</a><a class="tag" href="book/dazzle-book.pdf">The book as PDF</a><a class="tag" href="book/index-index.html">Its index</a></p>
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The dazzle Book</h2>
+        <p>The handbooks of dazzle are one DocBook document, a set of three books. The User's Guide is a tutorial that assumes no Scheme, from a first run through expressions, lists, the document as a tree, construction rules and modes to a complete stylesheet, each chapter with exercises and their solutions; then typesetting with the engine as it is, transformation and code generation with a generator built in steps that are each run, and the reference: the command line, the backends, the engine against the standard clause by clause, the language server. The Developer's Guide says how the parser, the engine, the backends and the language server are made, and what must hold when they are changed.</p>
+        <p>Every command the books show lies in the repository with what the engine gave, and a script runs them all again and compares: 373 stylesheets. The books are set by the engine itself.</p>
         <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Getting dazzle onto a machine, and keeping it working</p>
+                <p>How dazzle gets onto a machine: the releases and the six systems there is an archive for, the two scripts that install the programs, installing them by hand, what the programs find on a machine and what they are told (fonts, hyphenation patterns, catalogs, encodings), the language server in an editor, the archive for a web page, a newer release, and taking dazzle away again.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-install.pdf">PDF</a><span class="handbook-size">27 pages, 1.2 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">Typesetting and generating code with DSSSL</p>
+                <p>The manual of dazzle, in four parts: a tutorial that teaches DSSSL from its first expression, typesetting with the engine as it is, transformation and code generation, and the reference of the command line, the backends, what the engine has beyond the standard, the language server and the engine in a web page. The appendices list the procedures, the flow object classes with their characteristics, and the messages. Every command it shows was run, and is run again whenever the book is made.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-index.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-user.pdf">PDF</a><span class="handbook-size">543 pages, 14.8 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How dazzle is made, for whoever changes it</p>
+                <p>How dazzle is built, and why it is built so: the parser and the grove, the interpreter of the language, the backends with the layout that sets lines and pages, the engine that keeps for an editor, the engine in a web page, the language server, a release, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-developer.pdf">PDF</a><span class="handbook-size">386 pages, 15.6 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a></p>
         <!-- /handbooks -->
     </section>
 

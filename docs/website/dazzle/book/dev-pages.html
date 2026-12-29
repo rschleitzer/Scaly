@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. Writing the Page Description – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="prev" href="dev-layout.html" title="Chapter 13. The Layout of Pages">
+<link rel="next" href="dev-session.html" title="Chapter 15. The Engine That Keeps">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 14. Writing the Page Description</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-layout.html" title="Chapter 13. The Layout of Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-session.html" title="Chapter 15. The Engine That Keeps"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-pages" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>Writing the Page Description</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-pages.html#dev-pages-way"><span class="label">14.1. </span>One Layout, Two Outputs</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-example"><span class="label">14.2. </span>The Example of This Chapter</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-file"><span class="label">14.3. </span>The File: What the Pages Share, Then the Pages</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-page"><span class="label">14.4. </span>A Page in One Pass</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-ops"><span class="label">14.5. </span>The Operations</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-lines"><span class="label">14.6. </span>Lines and Runs</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-runs"><span class="label">14.6.1. </span>A Run Is Cut Out of a Text Operation by Its Sources</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-marks"><span class="label">14.7. </span>Marks</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-notes"><span class="label">14.8. </span>Footnotes: <code class="literal">notes</code> and <code class="literal">calls</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-links"><span class="label">14.9. </span>Links</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-rules"><span class="label">14.10. </span>Which Rule Made What</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-said"><span class="label">14.10.1. </span>A Page Numbers What It Names</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-locations"><span class="label">14.11. </span>Where the Elements With an ID Are</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-readers"><span class="label">14.12. </span>Who Reads It, and What Each Leans On</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-field"><span class="label">14.13. </span>Adding a Field</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-hold"><span class="label">14.14. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-same"><span class="label">14.14.1. </span>A Page Is the Same Operations With and Without the Origins, and the Same Text Whatever Was Processed Before It</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-position"><span class="label">14.14.2. </span>A Field Is Its Position: a New One Goes Behind the Last, or Is a New Member of the Page</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-says"><span class="label">14.14.3. </span>Whatever Names an Element Goes Through <code class="function">says</code>, and Its Position Is Known to Both <code class="function">shift_page</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-order"><span class="label">14.14.4. </span><code class="literal">lines</code> Follows <code class="literal">ops</code>, and the Destination Is the Last Member of a Link</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-arm"><span class="label">14.14.5. </span>Every Kind of Operation That Reaches a Page Has Its Arm in <code class="function">json_page</code> or <code class="function">json_op</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-advances"><span class="label">14.14.6. </span>Where a Character Stands Is Worked Out in Four Places, Alike</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-baseline"><span class="label">14.14.7. </span>A Mark in a Line Has a Second y, and Every Routine That Moves Operations Moves It</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-nofont"><span class="label">14.14.8. </span>A Mark Says a Size, a Baseline and a Slant, Never a Font</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-uses"><span class="label">14.14.9. </span>The Rule of a Line and of a Mark Is in Its Operation, and a Use Stays What It Is as Long as the Builder</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-again"><span class="label">14.14.10. </span>What Is Set a Second Time Says So: <code class="property">again</code> for the Layout, the Mode for the Stylesheet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-tests"><span class="label">14.15. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-pages-indexterm-1" class="indexterm"></span><span id="dev-pages-indexterm-2" class="indexterm"></span>With <code class="option"><span class="nb">-t c</span>anvas</code> the backend that sets pages writes
+    them as JSON in the place of a PDF: the operations that draw each
+    page, and with <code class="option"><span class="nb">--o</span>rigins</code> where every line, every
+    run of text and every element on it comes from in the document,
+    which footnotes stand at its foot, and which construction rule of
+    the stylesheet made what. The format as a program reads it is the
+    subject of a chapter of the user's book
+    (<a class="xref" href="page-description.html">Chapter 24, “The Page Description” in <cite>User's Guide</cite></a>), which this chapter does not
+    repeat. This one is the inside of it: how the engine comes to each
+    field, from which operation of a page or which node of its tree,
+    and what must stay as it is because a reader leans on it.</p>
+<p class="para">All of it is in one module,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>,
+    the builder that also writes the PDF
+    (<code class="classname">PdfFOTBuilder</code>; its layout is
+    <a class="xref" href="dev-lines.html">Chapter 12</a> and <a class="xref" href="dev-layout.html">Chapter 13</a>). Three
+    programs read what it writes. <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>
+    draws the operations on a canvas and reads nothing else
+    (<a class="xref" href="dev-web.html">Chapter 17</a>). <code class="classname">Session</code> of
+    <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> holds the pages of a document
+    that is edited, as the lines of text the engine wrote, and moves the
+    numbers of the elements in them (<a class="xref" href="dev-session.html">Chapter 15</a>). And
+    an editor that works on the page as it is set -- dazy, which is a
+    repository of its own -- reads lines, runs, marks, notes and rules
+    field by field and finds the place of every character with them.
+    The fields are arrays read by position, so the three have no way to
+    notice a change but to break.</p>
+<section id="dev-pages-way" class="section">
+<h2 class="title"><span class="label">14.1. </span>One Layout, Two Outputs</h2>
+<p class="para"><span id="dev-pages-way-indexterm-1" class="indexterm"></span>The builder does not know while it sets which file it will
+      write. <code class="methodname">PdfFOTBuilder.make</code> is told
+      <code class="property">canvas</code>, and that flag is read once, at the
+      end:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> finish(<span class="k">mutable</span> <span class="n">this</span>: ref[PdfFOTBuilder]) <span class="k">returns</span> bool
+{
+    <span class="n">this</span>.set_pages()
+    <span class="k">if</span> <span class="n">this</span>.locations_path.get_length() &#62; <span class="n">0</span> <span class="k">and</span> <span class="n">this</span>.write_locations() = <span class="n">false</span>
+        <span class="k">return</span> <span class="n">false</span>
+    <span class="k">if</span> <span class="n">this</span>.canvas
+        <span class="k">return</span> <span class="n">this</span>.write_canvas()
+    <span class="n">this</span>.write_pages()
+    <span class="n">this</span>.write_outline()
+    <span class="n">this</span>.doc.write(<span class="n">this</span>.out_name)
+}</code></pre>
+<p class="para">When <code class="function">set_pages</code> returns, every page is
+      data. <code class="property">pages</code> has
+      <code class="constant">PPG_SIZE</code> numbers a page: its width, its
+      height, the style of its page label and the first number it
+      shows (which only the PDF uses), where its operations begin in
+      <code class="property">page_ops</code>, and how many numbers they take.
+      <code class="property">page_ops</code> has the operations of all pages one
+      after the other, <code class="constant">POP_SIZE</code> numbers each: the
+      kind, x, y, and six operands whose meaning the kind decides.
+      <code class="function">write_<wbr>pages</code> turns them into the content
+      streams of a PDF, <code class="function">write_<wbr>canvas</code> into JSON.
+      Neither asks the tree, the document or the stylesheet for
+      anything any more; what a page says of them was put into its
+      operations, or into tables beside them, while the document was
+      processed and laid out.</p>
+<p class="para">Three options change what is written, and each is one field of
+      the builder set before the document is processed
+      (<a class="xref" href="dev-cli.html#dev-cli-option">Section 16.9</a> has the command line's
+      side):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--o</span>rigins</code>,
+          <code class="function">set_origins</code>,
+          <code class="property">origins</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-way-indexterm-2" class="indexterm"></span>It must be set before the first flow object arrives: where the
+            text comes from is noted as the text arrives
+            (<a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>), and the layout
+            makes four kinds of operations only with it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--a</span>part</code>,
+          <code class="function">set_apart</code>,
+          <code class="property">apart</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-way-indexterm-3" class="indexterm"></span>It is read by <code class="function">write_<wbr>canvas</code> alone and
+            changes the form of the file, not a field of a page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--l</span>ocations</code>,
+          <code class="function">set_locations</code>,
+          <code class="property">locations_path</code></dt>
+<dd class="listitem"><p class="para">A second file, written by both outputs
+            (<a class="xref" href="dev-pages.html#dev-pages-locations">Section 14.11</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="option"><span class="nb">--o</span>rigins</code> and <code class="option"><span class="nb">--a</span>part</code> with
+      another output type than <code class="literal">canvas</code>, and
+      <code class="option"><span class="nb">--l</span>ocations</code> with one that sets no pages, end the
+      run with a message and the status 1: passed over without a word,
+      they would look like options that do nothing.</p>
+<p class="para"><span id="dev-pages-way-indexterm-4" class="indexterm"></span>The kinds of operations are the constants
+      <code class="literal">POP_</code> at the head of the module. Not every kind
+      is something to draw, and not every kind reaches a page:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 33%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">kinds</th>
+<th class="entry" scope="col">made</th>
+<th class="entry" scope="col">in the description</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">POP_TEXT</code>,
+              <code class="constant">POP_LINE</code>,
+              <code class="constant">POP_RECTANGLE</code>,
+              <code class="constant">POP_IMAGE</code>,
+              <code class="constant">POP_CIRCLE</code>,
+              <code class="constant">POP_PATH</code>,
+              <code class="constant">POP_CLIP</code>,
+              <code class="constant">POP_TRANSFORM</code>,
+              <code class="constant">POP_RESTORE</code>,
+              <code class="constant">POP_LINK</code></td>
+<td class="entry">always</td>
+<td class="entry">an entry of <code class="literal">ops</code>
+              (<code class="function">json_op</code>); a link draws
+              nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_MARK</code></td>
+<td class="entry">always: the layout itself needs where an element
+              begins</td>
+<td class="entry">with the origins an entry of
+              <code class="literal">marks</code>, never one of
+              <code class="literal">ops</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_LINE_<wbr>BEGIN</code>,
+              <code class="constant">POP_LINE_END</code>,
+              <code class="constant">POP_SPACE</code>,
+              <code class="constant">POP_NOTES</code></td>
+<td class="entry">only with the origins</td>
+<td class="entry"><code class="literal">lines</code> and their runs,
+              <code class="literal">notes</code> and <code class="literal">calls</code>;
+              never an entry of <code class="literal">ops</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_NOTE</code>,
+              <code class="constant">POP_BOX</code></td>
+<td class="entry">always, by the layout for itself</td>
+<td class="entry">nothing: <code class="function">emit_page</code> does not hand
+              them on. A box becomes the rectangle and the lines it is
+              (<a class="xref" href="dev-layout.html#dev-layout-boxes">Section 13.11</a>), a call of a footnote
+              becomes a <code class="constant">POP_NOTES</code> where the
+              origins are asked for</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">That a line of text, a space and the part of a footnote are
+      operations, though nothing draws them, is a decision worth
+      knowing the reason of. The layout moves operations: a heading
+      that stays with its paragraph, the row of a table that does not
+      fit, the lines of a footnote, the content of an area are cut out
+      of the page being set and put down again elsewhere, with their x
+      and y shifted (<a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>). Whatever is an
+      operation moves with them for nothing. A table beside the
+      operations that said "the third line of this page begins at
+      operation 40" would have to be mended by every one of those
+      routines, and by the next one that is written.</p>
+</section>
+<section id="dev-pages-example" class="section">
+<h2 class="title"><span class="label">14.2. </span>The Example of This Chapter</h2>
+<p class="para">The pieces of description shown in this chapter are of one
+      small document, <code class="filename made">a.sgml</code>, set
+      with a stylesheet that has a little of everything: a heading
+      made in a mode, a rule that makes nothing, three kinds of links,
+      an element in a line without a character, a paragraph without
+      content, and a page that shows no text.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> doc [
+<span class="d">&#60;!ELEMENT</span> doc - - (sec+)&#62;
+<span class="d">&#60;!ELEMENT</span> sec - - (title, (p|bar)*)&#62;
+<span class="d">&#60;!ATTLIST</span> sec id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p - - (<span class="k">#PCDATA|em|ref|web)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ref - O EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> ref to IDREF <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> web - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> bar - O EMPTY&#62;
+]&#62;
+&#60;<span class="t">doc</span>&#62;&#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"one"</span>&#62;&#60;<span class="t">title</span>&#62;One&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">p</span>&#62;See &#60;<span class="t">ref</span> <span class="a">to</span>=<span class="s">"two"</span>&#62; and &#60;<span class="t">ref</span>&#62; and &#60;<span class="t">web</span>&#62;the site&#60;/<span class="t">web</span>&#62;, &#60;<span class="t">em</span>&#62;&#60;/<span class="t">em</span>&#62;now.&#60;/<span class="t">p</span>&#62;
+&#60;<span class="t">p</span>&#62;&#60;/<span class="t">p</span>&#62;&#60;<span class="t">bar</span>&#62;&#60;/<span class="t">sec</span>&#62;
+&#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"two"</span>&#62;&#60;<span class="t">title</span>&#62;Two&#60;/<span class="t">title</span>&#62;&#60;<span class="t">p</span>&#62;End.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">sec</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+(<span class="k">element</span> doc
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">80mm</span> <span class="a">page-height:</span> <span class="n">40mm</span>
+    <span class="a">left-margin:</span> <span class="n">5mm</span> <span class="a">right-margin:</span> <span class="n">5mm</span> <span class="a">top-margin:</span> <span class="n">5mm</span> <span class="a">bottom-margin:</span> <span class="n">5mm</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (process-children)))
+(<span class="k">element</span> sec
+  (sosofo-append
+    (<span class="k">make</span> paragraph <span class="a">font-weight:</span> 'bold
+      (<span class="k">with-mode</span> heading (process-first-descendant <span class="s">"TITLE"</span>)))
+    (process-children)))
+(<span class="k">mode</span> heading (<span class="k">element</span> title (process-children)))
+(<span class="k">element</span> title (empty-sosofo))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> em (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))
+(<span class="k">element</span> ref
+  (<span class="k">make</span> link
+    <span class="a">destination:</span> (node-list-address
+      (<span class="k">if</span> (attribute-string <span class="s">"to"</span>)
+          (element-with-id (attribute-string <span class="s">"to"</span>))
+          (ancestor <span class="s">"DOC"</span>)))
+    (literal <span class="s">"there"</span>)))
+(<span class="k">element</span> web
+  (<span class="k">make</span> link <span class="a">destination:</span> (sgml-document-address <span class="s">"https://example.org/"</span> <span class="s">""</span>)
+    (process-children)))
+(<span class="k">element</span> bar
+  (<span class="k">make</span> rule <span class="a">orientation:</span> 'horizontal <span class="a">break-before:</span> 'page <span class="a">break-after:</span> 'page))</code></pre></div>
+<p class="para">It is set with the origins and with the pages apart, and
+      without font files, so that the numbers are the same on every
+      machine:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_FONTS= dazzle -t canvas --origins --apart -o a.json -d a.dsl a.sgml</code></pre>
+<p class="para">The elements are numbered as they begin:
+      <code class="literal">doc</code> is 0, the first <code class="literal">sec</code> 1,
+      its <code class="literal">title</code> 2, the paragraph 3, the two
+      <code class="literal">ref</code> 4 and 5, <code class="literal">web</code> 6,
+      <code class="literal">em</code> 7, the empty paragraph 8,
+      <code class="literal">bar</code> 9, and the second section 10 with its
+      title 11 and its paragraph 12. The document makes three pages:
+      the first section, the rule of <code class="literal">bar</code> alone, and
+      the second section.</p>
+</section>
+<section id="dev-pages-file" class="section">
+<h2 class="title"><span class="label">14.3. </span>The File: What the Pages Share, Then the Pages</h2>
+<p class="para"><span id="dev-pages-file-indexterm-1" class="indexterm"></span><span id="dev-pages-file-indexterm-2" class="indexterm"></span><code class="function">write_<wbr>canvas</code> builds the whole file in memory
+      and writes it with one call. The JSON is made by hand, by
+      <code class="function">json_int</code>, <code class="function">json_ints</code>
+      (three numbers with commas), <code class="function">json_color</code>
+      (<code class="literal">"#rrggbb"</code>), <code class="function">json_string</code>
+      and <code class="function">json_bytes</code>. There is no white space in
+      it but line ends, and no number that is not a whole one: every
+      length is thousandths of a point as the layout has it.</p>
+<p class="para"><code class="function">json_head</code> writes what the pages share, up
+      to the end of the images:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">format</code>, <code class="literal">version</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">"dazzle-<wbr>pages"</code>, and the number its
+            caller hands in: 1 for a description in one piece, 2 for
+            the pages apart. The version says the form of the file. It
+            does not count the fields of a page, which have grown
+            without it (<a class="xref" href="dev-pages.html#dev-pages-position">Section 14.14.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fonts</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-file-indexterm-3" class="indexterm"></span><code class="function">font_count</code> entries, by the number a text
+            operation names a font with: below
+            <code class="constant">PDF_FONT_<wbr>COUNT</code> the standard fonts, each
+            <code class="literal">{"standard": name, "units": n}</code> with the
+            name <code class="function">standard_<wbr>font_name</code> gives; from
+            there on the font files read,
+            <code class="literal">{"file": path, "units": n}</code>, the path as
+            <code class="function">load_font</code> was given it
+            (<code class="function">font_path</code>). A file gets its number
+            when the layout first asks for it
+            (<a class="xref" href="dev-layout.html#dev-layout-fonts">Section 13.15</a>), so the list is in the
+            order the document comes to its fonts, and a builder that
+            is kept gives out no number anew: after a change its pages
+            may name a font file by another number than those of a
+            whole run (<a class="xref" href="dev-pages.html#dev-pages-same">Section 14.14.1</a>).
+            <code class="literal">units</code> is what
+            <code class="methodname">PdfDocument<wbr>.units</code> answers: the
+            advances of a text operation are in them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">images</code></dt>
+<dd class="listitem"><p class="para">The records of <code class="property">images</code> that became
+            an image of the document, in the order of their numbers:
+            <code class="literal">{"file": path, "width": w, "height": h}</code>,
+            the size in pixels. A graphic that is a PDF has one member
+            more, <code class="literal">form</code>, with the
+            <code class="literal">box</code> of its first page
+            (<code class="literal">[x, y, width, height]</code>, the origin at the
+            lower left as PDF has it) and that page's
+            <code class="literal">content</code>, the decoded content stream as a
+            string in which every byte is the character of its code
+            (<code class="function">json_bytes</code>):
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> draws it
+            without a PDF reader. A drawing in SVG is no image: it is
+            operations of the page
+            (<a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Without <code class="option"><span class="nb">--a</span>part</code> the pages follow as the
+      array <code class="literal">pages</code>, each written by
+      <code class="function">json_page</code> without a number, and the file is
+      one line. With it the first line ends with
+      <code class="literal">"pages":</code> and the number of pages, and every
+      page is a line of its own that begins with
+      <code class="literal">"page":</code> and its number from 0:</p>
+<pre class="screen">
+$ <kbd class="userinput">cut -c 1-64 a.json</kbd>
+{"format":"dazzle-pages","version":2,"fonts":[{"standard":"Helve
+{"page":0,"width":226771,"height":113385,"ops":[["text",14173,24
+{"page":1,"width":226771,"height":113385,"ops":[["line",14173,14
+{"page":2,"width":226771,"height":113385,"ops":[["text",14173,24</pre>
+<p class="para">A line of a page is made to be held against the line read
+      last, as text: a reader that keeps its pages parses only those
+      whose line is another (<a class="xref" href="page-description.html#page-description-apart">Section 24.5, “The pages one by one” in <cite>User's Guide</cite></a>).
+      That is the reason for most of the rules below. Everything a page
+      says must be the same bytes as long as the page is the same.</p>
+<p class="para"><span id="dev-pages-file-indexterm-4" class="indexterm"></span>A builder that stays between two calls
+      (<code class="property">kept</code>: the engine of a session) writes the
+      same file with one difference. Where it has set its pages again
+      for a key or a change, <code class="property">partial</code> is true, and
+      only the pages whose numbers are in <code class="property">changed</code>
+      have a line: those <code class="function">same_page</code> found to be
+      other than they were written last
+      (<a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>). The first line still says
+      how many pages the document has.</p>
+</section>
+<section id="dev-pages-page" class="section">
+<h2 class="title"><span class="label">14.4. </span>A Page in One Pass</h2>
+<p class="para"><span id="dev-pages-page-indexterm-1" class="indexterm"></span><code class="function">json_page</code> writes one page, and it goes
+      through the page's operations once. What is an operation of the
+      description is written to the output as it is met. What is not is
+      collected in buffers of its own (<code class="literal">lines</code>,
+      <code class="literal">marks</code>, <code class="literal">notes</code>,
+      <code class="literal">calls</code>, and the three parts of
+      <code class="literal">by</code>) and put behind <code class="literal">ops</code> at
+      the end. A few numbers are carried along:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">written</code></dt>
+<dd class="listitem"><p class="para">how many entries of <code class="literal">ops</code> are written
+            so far: the number the next one has. A run names its text
+            operation by it. It counts what <code class="function">json_op</code>
+            wrote, not the operations of
+            <code class="property">page_ops</code>, of which some are no
+            entry.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">begun</code>, <code class="literal">in_line</code></dt>
+<dd class="listitem"><p class="para">how many lines the page has begun, and whether one is
+            open. A mark and a call of a footnote say their place among
+            the lines with them: in the line open
+            (<code class="literal">begun - 1</code>), or before the next one
+            (<code class="literal">begun</code>, which for something behind the
+            last line is the number of the page's lines).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">marked</code></dt>
+<dd class="listitem"><p class="para">how many marks are written, for the ranges of marks a
+            part of a footnote names.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">boxed</code></dt>
+<dd class="listitem"><p class="para">how many of the operations to come draw a box that
+            stands in the line as one piece -- a formula, a graphic.
+            Their text is no run of the line
+            (<a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The members of a page, in the order they are written, and
+      when each is there:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 33%"><col style="width: 47%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">member</th>
+<th class="entry" scope="col">there</th>
+<th class="entry" scope="col">from</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">page</code></td>
+<td class="entry">with <code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry">the page's place in <code class="property">pages</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">width</code>,
+              <code class="literal">height</code></td>
+<td class="entry">always</td>
+<td class="entry">the first two numbers of the page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ops</code></td>
+<td class="entry">always</td>
+<td class="entry">every operation that <code class="function">json_op</code>
+              writes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lines</code>,
+              <code class="literal">marks</code></td>
+<td class="entry">with <code class="option"><span class="nb">--o</span>rigins</code>, on every page,
+              empty where the page has none</td>
+<td class="entry"><code class="constant">POP_LINE_<wbr>BEGIN</code> to
+              <code class="constant">POP_LINE_END</code> with what stands
+              between them; <code class="constant">POP_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">notes</code></td>
+<td class="entry">with <code class="option"><span class="nb">--o</span>rigins</code>, only on a page with
+              a part of a footnote at its foot</td>
+<td class="entry">the two <code class="constant">POP_NOTES</code> around each
+              part</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">calls</code></td>
+<td class="entry">with <code class="option"><span class="nb">--o</span>rigins</code>, only on a page a
+              footnote is called on</td>
+<td class="entry">the <code class="constant">POP_NOTES</code> that stands for a
+              <code class="constant">POP_NOTE</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">by</code>, <code class="literal">rules</code>,
+              <code class="literal">taken</code></td>
+<td class="entry">with <code class="option"><span class="nb">--o</span>rigins</code>, on every page;
+              <code class="literal">by</code> is always three arrays</td>
+<td class="entry">the ninth number of
+              <code class="constant">POP_LINE_<wbr>BEGIN</code>, an operand of
+              <code class="constant">POP_MARK</code>, the flags of a text's
+              source; numbered by
+              <code class="function">said_use</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A page that shows a rule and nothing of the document is
+      written so, with the origins. It is the second page of the
+      example:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"page"</span>:<span class="n">1</span>,<span class="s">"width"</span>:<span class="n">226771</span>,<span class="s">"height"</span>:<span class="n">113385</span>,<span class="s">"ops"</span>:[
+[<span class="s">"line"</span>,<span class="n">14173</span>,<span class="n">14673</span>,<span class="n">212598</span>,<span class="n">14673</span>,<span class="n">1000</span>,<span class="s">"#000000"</span>]],
+<span class="s">"lines"</span>:[],
+<span class="s">"marks"</span>:[
+[<span class="n">9</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>]],
+<span class="s">"by"</span>:[
+[],
+[<span class="n">3</span>],
+[]],
+<span class="s">"rules"</span>:[
+[<span class="s">""</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="s">""</span>,<span class="s">"none"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">1</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">26</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>]],
+<span class="s">"taken"</span>:[
+[<span class="n">0</span>,-<span class="n">1</span>],
+[<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">1</span>],
+[<span class="n">3</span>,<span class="n">2</span>]]}</code></pre>
+</section>
+<section id="dev-pages-ops" class="section">
+<h2 class="title"><span class="label">14.5. </span>The Operations</h2>
+<p class="para"><span id="dev-pages-ops-indexterm-1" class="indexterm"></span><span id="dev-pages-ops-indexterm-2" class="indexterm"></span><code class="function">json_op</code> has one arm for each kind it writes.
+      It names the numbers of an operation <code class="literal">x</code>,
+      <code class="literal">y</code> and <code class="literal">a</code> to
+      <code class="literal">e</code>; the ninth is read where it is needed. What
+      each entry is made of:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">entry</th>
+<th class="entry" scope="col">from the operation</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">["text", x, y, font, size, color, text,
+              advances, spacing]</code></td>
+<td class="entry"><code class="literal">a</code> the font, <code class="literal">b</code>
+              the size, <code class="literal">c</code> the color,
+              <code class="literal">d</code> and <code class="literal">e</code> where the
+              text is in the pool and how many bytes; the ninth number
+              the space after every character, written only where it is
+              not 0. <code class="literal">y</code> is the baseline of this text,
+              which a shift moves away from its line's</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["line", x1, y1, x2, y2, thickness, color,
+              dashes, offset]</code></td>
+<td class="entry"><code class="literal">a</code>, <code class="literal">b</code> the other
+              end, <code class="literal">c</code> the thickness,
+              <code class="literal">d</code> the color; <code class="literal">e</code> a
+              place in
+              <code class="property">dashes</code> and one, 0 for a solid line,
+              which has neither of the last two members</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["rect", x, y, width, height,
+              color]</code>,
+              <code class="literal">["image", x, y, width, height, image]</code>,
+              <code class="literal">["clip", x, y, width, height]</code>,
+              <code class="literal">["transform", x, y, turn, scale<span class="nb">-x</span>,
+              scale<span class="nb">-y</span>]</code>, <code class="literal">["restore"]</code></td>
+<td class="entry">the operands in their order</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["circle", x, y, radius, fill, stroke,
+              thickness]</code></td>
+<td class="entry">around (x, y); a color that is -1 in the operation
+              is <code class="literal">null</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["path", fill, stroke, thickness, rule, cap,
+              join, parts]</code></td>
+<td class="entry"><code class="literal">b</code>, <code class="literal">c</code> (each
+              <code class="literal">null</code> for none), <code class="literal">d</code>;
+              of <code class="literal">e</code> the lowest bit as
+              <code class="literal">"evenodd"</code> or
+              <code class="literal">"nonzero"</code>, the next two the ends of
+              the line, the two after the corners, 0 1 2 as PDF counts
+              them; <code class="literal">parts</code> from
+              <code class="property">paths</code> at <code class="literal">a</code>:
+              <code class="literal">"M"</code> and <code class="literal">"L"</code> with a
+              point, <code class="literal">"C"</code> with three,
+              <code class="literal">"Z"</code>, every point with the
+              operation's x and y added. The entry has no point of
+              its own</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["link", x, y, width, height,
+              to]</code></td>
+<td class="entry"><code class="literal">c</code> a place in
+              <code class="property">links</code>: the text of the destination
+              (<a class="xref" href="dev-pages.html#dev-pages-links">Section 14.9</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-ops-indexterm-3" class="indexterm"></span>The advances of a text are not in the operation. They are
+      worked out when the entry is written, a number for every
+      character: <code class="methodname">PdfDocument<wbr>.advance</code> of the
+      font for the character, and added to it
+      <code class="methodname">PdfDocument.kern</code> for the pair it begins,
+      unless the color of the operation carries
+      <code class="constant">PTC_UNKERNED</code> (a flag above the color's 24
+      bits, which <code class="function">json_color</code> does not write). That
+      is the sum the layout measured the word with and the PDF sets it
+      with (<code class="function">write_<wbr>pages</code> calls
+      <code class="literal">spaced_text</code> or
+      <code class="literal">unkerned_text</code> by the same flag), so a reader
+      that puts each character where the advances before it say draws
+      the page of the PDF. A character here is a code point: the text
+      is in the pool as UTF-8, and one advance is written for each
+      character decoded from it. A reader in a language whose strings
+      count otherwise must count as the engine does
+      (<code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> iterates the string
+      by code points).</p>
+</section>
+<section id="dev-pages-lines" class="section">
+<h2 class="title"><span class="label">14.6. </span>Lines and Runs</h2>
+<p class="para"><span id="dev-pages-lines-indexterm-1" class="indexterm"></span><span id="dev-pages-lines-indexterm-2" class="indexterm"></span>A line of the description is a line the layout set.
+      <code class="function">set_line</code> (<a class="xref" href="dev-lines.html#dev-lines-break">Section 12.6</a>)
+      brackets what it puts on the page with two operations when the
+      origins are asked for:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.op(POP_LINE_BEGIN, x, top, <span class="n">0</span>, height, baseline - top,
+        <span class="n">this</span>.para_element + <span class="n">1</span>, line_again)
+<span class="n">this</span>.ops.put(<span class="n">this</span>.ops.count - <span class="n">1</span>, <span class="n">this</span>.para_use)
+...
+<span class="n">this</span>.ops.put(line_at + <span class="n">3</span>, <span class="n">this</span>.line_end - x)
+<span class="n">this</span>.op(POP_LINE_END, <span class="n">this</span>.line_end, top, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)</code></pre>
+<p class="para">The width is put in when the atoms are set and the line knows
+      where it ends. <code class="function">json_page</code> opens an entry at
+      the first of the two and <code class="function">json_line_end</code>
+      closes it at the second, or at the next
+      <code class="constant">POP_LINE_<wbr>BEGIN</code>, or at the end of the
+      page:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">position</th>
+<th class="entry" scope="col">name</th>
+<th class="entry" scope="col">from</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">x</td>
+<td class="entry">where the content of the line begins, after its
+              indent and its quadding</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">top</td>
+<td class="entry">y of the operation: the top of the line's area</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">width</td>
+<td class="entry"><code class="literal">a</code>: from x to where the last atom
+              ends, a character the stylesheet has at the end of a
+              broken line included</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">height</td>
+<td class="entry"><code class="literal">b</code></td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">baseline</td>
+<td class="entry">top and <code class="literal">c</code>: the y of the placement
+              path</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">runs</td>
+<td class="entry">the text operations and the
+              <code class="constant">POP_SPACE</code> up to the end of the
+              line</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">paragraph</td>
+<td class="entry"><code class="literal">d</code> less one: the element the
+              line's paragraph was made for, through
+              <code class="function">says</code>; -1 for none</td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry">again</td>
+<td class="entry"><code class="literal">e</code>: 1 while
+              <code class="property">again</code> is above 0 -- in a header, a
+              footer, what a page model generates, a decoration area,
+              the head of a table on a later page. Written only where
+              it is 1, or where position 8 follows</td>
+</tr>
+<tr class="row"><td class="entry">8</td>
+<td class="entry">moded</td>
+<td class="entry">the element a paragraph made in a mode was made
+              for; position 6 is -1 then</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-lines-indexterm-3" class="indexterm"></span>Which element a paragraph was made for is decided when the tree
+      is built, in <code class="property">element</code> of its
+      <code class="classname">PdfNode</code>, and not always by the node that
+      was the current one. <code class="function">start_<wbr>paragraph</code> takes
+      the element of the innermost node bracket open
+      (<code class="property">node_elements</code>). Two routines then correct
+      that, because the element a reader needs is the one whose text
+      the paragraph is:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">take_paragraph</code></dt>
+<dd class="listitem"><p class="para">The first content of the paragraph is content of a
+            descendant of that element: the cell of a table whose
+            paragraph the rule of its row made. The paragraph becomes
+            the descendant's, and a mark is added for the descendant
+            there, since no node bracket was opened for it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">adopt_<wbr>paragraph</code></dt>
+<dd class="listitem"><p class="para">A child of that element begins to be processed in
+            another mode than what is around it, while the paragraph
+            is open, and the element itself has no text of its own: a
+            heading, made by the rule of a section around its title;
+            the first paragraph of a list item, made by the rule of the
+            item behind its bullet. The paragraph becomes the child's,
+            <em class="emphasis">made in a mode</em>. That is kept in the
+            same field as a number below -1
+            (<code class="literal">(0 - 2) - element</code>), so that every place
+            of the layout that asks "is this paragraph an element's"
+            reads no. <code class="function">start_<wbr>paragraph</code> codes a
+            paragraph so too where it is made while an element is
+            processed in a mode.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="function">flow_children</code> hands the field to the
+      lines it sets as <code class="property">para_element</code>, and
+      <code class="function">json_line_end</code> decodes it into the three
+      forms a line can end in:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">169550</span>,<span class="n">12000</span>,<span class="n">36103</span>,[ ... ],<span class="n">3</span>]
+[<span class="n">138730</span>,<span class="n">17007</span>,<span class="n">62696</span>,<span class="n">13000</span>,<span class="n">28351</span>,[ ... ],-<span class="n">1</span>,<span class="n">1</span>]
+[<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">19450</span>,<span class="n">12000</span>,<span class="n">24103</span>,[ ... ],-<span class="n">1</span>,<span class="n">0</span>,<span class="n">2</span>]</code></pre>
+<p class="para">The first is a line of the paragraph of element 3. The second
+      is of no element and set again. The third is of a paragraph made
+      in a mode for element 2, and not set again. A line that is set
+      again may name an element as well: the head of a table on the
+      page the table goes on to is <code class="literal">22,1</code>, the
+      paragraph of a cell.</p>
+<section id="dev-pages-runs" class="section">
+<h3 class="title"><span class="label">14.6.1. </span>A Run Is Cut Out of a Text Operation by Its Sources</h3>
+<p class="para"><span id="dev-pages-runs-indexterm-1" class="indexterm"></span><span id="dev-pages-runs-indexterm-2" class="indexterm"></span><span id="dev-pages-runs-indexterm-3" class="indexterm"></span>The layout does not know runs. It knows text operations, one
+        for a word as a rule, each a stretch of the builder's pool. Which
+        characters of the document a stretch of the pool is, the builder
+        noted when the text arrived, in <code class="property">sources</code>
+        (<a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>):
+        <code class="constant">PSRC_SIZE</code> numbers for a stretch -- where it
+        begins in the pool and its bytes, the element, the offset of
+        its first character among the element's own, how many
+        characters, and flags. Text of no element (a literal of the
+        stylesheet, a page number, a leader, the hyphen of a broken
+        word) has no source.</p>
+<p class="para">For a text operation written inside a line,
+        <code class="function">json_text_runs</code> goes through its characters
+        and asks <code class="function">source_at</code> for each. A run goes on
+        as long as the next character is of the same source, or of no
+        source like the one before, and stands one further in the
+        document; where that ends, <code class="function">json_run</code>
+        writes the run and the next begins. So one operation is one run
+        in most lines, and two or more where a word runs across the
+        boundary of an element, or where text of the stylesheet stands
+        against text of the document without a space. The x and the
+        width of a run come from the same advances the operation is
+        written with:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.json_run(lines,
+    x + run_sum * size / units + spacing * run_char,
+    x + sum * size / units + spacing * char,
+    written, run_char, char - run_char, run_source, run_offset)</code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">position</th>
+<th class="entry" scope="col">name</th>
+<th class="entry" scope="col">from</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0, 1</td>
+<td class="entry">x, width</td>
+<td class="entry">the advances before the run's first character and
+                before the character behind its last</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">op</td>
+<td class="entry"><code class="literal">written</code>: the entry of
+                <code class="literal">ops</code> that draws it; -1 for a run no
+                text operation draws</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">char</td>
+<td class="entry">the run's first character in that operation</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">count</td>
+<td class="entry">how many characters of the document the run is</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">element</td>
+<td class="entry">the element of the source, through
+                <code class="function">says</code>; -1 without a source</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">offset</td>
+<td class="entry">the offset of the source and the characters of it
+                before the run (<code class="property">found_<wbr>chars</code>); 0
+                without a source</td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry">mode</td>
+<td class="entry">1 where the source has
+                <code class="constant">PSF_MODE</code>: the text arrived while a
+                node was processed in another mode than the initial
+                one. Not written otherwise</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-runs-indexterm-4" class="indexterm"></span>White space is no text operation: the layout sets words and
+        leaves room between them. With the origins
+        <code class="function">set_atoms</code> therefore makes a
+        <code class="constant">POP_SPACE</code> for a space or a tab that has
+        text in the pool, at the baseline, as wide as the space came
+        out with what justification added, and
+        <code class="function">json_space</code> writes it as a run with -1 for
+        its operation. Its count is 1, or, where its source has
+        <code class="constant">PSF_COLLAPSED</code>, the characters of white
+        space of the document that the one space stands for
+        (<code class="function">note_collapsed</code> counts each into the
+        source of the space as it arrives; it puts nothing into the
+        pool).</p>
+<p class="para">The same operation serves a third purpose. What stands in a
+        line as one box and is no text -- a formula, a graphic -- is a
+        <code class="constant">POP_SPACE</code> whose third operand
+        is the number of operations behind it that draw the box.
+        <code class="function">json_space</code> writes it as a run of no
+        characters, <code class="literal">[x, width, <span class="nb">-1</span>, 0, 0, <span class="nb">-1</span>, 0]</code>, and
+        <code class="function">json_page</code> writes those operations without
+        asking them for runs (<code class="literal">boxed</code>): the text of a
+        formula is in no run. A line of
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>math.sgml</code> goes on like this, the operations 4 to 8 being the
+        formula:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">111417</span>,<span class="n">30408</span>,<span class="n">3</span>,<span class="n">0</span>,<span class="n">5</span>,<span class="n">1</span>,<span class="n">14</span>],[<span class="n">141825</span>,<span class="n">3000</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">19</span>],
+[<span class="n">144825</span>,<span class="n">46318</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">0</span>,-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">191143</span>,<span class="n">3936</span>,<span class="n">9</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">20</span>]</code></pre>
+<p class="para">An area in a line (an
+        <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> that is not
+        displayed) is a box of the same kind with one difference: its
+        content is put behind the line, as lines of their own, so its
+        <code class="constant">POP_SPACE</code> has no operations to pass over
+        and says 0 for them. A box is therefore not known by that
+        count. <code class="function">json_space</code> takes for a box whatever
+        passes over operations <em class="emphasis">or has no text in the
+        pool</em> (its seventh number, the bytes, is 0), and for
+        white space only what has both a text and no operations: white
+        space always has its bytes, that is what the operation is made
+        for. (Told apart by the count alone, the area would be written
+        as white space with the source of whatever text stands first
+        in the pool: a run as wide as the area that names a character
+        which is not there.) The page of
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>spaces.sgml</code> has such
+        an area, and <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        wants it said as one run of no characters, as wide as the
+        area, and every character of the document in exactly one
+        run.</p>
+<p class="para">What has no run, by construction: the white space a line was
+        broken at and a record end (atoms that set nothing); a soft
+        hyphen where the word was not broken; white space that was
+        collapsed into a space of another text; a joiner or a byte
+        order mark, which <code class="function">put_characters</code> drops;
+        and a place where a line may end that is no character, the
+        place behind a hyphen in a compound or in a name. A reader that
+        asks for the place of such a character goes to a
+        neighbour.</p>
+</section>
+</section>
+<section id="dev-pages-marks" class="section">
+<h2 class="title"><span class="label">14.7. </span>Marks</h2>
+<p class="para"><span id="dev-pages-marks-indexterm-1" class="indexterm"></span><span id="dev-pages-marks-indexterm-2" class="indexterm"></span>A mark is where an element begins. It starts as a node of the
+      tree: <code class="function">start_node</code> adds a
+      <code class="constant">PN_MARK</code> with the element's number into the
+      container that is open, for every node bracket of an element
+      processed in the initial mode. A node processed in another mode
+      gets none, and that is on purpose: a title shown again in a
+      header or in the contents is the same element, and the one mark
+      says where the document has it. Three details of the making
+      matter to a reader:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Between the cells of a table (the container open is the
+          table or a row) the mark waits in
+          <code class="property">table_<wbr>marks</code> and is put into the next
+          cell by <code class="function">put_table_<wbr>marks</code>, so that the
+          element of a row is marked on the page of its row and not
+          behind the table.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">take_paragraph</code> adds a mark for an
+          element no bracket was opened for (above).</p>
+</li>
+<li class="listitem"><p class="para">A paragraph with a <code class="literal">heading-<wbr>level:</code> adds
+          a mark of its own for the outline of the PDF, with a number
+          of -2 or less. It is no element's, and
+          <code class="function">json_page</code> passes over every mark below
+          0.</p>
+</li>
+</ul>
+</div>
+<p class="para">How a mark comes onto a page is the layout's
+      (<a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>). There are two ways, and
+      they give two kinds of <code class="constant">POP_MARK</code>. A mark
+      among the atoms of a line that is set is put where the line has
+      got to (<code class="function">set_atoms</code>). A mark that no line took
+      -- before a paragraph, before a table, in a paragraph that set
+      nothing -- waits in <code class="property">marks</code> and is put where
+      the next thing is set, or where the area is left
+      (<code class="function">put_mark</code>). The operation carries the same
+      numbers either way, and <code class="function">json_page</code> writes
+      them as they are:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">position</th>
+<th class="entry" scope="col">name</th>
+<th class="entry" scope="col">from</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">element</td>
+<td class="entry"><code class="literal">a</code>, through
+              <code class="function">says</code></td>
+</tr>
+<tr class="row"><td class="entry">1, 2</td>
+<td class="entry">x, y</td>
+<td class="entry">of the operation. In a line: where the line has got
+              to, and the top of the line. Else: the left edge of the
+              area blocks are set into, and where the next thing is
+              set</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">paragraph</td>
+<td class="entry">1 where <code class="property">paragraph_made</code> counts a
+              paragraph for the element: one made for it and not
+              handed on by <code class="function">take_paragraph</code> or
+              <code class="function">adopt_<wbr>paragraph</code></td>
+</tr>
+<tr class="row"><td class="entry">4, 5</td>
+<td class="entry">line, within</td>
+<td class="entry"><code class="literal">begun - 1</code> and 1 while a line is
+              open, else <code class="literal">begun</code> and 0</td>
+</tr>
+<tr class="row"><td class="entry">6, 7, 8</td>
+<td class="entry">size, baseline, how</td>
+<td class="entry"><code class="literal">b</code>, <code class="literal">c</code>,
+              <code class="literal">d</code>, written where <code class="literal">b</code>
+              is above 0</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry">high</td>
+<td class="entry">the ninth number of the operation, written where it
+              is not 0: itself, or what it is below 0</td>
+</tr>
+<tr class="row"><td class="entry">10</td>
+<td class="entry">over</td>
+<td class="entry">1, written where the ninth number is below 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So a mark has six numbers, nine, ten or eleven, and the count
+      says what it is:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Six</dt>
+<dd class="listitem"><p class="para">An element that begins before a line, between two
+            blocks or behind the last line: the mark waited, and
+            nothing more is known of it than where the next thing
+            stands.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Nine: a mark in a line</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-marks-indexterm-3" class="indexterm"></span>The three numbers say how the element sets its text: the
+            font size, the baseline of that text (the line's less the
+            shift of the characteristics, so lower for a subscript),
+            and 1 for slanted, 2 for bold, 3 for both. The
+            characteristics are those of the first sequence the
+            element's rule makes: <code class="function">start_<wbr>sequence</code>
+            calls <code class="function">note_own</code>, which looks whether
+            the node made last in the container is the mark of the
+            innermost element open, and writes the number of the
+            sequence's snapshot, and one, into the mark's
+            <code class="property">i1</code>. The atom of the mark carries it to
+            <code class="function">set_atoms</code>. A rule that makes no
+            sequence, or begins with a link or a score, leaves 0
+            there, and the mark says the characteristics it was made
+            under: the text around it. An element in a line that has no
+            character yet says so what one typed into it would look
+            like.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ten: a paragraph that set nothing</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-marks-indexterm-4" class="indexterm"></span><code class="function">flow_block</code> notes in
+            <code class="property">shapes</code> a paragraph made for an element
+            after whose flow no operation was added and the place has
+            not moved: the element, the paragraph's characteristics,
+            and where its first line would begin. When the mark of that
+            element is put, <code class="function">put_mark</code> finds the
+            shape and says the line that is not there: x by the
+            paragraph's indents and quadding, y where the line would
+            begin, the size, the baseline that line would have, slanted
+            or bold, and in the ninth number the height of the line
+            (the line spacing, the font size at least).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eleven: the same, and its line has no room</dt>
+<dd class="listitem"><p class="para">Where that line would end below the foot of the area
+            the mark is put in, and the area is one that can be left,
+            <code class="function">put_mark</code> writes the height as a number
+            below 0, and the description says it as the height and a
+            1 behind it. A paragraph without content makes no page:
+            its mark stands under the last line of the page it ends,
+            and a character typed into it begins the next. That
+            happens at the end of a page sequence on a page that is
+            full, and before something lower than a line.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The marks of a page with an empty <code class="literal">em</code> in a
+      line, element 7, and a paragraph without content behind that
+      line, element 8, the first page of the example:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"marks"</span>:[
+[<span class="n">0</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>],
+[<span class="n">1</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">3</span>,<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">4</span>,<span class="n">34743</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">5</span>,<span class="n">79773</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">6</span>,<span class="n">124803</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">7</span>,<span class="n">162603</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">1</span>],
+[<span class="n">8</span>,<span class="n">14173</span>,<span class="n">38173</span>,<span class="n">1</span>,<span class="n">2</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="n">48103</span>,<span class="n">0</span>,<span class="n">12000</span>]],</code></pre>
+<p class="para">An area that is set by itself -- the cell of a table, a
+      footnote, an included-container-area, the region of a port that
+      is not the principal one -- has the marks that wait in it for
+      itself (<code class="property">marks_base</code>), and what no line of it
+      took is put where its content has got to when its flow ends: at
+      its top left in a cell that sets nothing, and under the last line
+      where a paragraph without content stands behind the paragraphs of
+      a cell. One element has two marks on the pages: one whose rule
+      sends its content to a port with <code class="literal">label:</code>, in
+      the region of the port and in the principal flow
+      (<a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>). A reader that wants one
+      place for an element must choose between them.</p>
+<p class="para">The marks of a page are in the order of its operations, which
+      is the order the page is read in; a reader may rely on the line
+      of a mark never being before the line of the mark before
+      it.</p>
+<p class="para">The same operations serve the layout itself.
+      <code class="function">emit_page</code> calls
+      <code class="function">note_element</code> for every mark of the page it
+      closes, and that is where the engine learns on which page an
+      element begins, for
+      <code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code> and for
+      <code class="option"><span class="nb">--l</span>ocations</code>; and
+      <code class="function">write_<wbr>pages</code> names a destination of the PDF
+      at the mark of an element a link goes to. A mark is therefore
+      made with and without the origins, and only its entry in
+      <code class="literal">marks</code> depends on the option; that holds of
+      the mark <code class="function">take_paragraph</code> adds too
+      (<a class="xref" href="dev-pages.html#dev-pages-same">Section 14.14.1</a>).</p>
+</section>
+<section id="dev-pages-notes" class="section">
+<h2 class="title"><span class="label">14.8. </span>Footnotes: <code class="literal">notes</code> and <code class="literal">calls</code></h2>
+<p class="para"><span id="dev-pages-notes-indexterm-1" class="indexterm"></span><span id="dev-pages-notes-indexterm-2" class="indexterm"></span>A footnote at the foot of a page is laid out aside, as
+      operations of its own, and comes onto a page in two places that
+      have nothing to do with each other in the order of the operations
+      (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>): the line that calls it, and
+      the foot. The description says both, each from an operation made
+      for the purpose.</p>
+<p class="para">Where a footnote is called, the line carries a
+      <code class="constant">POP_NOTE</code>. It is the layout's: it goes where
+      the line goes, and what a page owes its foot is counted from the
+      <code class="constant">POP_NOTE</code> of its operations. No page is
+      written with it. <code class="function">emit_page</code> leaves it out,
+      and with the origins puts in its place a
+      <code class="constant">POP_NOTES</code> whose eighth number is 2, at the x
+      and the baseline the call stands at, with the element the
+      footnote was made under. <code class="function">json_page</code> makes an
+      entry of <code class="literal">calls</code> of it,
+      <code class="literal">[element, line, x]</code>: the element through
+      <code class="function">says</code>, the line that is open.</p>
+<p class="para">At the foot, <code class="function">put_note</code> copies the parts
+      of the footnote that stand on this page from the footnote's own
+      operations into the page's, moved to their place, and with the
+      origins brackets them: a <code class="constant">POP_NOTES</code> with 0
+      before them, which has where the part is, the element, the width
+      of the foot and the height of the part, and one with 1 behind
+      them. <code class="function">json_page</code> remembers at the first how
+      many lines and marks the page has begun, and writes at the second
+      an entry of <code class="literal">notes</code>:</p>
+<pre class="programlisting">
+<code class="language-json">[element, x, top, width, height, line, lines, mark, marks]</code></pre>
+<p class="para">The lines of a footnote are lines like any other: the
+      operations between the two brackets were made by
+      <code class="function">set_line</code> when the footnote was laid out, with
+      their <code class="constant">POP_LINE_<wbr>BEGIN</code> and their marks, and
+      <code class="function">json_page</code> writes them where it meets them.
+      The brackets only say which of the page's lines and marks they
+      are, as two ranges. Nothing else in the description tells a
+      reader that those lines are not in the order of the document.</p>
+<p class="para">The element of a footnote is decided in
+      <code class="function">start_<wbr>page_<wbr>footnote</code>: the element of the
+      innermost node bracket open, and where that is processed in a
+      mode, that element all the same. It is -1 for a footnote made
+      under no element. It is kept with the footnote
+      (<code class="constant">NR_SIZE</code> numbers in
+      <code class="property">notes</code>), not with its operations, so a
+      footnote parted over two pages names the same element on
+      both.</p>
+<p class="para">Not every <code class="literal">page<span class="nb">-f</span>ootnote</code> is a footnote of
+      a page, and what is none is in neither member. One in what is set
+      again -- a header, a footer, the head of a table on a later
+      page -- is left out there: the head of a table called its
+      footnote where it first stood. One in an area, in another port
+      than the principal one or in a footnote is set where it stands,
+      as lines of the text.</p>
+</section>
+<section id="dev-pages-links" class="section">
+<h2 class="title"><span class="label">14.9. </span>Links</h2>
+<p class="para"><span id="dev-pages-links-indexterm-1" class="indexterm"></span><span id="dev-pages-links-indexterm-2" class="indexterm"></span>The first page of the example has three links, one of each
+      kind there is:</p>
+<pre class="screen">
+$ <kbd class="userinput">grep -o '\["link"[^]]*\]' a.json</kbd>
+["link",34743,26173,22790,12000,"#TWO"]
+["link",79773,26173,22790,12000,"#e:0"]
+["link",124803,26173,32240,12000,"https://example.org/"]</pre>
+<p class="para">A link is known to the layout as a characteristic of text.
+      <code class="function">start_link</code> writes the destination as text
+      into the pool, notes where it is in <code class="property">links</code>,
+      and sets <code class="property">link</code> of the characteristics of
+      what the flow object holds; <code class="function">set_atoms</code> makes
+      a <code class="constant">POP_LINK</code> for every stretch of a line whose
+      atoms have the same link, as high as the line. So a link over two
+      lines is two operations, and a link is never wider than its
+      text. The destination is one of three texts, and the third is
+      not rewritten by anything:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">#</code> and an ID</dt>
+<dd class="listitem"><p class="para">an address of a node of this document
+            (<code class="constant">ADDR_RESOLVED_NODE</code>) whose element has
+            an ID: the ID as the parser has it. The example is parsed
+            with the reference concrete syntax, which folds names to
+            capitals, so <code class="literal">two</code> is
+            <code class="literal">#TWO</code>; a document read as XML keeps its
+            case.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">#e:</code> and a number</dt>
+<dd class="listitem"><p class="para">the same for an element without an ID
+            (<code class="function">element_<wbr>number_name</code>): the number is
+            the element's, in the order of the document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">anything else</dt>
+<dd class="listitem"><p class="para">the system identifier of an address of another document
+            (<code class="constant">ADDR_SGML_<wbr>DOCUMENT</code>), taken as it is. A
+            link with any other kind of address is set as its content
+            and makes no operation.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The second form is the one place where the number of an
+      element is inside a string, and it needs a step of its own. The
+      text in the pool is written when the link is made, with the
+      number the builder knows the element by. In a builder that set a
+      changed document that number is not the element's index any more
+      (<a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>), and
+      <code class="function">json_op</code> therefore writes a destination that
+      is <code class="literal">#e:</code> and digits with
+      <code class="function">said_of</code> of the number, as soon as the
+      builder has a table of indexes (<code class="property">said</code>). An
+      element that is gone is <code class="literal">#e:<span class="nb">-1</span></code>.</p>
+<p class="para">In the PDF the same operation is a link annotation:
+      <code class="function">write_<wbr>pages</code> makes of a destination that
+      begins with <code class="literal">#</code> a jump to a named destination,
+      and names that destination where the mark of the element is
+      (<code class="property">link_targets</code>,
+      <code class="function">destination_name</code>), so the two outputs agree
+      on where a link leads by construction.</p>
+</section>
+<section id="dev-pages-rules" class="section">
+<h2 class="title"><span class="label">14.10. </span>Which Rule Made What</h2>
+<p class="para"><span id="dev-pages-rules-indexterm-1" class="indexterm"></span><span id="dev-pages-rules-indexterm-2" class="indexterm"></span>The members <code class="literal">by</code>, <code class="literal">rules</code>
+      and <code class="literal">taken</code> answer, for a line, a mark or a run:
+      which construction rule made it, and by way of which other rules
+      was that rule come to. The engine has no such thing as "the rule
+      of a flow object" once the flow object is a call of the builder,
+      so the process context tells the builder, and the builder carries
+      it through its tree and its operations to the page.</p>
+<p class="para">What is carried is one number, called a
+      <em class="emphasis">use</em> here after the field that holds them: a
+      rule <em class="emphasis">together with</em> the use it was come to
+      from. The rule of <code class="literal">p</code> taken under the rule of a
+      section and the same rule taken under no rule (the
+      <code class="literal">p</code> of an element nothing matches) are two
+      uses. The builder interns them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">rule_keys</code>,
+          <code class="property">rule_text</code></dt>
+<dd class="listitem"><p class="para">Four numbers a rule: the two the process context tells
+            it from every other by (the body of the rule, and the mode
+            the node was processed in), and where its text is in
+            <code class="property">rule_text</code> and how long.
+            <code class="function">rule_add</code> writes that text once, as the
+            entry of <code class="literal">rules</code> it will be on every page
+            that names it: the file as the parser resolved the entity,
+            the line and the character of the place the engine's
+            messages name for the rule, each from 0, the mode the rule
+            is of, its kind, and where the node was processed in a mode
+            that has no rule for it, that mode as a sixth member. A
+            node no rule matched has a rule too: the kind
+            <code class="literal">"none"</code>, no file, and the mode it was
+            processed in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">uses</code>,
+          <code class="property">use_first</code></dt>
+<dd class="listitem"><p class="para">Four numbers a use: the rule, the use it was come to
+            from (-1 for none), and two numbers that make the uses a
+            tree to look a pair up in -- the first use under this one,
+            and the next beside it. <code class="function">use_known</code>
+            walks the uses under one for a rule;
+            <code class="function">use_add</code> appends.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The process context asks <code class="function">use_known</code> when
+      it has found the rule for a node, adds what is not there
+      (<code class="function">rule_known</code>, <code class="function">rule_add</code>,
+      <code class="function">use_add</code>), and says the result with
+      <code class="function">node_rule</code>
+      (<a class="xref" href="dev-processing.html#dev-processing-rule">Section 10.10.8</a>; all five go through
+      <code class="classname">FotSink</code>, and
+      <code class="function">node_rule</code> is recorded where content is
+      recorded, <a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>). From there the use
+      travels three ways:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 43%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">of</th>
+<th class="entry" scope="col">kept while the tree is built</th>
+<th class="entry" scope="col">on the page</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a line</td>
+<td class="entry"><code class="property">came</code> of every node, set by
+              <code class="function">add</code> from the innermost bracket open
+              (<code class="property">node_uses</code>); of a paragraph an
+              element in a mode took over, that element's
+              (<code class="property">adopted</code>)</td>
+<td class="entry"><code class="function">flow_children</code> makes it
+              <code class="property">para_use</code>, and
+              <code class="function">set_line</code> the ninth number of
+              <code class="constant">POP_LINE_<wbr>BEGIN</code></td>
+</tr>
+<tr class="row"><td class="entry">a mark</td>
+<td class="entry"><code class="property">mark_uses</code>, by element:
+              <code class="function">node_rule</code> sets it for the element of
+              the bracket, <code class="function">take_paragraph</code> to the
+              use of the paragraph for an element no rule was taken
+              for</td>
+<td class="entry"><code class="function">mark_use</code> is asked when the
+              mark is put, and the answer is an operand of its
+              <code class="constant">POP_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry">a run</td>
+<td class="entry">the flags of its source, above the bit
+              <code class="constant">PSF_USE</code>
+              (<code class="function">characters_of</code>)</td>
+<td class="entry">nothing: <code class="function">json_run</code> reads the
+              source</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Everywhere the number is kept with one added, so that 0 is
+      "not said". A bracket begins with the use of the bracket around
+      it, since <code class="function">start_node</code> comes before the rule
+      is known; the process context says the rule before anything of
+      the rule is made, and again where a rule hands on to the next
+      one that matches and when that one is done.</p>
+<section id="dev-pages-said" class="section">
+<h3 class="title"><span class="label">14.10.1. </span>A Page Numbers What It Names</h3>
+<p class="para"><span id="dev-pages-said-indexterm-1" class="indexterm"></span>The numbers of <code class="property">uses</code> are the builder's.
+        No page says one. <code class="function">said_use</code> gives the
+        number the page being written names a use by:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">if</span> <span class="n">this</span>.use_said.at(how * <span class="n">2</span>) = <span class="n">this</span>.said_page
+    <span class="k">return</span> <span class="n">this</span>.use_said.at(how * <span class="n">2</span> + <span class="n">1</span>)
+<span class="k">let</span> under <span class="n">this</span>.said_use(<span class="n">this</span>.uses.at(how * <span class="n">4</span> + <span class="n">1</span>))
+<span class="k">let</span> rule <span class="n">this</span>.uses.at(how * <span class="n">4</span>)
+...
+<span class="k">let</span> number <span class="n">this</span>.page_taken_count</code></pre>
+<p class="para"><code class="property">said_page</code> counts the pages written,
+        one more for every call of <code class="function">json_page</code>.
+        <code class="property">use_said</code> has for every use the page that
+        named it last and its number there, and
+        <code class="property">rule_said</code> the same for a rule. A use met
+        for the first time on a page says first the use it was come to
+        from, by calling itself; then its rule, by copying the rule's
+        text into <code class="property">page_rules</code> where the page has
+        not named it; then itself, as
+        <code class="literal">[rule, under]</code> in
+        <code class="property">page_taken</code>. Three properties of the
+        format follow from that order and from nothing else: the second
+        number of an entry of <code class="literal">taken</code> is always an
+        earlier entry, the page lists exactly the rules and uses it
+        names, and each once.</p>
+<p class="para">The three parts of <code class="literal">by</code> are filled as the
+        page is walked. A <code class="constant">POP_LINE_<wbr>BEGIN</code> adds a
+        number to the first, a <code class="constant">POP_MARK</code> to the
+        second. <code class="function">json_run</code> adds
+        <code class="literal">[line, run, number]</code> to the third for a run
+        with a source whose use is another than its line's;
+        <code class="property">by_run</code> counts every run of the line for
+        that, spaces and boxes too, so the middle number is a place in
+        the line's array of runs. A run without a source cannot say a
+        rule: text of the stylesheet's is read as made by the rule of
+        its line, also where an element in the line made it. On the
+        first page of the example the three runs of
+        <code class="literal">web</code> name their own rule, and the two
+        literals of <code class="literal">ref</code> name none:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"by"</span>:[
+[<span class="n">3</span>,<span class="n">5</span>],
+[<span class="n">1</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>,<span class="n">5</span>],
+[
+[<span class="n">1</span>,<span class="n">10</span>,<span class="n">7</span>],
+[<span class="n">1</span>,<span class="n">11</span>,<span class="n">7</span>],
+[<span class="n">1</span>,<span class="n">12</span>,<span class="n">7</span>]]],
+<span class="s">"rules"</span>:[
+[<span class="s">""</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="s">""</span>,<span class="s">"none"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">1</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">12</span>,<span class="n">23</span>,<span class="s">"heading"</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">13</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">14</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">16</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">23</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">15</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>]],
+<span class="s">"taken"</span>:[
+[<span class="n">0</span>,-<span class="n">1</span>],
+[<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">1</span>],
+[<span class="n">3</span>,<span class="n">2</span>],
+[<span class="n">4</span>,<span class="n">2</span>],
+[<span class="n">5</span>,<span class="n">2</span>],
+[<span class="n">6</span>,<span class="n">5</span>],
+[<span class="n">7</span>,<span class="n">5</span>],
+[<span class="n">8</span>,<span class="n">5</span>]]}</code></pre>
+<p class="para">The first rule is the "none" of the root of the document,
+        which no rule matches. The heading, line 0, names entry 3: the
+        rule of the mode <code class="literal">heading</code>, since the paragraph
+        is the title's, made in a mode. The mark of the title, the
+        third, names entry 4, the rule in line 14 that makes nothing.
+        The empty paragraph has no line, and its mark, the last, names
+        the rule of <code class="literal">p</code> like the mark of the paragraph
+        before it.</p>
+</section>
+</section>
+<section id="dev-pages-locations" class="section">
+<h2 class="title"><span class="label">14.11. </span>Where the Elements With an ID Are</h2>
+<p class="para"><span id="dev-pages-locations-indexterm-1" class="indexterm"></span><span id="dev-pages-locations-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--l</span>ocations</code> asks much less than the origins: the
+      page and the point where every element with an ID begins, as one
+      object
+      (<a class="xref" href="page-description.html#page-description-locations">Section 24.6, “Where the elements with an ID are” in <cite>User's Guide</cite></a>). It is the form
+      in which the layout this backend was taken over from answers the
+      same question, and <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code>
+      holds the two against each other.</p>
+<p class="para">The file is written from what the layout knows for its own
+      purposes. <code class="function">start_node</code> notes the ID of an
+      element in the pool (<code class="property">element_id_at</code>,
+      <code class="property">element_<wbr>id_<wbr>length</code>).
+      <code class="function">note_element</code>, called by
+      <code class="function">emit_page</code> for every mark, notes the page
+      and the point of the first mark of an element in a pass of the
+      layout (<code class="property">element_page</code>,
+      <code class="property">element_x</code>,
+      <code class="property">element_y</code>,
+      <code class="property">element_<wbr>noted</code>).
+      <code class="function">write_<wbr>locations</code> goes through the elements
+      in their order and writes each that has an ID and was met in the
+      last pass: an element on no page is left out. The page is
+      counted from 1 and the point is in points
+      (<code class="function">json_points</code>, the one routine that writes a
+      fraction), both unlike the page description and both as that
+      other layout has them. For the example:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf --locations a.places.json -o a.pdf -d a.dsl a.sgml &#38;&#38; cat a.places.json</kbd>
+{"ONE":[1,14.173,14.173],"TWO":[3,14.173,14.173]}</pre>
+<p class="para">The file is written by <code class="function">finish</code> and by
+      nothing else. A builder that stays and sets its pages again for
+      a key or a change writes the page description, not this file:
+      in a session it is of the last setting of the whole
+      document.</p>
+</section>
+<section id="dev-pages-readers" class="section">
+<h2 class="title"><span class="label">14.12. </span>Who Reads It, and What Each Leans On</h2>
+<p class="para"><span id="dev-pages-readers-indexterm-1" class="indexterm"></span>A change to the description is judged by its readers. Two of
+      them are in this repository and can be changed in the same
+      commit; the third is not, and neither are the programs of people
+      who read the user's book.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-2" class="indexterm"></span>It draws (<a class="xref" href="browser.html#browser-drawing">Section 39.6, “Drawing the pages” in <cite>User's Guide</cite></a>). It reads the
+            head, the size of a page and every kind of entry of
+            <code class="literal">ops</code>, each by position, and passes over a
+            kind it does not know. It reads nothing the origins add. A
+            new kind of operation is drawn by no page that has the
+            module of before, and breaks none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Session</code> of
+          <code class="filename">web<span class="nb">/e</span>ngine.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-3" class="indexterm"></span><span id="dev-pages-readers-indexterm-4" class="indexterm"></span>It holds the pages apart as the bytes of their lines, says a
+            page to its caller where the bytes are other than those it
+            holds, and after a change in which elements came or went
+            moves the numbers of the elements in the pages the engine
+            did not say again (<a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>).
+            For that it knows which positions of a page are elements
+            (<code class="function">shift_page</code>), and it does the moving
+            on the text of a line without parsing its operations
+            (<code class="function">shift_line</code>). It leans on the bytes of
+            a page, on those positions, and on two facts about the
+            order of the text
+            (<a class="xref" href="dev-pages.html#dev-pages-order">Section 14.14.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An editor: dazy</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-5" class="indexterm"></span>Its module <code class="filename made">web<span class="nb">/g</span>eometry.mjs</code>
+            makes of every page its lines and runs, and answers where a
+            character of the document stands and which character
+            stands at a point. It reads every field this chapter has
+            named: a text operation by the runs that point into it
+            (its baseline, font, size, text, advances and spacing), the
+            links, the lines with all three forms of their end, the
+            runs, the marks by their count of numbers, the notes and
+            the calls, and the three members of the rules. It has a
+            <code class="function">shift_page</code> of its own, for the pages
+            it has parsed, which must take the same positions as the
+            one here. And it runs with engines of several ages: its
+            modules read every field that came later as optional and
+            tell an engine that has it from one that has not by what
+            the pages say, never by a version. That is why the
+            description can grow, and also why it cannot change.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-pages-field" class="section">
+<h2 class="title"><span class="label">14.13. </span>Adding a Field</h2>
+<p class="para"><span id="dev-pages-field-indexterm-1" class="indexterm"></span>The work of a new field, in the order it is best done:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Where the fact lives until the page is
+          written.</em> If it is known when the tree is built, it
+          is a field of a node or a table by element
+          (<code class="property">came</code>,
+          <code class="property">paragraph_made</code>,
+          <code class="property">mark_uses</code>). If it is of a place on the
+          page, it must be an operand of an operation, or an operation,
+          by the time the page is closed: operations are what moves
+          when the layout moves something, and operations are what a
+          builder that stays compares to know whether a page is another
+          (<a class="xref" href="dev-pages.html#dev-pages-uses">Section 14.14.9</a>). All nine numbers of an
+          operation are taken for some kinds; a new operand goes into a
+          kind that has one free, and a coordinate in an operand is
+          known to every routine that moves operations
+          (<a class="xref" href="dev-pages.html#dev-pages-baseline">Section 14.14.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Where it is written.</em> Behind the last
+          position of its array, or as a new member of the page
+          (<a class="xref" href="dev-pages.html#dev-pages-position">Section 14.14.2</a>). A fact about every
+          line or every mark is better a member of the page with a
+          number for each, as <code class="literal">by</code> is, than a number
+          more in the entries, whose count readers take a meaning
+          from. A member that names an element stands behind
+          <code class="literal">lines</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">If it names an element:</em>
+          <code class="function">says</code> where it is written, and the
+          position in <code class="function">shift_page</code> and
+          <code class="function">shift_line</code> of
+          <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> in the same commit
+          (<a class="xref" href="dev-pages.html#dev-pages-says">Section 14.14.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The comment over
+          <code class="function">write_<wbr>canvas</code>.</em> It is the
+          definition of the format in the source, field by field, and
+          the first thing a reader of the code is sent to.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The tests.</em> A check in
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> that holds the
+          field against something known another way; then
+          <code class="envar">ORIGINS_<wbr>UPDATE</code><code class="literal">=1</code> for
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all<wbr>.expected.json</code>,
+          and a look at the difference.
+          <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> needs nothing
+          written: it holds every page of a key and of a change against
+          a run of the whole document, and fails if the new field is
+          something a builder that stays does not keep. If a
+          description <em class="emphasis">without</em> the origins changed
+          as well, the field is in the wrong place, unless it is a new
+          operation or a member of the head; then the goldens of
+          <code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code> are frozen anew
+          (<code class="envar">BLESS</code><code class="literal">=1</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The books and the record.</em> The
+          paragraph of the <code class="filename">README.md</code> on
+          <code class="option"><span class="nb">--o</span>rigins</code> says every field and gets the new
+          one (<a class="xref" href="dev-change.html">Chapter 21</a>). The user's chapter is
+          made from a template,
+          <code class="filename">book<span class="nb">/s</span>rc/<wbr>page-<wbr>description.xml</code>, and from
+          recorded outputs: the examples under
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>24-<wbr>page-<wbr>description/</code> and
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>paragraphs/</code> keep whole
+          descriptions with origins, and five more directories keep
+          descriptions without. They are recorded again
+          (<b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h --r</span>ecord</b> with the
+          directories) and looked at with a diff, and the chapters are
+          built again (<a class="xref" href="dev-books.html">Chapter 20</a>): a template cuts
+          lines out of a recorded output by their numbers, and a member
+          more moves them.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Then the other readers.</em> The field is
+          released with the engine; an editor reads it as optional
+          from then on, and a test of its own tells an engine that
+          says it from one that does not.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-pages-hold" class="section">
+<h2 class="title"><span class="label">14.14. </span>What Must Hold</h2>
+<section id="dev-pages-same" class="section">
+<h3 class="title"><span class="label">14.14.1. </span>A Page Is the Same Operations With and Without the Origins, and the Same Text Whatever Was Processed Before It</h3>
+<p class="para"><span id="dev-pages-same-indexterm-1" class="indexterm"></span>These are two rules with one reason: a page is compared as
+        text, by tests and by readers, and must not differ where it
+        does not differ.</p>
+<p class="para">The first: <code class="option"><span class="nb">--o</span>rigins</code> adds members to a
+        page and changes nothing that was there. It holds because the
+        layout asks <code class="property">origins</code> only to add
+        operations that nothing draws and that take no room, because
+        none of those is an entry of <code class="literal">ops</code>, and
+        because a run names its operation by the count of entries
+        written, not by a place in <code class="property">page_ops</code>. A
+        branch of the layout that set anything differently with the
+        origins -- a width, a line end, an operation more that draws --
+        would make the page an editor shows another page than the one
+        that is printed, which is the one thing the editor is for.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> sets each of its
+        eighteen documents both ways and compares the description
+        without origins with the other one less its added
+        members.</p>
+<p class="para">The same must hold of the tree, since the layout reads it.
+        <code class="function">characters_<wbr>from_node</code>, through which the
+        text of a node arrives, calls
+        <code class="function">take_paragraph</code> with the origins and
+        without: the element that holds the text takes the paragraph
+        made for it, and <code class="function">take_paragraph</code> adds its
+        mark. The call stands before the question whether the origins
+        are asked for. Behind it, the cell of a table whose paragraph
+        the rule of its row made, and whose first content is text of
+        its own, would be marked with the origins and not without; and
+        since the engine learns the page of an element from its mark,
+        <code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code> for such a cell
+        would be its page with the origins and, without them, the two
+        noughts of a number that is not known. Whatever the origins
+        add to the tree, they add as something the layout does not
+        read. The last paragraph of
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>cells.sgml</code> says the
+        page of such a cell and of one whose content begins with an
+        element, so the comparison of the two
+        descriptions sees it.</p>
+<p class="para">The second: whatever a page says is either the page's own
+        -- a length, a place in one of its own arrays -- or the
+        document's as it is now: the index of an element, an offset
+        among its characters, an ID, a file and a line of the
+        stylesheet. It is never a number the builder gave out in the
+        order it came to things. The builder has many such numbers
+        (the uses and the rules, the numbers it knows elements by,
+        places in the pool, the snapshots of characteristics), and all
+        of them depend on what was processed before. A builder that
+        stays and sets a changed document comes to the rules in
+        another order than a run of the whole document does, and knows
+        an element that came in by a number behind all others. If one
+        of those numbers got into a page, the page of a change and the
+        page of the next whole setting would be the same page and
+        another text: the session would say it again for nothing, and
+        the suite, which holds the pages of every key and every change
+        against a whole run byte for byte, would fail. So a use is
+        said through <code class="function">said_use</code>, which numbers what
+        each page names from 0, and an element through
+        <code class="function">says</code>
+        (<a class="xref" href="dev-pages.html#dev-pages-says">Section 14.14.3</a>).</p>
+<p class="para"><span id="dev-pages-same-indexterm-2" class="indexterm"></span>One number does not obey the rule, and it is as well to know
+        it: a text operation names its font, and an image operation its
+        image, by the place in the lists of the head, and a font file
+        gets its place when the layout first asks for it. A change that
+        turns the order round in which a document comes to its font
+        files (bold text put before the first plain text, say) leaves
+        the numbers of a builder that stays as they were, and the next
+        setting of the whole document gives them out anew. Nothing is
+        shown wrongly by that: the head comes with every answer, and a
+        page whose text operations name other numbers is another text
+        and is said again. But the pages of such a change are not the
+        bytes of a whole run, and every page that names a font file is
+        said once more. A reader takes the head from the same answer
+        as the pages. The standard fonts have fixed places and are not
+        affected, and the suite, which sets the documents it changes
+        without font files, does not meet the case.</p>
+</section>
+<section id="dev-pages-position" class="section">
+<h3 class="title"><span class="label">14.14.2. </span>A Field Is Its Position: a New One Goes Behind the Last, or Is a New Member of the Page</h3>
+<p class="para"><span id="dev-pages-position-indexterm-1" class="indexterm"></span>The entries are arrays, and a reader takes them apart by
+        position. A number put in before the last moves every number
+        behind it, and no reader notices: it draws a caret at a
+        baseline that is a height. So nothing is ever inserted, taken
+        out or given another meaning. A new fact goes behind what is
+        there, where a reader of before does not look, or into a member
+        of the page that such a reader does not ask for.</p>
+<p class="para">Behind the last is less simple than it sounds, because
+        several arrays end in numbers that are there only sometimes,
+        and readers tell the cases apart by the length: a line has
+        seven numbers, eight or nine; a run seven or eight; a text
+        operation eight or nine; a rule five or six; a mark six, nine,
+        ten or eleven, and the editor's whole handling of a paragraph
+        without content hangs on those counts. A number more in a mark
+        in a line would make it a mark of ten. Where a new position
+        would follow one that is optional, the optional one must be
+        written always from then on (as the eighth number of a line is
+        written as 0 where a ninth follows), and that changes the bytes
+        of every page; the cheaper way is a member of the page that
+        runs beside the array.</p>
+<p class="para"><code class="literal">version</code> is not raised for a field. It is
+        1 or 2 by the form of the file. Engines of several ages run
+        under one reader, and readers of several ages over one engine;
+        a version would only tell a reader what it can see for itself,
+        that a member is there or a mark has ten numbers, and would
+        refuse pages it can read.</p>
+</section>
+<section id="dev-pages-says" class="section">
+<h3 class="title"><span class="label">14.14.3. </span>Whatever Names an Element Goes Through <code class="function">says</code>, and Its Position Is Known to Both <code class="function">shift_page</code></h3>
+<p class="para"><span id="dev-pages-says-indexterm-1" class="indexterm"></span><span id="dev-pages-says-indexterm-2" class="indexterm"></span>The builder knows an element by a number that stays while the
+        document changes around it; a page names it by its index in
+        the document as it is now
+        (<a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>).
+        <code class="function">says</code> turns the one into the other. In a
+        run of the whole document the two are the same number, so a
+        place that writes the builder's number without
+        <code class="function">says</code> is right in every such run and in
+        every golden, and wrong after the first change that brings an
+        element in. The places are these, and there are no
+        others:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">position</th>
+<th class="entry" scope="col">written by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0 of a mark, of a note, of a call</td>
+<td class="entry"><code class="function">json_page</code></td>
+</tr>
+<tr class="row"><td class="entry">6 and 8 of a line</td>
+<td class="entry"><code class="function">json_line_end</code></td>
+</tr>
+<tr class="row"><td class="entry">5 of a run</td>
+<td class="entry"><code class="function">json_run</code></td>
+</tr>
+<tr class="row"><td class="entry">the digits of a destination
+                <code class="literal">#e:</code></td>
+<td class="entry"><code class="function">json_op</code>, with
+                <code class="function">said_of</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The same list is written a second time and a third.
+        After a change the engine says only the pages that show
+        something else; a page whose elements merely have other indexes
+        is not said, and whoever holds it moves the indexes
+        (<a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>):
+        <code class="function">shift_page</code> of
+        <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> for a page that was parsed,
+        <code class="function">shift_line</code> there for the text of a line,
+        and the function of the same name in the editor for what it
+        keeps. A position that names an element and is missing from
+        one of them stays as it was on every page behind a change, and
+        the caret of an editor lands in the paragraph before the one
+        that was clicked, one Enter key later. A new such position is
+        therefore one change in three places here, and a fourth in
+        the editor's repository.</p>
+<p class="para">Nothing in <code class="literal">by</code>, <code class="literal">rules</code>
+        and <code class="literal">taken</code> names an element, and nothing in
+        them is moved: that is the other half of why they are numbers
+        of the page's own.</p>
+</section>
+<section id="dev-pages-order" class="section">
+<h3 class="title"><span class="label">14.14.4. </span><code class="literal">lines</code> Follows <code class="literal">ops</code>, and the Destination Is the Last Member of a Link</h3>
+<p class="para">The session moves a page it holds as text, because parsing
+        the operations of every page of a book for one Enter key is
+        most of what moving would cost.
+        <code class="function">shift_line</code> cuts the line at the last
+        <code class="literal">,"lines":[</code>, parses what follows, moves the
+        elements in it, and leaves what is before as it is -- but for
+        the links, which it finds with a regular expression that
+        expects <code class="literal">["link",</code>, numbers, and the
+        destination as the last member. So three things are part of
+        the format that no reader of JSON would think of:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">ops</code> stands before
+            <code class="literal">lines</code>, and every member that names an
+            element stands behind it.</p>
+</li>
+<li class="listitem"><p class="para">Among the operations only a link names an element, and
+            its destination is its last member. A link that got a
+            member behind it would not be moved.</p>
+</li>
+<li class="listitem"><p class="para">The text <code class="literal">,"lines":[</code> is in no string
+            of a page. That holds as long as
+            <code class="function">json_string</code> writes a quotation mark
+            with a backslash before it, which it does.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> asks the
+        session for the pages behind a change and holds them against a
+        whole run, which is what would show a link or a member that
+        was not moved.</p>
+</section>
+<section id="dev-pages-arm" class="section">
+<h3 class="title"><span class="label">14.14.5. </span>Every Kind of Operation That Reaches a Page Has Its Arm in <code class="function">json_page</code> or <code class="function">json_op</code></h3>
+<p class="para"><code class="function">json_page</code> has a branch for each kind
+        that is no entry of <code class="literal">ops</code>, and hands every
+        other kind to <code class="function">json_op</code> after it has
+        written the comma before it and counted the entry.
+        <code class="function">json_op</code> writes nothing for a kind it has
+        no arm for. A new kind that reaches
+        <code class="property">page_ops</code> and is known to neither is
+        therefore two commas with nothing between them, a file no
+        reader can parse, and a count that puts every run behind it
+        one operation off. A new kind is given one of three ends when
+        it is made: an arm in <code class="function">json_op</code> (and one in
+        <code class="function">write_<wbr>pages</code>, since the PDF must show it
+        too, and a case in
+        <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>); a branch of its own
+        in <code class="function">json_page</code>, like a mark's; or
+        <code class="function">emit_page</code> keeps it off the page, like
+        the call of a footnote.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> counts the text
+        operations of every description against the texts the PDF of
+        the same run shows, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code> draws a description
+        in a browser.</p>
+</section>
+<section id="dev-pages-advances" class="section">
+<h3 class="title"><span class="label">14.14.6. </span>Where a Character Stands Is Worked Out in Four Places, Alike</h3>
+<p class="para">Where a character stands is computed by the layout when it
+        measures a word (<code class="function">spaced_<wbr>width</code>), by the PDF
+        when it shows it, by <code class="function">json_op</code> for the
+        advances of the entry, and by
+        <code class="function">json_text_runs</code> for the x and the width of
+        a run. All four take the advance of the font for the
+        character, add the kerning of the pair it begins unless the
+        operation says <code class="constant">PTC_UNKERNED</code>, and add the
+        spacing of the operation after every character. A reader
+        repeats the sum: the left edge of the character
+        <code class="literal">n</code> of a text operation is its x and the first
+        <code class="literal">n</code> advances times the size, divided by the
+        units of the font and cut to a whole number, and
+        <code class="literal">n</code> times the spacing. The cutting is of the
+        sum, not of each advance; a run is where that sum puts it, to
+        the unit. <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        recomputes every run of every document so and fails on a
+        difference of one. A change to how text is measured (a new
+        kind of spacing, a correction between two characters) is made
+        in all of them, and its number is something a reader can find
+        in the entry, or the runs and the drawing part
+        company.</p>
+</section>
+<section id="dev-pages-baseline" class="section">
+<h3 class="title"><span class="label">14.14.7. </span>A Mark in a Line Has a Second y, and Every Routine That Moves Operations Moves It</h3>
+<p class="para"><span id="dev-pages-baseline-indexterm-1" class="indexterm"></span>An operation has its place in its second and third number,
+        and a routine that moves operations adds to those. Two kinds
+        have a coordinate in an operand as well: a
+        <code class="constant">POP_LINE</code> its other end, and a
+        <code class="constant">POP_MARK</code> with a size the baseline of the
+        text its element sets. Seven routines move operations, each
+        with the same three cases written out:
+        <code class="function">put_back</code>, <code class="function">shift_ops</code>,
+        <code class="function">shift_<wbr>ops_<wbr>between</code>,
+        <code class="function">move_ops</code>, <code class="function">put_hold</code>,
+        <code class="function">put_note</code> and
+        <code class="function">row_back</code>. A mark whose baseline stayed
+        behind says a caret on the page the line came from. Nothing
+        drawn shows it; only an editor does, in an element without a
+        character, in a line that was moved.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds the
+        baseline of every mark in a line to lie in that line. An
+        operation that gets a coordinate in an operand is added to all
+        seven, and so is an eighth routine that moves.</p>
+</section>
+<section id="dev-pages-nofont" class="section">
+<h3 class="title"><span class="label">14.14.8. </span>A Mark Says a Size, a Baseline and a Slant, Never a Font</h3>
+<p class="para">What a mark says of the text its element would set is the
+        font size, where the baseline is, and whether the text is
+        slanted or bold. It could say the font, and must not: to know
+        the number of a font the builder has to ask for it
+        (<code class="function">font_of</code>), and asking reads the file and
+        gives it to the document. A font that no text of the document
+        uses would then be among the fonts of the PDF, whose bytes the
+        suite holds, and in the head of the description, for an
+        element that shows nothing. For the same reason
+        <code class="function">put_mark</code> takes the descent of the font of
+        a paragraph that set nothing only where a text of the document
+        has asked for that font already (or the stylesheet says
+        <code class="literal">text<span class="nb">-d</span>escent:</code>), and reckons it from the
+        font size otherwise. A reader chooses the face for a caret from
+        the text around it and from the three numbers.</p>
+</section>
+<section id="dev-pages-uses" class="section">
+<h3 class="title"><span class="label">14.14.9. </span>The Rule of a Line and of a Mark Is in Its Operation, and a Use Stays What It Is as Long as the Builder</h3>
+<p class="para">A builder that stays writes after a key or a change only
+        the pages <code class="function">same_page</code> finds to be other
+        than they were, and <code class="function">same_page</code> compares
+        operations (<a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>). So whatever a
+        page says must be in its operations, or a page could say
+        something else and not be written. That is why the use of a
+        line is the ninth number of its
+        <code class="constant">POP_LINE_<wbr>BEGIN</code> and the use of a mark an
+        operand of its <code class="constant">POP_MARK</code>, put there when
+        the page is laid out, though both could be looked up when the
+        page is written: a change that makes a paragraph by another
+        rule makes its lines other operations, and the page is said. A
+        run's use is in the flags of its source, which no operation
+        holds; a text that was made anew is another to
+        <code class="function">same_page</code> in any case, and the routine
+        that sets a key keeps the bits when it makes the source of the
+        new text (<a class="xref" href="dev-session.html#dev-session-type">Section 15.5</a>).</p>
+<p class="para">The comparison is of numbers of
+        <code class="property">uses</code> written at two different times, and
+        it is only worth something if an entry is never another use
+        later. <code class="property">uses</code> and
+        <code class="property">rule_keys</code> are appended to and nothing
+        else, for as long as the builder is there. A table that was
+        cleared for each setting, to keep it small, would make every
+        page of the next setting "the same" by accident or another by
+        accident.</p>
+</section>
+<section id="dev-pages-again" class="section">
+<h3 class="title"><span class="label">14.14.10. </span>What Is Set a Second Time Says So: <code class="property">again</code> for the Layout, the Mode for the Stylesheet</h3>
+<p class="para"><span id="dev-pages-again-indexterm-1" class="indexterm"></span>The document has every character once and a page may show it
+        several times. A reader finds the one place that is the
+        character's with three things the engine says, and each must
+        be true of every way text gets onto a page:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A line the <em class="emphasis">layout</em> sets a second
+            time says 1 in its eighth number. Every routine that sets
+            content again raises <code class="property">again</code> around the
+            flow and lowers it behind: the parts of a header and a
+            footer, what a page model generates, a decoration area,
+            and the head of a table before its rows on a later page. A
+            new one does the same, and a footnote called there is not
+            called a second time.</p>
+</li>
+<li class="listitem"><p class="para">Text the <em class="emphasis">stylesheet</em> sets by
+            processing a node in another mode than the initial one
+            says 1 in the eighth number of its runs
+            (<code class="constant">PSF_MODE</code>, from
+            <code class="property">node_modes</code>). That is no judgement that
+            the text is shown twice; a stylesheet may set a title in a
+            mode and nowhere else. It is what the engine knows.</p>
+</li>
+<li class="listitem"><p class="para">An element is marked only where it is processed in the
+            initial mode, so the mark stands among the lines where the
+            document has the element.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all.sgml</code> uses
+        every way text gets onto a page once, and the test holds every
+        character of it that is no white space to exactly one place
+        outside what is set again or in a mode, and every element to
+        one mark. A new way -- a flow object that shows its content
+        twice, a new kind of repeated head -- is added to that document
+        with the signal it gives.</p>
+</section>
+</section>
+<section id="dev-pages-tests" class="section">
+<h2 class="title"><span class="label">14.15. </span>The Tests</h2>
+<p class="para"><span id="dev-pages-tests-indexterm-1" class="indexterm"></span>Five suites hold the description, each something the others
+      do not (how they are run, and what each needs, is
+      <a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-tests-indexterm-2" class="indexterm"></span>The origins, checked against the document and not against
+            a recording. Every document is set without and with
+            <code class="option"><span class="nb">--o</span>rigins</code>, and its characters are asked of
+            the engine a second way that has nothing to do with pages:
+            <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>text.dsl</code> writes
+            the own characters of every element through the grove
+            primitives of the style language, with
+            <code class="option"><span class="nb">-t s</span>gml</code>. Then every run of an element must
+            <em class="emphasis">be</em> those characters at its offset, one
+            for one with the text of its operation; every run must lie
+            where the advances put it; a mark must name an element and
+            a line of its page; the rules must be written in a file
+            that is there, at a place where a rule of that kind begins,
+            each named once, each use come to from an earlier one. The
+            documents are twelve of the suite of the PDF and six of
+            its own in <code class="filename">tests/<wbr>dazzle/<wbr>origins/</code>:
+            <code class="literal">all</code> (every way text gets onto a page,
+            once; each character at one place; its whole description
+            is a golden, <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all<wbr>.expected.json</code>),
+            <code class="literal">cells</code> (paragraphs the rule of a row
+            makes), <code class="literal">rules</code> (every kind of rule and
+            every way to come to one, each chain held exactly),
+            <code class="literal">ends</code> (what sets nothing at the end of a
+            page sequence, and the mark of eleven numbers),
+            <code class="literal">held</code> (what sets nothing at the end of an
+            included-container-area and of the region of a port) and
+            <code class="literal">spaces</code> (a blank beside a zero width
+            space, and an area in a line). The script
+            builds the program first; with one that is built, the
+            test is run by itself:</p>
+<pre class="screen">
+$ <kbd class="userinput">node --no-warnings tests/dazzle/origins.mjs <var class="replaceable">dazzle</var> tests/dazzle/pdf tests/dazzle/origins <var class="replaceable">scratch</var></kbd>
+dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made in a mode, 24912 runs, 62086 characters of the documents at their place; 104 marks in a line say how their element sets its text, 7 marks of paragraphs that set nothing how they would, as a line of a paragraph like them has it (6); 34 elements marked on the last page of their page sequence, what sets nothing at its end among them, 1 paragraph without content behind a full page marked there and saying that its line has no room; 4 elements that set nothing at the end of an included-container-area and of a port's region marked in it; 20 lines of a listing that were broken with the stylesheet's character at their end, no character of the document, and 21 lines indented behind one that was broken; 19 lines that end in a word parted for its width with the stylesheet's character at their end, 37 that end behind a character a name may be broken behind and 3 before one, with nothing put in; 17 parts of footnotes at the foot of their pages, 2 footnotes in two; 718 rules said by the pages that name them, come to in 769 ways, 331 runs set by another rule than their line's)</pre>
+<p class="para">The numbers at the end are there to be read: a test
+            that passes with no mark in a line, or no footnote in two
+            parts, has stopped testing that, and for the ones that
+            matter the script fails by itself where a count is too
+            small.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The operations, as recordings. Each of its 22 documents
+            is set to a PDF and to a description without origins, and
+            both are compared byte for byte with a golden
+            (<code class="literal">*.expected.pdf</code>,
+            <code class="literal">*.expected.json</code>); the description is
+            also held against the PDF of the same run, as many pages
+            and as many text operations as the PDF shows texts. The 27
+            documents under <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code>
+            are set to a description only, with
+            <code class="option"><span class="nb">--l</span>ocations</code>, whose file is a golden too
+            for the nine that have elements with an ID. A golden is frozen anew with
+            <code class="envar">BLESS</code><code class="literal">=1</code>, after its
+            difference was looked at
+            (<a class="xref" href="dev-layout.html#dev-layout-measured">Section 13.17</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code></dt>
+<dd class="listitem"><p class="para">The same page, the same text. Fifteen documents of the
+            suite above are set with <code class="option"><span class="nb">--a</span>part</code> in a
+            session, and the lines of their pages, put together, must
+            be the golden without it. Then keys and changes drawn by
+            chance: after each, every page the session holds must be
+            the page a run of the whole document sets, with its
+            origins and its rules, and the pages behind a change that
+            were not said must be so once the session has moved them.
+            This is the suite that finds a number of the builder's in
+            a page, a missing <code class="function">says</code> and a position
+            <code class="function">shift_page</code> does not know
+            (<a class="xref" href="dev-session.html">Chapter 15</a>).
+            <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> sets the
+            same goldens again and again in one instance.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">The reader that draws: the engine's own page in a
+            browser without a window, a document set and drawn by
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The descriptions the user's book prints, each run
+            again and compared with what was recorded
+            (<a class="xref" href="dev-books.html">Chapter 20</a>). They are the format as it
+            was promised to people who are not here.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What none of them holds is the editor. Its suites are in its
+      own repository and run against an engine built from this one;
+      a field changed here is found there, after a release, unless the
+      rules above kept it from changing.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-layout.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. The Layout of Pages</span></a><a rel="next" class="next" href="dev-session.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. The Engine That Keeps</span></a></nav>
+</footer>
+</body>
+</html>

@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 17. Paragraphs and Lines</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 17. Paragraphs and Lines</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 18. Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -704,7 +704,12 @@ page
 <li class="listitem"><p class="para">Where the text runs in columns
           (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>), a block that stays whole
           goes to the next column, for <code class="literal">'page</code> as
-          for <code class="literal">'column</code>.</p>
+          for <code class="literal">'column</code>. One limit: in columns made
+          with the characteristic <code class="literal">column<span class="nb">-s</span>et:</code>
+          (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>) a group that
+          stays whole and is not the first thing in the columns is
+          parted at the foot of a column like any other; a paragraph
+          that stays whole is whole there too.</p>
 </li>
 <li class="listitem"><p class="para">What stands in one cell of a table is divided between
           pages only where the row is higher than a page
@@ -1299,7 +1304,7 @@ page
       listing of lines and would be a poor choice for a book about
       programs. The names in the text of this book are set in this
       way, with a sign of their own
-      (<a class="xref" href="appendix-building.html#appendix-building-book">Section D.8.3</a>).</p>
+      (<a class="xref" href="dev-books.html#dev-books-look">Section 20.7.5, “What the Pages Are Set With” in <cite>Developer's Guide</cite></a>).</p>
 <p class="para">The standard has a way of its own to say where a line may
       end, the characteristics
       <code class="literal">break-<wbr>before-<wbr>priority:</code> and

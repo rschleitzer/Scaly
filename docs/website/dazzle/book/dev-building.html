@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Building dazzle – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What dazzle Is Made Of">
+<link rel="next" href="dev-testing.html" title="Chapter 3. The Tests">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Building dazzle</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What dazzle Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Building dazzle</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-need"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.2. </span>The Packages and Their Versions</a></li>
+<li class="section"><a href="dev-building.html#dev-building-programs"><span class="label">2.3. </span>The Three Programs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pdf"><span class="label">2.4. </span>The Package <code class="literal">pdf</code></a></li>
+<li class="section"><a href="dev-building.html#dev-building-web"><span class="label">2.5. </span>The Builds for WebAssembly</a></li>
+<li class="section"><a href="dev-building.html#dev-building-original"><span class="label">2.6. </span>The Original</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.7.1. </span>Everything is built and run from the root of the checkout</a></li>
+<li class="section"><a href="dev-building.html#dev-building-versions"><span class="label">2.7.2. </span>No script names a version, and a published version is not touched</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pdf-kept"><span class="label">2.7.3. </span>Which <code class="literal">pdf</code> was built in is a question with three answers</a></li>
+<li class="section"><a href="dev-building.html#dev-building-both"><span class="label">2.7.4. </span>A change is built for both targets before it is called done</a></li>
+<li class="section"><a href="dev-building.html#dev-building-data"><span class="label">2.7.5. </span>The engine's data is edited as files and carried as a module</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.8. </span>What Holds the Build</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>A release hands out programs that are ready
+    (<a class="xref" href="book-install.html">“Installation”</a>). This chapter is for whoever has
+    a checkout of the sources and wants the programs that are in it:
+    what the machine needs, the three commands, what they cost, the
+    builds for a web page, and the few things about the build that
+    are not obvious and must stay as they are. How a release is made
+    of all this is <a class="xref" href="dev-release.html">Chapter 19</a>.</p>
+<section id="dev-building-need" class="section">
+<h2 class="title"><span class="label">2.1. </span>What a Build Needs</h2>
+<p class="para"><span id="dev-building-need-indexterm-1" class="indexterm"></span>Three things, and for the builds for a web page a
+      fourth.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly</dt>
+<dd class="listitem"><p class="para">The language the sources are written in, installed:
+            one line from <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> puts
+            the tool <b class="command">scaly</b> and the compiler
+            <b class="command">scalyc</b> on the
+            <code class="envar">PATH</code>, with the standard library and the
+            runtime beside them. The numbers of this chapter are of
+            Scaly 0.2.38. Nothing else compiles: there is no
+            makefile and no configuration step.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">git</b></dt>
+<dd class="listitem"><p class="para">for the checkout, and because the tool fetches one
+            package of another repository with it
+            (<a class="xref" href="dev-building.html#dev-building-pdf">Section 2.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Room on the stack for the compiler</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-need-indexterm-2" class="indexterm"></span>on macOS and Linux, said to the shell before the
+            build: <b class="command">ulimi<span class="nb">t -s 6</span>5520</b>, 64 MB. The
+            engine has routines of thousands of lines -- the
+            dispatch over all primitives of the language, the
+            layout of a page -- and the compiler goes down into
+            them by recursion. How deep that is on the stack
+            depends on how the compiler itself was built: the
+            compiler of Scaly 0.2.38 as it is installed builds
+            the engine within the eight megabytes a shell gives by
+            default, measured here; a compiler built without
+            optimisation takes a multiple. The scripts that build
+            (<code class="filename">tests/<wbr>run.sh</code>,
+            <code class="filename">tools/<wbr>release.sh</code>) raise the limit
+            and so does a build by hand, since it costs nothing.
+            Where the stack does run out the compiler says so
+            itself, names the routine and this command. On Windows
+            it brings its own stack.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A wasi-sdk and node</dt>
+<dd class="listitem"><p class="para">only for the builds for WebAssembly and the suites
+            that run them (<a class="xref" href="dev-building.html#dev-building-web">Section 2.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The memory matters more than the processor: compiling the
+      engine takes four and a half gigabytes at its peak.</p>
+<p class="para">The scripts of the tests take the installed Scaly as well,
+      and can be told another.
+      <code class="filename">tests/<wbr>toolchain.sh</code>, which every one of
+      them reads first, takes the compiler from
+      <code class="envar">SCALYC</code>, else the <b class="command">scalyc</b> on
+      the <code class="envar">PATH</code>, and derives the tool beside it
+      (<code class="envar">SCALY</code>) and the runtime archive of its
+      installation (<code class="envar">LIBSCALY</code>). A script that is
+      given a compiler as its argument hands it on to those it
+      starts. That is for whoever works on the compiler: dazzle is
+      a large program in a young language, and its suites are a
+      test of a compiler that was just built as much as of the
+      engine.</p>
+</section>
+<section id="dev-building-packages" class="section">
+<h2 class="title"><span class="label">2.2. </span>The Packages and Their Versions</h2>
+<p class="para"><span id="dev-building-packages-indexterm-1" class="indexterm"></span>The sources are three packages of Scaly, each a directory
+      under <code class="filename">packages/</code> with a directory for its
+      version in it, and in that a root file, the modules, and the
+      programs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 26%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Package</th>
+<th class="entry" scope="col">Its program</th>
+<th class="entry" scope="col">It declares</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>opensp<span class="nb">/0</span>.2.0/</code></td>
+<td class="entry"><b class="command">onsgmls</b></td>
+<td class="entry">the standard library</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle<span class="nb">/0</span>.2.0/</code></td>
+<td class="entry"><b class="command">dazzle</b></td>
+<td class="entry">the standard library, <code class="literal">opensp</code>, and <code class="literal">pdf</code> of another repository</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dssslls<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry"><b class="command">dssslls</b></td>
+<td class="entry">the standard library, its package <code class="literal">json</code>, <code class="literal">opensp</code>, <code class="literal">dazzle</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A root file (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle<wbr>.scaly</code>)
+      names the packages it uses, each with a version, and its
+      modules in their order. The compiler looks for a declared
+      package first under <code class="filename">packages/</code> of the
+      directory it is started in, then in its installation, then
+      among those it fetched.</p>
+<p class="para"><span id="dev-building-packages-indexterm-2" class="indexterm"></span>A version that was published does not change: the file
+      <code class="filename">packages/<wbr>dazzle/<wbr>published</code> names each with
+      its commit, and whoever declares that version gets the files
+      of that commit. So the directory in the tree is always a
+      version that is not published yet, the one being worked on;
+      <code class="filename">tools/<wbr>version.sh</code> says which (the highest
+      under the package), and
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> begins the next
+      when one was published: it renames the directory and follows
+      with every declaration and with the number a program says for
+      itself.</p>
+</section>
+<section id="dev-building-programs" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Three Programs</h2>
+<p class="para"><span id="dev-building-programs-indexterm-1" class="indexterm"></span>From the root of the checkout:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+scaly build packages/dazzle/$(tools/version.sh dazzle)/programs/dazzle.scaly --release -o dazzle
+scaly build packages/opensp/$(tools/version.sh opensp)/programs/onsgmls.scaly --release -o onsgmls
+scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly --release -o dssslls</code></pre>
+<p class="para">The tool compiles each package once and keeps the result
+      in its cache (<code class="envar">SCALY_<wbr>CACHE</code>, else a directory
+      under the user's home); the interfaces of the packages are
+      there too, and none is in the tree. With
+      <code class="option"><span class="nb">--r</span>elease</code> the whole program is then
+      optimised and written as one unit. What that costs, on a
+      laptop with ten cores (an Apple M1 Pro), with a cache that
+      held nothing:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 18%"><col style="width: 18%"><col style="width: 24%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Build</th>
+<th class="entry" scope="col">Time</th>
+<th class="entry" scope="col">Memory</th>
+<th class="entry" scope="col">The program</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">dazzle</b>, <code class="option"><span class="nb">--r</span>elease</code></td>
+<td class="entry">27 s</td>
+<td class="entry">4.3 GB</td>
+<td class="entry">3.1 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">onsgmls</b>, <code class="option"><span class="nb">--r</span>elease</code>, the parser's package compiled already</td>
+<td class="entry">8 s</td>
+<td class="entry">0.5 GB</td>
+<td class="entry">1.2 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dssslls</b>, <code class="option"><span class="nb">--r</span>elease</code>, the other two compiled already</td>
+<td class="entry">15 s</td>
+<td class="entry">1.6 GB</td>
+<td class="entry">2.1 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dazzle</b> without <code class="option"><span class="nb">--r</span>elease</code></td>
+<td class="entry">30 s</td>
+<td class="entry">4.5 GB</td>
+<td class="entry">7.1 MB</td>
+</tr>
+<tr class="row"><td class="entry">any of them again, nothing changed</td>
+<td class="entry">under 1 s</td>
+<td class="entry"></td>
+<td class="entry"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A package is the unit of compiling: a change to one module
+      of the engine compiles the engine's package again, all of it,
+      and a change to the parser compiles all three. The time of the
+      first row is therefore what a change costs before it can be
+      tried, and what the suites wait for first
+      (<a class="xref" href="dev-testing.html#dev-testing-run">Section 3.1</a>). A build without
+      <code class="option"><span class="nb">--r</span>elease</code> saves nothing here and gives a
+      program twice the size that runs slower; the suites build
+      with it, and so should a program that is to be measured.</p>
+<p class="para">A program built so says the number of its package for its
+      version:</p>
+<pre class="screen">
+<kbd class="userinput">./dazzle -v &#60; /dev/null</kbd>
+./dazzle:I: "dazzle" version "0.2.0"</pre>
+<p class="para">The day and the commit a released program says are stamped
+      in by the script that builds a release; <b class="command">onsgmls</b>
+      says the version of the OpenSP it is a port of, 1.5.2, as the
+      original does.</p>
+<p class="para"><span id="dev-building-programs-indexterm-2" class="indexterm"></span>The programs need nothing beside them. What the original
+      installs in a data directory -- the definitions every
+      stylesheet begins with, and the catalog with the document
+      types that read a stylesheet -- the engine carries as strings
+      (<a class="xref" href="dev-port.html#dev-port-generated">Section 4.4</a>) and writes, the first
+      time it runs, into a directory of the user's own:
+      <code class="filename made">.cache/<wbr>dazzle/<wbr>dsssl-<wbr><var class="replaceable">stamp</var>/</code>
+      under the home directory, the stamp a digest of the five
+      files. A changed file is a new stamp and a new directory, so
+      an engine of yesterday and one of today do not read each
+      other's.</p>
+</section>
+<section id="dev-building-pdf" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Package <code class="literal">pdf</code></h2>
+<p class="para"><span id="dev-building-pdf-indexterm-1" class="indexterm"></span>The engine writes its PDF with a package of a repository
+      of its own, <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>:
+      the file format, fonts and their tables, the Unicode data
+      for breaking lines. dazzle's root file declares it with its
+      address, and a build that does not find it under
+      <code class="filename">packages/</code> fetches it with
+      <b class="command">git</b>, once, into the tool's directory of
+      fetched packages, and writes beside it which commit it
+      took.</p>
+<p class="para">Whoever changes the engine's side of pages will sooner or
+      later change that package with it. For that a checkout of it
+      is linked in, and a package of the directory comes before a
+      fetched one:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf ../pdf
+ln -s ../../pdf/packages/pdf packages/pdf</code></pre>
+<p class="para"><b class="command">git</b> is told to pass the link over
+      (<code class="filename">.gitignore</code>). With it, what is built is
+      the state of that checkout, changes and all
+      (<a class="xref" href="dev-building.html#dev-building-pdf-kept">Section 2.7.3</a>).</p>
+</section>
+<section id="dev-building-web" class="section">
+<h2 class="title"><span class="label">2.5. </span>The Builds for WebAssembly</h2>
+<p class="para"><span id="dev-building-web-indexterm-1" class="indexterm"></span><span id="dev-building-web-indexterm-2" class="indexterm"></span>The same sources, with nothing changed and nothing
+      switched, are compiled for <code class="literal">wasm32-<wbr>wasip1</code>
+      by one script:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh onsgmls out
+web/build.sh dazzle out
+web/build.sh dssslls out</code></pre>
+<p class="para">It needs a wasi-sdk, whose clang compiles the C of the
+      runtime for that target: the directory named by
+      <code class="envar">WASI_SDK</code>, else the last
+      <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi<span class="nb">-s</span>dk<span class="nb">-*</span></code>. Without
+      one it says so in a line and ends with the status 3, which
+      the suites read as "skipped". What it writes into the
+      directory:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">onsgmls.wasm</code>, <code class="filename made">dazzle.wasm</code></td>
+<td class="entry">the two programs as they are, with a <code class="function">main</code>: started once for each run (1.6 MB and 4.0 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.wasm</code></td>
+<td class="entry">the engine as a library, built from <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>: an instance that stays, and is called for each setting (4.0 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.wasm</code></td>
+<td class="entry">the language server as a library, from <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> (2.9 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">wasi.mjs</code>, <code class="filename made">run.mjs</code>, <code class="filename made">library.mjs</code></td>
+<td class="entry">what stands in for a system in a page or under node; copied from the standard library of the Scaly installation, not written here</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.mjs</code>, <code class="filename made">dssslls.mjs</code></td>
+<td class="entry">the two modules a page loads, copied from <code class="filename">web/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The three together take about a minute here (ten seconds,
+      forty, and thirteen), the engine twice because it is built as
+      a program and as a library.
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>build.sh</code> and
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code> are the same script
+      with the directory of a sample page as its target; what the
+      modules are and how a page uses them is
+      <a class="xref" href="dev-web.html">Chapter 17</a>.</p>
+</section>
+<section id="dev-building-original" class="section">
+<h2 class="title"><span class="label">2.6. </span>The Original</h2>
+<p class="para">The C++ under <code class="filename">upstream/</code> is built by
+      <code class="filename">upstream/<wbr>build.sh</code>, with a C++ compiler
+      and the usual tools of such a build, and installs under
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal</code> a program that is
+      also named <b class="command">dazzle</b> and an
+      <b class="command">onsgmls</b>. No build of the port and no suite
+      needs it: what it wrote for every test is recorded in the
+      tree. It is built by whoever records an expected output anew
+      or adds a test that compares with it
+      (<a class="xref" href="dev-testing.html#dev-testing-reference">Section 3.2</a>), and it is the
+      reason to be careful which <b class="command">dazzle</b> is on the
+      <code class="envar">PATH</code>.</p>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.7. </span>What Must Hold</h2>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>Everything is built and run from the root of the checkout</h3>
+<p class="para">The compiler finds the packages of this repository in
+        the <code class="filename">packages/</code> of the directory it is
+        started in, and by nothing else. Started one directory
+        down, or from a script that changed its directory, the
+        build of the engine ends at once:</p>
+<pre class="screen">
+error: package not found: opensp 0.2.0: ... - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in</pre>
+<p class="para">That is the kind case. The other is a machine on which
+        a package of the same name and version lies in the
+        installation or among the fetched ones: then that one is
+        compiled in, and the sources that were just changed are
+        not. Every script of the repository begins by going to the
+        root for that reason, and a new one does too; and the
+        tests under <code class="filename">tests/</code> that start a
+        program do so in a scratch directory, after the build, not
+        the other way round.</p>
+</section>
+<section id="dev-building-versions" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>No script names a version, and a published version is not touched</h3>
+<p class="para"><span id="dev-building-versions-indexterm-1" class="indexterm"></span>A path into a package is written with
+        <b class="command">tools/<wbr>version.sh</b> in it, in every script,
+        workflow and recipe -- this book's listings included. A
+        script with a number in it keeps working until the day the
+        version goes on, and then builds nothing or, worse, an old
+        directory somebody left. And the directory of a published
+        version is not changed in place under its number: whoever
+        declares that version expects the files of its commit. The
+        first change after publishing begins the next version with
+        <b class="command">tools/<wbr>next-<wbr>version.sh</b>, which refuses
+        where the package has changes that are not
+        committed.</p>
+</section>
+<section id="dev-building-pdf-kept" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>Which <code class="literal">pdf</code> was built in is a question with three answers</h3>
+<p class="para"><span id="dev-building-pdf-kept-indexterm-1" class="indexterm"></span>The engine declares a version of
+        <code class="literal">pdf</code> that is being worked on like its
+        own. A build takes, in this order, the checkout linked in
+        as <code class="filename made">packages<span class="nb">/p</span>df</code>, with
+        whatever changes it has; else the copy the tool fetched
+        once and has kept since, at the commit of that day; else it
+        fetches now. Three machines can so build three engines from
+        one commit of dazzle. Two consequences are worth
+        knowing.</p>
+<p class="para">A kept copy is not brought up to date. When the engine
+        comes to use something the package got later, a machine
+        that fetched before that fails in the middle of the
+        engine's backend, with lines like these, which name
+        dazzle's file and say nothing of the cause:</p>
+<pre class="screen">
+packages/dazzle/0.2.0/dazzle/PdfFOTBuilder.scaly:8882:43: error: method not found: close_path in type PdfDocument
+Error: package dazzle did not build</pre>
+<p class="para">The remedy is the link, to a checkout that is current.
+        And a build that is to be handed to somebody else says
+        which package it has:
+        <code class="filename">tools/<wbr>release.sh</code> writes the git tree
+        of the package into the <code class="filename made">VERSION</code>
+        of the archive, and refuses a linked checkout with changes
+        that are not committed (<a class="xref" href="dev-release.html">Chapter 19</a>). A
+        change to dazzle that needs a change to
+        <code class="literal">pdf</code> is two commits in two repositories,
+        the package's first.</p>
+</section>
+<section id="dev-building-both" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>A change is built for both targets before it is called done</h3>
+<p class="para">The suites that build for WebAssembly are skipped by
+        name where there is no wasi-sdk
+        (<a class="xref" href="dev-testing.html#dev-testing-skipped">Section 3.9</a>), so on such a
+        machine everything passes that was never tried there. What
+        fails only in that build is always of one kind: a width.
+        Pointers and C's <code class="literal">size_t</code> have 32 bits
+        there, and a routine of C declared with the wrong one links
+        and then traps (<a class="xref" href="dev-port.html#dev-port-externs">Section 4.7.8</a>); memory
+        is one block that only grows, so a run that takes a
+        gigabyte on a desk fails in a page. Since both libraries
+        for a page have routines of their own
+        (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>,
+        <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>), a change to a
+        signature in the packages may also simply not compile
+        there. One of the machines a change passes over before it
+        is released has the wasi-sdk.</p>
+</section>
+<section id="dev-building-data" class="section">
+<h3 class="title"><span class="label">2.7.5. </span>The engine's data is edited as files and carried as a module</h3>
+<p class="para">The five files under
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> are the
+        source; the module
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslData<wbr>.scaly</code>
+        is made of them by <b class="command">tools/<wbr>dssslgen.py</b> and
+        is what a build takes. A change to a file without the
+        script is a change nobody gets, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> fails on it
+        by name (<a class="xref" href="dev-port.html#dev-port-tables">Section 4.7.3</a>). Because the
+        program writes the files out under a stamp of their
+        content, nothing has to be removed from a user's machine
+        when they change.</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.8. </span>What Holds the Build</h2>
+<p class="para"><code class="filename">tests/<wbr>run.sh</code> builds the two programs,
+      the engine as its first step and <b class="command">onsgmls</b>
+      where the parser's suites begin, and the fourteen suites of the
+      engine and the corpus with its three gates run what was built
+      (<a class="xref" href="dev-testing.html#dev-testing-run">Section 3.1</a>);
+      <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> and the language
+      server's suite (<code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>) build the
+      engine's program for themselves, and the latter builds the
+      server; the
+      builds for WebAssembly are held by the suites that run them
+      (<code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>,
+      <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>,
+      <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>); and a release is
+      built and proved on six systems, which is where a difference
+      between them shows (<a class="xref" href="dev-release.html">Chapter 19</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What dazzle Is Made Of</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Tests</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Installing the Programs – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Chapter 1. What There Is to Install">
+<link rel="next" href="install-working.html" title="Chapter 3. A Machine dazzle Works On">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 2. Installing the Programs</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html" title="Chapter 1. What There Is to Install"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-working.html" title="Chapter 3. A Machine dazzle Works On"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-programs" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Installing the Programs</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-programs.html#appendix-building-install"><span class="label">2.1. </span>Installing without a checkout</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-script"><span class="label">2.2. </span>The two scripts</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-tried"><span class="label">2.3. </span>The script, tried without a release</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-checksum"><span class="label">2.4. </span>An archive fetched by hand</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-unsigned"><span class="label">2.5. </span>Programs that nobody signed</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-scaly"><span class="label">2.6. </span>With the Scaly tools</a></li>
+</ol>
+</nav>
+<p class="para">One line installs the three programs on a machine of one of the
+    six systems. This chapter says what that line fetches and what it
+    does, what else the two scripts behind it can be asked for, and the
+    ways around them: an archive fetched by hand, and the programs
+    built by the Scaly tools.</p>
+<section id="appendix-building-install" class="section">
+<h2 class="title"><span class="label">2.1. </span>Installing without a checkout</h2>
+<p class="para"><span id="appendix-building-install-indexterm-1" class="indexterm"></span><span id="appendix-building-install-indexterm-2" class="indexterm"></span>On macOS and Linux the line is typed in a terminal, on
+      Windows in PowerShell:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</kbd>
+PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">Each of the two is one line, longer than this page is wide.
+      Where a line of a command or of a listing had to be broken in
+      these books, the sign ¬ stands at the end of every part but
+      the last, and the parts behind the first are set two characters
+      in. The sign is not typed, and nothing is typed in its place.</p>
+<p class="para">It takes the archive of the newest release for the machine it
+      runs on and lays its files under one directory,
+      <code class="filename">.dazzle</code> in the home directory:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 43%"><col style="width: 57%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Where</th>
+<th class="entry" scope="col">What</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">.dazzle<span class="nb">/b</span>in/</code></td>
+<td class="entry">the three programs: <b class="command">dazzle</b>,
+              <b class="command">onsgmls</b>,
+              <b class="command">dssslls</b></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>xml.dcl</code></td>
+<td class="entry">the SGML declaration for XML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>dsssl/</code></td>
+<td class="entry">the catalog and the document types that read a
+              stylesheet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>VERSION</code>,
+              <code class="filename">README.txt</code>,
+              <code class="filename">LICENSE</code></td>
+<td class="entry">what was installed, what the files are, and the
+              licence</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">On Windows the home directory is the one the variable
+      <code class="literal">USERPROFILE</code> names. Nothing is written anywhere
+      else, and nothing asks for a password. What is left to do on
+      macOS and Linux is one line, which the script says at its end:
+      the one that puts <code class="filename">.dazzle<span class="nb">/b</span>in</code> on the search
+      path of the shell. <a class="xref" href="install-working.html#install-working-first">Section 3.1</a> then
+      sees that the engine runs. The tutorial of the <cite class="citetitle">User's
+      Guide</cite> begins with the same line and goes on from
+      there to a first stylesheet
+      (<a class="xref" href="first-run.html#first-run-setup">Section 1.2, “What you need” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="appendix-building-install-script" class="section">
+<h2 class="title"><span class="label">2.2. </span>The two scripts</h2>
+<p class="para"><span id="appendix-building-install-script-indexterm-1" class="indexterm"></span><span id="appendix-building-install-script-indexterm-2" class="indexterm"></span><span id="appendix-building-install-script-indexterm-3" class="indexterm"></span>The archive for a machine is fetched, checked and laid out
+      by a script, <code class="filename">install.sh</code> on macOS and Linux
+      and <code class="filename">install.ps1</code> on Windows, both in the top
+      directory of dazzle's repository. The two lines above run them
+      without a copy of anything. What either does, in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It asks the machine which of the six systems it is, and
+          says so and ends where it is none of them. A shell that
+          runs translated on Apple silicon, and a PowerShell for x64
+          on an arm64 Windows, are not believed: the machine itself is
+          asked.</p>
+</li>
+<li class="listitem"><p class="para">It finds the newest release, by following the address
+          that always leads to it, unless a release was named.</p>
+</li>
+<li class="listitem"><p class="para">It fetches the archive and its checksum into a
+          directory it makes inside
+          <code class="filename">.dazzle</code>, so that nothing of a run lies
+          anywhere else, not even for a moment.
+          <code class="filename">install.sh</code> fetches with
+          <b class="command">curl</b> or with <b class="command">wget</b>,
+          whichever is there.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-4" class="indexterm"></span>It computes the SHA-256 of the archive and holds it
+          against the one fetched. An archive that differs is not
+          unpacked, and neither is one that has no checksum beside
+          it.</p>
+</li>
+<li class="listitem"><p class="para">It unpacks the archive and starts the engine it found
+          there, once, to see that it runs on this machine. Only then
+          is anything that was installed before replaced.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-5" class="indexterm"></span>It moves the files into place: the three programs into
+          <code class="filename">.dazzle<span class="nb">/b</span>in</code>, and
+          <code class="filename">xml.dcl</code>, <code class="filename">dsssl</code>,
+          <code class="filename">VERSION</code>,
+          <code class="filename">README.txt</code> and
+          <code class="filename">LICENSE</code> beside that directory.</p>
+</li>
+<li class="listitem"><p class="para">It says what it installed, in the engine's own words
+          for its version, where <code class="filename">xml.dcl</code> lies,
+          how to see that the shell finds the engine, and how to take
+          it all away again.
+          <code class="filename">install.sh</code> then says the line that
+          puts the programs on the search path, as the shell it was
+          started from writes it, and the file of that shell the line
+          belongs in; it writes into no such file.
+          <code class="filename">install.ps1</code> adds the directory to the
+          search path of the user, not of the machine, and to that of
+          the terminal it runs in.</p>
+</li>
+</ol>
+</div>
+<p class="para">A run that fails at any of these leaves what was installed
+      before as it was, and no directory it made.</p>
+<p class="para"><span id="appendix-building-install-script-indexterm-6" class="indexterm"></span>The scripts take a handful of requests. Behind a pipe
+      <code class="filename">install.sh</code> gets them as
+      <code class="literal">sh <span class="nb">-s</span> <span class="nb">--</span> <var class="replaceable">options</var></code>;
+      <code class="filename">install.ps1</code>, which has no command line
+      when it is piped, reads them from the environment. Run as a
+      file each takes them as options:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 27%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Request</th>
+<th class="entry" scope="col"><code class="filename">install.sh</code></th>
+<th class="entry" scope="col"><code class="filename">install.ps1</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a release by its name, not the newest</td>
+<td class="entry"><code class="option"><span class="nb">--v</span>ersion</code>
+              <var class="replaceable">name</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>VERSION</code>,
+              <code class="option"><span class="nb">-V</span>ersion</code></td>
+</tr>
+<tr class="row"><td class="entry">another directory than
+              <code class="filename">.dazzle</code> under the home
+              directory</td>
+<td class="entry"><code class="option"><span class="nb">--p</span>refix</code>
+              <var class="replaceable">directory</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>PREFIX</code>,
+              <code class="option"><span class="nb">-P</span>refix</code></td>
+</tr>
+<tr class="row"><td class="entry">an archive that lies in a directory of this
+              machine, with its checksum, or at another address</td>
+<td class="entry"><code class="option"><span class="nb">--f</span>rom</code>
+              <var class="replaceable">where</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>INSTALL_BASE</code>,
+              <code class="option"><span class="nb">-F</span>rom</code></td>
+</tr>
+<tr class="row"><td class="entry">take away what was installed</td>
+<td class="entry"><code class="option"><span class="nb">--u</span>ninstall</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>UNINSTALL = '1'</code>,
+              <code class="option"><span class="nb">-U</span>ninstall</code></td>
+</tr>
+<tr class="row"><td class="entry">leave the search path alone</td>
+<td class="entry">(it always does)</td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>NO_<wbr>MODIFY_PATH = '1'</code>,
+              <code class="option"><span class="nb">-N</span>oPath</code></td>
+</tr>
+<tr class="row"><td class="entry">say these options, and do nothing</td>
+<td class="entry"><code class="option"><span class="nb">--h</span>elp</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_HELP = '1'</code>,
+              <code class="option"><span class="nb">-H</span>elp</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">install.sh</code> reads the same variables as
+      well, so that a request may stand in the environment
+      there too. To renew an installation the line is typed again:
+      the newest release takes the place of the one that is there.
+      To go back, the older release is named. And</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para"><span id="appendix-building-install-script-indexterm-7" class="indexterm"></span><span id="appendix-building-install-script-indexterm-8" class="indexterm"></span>removes the files the script laid out, the directory
+      <code class="filename">.dazzle</code> itself if nothing else is in it,
+      and the directory <code class="filename">.cache/<wbr>dazzle</code>, where the
+      engine keeps the catalog it carries
+      (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7, “Catalogs” in <cite>User's Guide</cite></a>). On Windows the entry
+      in the search path goes with it; on macOS and Linux the line in
+      the shell's file was written by you and is yours to take
+      out. An installation at another place, made with
+      <code class="option"><span class="nb">--p</span>refix</code>, is taken away with the same option
+      and the same directory, and then
+      <code class="filename">.cache/<wbr>dazzle</code> stays, and the script says
+      so: that directory belongs to every dazzle of the user, not to
+      the one installation, and another may still need it.</p>
+</section>
+<section id="appendix-building-install-tried" class="section">
+<h2 class="title"><span class="label">2.3. </span>The script, tried without a release</h2>
+<p class="para"><span id="ix.appendix-building-install-tried.1" class="indexterm"></span>The examples of these books fetch nothing, so they cannot
+      install a release. They can try everything of
+      <code class="filename">install.sh</code> that happens after the fetching,
+      with the option <code class="option"><span class="nb">--f</span>rom</code> and an archive made on
+      the spot. Two small scripts set that up.
+      <code class="filename">at<span class="nb">-h</span>ome.sh</code> runs the installation script as
+      a user would whose home directory is the directory
+      <code class="filename">home</code> beside it, so that nothing of the
+      machine the examples run on is touched, and takes out of what
+      the script says the three things that differ from one machine
+      to the next:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># at-home.sh [options] -- install.sh as a user whose home directory is</span>
+<span class="c"># ./home runs it, so that nothing of this machine's is touched; and what</span>
+<span class="c"># differs from machine to machine is taken out of what the script says:</span>
+<span class="c"># the directory all this happens in, the system's name, the version.</span>
+HOME=<span class="s">"$PWD/home"</span> SHELL=/bin/sh sh install.sh <span class="s">"$@"</span> <span class="n">2</span>&#62;&#38;<span class="n">1</span> | sed -E \
+  -e <span class="s">"s|$PWD/||g"</span> \
+  -e <span class="s">'s/(darwin|linux)-(arm64|x86_64|aarch64)/SYSTEM/g'</span> \
+  -e <span class="s">'s/version "[^"]*"/version "..."/'</span></code></pre>
+<p class="para">And <code class="filename">pack.sh</code> makes a stand-in for a
+      download: the engine that is on the search path, with
+      <code class="filename">xml.dcl</code> and a file
+      <code class="filename">VERSION</code>, laid out and named as the archive
+      of a release is, and its checksum beside it. It is no release.
+      The parser and the language server are missing from it, and so
+      are the other files.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># pack.sh &#60;directory&#62; -- a stand-in for a download: the engine on the PATH</span>
+<span class="c"># and two files, laid out and named as an archive of a release is, with</span>
+<span class="c"># its checksum beside it. Which system the archive must be named for is</span>
+<span class="c"># asked of the installation script, which says what it found missing.</span>
+<span class="k">set</span> -e
+mkdir -p <span class="s">"$1"</span>
+system=<span class="s">"$(sh install.sh --from "</span><span class="e">$1</span><span class="s">" 2&#62;&#38;1 |</span>
+  sed -n <span class="s">'s/.*no archive for \([^ ]*\) lies in.*/\1/p'</span>)<span class="s">"</span>
+name=<span class="s">"dazzle-2026-01-31-0123abc-$system"</span>
+mkdir -p <span class="s">"packing/$name"</span>
+cp <span class="s">"$(command -v dazzle)"</span> <span class="s">"packing/$name/dazzle"</span>
+cp xml.dcl <span class="s">"packing/$name/xml.dcl"</span>
+<span class="k">echo</span> <span class="s">"dazzle 0.0.0 2026-01-31 0123abc for $system"</span> &#62; <span class="s">"packing/$name/VERSION"</span>
+tar -czf <span class="s">"$1/$name.tar.gz"</span> -C packing <span class="s">"$name"</span>
+rm -r packing
+<span class="k">cd</span> <span class="s">"$1"</span>
+<span class="k">if</span> command -v sha256sum &#62; /dev/null
+<span class="k">then</span> sha256sum <span class="s">"$name.tar.gz"</span>
+<span class="k">else</span> shasum -a <span class="n">256</span> <span class="s">"$name.tar.gz"</span>
+<span class="k">fi</span> &#62; <span class="s">"$name.tar.gz.sha256"</span></code></pre>
+<p class="para">Asked for help, the script says what it is and what it
+      takes, and does nothing. These are the lines about its
+      options:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --help</kbd>
+...
+Puts dazzle, onsgmls and dssslls of a release under ~/.dazzle and says the
+line that puts ~/.dazzle/bin on your PATH. Nothing is built, no password is
+asked for, nothing is written outside your home directory.
+
+  --version &#60;tag&#62;   that release (2026-12-24-0123abc), not the newest
+  --prefix &#60;dir&#62;    another directory than ~/.dazzle
+  --from &#60;where&#62;    take the archive from a directory of this machine, or
+                    from another address than GitHub's
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing
+
+In the environment: DAZZLE_VERSION, DAZZLE_PREFIX, DAZZLE_INSTALL_BASE,
+DAZZLE_UNINSTALL=1.
+...</pre>
+<p class="para">The name behind <code class="option"><span class="nb">--v</span>ersion</code> there is an
+      example of the form of one, no release. The script answers the
+      same way where it comes through a pipe, as it does from the
+      network; here the file stands in for the download, and three
+      of the lines are enough to see it:</p>
+<pre class="screen">
+$ <kbd class="userinput">cat install.sh | sh -s -- --help | sed -n 15,17p</kbd>
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing</pre>
+<p class="para">An option it does not
+      know ends the run before anything is done:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --quiet</kbd>
+dazzle-install: error: no such option: --quiet (--version &#60;tag&#62;, --prefix &#60;dir&#62;, --from &#60;where&#62;, --uninstall)</pre>
+<p class="para">Handed a directory in which no archive lies, it says which
+      system it looked for. <code class="literal">SYSTEM</code> stands for the
+      name of that system here, by the doing of
+      <code class="filename">at<span class="nb">-h</span>ome.sh</code>, and it is this line
+      <code class="filename">pack.sh</code> reads the name from:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no archive for SYSTEM lies in fetched</pre>
+<p class="para">With the archive made, the script installs it:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: this release has no onsgmls
+dazzle-install: this release has no dssslls
+dazzle-install: installed dazzle into home/.dazzle/bin
+dazzle-install: "dazzle" version "..."
+dazzle-install: home/.dazzle/bin is not on your PATH. This line puts it there; add it to home/.profile:
+
+    export PATH="home/.dazzle/bin:$PATH"
+
+dazzle-install: the SGML declaration for XML lies at home/.dazzle/xml.dcl -- name it before an XML document:
+
+    dazzle -t pdf -o out.pdf -d style.dsl home/.dazzle/xml.dcl document.xml
+
+dazzle-install: to see that the engine is found: dazzle --help  (dazzle -v says its version)
+dazzle-install: to remove it all again: sh install.sh --uninstall  (or the line above with `| sh -s -- --uninstall`)</pre>
+<p class="para">The first two lines are said of every archive that lacks a
+      program, as one of a release from before the language server
+      was among them does. Then come what was installed, the version
+      in the engine's words, the line for the search path, here for a
+      shell that reads <code class="filename">.profile</code>, the place of
+      <code class="filename">xml.dcl</code>, the question by which one sees
+      that the shell finds the engine, and the way back. Where a line
+      says <code class="filename">home<span class="nb">/.</span>dazzle</code>, a real run says the
+      whole path of <code class="filename">.dazzle</code> in the home
+      directory. What lies there now:</p>
+<pre class="screen">
+$ <kbd class="userinput">find home -type f | sort</kbd>
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">An archive that is not the one its checksum was computed of
+      is not installed. The command adds a word to the end of the
+      archive and tries again; what was installed stays as it was,
+      and nothing of the failed run lies beside it:</p>
+<pre class="screen">
+$ <kbd class="userinput">for a in fetched/*.tar.gz; do echo more &#62;&#62; $a; done; sh at-home.sh --from fetched; find home -type f | sort</kbd>
+dazzle-install: error: the checksum of dazzle-2026-01-31-0123abc-SYSTEM.tar.gz is not the one published beside it: the download is damaged, or not what was released
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">Nor is an archive installed that has no checksum beside
+      it:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm fetched/*.sha256; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no checksum beside dazzle-2026-01-31-0123abc-SYSTEM.tar.gz: it is not installed unchecked</pre>
+<p class="para">The download has done its work and is removed, and the
+      installation with it. Of the home directory nothing is left but
+      itself:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -r fetched; sh at-home.sh --uninstall; find home | sort</kbd>
+dazzle-install: removed home/.dazzle
+dazzle-install: if a line of your shell's profile puts home/.dazzle/bin on the PATH, take it out
+home</pre>
+<p class="para">The engine had not run on a stylesheet in that home
+      directory, so there was no <code class="filename">.cache/<wbr>dazzle</code>
+      to remove; where there is one, the script says in a line of its
+      own that it removed it, or, for an installation at another
+      place, that it left it. Asked a second time it finds nothing
+      that is its own, and touches nothing:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh at-home.sh --uninstall</kbd>
+dazzle-install: error: no dazzle is installed in home/.dazzle (there is no VERSION file of it there)</pre>
+<p class="para">What these commands do not try is the fetching, the six
+      real archives, and <code class="filename">install.ps1</code>. Those are
+      tried where a release is made: each archive is installed by the
+      script of its system, on a machine that has built nothing,
+      before the release is handed out
+      (<a class="xref" href="dev-release.html">Chapter 19, “A Release” in <cite>Developer's Guide</cite></a>).<span id="appendix-building-install-tried-indexterm-2" class="indexterm"></span></p>
+</section>
+<section id="appendix-building-install-checksum" class="section">
+<h2 class="title"><span class="label">2.4. </span>An archive fetched by hand</h2>
+<p class="para"><span id="appendix-building-install-checksum-indexterm-1" class="indexterm"></span><span id="appendix-building-install-checksum-indexterm-2" class="indexterm"></span>The page of a release offers every file for download, and
+      nothing obliges anyone to run a script. An archive is fetched
+      with the file of its checksum, and the two are held against
+      each other by the tool the system has for it:</p>
+<pre class="screen">
+$ <kbd class="userinput">shasum -a 256 -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-darwin-arm64.tar.gz.sha256</kbd>
+$ <kbd class="userinput">sha256sum -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-linux-x86_64.tar.gz.sha256</kbd>
+PS&#62; <kbd class="userinput">(Get-FileHash -Algorithm SHA256 dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-windows-x86_64.zip).Hash</kbd></pre>
+<p class="para">The first two lines, for macOS and for Linux, read the
+      checksum from the file, which is written as those tools write
+      it: sixty-four digits, two blanks, the name of the archive.
+      They answer with the name and <code class="literal">OK</code>. The third
+      prints the digits, in capitals, to be compared with those in
+      the file. The file <code class="filename">SHA256SUMS</code> is written
+      the same way and serves for all the files of a release
+      together. These lines need a release and are not among the
+      recorded commands of this book.</p>
+<p class="para">What a checksum is good for should not be overrated. It
+      lies on the same server as the archive: it catches a download
+      that was damaged or cut short, and it would not catch a release
+      that was forged as a whole.</p>
+<p class="para">The archive is then unpacked anywhere and its programs are
+      put into a directory of the search path; or the directory it
+      was fetched into is handed to the script, which does the
+      rest:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --from ~/Downloads</kbd>
+PS&#62; <kbd class="userinput">powershell -ExecutionPolicy Bypass -File install.ps1 -From $env:USERPROFILE\Downloads</kbd></pre>
+<p class="para">The script is then a file too, fetched from the repository
+      like the archive; the second line is how a Windows that runs no
+      script from a file by itself is asked to run this one. Of
+      several archives for its system that lie in the directory, the
+      script takes the one with the latest name.</p>
+</section>
+<section id="appendix-building-install-unsigned" class="section">
+<h2 class="title"><span class="label">2.5. </span>Programs that nobody signed</h2>
+<p class="para"><span id="appendix-building-install-unsigned-indexterm-1" class="indexterm"></span><span id="appendix-building-install-unsigned-indexterm-2" class="indexterm"></span>The programs of a release are not signed. Apple has not
+      notarised them and no certificate that Windows knows stands
+      behind them; nobody but the repository vouches for what they
+      are. What that means in practice depends on how they reached
+      the machine.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A file fetched by <b class="command">curl</b> or by
+          PowerShell carries no mark of having come from the network.
+          The programs the two scripts install therefore start
+          without a question, on macOS and on Windows.</p>
+</li>
+<li class="listitem"><p class="para">A file downloaded with a browser carries that mark, and
+          so does everything unpacked from it. macOS then refuses to
+          open the programs, because their developer cannot be
+          verified, and Windows asks through its SmartScreen before it
+          starts one. Handed such an archive with
+          <code class="option"><span class="nb">--f</span>rom</code> or <code class="option"><span class="nb">-F</span>rom</code>, the
+          scripts take the mark off the files they unpack, and by hand
+          it is one command, <b class="command">xatt<span class="nb">r -d</span><span class="nb">r c</span>om.apple<wbr>.quarantine
+          <var class="replaceable">directory</var></b> on macOS and
+          <b class="command">Unblock<span class="nb">-F</span>ile</b> for each file in PowerShell.
+          Either way it is you who decide to trust the programs.</p>
+</li>
+<li class="listitem"><p class="para">Where Windows runs with Smart App Control switched on,
+          it starts no unsigned program at all, and no script changes
+          that. There the programs are built on the machine.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="appendix-building-install-scaly" class="section">
+<h2 class="title"><span class="label">2.6. </span>With the Scaly tools</h2>
+<p class="para"><span id="appendix-building-install-scaly-indexterm-1" class="indexterm"></span><span id="appendix-building-install-scaly-indexterm-2" class="indexterm"></span>For a system no archive is made for, and for whoever has
+      the Scaly tools anyway
+      (<a class="xref" href="dev-building.html">Chapter 2, “Building dazzle” in <cite>Developer's Guide</cite></a>), the tool fetches the
+      sources of a package, builds its program and installs it beside
+      <b class="command">scaly</b> on the search path:</p>
+<pre class="screen">
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle dazzle <var class="replaceable">version</var></kbd>
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle opensp <var class="replaceable">version</var></kbd></pre>
+<p class="para">The first line installs the program
+      <b class="command">dazzle</b>, the second the parser
+      <b class="command">onsgmls</b>. The versions are those of the
+      packages; the repository's own description names the current
+      ones. The language server is not published as a package: it
+      comes with a release, or out of a checkout. Nor does a package
+      bring <code class="filename">xml.dcl</code>, which is
+      <code class="filename">upstream/<wbr>pubtext/<wbr>xml.dcl</code> of the
+      repository. The two lines are given as the repository's
+      description has them, and were not run for this book.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What There Is to Install</span></a><a rel="next" class="next" href="install-working.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. A Machine dazzle Works On</span></a></nav>
+</footer>
+</body>
+</html>

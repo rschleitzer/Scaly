@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 35. The Backends</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 35. The Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="conformance.html" title="Chapter 36. dazzle and the Standard"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -667,6 +667,12 @@ status 0</pre>
             imitated where the file is missing
             (<a class="xref" href="fonts.html#fonts-fallback">Section 19.3</a>).</p>
 </li>
+<li class="listitem"><p class="para"><em class="emphasis">Ligatures.</em> Every letter is set by
+            itself, moved by kerning where that is asked for
+            (<a class="xref" href="fonts.html#fonts-embedding">Section 19.7</a>);
+            <code class="literal">ligature?:</code> is taken and changes nothing
+            on the page.</p>
+</li>
 <li class="listitem"><p class="para"><em class="emphasis">Matrices, and signs that grow</em> with
             what they enclose
             (<a class="xref" href="graphics.html#graphics-math-limits">Section 22.4.4</a>).</p>
@@ -816,7 +822,7 @@ Opening hours}<span class="c">%</span>
 $ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#38; grep -c "" notice.mif</kbd>
 571</pre>
 <p class="para">The file is long for a notice of nine lines, because the
-      format spells everything out: catalogues of paragraph and
+      format spells everything out: catalogs of paragraph and
       character formats, the master pages, the text frames on them, and
       only then the text. The title, from its middle:</p>
 <pre class="programlisting">
@@ -845,6 +851,13 @@ $ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#3
       what it could not do: the height of an external graphic has to be
       given, a displayed object other than a paragraph needs some space
       before it, and there is no <code class="literal">box</code>.</p>
+<p class="para">A document with more than one page sequence is written as a
+      book of the program: the file the command names is the book, and
+      each page sequence is a file of its own beside it,
+      <code class="filename">1.mif</code>, <code class="filename">2.mif</code> and so on.
+      One of them that cannot be written is an error like any other
+      file that cannot: a message, and the status 1
+      (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>).</p>
 </section>
 <section id="backends-html" class="section">
 <h2 class="title"><span class="label">35.9. </span>HTML</h2>

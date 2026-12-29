@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. A Newer Release, and Taking dazzle Away – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-web.html" title="Chapter 5. The Archive for a Web Page">
+<link rel="next" href="index-install.html" title="Index">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 6. A Newer Release, and Taking dazzle Away</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-web.html" title="Chapter 5. The Archive for a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-install.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-keeping" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>A Newer Release, and Taking dazzle Away</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-keeping.html#install-keeping-which"><span class="label">6.1. </span>Which release is installed</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-newer"><span class="label">6.2. </span>A newer release, and an older one</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-lacking"><span class="label">6.3. </span>A release that lacks a system</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-second"><span class="label">6.4. </span>A second installation</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-remove"><span class="label">6.5. </span>Taking dazzle away</a></li>
+</ol>
+</nav>
+<p class="para">Nothing of dazzle renews itself, and nothing asks whether it
+    may. A newer release comes when the line that installed the old one
+    is typed again. This chapter says how one sees which release a
+    machine has, how a newer or an older one takes its place, how two
+    live beside each other, and how everything is taken away, with
+    what is then left.</p>
+<section id="install-keeping-which" class="section">
+<h2 class="title"><span class="label">6.1. </span>Which release is installed</h2>
+<p class="para"><span id="install-keeping-which-indexterm-1" class="indexterm"></span>The engine says its version when it is asked, and with no
+      file named nothing else:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -v; echo "status $?"</kbd>
+status 0</pre>
+<p class="para"><span id="install-keeping-which-indexterm-2" class="indexterm"></span>This is the engine the examples of these books were recorded
+      with, built from a checkout: it says the version of its package
+      alone. The engine of a release says the day and the commit behind
+      it, which together are the name of the release:
+      <code class="literal">"dazzle" version "<var class="replaceable">version</var> <var class="replaceable">day</var> <var class="replaceable">commit</var>"</code>.
+      The same is in the first line of the file
+      <code class="filename">VERSION</code> beside the directory of the
+      programs, with the system the archive was built for, and that
+      file is how the installation scripts know an installation of
+      theirs. The newest release is the first on the page
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle/<wbr>releases</code>.</p>
+<p class="para">A machine may have more than one engine: the one a script
+      installed, one built from a checkout, the one inside the
+      extension for an editor. Which of them a shell starts is the
+      shell's to say, by <b class="command">comman<span class="nb">d -v d</span>azzle</b>, or
+      <b class="command">Get<span class="nb">-C</span>omman<span class="nb">d d</span>azzle</b> in PowerShell.</p>
+</section>
+<section id="install-keeping-newer" class="section">
+<h2 class="title"><span class="label">6.2. </span>A newer release, and an older one</h2>
+<p class="para"><span id="install-keeping-newer-indexterm-1" class="indexterm"></span>To renew an installation, the line that made it is typed
+      again (<a class="xref" href="install-programs.html#appendix-building-install">Section 2.1</a>). The script
+      fetches the newest release, checks it, starts its engine once,
+      and only then lays its files over those that are there; a run
+      that fails at any point leaves the old installation as it was.
+      Nothing else changes: the search path stays, and what the engine
+      kept for itself stays and is added to where the new engine
+      carries other files
+      (<a class="xref" href="install-working.html#install-working-kept">Section 3.2</a>).</p>
+<p class="para"><span id="install-keeping-newer-indexterm-2" class="indexterm"></span>To go back, the older release is named, by the name it has
+      on the page of the releases:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --version <var class="replaceable">day</var>-<var class="replaceable">commit</var></kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_VERSION = '<var class="replaceable">day</var>-<var class="replaceable">commit</var>'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">The same option serves a build that is to give the same
+      pages next year: it names its release, and gets that one on
+      every machine it is set up on. The two lines need the network
+      and a release and were not run for this book.</p>
+<p class="para">The three other forms are renewed each by itself. The
+      extension for an editor is installed again from its package
+      (<a class="xref" href="install-editor.html#install-editor-keeping">Section 4.4</a>), the directory of the
+      modules for a web page is replaced
+      (<a class="xref" href="install-web.html#install-web-newer">Section 5.4</a>), and the PDFs of the books
+      are files of the release like the others.</p>
+</section>
+<section id="install-keeping-lacking" class="section">
+<h2 class="title"><span class="label">6.3. </span>A release that lacks a system</h2>
+<p class="para"><span id="install-keeping-lacking-indexterm-1" class="indexterm"></span>A release is laid out when its archives are built and each
+      has been installed and used on a second machine of its system.
+      Now and then no machine of one kind is to be had on the day, and
+      the release goes out without that system: its notes then say
+      <span class="quote">“Not in this release yet”</span> and name it, and the
+      archive is handed in later, to the same release. Until then the
+      script finds nothing to fetch for that system and says so, with
+      the way out, which is the release before, by
+      <code class="option"><span class="nb">--v</span>ersion</code>. An installation that is there is not
+      touched by the failed run.</p>
+</section>
+<section id="install-keeping-second" class="section">
+<h2 class="title"><span class="label">6.4. </span>A second installation</h2>
+<p class="para"><span id="install-keeping-second-indexterm-1" class="indexterm"></span>The option <code class="option"><span class="nb">--p</span>refix</code> lays a release under
+      another directory than <code class="filename">.dazzle</code>, and any
+      number of releases live beside each other that way: the one a
+      project is built with under the project's own directory, a newer
+      one to try beside the one in use. Each is whole in its
+      directory. With the stand-in archive of
+      <a class="xref" href="install-programs.html#appendix-building-install-tried">Section 2.3</a> made once
+      more, the script installs into a directory
+      <code class="filename">second</code>; of what it says, the line about the
+      programs and the last one:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched --prefix second | sed -n '3p;$p'</kbd>
+dazzle-install: installed dazzle into second/bin
+dazzle-install: to remove it all again: sh install.sh --prefix "second" --uninstall</pre>
+<p class="para">Such an installation is on no search path unless it is put
+      there; its engine is started by its path. It keeps its catalog
+      where every engine of the user does, under the home
+      directory:</p>
+<pre class="screen">
+$ <kbd class="userinput">HOME="$PWD/home" second/bin/dazzle -t sgml -d hello.dsl xml.dcl hello.xml; echo; ls home/.cache</kbd>
+The engine was built, and six times seven is 42.
+dazzle</pre>
+<p class="para">It is taken away with the same option and the same
+      directory, as its own last line said. The script then leaves
+      <code class="filename">.cache/<wbr>dazzle</code> alone and says so, since it
+      cannot know whether the user has another dazzle that reads it;
+      the command ends by showing that the directory of the catalog is
+      still there and the installation is not:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -r fetched; sh at-home.sh --prefix second --uninstall; ls home/.cache; [ -d second ] || echo "second is gone"; rm -r home</kbd>
+dazzle-install: removed second
+dazzle-install: left home/.cache/dazzle, the engine's catalog: another dazzle of yours may use it
+dazzle-install: if a line of your shell's profile puts second/bin on the PATH, take it out
+dazzle
+second is gone</pre>
+</section>
+<section id="install-keeping-remove" class="section">
+<h2 class="title"><span class="label">6.5. </span>Taking dazzle away</h2>
+<p class="para"><span id="install-keeping-remove-indexterm-1" class="indexterm"></span><span id="install-keeping-remove-indexterm-2" class="indexterm"></span>The script that installed the programs removes them:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">It takes away the files it laid out, by their names, and the
+      directory <code class="filename">.dazzle</code> if nothing else is in it;
+      a file of yours that lies there stays, and the directory with
+      it. At the usual place it also removes
+      <code class="filename">.cache/<wbr>dazzle</code>. On Windows the entry in the
+      search path of the user goes too.
+      <a class="xref" href="install-programs.html#appendix-building-install-script">Section 2.2</a> describes the
+      request, and <a class="xref" href="install-programs.html#appendix-building-install-tried">Section 2.3</a>
+      shows a run of it and a second run that finds nothing to
+      remove.</p>
+<p class="para">What is left afterwards is what dazzle did not put
+      there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">On macOS and Linux, the line in the file of the shell
+          that puts <code class="filename">.dazzle<span class="nb">/b</span>in</code> on the search
+          path. It was written by you, and the script reminds of it
+          and leaves the file alone. So with the lines that set
+          <code class="literal">SP_ENCODING</code> and the other variables.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">.cache/<wbr>dazzle</code>, after an
+          installation at another place was removed, and after an
+          engine that no script installed was deleted by hand. It is
+          removed by hand, when no dazzle of the user is left.</p>
+</li>
+<li class="listitem"><p class="para">Fonts, hyphenation patterns, catalogs and document types
+          that were laid on the machine for dazzle
+          (<a class="xref" href="install-working.html">Chapter 3</a>). They are not dazzle's,
+          and other programs may use them.</p>
+</li>
+<li class="listitem"><p class="para">The extension in an editor, which is the editor's to
+          remove (<a class="xref" href="install-editor.html#install-editor-keeping">Section 4.4</a>), and a
+          directory of the modules for a web page, which is deleted
+          like any directory.</p>
+</li>
+<li class="listitem"><p class="para">Programs installed with the Scaly tools
+          (<a class="xref" href="install-programs.html#appendix-building-install-scaly">Section 2.6</a>). They
+          lie beside <b class="command">scaly</b>, were put there by that
+          tool, and are removed as files.</p>
+</li>
+</ul>
+</div>
+<p class="para">The programs keep no settings and no history anywhere; with
+      the files above gone, nothing of dazzle is on the machine.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-web.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Archive for a Web Page</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

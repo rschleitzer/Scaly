@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. The Language Server in an Editor – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-working.html" title="Chapter 3. A Machine dazzle Works On">
+<link rel="next" href="install-web.html" title="Chapter 5. The Archive for a Web Page">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 4. The Language Server in an Editor</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-working.html" title="Chapter 3. A Machine dazzle Works On"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-web.html" title="Chapter 5. The Archive for a Web Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-editor" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>The Language Server in an Editor</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-editor.html#appendix-building-editor"><span class="label">4.1. </span>The extension for an editor</a></li>
+<li class="section"><a href="install-editor.html#install-editor-programs"><span class="label">4.2. </span>Which programs the extension starts</a></li>
+<li class="section"><a href="install-editor.html#install-editor-other"><span class="label">4.3. </span>Another editor</a></li>
+<li class="section"><a href="install-editor.html#install-editor-keeping"><span class="label">4.4. </span>A newer extension, and taking it away</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-editor-indexterm-1" class="indexterm"></span>The language server <b class="command">dssslls</b> checks a
+    stylesheet while it is written, completes names, says what a name
+    is and where it is defined, and runs the engine from the editor.
+    It is a program, and an editor that speaks the Language Server
+    Protocol starts it and talks to it over its standard input and
+    output. For Visual Studio Code there is an extension that brings
+    the server along; any other editor is told where the installed
+    program lies. What the server then does is the subject of a
+    chapter of the <cite class="citetitle">User's Guide</cite>
+    (<a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor” in <cite>User's Guide</cite></a>); this one gets it into the
+    editor.</p>
+<section id="appendix-building-editor" class="section">
+<h2 class="title"><span class="label">4.1. </span>The extension for an editor</h2>
+<p class="para"><span id="appendix-building-editor-indexterm-1" class="indexterm"></span><span id="appendix-building-editor-indexterm-2" class="indexterm"></span>For Visual Studio Code the sources have an extension, in the
+      directory <code class="filename">editors/<wbr>vscode</code>: a manifest, a
+      grammar that colours a stylesheet before the server has answered,
+      and some thirty lines that start the server.</p>
+<p class="para"><span id="appendix-building-editor-indexterm-3" class="indexterm"></span>A release has the extension as packages the editor installs,
+      one for each of the six systems, with that system's
+      <b class="command">dssslls</b> and <b class="command">dazzle</b> and the
+      file <code class="filename">xml.dcl</code> inside it:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable">version</var>-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">The version is the extension's own. After each release the
+      same packages are laid out at scaly.io under names that have no
+      version and so stay,
+      <code class="filename">dsssl-<wbr>vscode-<wbr><var class="replaceable">target</var>.vsix</code>,
+      and that is where the extension is installed from:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fLO https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+$ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+PS&#62; <kbd class="userinput">iwr https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix -OutFile dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+PS&#62; <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">The file <code class="filename">dsssl-<wbr>vscode.txt</code> in the same
+      place names the release the packages are of, and the page
+      <code class="literal">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>dazzle/<wbr>vscode/</code> has the lines
+      for each system. The target is the name
+      Visual Studio Code knows a system by, which is not always the
+      name the archive of the programs has:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The archive of the programs</th>
+<th class="entry" scope="col">The package of the extension</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>aarch64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>x86_64.zip</code></td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>in32-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>arm64.zip</code></td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>in32-<wbr>arm64.vsix</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">An extension installed from such a package starts the
+      programs it brought along, unless its settings name others, and
+      reads the <code class="filename">xml.dcl</code> it brought before a
+      document in XML where the folder of the workspace has none. It
+      needs no installation of dazzle beside it and fetches nothing
+      when it is first used: it works without the network, and it runs
+      nothing it did not come with. A seventh package,
+      <code class="filename">dsssl-<wbr><var class="replaceable">version</var>.vsix</code>
+      without a target, has no program in it and is for every other
+      system; it starts the <b class="command">dssslls</b> and the
+      <b class="command">dazzle</b> of the search path; at scaly.io it is
+      <code class="filename">dsssl-<wbr>vscode.vsix</code>. The extension is
+      not in the editor's Marketplace, so nothing brings a newer one by
+      itself: the same lines, run again, do.</p>
+<p class="para">None of the lines of this section was run for this book,
+      which was written without fetching anything: the first needs a
+      release and the others what lies at scaly.io; they are as the
+      extension's own description gives them. How the extension is
+      started from a checkout and how its packages are made is in the
+      <cite class="citetitle">Developer's Guide</cite>
+      (<a class="xref" href="dev-lsp.html">Chapter 18, “The Language Server” in <cite>Developer's Guide</cite></a>).</p>
+</section>
+<section id="install-editor-programs" class="section">
+<h2 class="title"><span class="label">4.2. </span>Which programs the extension starts</h2>
+<p class="para"><span id="install-editor-programs-indexterm-1" class="indexterm"></span>The package for a system starts the two programs inside it.
+      Two settings of the editor name others,
+      <code class="literal">dsssl<wbr>.server</code> for the language server and
+      <code class="literal">dsssl<wbr>.engine</code> for the engine, each by the path
+      of a program: an engine built from a checkout, or the programs
+      of another release under their own directory. Left as they
+      come, <code class="literal">dssslls</code> and <code class="literal">dazzle</code>,
+      they mean the programs the extension brought, and for the
+      package without a program those of the search path, which is
+      where the installation of
+      <a class="xref" href="install-programs.html">Chapter 2</a> has put them. An editor
+      started from a menu and not from a terminal may have another
+      search path than the shell; where the extension then finds no
+      server, the two settings name the programs outright,
+      <code class="filename">.dazzle/<wbr>bin/<wbr>dssslls</code> and
+      <code class="filename">.dazzle/<wbr>bin/<wbr>dazzle</code> under the home
+      directory.</p>
+<p class="para">That the extension works is seen in a file that ends in
+      <code class="filename">.dsl</code>: its words are coloured, a mistake in
+      it is underlined a moment after it is typed, and the editor's
+      list of commands has four that begin with
+      <span class="quote">“DSSSL:”</span>. <a class="xref" href="language-server.html#language-server-editors">Section 38.11, “Setting up an editor” in <cite>User's Guide</cite></a>
+      names the commands and the other settings.</p>
+</section>
+<section id="install-editor-other" class="section">
+<h2 class="title"><span class="label">4.3. </span>Another editor</h2>
+<p class="para"><span id="install-editor-other-indexterm-1" class="indexterm"></span><span id="install-editor-other-indexterm-2" class="indexterm"></span>Every editor that speaks the protocol can use the server,
+      and its own manual says how a server is registered. What it is
+      told is always the same: the program is
+      <b class="command">dssslls</b>, started without arguments, which an
+      installed release has in <code class="filename">.dazzle<span class="nb">/b</span>in</code> beside
+      the engine; the files are those of stylesheets, and the language
+      is called <code class="literal">dsssl</code>.
+      <a class="xref" href="language-server.html#language-server-editors">Section 38.11, “Setting up an editor” in <cite>User's Guide</cite></a> has the rest, with a
+      script of forty lines that speaks to the server from a terminal
+      and serves to try it without any editor.</p>
+<p class="para">A program that only wants to know what the server knows of
+      the language, its forms, procedures, flow object classes and
+      characteristics, asks it once and reads the answer:
+      <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> prints it as JSON and
+      ends (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Section A.6, “How this appendix is made” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-editor-keeping" class="section">
+<h2 class="title"><span class="label">4.4. </span>A newer extension, and taking it away</h2>
+<p class="para"><span id="install-editor-keeping-indexterm-1" class="indexterm"></span>The extension is its own installation. It is not renewed
+      when the programs of <a class="xref" href="install-programs.html">Chapter 2</a> are, and
+      a newer release of dazzle reaches the editor only by the lines
+      above, run again: the editor puts the newer package in the place
+      of the older. The file
+      <code class="filename">dsssl-<wbr>vscode.txt</code> at scaly.io says which
+      release the packages there are of, and the editor's list of
+      extensions the version of the one installed.</p>
+<p class="para">It is taken away in the editor, from that list, or by the
+      editor's command line with the name the extension has there, its
+      publisher and its own name:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --uninstall-extension dazzle.dsssl</kbd></pre>
+<p class="para">Nothing of it lies outside the editor's own directory of
+      extensions; the programs it brought go with it. The line was not
+      run for this book.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-working.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. A Machine dazzle Works On</span></a><a rel="next" class="next" href="install-web.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Archive for a Web Page</span></a></nav>
+</footer>
+</body>
+</html>

@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 38. Writing Stylesheets in an Editor</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 38. Writing Stylesheets in an Editor</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html" title="Chapter 37. Extensions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -70,7 +70,7 @@
       same repository as the engine. It comes with the engine: the
       lines of <a class="xref" href="first-run.html#first-run-setup">Section 1.2</a> installed it beside
       <b class="command">dazzle</b>, and it is built the same way
-      (<a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a>). Two properties set it apart
+      (<a class="xref" href="dev-building.html">Chapter 2, “Building dazzle” in <cite>Developer's Guide</cite></a>). Two properties set it apart
       from a syntax table for an editor.</p>
 <p class="para">It does not carry a description of the language. The engine is
       linked into it, and when it starts it asks the engine's own
@@ -104,43 +104,43 @@
       in:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
  20 
-
-
-
-
+ 21 
+ 22 
+ 23 
+ 24 
  25 
-
-
-
-
+ 26 
+ 27 
+ 28 
+ 29 
  30 
-
-
-
-
+ 31 
+ 32 
+ 33 
+ 34 
  35 
-
-
-
+ 36 
+ 37 
+ 38 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
   &#60;!ENTITY sizes SYSTEM <span class="s">"sizes.scm"</span>&#62;
@@ -184,17 +184,17 @@
       stylesheet and no stylesheet by itself:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
+ 11 
+ 12 
 </pre><pre class="programlisting">
 <code class="language-dsssl"><span class="c">;; The sizes of the memo, in one place.</span>
 
@@ -215,43 +215,43 @@
       things wrong with it:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
  20 
-
-
-
-
+ 21 
+ 22 
+ 23 
+ 24 
  25 
-
-
-
-
+ 26 
+ 27 
+ 28 
+ 29 
  30 
-
-
-
-
+ 31 
+ 32 
+ 33 
+ 34 
  35 
-
-
-
+ 36 
+ 37 
+ 38 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
@@ -425,26 +425,26 @@ dazzle:open.dsl:7:0:E: missing closing parenthesis</pre>
         write the memo as HTML with a comment at its head:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
  20 
-
+ 21 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
@@ -510,19 +510,19 @@ $ <kbd class="userinput">python3 ask.py problems markup-right.dsl &#38;&#38; daz
         <code class="filename">signs.dsl</code> has three of them:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 &#60;!-- The memo, a second try. --&#62;
@@ -603,31 +603,31 @@ dashes.dsl:2:15: error: two hyphens end a comment of SGML: behind them only whit
         otherwise, when it comes to it:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
  20 
-
-
-
-
+ 21 
+ 22 
+ 23 
+ 24 
  25 
-
+ 26 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
@@ -723,34 +723,34 @@ traps.dsl:19:24: Ask for the element of the document: (node-property 'document-e
         has, one it has not, and a characteristic:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
-
-
-
-
+ 16 
+ 17 
+ 18 
+ 19 
  20 
-
-
-
-
+ 21 
+ 22 
+ 23 
+ 24 
  25 
-
-
-
-
+ 26 
+ 27 
+ 28 
+ 29 
  30 
 </pre><pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
@@ -1102,17 +1102,17 @@ $ <kbd class="userinput">python3 ask.py indent ragged.dsl</kbd>
       kind the server could not see before:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   3 
-
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
-
-
+ 11 
+ 12 
+ 13 
+ 14 
  15 
 </pre><pre class="programlisting">
 <code class="language-dsssl">(<span class="k">element</span> memo
@@ -1229,8 +1229,9 @@ $ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="repla
       <code class="filename">.xml</code>, and where the setting names an
       <code class="filename">xml.dcl</code> that does not lie in the folder. A
       declaration that does lie there goes first.
-      <a class="xref" href="appendix-building.html#appendix-building-editor">Section D.5</a> has the names of the
-      files and says how the extension is built.</p>
+      <a class="xref" href="install-editor.html#appendix-building-editor">Section 4.1, “The extension for an editor” in <cite>Installation</cite></a> has the names of the
+      files, and <a class="xref" href="dev-lsp.html">Chapter 18, “The Language Server” in <cite>Developer's Guide</cite></a> says how the extension is
+      built.</p>
 <p class="para">The extension is small: a declaration that files ending in
       <code class="filename">.dsl</code> or <code class="filename">.dsssl</code>, and
       files that begin with the document type declaration of a

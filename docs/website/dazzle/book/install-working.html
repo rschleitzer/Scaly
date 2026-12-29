@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. A Machine dazzle Works On – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-programs.html" title="Chapter 2. Installing the Programs">
+<link rel="next" href="install-editor.html" title="Chapter 4. The Language Server in an Editor">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 3. A Machine dazzle Works On</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-programs.html" title="Chapter 2. Installing the Programs"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-editor.html" title="Chapter 4. The Language Server in an Editor"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-working" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>A Machine dazzle Works On</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-working.html#install-working-first"><span class="label">3.1. </span>A first run</a></li>
+<li class="section"><a href="install-working.html#install-working-kept"><span class="label">3.2. </span>What the engine keeps for itself</a></li>
+<li class="section"><a href="install-working.html#install-working-fonts"><span class="label">3.3. </span>Fonts</a></li>
+<li class="section"><a href="install-working.html#install-working-hyphenation"><span class="label">3.4. </span>Hyphenation patterns</a></li>
+<li class="section"><a href="install-working.html#install-working-catalogs"><span class="label">3.5. </span>Catalogs</a></li>
+<li class="section"><a href="install-working.html#install-working-encodings"><span class="label">3.6. </span>Encodings</a></li>
+</ol>
+</nav>
+<p class="para">The programs are installed; this chapter sees that they run,
+    and then goes through what they find on a machine and what they
+    are told by its environment: the files the engine keeps for
+    itself, fonts, hyphenation patterns, catalogs and encodings. Each
+    of these is described in full in the <cite class="citetitle">User's
+    Guide</cite>, where a stylesheet uses it. Here is what has to
+    be in place on the machine, how one sees that it is, and what is
+    said once and then forgotten.</p>
+<section id="install-working-first" class="section">
+<h2 class="title"><span class="label">3.1. </span>A first run</h2>
+<p class="para"><span id="install-working-first-indexterm-1" class="indexterm"></span><span id="install-working-first-indexterm-2" class="indexterm"></span>Whether the shell finds the engine is seen by asking it for
+      its options, in a terminal opened after the installation:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle --help</kbd>
+Usage: dazzle [OPTION] SYSID...
+Short options need the same arguments as their long forms.
+...</pre>
+<p class="para">A shell that says it knows no such command has not the
+      directory of the programs on its search path. On macOS and Linux
+      that is the line the installation script said at its end,
+      <code class="literal">export PATH="$HOME/<wbr>.dazzle/<wbr>bin:$PATH"</code>, typed
+      into the terminal for this once and written into the file of the
+      shell the script named for every terminal to come. On Windows the
+      script has put the directory on the search path of the user, and
+      a terminal that was open before does not know it yet.</p>
+<p class="para">The first thing to do with a new engine is then a small run
+      that goes through the parser, the interpreter and a backend. A
+      stylesheet for it, <code class="filename">hello.dsl</code>,</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; A first run of a new build: the parser, the interpreter, a backend.</span>
+(<span class="k">element</span> hello
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraph
+      (process-children)
+      (literal <span class="s">", and six times seven is "</span>
+               (number-&#62;string (* <span class="n">6</span> <span class="n">7</span>))
+               <span class="s">"."</span>))))</code></pre>
+<p class="para">and a document, <code class="filename">hello.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> hello [
+  <span class="d">&#60;!ELEMENT</span> hello (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">hello</span>&#62;The engine was built&#60;/<span class="t">hello</span>&#62;</code></pre>
+<p class="para"><span id="install-working-first-indexterm-3" class="indexterm"></span>The command names the SGML declaration for XML before the
+      document. The file came with the release and lies beside the
+      directory of the programs, <code class="filename">.dazzle/<wbr>xml.dcl</code>;
+      here a copy of it lies in the directory of the run, as it does in
+      every example of these books:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d hello.dsl xml.dcl hello.xml</kbd>
+The engine was built, and six times seven is 42.</pre>
+<p class="para">And with the backend that sets pages, where the first five
+      characters of the file tell a PDF:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf -o hello.pdf -d hello.dsl xml.dcl hello.xml &#38;&#38; head -c 5 hello.pdf</kbd>
+%PDF-</pre>
+<p class="para">(<code class="literal">DAZZLE_<wbr>FONTS=</code> in front keeps the fonts of
+      the machine out of this run, so that it is the same on every
+      machine; <a class="xref" href="install-working.html#install-working-fonts">Section 3.3</a> comes to them.)
+      The tutorial of the <cite class="citetitle">User's Guide</cite> begins
+      at this point (<a class="xref" href="first-run.html">Chapter 1, “A First Run” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-working-kept" class="section">
+<h2 class="title"><span class="label">3.2. </span>What the engine keeps for itself</h2>
+<p class="para"><span id="install-working-kept-indexterm-1" class="indexterm"></span><span id="install-working-kept-indexterm-2" class="indexterm"></span>A stylesheet is an SGML document, and the parser reads it
+      with a document type and a catalog that says where that document
+      type is. The engine carries these files inside itself and lays
+      them out as files the first time it runs, since the parser reads
+      files: into a directory <code class="filename">.cache/<wbr>dazzle</code> under
+      the home directory of the user, the one <code class="literal">HOME</code>
+      names, on Windows <code class="literal">USERPROFILE</code>. A run under a
+      home directory that had nothing leaves these five, where
+      <code class="literal">NUMBER</code> stands for sixteen digits and letters
+      that are made of what the files hold:</p>
+<pre class="screen">
+$ <kbd class="userinput">HOME="$PWD/home" dazzle -t sgml -d count.dsl xml.dcl card.xml &#62; /dev/null 2&#62;&#38;1; (cd home &#38;&#38; find . -type f | sort | sed 's/dsssl-[0-9a-f]*/dsssl-NUMBER/'); rm -r home</kbd>
+./.cache/dazzle/dsssl-NUMBER/builtins.dsl
+./.cache/dazzle/dsssl-NUMBER/catalog
+./.cache/dazzle/dsssl-NUMBER/dsssl.dtd
+./.cache/dazzle/dsssl-NUMBER/fot.dtd
+./.cache/dazzle/dsssl-NUMBER/style-sheet.dtd</pre>
+<p class="para">That is all the engine ever writes that it was not asked to
+      write. A file that is there is taken as it is, so the directory
+      is written once; it may be removed at any time, and the next run
+      lays it out again. An engine of another release whose files
+      differ keeps a directory of its own beside this one, which is why
+      <code class="filename">.cache/<wbr>dazzle</code> belongs to every dazzle of a
+      user and not to one installation
+      (<a class="xref" href="install-keeping.html#install-keeping-remove">Section 6.5</a>).</p>
+<p class="para">Where neither variable names a home directory, the scratch
+      directory of the system takes its place. Where one is named and
+      cannot be written to, as for a user a service runs as, the
+      engine says that its catalog could not be written and reads no
+      stylesheet; such a run is given a directory by setting
+      <code class="literal">HOME</code> in front of it.</p>
+</section>
+<section id="install-working-fonts" class="section">
+<h2 class="title"><span class="label">3.3. </span>Fonts</h2>
+<p class="para"><span id="ix.install-working-fonts.1" class="indexterm"></span>The backend that writes PDF sets text in the fonts of the
+      machine it runs on and embeds what it used in the file. It
+      brings no font of its own. The first time a document asks for a
+      font it looks through the directories in which the systems keep
+      theirs, <code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code> and
+      <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code> on macOS,
+      <code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code> and
+      <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code> on Linux, the
+      directory <code class="filename">Fonts</code> of Windows, and those a
+      user has under the home directory, and takes the files that end
+      in <code class="filename">.ttf</code> or <code class="filename">.otf</code>
+      (<a class="xref" href="fonts.html#fonts-finding">Section 19.2, “How a family is found” in <cite>User's Guide</cite></a> has the list and the rule). So
+      a font is installed for dazzle as it is installed for the
+      system: by the system's own means, or by laying the file into
+      one of those directories. Nothing has to be registered.</p>
+<p class="para"><span id="install-working-fonts-indexterm-2" class="indexterm"></span>Two things decide what a machine needs. A stylesheet names
+      families, and where a family is not there the engine takes
+      another of its kind: for a serif face Times New Roman, then
+      Liberation Serif, then DejaVu Serif, and likewise for the sans
+      serif and the typewriter faces
+      (<a class="xref" href="fonts.html#fonts-fallback">Section 19.3, “When the family is not there” in <cite>User's Guide</cite></a>). And where none of those is
+      there either, it sets in the standard fonts that every PDF reader
+      has, Times, Helvetica and Courier, without embedding anything
+      and without a word. A macOS or a Windows has the first family of
+      each row. A Linux as it is installed on a server often has no
+      font at all, and the pages of every document then come out in
+      the standard fonts: correct, and not what the stylesheet asked
+      for. The Liberation fonts have the widths of the families
+      stylesheets most often name, and DejaVu has characters those
+      lack; the two are in the packages of every distribution
+      (<code class="literal">fonts-<wbr>liberation</code> and
+      <code class="literal">fonts-<wbr>dejavu<span class="nb">-c</span>ore</code> on Debian and Ubuntu, under
+      similar names elsewhere).</p>
+<p class="para"><span id="install-working-fonts-indexterm-3" class="indexterm"></span>Which fonts a PDF was set in is read from the file itself:
+      each font is named there, in the clear. On a machine made to
+      look as if it had none, the greeting of
+      <code class="filename">greeting.xml</code> is set in one of the standard
+      fonts:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir none; SP_ENCODING=utf-8 DAZZLE_FONTS=none dazzle -t pdf -o greeting.pdf -d count.dsl xml.dcl greeting.xml; LC_ALL=C grep -a -o '/BaseFont */[A-Za-z0-9+-]*' greeting.pdf | sort -u; rmdir none</kbd>
+/BaseFont /Helvetica</pre>
+<p class="para">A font of the machine that was embedded is named with six
+      capital letters and a plus sign before its name, as
+      <code class="literal"><span class="nb">/B</span>aseFont <span class="nb">/A</span>AAAAA+<wbr>ArialMT</code>. A document set on
+      a new machine is worth this one look.</p>
+<p class="para">The variable <span id="install-working-fonts-indexterm-4" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code>, as in the
+      command above, names directories for the engine to look in
+      <em class="emphasis">instead of</em> the system's, several separated
+      by colons (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1, “Fonts of one's own” in <cite>User's Guide</cite></a>). It is the way to
+      set a document in fonts that are kept with the project, to the
+      same pages on every machine; a directory that is empty, or the
+      variable set to nothing, gives the standard fonts. Font
+      collections, files that end in <code class="filename">.ttc</code>, are
+      not read, wherever they lie.<span id="install-working-fonts-indexterm-5" class="indexterm"></span></p>
+</section>
+<section id="install-working-hyphenation" class="section">
+<h2 class="title"><span class="label">3.4. </span>Hyphenation patterns</h2>
+<p class="para"><span id="install-working-hyphenation-indexterm-1" class="indexterm"></span>The engine divides a word at the end of a line only where
+      it knows the places, and it carries the knowledge of no language.
+      It reads hyphenation patterns from files, in the form in which
+      TeX has them: the text files of the collection
+      <code class="literal">hyph<span class="nb">-u</span>tf8</code>, one for a language, named
+      <code class="filename">hyph-<var class="replaceable">language</var><wbr>.pat.txt</code>
+      or
+      <code class="filename">hyph-<var class="replaceable">language</var>-<wbr><var class="replaceable">country</var><wbr>.pat.txt</code>
+      in small letters, with a file of exceptions ending in
+      <code class="filename">.hyp.txt</code> beside it where the language has
+      one. They are the work of their authors, each under a licence of
+      its own, and none is handed out with dazzle: whoever sets a
+      language fetches its file, reads its licence, and lays it into a
+      directory of the machine.</p>
+<p class="para">The engine is told of that directory by the variable
+      <span id="install-working-hyphenation-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>HYPHENATION</code>, several directories
+      separated by colons:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_HYPHENATION=$HOME/hyphenation dazzle -t pdf -o book.pdf -d book.dsl xml.dcl book.xml</kbd></pre>
+<p class="para">Without the variable no word is divided by patterns, and
+      nothing says so; and with it only where the stylesheet asks for
+      divided words and says the language of the text.
+      <a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8, “Hyphenation” in <cite>User's Guide</cite></a> has both, with a
+      language invented for the purpose, so that the example needs
+      nobody's patterns. The line above is one of those this book does
+      not run, for the same reason.</p>
+</section>
+<section id="install-working-catalogs" class="section">
+<h2 class="title"><span class="label">3.5. </span>Catalogs</h2>
+<p class="para"><span id="ix.install-working-catalogs.1" class="indexterm"></span>A document names its document type by a file, by a public
+      identifier, or by both, and the parser has to find the file. A
+      document type beside the document is found without help. One
+      that is kept once for all the documents of a machine, as
+      DocBook's usually is, is found through a
+      catalog: a text file that says for a
+      public identifier where its file lies. The card of
+      <code class="filename">card.xml</code> names a document type that does
+      not lie beside it:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> greeting PUBLIC <span class="s">"-//Example//DTD Greeting//EN"</span> <span class="s">"greeting.dtd"</span>&#62;
+&#60;<span class="t">greeting</span>&#62;A card&#60;/<span class="t">greeting</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl card.xml; status=$?; echo; echo "status $status"</kbd>
+dazzle:card.xml:2:71:E: cannot open "greeting.dtd" (No such file or directory)
+dazzle:card.xml:2:71:E: DTD did not contain element declaration for document type name
+dazzle:card.xml:3:9:E: element "greeting" undefined
+A card: 6 characters
+status 1</pre>
+<p class="para">The directory <code class="filename">shared</code> stands for the
+      place where a machine keeps its document types. It has the file
+      and a catalog that names it:</p>
+<pre class="programlisting">
+<code>-- the document types this machine keeps in one place --
+OVERRIDE YES
+PUBLIC "-//Example//DTD Greeting//EN" "greeting.dtd"</code></pre>
+<p class="para">The first entry makes the public identifier count where a
+      document gives a file name as well, as every XML document must.
+      Named in the variable <span id="install-working-catalogs-indexterm-2" class="indexterm"></span><code class="literal">SGML_CATALOG_<wbr>FILES</code>, the
+      catalog is read by every run, from whatever directory it is
+      started:</p>
+<pre class="screen">
+$ <kbd class="userinput">SGML_CATALOG_FILES=shared/catalog dazzle -t sgml -d count.dsl xml.dcl card.xml; echo</kbd>
+A card: 6 characters</pre>
+<p class="para">Several catalogs are separated by colons, on Windows by
+      semicolons. A file named <code class="filename">catalog</code> in the
+      directory of a document is read without being named, and so is
+      one beside a stylesheet for that stylesheet; the option
+      <code class="option"><span class="nb">-c</span></code> names one for a single run.
+      <a class="xref" href="command-line.html#command-line-catalogs">Section 33.7, “Catalogs” in <cite>User's Guide</cite></a> has the entries a
+      catalog may hold and the order in which catalogs count.</p>
+<p class="para">One catalog comes with the release:
+      <code class="filename">.dazzle/<wbr>dsssl/<wbr>catalog</code>, which names the
+      document types that read a stylesheet. The engine does not need
+      it, since it keeps its own
+      (<a class="xref" href="install-working.html#install-working-kept">Section 3.2</a>). It is there for the
+      parser <b class="command">onsgmls</b> and for any other SGML tool
+      that is to read a stylesheet as the document it is, and such a
+      tool is told of it the same way, by
+      <code class="literal">SGML_CATALOG_<wbr>FILES</code>.<span id="install-working-catalogs-indexterm-3" class="indexterm"></span></p>
+</section>
+<section id="install-working-encodings" class="section">
+<h2 class="title"><span class="label">3.6. </span>Encodings</h2>
+<p class="para"><span id="ix.install-working-encodings.1" class="indexterm"></span>Unless it is told otherwise, the parser reads a file as a
+      sequence of single bytes. A document in UTF-8 that keeps to
+      ASCII comes through unharmed. The first character beyond it does
+      not: it is two or three bytes, read as two or three characters,
+      some of which are no characters of a document at all. The
+      greeting has three such characters:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> greeting [
+  <span class="d">&#60;!ELEMENT</span> greeting (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">greeting</span>&#62;Grüße – the engine is installed&#60;/<span class="t">greeting</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl greeting.xml; status=$?; echo; echo "status $status"</kbd>
+dazzle:greeting.xml:5:15:E: non SGML character number 159
+dazzle:greeting.xml:5:19:E: non SGML character number 128
+dazzle:greeting.xml:5:20:E: non SGML character number 147
+Grüße – the engine is installed: 35 characters
+status 1</pre>
+<p class="para">The text looks right in a terminal, because the bytes went
+      out as they came in, and it is wrong all the same: the engine
+      counted 35 characters where the text has 31, and a backend that
+      sets pages would have set each byte as a character. The variable
+      <span id="install-working-encodings-indexterm-2" class="indexterm"></span><code class="literal">SP_ENCODING</code> names the encoding of every file
+      a run reads and of what it writes:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d count.dsl xml.dcl greeting.xml; echo</kbd>
+Grüße – the engine is installed: 31 characters</pre>
+<p class="para">The value <code class="literal">XML</code> reads each file in the
+      encoding its XML declaration states.
+      <a class="xref" href="command-line.html#command-line-encoding">Section 33.11, “Encodings and line ends” in <cite>User's Guide</cite></a> lists the names that are
+      known; the encoding declaration of an XML document alone, with
+      the variable not set, changes nothing.</p>
+<p class="para"><span id="install-working-encodings-indexterm-3" class="indexterm"></span>Whoever works with documents beyond ASCII sets the variable
+      once for the shell, in the file the line for the search path
+      went into, and on Windows for the user:</p>
+<pre class="screen">
+$ <kbd class="userinput">export SP_ENCODING=utf-8</kbd>
+PS&#62; <kbd class="userinput">[Environment]::SetEnvironmentVariable('SP_ENCODING', 'utf-8', 'User')</kbd></pre>
+<p class="para">The same goes for <code class="literal">SGML_CATALOG_<wbr>FILES</code> and
+      <code class="literal">DAZZLE_<wbr>HYPHENATION</code>, which describe the
+      machine. A build that is to give the same result on every
+      machine says them itself, in front of each command or in its own
+      script, and relies on no shell's file. The two lines stand here
+      as they are typed and were not run for this book.
+      <a class="xref" href="command-line.html#command-line-environment">Section 33.12, “The environment” in <cite>User's Guide</cite></a> is the list of every
+      variable the programs read.<span id="install-working-encodings-indexterm-4" class="indexterm"></span></p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-programs.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Installing the Programs</span></a><a rel="next" class="next" href="install-editor.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Language Server in an Editor</span></a></nav>
+</footer>
+</body>
+</html>

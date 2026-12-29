@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15. The Engine That Keeps – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="prev" href="dev-pages.html" title="Chapter 14. Writing the Page Description">
+<link rel="next" href="dev-cli.html" title="Chapter 16. The Command Line, From the Arguments to the Status">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 15. The Engine That Keeps</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-pages.html" title="Chapter 14. Writing the Page Description"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-cli.html" title="Chapter 16. The Command Line, From the Arguments to the Status"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-session" class="chapter">
+<h1 class="title"><span class="label">Chapter 15. </span>The Engine That Keeps</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-session.html#dev-session-way"><span class="label">15.1. </span>From a Call of the Session Down to the Builder</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept"><span class="label">15.2. </span>What Is Kept, and Where</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-kept-bytes"><span class="label">15.2.1. </span>The Stylesheet: The Bytes of the Module's Memory</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-record"><span class="label">15.2.2. </span>The <code class="classname">Kept</code>: What One Run Hands the Next</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-builder"><span class="label">15.2.3. </span>The Builder: A Tree, a Pool and the Pages</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-captures"><span class="label">15.2.4. </span>The Captures: What the Process Context Was at an Element</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-dtd"><span class="label">15.2.5. </span>The Document Type: Taken by a Change, Read by a Setting</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-held"><span class="label">15.2.6. </span>In the Session: The Pages as They Were Said Last</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-set"><span class="label">15.3. </span>A Whole Setting</a></li>
+<li class="section"><a href="dev-session.html#dev-session-numbers"><span class="label">15.4. </span>An Element Is Known by a Number That Stays</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type"><span class="label">15.5. </span>A Key</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-type-retype"><span class="label">15.5.1. </span><code class="methodname">retype</code>: The Texts Made Anew at the End of the Pool</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type-fill"><span class="label">15.5.2. </span><code class="methodname">fill</code>: The First Text of an Element That Had None</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type-again"><span class="label">15.5.3. </span><code class="methodname">set_again</code>: Laid Out, Compared, Written</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-change"><span class="label">15.6. </span>A Change</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-change-records"><span class="label">15.6.1. </span>The Records: What Every Element Made</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-take"><span class="label">15.6.2. </span><code class="methodname">take_node</code>: An Element Taken As It Was</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-resume"><span class="label">15.6.3. </span>The Element Processed by Itself</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-shown"><span class="label">15.6.4. </span>An Element That Another One Shows</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-provisional"><span class="label">15.7. </span>What Is Provisional, From the Engine's Side</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence"><span class="label">15.8. </span>A Page Sequence Laid Out by Itself</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-sequence-bounds"><span class="label">15.8.1. </span>What the Layout Notes</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence-part"><span class="label">15.8.2. </span><code class="methodname">lay_part</code>: One Sequence Set Again</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence-quick"><span class="label">15.8.3. </span><code class="methodname">quick_set</code> and Its Three Checks</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-answer"><span class="label">15.9. </span>What Is Answered</a></li>
+<li class="section"><a href="dev-session.html#dev-session-shift"><span class="label">15.10. </span>Pages Not Written, and the Indexes in Them</a></li>
+<li class="section"><a href="dev-session.html#dev-session-memory"><span class="label">15.11. </span>Memory</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-memory-reserved"><span class="label">15.11.1. </span>What Is Reserved: For a Setting, and Room for the Changes</a></li>
+<li class="section"><a href="dev-session.html#dev-session-memory-anew"><span class="label">15.11.2. </span>The Session Sets Whole by Itself</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-limits"><span class="label">15.12. </span>What Is Not Done</a></li>
+<li class="section"><a href="dev-session.html#dev-session-hold"><span class="label">15.13. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-own-region"><span class="label">15.13.1. </span>What a Kept Run Makes Lies on the Region It Was Given, and What the Builder Keeps Lies on the Builder's</a></li>
+<li class="section"><a href="dev-session.html#dev-session-one-run"><span class="label">15.13.2. </span>An Interpreter Serves One Run of a Document, and a Change of That Document Gives Nothing Back</a></li>
+<li class="section"><a href="dev-session.html#dev-session-through-ids"><span class="label">15.13.3. </span>An Index From the Grove Becomes a Number Through <code class="methodname">id_of</code>, a Number Leaves Through <code class="methodname">says</code>, and the Grove's Index Is Never Changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-pool-place"><span class="label">15.13.4. </span>A Place in the Pool Does Not Say What a Text Is</a></li>
+<li class="section"><a href="dev-session.html#dev-session-refuse-first"><span class="label">15.13.5. </span>A Key Is Refused Before Anything Is Changed, and It Names a Whole Run</a></li>
+<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>What Is Taken Is What Was Recorded, and a State Carried From Sibling to Sibling Is a Reason to Refuse</a></li>
+<li class="section"><a href="dev-session.html#dev-session-captured"><span class="label">15.13.7. </span>What the Context or the Builder Carries Into an Element Is in the Capture or the Record, and What a Resume Changed Is Put Back</a></li>
+<li class="section"><a href="dev-session.html#dev-session-stamped"><span class="label">15.13.8. </span>Content That Reaches the Builder Late Is Stamped</a></li>
+<li class="section"><a href="dev-session.html#dev-session-mark-only"><span class="label">15.13.9. </span>Only an Element Whose Record Is Nothing but Its Mark Is Processed From the Element That Shows It</a></li>
+<li class="section"><a href="dev-session.html#dev-session-in-parent"><span class="label">15.13.10. </span>What Changed Is in the Element the Caller Names, and the Engine Cannot Check It</a></li>
+<li class="section"><a href="dev-session.html#dev-session-state"><span class="label">15.13.11. </span>A Field the Layout Carries From Block to Block Is in <code class="methodname">bound_<wbr>state</code> and <code class="methodname">bound_<wbr>restore</code>, at the Same Place, Live or Dead by What Reads It</a></li>
+<li class="section"><a href="dev-session.html#dev-session-refs"><span class="label">15.13.12. </span>What One Sequence Reads of Another's Layout Is Marked in <code class="property">page_refs</code>, or Is a Reason Not to Be Quick</a></li>
+<li class="section"><a href="dev-session.html#dev-session-ops-order"><span class="label">15.13.13. </span>The Operations of the Pages Stay One Behind the Other, in the Order of the Pages</a></li>
+<li class="section"><a href="dev-session.html#dev-session-balance-anew"><span class="label">15.13.14. </span>A Setting Measures Without the Heights of the Setting Before</a></li>
+<li class="section"><a href="dev-session.html#dev-session-both-shifts"><span class="label">15.13.15. </span>Whatever a Page Says by an Element's Index Is in <code class="function">shift_page</code> and in <code class="function">shift_line</code></a></li>
+<li class="section"><a href="dev-session.html#dev-session-declared"><span class="label">15.13.16. </span>Only a Change Takes the Document Type, and Only for the Document Itself</a></li>
+<li class="section"><a href="dev-session.html#dev-session-setting-took"><span class="label">15.13.17. </span>Memory That Grew Means a New Instance, and What Is Reserved for a Setting Is What a Setting Took</a></li>
+<li class="section"><a href="dev-session.html#dev-session-fixture"><span class="label">15.13.18. </span>A Fixture for the Session Chooses by What an Element Holds, Never by What Counts On</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">15.14. </span>The Tests</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-tests-session"><span class="label">15.14.1. </span><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: Every Call Against a Run of the Whole Document</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-long"><span class="label">15.14.2. </span><code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>: The Work of a Key, Counted</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-resident"><span class="label">15.14.3. </span><code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: The Ground Under a Session</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-probe"><span class="label">15.14.4. </span>The Probe for a Change Here</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-session-indexterm-1" class="indexterm"></span><span id="dev-session-indexterm-2" class="indexterm"></span>A program is started, sets a document and ends. An editor that
+    shows the pages of a document while it is written -- dazy is one --
+    cannot have that for every key: a book of some hundred pages with a
+    large stylesheet takes most of a second, and a key is to be on the
+    page before the next one. So the engine is also a library whose
+    instance stays (<a class="xref" href="dev-web.html">Chapter 17</a>), and over it stands a
+    class, <code class="classname">Session</code>, that keeps between two calls
+    what need not be made again: the stylesheet loaded, the tree of
+    flow objects the stylesheet made of the document, and the pages.
+    With them it answers three calls of three sizes. It sets a document
+    whole. It answers a key by making the texts of one element anew and
+    breaking the lines of its paragraph again. And it answers a change
+    of elements by processing one element again, with everything else
+    taken as it was made before. For the two small ones it lays out one
+    page sequence where that is exact, says only the pages that differ,
+    and gives the memory back when the changes have used up what they
+    may.</p>
+<p class="para">The user's book shows the three calls from outside
+    (<a class="xref" href="browser.html#browser-session">Section 39.5, “A session: a document that is edited” in <cite>User's Guide</cite></a>); this chapter says how they are
+    done and what holds them together. It is the part of the engine
+    with the most rules, because everything here is an economy: each
+    thing that is not done again is right only as long as something
+    else did not change, and the code must know exactly what that
+    something is. The pieces lie in four places:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/e</span>ngine.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Session</code>, in JavaScript: the bytes
+          of the stylesheet loaded, the pages as they were said last,
+          the arithmetic of the memory. Beside it
+          <code class="classname">Engine</code>, which keeps nothing
+          (<a class="xref" href="dev-web.html">Chapter 17</a>), and
+          <code class="function">shift_page</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The entries of the library, from
+          <code class="function">dazzle_<wbr>prepare</code> to
+          <code class="function">dazzle_<wbr>reserve</code>, and the one global
+          between them, <code class="property">kept</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The record <code class="classname">Kept</code> and
+          <code class="methodname">Cli.run_kept</code>: the routine of the
+          command line, run with what is kept. The command line
+          itself is <a class="xref" href="dev-cli.html">Chapter 16</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The builder that sets pages, and in it everything that
+          is done to a tree that stays: the numbers of the elements,
+          the records of what each made, a key
+          (<code class="methodname">retype</code>,
+          <code class="methodname">fill</code>), a change
+          (<code class="methodname">again_<wbr>begin</code> to
+          <code class="methodname">finish_<wbr>again</code>), a page sequence laid
+          out by itself (<code class="methodname">lay_part</code>,
+          <code class="methodname">quick_set</code>). The process context's
+          part is in
+          <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>
+          (<code class="classname">NodeCapture</code>), and one hook each in
+          <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FotSink<wbr>.scaly</code>
+          and in the parser.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Three words are used throughout as the code uses them. A
+    <em class="emphasis">setting</em> is the whole document processed and
+    laid out (<code class="methodname">Session.set</code>). A
+    <em class="emphasis">key</em> is a change of the text of one element
+    and nothing else (<code class="methodname">Session.type</code>). A
+    <em class="emphasis">change</em> is anything more: elements that came,
+    went or stand in another (<code class="methodname">Session<wbr>.change</code>).
+    And one word has three meanings here and is kept apart: a
+    <em class="emphasis">page</em> is a page of the document; the web page
+    that holds a session is called the caller, or an editor; and a
+    <code class="classname">Page</code> of Scaly, the region of memory a thing
+    is allocated on, is called a region.</p>
+<section id="dev-session-way" class="section">
+<h2 class="title"><span class="label">15.1. </span>From a Call of the Session Down to the Builder</h2>
+<p class="para"><span id="dev-session-way-indexterm-1" class="indexterm"></span>Every method of <code class="classname">Session</code> is one or two
+      calls of an entry of the library, and every entry is a few lines
+      around the builder or around a run of the command line. A reader
+      who follows a call starts here:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Entry</th>
+<th class="entry" scope="col">What it does</th>
+<th class="entry" scope="col">What it answers</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">dazzle_run</code></td>
+<td class="entry">a run of the program's kind, nothing kept (<a class="xref" href="dev-web.html">Chapter 17</a>)</td>
+<td class="entry">what the program would end with</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>prepare</code></td>
+<td class="entry">a run that ends when the stylesheet is loaded; makes the <code class="classname">Kept</code></td>
+<td class="entry">0 when it is loaded</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_set</code></td>
+<td class="entry">a run with the interpreter that <code class="function">dazzle_<wbr>prepare</code> left: the document parsed, processed, laid out, its pages written apart; the builder stays</td>
+<td class="entry">what the program would end with; -1 without a stylesheet loaded; -2 where the interpreter has served a run and the memory was not put back</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_type</code></td>
+<td class="entry"><code class="methodname">PdfFOTBuilder<wbr>.retype</code>, then <code class="methodname">PdfFOTBuilder<wbr>.set_<wbr>again</code></td>
+<td class="entry">0; 1 where it cannot be had from what is kept, and nothing is changed; -1 where nothing is kept; 2 where the description could not be written</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>change</code></td>
+<td class="entry">a run of the changed document into the builder kept, by the interpreter of the run before</td>
+<td class="entry">what the program would end with; -1 where nothing is kept; 3 where what was kept did not serve</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>resumed</code>, <code class="function">dazzle_<wbr>declared</code></td>
+<td class="entry">how the last change ran</td>
+<td class="entry">1 where it was processed from an element the context was kept for; 1 where it took the document type of the run before</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_laid</code></td>
+<td class="entry">reads and clears <code class="property">laid</code> of the builder</td>
+<td class="entry">the pages the layout has set since it was asked last</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>reserve</code></td>
+<td class="entry">takes so many bytes from the allocator and gives them back</td>
+<td class="entry">where they lay: what is allocated from now on lies behind everything in use; 0 where they cannot be had</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The arguments of a run are laid into the module's memory as
+      for <code class="function">dazzle_run</code>, one behind the other, each
+      ended by a zero byte. <code class="function">run_with</code> makes the
+      vector a program is started with and calls
+      <code class="methodname">Cli.run_kept</code>, which is
+      <code class="methodname">Cli.run</code> with one argument more: the
+      <code class="classname">Kept</code>. Both end in the same routine,
+      <code class="function">run_main</code>, and every difference between a
+      run of the program and a run for a session is a line there that
+      asks <code class="literal">kept &#60;&#62; null</code>. There are few of
+      them, and <a class="xref" href="dev-cli.html#dev-cli-kept">Section 16.10.4</a> lists those that are
+      about options. The ones that matter here are four: the region a
+      run allocates on is the one the caller gave
+      (<code class="property">page</code> of the <code class="classname">Kept</code>)
+      and not the run's own frame; an interpreter that is handed in is
+      taken and no stylesheet is read; the parse is told to leave its
+      document type and, for a change, is offered the one before; and
+      the builder is told to record what the elements make
+      (<code class="methodname">set_recording</code>), is kept when the
+      document is processed (<code class="methodname">keep</code>), or is
+      the one of the run before. (A fifth is small:
+      <code class="methodname">Cli.run_kept</code> does not release the
+      state of the frame mark when it returns, as
+      <code class="methodname">Cli.run</code> does; the interpreter that
+      stays holds it, <a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>.)</p>
+<p class="para">A session asks for the page description and nothing else.
+      <code class="methodname">Session.set</code> throws unless its arguments
+      have <code class="option"><span class="nb">-o</span></code> and <code class="option"><span class="nb">--a</span>part</code>
+      (<a class="xref" href="page-description.html#page-description-apart">Section 24.5, “The pages one by one” in <cite>User's Guide</cite></a>): the description is
+      then one line for what the pages share and one line for each
+      page, and a line is what the session holds, compares and hands
+      on. <code class="option"><span class="nb">--o</span>rigins</code> is not asked for, but without it
+      there is nothing to type into: <code class="methodname">retype</code>
+      finds an element's text by the origins, and answers 1 where the
+      builder has none. Any other output is a run of the program's
+      kind: <code class="methodname">Session.run</code> is
+      <code class="methodname">Engine.run</code> in the session's instance
+      (a PDF of the document, say), beside what is kept and without
+      touching it, so that a key can be set after it.</p>
+</section>
+<section id="dev-session-kept" class="section">
+<h2 class="title"><span class="label">15.2. </span>What Is Kept, and Where</h2>
+<p class="para"><span id="dev-session-kept-indexterm-1" class="indexterm"></span>Five things are kept, in three different ways, and the way
+      of each follows from what can go wrong with it.</p>
+<section id="dev-session-kept-bytes" class="section">
+<h3 class="title"><span class="label">15.2.1. </span>The Stylesheet: The Bytes of the Module's Memory</h3>
+<p class="para"><span id="dev-session-kept-bytes-indexterm-1" class="indexterm"></span><span id="dev-session-kept-bytes-indexterm-2" class="indexterm"></span><span id="dev-session-kept-bytes-indexterm-3" class="indexterm"></span>A stylesheet loaded is an
+        <code class="classname">Interpreter</code> with its definitions
+        compiled (<a class="xref" href="dev-rules.html">Chapter 9</a>). It would be the
+        obvious thing to keep that object and hand it to the next
+        run. That is not sound. An interpreter that has styled a
+        document is left with what it worked out for it: the values
+        of definitions it came to compute, the numbers it counted and
+        the memos it kept for the nodes of that grove
+        (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>). Nothing in the engine
+        was made to forget a document, and a second document styled
+        by such an interpreter would meet the remains of the
+        first.</p>
+<p class="para">So the session keeps the interpreter as it is
+        <em class="emphasis">before</em> any document, and keeps it by the
+        one means that needs no cooperation of the engine: the bytes
+        of the module's memory. The first
+        <code class="methodname">Session.set</code> makes a new instance and
+        calls <code class="function">dazzle_<wbr>prepare</code>, a run that ends in
+        <code class="function">run_main</code> right behind the load of the
+        stylesheet (<code class="property">sheet_only</code>) and leaves the
+        interpreter in the <code class="classname">Kept</code>. Then it calls
+        <code class="function">dazzle_<wbr>reserve</code>, which answers where the
+        memory in use ends, and copies the memory from its beginning
+        to a little behind that place
+        (<code class="property">bytes</code>). Before every later
+        <code class="function">dazzle_set</code> with the same arguments it
+        writes those bytes back. The allocator's own tables are among
+        them, so whatever a run before allocated behind them is
+        forgotten in the one stroke, without a single thing being
+        freed: the grove, the builder, the pages, the changed
+        documents read since.</p>
+<p class="para">The interpreter says no to anything else.
+        <code class="function">dazzle_set</code> sets
+        <code class="property">used</code> of the <code class="classname">Kept</code>
+        and answers -2 where it finds it set: the bytes that were put
+        back have it clear, so a second call without them is told
+        apart. The arguments are part of what was loaded
+        (<code class="option"><span class="nb">-V</span></code> defines a variable of the stylesheet):
+        the session keeps them, all but the last, which is the
+        document, as its <code class="property">key</code>, and reads the
+        stylesheet anew in a new instance where they are others.
+        <code class="methodname">Session<wbr>.renew</code> drops the bytes for a
+        caller that wrote a file of the stylesheet.</p>
+</section>
+<section id="dev-session-kept-record" class="section">
+<h3 class="title"><span class="label">15.2.2. </span>The <code class="classname">Kept</code>: What One Run Hands the Next</h3>
+<p class="para"><span id="dev-session-kept-record-indexterm-1" class="indexterm"></span>Everything else is reached from one record, which
+        <code class="function">dazzle_<wbr>prepare</code> makes on a region of its
+        own and the global <code class="property">kept</code> of
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> points at:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Kept
+(
+    <span class="k">var</span> page: pointer[Page]          <span class="c">; the region the run allocates on</span>
+    <span class="k">var</span> sheet_only: bool             <span class="c">; the run ends when the stylesheet is loaded</span>
+    <span class="k">var</span> interp: ref[Interpreter]?    <span class="c">; ... and leaves this</span>
+    <span class="k">var</span> used: bool                   <span class="c">; the interpreter has served a run</span>
+    <span class="k">var</span> pdf: ref[PdfFOTBuilder]?     <span class="c">; the builder that set the pages last</span>
+    <span class="k">var</span> again: bool                  <span class="c">; the document is the one before, CHANGED:</span>
+    <span class="k">var</span> parent: int                  <span class="c">;   in this element, from the element</span>
+    <span class="k">var</span> at: int                      <span class="c">;   `at` on, `now` elements stand</span>
+    <span class="k">var</span> was: int                     <span class="c">;   where `was` stood</span>
+    <span class="k">var</span> now: int
+    <span class="k">var</span> captures: ref[Array[ref[NodeCapture]?]]?   <span class="c">; the context at the elements</span>
+    <span class="k">var</span> capture_page: pointer[Page]  <span class="c">; ... on the region of the whole setting</span>
+    <span class="k">var</span> resumed: int                 <span class="c">; how the last change ran</span>
+    <span class="k">var</span> dtd: ref[DtdKept]?           <span class="c">; the document type the last parse left</span>
+    <span class="k">var</span> dtd_taken: bool              <span class="c">; the last parse took it</span>
+)</code></pre>
+<p class="para">Each entry sets the fields that say what kind of run it
+        asks for and gives the run a fresh region:
+        <code class="function">dazzle_set</code> clears
+        <code class="property">pdf</code>, <code class="property">again</code> and
+        <code class="property">dtd</code>, allocates a region and makes the
+        array of the captures on it;
+        <code class="function">dazzle_<wbr>change</code> sets
+        <code class="property">again</code> and the four numbers and allocates
+        another region. None of these regions is ever released. What a setting
+        allocated goes when the bytes are put back; what a change
+        allocated stays until then, which is the subject of
+        <a class="xref" href="dev-session.html#dev-session-memory">Section 15.11</a>.</p>
+</section>
+<section id="dev-session-kept-builder" class="section">
+<h3 class="title"><span class="label">15.2.3. </span>The Builder: A Tree, a Pool and the Pages</h3>
+<p class="para"><span id="dev-session-kept-builder-indexterm-1" class="indexterm"></span>The PDF backend does not stream. The calls of the flow object
+        tree build a tree of <code class="classname">PdfNode</code>, and
+        <code class="methodname">finish</code> lays that tree out and writes
+        the pages (<a class="xref" href="dev-layout.html#dev-layout-tree">Section 13.1</a>,
+        <a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>). That shape is what makes
+        keeping worth while: the tree is the stylesheet's whole work
+        on the document, and laying it out again asks the stylesheet
+        nothing. A builder that a session keeps
+        (<code class="property">kept</code>) is not thrown away when its pages
+        are written, and holds beside the tree:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the <code class="property">pool</code>, the text of all nodes,
+            and the <code class="property">sources</code>, which say for every
+            stretch of the pool which element's characters it is
+            (<a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>); and to get from a
+            place in the pool back to its node,
+            <code class="property">text_nodes</code> (the text nodes in the
+            order they were made) with
+            <code class="property">text_index</code> (pairs in the pool's
+            order: where a text begins, and its node's place in
+            <code class="property">text_nodes</code>);</p>
+</li>
+<li class="listitem"><p class="para">the pages as they were written last,
+            <code class="property">prev_pages</code> and
+            <code class="property">prev_ops</code>, beside the lists the
+            layout writes into (<code class="property">pages</code>,
+            <code class="property">page_ops</code>): two pairs of lists that
+            change places (<code class="methodname">hold</code>), so that a
+            layout never copies a page to compare it;</p>
+</li>
+<li class="listitem"><p class="para">the numbers of the elements
+            (<a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>) and the records
+            of what each element made
+            (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>);</p>
+</li>
+<li class="listitem"><p class="para">what the layout was at the head and at the end of
+            every page sequence
+            (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>), and the page
+            every element begins on, as the layout that measured
+            found it (<code class="property">known</code>) and as the last
+            layout left it (<code class="property">element_page</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A builder is kept only where the document was processed
+        once. A stylesheet with an indirect sosofo has the document
+        run twice, the second time into a second builder that knows
+        the pages of the first; that one is not kept, and every key
+        and change in such a document is a setting.</p>
+</section>
+<section id="dev-session-kept-captures" class="section">
+<h3 class="title"><span class="label">15.2.4. </span>The Captures: What the Process Context Was at an Element</h3>
+<p class="para"><span id="dev-session-kept-captures-indexterm-1" class="indexterm"></span>To process one element again without the rules of the
+        elements around it, its rule must find what it found the
+        first time: the style stack, the flow objects open, the
+        connections. The process context writes that down when an
+        element is about to be processed, as a
+        <code class="classname">NodeCapture</code>
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>), into
+        <code class="property">captures</code> of the
+        <code class="classname">Kept</code>, at the number the builder knows
+        the element by. The captures lie on
+        <code class="property">capture_page</code>, the region of the run that
+        set the document whole, and the regions of the rule
+        evaluations they point into stay with them.</p>
+</section>
+<section id="dev-session-kept-dtd" class="section">
+<h3 class="title"><span class="label">15.2.5. </span>The Document Type: Taken by a Change, Read by a Setting</h3>
+<p class="para"><span id="dev-session-kept-dtd-indexterm-1" class="indexterm"></span>A run for a session asks its parse to leave the document
+        type when the declaration has ended
+        (<code class="property">dtd_keep</code>), and
+        <code class="function">run_main</code> puts what it left into
+        <code class="property">dtd</code> of the <code class="classname">Kept</code>.
+        The run of a change offers it to its parse
+        (<code class="property">dtd_offer</code>), which takes it where the
+        text of the declaration is, character for character, the text
+        it was read from, and reads no declaration; the parser's side
+        of this, and what else must be in a
+        <code class="classname">DtdKept</code>, is in
+        <a class="xref" href="dev-parser.html#dev-parser-dtd-kept">Section 5.13.12</a>.
+        <code class="property">dtd_taken</code> says whether it was taken, and
+        <code class="property">declared</code> of an answer is the opposite:
+        true where the declaration was read. A setting never takes
+        one: <code class="function">dazzle_set</code> clears the field, and
+        the memory it lay in is gone with the bytes put back.</p>
+<p class="para">The reason is the size of the thing. Reading the document
+        type of DocBook is most of the time and nearly all of the
+        memory of a run over a small document, and memory is not
+        given back between two changes.</p>
+</section>
+<section id="dev-session-kept-held" class="section">
+<h3 class="title"><span class="label">15.2.6. </span>In the Session: The Pages as They Were Said Last</h3>
+<p class="para"><span id="dev-session-kept-held-indexterm-1" class="indexterm"></span>On its own side, in JavaScript, the session holds the line of
+        every page as it last said it (<code class="property">held</code>),
+        the line the pages share (<code class="property">head</code>), and for
+        a page that was not said since elements came or went before
+        its own, the changes its indexes are still to be moved by
+        (<code class="property">moves</code>,
+        <a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>).
+        <code class="methodname">Session.#read</code> reads what the engine
+        wrote, compares each line with the one held, byte for byte,
+        and answers in <code class="property">changed</code> those that are
+        others, each as its number and its bytes. That comparison is
+        the session's own: after a setting the engine writes every
+        page, and which of them a caller must read again is decided
+        here.</p>
+</section>
+</section>
+<section id="dev-session-set" class="section">
+<h2 class="title"><span class="label">15.3. </span>A Whole Setting</h2>
+<p class="para"><span id="dev-session-set-indexterm-1" class="indexterm"></span><span id="dev-session-set-indexterm-2" class="indexterm"></span><code class="methodname">Session.set</code> with arguments it has not
+      seen, step by step:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The instance is dropped and a new one made.
+          <code class="function">dazzle_<wbr>prepare</code> runs the command line
+          as far as the stylesheet. What the stylesheet has to say is
+          in <code class="property">stderr</code> of this call, and is put
+          before the messages of the setting.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">dazzle_<wbr>reserve</code> is asked for what a
+          setting takes and for the room the changes may use
+          (<a class="xref" href="dev-session.html#dev-session-memory">Section 15.11</a>). Its answer is
+          <code class="property">end</code>; the bytes up to there are kept,
+          and <code class="property">size</code> is how large the memory is
+          now.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">dazzle_set</code> runs the command line
+          again. <code class="function">run_main</code> finds an interpreter
+          and reads no stylesheet; it parses the document, builds the
+          grove, makes a <code class="classname">PdfFOTBuilder</code> on the
+          region of this run, tells it
+          <code class="methodname">set_origins</code>,
+          <code class="methodname">set_apart</code> and
+          <code class="methodname">set_recording</code> and hands the
+          process context the array of the captures
+          (<code class="methodname">set_captures</code>). The document is
+          processed from its root. Then the builder is told
+          <code class="methodname">keep</code>, put into
+          <code class="property">pdf</code> of the
+          <code class="classname">Kept</code>, and
+          <code class="methodname">finish</code> lays the tree out
+          (<code class="methodname">set_pages</code>) and writes all
+          pages.</p>
+</li>
+<li class="listitem"><p class="para">The session notes how large the memory is
+          (<code class="property">set_size</code>) and where the memory in
+          use ends (<code class="property">set_top</code>), reads the
+          description, and asks
+          <code class="function">dazzle_laid</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para">A later setting with the same arguments skips the first two
+      steps and writes the bytes back in their place. Its cost is the
+      document parsed, processed and laid out; what it saves is the
+      stylesheet and the instance.</p>
+<p class="para"><code class="methodname">set_pages</code> is the layout of
+      <a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>: a layout that measures, the
+      balance of the column sets, a layout that sets the pages. For a
+      builder that is kept it does one thing more at its end. Both
+      layouts noted the page sequences they came to
+      (<code class="property">bounds_m</code> for the one that measured,
+      <code class="property">bounds</code> for the one that set the pages),
+      and <code class="property">quick</code> is true where both came to the
+      same sequences, each as the other did
+      (<code class="methodname">bounds_<wbr>alike</code>). Only then may a key
+      set one sequence in place of the document.</p>
+<p class="para">The answer is <code class="literal">{ status, stdout, stderr, head,
+      count, changed, laid }</code>, and
+      <code class="property">status</code> is 0 only where pages were written
+      and read. A document or a stylesheet with an error is a status
+      of 1 with the messages, as for the program
+      (<a class="xref" href="dev-cli.html#dev-cli-status">Section 16.10.1</a>), and no page is said. A run
+      that ended the instance answers the exit code or a text that
+      begins <code class="literal">trap:</code>, and the next setting begins
+      with a new instance.</p>
+</section>
+<section id="dev-session-numbers" class="section">
+<h2 class="title"><span class="label">15.4. </span>An Element Is Known by a Number That Stays</h2>
+<p class="para"><span id="dev-session-numbers-indexterm-1" class="indexterm"></span><span id="dev-session-numbers-indexterm-2" class="indexterm"></span><span id="dev-session-numbers-indexterm-3" class="indexterm"></span>The grove knows an element by its index, the count of the start
+      tags before it (<a class="xref" href="dev-grove.html">Chapter 6</a>), and the page
+      description says elements by that index: in a mark, in a line
+      (the element its paragraph was made for, and the one a paragraph
+      made in a mode was made for), in a run, in a part of a footnote
+      and where one is called, in a link
+      (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>,
+      <a class="xref" href="dev-pages.html#dev-pages-lines">Section 14.6</a>; every position is listed in
+      <a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>). A builder that outlives its
+      document cannot use it. When a paragraph is split, every
+      element behind it has an index one higher in the new grove, and
+      the tree the builder kept is full of the old ones.</p>
+<p class="para">So the builder has a number of its own for every element,
+      which stays while the document changes around it. For the first
+      setting it is the index. When a change comes,
+      <code class="methodname">again_<wbr>begin</code> gives the numbers out
+      anew: an element before the change keeps its number; an element
+      behind it keeps the number it had under its old index; and the
+      elements the change named, <code class="property">now</code> of them
+      from <code class="property">at</code> on, get numbers behind all that
+      were ever given out (<code class="property">id_count</code>), whether
+      they are new or only said to be others. Two arrays hold the
+      result: <code class="property">ids</code>, the number by the index of
+      the document as it is now, and <code class="property">said</code>, the
+      index by the number, -1 for an element that is gone. Both are
+      empty until the first change. Three functions are all that
+      reads them:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; the number of an element by its index in the document as it is now</span>
+<span class="k">function</span> id_of(<span class="n">this</span>: ref[PdfFOTBuilder], e: int) <span class="k">returns</span> int
+<span class="c">; ... and its index by its number: -1 for one that is gone</span>
+<span class="k">function</span> said_of(<span class="n">this</span>: ref[PdfFOTBuilder], id: int) <span class="k">returns</span> int
+<span class="c">; the index of an element as a page written now says it</span>
+<span class="k">function</span> says(<span class="n">this</span>: ref[PdfFOTBuilder], id: int) <span class="k">returns</span> int</code></pre>
+<p class="para">The line between the two is drawn at the edges of the
+      builder. Where an index comes in from the grove it is made a
+      number at once: in the sources of a text
+      (<code class="methodname">characters_<wbr>from_node</code>), in the element
+      of a paragraph (<code class="methodname">start_node</code>,
+      <code class="methodname">take_paragraph</code>,
+      <code class="methodname">adopt_<wbr>paragraph</code>), in a mark, in the
+      element a page number is asked of
+      (<code class="methodname">current_<wbr>node_<wbr>page_<wbr>number</code>), in the
+      target of a link. Everything inside is by number: the tree,
+      the operations of the pages, and every array that has one
+      entry an element, such as
+      <code class="property">element_page</code>,
+      <code class="property">paragraph_made</code>,
+      <code class="property">page_refs</code>, <code class="property">rec_of</code>,
+      <code class="property">shown_by</code> and the captures. Where a number
+      goes out, in <code class="methodname">write_<wbr>canvas</code> and what it
+      calls, it is made an index again by
+      <code class="methodname">says</code>.</p>
+<p class="para">Two things follow that the rest of the chapter leans on. A
+      page whose elements have other indexes now, and nothing else
+      that is other, is the same page to the builder: its operations
+      name the same numbers. It is not written again
+      (<a class="xref" href="dev-session.html#dev-session-shift">Section 15.10</a>). And the numbers only
+      grow. An element that was made anew has a new number even where
+      it stands at the index it stood at, and whatever else in the
+      tree still names the old number names an element that is gone:
+      <code class="methodname">said_of</code> answers -1 for it, and the
+      layout has no page for it.</p>
+</section>
+<section id="dev-session-type" class="section">
+<h2 class="title"><span class="label">15.5. </span>A Key</h2>
+<p class="para"><span id="dev-session-type-indexterm-1" class="indexterm"></span><span id="dev-session-type-indexterm-2" class="indexterm"></span><span id="dev-session-type-indexterm-3" class="indexterm"></span><span id="dev-session-type-indexterm-4" class="indexterm"></span>Where a key changed the text of an element and nothing else,
+      the tree the stylesheet made is the same tree but for the
+      characters of some of its texts. So no document is parsed and
+      no rule evaluated. <code class="literal">type(element, from, count,
+      text)</code> says that the own characters of
+      <code class="property">element</code> from <code class="property">from</code> on,
+      <code class="property">count</code> of them, are now
+      <code class="property">text</code>; own characters are those that are
+      not in a child element, and the stretch named must be a whole
+      run of them, all the text between two child elements or
+      between one and an end of the element
+      (<a class="xref" href="browser.html#browser-session-key">Section 39.5.2, “A key” in <cite>User's Guide</cite></a>).
+      <code class="function">dazzle_type</code> decodes the text and calls two
+      routines of the builder.</p>
+<section id="dev-session-type-retype" class="section">
+<h3 class="title"><span class="label">15.5.1. </span><code class="methodname">retype</code>: The Texts Made Anew at the End of the Pool</h3>
+<p class="para"><code class="methodname">retype</code> first finds where the run
+        shows. It goes through all sources once. A source of the
+        element that lies inside the run marks its text node as one
+        that shows the run; one that lies behind the run marks its
+        node too, because its offsets must move; one that overlaps
+        the run without lying in it means the characters given are
+        not a whole run, and the answer is 1. The nodes go into
+        <code class="property">retype_<wbr>nodes</code>, four numbers each: the
+        node, the own characters of the run it shows (from, to), and
+        whether something else came behind the run in the same
+        text. A text shows up as often as the stylesheet shows it: a
+        title in its heading and, processed in a mode, in the running
+        head is two nodes, and both are made anew. Three shapes are
+        refused, each with 1 and nothing changed: the run twice in
+        one text, two texts that show pieces of the run and not each
+        the whole of it, and a run that shows nowhere.</p>
+<p class="para">Then each node is made anew <em class="emphasis">at the end of the
+        pool</em>. The old bytes are walked source by source:
+        what is of no element (a literal of the stylesheet joined to
+        the text) is copied; the sources of the run are replaced,
+        once, by the new characters, through
+        <code class="methodname">put_characters</code>, the same routine
+        that took the text in the first time, so white space is
+        collapsed and characters are mapped as they were, and with the
+        flags of the source they replace -- whether it was set in a
+        mode (<code class="constant">PSF_MODE</code>) and which rule made it
+        (the bits from <code class="constant">PSF_USE</code> on,
+        <a class="xref" href="dev-pages.html#dev-pages-rules">Section 14.10</a>) --, so that a key changes
+        neither of them on the page; every other
+        source is copied, and one of the same element behind the run
+        has its offset moved by the difference in length. The sources
+        of the old bytes are marked as of no node (the element -2),
+        the node's <code class="property">text_at</code> and
+        <code class="property">text_length</code> name the new bytes, and a
+        second pair for the node is pushed onto
+        <code class="property">text_index</code>. Nothing is ever changed in
+        place, so a refusal half way would leave nothing to undo; and
+        all refusals come before the first byte is written.</p>
+<p class="para">One detail is easy to miss. A rule may take the white
+        space off the ends of what it processes
+        (<code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code>). Where the run
+        began behind <code class="property">from</code> in a text, what stood
+        before was such white space, was not set, and is not set now:
+        <code class="methodname">retype</code> skips white space at the
+        beginning of the new text for that node, and at its end the
+        same.</p>
+</section>
+<section id="dev-session-type-fill" class="section">
+<h3 class="title"><span class="label">15.5.2. </span><code class="methodname">fill</code>: The First Text of an Element That Had None</h3>
+<p class="para"><span id="dev-session-type-fill-indexterm-1" class="indexterm"></span>An element without any text has no source, and
+        <code class="methodname">retype</code> finds no node for it. That
+        case is not rare; it is how a text is written. The Enter key
+        at the end of a paragraph makes an empty paragraph (a
+        change), and the next key is its first character:
+        <code class="literal">type(element, 0, 0, text)</code>. Where the
+        element has no source at all,
+        <code class="methodname">retype</code> hands that call to
+        <code class="methodname">fill</code>.</p>
+<p class="para"><code class="methodname">fill</code> looks for the one paragraph
+        of the tree that was made for the element
+        (<code class="property">element</code> of a
+        <code class="classname">PdfNode</code>;
+        <code class="property">paragraph_made</code> must say exactly one) and
+        asks that no text in it comes from the document. No table
+        leads from an element to its paragraph: the paragraph is
+        found by a walk of the tree from <code class="property">root</code>,
+        node by node to the last one, because a second paragraph of
+        the element anywhere behind the first is a refusal. The first
+        key of an empty paragraph thus costs a walk of all the nodes
+        the document made, before the layout. Then it
+        puts the characters at the end of the pool, makes a text node
+        of them in the paragraph's own characteristics, appends it
+        as the paragraph's last child, behind what the stylesheet put
+        there (the sign of a list item), and registers it as the one
+        entry of <code class="property">retype_<wbr>nodes</code>, so that the
+        layout goes on as for any key. That is what the pages are if
+        the stylesheet makes of the element with a text what it made
+        of it without, which is the assumption of every key.</p>
+<p class="para">It answers 1 where no such paragraph is: none was made
+        for the element by its own rule (a cell of a table whose
+        paragraph the rule of its row makes; the first paragraph of
+        an item made in a mode: such a paragraph has
+        <code class="property">element</code> below -1, or another
+        element's), several were, the text given is white space that
+        sets nothing, or text of the document already stands in the
+        paragraph. The last is the place before a phrase the element
+        begins with: the element has sources, the run has none, and
+        where the new text goes among what the paragraph holds is
+        not known here.</p>
+</section>
+<section id="dev-session-type-again" class="section">
+<h3 class="title"><span class="label">15.5.3. </span><code class="methodname">set_again</code>: Laid Out, Compared, Written</h3>
+<p class="para"><span id="dev-session-type-again-indexterm-1" class="indexterm"></span><code class="methodname">set_again</code> chooses how much is laid
+        out, in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Where <code class="property">quick</code> holds and every node
+            of <code class="property">retype_<wbr>nodes</code> lies in a page
+            sequence the layout noted
+            (<code class="methodname">bound_of</code>), those sequences are
+            the <code class="property">dirty</code> ones and
+            <code class="methodname">quick_set</code> sets them by
+            themselves (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>) --
+            unless they are most of the document
+            (<code class="property">heavy</code>: their pages twice are more
+            than the document's once, asked only of a document
+            without column sets). A letter is one page sequence, and
+            setting it twice by itself is more work than the next
+            step.</p>
+</li>
+<li class="listitem"><p class="para">Else, where the document has no column set and
+            <code class="property">quick</code> is false or the sequences
+            were <code class="property">heavy</code>: one layout of the
+            document, starting from the pages the elements began on.
+            Where every element begins on the page it began on, that
+            layout is what a second pass makes of what a first one
+            found, and it stands
+            (<code class="property">once</code>). This layout notes the page
+            sequences anew in <code class="property">bounds</code>, as every
+            layout of the document does, while
+            <code class="property">bounds_m</code> is still what the layout
+            that measured noted. So where the layout stands and
+            <code class="property">quick</code> held,
+            <code class="property">quick</code> is asked again of
+            <code class="methodname">bounds_<wbr>alike</code>, as at the end of
+            <code class="methodname">set_pages</code>
+            (<a class="xref" href="dev-session.html#dev-session-set">Section 15.3</a>): it stays true only
+            where this one layout came to the same sequences, each
+            as the measuring layout did. Else the next key would set
+            a sequence by itself from a state no two layouts agreed
+            on. A <code class="property">quick</code> that was false stays
+            false until <code class="methodname">set_pages</code> runs.</p>
+</li>
+<li class="listitem"><p class="para">Else <code class="methodname">set_pages</code>, as for a
+            document set for the first time.</p>
+</li>
+</ol>
+</div>
+<p class="para">In the first case <code class="methodname">quick_set</code>
+        leaves in <code class="property">changed</code> the pages of its
+        sequences that are others. In the other two the pages
+        written last are held (<code class="methodname">hold</code>), the
+        layout writes into the free lists, and every page is asked
+        <code class="methodname">same_page</code>
+        (<a class="xref" href="dev-session.html#dev-session-answer">Section 15.9</a>). Then
+        <code class="methodname">write_<wbr>canvas</code> writes the head and,
+        because <code class="property">partial</code> is set, only the pages
+        of <code class="property">changed</code>.</p>
+</section>
+</section>
+<section id="dev-session-change" class="section">
+<h2 class="title"><span class="label">15.6. </span>A Change</h2>
+<p class="para"><span id="dev-session-change-indexterm-1" class="indexterm"></span><span id="dev-session-change-indexterm-2" class="indexterm"></span><span id="dev-session-change-indexterm-3" class="indexterm"></span>A change is told as the caller's file written anew and four
+      numbers: in the element <code class="property">parent</code>, from the
+      element <code class="property">at</code> on, <code class="property">now</code>
+      elements stand where <code class="property">was</code> stood, the
+      elements inside them counted; every other element is the one
+      it was, in what it was in
+      (<a class="xref" href="browser.html#browser-session-change">Section 39.5.4, “More than text” in <cite>User's Guide</cite></a>). The document is
+      parsed again, whole, and a new grove is built: the engine has
+      no means to parse a piece. What is saved is the stylesheet's
+      work. Of the document's elements one is processed, and the
+      rest are taken out of the tree of the run before. Three
+      mechanisms make that possible; each was prepared by the whole
+      setting, long before any change came.</p>
+<section id="dev-session-change-records" class="section">
+<h3 class="title"><span class="label">15.6.1. </span>The Records: What Every Element Made</h3>
+<p class="para"><span id="dev-session-change-records-indexterm-1" class="indexterm"></span><span id="dev-session-change-records-indexterm-2" class="indexterm"></span>The process context brackets every node it processes with
+        <code class="methodname">start_node</code> and
+        <code class="methodname">end_node</code>
+        (<a class="xref" href="dev-fot.html#dev-fot-interface">Section 11.1</a>). In a builder that
+        records, these call <code class="methodname">node_open</code> and
+        <code class="methodname">node_close</code>, which note what the
+        bracket put into the tree. When the bracket opens, the
+        container the next node goes into and that container's last
+        node are noted (<code class="property">open_cur</code>,
+        <code class="property">open_before</code>), and a snapshot of the
+        characteristics the next flow object would be made with
+        (<code class="property">open_chars</code>). When it closes, everything
+        in that container behind the node noted is what the element
+        made: a first and a last node, in
+        <code class="property">rec_first</code> and
+        <code class="property">rec_last</code>, with the snapshot in
+        <code class="property">rec_chars</code> and four numbers in
+        <code class="property">recs</code>: the element's number, the number
+        of the mode it was processed in (0 for the initial one, else
+        a number made of the mode's name), the run that made or took
+        it last, and the record before of the same element.
+        <code class="property">rec_of</code> leads from an element to its
+        newest record. An element processed in three modes has three
+        records.</p>
+<p class="para">Not every bracket is recorded. A record says "these
+        sibling nodes, and nothing else, are what this element
+        made", and that sentence must be true:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The bracket opened among display flow objects of the
+            flow itself: the container and everything above it is a
+            group, a sequence or a page sequence
+            (<code class="methodname">flows_<wbr>whole</code>). What an element
+            makes inside a paragraph is part of that paragraph's
+            lines and is made anew with it; inside a table the
+            process context counts columns from cell to cell; and
+            inside a footnote
+            (<code class="constant">PN_NOTE</code>) nothing is recorded
+            either, so a footnote is not a thing by itself here: a
+            change in one processes the paragraph that calls
+            it.</p>
+</li>
+<li class="listitem"><p class="para">The same container is open when the bracket
+            closes.</p>
+</li>
+<li class="listitem"><p class="para">No text stands at the edges: the node before the
+            first, the first and the last are not text. Text that
+            could go on in a text before it, or have text behind it
+            go on in it, is not the element's alone.</p>
+</li>
+<li class="listitem"><p class="para">Nothing went aside. Content that a rule sends to a
+            port, and the parts of a table, are recorded as calls and
+            played into the tree later
+            (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>). The builder has a
+            clock (<code class="property">detours</code>) that ticks at every
+            bracket and every such queue.
+            <code class="classname">FotSink</code> stamps a queue when
+            content first goes into it
+            (<code class="methodname">aside_<wbr>begin</code>) and tells the
+            builder when it is played
+            (<code class="methodname">aside_back</code>), which marks every
+            open bracket: one that opened before the queue began has
+            all of it, one that opened after has content that is not
+            its own. A bracket is recorded only if every queue begun
+            in it came back in it and none begun before it came back
+            in it.</p>
+</li>
+</ul>
+</div>
+<p class="para">Every element processed in the initial mode that passes
+        these has a record with something in it, whatever its rule
+        is, because <code class="methodname">start_node</code> itself makes
+        a node: the mark where the element begins
+        (<code class="constant">PN_MARK</code>,
+        <a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>). That fact has a
+        consequence below.</p>
+</section>
+<section id="dev-session-change-take" class="section">
+<h3 class="title"><span class="label">15.6.2. </span><code class="methodname">take_node</code>: An Element Taken As It Was</h3>
+<p class="para"><span id="dev-session-change-take-indexterm-1" class="indexterm"></span>In the run of a change,
+        <code class="methodname">ProcessContext<wbr>.process_node</code> asks the
+        builder, before it looks for a rule, whether it has the
+        element already (<code class="methodname">take_node</code>, through
+        the sink). Where the answer is yes, the nodes of the record
+        have been linked into the container open now, and the
+        process context returns: no rule is found, no characteristic
+        evaluated, no child visited.
+        <code class="methodname">take_node</code> says no, and the element
+        is processed, where</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">it is one of the elements the change named
+            (<code class="property">take_from</code> to
+            <code class="property">take_to</code>), or one that the change is
+            in (<code class="property">take_path</code>, the elements from
+            the document's down to
+            <code class="property">parent</code>);</p>
+</li>
+<li class="listitem"><p class="para">the container open now is not among display flow
+            objects, or ends in a text;</p>
+</li>
+<li class="listitem"><p class="para">it has no record of this mode, or the record was
+            taken or made in this run already (an element processed
+            a second time in one mode is processed);</p>
+</li>
+<li class="listitem"><p class="para">the process context is in a table: it does not ask
+            at all there (<code class="property">table_<wbr>stack</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A record is taken once in a run, and it stays for the
+        runs to come. When an element is processed
+        again, <code class="methodname">node_open</code> kills its older
+        records of that mode, recorded anew or not: what a run
+        before made of it is not in the tree when this run is
+        done.</p>
+</section>
+<section id="dev-session-change-resume" class="section">
+<h3 class="title"><span class="label">15.6.3. </span>The Element Processed by Itself</h3>
+<p class="para"><span id="dev-session-change-resume-indexterm-1" class="indexterm"></span><span id="dev-session-change-resume-indexterm-2" class="indexterm"></span>With records alone a change would be processed from the
+        root: the rule of the book, of the chapter, of the section,
+        each evaluated again so that the paragraph in it can be. The
+        captures spare that. <code class="function">run_main</code>, for a
+        change:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">again_from</code> counts the
+            elements of the new grove, calls
+            <code class="methodname">again_<wbr>begin</code> -- the numbers given
+            out anew, the run counted on
+            (<code class="property">run</code>),
+            <code class="property">taking</code> set, the stacks of the
+            brackets emptied, the end of the pool noted
+            (<code class="property">pool_then</code>), the pages written last
+            held -- and lays the way to the change into
+            <code class="property">take_path</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_at</code> goes up that way
+            from <code class="property">parent</code> and takes the innermost
+            element whose content holds all that changed, for which
+            a capture is kept, and whose record of the initial mode
+            is alive (<code class="methodname">record_of</code>: made
+            before this run, with nodes and a snapshot, and seen in
+            the tree when the run before was done).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_<wbr>begin</code> cuts the nodes
+            of that record out of their container, makes the
+            container the place the next node goes into, and puts
+            the builder's characteristics to the snapshot of the
+            record, as if the flow object around the element were
+            open.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ProcessContext<wbr>.resume</code> puts
+            the style stack and the rest of the context to what the
+            capture has and processes the element in the initial
+            mode. Its rule runs; of its children, those that did not
+            change are taken, and what changed is processed.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_end</code> puts what stood
+            behind the old nodes behind the new ones, gives the
+            builder its characteristics back, and mends the records
+            of the elements above: one that ended (or began) with
+            the old nodes ends with the new.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">again_end</code> walks the tree
+            and stamps every node with the run
+            (<code class="property">seen</code>). A source whose text is in
+            no node of the tree is marked as of no element, and
+            <code class="property">text_index</code> is cut down to the texts
+            of the tree.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">finish_<wbr>again</code> lays out and
+            writes (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Where <code class="methodname">resume_at</code> finds no
+        element, the document is processed from its root into a new
+        root node (<code class="methodname">again_<wbr>whole</code>), with every
+        rule on the way down to the change, and
+        <code class="methodname">take_node</code> still spares everything
+        beside that way. <code class="property">resumed</code> of the answer
+        says which it was. Where the resumed element made nothing,
+        or the run met an indirect sosofo, the run answers 3, the
+        builder is given up, and the session answers
+        <code class="literal">'whole'</code>.</p>
+<p class="para">Which elements have a capture is decided by
+        <code class="methodname">process_node</code> in the whole setting
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>): an element in
+        the initial mode, in the principal flow with nothing going
+        aside, outside a table, whose bracket the builder would
+        record (<code class="methodname">capture_id</code> asks
+        <code class="methodname">flows_<wbr>whole</code> again), and only where
+        every bracket around it was captured too. So the elements
+        that can be resumed are, in a book, the chapters, sections,
+        paragraphs, lists, tables: what stands among display flow
+        objects. A phrase in a paragraph is processed with its
+        paragraph, a cell with its table.</p>
+</section>
+<section id="dev-session-change-shown" class="section">
+<h3 class="title"><span class="label">15.6.4. </span>An Element That Another One Shows</h3>
+<p class="para"><span id="dev-session-change-shown-indexterm-1" class="indexterm"></span>One shape needs more. A stylesheet often gives a title a rule
+        that makes nothing and sets the heading in the rule of the
+        section, by processing the title in a mode. A change
+        in the title would find the title on the way, with a capture
+        and a record (its mark), resume it, make its mark again, and
+        leave the heading as it was.</p>
+<p class="para">So the builder notes who shows whom. When an element is
+        about to be processed in another mode than the initial one,
+        <code class="methodname">note_shown</code> looks for the nearest
+        bracket open in the initial mode and, if that is of an
+        element the node is <em class="emphasis">in</em> and is recorded,
+        writes its number into <code class="property">shown_by</code> of the
+        node's; of several, the innermost stays. And
+        <code class="methodname">resume_at</code> asks
+        <code class="methodname">shown_<wbr>above</code> of its candidate: where
+        the candidate's record is nothing but its mark and
+        <code class="property">shown_by</code> names an element further up the
+        way, the search goes on there, and the section is processed
+        for its title.</p>
+<p class="para">Both conditions are narrow on purpose. An element that
+        makes something by itself is processed by itself whoever
+        else shows it: a section is processed in a mode by the rule
+        of its book, for the table of contents, and is not the book.
+        And what shows an element from elsewhere -- a reference, an
+        index -- is not on the way to it and is never processed for
+        it.</p>
+</section>
+</section>
+<section id="dev-session-provisional" class="section">
+<h2 class="title"><span class="label">15.7. </span>What Is Provisional, From the Engine's Side</h2>
+<p class="para"><span id="dev-session-provisional-indexterm-1" class="indexterm"></span>The pages of a key and of a change are the pages of a whole
+      setting wherever the stylesheet makes of the new document what
+      it made of the old. The user's book says that from outside
+      (<a class="xref" href="browser.html#browser-session-provisional">Section 39.5.3, “What is provisional” in <cite>User's Guide</cite></a>). From inside it
+      is a list of what is <em class="emphasis">not</em> done, and each
+      entry is a place where a later setting may say another
+      page:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">For a key no rule is evaluated. The new text is seen
+          wherever it is shown as characters of its element, in any
+          mode. It is not seen where a rule made something else of
+          it: a string (<code class="literal">(literal (data ...))</code> in a
+          footer), a test on its content.</p>
+</li>
+<li class="listitem"><p class="para">For a change, an element that was taken is what its
+          rule made when its neighbours were as they were. What a
+          rule makes by counting
+          (<code class="literal">child-<wbr>number</code>,
+          <code class="literal">element-<wbr>number</code>) is as it was in every
+          element behind one that came in or went.</p>
+</li>
+<li class="listitem"><p class="para">What other elements make of the changed one is as it
+          was: the text of a reference, a line of the contents, a
+          line of an index. The element they name may even be gone.
+          Elements the change named have new numbers
+          (<a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>), and a page number
+          asked of the old one
+          (<code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code>) finds no
+          page: the layout sets two zeros in its place, the room of
+          a number.</p>
+</li>
+<li class="listitem"><p class="para">What the rules around the resumed element make of it
+          beyond the nearest that shows it, and what they make
+          before and behind their children, is as it was: what the
+          rule of a chapter sets behind its last block was decided
+          by the block that was the last one then.</p>
+</li>
+</ul>
+</div>
+<p class="para">What <em class="emphasis">is</em> exact is everything the layout
+      decides: lines, pages, keeps, footnotes that go to the next
+      page with their line, the page numbers that are shown
+      (<a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a> says what is done so
+      that this holds for a sequence laid out by itself). A caller
+      sets the document whole when the hand rests, and takes from
+      <code class="property">changed</code> what that corrected.</p>
+</section>
+<section id="dev-session-sequence" class="section">
+<h2 class="title"><span class="label">15.8. </span>A Page Sequence Laid Out by Itself</h2>
+<p class="para"><span id="dev-session-sequence-indexterm-1" class="indexterm"></span><span id="dev-session-sequence-indexterm-2" class="indexterm"></span><span id="dev-session-sequence-indexterm-3" class="indexterm"></span>A key with the tree kept still costs a layout, and a layout of
+      the document is two passes over every page of it, and a third
+      where a column set is balanced
+      (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-columns">Section 13.8</a>). In a book that is most
+      of what a key costs. But a key changes the text of one chapter,
+      and a stylesheet that makes each chapter a page sequence has
+      already said where the layout may be cut.</p>
+<p class="para">The layout goes through the page sequences one after the
+      other. Where it comes to one that is in no other, a page has
+      just been written and nothing waits: no line is open, no block
+      is kept with the next, no footnote is carried. What the layout
+      <em class="emphasis">is</em> at such a place is a list of numbers.
+      A layout of the whole document notes them at the head and at
+      the end of every such sequence. With them one sequence is set
+      again -- the layout put back to what it was at its head, the
+      sequence set -- and where the layout is then what it was at its
+      end, everything behind the sequence would be set exactly as it
+      was. Its pages stand; they are neither laid out nor
+      compared.</p>
+<section id="dev-session-sequence-bounds" class="section">
+<h3 class="title"><span class="label">15.8.1. </span>What the Layout Notes</h3>
+<p class="para"><span id="dev-session-sequence-bounds-indexterm-1" class="indexterm"></span><code class="methodname">layout</code> sets
+        <code class="property">bounding</code>, and
+        <code class="methodname">flow_sequence</code> notes a sequence where
+        that is set and no sequence is open around it. The node goes
+        into <code class="property">bound_<wbr>nodes</code>, and
+        <code class="property">bounds</code> gets
+        <code class="constant">PBR_SIZE</code> numbers: whether the layout
+        stands plainly at the head and at the end
+        (<code class="methodname">bound_<wbr>plain</code>), where the marks that
+        waited there are kept (<code class="property">bound_<wbr>marks</code>: an
+        element that set nothing yet begins with the next thing set,
+        <a class="xref" href="dev-layout.html#dev-layout-marks">Section 13.13</a>), and twice
+        <code class="constant">PB_SIZE</code> numbers, the state at the head
+        and the state at the end.</p>
+<p class="para">The state is written by
+        <code class="methodname">bound_<wbr>state</code> and put back by
+        <code class="methodname">bound_<wbr>restore</code>, one line a number in
+        each, in the same order: the counts of the lists the layout
+        appends to (<code class="property">pages</code>,
+        <code class="property">seq_facts</code>,
+        <code class="property">set_ends</code>, <code class="property">marks</code>,
+        <code class="property">atoms</code> and more; putting a state back
+        cuts each list to its count), and the scalars it carries
+        (<code class="property">page_no</code>,
+        <code class="property">seq_base</code>,
+        <code class="property">pending_cond</code>, <code class="property">y</code>,
+        the frame, the foot for footnotes, the geometry of a column
+        set). The numbers are of two kinds, and the order is by
+        kind:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Live: the first <code class="constant">PB_LIVE</code></dt>
+<dd class="listitem"><p class="para">What the layout <em class="emphasis">behind</em> a
+              sequence stands on: how many pages there are, the page
+              number, where the numbers of the sequence count from,
+              how many column sets began, the serial of the boxes,
+              the space waiting, and the flags that say nothing is
+              open. <code class="methodname">bound_same</code> compares
+              these, and only these.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Dead: the rest</dt>
+<dd class="listitem"><p class="para">What a sequence only begins with and a page that is
+              not open does not read: where the next block would go,
+              the area, what a column set was. They are put back so
+              that the sequence starts as it started, and never
+              compared: they differ at the end of a sequence whenever
+              its last page is filled to another height, which is
+              every key that adds a line.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="methodname">bound_<wbr>plain</code> is the guard beside
+        them. Whatever the state does not hold -- a page open, a
+        paragraph being collected, a box open, a footnote carried, a
+        port other than the principal one -- must not be there, or
+        the sequence is noted as one that cannot be set by
+        itself. Where a new field of the layout belongs among these
+        three is a rule of its own
+        (<a class="xref" href="dev-session.html#dev-session-state">Section 15.13.11</a>).</p>
+</section>
+<section id="dev-session-sequence-part" class="section">
+<h3 class="title"><span class="label">15.8.2. </span><code class="methodname">lay_part</code>: One Sequence Set Again</h3>
+<p class="para"><code class="literal">lay_part(k, from, from_marks, keep)</code>
+        sets the sequence <code class="property">k</code> of
+        <code class="property">bound_<wbr>nodes</code> from the state
+        <code class="property">from</code> has for its head:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">What the sequences behind it said is laid aside
+            (<code class="property">part_tail</code>): their page records,
+            their entries of <code class="property">seq_facts</code>, and
+            where their column sets ended.</p>
+</li>
+<li class="listitem"><p class="para">What the sequence writes of its pages goes aside too:
+            for the time of the call
+            <code class="property">page_ops</code> <em class="emphasis">is</em>
+            <code class="property">part_ops</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">bound_<wbr>restore</code>, the marks of
+            the head, a new pass, and
+            <code class="methodname">flow_sequence</code>.</p>
+</li>
+<li class="listitem"><p class="para">The state now is held against the state of the end.
+            The answer is true where the live numbers are the same,
+            <code class="methodname">bound_<wbr>plain</code> holds, and the marks
+            that wait are those that waited.</p>
+</li>
+<li class="listitem"><p class="para">With <code class="property">keep</code> and a true answer the
+            page records of the sequence are those set now, each
+            saying its operations by a place below nothing
+            (<code class="literal"><span class="nb">-1</span> - at</code>: they are still in
+            <code class="property">part_ops</code>), and the records of the
+            pages behind are put back behind them. Otherwise the
+            pages are as they were.</p>
+</li>
+</ol>
+</div>
+<p class="para">Before a sequence is set so, the pages of the elements
+        must be what a layout of the document would have when it
+        comes there. <code class="methodname">part_pages</code> makes that
+        of two arrays: of an element the layout met before the
+        sequence, the page it found; of every other, the page a
+        layout starts from. And
+        <code class="methodname">note_element</code> does not note, in a
+        sequence set by itself, an element that was met before it
+        (<code class="property">part_from</code>,
+        <code class="property">based</code>).</p>
+</section>
+<section id="dev-session-sequence-quick" class="section">
+<h3 class="title"><span class="label">15.8.3. </span><code class="methodname">quick_set</code> and Its Three Checks</h3>
+<p class="para"><span id="dev-session-sequence-quick-indexterm-1" class="indexterm"></span><code class="methodname">quick_set</code> does for the sequences of
+        <code class="property">dirty</code> what
+        <code class="methodname">set_pages</code> does for the document: a
+        layout that measures (from <code class="property">bounds_m</code>,
+        without <code class="property">keep</code>), then a layout that sets
+        the pages (from <code class="property">bounds</code>, with it). It is
+        exact because of three checks, and each of them, failing,
+        ends in a layout of the document:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The sequence ends as it did</em>, in
+            the layout that measures and in the one that sets the
+            pages: <code class="methodname">lay_part</code> answers true
+            both times. A chapter that is a page longer does not;
+            the pages behind it have other numbers.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No element whose page is shown somewhere is
+            on another page</em>
+            (<code class="methodname">refs_moved</code>). A page number
+            asked of an element
+            (<code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code>) marks that
+            element in <code class="property">page_refs</code> when the node
+            is made. A sequence may end as it did and still have
+            moved a heading from one of its pages to the next; the
+            table of contents, in another sequence, would then show
+            the wrong number. A term of an index that goes to the
+            next page with its line is the common case.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No column set is in the
+            sequence</em>: the count of the sets is the same at
+            its head and at its end. The height a set is balanced to
+            is found with the document.</p>
+</li>
+</ol>
+</div>
+<p class="para">Two smaller conditions stand beside them: the sequence
+        was noted plainly in both layouts, and the paths drawn have
+        not grown beyond twice the document's own (a sequence set by
+        itself appends its paths, and only a layout of the document
+        begins them anew).</p>
+<p class="para">Where all hold, the pages of the sequences are compared
+        with what they were (<code class="methodname">same_ops</code>,
+        against a copy of the page records made in
+        <code class="property">prev_pages</code>), the others go into
+        <code class="property">changed</code>, and
+        <code class="methodname">splice_part</code> moves the operations
+        from <code class="property">part_ops</code> to where the sequence's
+        operations were in <code class="property">page_ops</code>, moving
+        what is behind by what the sequence has more or less now.
+        Where one fails in the first layout, the pages of the
+        elements are put back. Where
+        one fails in the second, the page records are put back,
+        <code class="property">quick</code> is cleared, and the layout of the
+        document that follows notes the sequences anew.</p>
+<p class="para">A change takes the same way.
+        <code class="methodname">resume_<wbr>begin</code> notes the container
+        the element was processed into
+        (<code class="property">dirty_node</code>), and
+        <code class="methodname">finish_<wbr>again</code> sets the sequence that
+        container is in, where <code class="property">quick</code> holds. A
+        change processed from the root has no such node, and the
+        document is laid out.</p>
+<p class="para">The balance of a column set uses
+        <code class="methodname">lay_part</code> for itself, in every
+        setting: the first height is tried in a layout of the
+        document, every further one in the page sequence the set is
+        in, as long as that sequence ends as it did. So a setting of
+        a book with a balanced index lays out its pages three times,
+        and for every further height the pages of the index, not
+        those of the book.</p>
+<p class="para"><span id="dev-session-sequence-quick-indexterm-2" class="indexterm"></span>What all this saves can be counted.
+        <code class="methodname">emit_page</code> adds one to
+        <code class="property">laid</code> for every page any layout writes,
+        and <code class="function">dazzle_laid</code> reads and clears it:
+        <code class="property">laid</code> of an answer is the work of the
+        layout for that call, in pages, the same number on every
+        machine.</p>
+</section>
+</section>
+<section id="dev-session-answer" class="section">
+<h2 class="title"><span class="label">15.9. </span>What Is Answered</h2>
+<p class="para"><span id="dev-session-answer-indexterm-1" class="indexterm"></span><span id="dev-session-answer-indexterm-2" class="indexterm"></span>The engine writes the pages that are other than they were
+      written last, and the session reads them. "Other" is decided
+      on the operations of a page
+      (<code class="methodname">same_page</code>,
+      <code class="methodname">same_ops</code>), which are plain numbers
+      (<a class="xref" href="dev-layout.html#dev-layout-tree">Section 13.1</a>): two pages are the same
+      where their records and all numbers of all their operations
+      are the same, with one exception in each direction. A text
+      operation names its text by a place in the pool, and the
+      layout puts what it makes up (a page number, a leader) into
+      the pool anew at every pass: two text operations at different
+      places are the same where their bytes are. And a text
+      operation whose place lies in the stretch of the pool that was
+      made anew for this call
+      (<code class="property">retyped_from</code> to
+      <code class="property">retyped_to</code>) is other whatever it reads:
+      it is another place in the document, and the origins of the
+      page say other offsets for it. For a key the stretch is what
+      <code class="methodname">retype</code> wrote; for a change it is the
+      pool from <code class="property">pool_then</code> to where the
+      processing ended.</p>
+<p class="para">The fields of an answer, as
+      <code class="classname">Session</code> makes them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">status</code></dt>
+<dd class="listitem"><p class="para">0 where pages were set and read.
+            <code class="literal">'whole'</code> where a key or a change is
+            not to be had from what is kept: the pages held are what
+            they were, and the caller sets the document. Anything else is what
+            a run ended with: a number of the program, the text of a
+            trap, <code class="literal">'no page description'</code>, or
+            <code class="literal">no memory</code> with two numbers where not
+            even a megabyte could be reserved.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">stdout</code>, <code class="property">stderr</code></dt>
+<dd class="listitem"><p class="para">The texts of the runs of this call
+            (a key says <code class="property">stderr</code> alone).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">head</code>, <code class="property">count</code>, <code class="property">changed</code></dt>
+<dd class="listitem"><p class="para">The line the pages share, how many pages there are,
+            and the pages that are other than the session said them
+            last, each <code class="literal">[number, bytes]</code>
+            (<a class="xref" href="browser.html#browser-session-pages">Section 39.5.1, “The pages one by one” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">laid</code></dt>
+<dd class="listitem"><p class="para">The pages the layout set for the call.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">resumed</code>, <code class="property">declared</code>, <code class="property">shift</code></dt>
+<dd class="listitem"><p class="para">Of a change: whether an element was processed by
+            itself; whether the declaration of the document type was
+            read; and <code class="literal">{ at, was, now }</code> where
+            <code class="property">was</code> is not
+            <code class="property">now</code>, else
+            <code class="literal">null</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">whole</code></dt>
+<dd class="listitem"><p class="para">Of a change: true where the session set the document
+            whole in the place of the change
+            (<a class="xref" href="dev-session.html#dev-session-memory">Section 15.11</a>).
+            <code class="property">resumed</code> is false then and
+            <code class="property">declared</code> true.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">failed</code></dt>
+<dd class="listitem"><p class="para">What a run ended the instance with, where the
+            session went on all the same: a change it then answered
+            by a setting in a new instance, a key it answered with
+            <code class="literal">'whole'</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The status of a key or of a change is thus of one family,
+      and a caller needs three words for it: 0, the pages said are
+      the pages; <code class="literal">'whole'</code>, nothing was set and
+      nothing is wrong, set the document; anything else, the run
+      failed, and the caller sets the document too and may show what
+      <code class="property">stderr</code> says.
+      <code class="methodname">Session.type</code> answers
+      <code class="literal">'whole'</code> before the first setting, after
+      <code class="methodname">Session<wbr>.renew</code>, after a change that
+      was not answered with 0, where the engine says 1, where the
+      run ended the instance, and where the engine kept no builder
+      for a setting that succeeded -- the document run twice for an
+      indirect sosofo, to which <code class="function">dazzle_type</code>
+      answers -1. A change in such a document is
+      answered <code class="literal">'whole'</code> by the same reasoning.
+      The 1 and the -1 of <code class="function">dazzle_type</code> are thus
+      never a status: a status of a key that is neither 0 nor
+      <code class="literal">'whole'</code> is a failure behind the point
+      where the builder took the key -- 2, the description could
+      not be written, or <code class="literal">'no page description'</code>
+      --, and the session answers <code class="literal">'whole'</code> to
+      every key from then to the next setting. A
+      new way a key cannot be had is answered with that word and
+      never with a number of the library; the function
+      <code class="function">unkept</code> of
+      <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> types
+      and changes in a document whose head says how many pages there
+      are, and holds that each is answered
+      <code class="literal">'whole'</code>, that the key leaves the pages held
+      as they were, and that the setting behind each says only what
+      the document changed.</p>
+</section>
+<section id="dev-session-shift" class="section">
+<h2 class="title"><span class="label">15.10. </span>Pages Not Written, and the Indexes in Them</h2>
+<p class="para"><span id="dev-session-shift-indexterm-1" class="indexterm"></span><span id="dev-session-shift-indexterm-2" class="indexterm"></span><span id="dev-session-shift-indexterm-3" class="indexterm"></span>After a paragraph was split in the middle of a book, every
+      element behind it has an index one higher, and every page
+      behind the split names elements by index. To the builder those
+      pages are the pages they were: their operations name numbers
+      that stay (<a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a>), and
+      <code class="methodname">finish_<wbr>again</code> writes the pages that
+      <code class="methodname">same_page</code> says are other, nothing
+      more. Writing the others would be most of the cost of such a
+      change, for the caller as well, who would parse them all
+      again.</p>
+<p class="para">So the indexes in a page that was not written are moved by
+      whoever holds the page, and the answer says by how much:
+      <code class="property">shift</code>. The rule is three cases. With
+      <code class="literal">from = at + was</code> and
+      <code class="literal">by = now - was</code>, an index of
+      <code class="literal">from</code> or more has <code class="literal">by</code> more;
+      an index from <code class="property">at</code> up to
+      <code class="literal">from</code> is of an element that went, and
+      becomes -1; a lower one stays. (A page that shows an element
+      that went is written by the engine. Only a link on another
+      page can still name one.)</p>
+<p class="para"><code class="function">shift_page</code> of
+      <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> does that for a page that
+      was read, in every place of the description that names an
+      element: position 0 of a mark, of a part of a footnote
+      (<code class="property">notes</code>) and of a place one is called at
+      (<code class="property">calls</code>); positions 6 and 8 of a line, the
+      element its paragraph was made for and the one a paragraph
+      made in a mode was made for; position 5 of a run; and a link
+      whose destination is <code class="literal">#e:</code> and an index. The
+      session moves the pages it holds itself, when they are asked
+      for (<code class="methodname">Session.page</code>,
+      <code class="property">pages</code>), with
+      <code class="function">shift_line</code>, which does the same on the
+      line as a text: the operations are most of a line, and of them
+      only a link names an element, so they are not parsed; the line
+      is cut where its <code class="property">lines</code> begin, a link is
+      found by a pattern, and only what is behind the cut is
+      read.</p>
+<p class="para">The bookkeeping is in three places of
+      <code class="classname">Session</code>. After a change with a
+      <code class="property">shift</code>, every page the engine wrote is
+      taken as said, also one whose line reads as the line held
+      (<code class="methodname">Session.#read</code> with
+      <code class="property">all</code>): its indexes are those of now, and
+      it must not be moved. Every page <em class="emphasis">not</em> said
+      gets the shift onto its list in
+      <code class="property">moves</code>. And
+      <code class="methodname">Session.page</code> applies the list of a
+      page before the page is handed out or compared.</p>
+</section>
+<section id="dev-session-memory" class="section">
+<h2 class="title"><span class="label">15.11. </span>Memory</h2>
+<p class="para"><span id="dev-session-memory-indexterm-1" class="indexterm"></span><span id="dev-session-memory-indexterm-2" class="indexterm"></span>A memory of WebAssembly grows and never shrinks, and the
+      engine frees nothing between two calls of a session: the
+      interpreter and the builder of a change point into the regions
+      of the runs before. What makes a session's memory bounded all
+      the same is the stroke that also makes the stylesheet sound:
+      the bytes put back. Everything allocated since they were taken
+      lies behind them and is gone when they are written
+      again.</p>
+<p class="para">What the calls leave behind them until then: a setting,
+      its grove, its builder and the regions its captures point
+      into; a key, the texts made anew at the end of the pool, their
+      sources, and what the layout made up; a change, the whole
+      changed document read -- its grove and what the parser made of
+      it, though not the document type where that was taken -- and
+      what was processed. A change is by far the largest of the
+      small ones, and its size goes with the document, not with what
+      changed.</p>
+<p class="para">The session knows the memory by four places.
+      <code class="property">end</code> is where the bytes kept end, the
+      answer of <code class="function">dazzle_<wbr>reserve</code> right behind the
+      load of the stylesheet. <code class="property">size</code> is how large
+      the memory was then, with what was reserved.
+      <code class="property">set_top</code> is where the memory in use ended
+      when the last setting returned, and <code class="property">top</code>
+      where it ends now; both are asked of the allocator by
+      reserving a megabyte (<code class="methodname">Session.#top</code>:
+      where it would lay a megabyte more), so they may say less than
+      is in use and never more.
+      <code class="methodname">Session<wbr>.left_<wbr>behind</code> is the difference
+      of the two: what the changes since the last setting left.</p>
+<section id="dev-session-memory-reserved" class="section">
+<h3 class="title"><span class="label">15.11.1. </span>What Is Reserved: For a Setting, and Room for the Changes</h3>
+<p class="para"><span id="dev-session-memory-reserved-indexterm-1" class="indexterm"></span><span id="dev-session-memory-reserved-indexterm-2" class="indexterm"></span>Putting bytes back is only possible into a memory that is
+        still the instance's, and it only gives back what lies in
+        it. So before the bytes are taken the session makes the
+        memory as large as it is going to be:
+        <code class="function">dazzle_<wbr>reserve</code> allocates
+        <code class="property">reserve</code> and <code class="property">room</code>
+        bytes in one block and frees it. The first is what a setting
+        takes (64 MB unless the constructor is told another), the
+        second what the changes between two settings may leave (512
+        MB unless told another). Reserved is not used: a memory
+        nothing was written to takes no pages of the machine.</p>
+<p class="para">Where the block cannot be had -- a browser that gives a
+        page less -- the loop asks for less: the room halved as long
+        as it is more than 32 MB, then no room; then the reserve
+        halved down to a megabyte. What room was had is
+        <code class="property">roomy</code>. A session that cannot reserve
+        what a setting takes still sets: the setting makes the
+        memory grow as far as it needs, and the next one begins in a
+        new instance. Only where not even a megabyte is to be had
+        does <code class="methodname">Session.set</code> answer
+        <code class="literal">no memory</code>.</p>
+<p class="para">How much a setting takes is not known before the first
+        one. Two tests at the head of
+        <code class="methodname">Session.set</code> learn it. Where the
+        memory has grown beyond <code class="property">size</code> and the
+        last <em class="emphasis">setting</em> had made it so
+        (<code class="property">set_size</code>), the reserve becomes one and
+        a quarter times what that setting took. And where the memory
+        did not grow but the setting kept more than the reserve
+        (<code class="property">set_top</code> less
+        <code class="property">end</code>), it took that from the room of the
+        changes, and the reserve becomes one and a quarter times
+        that. Either way the stylesheet is read once more, in a new
+        instance, at the next setting of a document that took more
+        than the reserve -- or at its first change, which finds the
+        memory grown and is answered by a setting. From then on it
+        is not. The tests set a document three times before they
+        measure anything for that reason, and a caller that knows
+        its document hands the constructor the
+        <code class="property">reserve</code> the session had the last
+        time.</p>
+</section>
+<section id="dev-session-memory-anew" class="section">
+<h3 class="title"><span class="label">15.11.2. </span>The Session Sets Whole by Itself</h3>
+<p class="para"><span id="dev-session-memory-anew-indexterm-1" class="indexterm"></span>A change is always answered as a change.
+        <code class="methodname">Session<wbr>.change</code> takes
+        <code class="property">most</code>, the bytes the changes may leave
+        (the session's <code class="property">room</code> unless told
+        another, and never more than the room that could be
+        reserved), and before it runs the engine it asks two
+        things:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Have the changes left more than
+            <code class="property">most</code>?</p>
+</li>
+<li class="listitem"><p class="para">Where the room is reserved: has the memory grown
+            beyond <code class="property">size</code>, or would a change one
+            and a half times the largest so far
+            (<code class="property">step</code>) not fit below it?</p>
+</li>
+</ul>
+</div>
+<p class="para">Where either is so, it does not run the change. It calls
+        <code class="methodname">Session.#anew</code>: the shift is put on
+        the list of every page held, the document is set whole from
+        the file the caller wrote, and
+        <code class="methodname">Session.#read</code> says the pages that
+        are other than those held, moved first. The answer is that
+        of a change with <code class="property">whole</code> true. A third
+        case is the same answer after the fact: the run of the
+        change ended the instance, by a memory that could not grow
+        or by a trap; the bytes are dropped, the document is set in
+        a new instance, and <code class="property">failed</code> says what
+        the run ended with.</p>
+<p class="para">So a hand that does not rest is answered every time, one
+        change in so many slower than the others, in a memory that
+        is what a setting and the room take. With room reserved,
+        such a setting needs no new instance and reads no
+        stylesheet: it is the bytes put back. Without room the
+        memory grows by what the changes leave, and each such
+        setting is a new instance.
+        <code class="methodname">Session<wbr>.left_<wbr>behind</code> is there for a
+        caller that would rather set when the hand rests than at the
+        change that finds the room used up.</p>
+<p class="para">A key is not asked these questions; what a key leaves is
+        small. A key whose run ends the instance is answered
+        <code class="literal">'whole'</code>, and the setting that follows
+        makes the new one.</p>
+</section>
+</section>
+<section id="dev-session-limits" class="section">
+<h2 class="title"><span class="label">15.12. </span>What Is Not Done</h2>
+<p class="para"><span id="dev-session-limits-indexterm-1" class="indexterm"></span>Four things a reader might expect are not here, and each is
+      a place where work could go on:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The changed document is read whole. Parsing it and
+          building its grove is most of what a change still
+          takes.</p>
+</li>
+<li class="listitem"><p class="para">A changed document read is not given back without a
+          setting. The captures made in the run of a change and the
+          memos of the interpreter point into its grove, so the
+          region of such a run cannot be released; doing it needs an
+          interpreter that forgets a document.</p>
+</li>
+<li class="listitem"><p class="para">A page sequence that ends otherwise than it did is not
+          followed by setting only what is behind it: the document is
+          laid out. So is a document without page sequences, or with
+          all of it in one.</p>
+</li>
+<li class="listitem"><p class="para">Where an element whose page is shown moved, the
+          sequences that show it (the contents, the index) are not
+          set again by themselves: the document is laid out.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-session-hold" class="section">
+<h2 class="title"><span class="label">15.13. </span>What Must Hold</h2>
+<section id="dev-session-own-region" class="section">
+<h3 class="title"><span class="label">15.13.1. </span>What a Kept Run Makes Lies on the Region It Was Given, and What the Builder Keeps Lies on the Builder's</h3>
+<p class="para"><span id="dev-session-own-region-indexterm-1" class="indexterm"></span>A run of the program allocates in its own frame, and all of
+        it is gone when the run returns; that is the rule the engine
+        was written under. A run for a session allocates on
+        <code class="property">page</code> of the <code class="classname">Kept</code>
+        (<code class="function">run_main</code> takes that region in place of
+        its own), and what it leaves there is there for the next
+        call. But a routine below does not know which kind of run it
+        serves, and a value it makes on its frame, or takes from its
+        caller's, is as short-lived as ever. Whatever a builder that
+        stays holds must be made on the builder's own region
+        (<code class="property">host</code>): the constructor copies the name
+        of its output there for that reason.</p>
+<p class="para">What goes wrong otherwise is quiet and late. Take the
+        name of the output, kept as a string of the run's frame: the
+        run returns, the frame is given back, the next call lays its
+        arguments where the string was, and the pages of a key
+        are written into a file named by those arguments. Nothing
+        fails in the call that makes the mistake.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> therefore runs
+        its keys, its changes and its footnotes a second time with
+        <code class="envar">SCALY_<wbr>POISON</code> set, under which every region
+        released is overwritten first: a thing that lay on one reads
+        as nonsense at once.</p>
+</section>
+<section id="dev-session-one-run" class="section">
+<h3 class="title"><span class="label">15.13.2. </span>An Interpreter Serves One Run of a Document, and a Change of That Document Gives Nothing Back</h3>
+<p class="para"><span id="dev-session-one-run-indexterm-1" class="indexterm"></span>An interpreter is handed to a second run of a document only
+        with the memory put back to what it was when the stylesheet
+        was loaded. <code class="property">used</code> enforces it:
+        <code class="function">dazzle_set</code> answers -2 where the flag is
+        set, and only the bytes written back clear it. A change to
+        <code class="classname">Session</code> that skips the bytes for some
+        good reason (a setting that "only" follows a failed one) is
+        answered -2 and must not work around it.</p>
+<p class="para">The one exception is the same document, changed
+        (<code class="property">again</code>). It is sound for the opposite
+        reason: nothing of the run before is given back. The grove
+        of before, the regions of its rule evaluations, the builder
+        all stay where they are, so nothing the interpreter worked
+        out for the document points at memory that was released. The
+        obvious economy, freeing the grove of the document before
+        when the changed one is read, is exactly what would make the
+        memos of the interpreter point at nothing. Whoever wants the
+        memory of a change back
+        (<a class="xref" href="dev-session.html#dev-session-limits">Section 15.12</a>) has to make the
+        interpreter forget first.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> holds every
+        key and every change against a run of the whole document in
+        a plain <code class="classname">Engine</code>.</p>
+<p class="para">Sound is not yet right. What the interpreter worked out
+        for the document of before it still believes of the changed
+        one, and whatever it keeps by a place in the document must
+        be asked whether the place is the same place. The cache of
+        the numbers of elements asks: a position is used only if its
+        node is of the grove of the node asked about
+        (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Section 8.11</a>). A new thing the
+        interpreter keeps by a node owes the same question.</p>
+</section>
+<section id="dev-session-through-ids" class="section">
+<h3 class="title"><span class="label">15.13.3. </span>An Index From the Grove Becomes a Number Through <code class="methodname">id_of</code>, a Number Leaves Through <code class="methodname">says</code>, and the Grove's Index Is Never Changed</h3>
+<p class="para">A new place in the PDF backend that reads
+        <code class="property">element_<wbr>index</code> of a node, and keeps it in
+        the tree, in an operation or as the index of an array, puts
+        it through <code class="methodname">id_of</code> there. A new place
+        that writes an element into the page description writes
+        <code class="methodname">says</code> of the number. A place that
+        forgets one of them is right in every setting of a whole
+        document, where number and index are the same, and in every
+        key; it is wrong after the first change in which elements
+        came or went, where a mark says an element of before or a
+        text is typed into the paragraph beside the one meant.</p>
+<p class="para">The other way to make the two agree, giving the nodes of
+        the new grove the indexes of the old, is closed: the index
+        of an element is its place among the start tags, and the
+        numbering of elements and the order of nodes stand on that
+        (<a class="xref" href="dev-grove.html">Chapter 6</a>).
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> holds the pages
+        after each of its changes, and after a key behind each,
+        against a run of the whole document, with their origins:
+        every index a page says is compared.</p>
+</section>
+<section id="dev-session-pool-place" class="section">
+<h3 class="title"><span class="label">15.13.4. </span>A Place in the Pool Does Not Say What a Text Is</h3>
+<p class="para"><span id="dev-session-pool-place-indexterm-1" class="indexterm"></span>The pool only grows. <code class="methodname">retype</code> makes
+        a text anew at its end; the layout appends what it makes up,
+        a page number or a leader, at every pass. So the same text
+        is at another place after every layout, and two rules follow
+        for whatever compares or finds texts.</p>
+<p class="para">Pages are compared by their operations, and a text
+        operation elsewhere in the pool by its bytes. Compared by its
+        place, every page with a page number would be another page
+        after every key, and a session would say all pages of the
+        document for one character.</p>
+<p class="para">And a text in the stretch made anew for this call is
+        other without being read. It may read exactly as before -- a
+        paragraph made anew by a change usually does -- but it is
+        another place in the document: its element has a new number,
+        or the offsets of the element's later runs moved. A page
+        with such a text that was not written would be taken by the
+        caller for the page it was, and moved by the shift, which
+        makes of an element that went no element at all.</p>
+<p class="para">For the same reason nothing finds a text by a place it
+        remembered. A node is found from a place in the pool through
+        <code class="property">text_index</code>, where a node made anew has
+        a second pair behind its first, and
+        <code class="methodname">text_node_at</code> asks the node it finds
+        whether its text is still there.</p>
+</section>
+<section id="dev-session-refuse-first" class="section">
+<h3 class="title"><span class="label">15.13.5. </span>A Key Is Refused Before Anything Is Changed, and It Names a Whole Run</h3>
+<p class="para"><code class="literal">'whole'</code> for a key means: the builder
+        and the pages are what they were. The session leans on that.
+        It does not drop the builder, and the next call may be a key
+        again; a caller that cannot set at once shows the pages it
+        has. So every reason <code class="methodname">retype</code> and
+        <code class="methodname">fill</code> have to answer 1 is found
+        before the first byte goes into the pool, and a new reason
+        is put there too. (A change is the opposite: after any
+        answer of <code class="function">dazzle_<wbr>change</code> but 0 the
+        builder is given up, because a run that failed half way has
+        changed the tree.)</p>
+<p class="para">The run a key names is all of an element's own text
+        between two of its child elements. The engine cannot set a
+        piece of one: the sources of a run are replaced as a whole,
+        and a source that overlaps the stretch given without lying
+        in it is a refusal. An editor that reads the page
+        description has the runs in the lines of a page
+        (<a class="xref" href="page-description.html#page-description-lines">Section 24.3.1, “Lines and runs” in <cite>User's Guide</cite></a>).
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> holds, for
+        every key answered <code class="literal">'whole'</code>, that no page
+        held is another object than before, and that only a run that
+        was empty or is empty now is refused.</p>
+</section>
+<section id="dev-session-recorded" class="section">
+<h3 class="title"><span class="label">15.13.6. </span>What Is Taken Is What Was Recorded, and a State Carried From Sibling to Sibling Is a Reason to Refuse</h3>
+<p class="para">An element that is taken is skipped twice: the process
+        context evaluates nothing for it, and the builder gets none
+        of the calls it made. Whatever either of them carries from
+        one sibling to the next is therefore not carried past a
+        taken element. The columns of a table are the example that
+        exists: the process context counts them from cell to cell,
+        so nothing is taken while a table is open, and a table with
+        its parts is processed whole.</p>
+<p class="para">The rule for a change to either side: a new state that
+        one element leaves for the next -- a counter in the process
+        context, something the builder remembers of the last block
+        while the tree is made -- is restored from the record, or
+        is a reason for <code class="methodname">take_node</code> to say
+        no, or for <code class="methodname">node_close</code> not to
+        record. Left out, it is right in every whole setting and
+        wrong in the element behind the first one taken. The same
+        holds for the conditions of a record themselves
+        (<a class="xref" href="dev-session.html#dev-session-change-records">Section 15.6.1</a>): each one is
+        there because without it a record claimed nodes that were
+        not the element's alone. The part of
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> that draws
+        changes by chance marks phrases
+        in cells and paragraphs, splits and joins in parts of parts,
+        and holds every page against a whole run.</p>
+</section>
+<section id="dev-session-captured" class="section">
+<h3 class="title"><span class="label">15.13.7. </span>What the Context or the Builder Carries Into an Element Is in the Capture or the Record, and What a Resume Changed Is Put Back</h3>
+<p class="para">An element processed by itself must find what it found
+        when the rules around it had just run. On the side of the
+        process context that is the
+        <code class="classname">NodeCapture</code>: the style stack, the
+        level of the flow objects, the connectables, the page type,
+        the page sequences begun, the rule being evaluated
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>). On the side of
+        the builder it is the snapshot of the record
+        (<code class="property">rec_chars</code>), the characteristics the
+        next flow object would have been made with. A new field of
+        either that an element inherits from what is around it goes
+        into one of the two, or is a reason not to capture; a field
+        that is forgotten is whatever the last thing processed left
+        in it.</p>
+<p class="para">And a resume is a detour: what it sets it gives back.
+        <code class="methodname">resume_<wbr>begin</code> keeps the builder's
+        own characteristics (<code class="property">resume_<wbr>chars</code>) and
+        <code class="methodname">resume_end</code> puts them back into
+        <code class="property">next</code> and <code class="property">snap</code>.
+        Without that, everything made after the resumed element is
+        made with the characteristics of the place the element
+        stands at: every block set afterwards is indented as that
+        element's surroundings are.</p>
+<p class="para">The captures cost memory in a way that is easy to break.
+        The style stack of a captured element points into the
+        regions of every rule evaluation around it
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>). So the region of
+        a bracket is not released where an element in it was
+        captured (<code class="property">captured_<wbr>count</code>), and no
+        element is captured in a bracket that was not
+        (<code class="property">uncaptured</code>): one whose surroundings go
+        cannot be resumed.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> counts the
+        changes in a part of the document and asks that every one of
+        them was resumed without a rule of what the part is in, and
+        its rounds with released regions overwritten find a capture
+        that points at one.</p>
+</section>
+<section id="dev-session-stamped" class="section">
+<h3 class="title"><span class="label">15.13.8. </span>Content That Reaches the Builder Late Is Stamped</h3>
+<p class="para"><span id="dev-session-stamped-indexterm-1" class="indexterm"></span>A record is the nodes between two moments of one container.
+        Content that is recorded as calls and played into the tree
+        later breaks that picture twice: an element may have sent
+        content away that comes back behind its bracket, and content
+        of an earlier element may come back inside it. The stamps
+        tell both (<a class="xref" href="dev-session.html#dev-session-change-records">Section 15.6.1</a>),
+        but only for queues the builder was told of:
+        <code class="methodname">FotSink<wbr>.set_save</code> stamps a queue
+        that content begins to go into,
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> stamps the
+        queue another one is played into, and
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> tells the builder
+        when a queue is played into the tree.</p>
+<p class="para">A new way by which content reaches the builder at
+        another time than its element is processed -- another kind
+        of port, something floated -- goes through these three. One
+        that does not makes records that are wrong without a sign:
+        an element taken without what it had sent away, or with a
+        neighbour's content among its nodes.</p>
+</section>
+<section id="dev-session-mark-only" class="section">
+<h3 class="title"><span class="label">15.13.9. </span>Only an Element Whose Record Is Nothing but Its Mark Is Processed From the Element That Shows It</h3>
+<p class="para">"It made something" is true of every element processed
+        in the initial mode, because its mark is a node. So the
+        question whether an element is processed by itself cannot be
+        "has it a record"; a title whose rule is
+        <code class="literal">(empty-<wbr>sosofo)</code> has one, and resumed by
+        itself it leaves the heading its section made of it standing
+        as it was. <code class="methodname">shown_<wbr>above</code> therefore
+        goes further out exactly where the record is the mark alone
+        and an element around showed the content in a mode
+        (<a class="xref" href="dev-session.html#dev-session-change-shown">Section 15.6.4</a>).</p>
+<p class="para">The condition must stay that narrow. Going out from
+        <em class="emphasis">every</em> element that something shows in a
+        mode looks like the safer rule and is a different engine: a
+        section is processed in a mode by the rule of its book, for
+        the table of contents, so every change in any section would
+        process the whole book again -- with correct pages, at
+        several times the cost, and with a layout of the document on
+        top,
+        because what was processed into the node that holds the
+        page sequences cannot be laid out in one of them. A new way
+        by which an element's content reaches the page through
+        another rule than its own is asked the same two questions:
+        does the element make anything by itself, and is what shows
+        it on the way to it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> holds it by
+        counting: a paragraph split in a chapter of a book of thirty
+        chapters lays out that chapter, twice, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> asks that no
+        change in a part ran a rule of what the part is in.</p>
+</section>
+<section id="dev-session-in-parent" class="section">
+<h3 class="title"><span class="label">15.13.10. </span>What Changed Is in the Element the Caller Names, and the Engine Cannot Check It</h3>
+<p class="para">The four numbers of a change are a promise: outside the
+        elements from <code class="property">at</code> on in
+        <code class="property">parent</code>, every element is the one it
+        was. The engine takes each element it is not told of as it
+        made it before, with everything in it, and it has no way to
+        notice that the promise was broken; it cannot even tell an
+        element that went at the end of
+        <code class="property">parent</code> from one that went behind it. A
+        paragraph joined to the one before is therefore said of what
+        both are in, with both in the range, and a change that
+        cannot be said as one range in one element is a setting. An
+        editor's side of this rule is in its own book (dazy's guide
+        has a section on it); here it is enough to know that a
+        wrong page after a change is looked for in what was said
+        before it is looked for in the engine.</p>
+</section>
+<section id="dev-session-state" class="section">
+<h3 class="title"><span class="label">15.13.11. </span>A Field the Layout Carries From Block to Block Is in <code class="methodname">bound_<wbr>state</code> and <code class="methodname">bound_<wbr>restore</code>, at the Same Place, Live or Dead by What Reads It</h3>
+<p class="para"><span id="dev-session-state-indexterm-1" class="indexterm"></span>Setting a page sequence by itself is exact only if the
+        state holds everything the layout carries across the head of
+        a sequence. A new field of the builder that one block leaves
+        for the next (<a class="xref" href="dev-layout.html#dev-layout-carried">Section 13.16.2</a>) is
+        therefore one of three things, and whoever adds it
+        decides:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">It can never be set where a sequence begins: then
+            <code class="methodname">bound_<wbr>plain</code> says so, and a
+            sequence at whose head it is set is not set by
+            itself.</p>
+</li>
+<li class="listitem"><p class="para">The layout <em class="emphasis">behind</em> a sequence
+            reads it: then it is live, among the first
+            <code class="constant">PB_LIVE</code> numbers, in both routines
+            at the same place, and
+            <code class="constant">PB_LIVE</code> and
+            <code class="constant">PB_SIZE</code> are one more.</p>
+</li>
+<li class="listitem"><p class="para">Only the sequence itself reads it, from where it
+            begins: then it is dead, behind the live ones.</p>
+</li>
+</ul>
+</div>
+<p class="para">The two mistakes fail in opposite ways. A live field
+        left out, or put among the dead, gives wrong pages: a
+        sequence is taken to end as it did where the layout behind
+        it would go on otherwise, and the pages behind stand as they
+        were. A dead field made live gives right pages and takes the
+        economy away: the last page of a chapter is filled to
+        another height after every key that adds a line, the check
+        fails, and such a key costs a layout of the document. No
+        page differs, so no comparison of pages finds it.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> finds both: it
+        holds the pages after keys in a chapter against a whole run,
+        and it holds the pages laid out for each of them below two
+        chapters' worth.</p>
+</section>
+<section id="dev-session-refs" class="section">
+<h3 class="title"><span class="label">15.13.12. </span>What One Sequence Reads of Another's Layout Is Marked in <code class="property">page_refs</code>, or Is a Reason Not to Be Quick</h3>
+<p class="para"><span id="dev-session-refs-indexterm-1" class="indexterm"></span>The check on the end of a sequence says that the layout
+        behind it starts as it did. It does not say that the layout
+        behind it would <em class="emphasis">make</em> the same pages:
+        that also depends on anything those pages show of the
+        sequence that was set again. Today that is one thing, the
+        number of the page an element begins on, and it is marked
+        where its node is made
+        (<code class="methodname">current_<wbr>node_<wbr>page_<wbr>number</code>).
+        <code class="methodname">refs_moved</code> then asks only the
+        marked elements.</p>
+<p class="para">A new way for one part of the document to show something
+        of the layout of another -- the last page of a chapter, the
+        place of an element on its page -- marks its elements the
+        same way and is asked in
+        <code class="methodname">refs_moved</code>, or makes
+        <code class="methodname">quick_set</code> answer false. Left out,
+        the contents show the number a heading had.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> types lines into
+        a chapter until a term of the index goes to the next page
+        and asks that the document was laid out for that key and
+        that its pages are those of a whole run.</p>
+</section>
+<section id="dev-session-ops-order" class="section">
+<h3 class="title"><span class="label">15.13.13. </span>The Operations of the Pages Stay One Behind the Other, in the Order of the Pages</h3>
+<p class="para"><span id="dev-session-ops-order-indexterm-1" class="indexterm"></span><code class="property">page_ops</code> is one list, and a page
+        record says where its operations begin in it and how many
+        numbers they are. After a sequence was set by itself its
+        operations are in <code class="property">part_ops</code>, and
+        <code class="methodname">splice_part</code> puts them where the
+        sequence's operations were, moving everything behind. The
+        cheaper thing, leaving the new operations at the end of the
+        list and packing now and then, must not be done: the lists
+        grow by doubling, in a memory that gives nothing back, and a
+        long run of keys fills it. For the same
+        reason the paths a sequence draws, which are still appended,
+        are a reason for a layout of the document once they are
+        twice the document's own.</p>
+<p class="para">Two details hold the comparison together.
+        <code class="methodname">quick_set</code> compares the new pages
+        against a copy of the page records that it makes in
+        <code class="property">prev_pages</code>, with the old operations
+        still in <code class="property">page_ops</code>; so the pages must
+        not have been held when it is called.
+        <code class="methodname">set_again</code> calls
+        <code class="methodname">hold</code> only behind it, and
+        <code class="methodname">finish_<wbr>again</code>, which finds the pages
+        held by <code class="methodname">again_<wbr>begin</code>, takes that
+        back with <code class="methodname">unhold</code> first (the same
+        exchange of the two pairs of lists) and holds again where
+        the sequence did not stand. And while the operations of a
+        sequence are aside, its page records name them by a place
+        below nothing; whatever reads a page record between
+        <code class="methodname">lay_part</code> and
+        <code class="methodname">splice_part</code> must know that.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> types a hundred
+        and fifty keys into one chapter and holds the pages of the
+        book against a whole run.</p>
+</section>
+<section id="dev-session-balance-anew" class="section">
+<h3 class="title"><span class="label">15.13.14. </span>A Setting Measures Without the Heights of the Setting Before</h3>
+<p class="para"><code class="methodname">set_pages</code> cuts
+        <code class="property">balance</code>, the heights the columns of
+        each set were balanced to, before its first layout. In a
+        program that list is empty then. In a builder that is kept
+        it holds the heights of the layout before, and a layout that
+        measures with them is not the layout of a document set for
+        the first time: the index of a book was balanced otherwise
+        after a key that added a page than a whole run balances it.
+        The general form of the rule: whatever one layout leaves for
+        the next <em class="emphasis">within</em> a setting -- the pages
+        the elements begin on, the heights of the balance -- is
+        cleared or set at the head of
+        <code class="methodname">set_pages</code>, because for a builder
+        that stays there is a setting before.</p>
+</section>
+<section id="dev-session-both-shifts" class="section">
+<h3 class="title"><span class="label">15.13.15. </span>Whatever a Page Says by an Element's Index Is in <code class="function">shift_page</code> and in <code class="function">shift_line</code></h3>
+<p class="para">The engine does not write a page for its indexes alone,
+        so every reader moves them, and each reader has its own
+        list of where they are. In this repository there are two,
+        both in <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>:
+        <code class="function">shift_page</code> for a page that was read,
+        and <code class="function">shift_line</code> for the line as a text,
+        which must also know which of the places are in the part it
+        does not parse (a link, by its pattern). An editor has a
+        third (dazy's is in its
+        <code class="filename made">web<span class="nb">/g</span>eometry.mjs</code>, and moves
+        what it has worked out of a page as well).</p>
+<p class="para">A new place where
+        <code class="methodname">write_<wbr>canvas</code> or what it calls
+        writes <code class="methodname">says</code> of a number is added to
+        both functions here in the same commit, and is said to the
+        readers (<a class="xref" href="dev-change.html">Chapter 21</a>). One that is left out
+        shows after the first Enter key: the pages a caller moved
+        and the pages a second reader gets from the session differ,
+        or a line is typed into the element before the one under the
+        caret. <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> asks
+        that changes left pages unsaid for their indexes alone and
+        that the pages the session hands out are then, line for
+        line, those of a whole run.</p>
+</section>
+<section id="dev-session-declared" class="section">
+<h3 class="title"><span class="label">15.13.16. </span>Only a Change Takes the Document Type, and Only for the Document Itself</h3>
+<p class="para">The document type that is taken over is trusted on one
+        thing the parser cannot see: that the files the declaration
+        names are the files they were. That is the caller's word,
+        and it gives it only by calling
+        <code class="methodname">Session<wbr>.change</code>, which says that the
+        document is the one before but for one element's content. A
+        setting reads the declaration, always.
+        <code class="function">run_main</code> also takes the offer back
+        behind the parse of the document: a grove that
+        <code class="literal">sgml<span class="nb">-p</span>arse</code> loads during the run reads its
+        own declaration. And the record lies on the region of the
+        run that read it; it is not copied, and
+        <code class="function">dazzle_set</code> clears the field because the
+        bytes put back took the record with them.</p>
+<p class="para">What a declaration must leave in a
+        <code class="classname">DtdKept</code> so that the instance and the
+        grove behind it miss nothing is the parser's rule
+        (<a class="xref" href="dev-parser.html#dev-parser-dtd-kept">Section 5.13.12</a>). The last part of
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> changes a
+        document beside a document type of two thousand
+        declarations and asks that every change took it.</p>
+</section>
+<section id="dev-session-setting-took" class="section">
+<h3 class="title"><span class="label">15.13.17. </span>Memory That Grew Means a New Instance, and What Is Reserved for a Setting Is What a Setting Took</h3>
+<p class="para">The bytes kept know nothing of memory that was added
+        after they were taken: put back into a memory that has
+        grown, they describe a smaller one, and what lies beyond is
+        lost to the allocator for good. So a memory larger than
+        <code class="property">size</code> is given up at the next setting,
+        and the stylesheet is read in a new instance.</p>
+<p class="para">What that instance reserves is the delicate number. It
+        is taken from <code class="property">set_size</code>, the memory when
+        the last <em class="emphasis">setting</em> returned, not from the
+        memory as it is now: every change since has left what it
+        read behind that. Reserving for that as well made each new
+        instance larger than the one before, until there was no
+        memory to give it and the session answered <code class="literal">no
+        memory</code>. A change to these lines of
+        <code class="methodname">Session.set</code> keeps the two apart:
+        the reserve is for a setting, the room is for the changes,
+        and neither learns from the other.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> holds it
+        without room, where the memory does grow by the changes: the
+        reserve after a hundred and fifty changes is the reserve
+        before them, the memory is never more than a setting, what
+        the changes may leave and one change, and there is a new
+        instance for every setting the session made by itself and at
+        no other time.</p>
+</section>
+<section id="dev-session-fixture" class="section">
+<h3 class="title"><span class="label">15.13.18. </span>A Fixture for the Session Chooses by What an Element Holds, Never by What Counts On</h3>
+<p class="para">The tests hold the pages of a key or a change against a
+        run of the whole document, and that comparison is only
+        worth something where the two are meant to agree. A
+        stylesheet that formats an element by its number among its
+        siblings -- <code class="literal">(child-<wbr>number)</code> to pick every
+        other paragraph, a footnote called by its number -- makes
+        pages that are provisional by design after every element
+        that comes or goes, and a test over it fails for no defect
+        or is weakened until it holds nothing. The fixtures of
+        <code class="filename">tests/<wbr>dazzle/<wbr>session/</code> choose by what an
+        element holds (a paragraph with an emphasis in it is the one
+        in a box) and call a footnote by a star. Where a number that
+        counts on is the subject, as the numbers of the notes in
+        <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.dsl</code> are, the
+        test says so: it counts those changes apart and asks that
+        the next setting says exactly the pages that were
+        off.</p>
+</section>
+</section>
+<section id="dev-session-tests" class="section">
+<h2 class="title"><span class="label">15.14. </span>The Tests</h2>
+<p class="para"><span id="dev-session-tests-indexterm-1" class="indexterm"></span><span id="dev-session-tests-indexterm-2" class="indexterm"></span><span id="dev-session-tests-indexterm-3" class="indexterm"></span>Three scripts hold this chapter, all of them in
+      <code class="filename">tests/<wbr>run.sh</code>
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>). Each builds the engine for
+      WebAssembly into a scratch directory
+      (<code class="filename">web<span class="nb">/b</span>uild.sh</code>) and runs a module of the
+      same name under node; each is skipped by name without a
+      wasi-sdk or without a node that starts. Against a directory
+      that is built already the modules are run by themselves, which
+      is how one works on this part:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh dazzle ~/built
+<span class="k">export</span> SCALY_HOME=<span class="s">"$PWD"</span>
+node --no-warnings tests/dazzle/session.mjs ~/built \
+     tests/dazzle/pdf tests/dazzle/session <span class="n">150</span>
+node --no-warnings tests/dazzle/long.mjs ~/built book <span class="n">300</span>
+node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span class="n">100</span></code></pre>
+<p class="para">The last argument is the number of keys, of changes and of
+      rounds (<code class="envar">KEYS</code>, <code class="envar">CHANGES</code> and
+      <code class="envar">ROUNDS</code> of the scripts). The files of a test are
+      a <code class="classname">MemoryFiles</code> over the disk: read when
+      the engine first names one, nothing written back. What is
+      drawn by chance is drawn from a seed that is written in the
+      test, so a failure at key 97 is key 97 again.</p>
+<section id="dev-session-tests-session" class="section">
+<h3 class="title"><span class="label">15.14.1. </span><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: Every Call Against a Run of the Whole Document</h3>
+<p class="para"><span id="dev-session-tests-session-indexterm-1" class="indexterm"></span>The first part holds the pages apart against the recorded
+        page descriptions. The method of all others is one: a
+        <code class="classname">Session</code> and a plain
+        <code class="classname">Engine</code> are given the same document,
+        the session is asked for a key or a change, the engine for a
+        run of the document as it is then, and the lines the session
+        holds are compared with the pages of that run, each as JSON,
+        every page, with origins and with the rules that made its
+        lines, marks and runs. The parts:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The pages apart are the pages</dt>
+<dd class="listitem"><p class="para">The documents of the PDF suite, in groups by their
+              font directory (the environment is the instance's),
+              each set six times. Head and lines put together are
+              the recorded page description byte for byte; the first
+              setting says every page, the later ones none; after the
+              fourth the stylesheet is not read again and the
+              memory does not grow; and a key without
+              <code class="option"><span class="nb">--o</span>rigins</code> answers
+              <code class="literal">'whole'</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Keys</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.sgml</code>
+              with <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.dsl</code>:
+              a character typed, one taken out, words put in, a
+              piece taken out, a run emptied and an empty one
+              filled; in a paragraph, in a phrase of one, in text
+              joined to the text around it, where a rule takes the
+              white space off, in lines kept as they are and broken
+              with a sign at their end, in a cell. Every eighth key
+              is in the title, which the stylesheet also shows in
+              the head of every page (in a mode: followed by a key)
+              and in the foot (as a string: not followed). For those
+              keys the test asks that the pages do
+              <em class="emphasis">differ</em> from a whole run, and that
+              the next setting says exactly the pages that did. A
+              key answered <code class="literal">'whole'</code> must have
+              changed nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Changes</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>sections.sgml</code>,
+              the same document in parts and parts of parts: a
+              paragraph split, two made one, a paragraph or a note
+              gone, a note or a paragraph come in, a phrase marked
+              in a paragraph and in a cell, a mark taken off, the
+              title another, several of them said two ways (of the
+              paragraph, or of what the paragraph is in). After each
+              the document type must not have been read
+              (<code class="property">declared</code>), the pages are those
+              of a whole run or, for a note that came or went, off
+              by exactly the pages the next setting says; a key is
+              typed behind each. At the end: every change in a part
+              was resumed, and pages were left unsaid for their
+              indexes alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Footnotes</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>footnotes.sgml</code>
+              with
+              <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>footnotes.dsl</code>,
+              where paragraphs and cells call footnotes at the foot
+              of the pages, one of them parted over two pages
+              (<a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>): keys in a
+              footnote and in what calls one, words put in and taken
+              out before footnotes so that one goes to the next page
+              with its line and comes back, a footnote come in and
+              gone, the paragraph that calls one split, a phrase
+              marked in one. The pages are those of a whole run
+              every time, with the parts of the footnotes they
+              say.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A sequence in which no line ends</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code>:
+              characters typed before a sequence that says
+              <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code> until it goes
+              to the next line whole, and words typed into it until
+              it is wider than its line
+              (<a class="xref" href="dev-lines.html#dev-lines-places">Section 12.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Numbers</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>numbers.sgml</code>,
+              whose paragraphs say their
+              <code class="literal">(element-<wbr>number)</code> and
+              <code class="literal">(child-<wbr>number)</code>: an element a change
+              processes has the number a whole run gives it, though
+              the interpreter numbered the document before
+              (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Section 8.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Two output types</dt>
+<dd class="listitem"><p class="para">One instance asked seven times, for
+              <code class="literal">sgml</code>, <code class="literal">canvas</code>,
+              <code class="literal">fot</code> and <code class="literal">xml</code> by
+              turns, each run writing what an instance of its own
+              writes
+              (<a class="xref" href="dev-cli.html#dev-cli-cells">Section 16.10.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An indirect sosofo</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>indirect.dsl</code>,
+              whose page model says in the head of every page how
+              many pages there are: the document is run twice, no
+              builder is kept, and a key and a change are answered
+              <code class="literal">'whole'</code>
+              (<a class="xref" href="dev-session.html#dev-session-type">Section 15.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A mistake said by a run in pieces</dt>
+<dd class="listitem"><p class="para">A setting without <code class="option"><span class="nb">-d</span></code>, and one
+              with a file of <code class="option"><span class="nb">--l</span>ocations</code> that
+              cannot be created: status 1, the line a whole run
+              says, on the message stream, and the session good for
+              a setting behind both
+              (<a class="xref" href="dev-cli.html#dev-cli-kept">Section 16.10.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The memory over many changes</dt>
+<dd class="listitem"><p class="para">A paragraph split and made one again and again,
+              beside a document type of two thousand declarations in
+              a file of its own, twice: with room for what the
+              changes leave, and without. Every change is answered
+              as a change; every one that the engine ran took the
+              document type of the run before; one leaves at most a
+              quarter of what a setting takes. With room, the memory
+              is to the byte what it was after the first settings
+              and no stylesheet is read. Without, the rule of
+              <a class="xref" href="dev-session.html#dev-session-setting-took">Section 15.13.17</a> is
+              held.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Keys, changes and footnotes are each run a second time,
+        shorter, with <code class="envar">SCALY_<wbr>POISON</code> in the environment
+        of the instance
+        (<a class="xref" href="dev-session.html#dev-session-own-region">Section 15.13.1</a>). Run as above
+        against the engine this chapter describes, the test printed
+        one line, of which the middle is left out here:</p>
+<pre class="screen">
+dazzle (session): PASS (15 documents set 90 times, their pages apart the page descriptions, the stylesheet read 73 times; 150 keys in a document of 9 pages: 150 set from what was kept -- ... --, 2.1 pages other a key, each time the pages a whole run sets but for the string made of the title (19 keys), 0 not to be had and set whole; 40 more with released pages overwritten; 114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated, 5.2 pages said a change and 5.3 not said where elements came or went -- moved by the session, and 114 keys behind them from what was kept then; ... 6 changes in a document whose paragraphs say their numbers, each set with what was kept and the numbers those of a whole run; 7 runs of four output types in one instance, each writing what an instance of its own writes; a key and a change in a document set with an indirect sosofo answered 'whole'; 2 mistakes said by a run in pieces as a whole run says them; 150 changes beside a document type of 2000 declarations, each taking the one the run before read: 1.3 MB left behind a change where a setting takes 51, the document set whole by the session 5 times, the memory the 118 MB it was and no stylesheet read; 150 more without room for what they leave: set whole 5 times and each a new instance, never more than 107 MB)</pre>
+</section>
+<section id="dev-session-tests-long" class="section">
+<h3 class="title"><span class="label">15.14.2. </span><code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>: The Work of a Key, Counted</h3>
+<p class="para"><span id="dev-session-tests-long-indexterm-1" class="indexterm"></span><span id="dev-session-tests-long-indexterm-2" class="indexterm"></span>The first test cannot see whether the economy works: a
+        session that laid the document out for every key would pass
+        it. <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> counts. It
+        makes books of DocBook in memory and sets them with the
+        stylesheets this repository's own book is set with
+        (<code class="filename">book<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>dazy.dsl</code>), where
+        every chapter is a page sequence and the index stands in
+        balanced columns; and the measure is
+        <code class="property">laid</code>, which is the same on every
+        machine. Its pages are held against another session that
+        only sets.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The work of a key</dt>
+<dd class="listitem"><p class="para">A book of thirty chapters. A setting lays out at
+              least twice its pages and fewer than four times (more
+              would say that the heights of the balance are tried in
+              a layout of the document each). A character typed and
+              taken out, a paragraph split, a key in the paragraph
+              that came, two made one, the Enter key at the end of a
+              paragraph, the first character of the paragraph it
+              made: each lays out no more than two chapters' worth
+              of pages and says few. A hundred and fifty keys in one
+              chapter leave the pages of a whole run. And lines
+              typed into a chapter until a term of the index goes to
+              the next page: for that key the document must have
+              been laid out.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The memory over hundreds of changes</dt>
+<dd class="listitem"><p class="para">A smaller book, room for a few changes: every
+              change is answered with status 0, some by the document
+              set whole (<code class="property">anew</code>), the stylesheet
+              is read for none, and the memory is never more than it
+              was after the first settings.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Writing</dt>
+<dd class="listitem"><p class="para">Forty times the Enter key and three keys into the
+              paragraph it made. No key behind an Enter key is
+              answered <code class="literal">'whole'</code>
+              (<code class="methodname">fill</code>), also not behind one
+              the session answered by a setting. The Enter keys stay
+              off the last paragraph of a section: what the rule of
+              a chapter makes behind its last block is not asked
+              again by a change in the section
+              (<a class="xref" href="dev-session.html#dev-session-provisional">Section 15.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A page that cannot have more memory</dt>
+<dd class="listitem"><p class="para">Copies of the module whose memory ends 24 MB and 8
+              MB above what a setting takes (the test rewrites the
+              memory section of the module). In the first less room
+              can be reserved than is asked for; in the second none,
+              nor what a setting takes in advance, and a change that
+              finds no memory ends the instance. Every change is
+              answered all the same, none with an error.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="screen">
+dazzle (long): PASS (a book of 125 pages in 30 page sequences with an index in balanced columns: a setting lays out 380 pages, a key or a change in a chapter 8 to 8 (a chapter is 5 or 6), and 388 where a term of the index went to the next page; 300 changes with room for a few, each answered as a change -- 24 of them by the document set whole to give the memory back, the stylesheet read for none --, 144 MB of memory throughout; 40 times the Enter key at the end of a paragraph and three keys into the paragraph it made, none of the 120 answered 'whole' -- 3 of them the first character behind an Enter key the session answered by the document set whole; 60 changes in a module that cannot have more than 148 MB (a setting takes 124): each answered, 6 by the document set whole, in 1 instances; 16 changes in a module that cannot have more than 132 MB (a setting takes 124): each answered, 1 by the document set whole, in 2 instances)</pre>
+<p class="para">The numbers of the first part read as the chapter says:
+        380 is more than the 125 pages three times, by the pages the
+        index's sequence was laid out again for the further heights
+        of its balance; 8 is a chapter laid out twice; 388 is such a
+        try and then the document.</p>
+</section>
+<section id="dev-session-tests-resident" class="section">
+<h3 class="title"><span class="label">15.14.3. </span><code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: The Ground Under a Session</h3>
+<p class="para"><span id="dev-session-tests-resident-indexterm-1" class="indexterm"></span>A session stands on an instance that can be run again and
+        again, and <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>
+        holds that by itself: fourteen documents of the PDF suite set a
+        hundred times each through <code class="classname">Engine</code>,
+        those that share their font files one after another in one
+        memory, every page description the
+        recorded one, a failed run that leaves the next one good, a
+        new instance that sets the same pages, and a memory that is
+        after the last round what it was after the tenth, to the
+        byte. <a class="xref" href="dev-web.html#dev-web-memory">Section 17.7.7</a> has the rule it
+        holds.</p>
+<p class="para">"To the byte" is said of an instance in which the runtime
+        keeps nothing. Of the blocks larger than a page that a run
+        released, Scaly's runtime keeps up to four, two megabytes
+        together, for whoever asks next, and which four depends on
+        the order they were released in. With that keeping the memory
+        of an instance comes to rest late and in steps, some pages of
+        the module's memory at a time, at a round that moves with everything allocated
+        before: the build, the length of the directory's name, the
+        environment the instance copies. With
+        <code class="envar">SCALY_<wbr>POISON</code> in the environment of the
+        instance the runtime hands each block back at once. So the
+        test takes that variable out of the environment it inherits
+        and gives it to the instances it measures itself: its verdict
+        is the same started from any shell, by itself and under
+        <code class="filename">tests/<wbr>run.sh</code>. One group, the three documents
+        set with the directory <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code>,
+        is set once more as a page has it, without
+        the variable and with one of five thousand characters more;
+        there the test asks for the runtime's bound, no more than
+        the two megabytes (<code class="constant">MAY_KEEP</code>) on top of
+        the memory after the tenth round, and for the same pages.
+        Run as above against the engine this chapter describes, it
+        printed</p>
+<pre class="screen">
+dazzle (resident): PASS (14 documents, 1709 runs in 7 instances, no memory grown after round 10, at most 28.1 MB; as a page has it, 524288 bytes more at the end, of 2097152 the runtime may keep)</pre>
+<p class="para">A failure of the exact measure is therefore something
+        that is not given back, and the line says so; it is looked at
+        with more rounds, which show a leak as many times larger. A
+        new measure of memory in a test of this chapter does one of
+        the two things this one does: it switches the keeping off
+        for the instance it measures, or it says a bound that has
+        room for what the runtime may keep. A measure that asks for
+        "no growth" of an instance with the shell's environment
+        fails at one round or another without a leak.</p>
+</section>
+<section id="dev-session-tests-probe" class="section">
+<h3 class="title"><span class="label">15.14.4. </span>The Probe for a Change Here</h3>
+<p class="para"><span id="dev-session-tests-probe-indexterm-1" class="indexterm"></span>Whatever is changed in the code of this chapter, or in the
+        layout or the processing under it, is asked two questions,
+        and neither can stand for the other.</p>
+<p class="para"><em class="emphasis">Are the pages right?</em> The same
+        commands go to a session that keeps and to settings of the
+        whole document, and the lines of the pages are compared
+        after every one. For a shape the tests do not draw -- a new
+        flow object, a stylesheet of one's own, a book that showed
+        the defect -- that is a script of thirty lines after the
+        pattern of <code class="function">changes</code> in
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: a
+        <code class="classname">Session</code> and an
+        <code class="classname">Engine</code> over the same files, the
+        document written to both, and
+        <code class="property">pages</code> of the session against the pages
+        of a run with <code class="option"><span class="nb">--o</span>rigins</code>. What differs and
+        is provisional by design is known beforehand
+        (<a class="xref" href="dev-session.html#dev-session-provisional">Section 15.7</a>) and is shown to
+        be that by the next setting saying exactly those
+        pages.</p>
+<p class="para"><em class="emphasis">Is the work still small?</em>
+        <code class="property">laid</code> of the answer for a key in the
+        middle of a long document: the pages of its page sequence,
+        twice. <code class="property">resumed</code> for a change in a
+        paragraph of a section: true, and
+        <code class="property">changed</code> a handful of pages. A change to
+        <code class="methodname">resume_at</code>,
+        <code class="methodname">bound_<wbr>state</code> or
+        <code class="methodname">quick_set</code> that makes every page
+        right and one of these numbers large has taken away what the
+        code is for, and only this question finds it.</p>
+<p class="para">And a third, for anything that touches what is kept
+        across a call: once more with
+        <code class="envar">SCALY_<wbr>POISON</code>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. Writing the Page Description</span></a><a rel="next" class="next" href="dev-cli.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. The Command Line, From the Arguments to the Status</span></a></nav>
+</footer>
+</body>
+</html>

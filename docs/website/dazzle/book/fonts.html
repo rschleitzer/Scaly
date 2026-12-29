@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 19. Fonts and Characters</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 19. Fonts and Characters</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 18. Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tables.html" title="Chapter 20. Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -430,8 +430,9 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o signs.pdf -d signs.d
       font the engine embeds the glyphs the document uses and not the
       others: on the machine this was written on, the PDF of the five
       lines above is a fourteenth of the size of the font file it was set
-      with. The text of the PDF can be
-      searched and copied all the same.</p>
+      with. A font with PostScript outlines, as many files are that end
+      in <code class="filename">.otf</code>, is embedded whole. The text of the
+      PDF can be searched and copied all the same.</p>
 <p class="para">Many fonts say for certain pairs of letters that they should
       stand closer together than their widths say, a capital A after a
       capital V, a small o after a capital T. This is

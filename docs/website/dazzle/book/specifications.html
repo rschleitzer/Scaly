@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 34. Stylesheets as Documents</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 34. Stylesheets as Documents</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html" title="Chapter 33. The Command Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="backends.html" title="Chapter 35. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -496,7 +496,13 @@ one</pre>
       whole stylesheet with a declaration of its own, and the engine
       parses it by itself. A relative file name is taken from the
       directory of the file that declares it, and a catalog may send it
-      elsewhere (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>).</p>
+      elsewhere (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>). The file is
+      parsed with what the command line gave the stylesheet that uses
+      it: the catalogs of <code class="option"><span class="nb">-c</span></code>, the search directories
+      of <code class="option"><span class="nb">-D</span></code> and the fence <code class="option"><span class="nb">-R</span></code> makes
+      of them, the parameter entities of <code class="option"><span class="nb">-i</span></code> and the
+      warnings of <code class="option"><span class="nb">-w</span></code>
+      (<a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a>).</p>
 <p class="para">Without the two words the entity is a piece of text, and the
       attribute <code class="literal">document</code> refuses it:</p>
 <pre class="screen">
@@ -628,12 +634,15 @@ a note, from a part</pre>
 $ <kbd class="userinput">dazzle -t sgml -d conditional.dsl xml.dcl note.xml</kbd>
 a note, final</pre>
 <p class="para">Large stylesheets of the past kept their variants apart this
-      way. The switch is in the file: the option <code class="option"><span class="nb">-i</span></code> of
-      the command line declares such an entity for the document and does
-      not reach the stylesheet
-      (<a class="xref" href="command-line.html#command-line-include">Section 33.9</a>). To switch from the
-      command line, define a name with <code class="option"><span class="nb">-V</span></code> and ask it in
-      an <code class="literal">if</code>.</p>
+      way. The switch is in the file, and the command line can throw it:
+      the option <code class="option"><span class="nb">-i</span></code> declares such an entity as
+      <code class="literal">INCLUDE</code> before the file's own declaration is
+      read, for the document and for every file of the stylesheet with
+      one name (<a class="xref" href="command-line.html#command-line-include">Section 33.9</a>). It can turn a
+      part on and none off. A switch that an expression asks is a name
+      defined with <code class="option"><span class="nb">-V</span></code> and asked in an
+      <code class="literal">if</code>
+      (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>).</p>
 </section>
 <section id="specifications-markup" class="section">
 <h2 class="title"><span class="label">34.7. </span>What the parser takes for markup</h2>

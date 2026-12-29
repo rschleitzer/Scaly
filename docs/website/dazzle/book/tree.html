@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 7. The Document as a Tree</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 7. The Document as a Tree</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="rules.html" title="Chapter 8. Construction Rules"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -33,11 +33,12 @@
 <li class="section"><a href="tree.html#tree-nodes"><span class="label">7.2. </span>Nodes and node lists</a></li>
 <li class="section"><a href="tree.html#tree-attributes"><span class="label">7.3. </span>Attributes and text</a></li>
 <li class="section"><a href="tree.html#tree-search"><span class="label">7.4. </span>Finding nodes anywhere</a></li>
-<li class="section"><a href="tree.html#tree-position"><span class="label">7.5. </span>Where a node stands</a></li>
-<li class="section"><a href="tree.html#tree-through"><span class="label">7.6. </span>Going through a node list</a></li>
-<li class="section"><a href="tree.html#tree-current"><span class="label">7.7. </span>The current node goes without saying</a></li>
-<li class="section"><a href="tree.html#tree-exercises"><span class="label">7.8. </span>Exercises</a></li>
-<li class="section"><a href="tree.html#tree-solutions"><span class="label">7.9. </span>Solutions</a></li>
+<li class="section"><a href="tree.html#tree-names"><span class="label">7.5. </span>How a name is compared</a></li>
+<li class="section"><a href="tree.html#tree-position"><span class="label">7.6. </span>Where a node stands</a></li>
+<li class="section"><a href="tree.html#tree-through"><span class="label">7.7. </span>Going through a node list</a></li>
+<li class="section"><a href="tree.html#tree-current"><span class="label">7.8. </span>The current node goes without saying</a></li>
+<li class="section"><a href="tree.html#tree-exercises"><span class="label">7.9. </span>Exercises</a></li>
+<li class="section"><a href="tree.html#tree-solutions"><span class="label">7.10. </span>Solutions</a></li>
 </ol>
 </nav>
 <p class="para">A stylesheet does not see the document as text with tags in it. It
@@ -395,10 +396,122 @@ $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd><
       <code class="literal">steps</code> element, but the recipe has.</p>
 <p class="para">Names are compared exactly. In an XML document
       <code class="literal">"Recipe"</code> finds nothing if the element is called
-      <code class="literal">recipe</code>.</p>
+      <code class="literal">recipe</code>. The next section says what
+      <span class="quote">“exactly”</span> means, and why it is another thing in a
+      document that is not XML.</p>
+</section>
+<section id="tree-names" class="section">
+<h2 class="title"><span class="label">7.5. </span>How a name is compared</h2>
+<p class="para"><span id="tree-names-indexterm-1" class="indexterm"></span><span id="tree-names-indexterm-2" class="indexterm"></span>Several procedures of this chapter take a name and look for
+      it in the tree: <span id="tree-names-indexterm-3" class="indexterm"></span><code class="literal">attribute-<wbr>string</code> and
+      <code class="literal">inherited-<wbr>attribute-<wbr>string</code> the name of an
+      attribute, <code class="literal">select-<wbr>elements</code>,
+      <code class="literal">ancestor</code> and
+      <code class="literal">have<span class="nb">-a</span>ncestor?</code> the name of an element, and
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> an ID. How the name stands in
+      the tree is the parser's doing, and it depends on the SGML
+      declaration the document is read by
+      (<a class="xref" href="first-run.html#first-run-setup">Section 1.2</a>). The declaration for XML
+      leaves every name as it is written. The declaration the parser
+      has built in, which SGML calls the reference concrete syntax and
+      by which a document is read that is given without
+      <code class="filename">xml.dcl</code>, folds names: the parser turns
+      their letters into capitals as it reads, and the tree has them
+      so.</p>
+<p class="para">A stylesheet does not know which kind of document it will
+      meet. So the engine folds the name the stylesheet gives as the
+      declaration of the document folds names, and then compares it,
+      character for character, with the name in the tree. One side is
+      folded, the given name; the name in the tree is taken as it
+      stands. The parcel of <code class="filename">spelling.xml</code> shows
+      what follows from that for XML:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> parcel [
+  <span class="d">&#60;!ELEMENT</span> parcel (label)&#62;
+  <span class="d">&#60;!ATTLIST</span> parcel kind CDATA <span class="k">#REQUIRED</span>
+                   id   ID    <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> label  (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">parcel</span> <span class="a">kind</span>=<span class="s">"fragile"</span> <span class="a">id</span>=<span class="s">"p1"</span>&#62;
+  &#60;<span class="t">label</span>&#62;Glass&#60;/<span class="t">label</span>&#62;
+&#60;/<span class="t">parcel</span>&#62;</code></pre>
+<p class="para">The workbench of <code class="filename">spelling.dsl</code> has one
+      definition, and asks for each name in two spellings:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (how-many name)
+  (node-list-length (select-elements (children (current-node)) name)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d spelling.dsl xml.dcl spelling.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(attribute-string <span class="s">"kind"</span>)      ==&#62; <span class="s">"fragile"</span>
+(attribute-string <span class="s">"KIND"</span>)      ==&#62; <span class="n">#f</span>
+(how-many <span class="s">"label"</span>)             ==&#62; <span class="n">1</span>
+(how-many <span class="s">"LABEL"</span>)             ==&#62; <span class="n">0</span>
+(gi (element-with-id <span class="s">"p1"</span>))    ==&#62; <span class="s">"parcel"</span>
+(gi (element-with-id <span class="s">"P1"</span>))    ==&#62; <span class="n">#f</span>
+(gi)                           ==&#62; <span class="s">"parcel"</span>
+(<span class="k">id</span>)                           ==&#62; <span class="s">"p1"</span>
+(equal? (gi) <span class="s">"parcel"</span>)         ==&#62; <span class="n">#t</span></code></pre>
+<p class="para">The declaration for XML folds nothing, so the given name is
+      compared as it was given: <code class="literal">"KIND"</code> is not the
+      attribute <code class="literal">kind</code>, <code class="literal">"LABEL"</code> is
+      no child of the parcel, and no element has the ID
+      <code class="literal">P1</code>. The procedure answers what it answers for
+      a name that is nowhere in the document, <code class="literal">#f</code>,
+      nothing counted, the empty node list, and there is no
+      message.</p>
+<p class="para"><code class="filename">spelling.sgml</code> is the same parcel as a
+      document of the other kind. It has no XML declaration, and its
+      element declarations say, with two hyphens each, that neither tag
+      may be left out, which that syntax wants said:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> parcel [
+  <span class="d">&#60;!ELEMENT</span> parcel - - (label)&#62;
+  <span class="d">&#60;!ATTLIST</span> parcel kind CDATA <span class="k">#REQUIRED</span>
+                   id   ID    <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> label  - - (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">parcel</span> <span class="a">kind</span>=<span class="s">"fragile"</span> <span class="a">id</span>=<span class="s">"p1"</span>&#62;
+  &#60;<span class="t">label</span>&#62;Glass&#60;/<span class="t">label</span>&#62;
+&#60;/<span class="t">parcel</span>&#62;</code></pre>
+<p class="para">The same stylesheet, and no <code class="filename">xml.dcl</code>
+      before the document. The report is given as the engine wrote it,
+      a line for each expression of the workbench in their
+      order:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d spelling.dsl spelling.sgml</kbd>
+dazzle:spelling.dsl:10:21:I: debug ""fragile""
+dazzle:spelling.dsl:10:21:I: debug ""fragile""
+dazzle:spelling.dsl:10:21:I: debug "1"
+dazzle:spelling.dsl:10:21:I: debug "1"
+dazzle:spelling.dsl:10:21:I: debug ""PARCEL""
+dazzle:spelling.dsl:10:21:I: debug ""PARCEL""
+dazzle:spelling.dsl:10:21:I: debug ""PARCEL""
+dazzle:spelling.dsl:10:21:I: debug ""P1""
+dazzle:spelling.dsl:10:21:I: debug "#f"</pre>
+<p class="para">Now either spelling finds the attribute, the child and the
+      element with the ID, since both are folded to the capitals the
+      tree has. The value of the attribute is no name and is as it was
+      written. The last three lines show the other side, the one that
+      is not folded. <code class="literal">gi</code> gives the name as the tree
+      has it, <code class="literal">"PARCEL"</code>, and <code class="literal">id</code>
+      the ID, which is a name too, as <code class="literal">"P1"</code>. A
+      stylesheet that compares such a string with one of its own, as
+      the last expression does with <code class="literal">equal?</code>, compares
+      two strings and nothing is folded for it: what was true for the
+      XML document is false for this one.</p>
+<p class="para">The name in a rule is compared in the same way: the rule
+      <code class="literal">(element parcel ...)</code> of the workbench was
+      found for both documents. And nothing of this is about the Latin
+      alphabet. Where the declaration counts the letters of other
+      scripts among those of names, as the one for XML does, an element
+      or an attribute may be named in Greek or in Cyrillic and is asked
+      for by that name, read in an encoding that has such letters
+      (<a class="xref" href="command-line.html#command-line-encoding">Section 33.11</a>).</p>
 </section>
 <section id="tree-position" class="section">
-<h2 class="title"><span class="label">7.5. </span>Where a node stands</h2>
+<h2 class="title"><span class="label">7.6. </span>Where a node stands</h2>
 <p class="para"><span id="tree-position-indexterm-1" class="indexterm"></span>To number things, a stylesheet has to ask a node for its
       position. The file <code class="filename">position.dsl</code>:</p>
 <pre class="programlisting">
@@ -429,7 +542,7 @@ $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd><
       expects it: from 1 again in each recipe.</p>
 </section>
 <section id="tree-through" class="section">
-<h2 class="title"><span class="label">7.6. </span>Going through a node list</h2>
+<h2 class="title"><span class="label">7.7. </span>Going through a node list</h2>
 <p class="para"><span id="tree-through-indexterm-1" class="indexterm"></span>A node list is gone through as a list is, with the two questions
       of <a class="xref" href="lists.html#lists-recursion">Section 5.4</a> and the procedures of the table
       above in the places of <code class="literal">null?</code>,
@@ -480,7 +593,7 @@ $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd><
       (<a class="xref" href="decisions.html#decisions-truth">Section 4.2</a>) that is as good.</p>
 </section>
 <section id="tree-current" class="section">
-<h2 class="title"><span class="label">7.7. </span>The current node goes without saying</h2>
+<h2 class="title"><span class="label">7.8. </span>The current node goes without saying</h2>
 <p class="para"><span id="tree-current-indexterm-1" class="indexterm"></span>Most questions a rule asks are about its own node, and so the
       procedures that ask about a node take the current node when none is
       given: <code class="literal">(gi)</code> is the name of the current node,
@@ -526,7 +639,7 @@ dazzle:current.dsl:10:21:I: debug ""Poached Pears""</pre>
       it.</p>
 </section>
 <section id="tree-exercises" class="section">
-<h2 class="title"><span class="label">7.8. </span>Exercises</h2>
+<h2 class="title"><span class="label">7.9. </span>Exercises</h2>
 <p class="para">Use a workbench with a rule for <code class="literal">cookbook</code>, and
       define what helps.</p>
 <div class="orderedlist">
@@ -549,7 +662,7 @@ dazzle:current.dsl:10:21:I: debug ""Poached Pears""</pre>
 </div>
 </section>
 <section id="tree-solutions" class="section">
-<h2 class="title"><span class="label">7.9. </span>Solutions</h2>
+<h2 class="title"><span class="label">7.10. </span>Solutions</h2>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (recipes)
   (select-elements (children (current-node)) <span class="s">"recipe"</span>))

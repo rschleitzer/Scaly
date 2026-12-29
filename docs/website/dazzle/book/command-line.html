@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 33. The Command Line</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 33. The Command Line</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -75,17 +75,17 @@
     chapter.</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
-
-
+ 11 
+ 12 
 </pre><pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;!ELEMENT</span> letter (to, p+)&#62;
 <span class="d">&#60;!ATTLIST</span> letter
@@ -928,7 +928,9 @@ $ <kbd class="userinput">dazzle -t sgml -i draft -c system.cat -d plain.dsl xml.
 To Ada
 The parcel has arrived (DRAFT).</pre>
 <p class="para">The option reaches the stylesheet too, which is parsed with
-      the options of the command line as the document is. A stylesheet
+      the options of the command line as the document is, and so is
+      every file a specification of it uses
+      (<a class="xref" href="specifications.html#specifications-external">Section 34.5</a>). A stylesheet
       can therefore keep two variants in marked sections of its own and
       leave the choice to the command. <code class="filename">variants.dsl</code>
       has two texts for the word that begins the letter:</p>
@@ -977,14 +979,14 @@ The parcel has arrived (final).</pre>
       an entity:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
-
-
-
+  2 
+  3 
+  4 
   5 
-
-
-
-
+  6 
+  7 
+  8 
+  9 
  10 
 </pre><pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
@@ -1056,7 +1058,12 @@ dazzle:bad.xml:9:5:E: element "ps" undefined</pre>
       <em class="emphasis">parser</em> says about the
       <em class="emphasis">document</em>. What the engine says about a
       stylesheet is not touched by them: it has no numbers and no open
-      elements. <code class="option"><span class="nb">-f</span></code> takes both kinds of message. The
+      elements. <code class="option"><span class="nb">-f</span></code> takes both kinds of message, and
+      with them what a backend says of its own: a file of the output
+      that cannot be written, a warning of the TeX or of the MIF
+      backend. Only what is wrong with the command itself, an output
+      type that is not known for one, is said on the standard error
+      output, before the file is opened. The
       stylesheet <code class="filename">trace.dsl</code> has a mistake:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (half n)

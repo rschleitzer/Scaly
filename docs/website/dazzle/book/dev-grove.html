@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. The Grove – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-parser.html" title="Part II. The Parser">
+<link rel="prev" href="dev-parser.html" title="Chapter 5. The Parser">
+<link rel="next" href="part-dev-language.html" title="Part III. The Language">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-parser.html">Part II. The Parser</a></li><li><span aria-current="page">Chapter 6. The Grove</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-parser.html" title="Chapter 5. The Parser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-parser.html" title="Part II. The Parser"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-language.html" title="Part III. The Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-grove" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>The Grove</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>One Record for Every Node</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-builder"><span class="label">6.2. </span>The Builder</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-axes"><span class="label">6.3. </span>Two Ways Up, and the Siblings</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-properties"><span class="label">6.4. </span>Classes and Properties by Name</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-manager"><span class="label">6.5. </span>More Than One Grove</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-origins"><span class="label">6.6. </span>From Nodes to Origins</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-session"><span class="label">6.7. </span>A Grove in a Session</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-must"><span class="label">6.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-grove.html#dev-grove-element-index"><span class="label">6.8.1. </span>The index of an element is its place among the start tags, and nothing else</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-own-characters"><span class="label">6.8.2. </span>An element's own characters are those of its data children, however they were cut into runs</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-text-view"><span class="label">6.8.3. </span>Text that is to have an origin is handed on as a piece of its node's text, not as a copy</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-chunks"><span class="label">6.8.4. </span>A run of data ends where the original's ends</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-identity"><span class="label">6.8.5. </span>Two nodes are the same by what they stand for</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-two-parents"><span class="label">6.8.6. </span>A new walk upwards chooses its parent</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-per-grove"><span class="label">6.8.7. </span>What belongs to a grove hangs on its document node</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-copies"><span class="label">6.8.8. </span>The builder copies what it keeps of an event, and borrows what the parser keeps</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-grove.html#dev-grove-tests"><span class="label">6.9. </span>What Holds the Grove</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-grove-indexterm-1" class="indexterm"></span>A stylesheet does not see a file. It sees a grove: the
+    document as nodes, each of a class, each with properties, reached
+    from one another along axes (<a class="xref" href="groves.html">Chapter 14, “Groves and Node Lists” in <cite>User's Guide</cite></a> is what a
+    writer of stylesheets needs of it). This chapter is about how the
+    engine makes one from what the parser says, what a node is in
+    memory, how the numbers come about by which a page says where its
+    text is from, and what must hold. It is two modules of the engine's
+    package: <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Grove<wbr>.scaly</code>,
+    the nodes, their classes and the builder, and
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>GroveManager<wbr>.scaly</code>,
+    the table of the groves of a run. The lists of nodes a stylesheet
+    works with are values of the language and are described with
+    them (<a class="xref" href="dev-values.html#dev-values-nodelists">Section 8.6</a>), and so are the
+    procedures that ask a node for a property
+    (<a class="xref" href="dev-values.html#dev-values-primitives">Section 8.10</a>).</p>
+<p class="para">In the original the grove is three libraries: a general model
+    of nodes, its implementation over the parser's events, and a way
+    to name every class and property. They are one module here, and
+    the classes of nodes are one record.</p>
+<section id="dev-grove-node" class="section">
+<h2 class="title"><span class="label">6.1. </span>One Record for Every Node</h2>
+<p class="para"><span id="dev-grove-node-indexterm-1" class="indexterm"></span>A <code class="classname">GroveNode</code> has thirteen fields, the
+      first of which says which class of node it is
+      (<code class="property">node_class</code>: <code class="constant">GN_DOCUMENT</code>,
+      <code class="constant">GN_ELEMENT</code>, <code class="constant">GN_DATA</code>,
+      <code class="constant">GN_PI</code> and eighteen more). Which fields mean
+      something depends on the class. The original has a class of C++
+      for each, with what that class needs and nothing else; one
+      record for all is simpler to hold in lists and to hand around,
+      and pays for it with fields that are empty in most nodes.</p>
+<p class="para">The nodes are of two kinds, and the difference matters
+      everywhere.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Nodes that are built</dt>
+<dd class="listitem"><p class="para"><span id="dev-grove-node-indexterm-2" class="indexterm"></span>The builder makes them once, they stand in the list of
+            children of their parent (<code class="property">children</code>,
+            <code class="property">parent</code>), and their address is their
+            identity: the document node, an element (with
+            <code class="property">gi</code>, <code class="property">attributes</code>,
+            <code class="property">element_<wbr>index</code>,
+            <code class="property">loc</code>), a run of character data, a
+            processing instruction, and what a reference to an entity
+            leaves in content -- <code class="constant">GN_SDATA</code>,
+            <code class="constant">GN_EXTERNAL_DATA</code>,
+            <code class="constant">GN_SUBDOC</code>,
+            <code class="constant">GN_NONSGML</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Views</dt>
+<dd class="listitem"><p class="para"><span id="dev-grove-node-indexterm-3" class="indexterm"></span>Nodes the standard has and the tree does not: they are
+            made when a stylesheet asks for them, over something that
+            is there already. A character of data is a view of its
+            run -- the run in <code class="property">chunk</code>, its place in
+            <code class="property">char_index</code>
+            (<code class="methodname">GroveNode<wbr>.char_view</code>). An
+            attribute assignment is a view of its element and the
+            number of the attribute, a token of a value adds the
+            number of the token
+            (<code class="methodname">attr_view</code>,
+            <code class="methodname">attr_value_<wbr>views</code>). And the nodes
+            of the prolog -- an entity, a notation, an element type,
+            an attribute definition, a model group, a token of one,
+            the document type itself -- are each a view of the object
+            the parser made for the declaration, which the field
+            <code class="property">decl</code> holds
+            (<code class="methodname">make_decl</code>,
+            <code class="methodname">get_decl</code>). That field is a
+            pointer that says nothing of what it points to
+            (<code class="classname">GroveDeclRef</code>): an entity, a
+            notation, an element type, a list of attribute
+            definitions, a node of a content model, the document type,
+            and for the document node the record of its grove. Every
+            reader casts it by the class of the node
+            (<code class="literal">node.get_decl() as ref[Entity]?</code>), and
+            a cast to the wrong one compiles: a new reader looks at
+            <code class="property">node_class</code> before it casts.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The standard says every character of a document is a node.
+      Building them all would be many times the text in nodes, and
+      the original does not either. The tree holds runs, and
+      everything that walks content -- the processing of a rule, every
+      backend -- goes run by run. A view of one character is made only
+      where a stylesheet can see single characters:
+      <code class="literal">children</code> of an element, the axes, a property
+      of a data node.</p>
+<p class="para">A run that was asked for its views keeps them
+      (<code class="property">views</code>), and so does an element for its
+      attribute assignments, so the same question twice gives the
+      same node. The nodes of declarations are made anew at every
+      asking. So two nodes are never compared by address alone:
+      <code class="methodname">GroveNode<wbr>.node_same</code> is the comparison,
+      and it asks what the original's does for each class -- the
+      object of the declaration, the element and the number of the
+      attribute, the run and the place in it
+      (<a class="xref" href="dev-grove.html#dev-grove-identity">Section 6.8.5</a>).</p>
+</section>
+<section id="dev-grove-builder" class="section">
+<h2 class="title"><span class="label">6.2. </span>The Builder</h2>
+<p class="para"><span id="dev-grove-builder-indexterm-1" class="indexterm"></span>A grove is built by three calls:
+      <code class="methodname">GroveBuilder<wbr>.begin</code> makes the document
+      node and a <code class="classname">GroveBuildState</code>;
+      <code class="methodname">GroveBuilder.feed</code> takes the events the
+      parser has queued and makes nodes of them, as often as it is
+      called; <code class="methodname">GroveBuilder<wbr>.finish</code> closes
+      what is still open and answers the document node. The parser
+      calls a small procedure of the caller whenever events wait
+      (<code class="function">grove_<wbr>stream_<wbr>drain</code> of
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code> for
+      the document of a run, <code class="function">grove_<wbr>load_<wbr>drain</code> for
+      a document a stylesheet loads), and that procedure calls
+      <code class="methodname">feed</code>
+      (<a class="xref" href="dev-parser.html#dev-parser-events">Section 5.8</a>). When the parse has
+      answered, <code class="methodname">feed</code> is called once more for
+      the events that were left.</p>
+<p class="para">What <code class="methodname">feed</code> does with an event:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">A start tag</em> makes an element node
+          as a child of the element that is open, and opens it. The
+          node gets the name of its element type, the list of
+          attributes of the event, the place of the tag in its file,
+          and its <code class="property">element_<wbr>index</code>: the count of
+          start tags before it, from 0
+          (<a class="xref" href="dev-grove.html#dev-grove-element-index">Section 6.8.1</a>). Two things are
+          decided now and kept as flags: whether the element came in
+          as an inclusion, and whether its end tag must be omitted
+          (<code class="methodname">must_omit_<wbr>end_tag</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Character data</em> is collected. The
+          parser says the characters of content one event each; the
+          builder puts those of one origin that follow each other
+          together again (<code class="methodname">close_<wbr>token</code>,
+          <code class="methodname">data_add</code>) and makes one node of a
+          run when something else comes
+          (<code class="methodname">flush_<wbr>pending</code>). Where a run ends
+          is not free
+          (<a class="xref" href="dev-grove.html#dev-grove-chunks">Section 6.8.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The end of the prolog</em>, a
+          processing instruction, a reference to an entity, an
+          entity that was defaulted, the
+          <code class="literal">APPINFO</code> of the declaration: a node, or a
+          note in the record of the grove.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-grove-builder-indexterm-2" class="indexterm"></span>What a grove has beside its tree is in a
+      <code class="classname">GroveInfo</code>, which hangs on the document
+      node (in its <code class="property">decl</code>, the one class that has
+      no declaration there): the number of the grove, the system
+      identifier it was loaded under, the document type, the table
+      by which the syntax of the instance folds names
+      (<code class="property">subst</code>), the entities that were
+      defaulted, the elements by their ID (a list and a table hashed
+      over it), and -- made the first time a stylesheet asks for the
+      number of an element -- all elements in the order of the
+      document (<code class="property">elem_order</code>).
+      <code class="methodname">GroveInfo.of</code> finds the record from
+      any node, by going up to the document node.
+      <code class="methodname">GroveManager<wbr>.fill_<wbr>from_<wbr>parse</code> lays into
+      it what only the finished parse knows.</p>
+</section>
+<section id="dev-grove-axes" class="section">
+<h2 class="title"><span class="label">6.3. </span>Two Ways Up, and the Siblings</h2>
+<p class="para"><span id="dev-grove-axes-indexterm-1" class="indexterm"></span>A node has two answers to "what are you in", and they
+      differ at the top. <code class="methodname">GroveNode<wbr>.get_<wbr>parent</code>
+      is the edge of the tree: the node that holds this one, the
+      document node for the document element and for the processing
+      instructions before and behind it.
+      <code class="methodname">GroveNode<wbr>.get_<wbr>axis_<wbr>parent</code> is the
+      <code class="literal">parent</code> of the style language, and it is
+      nothing for every node whose holder is the document node, for
+      an attribute assignment, and for every node of a declaration.
+      So <code class="literal">ancestor</code> and every match of a pattern
+      against the elements around stop at the document element,
+      while <code class="literal">origin</code>, <code class="literal">grove<span class="nb">-r</span>oot</code>
+      and the siblings still see what is above. That is how the
+      original has it, deliberately, and
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> holds ten such values
+      for four nodes (the fixture <code class="literal">axis1</code>).</p>
+<p class="para">The siblings have a rule of their own again: the document
+      element has none, and the processing instructions of the prolog
+      are siblings of each other and not of what follows the document
+      element.</p>
+<p class="para">A node knows its parent and the parent a list, so the place
+      of a node among its siblings is a search. Styling asks for it
+      all the time, in the order of the document, and a search from
+      the front for each is quadratic over a wide element. The
+      interpreter therefore holds one
+      <code class="classname">SiblingHint</code> for a run, the place the
+      last search ended at, and every search begins there
+      (<code class="methodname">group_<wbr>index</code>). The hint is only where
+      to begin: the answer is still found by comparing nodes, and a
+      hint that is stale or of another grove costs one turn around
+      the list.</p>
+</section>
+<section id="dev-grove-properties" class="section">
+<h2 class="title"><span class="label">6.4. </span>Classes and Properties by Name</h2>
+<p class="para"><span id="dev-grove-properties-indexterm-1" class="indexterm"></span>Every class, every property and every value a property
+      may name has one number and two names, the short one of the
+      SGML property set and the long one of the standard's query
+      language. <code class="classname">ComponentName</code> is the table of
+      all of them (<code class="constant">CN_GI</code>,
+      <code class="constant">CN_PARENT</code>,
+      <code class="constant">CN_CONTENT</code>, more than a hundred, in the
+      order of the original's enumeration), and
+      <code class="classname">GroveClassDef</code> says for a class its name,
+      which property holds its children, which its data, and the
+      list of all its properties
+      (<code class="methodname">all_property_<wbr>names</code>). The procedure
+      <code class="literal">node<span class="nb">-p</span>roperty</code> of the language looks a name
+      up there and then answers from the node, in
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Primitive<wbr>.scaly</code>
+      (<code class="methodname">node_property_<wbr>value</code>). A new property
+      is a number in the table, a line in the lists of the classes
+      that have it, and its answer there.</p>
+</section>
+<section id="dev-grove-manager" class="section">
+<h2 class="title"><span class="label">6.5. </span>More Than One Grove</h2>
+<p class="para"><span id="dev-grove-manager-indexterm-1" class="indexterm"></span><span id="dev-grove-manager-indexterm-2" class="indexterm"></span>A stylesheet may read a second document
+      (<code class="literal">sgml<span class="nb">-p</span>arse</code>,
+      <a class="xref" href="groves.html#groves-second">Section 14.8, “A second document” in <cite>User's Guide</cite></a>). The
+      <code class="classname">GroveManager</code> of a run is what makes
+      that work: the command line installs one before any rule runs
+      (<code class="methodname">GroveManager<wbr>.install</code>), with what the
+      parse of the document was given -- the options, the limit of
+      errors, the <code class="classname">EmConfig</code> with its
+      catalogs and directories, the descriptor for messages -- and
+      <code class="methodname">GroveManager.load</code> parses another
+      document with the same.</p>
+<p class="para">The manager keeps a table of what it loaded, by the system
+      identifier as the stylesheet wrote it, and answers the same
+      document node for the same identifier: two calls give one
+      grove, and nodes of it compare as the same. The entry is made
+      before the parse begins. The grove of the run's document has
+      the number 0, and those loaded count on from 2, as the
+      original's do.</p>
+<p class="para">One keyword of <code class="literal">sgml<span class="nb">-p</span>arse</code> does nothing,
+      here as in the original: with <code class="literal">parent:</code> the
+      loaded document should take the SGML declaration of the grove
+      it is given, and the code of the original that would do so is
+      never reached. A document loaded with it reads its own
+      declaration, and the comment at
+      <code class="methodname">load</code> says how that was measured.</p>
+</section>
+<section id="dev-grove-origins" class="section">
+<h2 class="title"><span class="label">6.6. </span>From Nodes to Origins</h2>
+<p class="para"><span id="dev-grove-origins-indexterm-1" class="indexterm"></span>With <code class="option"><span class="nb">--o</span>rigins</code> the page description says
+      of every piece of text which characters of the document it
+      shows: an element, by its index among the elements of the
+      document, and an offset among that element's own characters
+      (<a class="xref" href="page-description.html#page-description-origins">Section 24.3, “Where the text comes from” in <cite>User's Guide</cite></a>). Both numbers are
+      the grove's.</p>
+<p class="para">The index is <code class="property">element_<wbr>index</code> of the
+      element node. The offset is counted when a backend is handed
+      the text of a data node
+      (<code class="methodname">PdfFOTBuilder<wbr>.characters_<wbr>from_node</code>):
+      the characters of all data children of the element before that
+      node, a reference to an SDATA entity counting as one
+      (<code class="methodname">characters_<wbr>before</code>), and then how far
+      into the node's own text the piece begins. Text a stylesheet
+      makes itself -- a literal, a number, a string it put together --
+      has no node and no origin, and that is what tells an editor it
+      cannot be typed into.</p>
+<p class="para">An editor that keeps the document itself (dazy) counts its
+      own tree the same way and so turns an origin into a place. The
+      two programs share no memory and no code but the parser, and
+      they agree because both count what the parser says. That makes
+      the two numbers an interface
+      (<a class="xref" href="dev-grove.html#dev-grove-own-characters">Section 6.8.2</a>,
+      <a class="xref" href="dev-pages.html">Chapter 14</a>).</p>
+</section>
+<section id="dev-grove-session" class="section">
+<h2 class="title"><span class="label">6.7. </span>A Grove in a Session</h2>
+<p class="para"><span id="dev-grove-session-indexterm-1" class="indexterm"></span>The program builds one grove, uses it and ends. The engine
+      kept by a page that edits (<a class="xref" href="dev-session.html">Chapter 15</a>) sets
+      a document again and again, and what happens to the groves
+      there follows from two things said above.</p>
+<p class="para">A setting of the whole document parses it and builds a new
+      grove; before it, the memory of the instance is put back to
+      what it was when the stylesheet was loaded, and the grove of
+      the setting before is gone with everything else. A change that
+      is more than text parses the changed document too and builds a
+      grove of it, but does not put the memory back: what the
+      interpreter and the builder of pages kept from the run before
+      points into the regions of that run. So the grove of every
+      changed document read stays until the next whole setting --
+      some two kilobytes an element and twenty-two bytes a character
+      with DocBook's document type -- and the session makes that
+      setting itself when the room it reserved is used up.</p>
+<p class="para">The document type is the one piece a change does not read
+      again: the parse is offered the
+      <code class="classname">DtdKept</code> of the run before
+      (<a class="xref" href="dev-parser.html#dev-parser-dtd-kept">Section 5.13.12</a>). And the nodes of a new
+      grove have new indexes where elements came or went, while the
+      builder of pages knows an element of the pages it kept by a
+      number that must stay; the two are tied together there
+      (<code class="methodname">id_of</code>,
+      <code class="methodname">said_of</code>), never by changing the
+      grove's index (<a class="xref" href="dev-grove.html#dev-grove-element-index">Section 6.8.1</a>).</p>
+</section>
+<section id="dev-grove-must" class="section">
+<h2 class="title"><span class="label">6.8. </span>What Must Hold</h2>
+<section id="dev-grove-element-index" class="section">
+<h3 class="title"><span class="label">6.8.1. </span>The index of an element is its place among the start tags, and nothing else</h3>
+<p class="para"><span id="dev-grove-element-index-indexterm-1" class="indexterm"></span>The builder gives each element node the count of the
+        start tags before it, and three things stand on exactly
+        that. The numbering of elements
+        (<code class="literal">element-<wbr>number</code> and its relatives, in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>NumberCache<wbr>.scaly</code>)
+        walks a list of all elements in which an element stands at
+        its index; <code class="methodname">GroveInfo<wbr>.elem_<wbr>order_of</code>
+        builds the list by a walk of the tree and checks at every
+        element that the two agree, and where they do not, the grove
+        has no such list for the rest of the run and every numbering
+        is a walk. The flow object tree of <code class="option"><span class="nb">-t f</span>ot</code>
+        prints the index in the anchor of an element. And the
+        origins of a page are held against a second program that
+        counts for itself.</p>
+<p class="para">So an element is counted when its start tag is fed and
+        at no other time; an element that was implied is counted
+        like one that was written; nothing renumbers. A feature that
+        wants another number for an element -- one that stays when
+        elements come and go, one per grove of a set -- keeps a
+        table from the index to its number, as the builder of pages
+        does. <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> asks the
+        engine for the characters of every element a second way,
+        through the style language, and holds every run of every
+        line against them; <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code>
+        holds the anchors.</p>
+</section>
+<section id="dev-grove-own-characters" class="section">
+<h3 class="title"><span class="label">6.8.2. </span>An element's own characters are those of its data children, however they were cut into runs</h3>
+<p class="para"><span id="dev-grove-own-characters-indexterm-1" class="indexterm"></span>The offset of an origin counts the characters of the
+        data nodes that are children of the element, in their order,
+        and one for each SDATA reference among them. It does not
+        count the children that are elements, and it does not depend
+        on where one data node ends and the next begins: the builder
+        cuts runs where the original's memory would
+        (<a class="xref" href="dev-grove.html#dev-grove-chunks">Section 6.8.4</a>), and a count that looked
+        at runs would differ between a file read in one block and in
+        two. What is counted are the characters the parser handed
+        out -- a line end of the file as the record end it is to
+        the parser, a character reference as the one character it
+        names, and every character as one whatever its number, also
+        those a string of JavaScript needs two units for. A new kind
+        of node that can stand among the children of an element and
+        carries text of the document is given its count in
+        <code class="methodname">characters_<wbr>before</code>, and the reader
+        of the page description is told
+        (<a class="xref" href="dev-change.html">Chapter 21</a>).</p>
+</section>
+<section id="dev-grove-text-view" class="section">
+<h3 class="title"><span class="label">6.8.3. </span>Text that is to have an origin is handed on as a piece of its node's text, not as a copy</h3>
+<p class="para">A backend learns where text is from by where it lies:
+        <code class="methodname">characters_<wbr>from_node</code> takes the
+        address of the slice it is given, sees that it lies inside
+        the text of the node, and has the offset from the difference.
+        A rule or a routine between the grove and the backend that
+        copies the characters first -- to change their case, to cut
+        white space off, to hold them for later -- hands on a slice
+        that lies nowhere in the node, and the text is set without
+        an origin: right on the page, right in the PDF, and dead to
+        an editor. Where white space must go, the slice is made
+        shorter, not copied. <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all.sgml</code> is a
+        document that brings text onto a page in every way once, and
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds each of
+        its runs.</p>
+</section>
+<section id="dev-grove-chunks" class="section">
+<h3 class="title"><span class="label">6.8.4. </span>A run of data ends where the original's ends</h3>
+<p class="para"><span id="dev-grove-chunks-indexterm-1" class="indexterm"></span>Where one data node ends and the next begins can be
+        seen from outside: <code class="option"><span class="nb">-t f</span>ot</code> writes an element
+        for each, and a list of nodes that is stepped run by run has
+        that many members. The original ends a run when an element
+        or anything else comes, when the text goes on in another
+        entity, where a block of its reading ended -- and when the
+        block of memory it keeps the run in is full. The port has no such blocks, and to end its runs at
+        the same characters the builder plays the original's
+        allocator through in numbers: the size of each kind of chunk
+        as the original's build has it, blocks that begin at 8192
+        bytes and double after twenty, the note of an origin that
+        comes every hundred chunks
+        (<code class="methodname">sim_alloc_<wbr>chunk</code>,
+        <code class="methodname">sim_try_<wbr>extend</code> and the constants
+        named <code class="literal">SIM_</code> before them); and it asks the
+        origin of the text where the blocks of reading began
+        (<code class="methodname">next_fill_<wbr>bound</code>). The suites that
+        compare flow object trees with the original's are what holds
+        it, <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code> first.</p>
+<p class="para">It is not held everywhere, and that is said by a test of
+        its own. On one large document the port cuts its runs at
+        other places than the original
+        (<code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code>:
+        41 runs where the original has 52): there the cuts of the
+        original are those of its reading, which the port's parser
+        does not repeat character for character. The test puts
+        neighbouring runs together on both sides and then asks for
+        the same bytes, so that nothing but the cuts may differ; and
+        it fails if the two outputs ever come out alike, because
+        then it has nothing left to say.</p>
+<p class="para">It is the least obvious code of the module, and the rule
+        for it is short: a change to what the builder allocates in
+        the port's own memory does not touch these numbers, and a
+        change to these numbers is made only against the
+        original.</p>
+</section>
+<section id="dev-grove-identity" class="section">
+<h3 class="title"><span class="label">6.8.5. </span>Two nodes are the same by what they stand for</h3>
+<p class="para"><span id="dev-grove-identity-indexterm-1" class="indexterm"></span>A view is made when it is asked for, and two views of
+        the same thing may be two records. Whatever asks whether two
+        nodes are one -- <code class="literal">node<span class="nb">-l</span>ist=?</code>, the removal
+        of duplicates from a list, a membership test -- goes through
+        <code class="methodname">GroveNode<wbr>.node_same</code>. Comparing
+        addresses is right for built nodes and silently wrong for
+        every view: a list of the attributes of an element, asked
+        for twice, would be two lists with nothing in common.</p>
+<p class="para">One thing does compare addresses on purpose: the search
+        for a node among its siblings
+        (<code class="methodname">group_<wbr>index</code>,
+        <code class="methodname">index_<wbr>in_<wbr>parent</code>). A view of a
+        character is not found in the list that holds its run, and
+        the search answers -1 for it; what is asked of such a node
+        about its siblings is answered from its run and its place
+        in the run instead. A change that made the search compare
+        by <code class="methodname">node_same</code> would be slower for
+        every element and would change nothing for a view.</p>
+</section>
+<section id="dev-grove-two-parents" class="section">
+<h3 class="title"><span class="label">6.8.6. </span>A new walk upwards chooses its parent</h3>
+<p class="para">Every routine that goes from a node to what it is in
+        takes one of the two: the parent axis for what the language
+        calls an ancestor, a number among elements or a pattern; the
+        edge of the tree for siblings, for the way to the document
+        node and its <code class="classname">GroveInfo</code>, and for the
+        match of a construction rule, which the original makes along
+        the origin. The wrong one fails only at the top of a
+        document -- a rule for the document element that asks for
+        its parent, a processing instruction of the prolog -- and so
+        passes most tests. The fixtures of
+        <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> are written for the
+        top.</p>
+</section>
+<section id="dev-grove-per-grove" class="section">
+<h3 class="title"><span class="label">6.8.7. </span>What belongs to a grove hangs on its document node</h3>
+<p class="para">The table of IDs, the document type, the table that
+        folds names, the entities that were defaulted: each is asked
+        of the grove of the node in hand
+        (<code class="methodname">GroveInfo.of</code>), not of the run.
+        With one document there is no difference, and a cell of the
+        process would do; with a second grove the same ID names two
+        elements, and names fold as each document's own declaration
+        says. A new table of that kind is a field of
+        <code class="classname">GroveInfo</code>, filled in
+        <code class="methodname">fill_from_<wbr>parse</code>, which the document
+        of the run and every loaded one go through alike. Two things
+        of the same kind. Whether two nodes are of one grove is asked
+        of the groves (<code class="methodname">GroveInfo<wbr>.same_<wbr>grove</code>),
+        not of their numbers, by whatever keeps a node from one
+        evaluation to the next, as the cache of element numbers does:
+        an engine kept by a page runs a changed document through the
+        interpreter that ran the one before, and both are the grove
+        with the number 0. And a tree that was not made by the
+        builder -- the one the engine's own tests make by hand -- has
+        no such record: <code class="methodname">GroveInfo.of</code> answers
+        null for its nodes, and whoever asks takes that for "no
+        table", not for a fault. The
+        fixtures <code class="literal">parse1</code> and
+        <code class="literal">parse2</code> of
+        <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> load second
+        documents.</p>
+</section>
+<section id="dev-grove-copies" class="section">
+<h3 class="title"><span class="label">6.8.8. </span>The builder copies what it keeps of an event, and borrows what the parser keeps</h3>
+<p class="para">An event is gone when <code class="methodname">feed</code>
+        returns (<a class="xref" href="dev-parser.html#dev-parser-drained">Section 5.13.7</a>). The name of
+        an element and the characters of data are copied onto the
+        page of the grove. The list of attributes and the element
+        type are not copied: the parser makes them on the page of
+        the run for a reader like this one, and they live as long as
+        the grove. A node that came to keep a third thing of an
+        event copies it, unless it is a location: the origin a
+        location points to lies on the page of the run. The suites run
+        with <code class="envar">SCALY_<wbr>POISON</code>, under which a string that
+        was not copied reads as garbage at its first use.</p>
+</section>
+</section>
+<section id="dev-grove-tests" class="section">
+<h2 class="title"><span class="label">6.9. </span>What Holds the Grove</h2>
+<p class="para"><span id="dev-grove-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code> runs
+      stylesheets that print what they find -- every class of node,
+      every property, the axes, the nodes of declarations and of
+      model groups, second groves -- and compares with what the
+      original printed for the same. Two of its cases,
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>names1.dsl</code> and
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>names2.dsl</code>, ask for
+      names beyond U+00FF every way a stylesheet names a thing -- a
+      rule, a qualified pattern, an attribute, an ID, the named node
+      lists --, the first in an XML document, whose declaration folds
+      no name, the second under a declaration that folds Greek and
+      Cyrillic letters. The suite takes seconds with an engine that is
+      built:</p>
+<pre class="screen">
+<kbd class="userinput">DAZZLE_PREBUILT=$PWD/dazzle tests/dazzle/grove/run.sh</kbd>
+dazzle-grove: PASS</pre>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> holds the
+      numbers of <a class="xref" href="dev-grove.html#dev-grove-origins">Section 6.6</a>;
+      <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code> the runs of data
+      and the indexes; and the engine's own tests
+      (<code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code>) walk a small grove
+      made by hand (<code class="methodname">build_<wbr>test_<wbr>grove</code>). <a class="xref" href="dev-testing.html">Chapter 3</a> has all of
+      them.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-parser.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Parser</span></a><a rel="next" class="next" href="part-dev-language.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. The Language</span></a></nav>
+</footer>
+</body>
+</html>

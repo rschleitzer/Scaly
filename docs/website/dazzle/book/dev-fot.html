@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. The Flow Object Tree and Its Backends – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="prev" href="part-dev-backends.html" title="Part IV. The Backends">
+<link rel="next" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 11. The Flow Object Tree and Its Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-fot" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>The Flow Object Tree and Its Backends</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-fot.html#dev-fot-interface"><span class="label">11.1. </span>The Interface: A Tree Said as Calls</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-choosing"><span class="label">11.2. </span>How a Backend Is Chosen</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-save"><span class="label">11.3. </span>What Is Recorded and Played Back</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-ported"><span class="label">11.4. </span>The Five Ported Backends</a><ol>
+<li class="section"><a href="dev-fot.html#dev-fot-fot"><span class="label">11.4.1. </span>The Tree as a Document: <code class="option"><span class="nb">-t f</span>ot</code></a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-rtf"><span class="label">11.4.2. </span>Rich Text Format: <code class="option"><span class="nb">-t r</span>tf</code></a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-tex"><span class="label">11.4.3. </span>Calls of TeX Macros: <code class="option"><span class="nb">-t t</span>ex</code></a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-html"><span class="label">11.4.4. </span>HTML With a Style Sheet: <code class="option"><span class="nb">-t h</span>tml</code></a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-mif"><span class="label">11.4.5. </span>Maker Interchange Format: <code class="option"><span class="nb">-t m</span>if</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fot.html#dev-fot-transform"><span class="label">11.5. </span>The Transformation Backend</a><ol>
+<li class="section"><a href="dev-fot.html#dev-fot-transform-stream"><span class="label">11.5.1. </span>The Stream and Its Record Ends</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-transform-files"><span class="label">11.5.2. </span>Files and Directories</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-file-copy"><span class="label">11.5.3. </span>A Class Added: <code class="literal">file<span class="nb">-c</span>opy</code></a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-html-option"><span class="label">11.5.4. </span>An Output Option: A Field Set by a Procedure, Asked Only Where the Output Differs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fot.html#dev-fot-hold"><span class="label">11.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-fot.html#dev-fot-sink"><span class="label">11.6.1. </span>A New Call Has an Arm for Every Builder That Takes It, a Tag, a Record and a Replay</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-bracket"><span class="label">11.6.2. </span>A Builder That Formats Takes Every Call of the Standard, If Only as a Bracket</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-nothing"><span class="label">11.6.3. </span>No Chain Ends in <code class="literal">else</code>: A Call a Backend Does Not Take Is Nothing</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-recorded"><span class="label">11.6.4. </span>Whatever Belongs to Content Is Recorded With It; Only Questions Are Answered at Once</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-copies"><span class="label">11.6.5. </span>A Recorded Call Owns Its Arguments, Except the Text of the Document</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-late"><span class="label">11.6.6. </span>Content That Reaches a Builder Late Goes Through the Sink's Queues</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-quirks"><span class="label">11.6.7. </span>A Ported Backend Writes the Reference's Bytes, Its Slips Included</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-parts"><span class="label">11.6.8. </span>Where a Backend Parts From the Reference, the Difference Is Named and Pinned</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-failed"><span class="label">11.6.9. </span>A File a Builder Could Not Write Makes the Status 1 Where the Builder Counts It</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-page"><span class="label">11.6.10. </span>What a Builder Keeps Is Made on the Builder's Page</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fot.html#dev-fot-tests"><span class="label">11.7. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-fot-indexterm-1" class="indexterm"></span>A DSSSL stylesheet specifies a tree of flow objects, and the
+    standard speaks of that tree as of a thing that is built and then
+    formatted. In this engine it is never a tree in memory. Processing a
+    document (<a class="xref" href="dev-processing.html">Chapter 10</a>) ends in calls -- a
+    paragraph begins, these characters, the paragraph ends -- in the
+    order of the tree, and a <em class="emphasis">backend</em> is whatever
+    takes the calls. Some backends write while the calls arrive, some
+    build a model of their own from them and write it when the last call
+    has come; none is handed a tree, and the part of the engine that
+    makes the calls never looks at what a backend made of them.</p>
+<p class="para">This chapter says the calls, how a backend is chosen, what is
+    recorded and played back later, the five backends that are ports of
+    the original's and are held byte for byte against it, and the
+    transformation backend with the files it writes. The modules are in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Module</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FotSink<wbr>.scaly</code></td>
+<td class="entry">the interface: one procedure for every call, which hands it to the backend that is live or to a queue</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>SaveFOTBuilder<wbr>.scaly</code></td>
+<td class="entry">the queue: calls recorded with their arguments, to be played later</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>SgmlFOTBuilder<wbr>.scaly</code></td>
+<td class="entry"><code class="option"><span class="nb">-t f</span>ot</code>: the calls written down as a document</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>RtfFOTBuilder<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>TeXFOTBuilder<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>HtmlFOTBuilder<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>MifFOTBuilder<wbr>.scaly</code></td>
+<td class="entry"><code class="option"><span class="nb">-t r</span>tf</code>, <code class="option"><span class="nb">-t t</span>ex</code>, <code class="option"><span class="nb">-t h</span>tml</code>, <code class="option"><span class="nb">-t m</span>if</code>: the original's four formatting backends</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>TransformFOTBuilder<wbr>.scaly</code></td>
+<td class="entry"><code class="option"><span class="nb">-t s</span>gml</code>, <code class="option"><span class="nb">-t x</span>ml</code>: markup and text, and the files a stylesheet names</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code></td>
+<td class="entry"><code class="option"><span class="nb">-t p</span>df</code>, <code class="option"><span class="nb">-t c</span>anvas</code>: the backend the original lacks. It has chapters of its own (<a class="xref" href="dev-lines.html">Chapter 12</a>, <a class="xref" href="dev-layout.html">Chapter 13</a>, <a class="xref" href="dev-pages.html">Chapter 14</a>); here it is one more taker of the calls.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">What each backend does for whoever writes a stylesheet is in
+    the user's book (<a class="xref" href="backends.html">Chapter 35, “The Backends” in <cite>User's Guide</cite></a>,
+    <a class="xref" href="transform-backend.html">Chapter 28, “The Transformation Backend” in <cite>User's Guide</cite></a>, <a class="xref" href="files.html">Chapter 29, “Writing Files” in <cite>User's Guide</cite></a>) and is
+    not said again. "The reference" in this chapter is the C++ original
+    the engine is a port of, which lies in
+    <code class="filename">upstream/</code> and still builds
+    (<a class="xref" href="dev-port.html">Chapter 4</a>): its output is what five of the
+    backends are measured by, and where a builder here does something
+    odd, the reason is nearly always that the reference does it.</p>
+<section id="dev-fot-interface" class="section">
+<h2 class="title"><span class="label">11.1. </span>The Interface: A Tree Said as Calls</h2>
+<p class="para"><span id="dev-fot-interface-indexterm-1" class="indexterm"></span>The process context talks to one object, a
+      <code class="classname">FotSink</code>. It is a record of seven builders
+      of which exactly one is there, and a queue:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> FotSink (sgml: ref[SgmlFOTBuilder]?, rtf: ref[RtfFOTBuilder]?, tex: ref[TeXFOTBuilder]?,
+                html: ref[HtmlFOTBuilder]?, mif: ref[MifFOTBuilder]?,
+                transform: ref[TransformFOTBuilder]?, pdf: ref[PdfFOTBuilder]?,
+                <span class="k">var</span> save: ref[SaveFOTBuilder]?)</code></pre>
+<p class="para"><code class="function">make_sgml</code>, <code class="function">make_rtf</code>,
+      <code class="function">make_tex</code>, <code class="function">make_html</code>,
+      <code class="function">make_mif</code>, <code class="function">make_pdf</code> and
+      <code class="function">make_transform</code> each fill one slot. Every call
+      of the interface is a procedure of the sink with one body, and all
+      bodies have one shape:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> start_paragraph(<span class="k">mutable</span> <span class="n">this</span>: ref[FotSink], <span class="k">mutable</span> nic: ref[DisplayNIC]?)
+{
+    <span class="k">if</span> <span class="n">this</span>.save &#60;&#62; <span class="n">null</span>
+    {
+        <span class="n">this</span>.save.record_dnic(SV_START_PARAGRAPH, nic)
+        <span class="k">return</span>
+    }
+    <span class="k">if</span> <span class="n">this</span>.sgml &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.sgml.start_paragraph(nic)
+    <span class="k">else</span> <span class="k">if</span> <span class="n">this</span>.rtf &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.rtf.start_paragraph(nic)
+    <span class="k">else</span> <span class="k">if</span> <span class="n">this</span>.tex &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.tex.start_paragraph(nic)
+    <span class="k">else</span> <span class="k">if</span> <span class="n">this</span>.html &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.html.start_paragraph(nic)
+    <span class="k">else</span> <span class="k">if</span> <span class="n">this</span>.pdf &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.pdf.start_paragraph(nic)
+    <span class="k">else</span> <span class="k">if</span> <span class="n">this</span>.mif &#60;&#62; <span class="n">null</span>
+        <span class="n">this</span>.mif.start_paragraph(nic)
+}</code></pre>
+<p class="para">While a queue is set, the call is recorded and nothing else
+      happens (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>). Otherwise it goes to the
+      builder that is there. The reference has a class with a virtual
+      method for every call and a body that does nothing or next to
+      nothing (<code class="filename">upstream/<wbr>style/<wbr>FOTBuilder.cxx</code>), from
+      which its backends inherit; the sink is that class written
+      out. A call a
+      backend does not take has no arm for it, and the chain ends
+      without an <code class="literal">else</code>: the call is nothing, as the
+      empty body of the base class is
+      (<a class="xref" href="dev-fot.html#dev-fot-nothing">Section 11.6.3</a>).</p>
+<p class="para">The stylesheet of two rules</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> note (<span class="k">make</span> sequence <span class="a">font-size:</span> <span class="n">12pt</span> (process-children)))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> (process-children)))</code></pre>
+<p class="para">over a note of two paragraphs makes this sequence of calls,
+      which <code class="option"><span class="nb">-t f</span>ot</code> writes down nearly call by
+      call:</p>
+<pre class="screen">
+&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;sequence font-size="12pt"&#62;
+&#60;paragraph space-before="6pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;First.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph space-before="6pt"&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;Second.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/sequence&#62;
+&#60;/fot&#62;</pre>
+<p class="para">Behind it are <code class="methodname">FotSink<wbr>.start_node</code> for
+      the element <code class="tag">note</code>, <code class="methodname">FotSink<wbr>.set_ic</code>
+      with the font size, <code class="methodname">FotSink<wbr>.start_<wbr>sequence</code>,
+      <code class="methodname">FotSink<wbr>.start_node</code> for the first
+      <code class="tag">p</code>, <code class="methodname">FotSink<wbr>.start_<wbr>paragraph</code> with
+      a record that holds the space before,
+      <code class="methodname">FotSink<wbr>.characters_<wbr>from_node</code>,
+      <code class="methodname">FotSink<wbr>.end_<wbr>paragraph</code>,
+      <code class="methodname">FotSink<wbr>.end_node</code>, and so on to the end.
+      The calls fall into a few families.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Characteristics, said before the call they are for</dt>
+<dd class="listitem"><p class="para"><span id="dev-fot-interface-indexterm-2" class="indexterm"></span><code class="methodname">FotSink<wbr>.set_ic</code> hands over one
+            inherited characteristic with its value, an
+            <code class="classname">InheritedC</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>). The
+            process context says every characteristic whose value is
+            another for the flow object about to begin, and then makes
+            the call that begins it. A builder therefore keeps a state
+            "for the next flow object" and takes it when that object
+            starts: the fot backend collects attributes in a buffer and
+            writes them into the next start tag, the TeX backend a run of
+            definitions it puts inside the next group, the HTML backend a
+            record it pushes on a stack; what the PDF backend does with
+            them is <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>. A builder
+            asks <code class="methodname">InheritedC<wbr>.get_kind</code>, or the
+            characteristic's place in the table of characteristics, to
+            know what it was handed, and passes over what it has no use
+            for.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The characteristics of the flow object itself</dt>
+<dd class="listitem"><p class="para">What is not inherited comes as an argument of the call:
+            a record of the class (<code class="classname">TableNIC</code>,
+            <code class="classname">RuleNIC</code>,
+            <code class="classname">LinkNIC</code>,
+            <code class="classname">CharacterNIC</code> and the others, in
+            <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code>)
+            and, for a class that can be displayed, a
+            <code class="classname">DisplayNIC</code> with its keeps, breaks and
+            spaces. A class that has both gets both
+            (<code class="literal">start_<wbr>box(nic, dnic)</code>). The records are
+            filled by the process context and are good for the
+            call.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text</dt>
+<dd class="listitem"><p class="para"><code class="methodname">FotSink<wbr>.characters</code> takes a run
+            of characters the stylesheet made (a
+            <code class="literal">literal</code>, a number formatted),
+            <code class="methodname">FotSink<wbr>.characters_<wbr>from_node</code> a run
+            of the document with the node it is the text of. Both take a
+            <code class="literal">Slice[u32]</code>, a view of characters that is
+            not copied on the way. The ported backends write the same
+            for both; the PDF backend keeps the node where the origins
+            of the text are asked for. A flow object of the class
+            <code class="literal">character</code> is
+            <code class="methodname">FotSink<wbr>.character</code> with its
+            record.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The node that is being processed</dt>
+<dd class="listitem"><p class="para"><span id="dev-fot-interface-indexterm-3" class="indexterm"></span><code class="methodname">FotSink<wbr>.start_node</code> and
+            <code class="methodname">FotSink<wbr>.end_node</code> are around
+            everything the rule of a node makes, with the node and the
+            name of the mode it is processed in (empty for the initial
+            mode). They are no flow objects. A backend uses them to know
+            where an element begins: for the target of a link, the
+            anchors of <code class="option"><span class="nb">-t f</span>ot</code> and of HTML, a bookmark in
+            RTF, the marks of the page description.
+            <code class="methodname">FotSink<wbr>.node_rule</code> says behind the
+            start which construction rule the node is processed by
+            (<a class="xref" href="dev-processing.html#dev-processing-rule">Section 10.10.8</a>); only the PDF backend
+            takes it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Atomic flow objects: one call</dt>
+<dd class="listitem"><p class="para"><code class="methodname">FotSink.rule</code>,
+            <code class="methodname">FotSink<wbr>.external_<wbr>graphic</code>,
+            <code class="methodname">FotSink<wbr>.paragraph_<wbr>break</code>,
+            <code class="methodname">FotSink<wbr>.page_<wbr>number</code>,
+            <code class="methodname">FotSink<wbr>.current_<wbr>node_<wbr>page_<wbr>number</code>,
+            <code class="methodname">FotSink<wbr>.table_<wbr>column</code>,
+            <code class="methodname">FotSink<wbr>.alignment_<wbr>point</code>,
+            <code class="methodname">FotSink<wbr>.anchor</code>,
+            <code class="methodname">FotSink<wbr>.fraction_bar</code> and the like.
+            The borders of a table and of a cell are atomic calls too
+            (<code class="methodname">FotSink<wbr>.table_<wbr>before_<wbr>row_<wbr>border</code>
+            and seven more), each behind the characteristics of the
+            border's style.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Flow objects with content: a pair</dt>
+<dd class="listitem"><p class="para"><code class="literal">start_</code> and <code class="literal">end_</code>
+            with the calls of the content between:
+            <code class="methodname">FotSink<wbr>.start_<wbr>sequence</code>,
+            <code class="methodname">FotSink<wbr>.start_<wbr>display_<wbr>group</code>,
+            <code class="methodname">FotSink<wbr>.start_link</code>,
+            <code class="methodname">FotSink<wbr>.start_<wbr>table_row</code> and so on.
+            The end call has no argument: a builder that needs at the
+            end what it was told at the start keeps it on a stack of its
+            own.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Flow objects with ports: the serial form</dt>
+<dd class="listitem"><p class="para"><span id="dev-fot-interface-indexterm-4" class="indexterm"></span>A class whose content goes to several places -- a table
+            part with its header and footer, the six classes of mathematics that have ports (a
+            fraction with its numerator and denominator is one),
+            <code class="literal">multi<span class="nb">-m</span>ode</code>, the header and footer parts
+            of a <code class="literal">simple-<wbr>page-<wbr>sequence</code> -- is said as
+            one bracket for the whole
+            (<code class="methodname">FotSink<wbr>.start_<wbr>fraction_<wbr>serial</code>,
+            <code class="methodname">FotSink<wbr>.end_<wbr>fraction_<wbr>serial</code>) with a
+            bracket for each port inside it, always in the order the
+            class fixes
+            (<code class="methodname">FotSink<wbr>.start_<wbr>fraction_<wbr>numerator</code>,
+            then
+            <code class="methodname">FotSink<wbr>.start_<wbr>fraction_<wbr>denominator</code>).
+            The stylesheet gives the content of the ports in any order;
+            putting it into the fixed one is done before the builder
+            sees anything (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>). The parts of
+            a simple page sequence carry a number in which they are
+            told apart: bit 0 says the first page, bit 1 a front page,
+            bit 2 the header and not the footer, and the two bits above
+            it the left, the centre or the right part, which gives
+            twenty-four parts. They are closed one by
+            one with
+            <code class="methodname">FotSink<wbr>.end_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>
+            and all together with
+            <code class="methodname">FotSink<wbr>.end_<wbr>all_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Calls the reference does not have</dt>
+<dd class="listitem"><p class="para">The parts of a page model
+            (<code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>model_part</code>:
+            what a header or footer of a region generates, a decoration,
+            the content of a port of the page sequence) and what an
+            indirect sosofo holds for one page
+            (<code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>choice</code>) are
+            brackets like the others; the PDF backend sets them
+            (<a class="xref" href="dev-layout.html">Chapter 13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The calls of the transformation</dt>
+<dd class="listitem"><p class="para">Twelve calls for the classes of the transformation
+            backend, which takes all of them and is, but for
+            <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code>, the
+            only one that does:
+            <code class="methodname">FotSink<wbr>.start_<wbr>element</code>,
+            <code class="methodname">FotSink<wbr>.end_<wbr>element</code>,
+            <code class="methodname">FotSink<wbr>.empty_<wbr>element</code>,
+            <code class="methodname">FotSink<wbr>.start_<wbr>entity</code>,
+            <code class="methodname">FotSink<wbr>.end_<wbr>entity</code>,
+            <code class="methodname">FotSink<wbr>.entity_ref</code>,
+            <code class="methodname">FotSink<wbr>.processing_<wbr>instruction</code>,
+            <code class="methodname">FotSink<wbr>.document_type</code>,
+            <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code>,
+            <code class="methodname">FotSink<wbr>.start_<wbr>directory</code>,
+            <code class="methodname">FotSink<wbr>.end_<wbr>directory</code> and
+            <code class="methodname">FotSink<wbr>.file_copy</code>
+            (<a class="xref" href="dev-fot.html#dev-fot-transform">Section 11.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The sink has 167 calls of the tree. Which builder takes
+      which:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Calls</th>
+<th class="entry" scope="col">How many</th>
+<th class="entry" scope="col">Taken by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the characteristics, the node bracket and nearly every class of the standard</td>
+<td class="entry">141</td>
+<td class="entry">the six builders that format: fot, RTF, TeX, HTML, PDF, MIF</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">FotSink<wbr>.characters</code>, <code class="methodname">FotSink<wbr>.characters_<wbr>from_node</code>, <code class="methodname">FotSink<wbr>.character</code></td>
+<td class="entry">3</td>
+<td class="entry">all seven; for the transformation the sink itself turns a valid <code class="literal">character</code> into its one character of text</td>
+</tr>
+<tr class="row"><td class="entry">the twelve of the transformation</td>
+<td class="entry">12</td>
+<td class="entry">the transformation; <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code> by TeX and HTML too</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>float</code>, <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>footnote</code> and their ends</td>
+<td class="entry">4</td>
+<td class="entry">TeX, HTML, PDF (the classes are extensions of the TeX backend, and the PDF backend sets the footnote)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>, <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>model_part</code>, <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>model_part</code></td>
+<td class="entry">3</td>
+<td class="entry">HTML, PDF, MIF</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">FotSink<wbr>.index_<wbr>entry</code></td>
+<td class="entry">1</td>
+<td class="entry">MIF (the class is its extension)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>choice</code>, <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>choice</code>, <code class="methodname">FotSink<wbr>.node_rule</code></td>
+<td class="entry">3</td>
+<td class="entry">PDF</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Beside the calls of the tree the sink has a few
+      <em class="emphasis">questions</em>, which are answered at once and
+      never recorded: <code class="methodname">FotSink<wbr>.says_<wbr>rules</code>,
+      <code class="methodname">FotSink<wbr>.use_<wbr>known</code>,
+      <code class="methodname">FotSink<wbr>.rule_<wbr>known</code>,
+      <code class="methodname">FotSink<wbr>.rule_add</code> and
+      <code class="methodname">FotSink<wbr>.use_add</code> (whether the backend says
+      which rule made what, and its table of rules:
+      <a class="xref" href="dev-pages.html#dev-pages-rules">Section 14.10</a>),
+      <code class="methodname">FotSink<wbr>.sets_<wbr>indirect</code> (whether it sets
+      what an indirect sosofo holds), and
+      <code class="methodname">FotSink<wbr>.capture_id</code> and
+      <code class="methodname">FotSink<wbr>.take_node</code>, by which an engine
+      that keeps its pages takes an element from an earlier run
+      (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>). All of them are the PDF
+      backend's; under every other backend they answer "no".</p>
+<p class="para">Lengths in every call are whole numbers of the unit the
+      interpreter was made with: 72000 to the inch, a thousandth of a
+      point, under every backend but RTF, which runs the engine at 1440,
+      the twentieth of a point its format counts in. A builder never
+      converts between the two; the initial values of the
+      characteristics are computed from the unit when the interpreter
+      is made.</p>
+</section>
+<section id="dev-fot-choosing" class="section">
+<h2 class="title"><span class="label">11.2. </span>How a Backend Is Chosen</h2>
+<p class="para"><span id="dev-fot-choosing-indexterm-1" class="indexterm"></span>The option <code class="option"><span class="nb">-t</span></code> of the command line names an
+      output type, by the beginning of its name, and behind a hyphen an
+      option of that type (<a class="xref" href="backends.html#backends-choosing">Section 35.1, “Choosing a backend” in <cite>User's Guide</cite></a> from
+      outside, <a class="xref" href="dev-cli.html">Chapter 16</a> from inside). What follows from
+      the type is decided in three places of
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>, in
+      this order.</p>
+<p class="para">First the interpreter is made, with the unit of length and
+      with the extensions the backend has. A declaration in a stylesheet
+      names an extension by its public identifier, and whether a class
+      or a characteristic is bound depends on the backend
+      (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>): the formatting backends
+      switch the classes of the transformation off
+      (<code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code> with
+      false, and the transformation with true: the switch is written
+      in every run, <a class="xref" href="dev-rules.html#dev-rules-shared">Section 9.11.13</a>), and each
+      switches its own table on
+      (<code class="methodname">Interpreter<wbr>.set_<wbr>rtf_<wbr>extensions</code>,
+      <code class="methodname">Interpreter<wbr>.set_<wbr>tex_<wbr>extensions</code>,
+      <code class="methodname">Interpreter<wbr>.set_<wbr>html_<wbr>extensions</code>,
+      <code class="methodname">Interpreter<wbr>.set_<wbr>mif_<wbr>extensions</code>; the PDF
+      backend the RTF table, of whose twelve characteristics it reads
+      six -- the page number's format and restart, the three of a
+      page's columns and the level of a heading
+      (<code class="methodname">PdfFOTBuilder<wbr>.set_ic</code>) -- and its own
+      with <code class="methodname">Interpreter<wbr>.set_<wbr>pdf_<wbr>extensions</code>). So the
+      same stylesheet is compiled to other flow objects under another
+      backend, before any call is made.</p>
+<p class="para">Then, behind the load of the specification, the output file
+      is created where the command line creates it; a run that ends
+      before has written nothing. Last comes one arm for each type,
+      which makes the builder, a process context around a sink for it
+      (<code class="methodname">ProcessContext<wbr>.make_fot</code> and its
+      siblings; <code class="methodname">ProcessContext.make</code> is the
+      transformation's), processes the document, and ends the
+      builder:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Type</th>
+<th class="entry" scope="col">Builder</th>
+<th class="entry" scope="col">Who opens the output</th>
+<th class="entry" scope="col">What ends it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">fot</code></td>
+<td class="entry"><code class="classname">SgmlFOTBuilder</code></td>
+<td class="entry">the command line</td>
+<td class="entry"><code class="methodname">SgmlFOTBuilder<wbr>.finish</code>, then <code class="methodname">SgmlFOTBuilder<wbr>.to_utf8</code> is written</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rtf</code></td>
+<td class="entry"><code class="classname">RtfFOTBuilder</code></td>
+<td class="entry">the command line</td>
+<td class="entry"><code class="methodname">RtfFOTBuilder<wbr>.finish</code> answers the whole file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">tex</code></td>
+<td class="entry"><code class="classname">TeXFOTBuilder</code></td>
+<td class="entry">the command line</td>
+<td class="entry"><code class="methodname">TeXFOTBuilder<wbr>.finish</code>, then <code class="methodname">TeXFOTBuilder<wbr>.output</code> is written</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">html</code></td>
+<td class="entry"><code class="classname">HtmlFOTBuilder</code></td>
+<td class="entry">the builder: it is told the name and writes a style sheet and a file for each scroll</td>
+<td class="entry"><code class="methodname">HtmlFOTBuilder<wbr>.finish</code>; <code class="methodname">HtmlFOTBuilder<wbr>.failed</code> is asked</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mif</code></td>
+<td class="entry"><code class="classname">MifFOTBuilder</code></td>
+<td class="entry">the command line creates the file, the builder writes it and its further files</td>
+<td class="entry"><code class="methodname">MifFOTBuilder<wbr>.commit</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code></td>
+<td class="entry"><code class="classname">TransformFOTBuilder</code></td>
+<td class="entry">the standard output, or the file <code class="option"><span class="nb">-o</span></code> names; the builder opens the files of <code class="literal">entity</code> flow objects</td>
+<td class="entry"><code class="methodname">TransformFOTBuilder<wbr>.root_<wbr>to_utf8</code> is written; <code class="methodname">TransformFOTBuilder<wbr>.failed</code> is asked</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pdf</code>, <code class="literal">canvas</code></td>
+<td class="entry"><code class="classname">PdfFOTBuilder</code></td>
+<td class="entry">the builder</td>
+<td class="entry">its own <code class="methodname">PdfFOTBuilder<wbr>.finish</code> (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 13.3</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The exit status is the command line's to say
+      (<a class="xref" href="dev-cli.html#dev-cli-status">Section 16.10.1</a>). A backend contributes one
+      thing to it, a file it could not write
+      (<a class="xref" href="dev-fot.html#dev-fot-failed">Section 11.6.9</a>). An option behind the name of a
+      type is known to the command line or is an error; how one is added
+      is <a class="xref" href="dev-fot.html#dev-fot-html-option">Section 11.5.4</a> and
+      <a class="xref" href="dev-cli.html#dev-cli-option">Section 16.9</a>.</p>
+<p class="para"><span id="dev-fot-choosing-indexterm-2" class="indexterm"></span>A new backend is, in this order: a module with a procedure
+      for every call it takes; a slot in <code class="classname">FotSink</code>
+      with its <code class="literal">make_</code> function and an arm in every
+      call it takes; a constructor of the process context; in the
+      command line a type (<code class="constant">DZ_TYPE_PDF</code> and its
+      neighbours), its name in the table the option is matched against,
+      the extensions it has, and its arm; a suite; its name in the list
+      of <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> and among the
+      backends <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> asks; and
+      its place in the README and the user's book. The PDF backend
+      is the one to look at for each step: its arm stands behind HTML's
+      in every chain of the sink.</p>
+</section>
+<section id="dev-fot-save" class="section">
+<h2 class="title"><span class="label">11.3. </span>What Is Recorded and Played Back</h2>
+<p class="para"><span id="dev-fot-save-indexterm-1" class="indexterm"></span><span id="dev-fot-save-indexterm-2" class="indexterm"></span>The calls reach a builder in the order of the tree. A
+      stylesheet does not make them in that order. Content labelled for
+      a port may stand anywhere in the content of its flow object, the
+      header rows of a table part are met after body rows, a child
+      processed deep inside connects to a port far above it. The
+      stylesheet</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> note
+  (<span class="k">make</span> fraction
+    (<span class="k">make</span> sequence <span class="a">label:</span> 'denominator (literal <span class="s">"below"</span>))
+    (<span class="k">make</span> sequence <span class="a">label:</span> 'numerator (literal <span class="s">"above"</span>))))</code></pre>
+<p class="para">names the denominator first, and the backend is told the
+      numerator first:</p>
+<pre class="screen">
+&#60;fraction&#62;
+&#60;fraction.fraction-bar/&#62;
+&#60;fraction.numerator&#62;
+&#60;sequence&#62;
+&#60;a name="0"/&#62;
+&#60;text&#62;above&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;/fraction.numerator&#62;
+&#60;fraction.denominator&#62;
+&#60;sequence&#62;
+&#60;a name="0"/&#62;
+&#60;text&#62;below&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;/fraction.denominator&#62;
+&#60;/fraction&#62;</pre>
+<p class="para">Between the two lies a <code class="classname">SaveFOTBuilder</code>,
+      a queue of recorded calls. The process context makes one for each
+      port of a flow object, processes the content with the ports
+      pushed, and then plays the queues between the port's brackets in
+      the order of the class (for the fraction:
+      <code class="methodname">FotSink<wbr>.start_<wbr>fraction_<wbr>numerator</code>,
+      <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> of the numerator's
+      queue, <code class="methodname">FotSink<wbr>.end_<wbr>fraction_<wbr>numerator</code>,
+      and the same for the denominator). How ports, connections and the
+      queue of the principal port work is
+      <a class="xref" href="dev-processing.html">Chapter 10</a>; this section is what the
+      interface does for them.</p>
+<p class="para"><span id="dev-fot-save-indexterm-3" class="indexterm"></span><code class="methodname">FotSink<wbr>.set_save</code> points the sink at a
+      queue, or at none. While one is set, every call of the tree is
+      recorded there and reaches no builder: that is the first test of
+      every arm. One recorded call is a
+      <code class="classname">SaveCallRec</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> SaveCallRec
+(
+    <span class="k">var</span> next: ref[SaveCallRec]?
+    tag: int
+    <span class="k">var</span> ic: ref[InheritedC]?
+    <span class="k">var</span> node: ref[GroveNode]?
+    <span class="k">var</span> str: StringC
+    <span class="k">var</span> data: Slice[u32]
+    <span class="k">var</span> dnic: ref[DisplayNIC]?
+    <span class="k">var</span> nic: NICRef
+    <span class="k">var</span> flags: int
+)</code></pre>
+<p class="para"><span id="dev-fot-save-indexterm-4" class="indexterm"></span><code class="property">tag</code> is one of the constants
+      <code class="constant">SV_SET_IC</code> (1) to
+      <code class="constant">SV_FILE_COPY</code> (167), one for every call of the
+      tree, and says which of the other fields are in use: the record is
+      a union by convention, every field has a value, and the tag tells
+      which to read. A characteristic lies in <code class="property">ic</code>, a
+      display record in <code class="property">dnic</code>, the record of a class
+      in <code class="property">nic</code> without its type
+      (<code class="classname">NICRef</code>), a number such as the part of a
+      header in <code class="property">flags</code>. Two calls of the
+      transformation with several strings park a small record of their
+      own in <code class="property">nic</code>
+      (<code class="classname">SaveElementRec</code>,
+      <code class="classname">SaveDocTypeRec</code>). The recording procedures
+      (<code class="methodname">SaveFOTBuilder<wbr>.record0</code> for a call
+      without arguments,
+      <code class="methodname">SaveFOTBuilder<wbr>.record_dnic</code>,
+      <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>flags</code>,
+      <code class="methodname">SaveFOTBuilder<wbr>.record_str</code> and one for
+      each record of a class) copy what they are given onto the page of
+      the queue (<a class="xref" href="dev-fot.html#dev-fot-copies">Section 11.6.5</a>) and append the record
+      to a list with a tail pointer.</p>
+<p class="para"><span id="dev-fot-save-indexterm-5" class="indexterm"></span><code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> plays a queue: it
+      walks the list and <code class="methodname">FotSink<wbr>.emit_one</code> makes,
+      for each record, the call of the sink its tag names with the
+      arguments kept. The call goes through the sink's own procedure
+      again. So if the sink is recording at that moment -- a fraction
+      inside the header of a table part -- the calls are recorded again
+      onto the outer queue, with fresh copies on that queue's page, and
+      reach the builder when the outer queue is played. A queue made
+      with <code class="methodname">SaveFOTBuilder<wbr>.make_node</code> carries a
+      node and a mode, and its replay is wrapped in
+      <code class="methodname">FotSink<wbr>.start_node</code> and
+      <code class="methodname">FotSink<wbr>.end_node</code> on whatever takes it:
+      the content of a connection is the content of the node that was
+      current when it was made, wherever it is played.
+      <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> plays a queue
+      into another queue, whatever the sink was pointed at, and points
+      it back; the end of a connection flushes its queue into the queue
+      of its port that way.</p>
+<p class="para">Calls are recorded, and not the bytes a builder would have
+      written for them, because of what the builders are. The RTF stream
+      is a stream of changes: a character format is written as the
+      difference to the format that was last written, and fonts and
+      colours get their numbers at their first use. Bytes made for a
+      header while the body's state was current, and pasted in
+      elsewhere, would say the wrong differences. Played as calls, the
+      content meets the state that is current where it is played. The
+      same holds for the MIF backend's formats and for the layout of the
+      PDF backend, which must see content in the order of the
+      page.</p>
+<p class="para">The serial forms of mathematics and of
+      <code class="literal">multi<span class="nb">-m</span>ode</code> are decomposed by the process
+      context before anything is recorded: a recorded call never holds
+      a queue of its own, where the reference records a port inside the
+      call of its flow object and plays it from there. A queue is
+      therefore a flat list, and <code class="methodname">FotSink<wbr>.emit_one</code>
+      one chain of tests on the tag.</p>
+<p class="para"><span id="dev-fot-save-indexterm-6" class="indexterm"></span>One builder needs to know that content went aside. An engine
+      that keeps its pages records, for every element, what the element
+      made in the builder's tree, to take it again when the document
+      changes elsewhere (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>). An
+      element's record is only its own if nothing that was made between
+      its start and its end belongs elsewhere, and nothing of its own
+      arrives later. So a queue has a <code class="property">stamp</code>, -1
+      when it is made. <code class="methodname">FotSink<wbr>.set_save</code> stamps
+      a queue the first time content is pointed at it, with the count
+      <code class="methodname">PdfFOTBuilder<wbr>.aside_<wbr>begin</code> answers; and
+      <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> tells the builder,
+      when a stamped queue is played into it and not into another
+      queue, with <code class="methodname">PdfFOTBuilder<wbr>.aside_back</code>,
+      which marks every element open at that moment: one opened before
+      the queue began has all of the content, one opened after it has
+      content that is not its own and is not recorded by itself.
+      <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> stamps the queue
+      it fills. Under the other backends the stamp stays -1 and nothing
+      of this happens.</p>
+<p class="para">The rule a node is processed by goes the same way as the
+      content: <code class="methodname">FotSink<wbr>.node_rule</code> records
+      <code class="constant">SV_NODE_RULE</code> while a queue is set. The
+      process context knows the rule only behind
+      <code class="methodname">FotSink<wbr>.start_node</code>, and tells it then;
+      if that were said to the builder at once while the node's start
+      waits in a queue, the builder would attach the rule to whatever
+      node is open in it, and content played later would be said to be
+      made by the rule of whoever played it.</p>
+</section>
+<section id="dev-fot-ported" class="section">
+<h2 class="title"><span class="label">11.4. </span>The Five Ported Backends</h2>
+<p class="para"><span id="dev-fot-ported-indexterm-1" class="indexterm"></span>Five builders are ports of one source file of the reference
+      each (<code class="filename">upstream/<wbr>jade/<wbr>SgmlFOTBuilder.cxx</code>,
+      <code class="filename">upstream/<wbr>jade/<wbr>RtfFOTBuilder.cxx</code>,
+      <code class="filename">upstream/<wbr>jade/<wbr>TeXFOTBuilder.cxx</code>,
+      <code class="filename">upstream/<wbr>jade/<wbr>HtmlFOTBuilder.cxx</code>,
+      <code class="filename">upstream/<wbr>jade/<wbr>MifFOTBuilder.cxx</code>). They are
+      read beside those files: a procedure has the name of the method it
+      is the port of, with underscores for capitals
+      (<code class="literal">startDisplayGroup</code> is
+      <code class="methodname">RtfFOTBuilder<wbr>.start_<wbr>display_<wbr>group</code>), its
+      helpers keep theirs, and the comments name the method and often
+      the line where the reference decides what looks arbitrary here.
+      What they have in common:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A builder has a procedure for every call the sink sends
+          it, whether the reference's class overrides the method or
+          not. Where it does not, the procedure is one line that does
+          what the base class does: the bookkeeping of "the state for
+          the next flow object" over a stack, written out as
+          <code class="function">fo_start</code>, <code class="function">fo_end</code>
+          and <code class="function">fo_atomic</code> (in the MIF backend
+          <code class="function">mif_start</code> and
+          <code class="function">mif_end</code>). A class a backend does not
+          format leaves, under that backend, only its content.</p>
+</li>
+<li class="listitem"><p class="para">Nothing is written while the document is processed. The
+          output collects in buffers on the builder's page and goes to
+          its file when the last call has come: handed back to the
+          command line (fot, RTF, TeX) or written by the builder (HTML,
+          MIF), in what the reference does in a destructor.</p>
+</li>
+<li class="listitem"><p class="para">The hierarchies of classes the reference models its output
+          with are one record with a tag each
+          (<code class="classname">HtmlItem</code>,
+          <code class="classname">TexFotEl</code>,
+          <code class="classname">MifTagStream</code>,
+          <code class="classname">MifObject</code>,
+          <code class="classname">MifFormat</code>), and what the reference
+          keeps in static variables is a field of the builder: there is
+          one builder in a run.</p>
+</li>
+<li class="listitem"><p class="para">Where the reference walks a hash table and the order
+          shows in the output -- the font table of RTF, the rules of
+          the style sheet of HTML, the catalogs of MIF -- the table is
+          ported with its hash, its eight slots that double when half
+          are used, and its probe that steps downwards, so that the
+          walk meets the entries in the same order.</p>
+</li>
+<li class="listitem"><p class="para">A message of a backend is put together by the builder
+          itself, in the shape the reference's messages have (the
+          program's name, <code class="literal">:E: </code> or
+          <code class="literal">:W: </code>, the text), and written piece by
+          piece with <code class="methodname">ParserState.say</code>,
+          <code class="methodname">ParserState<wbr>.say_<wbr>bytes</code> and
+          <code class="methodname">ParserState<wbr>.say_nl</code>: to where the
+          messages of the run go, the standard error or the file of
+          the option <code class="option"><span class="nb">-f</span></code>. A line written to the
+          standard error directly stays there whatever
+          <code class="option"><span class="nb">-f</span></code> says, and a new line of a backend
+          therefore goes through those three. The command line tells
+          each module that says messages the program's name once
+          (<code class="function">set_prog_name</code>). These messages have no
+          number and no place in a file.
+          <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> holds it for a
+          line of each of the four builders that say one ("-f with a
+          backend's own message", "-f with a line written by hand,
+          ..."): the file has the line and the standard error is
+          empty.</p>
+</li>
+</ul>
+</div>
+<section id="dev-fot-fot" class="section">
+<h3 class="title"><span class="label">11.4.1. </span>The Tree as a Document: <code class="option"><span class="nb">-t f</span>ot</code></h3>
+<p class="para"><span id="dev-fot-fot-indexterm-1" class="indexterm"></span><span id="dev-fot-fot-indexterm-2" class="indexterm"></span><code class="classname">SgmlFOTBuilder</code> is the printer of the
+        interface: every call becomes a tag, and the result is a
+        document of the type
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>fot.dtd</code>
+        describes, though it names none. It is
+        the backend to read first, and the one to use when the question
+        is what the engine told a backend
+        (<a class="xref" href="backends.html#backends-fot">Section 35.3, “The flow object tree” in <cite>User's Guide</cite></a>).</p>
+<p class="para">Its state is small. <code class="property">out</code> is the document
+        so far. <code class="property">ics</code> collects the characteristics:
+        <code class="methodname">SgmlFOTBuilder<wbr>.set_ic</code> renders one as an
+        attribute, by its kind, into that buffer, and the next start tag
+        empties it into itself
+        (<code class="methodname">SgmlFOTBuilder<wbr>.output_ics</code>). A kind the
+        reference renders nothing for renders nothing, and so do the
+        kinds that only the PDF backend reads. <code class="property">hfs</code> takes
+        the output while the header and footer parts of a simple page
+        sequence arrive; each part is cut off into one of twenty-four
+        strings, and
+        <code class="methodname">SgmlFOTBuilder<wbr>.end_<wbr>all_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>
+        writes them out with those that are the same on first and other
+        pages, or on front and back pages, written once. The elements
+        whose start was said and that have written nothing yet are
+        <em class="emphasis">pending</em>: before the first text or flow
+        object that shows, each gets an anchor
+        (<code class="literal">&#60;a name="..."<span class="nb">/&#62;</span></code>, by its ID or else its
+        number among the elements, with the number of its grove before
+        it where that is not the document's), and an element that ends
+        having shown nothing gets none.</p>
+<p class="para">The record end, 0x0D, stands for a line end in every buffer
+        and is made the output's line end when the document is encoded
+        (<code class="methodname">SgmlFOTBuilder<wbr>.to_utf8</code>). A character
+        the output's encoding does not have is written as a numeric
+        reference.</p>
+<p class="para">What makes this backend worth care is that its output is
+        compared byte for byte, and the reference's is not tidy. A
+        length of half a point is <code class="literal">.5pt</code>; the factor of
+        a length specification is never printed; an inline space forgets
+        its closing quote; the length of a leader is written without
+        quotes; a <code class="literal">character</code> ends its tag behind a
+        line end; nine classes open with an empty-element tag and are
+        then closed by an end tag. Each of these is in the port, with a
+        comment at the place. None is to be mended
+        (<a class="xref" href="dev-fot.html#dev-fot-quirks">Section 11.6.7</a>).</p>
+<p class="para">One thing differs on purpose. Adjacent text of the document
+        is written as a run of <code class="tag">text</code> elements, and where the
+        run is broken is, in the reference, where its parser's input
+        buffer of 8192 bytes ended; no stylesheet can see it. The port's
+        parser hands over a whole run of data, so it writes fewer and
+        longer elements.
+        <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code> takes
+        the boundary between two adjacent <code class="tag">text</code> elements out
+        of both outputs, and nothing else, and then demands the same
+        bytes.</p>
+</section>
+<section id="dev-fot-rtf" class="section">
+<h3 class="title"><span class="label">11.4.2. </span>Rich Text Format: <code class="option"><span class="nb">-t r</span>tf</code></h3>
+<p class="para"><span id="dev-fot-rtf-indexterm-1" class="indexterm"></span><code class="classname">RtfFOTBuilder</code> writes a stream of
+        changes. Two formats are held against each other: what the
+        stylesheet specifies for the text that comes
+        (<code class="classname">RtfFormat</code>) and what a reader of the
+        file believes at this point
+        (<code class="classname">RtfOutputFmt</code>); before text is written
+        the difference is written as control words. Fonts and colours
+        are numbered in the order of their first use. Both are why
+        content for a port is recorded as calls
+        (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).</p>
+<p class="para">The body collects in one buffer of bytes; headers and
+        footers, the cells of a table and the fields of a line have
+        buffers of their own, and <code class="property">cur_stream</code> says
+        which is written to. A table is kept as rows of cells and
+        written at its end, when the borders of neighbours are resolved
+        against each other. Mathematics is written as a field of the
+        word processor; five classes whose ports stand in the file in
+        another order than they arrive capture each port and put the
+        field together at the end (<code class="classname">RtfReorder</code>),
+        and a grid keeps its cells
+        (<code class="classname">RtfGrid</code>).</p>
+<p class="para"><code class="methodname">RtfFOTBuilder<wbr>.finish</code> writes what
+        can only be known at the end before the body: the table of
+        fonts, in the order the reference's hash table gives, the table
+        of colours, and the style sheet. Then it copies the body. An element that may be the
+        target of a link left a zero byte with its two numbers in the
+        body; the copy makes a bookmark of it if a link named the
+        element, and nothing if none did.</p>
+<p class="para">A character of the Japanese double-byte character set (JIS
+        X 0208: Han, kana, the wide forms of letters) is written as
+        the reference writes it, as its two bytes in a font of
+        character set 128, behind its number in Unicode for a reader
+        that knows that:
+        <code class="literal">\f1{\dbch\uc2\u31532\'91\'e6}\f0</code>. The
+        table is made by
+        <code class="methodname">RtfFOTBuilder<wbr>.init_jis</code> from the rows
+        the parser has for that character set, and a character no
+        table has is its number and a question mark.
+        <code class="filename">tests/<wbr>dazzle/<wbr>rtf/<wbr>han.dsl</code> holds the
+        reference's bytes for both, under a language that has the
+        character set and under one that has not.</p>
+<p class="para">Not ported: the embedding of a picture as an object, which
+        the reference has on Windows alone; and the attempt to open a
+        picture's file, so that a picture that is not there is not
+        reported (the bytes written are the same). The output option
+        <code class="literal">95</code> of the reference is refused by the command
+        line with "not ported" and the status 17.</p>
+</section>
+<section id="dev-fot-tex" class="section">
+<h3 class="title"><span class="label">11.4.3. </span>Calls of TeX Macros: <code class="option"><span class="nb">-t t</span>ex</code></h3>
+<p class="para"><span id="dev-fot-tex-indexterm-1" class="indexterm"></span><code class="classname">TeXFOTBuilder</code> writes one macro call
+        for each call it gets, for a macro package to format. A flow
+        object with content is a group,
+        <code class="literal">\Name</code> ... <code class="literal">\endName{}</code>, an
+        atomic one <code class="literal">\insertName</code>. A characteristic is a
+        definition, <code class="literal">\def\Name</code> with its value, written
+        into a pending buffer that the next group puts inside its
+        braces. The stream begins with <code class="literal">\FOT{3}</code> and
+        <code class="methodname">TeXFOTBuilder<wbr>.finish</code> ends it.</p>
+<p class="para">A table is the exception to writing as the calls come: it
+        is built as a tree of <code class="classname">TexFotEl</code> (table,
+        part, row, cell, border) and written at its end, after the
+        borders are resolved and the columns worked out. The parts of a
+        header or footer are captured and wrapped afterwards in a macro
+        named by the part.</p>
+<p class="para"><span id="dev-fot-tex-indexterm-2" class="indexterm"></span>The reference is built with its assertions alive, and a
+        document can trip them: a table row outside a table does. The
+        port keeps each as a call of <code class="function">trap</code>, which
+        says "invariant violated" with the name of the place and ends
+        the program with status 17. That is a defect of the stylesheet
+        reported late and bluntly, as in the reference, which aborts
+        there.</p>
+<p class="para">The two classes this backend adds to the standard,
+        <code class="literal">page<span class="nb">-f</span>loat</code> and
+        <code class="literal">page<span class="nb">-f</span>ootnote</code>, are bound when the interpreter
+        is told so
+        (<code class="methodname">Interpreter<wbr>.set_<wbr>tex_<wbr>extensions</code>) and
+        arrive as calls of their own.</p>
+</section>
+<section id="dev-fot-html" class="section">
+<h3 class="title"><span class="label">11.4.4. </span>HTML With a Style Sheet: <code class="option"><span class="nb">-t h</span>tml</code></h3>
+<p class="para"><span id="dev-fot-html-indexterm-1" class="indexterm"></span><code class="classname">HtmlFOTBuilder</code> does not write as the
+        calls come at all. It builds a tree of
+        <code class="classname">HtmlItem</code> -- containers, blocks, text,
+        markup, anchors, references, documents -- and, on the way,
+        collects every distinct style of characters and of paragraphs in
+        two tables. <code class="methodname">HtmlFOTBuilder<wbr>.finish</code> first
+        writes the style sheet, a rule for each style in the order the
+        tables are walked, and then the tree. Only an item that is a
+        document opens a file, and a document is made by a
+        <code class="literal">scroll</code> flow object; whatever lies outside one
+        is written to nowhere. So a stylesheet without a
+        <code class="literal">scroll</code> yields the style sheet and no page,
+        without a message, as in the reference.</p>
+<p class="para">The files are named after the name the builder was given:
+        the style sheet with the ending <code class="literal">.css</code> in the
+        place of the name's own, the first document as the name is,
+        each further one with its number before the ending. A character
+        the output's encoding does not have is dropped here: the
+        reference sets no way to write it as a reference, and the port
+        does as it does. A file that cannot be written is said and
+        counted (<a class="xref" href="dev-fot.html#dev-fot-failed">Section 11.6.9</a>).</p>
+<p class="para">Class names in the style sheet come from the generic
+        identifiers of the elements being processed, which is what
+        <code class="methodname">HtmlFOTBuilder<wbr>.start_node</code> keeps a stack
+        of. This backend is the only ported one that resolves the name
+        in a link's address to an element itself.</p>
+</section>
+<section id="dev-fot-mif" class="section">
+<h3 class="title"><span class="label">11.4.5. </span>Maker Interchange Format: <code class="option"><span class="nb">-t m</span>if</code></h3>
+<p class="para"><span id="dev-fot-mif-indexterm-1" class="indexterm"></span><code class="classname">MifFOTBuilder</code> is the largest of the
+        five and the least like a stream: it builds the document model
+        of the format. There is a
+        <code class="classname">MifBookComponent</code> for every simple page
+        sequence, and one before the first, each with its catalogs of
+        paragraph formats, colours, rulings and tables, its frames, its
+        pages with their text rectangles, and its text flows. The text
+        of a flow is written into buffers of its own while the calls
+        come; <code class="methodname">MifFOTBuilder<wbr>.commit</code> puts the
+        catalogs and the buffers together into one file for each
+        component, and a book file that names them where there are
+        several.</p>
+<p class="para">The reference divides this between a document class and the
+        builder, joined by static pointers to "the current instance";
+        the port is one record. Formats of paragraphs and fonts are
+        written as differences to the state around them, with a mask of
+        which properties are set, as in RTF. A cross-reference cannot be
+        written before it is known whether anything refers to the
+        element, so the buffer gets a zero byte with a number into a
+        list (<code class="classname">MifCrossRefInfo</code>), and the commit
+        writes the marker or nothing. The entry of that list is a copy:
+        a link that is opened again writes into its own record, and a
+        shared one would change an entry already queued.</p>
+<p class="para">Like the TeX backend it carries the reference's assertions
+        as <code class="function">trap</code>. The class it adds,
+        <code class="literal">index-<wbr>entry</code>, is bound with
+        <code class="methodname">Interpreter<wbr>.set_<wbr>mif_<wbr>extensions</code>. One
+        simplification is the RTF backend's too: the system identifier
+        of a picture is taken as the name of a file with a storage
+        prefix cut off, and not resolved through the entity manager, so
+        the reference's message about a picture that cannot be opened is
+        missing.</p>
+</section>
+</section>
+<section id="dev-fot-transform" class="section">
+<h2 class="title"><span class="label">11.5. </span>The Transformation Backend</h2>
+<p class="para"><span id="dev-fot-transform-indexterm-1" class="indexterm"></span><span id="dev-fot-transform-indexterm-2" class="indexterm"></span><code class="classname">TransformFOTBuilder</code> writes markup and
+      text and formats nothing. It is a sink like the others: the same
+      processing, the same style stack, the same ports and queues run
+      under <code class="option"><span class="nb">-t s</span>gml</code> as under <code class="option"><span class="nb">-t r</span>tf</code>,
+      and a class of the standard made under it is a bracket that does
+      nothing around content that is written. What it takes is text and
+      the twelve calls of its own classes.</p>
+<p class="para">The classes are extensions, declared by a stylesheet with
+      their public identifiers
+      (<a class="xref" href="extensions.html#extensions-transformation">Section 37.3, “The classes of the transformation backend” in <cite>User's Guide</cite></a>), and they are
+      numbers in the compiled stylesheet:
+      <code class="constant">FOC_ELEMENT</code> (2) to
+      <code class="constant">FOC_DIRECTORY</code> (9), and
+      <code class="constant">FOC_FILE_COPY</code> (60), which came later and
+      lies behind the classes of the standard. Two functions of
+      <code class="classname">Convert</code> say what the compiler must know of
+      them. <code class="methodname">Convert<wbr>.is_<wbr>transform_foc</code> says that
+      a number is one of them; a <code class="literal">make</code> of such a class
+      is compiled as every other, with a style. And
+      <code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code> says, by
+      the name, which keywords are the class's own:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Class</th>
+<th class="entry" scope="col">Its keywords</th>
+<th class="entry" scope="col">The call</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">element</code></td>
+<td class="entry"><code class="literal">gi:</code>, <code class="literal">attributes:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>element</code>, the content, <code class="methodname">FotSink<wbr>.end_<wbr>element</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">empty-<wbr>element</code></td>
+<td class="entry"><code class="literal">gi:</code>, <code class="literal">attributes:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.empty_<wbr>element</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">processing-<wbr>instruction</code></td>
+<td class="entry"><code class="literal">data:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.processing_<wbr>instruction</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">document<span class="nb">-t</span>ype</code></td>
+<td class="entry"><code class="literal">name:</code>, <code class="literal">public<span class="nb">-i</span>d:</code>, <code class="literal">system<span class="nb">-i</span>d:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.document_type</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity<span class="nb">-r</span>ef</code></td>
+<td class="entry"><code class="literal">name:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.entity_ref</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">formatting-<wbr>instruction</code></td>
+<td class="entry"><code class="literal">data:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity</code></td>
+<td class="entry"><code class="literal">system<span class="nb">-i</span>d:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>entity</code>, the content, <code class="methodname">FotSink<wbr>.end_<wbr>entity</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">directory</code></td>
+<td class="entry"><code class="literal">path:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.start_<wbr>directory</code>, the content, <code class="methodname">FotSink<wbr>.end_<wbr>directory</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">file<span class="nb">-c</span>opy</code></td>
+<td class="entry"><code class="literal">source:</code>, <code class="literal">system<span class="nb">-i</span>d:</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.file_copy</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The names are compared as strings because a class that is an
+      extension cannot add to the fixed set of keywords the reader
+      knows by number. Every other keyword on such a
+      <code class="literal">make</code> is an inherited characteristic like on any
+      flow object, taken and without effect here. The arm of the process
+      context that makes the call evaluates the class's keywords first;
+      for an <code class="literal">element</code> without <code class="literal">gi:</code>
+      it takes the name of the node being processed.</p>
+<p class="para"><span id="dev-fot-transform-indexterm-3" class="indexterm"></span>Two of the calls are not the transformation's alone in the
+      reference. A <code class="literal">character</code> flow object is, in the
+      reference's base class, its character written as text, and the
+      builders that do not override that have it written out; for the
+      transformation the sink does it, in the arm of
+      <code class="methodname">FotSink<wbr>.character</code>. And
+      <code class="literal">formatting-<wbr>instruction</code> is bound under every
+      backend, in the reference as here, and the HTML and the TeX
+      backend write its data into their output: raw TeX, and markup
+      between the elements the HTML backend makes.
+      <code class="classname">HtmlFOTBuilder</code> and
+      <code class="classname">TeXFOTBuilder</code> each have the procedure,
+      ported, and <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code>
+      has an arm for each beside the transformation's; under the other
+      backends the class is taken and writes nothing
+      (<a class="xref" href="extensions.html#extensions-transformation">Section 37.3, “The classes of the transformation backend” in <cite>User's Guide</cite></a> tells a user). The
+      case <code class="literal">instr</code> of
+      <code class="filename">tests/<wbr>dazzle/<wbr>tex/<wbr>run.sh</code> and of
+      <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code>, and
+      <code class="literal">hs4</code> of
+      <code class="filename">tests/<wbr>dazzle/<wbr>html/<wbr>run.sh</code>, hold what the
+      reference writes for a stylesheet that uses the class.</p>
+<section id="dev-fot-transform-stream" class="section">
+<h3 class="title"><span class="label">11.5.1. </span>The Stream and Its Record Ends</h3>
+<p class="para"><span id="dev-fot-transform-stream-indexterm-1" class="indexterm"></span>The builder writes characters into a buffer,
+        <code class="property">out</code>, of which <code class="property">root</code> is
+        the first: what goes to the standard output. In it 0x0D is a
+        record end. When a buffer is written,
+        <code class="methodname">TransformFOTBuilder<wbr>.encode_<wbr>records</code>
+        makes of every record end the line end of the system (two
+        characters on Windows), drops every line feed, and passes the
+        rest through the encoding of the output, with a numeric
+        reference for a character that encoding lacks. A document's
+        line ends arrive from the grove as both characters, so that
+        dropping one of them is what keeps a line end single.</p>
+<p class="para">A record end right behind a start tag, or right before an
+        end tag, is no data to an SGML parser. The builder writes for
+        such a parser, so it must not write a record end of the content
+        there as it is. It is a machine of three states.
+        <code class="constant">TFB_START_<wbr>OF_<wbr>ELEMENT</code> is set by a start tag;
+        a run of text that begins with a record end then writes
+        <code class="literal">&#38;#13;</code> for it. A run that
+        <em class="emphasis">ends</em> with one holds it back,
+        <code class="constant">TFB_PENDING_RE</code>, because what comes next
+        decides: an end tag or a processing instruction writes it as
+        the reference
+        (<code class="methodname">TransformFOTBuilder<wbr>.flush_<wbr>pending_<wbr>re_<wbr>char_ref</code>),
+        anything else as the record end it is
+        (<code class="methodname">TransformFOTBuilder<wbr>.flush_<wbr>pending_re</code>).
+        Record ends inside a run are written as they are;
+        <code class="constant">TFB_MIDDLE</code> is every other moment.</p>
+<p class="para">Text has its three delimiters escaped: by name under
+        <code class="option"><span class="nb">-t x</span>ml</code>, by number under
+        <code class="option"><span class="nb">-t s</span>gml</code>. An attribute value is quoted by what
+        it holds
+        (<code class="methodname">TransformFOTBuilder<wbr>.output_<wbr>attribute_<wbr>value</code>):
+        without an ampersand it is written as it is, between double
+        quotes or, if it has one of those, single ones; with an
+        ampersand, or with both kinds of quotes, between double quotes
+        with the ampersand and the double quote escaped. The data of a
+        <code class="literal">formatting-<wbr>instruction</code> is written as it is.
+        Under <code class="option"><span class="nb">-t x</span>ml</code> an empty element and a processing
+        instruction close as XML closes them; no XML declaration is
+        written.</p>
+<p class="para">The lines of the output are the builder's only inside
+        tags. By default it writes a record end before the
+        <code class="literal">&#62;</code> of a start or end tag and before every
+        attribute, where a line end means nothing; with the option
+        <code class="literal">raw</code> a tag is on one line with a blank before
+        an attribute. <a class="xref" href="transform-backend.html#transform-backend-lines">Section 28.5, “Line ends” in <cite>User's Guide</cite></a> shows
+        both.</p>
+</section>
+<section id="dev-fot-transform-files" class="section">
+<h3 class="title"><span class="label">11.5.2. </span>Files and Directories</h3>
+<p class="para"><span id="dev-fot-transform-files-indexterm-1" class="indexterm"></span>An <code class="literal">entity</code> sends what is made inside it
+        to a file (<a class="xref" href="files.html#files-entity">Section 29.2, “One file, and what is not in it” in <cite>User's Guide</cite></a>).
+        <code class="methodname">TransformFOTBuilder<wbr>.start_<wbr>entity</code> joins
+        the name to the directory that is open and opens the file for
+        writing at once, to know whether it can be written, and closes
+        it again. If it cannot, that is said and the content goes on
+        into the buffer around it, as in the reference, whose stream
+        stays where it was. If it can, a
+        <code class="classname">TfbOpenFile</code> goes on a stack: a new buffer
+        that becomes <code class="property">out</code>, the buffer to go back to,
+        the name, and a region of memory of the file's own.
+        <code class="methodname">TransformFOTBuilder<wbr>.end_<wbr>entity</code> encodes
+        and writes the buffer, puts the outer one back, and gives the
+        region back whole: what a file cost in memory is gone when the
+        file is written, which is what lets a generator write thousands
+        of them.</p>
+<p class="para">A buffer does not have to hold its whole file. When it has
+        grown to <code class="constant">TFB_SPILL</code> characters behind a run
+        of text or a formatting instruction,
+        <code class="methodname">TransformFOTBuilder<wbr>.spill</code> appends it to
+        the file and empties it -- only for the innermost file, and
+        only where the output is UTF-8, since pieces encoded one by one
+        are then the whole; another encoder may write a mark at the
+        beginning of a file or keep a state. A formatting instruction of
+        megabytes is put into the buffer a stretch at a time for the
+        same reason.</p>
+<p class="para">A <code class="literal">directory</code> makes its directory when it
+        starts, one level, joined to the directory open around it, and
+        is from then to its end what the names of entities and copies
+        are joined to
+        (<code class="methodname">TransformFOTBuilder<wbr>.start_<wbr>directory</code>).
+        Names are those the stylesheet wrote, taken from where the
+        program runs; the builder resolves nothing through a
+        catalog.</p>
+</section>
+<section id="dev-fot-file-copy" class="section">
+<h3 class="title"><span class="label">11.5.3. </span>A Class Added: <code class="literal">file<span class="nb">-c</span>opy</code></h3>
+<p class="para"><span id="dev-fot-file-copy-indexterm-1" class="indexterm"></span><code class="literal">file<span class="nb">-c</span>opy</code> lays a file, byte for byte,
+        beside the files a transformation writes
+        (<a class="xref" href="files.html#files-beside">Section 29.5, “A file beside the output” in <cite>User's Guide</cite></a>). It is the youngest class and
+        not in the reference, and it shows every place a class of this
+        backend owes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">its number, <code class="constant">FOC_FILE_COPY</code>, in
+            <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ELObj<wbr>.scaly</code>,
+            and its line in <code class="function">is_atomic_<wbr>class</code> if it
+            takes no content;</p>
+</li>
+<li class="listitem"><p class="para">its public identifier in
+            <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>
+            (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>), in the half for the
+            transformation and, for this class, in the half for the
+            other backends too;</p>
+</li>
+<li class="listitem"><p class="para">its number in
+            <code class="methodname">Convert<wbr>.is_<wbr>transform_foc</code> where it
+            is not between <code class="constant">FOC_ELEMENT</code> and
+            <code class="constant">FOC_DIRECTORY</code>, and its keywords in
+            <code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>;</p>
+</li>
+<li class="listitem"><p class="para">where the flow object keeps the values of its keywords
+            (<code class="methodname">FlowObj<wbr>.set_char</code>:
+            <code class="literal">source:</code> lies where a directory keeps its
+            path, <code class="literal">system<span class="nb">-i</span>d:</code> where an entity keeps
+            its own, so the record has no new field);</p>
+</li>
+<li class="listitem"><p class="para">the arm of the process context that evaluates them and
+            makes the call;</p>
+</li>
+<li class="listitem"><p class="para">the call: an arm in <code class="classname">FotSink</code>, a
+            tag, a recording procedure and its line in
+            <code class="methodname">FotSink<wbr>.emit_one</code>
+            (<a class="xref" href="dev-fot.html#dev-fot-sink">Section 11.6.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">the procedure of the builder,
+            <code class="methodname">TransformFOTBuilder<wbr>.file_copy</code>;</p>
+</li>
+<li class="listitem"><p class="para">the lists of
+            <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Extensions<wbr>.scaly</code>
+            (<a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>): the identifier
+            in <code class="methodname">Extensions<wbr>.flow_<wbr>object_<wbr>classes</code>,
+            a keyword no class had yet in
+            <code class="methodname">Extensions<wbr>.keywords</code>. The language
+            server reads them (<a class="xref" href="dev-lsp.html">Chapter 18</a>);
+            <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> fails for an
+            identifier or a keyword the engine compares and the lists
+            lack, and <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>
+            counts the classes it offers;</p>
+</li>
+<li class="listitem"><p class="para">a case in <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>,
+            the README, and the user's book with its appendix of
+            classes, which is made from the engine
+            (<a class="xref" href="dev-books.html">Chapter 20</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A stylesheet that must run with an engine that has not got
+        the class asks first, with the procedure
+        <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code>
+        (<a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>).</p>
+<section id="dev-fot-file-copy-bound" class="section">
+<h4 class="title"><span class="label">11.5.3.1. </span>An Atomic Class Is Bound Under Every Backend, or Its <code class="literal">make</code> Processes the Children</h4>
+<p class="para">Under a backend that does not have an extension class, the
+          declaration binds the name to a class that is unknown
+          (<code class="constant">FOC_UNKNOWN</code>): it takes every keyword and
+          passes its content through. That is right for
+          <code class="literal">element</code>, whose content is then written
+          without its tags. But an unknown class is a class with
+          content, and a <code class="literal">make</code> without content has
+          the default content of every such flow object: the children
+          of the current node are processed. A
+          <code class="literal">file<span class="nb">-c</span>opy</code> under <code class="option"><span class="nb">-t p</span>df</code>
+          would set, where it stands, the text of the element once
+          more.</p>
+<p class="para">So <code class="literal">file<span class="nb">-c</span>opy</code> is bound to its own class
+          whatever the backend, as
+          <code class="literal">formatting-<wbr>instruction</code> is in the reference,
+          and is nothing where no files are laid out: the process
+          context makes the call, and
+          <code class="methodname">FotSink<wbr>.file_copy</code> has an arm for the
+          transformation alone. A stylesheet for pages and for HTML can
+          then hold the same <code class="literal">make</code>. A further atomic
+          class of this backend goes the same way.
+          <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> runs the
+          stylesheet of the copies under <code class="option"><span class="nb">-t p</span>df</code> and
+          wants a status of 0, no word, and no file but the PDF.</p>
+</section>
+<section id="dev-fot-file-copy-bytes" class="section">
+<h4 class="title"><span class="label">11.5.3.2. </span>No Two Paths Are Compared: The Bytes That Lie There Decide</h4>
+<p class="para">A run is often started in the directory its output goes
+          to, and then the file to copy and the file to write are one.
+          Opened for writing, it is empty before it is read. The plain
+          guard, to compare the two paths, needs the true path of each,
+          and no call for that is in the C library of every system the
+          program is built for.</p>
+<p class="para"><code class="methodname">TransformFOTBuilder<wbr>.file_copy</code>
+          compares no paths. It reads the source whole
+          (<code class="methodname">TransformFOTBuilder<wbr>.whole_file</code>),
+          then reads what lies under the destination's name, and writes
+          only if that is not there or has other bytes. A source that
+          is its own destination is therefore never opened for writing;
+          neither is a file that lies there already with these bytes,
+          which may be one that cannot be written. The memory for both
+          files is a region of the one call.</p>
+<p class="para">The same rule settles a name asked for twice.
+          <code class="property">copied</code> keeps, for the run, the name
+          written under and the source it came from. The same pair
+          again is nothing and reads nothing; another source for a name
+          already written is read, is nothing where it has the same
+          bytes, and is an error where it has others -- the first copy
+          stays. A name is written at most once in a run.</p>
+<p class="para">The name must stay below where the output goes:
+          <code class="methodname">TransformFOTBuilder<wbr>.name_<wbr>refused</code>
+          refuses an empty one, one that begins with a slash, and one
+          with a part that is two points. A path is said with slashes on
+          every system. The directories of the name itself are made,
+          all levels; those of the <code class="literal">directory</code> flow
+          objects around are theirs to make. The source is a path from
+          where the program was started, as the picture of an
+          <code class="literal">external-<wbr>graphic</code> is for the PDF backend,
+          with <code class="literal">file:<span class="nb">//</span></code> cut off the front of a file
+          URL.</p>
+</section>
+<section id="dev-fot-file-copy-errors" class="section">
+<h4 class="title"><span class="label">11.5.3.3. </span>Whatever Fails Is a File Error, and the Run Goes On</h4>
+<p class="para"><span id="dev-fot-file-copy-errors-indexterm-1" class="indexterm"></span>A source that cannot be read or is a directory, a name
+          that is refused, a second source with other bytes, a file
+          that cannot be opened or written: each is said, as a line of
+          the builder's own (<a class="xref" href="dev-fot.html#dev-fot-ported">Section 11.4</a>), and
+          counted in <code class="property">file_errors</code>,
+          the count an entity's file is counted in. Nothing of a copy
+          reaches the output stream or the state of the record ends, and
+          the run goes on to its end with its other output whole. The
+          messages have two shapes,
+          <code class="methodname">TransformFOTBuilder<wbr>.file_<wbr>error</code> for
+          what the system refused (with the system's reason) and
+          <code class="methodname">TransformFOTBuilder<wbr>.copy_<wbr>error</code> for
+          what the builder refused:</p>
+<pre class="screen">
+dazzle:E: cannot open output file "no_such_dir/out.txt" (No such file or directory)
+dazzle:E: cannot copy file "src/other.bin" to "site/fig/all.bin" (already copied from "src/all.bin")
+dazzle:E: cannot copy file "src/none.bin" (No such file or directory)
+dazzle:E: cannot copy file "src/all.bin" to "a/../../all.bin" (the system-id has a .. part)</pre>
+<p class="para">At the end the command line asks
+          <code class="methodname">TransformFOTBuilder<wbr>.failed</code>, and the
+          status of the run is 1 if anything was counted
+          (<a class="xref" href="dev-fot.html#dev-fot-failed">Section 11.6.9</a>).
+          <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> holds the seven
+          messages of its fixture word for word and every file the run
+          leaves, under all four forms of the backend; the case of an
+          entity that cannot be opened holds the status.</p>
+</section>
+</section>
+<section id="dev-fot-html-option" class="section">
+<h3 class="title"><span class="label">11.5.4. </span>An Output Option: A Field Set by a Procedure, Asked Only Where the Output Differs</h3>
+<p class="para"><span id="dev-fot-html-option-indexterm-1" class="indexterm"></span>The transformation has two output options,
+        <code class="literal">raw</code>, which is the reference's, and
+        <code class="literal">html</code>, which is not. HTML is no SGML to a
+        browser: a line end behind a start tag or before an end tag is
+        kept there, and <code class="literal">&#38;#13;</code> is a carriage
+        return in the text of a page
+        (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1, “A line end at the edge of an element” in <cite>User's Guide</cite></a>). With
+        <code class="literal">html</code> such a record end is written as the line
+        end it is, and tags are written as with <code class="literal">raw</code>.
+        The same stylesheet under the three:</p>
+<pre class="screen">
+$ dazzle -t sgml -d web.dsl note.sgml
+&#60;div
+class="note"
+&#62;&#60;p
+&#62;&#38;#13;First.&#60;/p
+&#62;&#60;p
+&#62;&#38;#13;Second.&#60;/p
+&#62;&#60;/div
+&#62;
+$ dazzle -t sgml-raw -d web.dsl note.sgml
+&#60;div class="note"&#62;&#60;p&#62;&#38;#13;First.&#60;/p&#62;&#60;p&#62;&#38;#13;Second.&#60;/p&#62;&#60;/div&#62;
+$ dazzle -t sgml-html -d web.dsl note.sgml
+&#60;div class="note"&#62;&#60;p&#62;
+First.&#60;/p&#62;&#60;p&#62;
+Second.&#60;/p&#62;&#60;/div&#62;</pre>
+<p class="para">The option is the pattern for the next one, in four
+        steps.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The command line knows it. The name of a type is cut at
+            its hyphens, and each piece behind the first is looked up
+            for the type given: <code class="literal">raw</code> and
+            <code class="literal">html</code> for <code class="literal">sgml</code> and
+            <code class="literal">xml</code>. A piece that is not known is an
+            error, and nothing is read or written
+            (<a class="xref" href="dev-cli.html#dev-cli-option">Section 16.9</a>):</p>
+<pre class="screen">
+$ dazzle -t sgml-htm -d web.dsl note.sgml; echo "status $?"
+dazzle:E: unknown option "htm" of output type "sgml"
+status 1</pre>
+</li>
+<li class="listitem"><p class="para">The builder has a field for it, false when the builder
+            is made, and a procedure that sets it
+            (<code class="methodname">TransformFOTBuilder<wbr>.set_html</code>,
+            which sets <code class="property">raw</code> with it).
+            <code class="methodname">TransformFOTBuilder.make</code> keeps its
+            parameters: it is called by the command line and by the
+            tests of two modules, and none of them changes for an
+            option. A record's constructor takes its fields by their
+            order, so a new field is one more value in the one
+            constructor call of <code class="function">make</code>; put at the
+            end of the record, it moves no other value of that
+            call.</p>
+</li>
+<li class="listitem"><p class="para">The field is asked only where the bytes differ. For
+            <code class="property">html</code> that is two places:
+            <code class="methodname">TransformFOTBuilder<wbr>.flush_<wbr>pending_<wbr>re_<wbr>char_ref</code>,
+            and the record end at the beginning of a run in
+            <code class="methodname">TransformFOTBuilder<wbr>.characters</code>.
+            <code class="property">raw</code> is asked in three, where a tag
+            would break its line. Everything else is one code for all
+            options, which is what makes the next step
+            possible.</p>
+</li>
+<li class="listitem"><p class="para">One stylesheet is run under every option, and the
+            goldens of the options that were there are the files the
+            engine wrote <em class="emphasis">before</em> the new one
+            existed. <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre.dsl</code>
+            has a line end in each of the places that matter;
+            <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre<wbr>.sgml<wbr>.expected</code>
+            and
+            <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre<wbr>.sgml-<wbr>raw<wbr>.expected</code>
+            prove that no stylesheet written for those options writes
+            another byte, and
+            <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre<wbr>.sgml-<wbr>html<wbr>.expected</code>
+            is the new option's.</p>
+</li>
+</ol>
+</div>
+<p class="para">An engine from before the option does not refuse it: it
+        takes <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> for
+        <code class="option"><span class="nb">-t s</span>gml</code> and writes other pages without a word.
+        Whoever depends on an output option therefore asks the engine,
+        and not its version, by a run whose output differs:
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> makes a paragraph that
+        begins with a line end and goes on only if what comes back,
+        with its line ends taken out, is
+        <code class="literal">&#60;p&#62;x&#60;<span class="nb">/p</span>&#62;</code>.</p>
+</section>
+</section>
+<section id="dev-fot-hold" class="section">
+<h2 class="title"><span class="label">11.6. </span>What Must Hold</h2>
+<section id="dev-fot-sink" class="section">
+<h3 class="title"><span class="label">11.6.1. </span>A New Call Has an Arm for Every Builder That Takes It, a Tag, a Record and a Replay</h3>
+<p class="para"><span id="dev-fot-sink-indexterm-1" class="indexterm"></span>A call is added in five places, and leaving one out is
+        silent in each.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A procedure in every builder that takes it. For a class
+            of the standard that is all six that format
+            (<a class="xref" href="dev-fot.html#dev-fot-bracket">Section 11.6.2</a>), and in those that do
+            not format the class it is the one line of a bracket. The
+            PDF backend is among them: it has its procedures for the
+            classes it sets and, at its end, the brackets for the
+            rest.</p>
+</li>
+<li class="listitem"><p class="para">The procedure of <code class="classname">FotSink</code>: first
+            the test of the queue with the recording, then the chain,
+            the PDF backend's arm behind HTML's, and no
+            <code class="literal">else</code> at its end. <code class="literal">else if
+            this.pdf &#60;&#62; null</code> is not a courtesy to a
+            backend that came late: a chain without it compiles, every
+            ported suite stays green, and under <code class="option"><span class="nb">-t p</span>df</code>
+            the flow object is neither begun nor ended while its
+            content is set all the same.</p>
+</li>
+<li class="listitem"><p class="para">A tag, the next number behind
+            <code class="constant">SV_FILE_COPY</code>. The numbers are written
+            nowhere; they only have to differ.</p>
+</li>
+<li class="listitem"><p class="para">The recording. A call without arguments uses
+            <code class="methodname">SaveFOTBuilder<wbr>.record0</code>, one with a
+            number <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>flags</code>,
+            one with a string
+            <code class="methodname">SaveFOTBuilder<wbr>.record_str</code>, one with
+            a display record
+            <code class="methodname">SaveFOTBuilder<wbr>.record_dnic</code>. A call
+            with a record of its own gets a procedure that copies it
+            (<a class="xref" href="dev-fot.html#dev-fot-copies">Section 11.6.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">The line in <code class="methodname">FotSink<wbr>.emit_one</code>
+            that makes the call again from the record.</p>
+</li>
+</ol>
+</div>
+<p class="para">An arm that forgets the test of the queue lets its call
+        overtake everything recorded before it: inside a port the flow
+        object appears in the output before the content that precedes
+        it in the stylesheet, and outside ports nothing is wrong. A tag
+        without its line in <code class="methodname">FotSink<wbr>.emit_one</code>
+        is worse to see, because that procedure passes over a tag it
+        does not know: the call is lost exactly when it stands in
+        content for a port, and no error is said. Both show only in a
+        test that makes the new call inside a port, and that is what a
+        test of a new call must do once.
+        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> has such
+        fixtures for the classes it holds (<code class="literal">layout4</code>,
+        <code class="literal">pagecol4</code>: each class inside a header of a
+        page sequence, a port of a fraction and the header of a table
+        part), and the stylesheet of the copies makes one
+        <code class="literal">file<span class="nb">-c</span>opy</code> in a port of a
+        <code class="literal">mark</code>.</p>
+</section>
+<section id="dev-fot-bracket" class="section">
+<h3 class="title"><span class="label">11.6.2. </span>A Builder That Formats Takes Every Call of the Standard, If Only as a Bracket</h3>
+<p class="para">The characteristics said before a call belong to the flow
+        object that call begins. A builder knows where they stop
+        belonging only by the call: at a start it pushes the state for
+        the next flow object, at an end it puts back the state of the
+        object around, for an atomic call it takes the state and puts
+        the outer one back at once (<code class="function">fo_start</code>,
+        <code class="function">fo_end</code>, <code class="function">fo_atomic</code>). A
+        builder that is not told of a flow object keeps its
+        characteristics for whatever it is told of next: the font size
+        of a class it does not format becomes the font size of the
+        sibling that follows.</p>
+<p class="para">That is why the ported builders have a procedure for every
+        call although the reference's classes override only some, and
+        why a class a backend "does not support" still costs it two
+        lines. It is also why the transformation needs none of them: it
+        is not told the characteristics either
+        (<code class="methodname">FotSink<wbr>.set_ic</code> has no arm for it). The
+        fixtures of <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> run
+        every bundle of classes under the backends that only bracket
+        them, with an inherited characteristic on each.</p>
+</section>
+<section id="dev-fot-nothing" class="section">
+<h3 class="title"><span class="label">11.6.3. </span>No Chain Ends in <code class="literal">else</code>: A Call a Backend Does Not Take Is Nothing</h3>
+<p class="para">Every chain of the sink names its last builder with a test,
+        <code class="literal">else if this.mif &#60;&#62; null</code>, though one of
+        the seven is always there. The transformation is the reason. It
+        runs through the same sink, with the same ports and the same
+        dispatch of flow objects, so a stylesheet under
+        <code class="option"><span class="nb">-t s</span>gml</code> that makes a paragraph or a table
+        reaches <code class="methodname">FotSink<wbr>.start_<wbr>paragraph</code> like
+        any other. The reference's builder for it inherits the empty
+        method; here the chain finds every slot it names empty and does
+        nothing. With a plain <code class="literal">else</code> the last arm
+        would be called on a builder that is not there.</p>
+<p class="para">The same holds the other way: eleven of the twelve calls
+        of the transformation have an arm for it alone, and under a
+        formatting backend they end in the sink;
+        <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code> has
+        two more, for the TeX and the HTML backend
+        (<a class="xref" href="dev-fot.html#dev-fot-transform">Section 11.5</a>), and ends there under
+        the others. The fixtures
+        <code class="literal">math4</code>, <code class="literal">layout3</code>,
+        <code class="literal">online3</code> and <code class="literal">pagecol3</code> of
+        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> run the classes
+        of the standard under <code class="option"><span class="nb">-t s</span>gml</code>, where only the
+        text of the document may be left; <code class="literal">online3</code>
+        fails with messages about ports if the transformation is ever
+        taken off the common path.</p>
+</section>
+<section id="dev-fot-recorded" class="section">
+<h3 class="title"><span class="label">11.6.4. </span>Whatever Belongs to Content Is Recorded With It; Only Questions Are Answered at Once</h3>
+<p class="para">While a queue is set the builder must hear nothing of the
+        content that goes into it, and later all of it. A call that
+        tells the builder something <em class="emphasis">about</em> content
+        is content in this sense. The characteristics are
+        (<code class="constant">SV_SET_IC</code>), the bracket of the node is,
+        and the rule of the node is
+        (<code class="constant">SV_NODE_RULE</code>): said at once, it would be
+        attached to the node open in the builder at that moment, and
+        the node's own start, played later, would get the rule of
+        whoever plays it.</p>
+<p class="para">What may go past a queue is what does not depend on where
+        in the tree it is asked: whether the backend says rules, its
+        table of rules and uses, whether it sets indirect sosofos. The
+        two questions of an engine that keeps its pages answer "no"
+        while a queue is set
+        (<code class="methodname">FotSink<wbr>.capture_id</code>,
+        <code class="methodname">FotSink<wbr>.take_node</code>): an element whose
+        calls go into a queue is neither taken from an earlier run nor
+        kept for a later one at that point. A new procedure of the sink
+        is one or the other, and which one is decided by that question
+        -- does its answer depend on the place in the content --, not
+        by which is less to write. <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        holds which rule made each kind of part of a page.</p>
+</section>
+<section id="dev-fot-copies" class="section">
+<h3 class="title"><span class="label">11.6.5. </span>A Recorded Call Owns Its Arguments, Except the Text of the Document</h3>
+<p class="para"><span id="dev-fot-copies-indexterm-1" class="indexterm"></span>The arguments of a call live where the rule that made them
+        was evaluated, and that memory is given back when the rule is
+        done (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>). A queue
+        outlives it: it belongs to the flow object with the ports,
+        further out, and is made on a page of that owner
+        (<code class="property">host</code>). So every recording procedure
+        copies onto that page: a characteristic with
+        <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code>, a record of a
+        class with its <code class="literal">copy</code>, and then each field of
+        the copy that is a string or a symbol with a name again
+        (<code class="methodname">InheritedC<wbr>.pin_<wbr>string</code>,
+        <code class="methodname">InheritedC<wbr>.pin_<wbr>fotsym</code>), because the
+        copy of a record copies the view of a string and not its
+        characters. The characters of
+        <code class="methodname">FotSink<wbr>.characters</code> are copied one by
+        one.</p>
+<p class="para">A field that is forgotten is a view into memory that is
+        used again. The replay then writes the text of something else,
+        of the right length, and only inside a port. A new record of a
+        class, or a new string in one, is looked for in the procedure
+        that records it.</p>
+<p class="para">The text of the document is the exception:
+        <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>chars_<wbr>from_node</code>
+        keeps the view it was given. The grove lives as long as the
+        run, so nothing is lost; and a copy would be wrong. The PDF
+        backend works out where in its node a run of text lies from the
+        address of the view
+        (<code class="methodname">PdfFOTBuilder<wbr>.characters_<wbr>from_node</code>,
+        <a class="xref" href="dev-lines.html#dev-lines-collected">Section 12.2</a>), and text that came
+        through a queue as a copy would be text without an origin. The
+        fixture <code class="literal">toy9</code> of the fot suite routes rows of
+        a table through ports under every ported backend;
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> holds, for a table
+        whose head is set again on a later page, that the characters of
+        the head are characters of the document with their place in
+        it.</p>
+</section>
+<section id="dev-fot-late" class="section">
+<h3 class="title"><span class="label">11.6.6. </span>Content That Reaches a Builder Late Goes Through the Sink's Queues</h3>
+<p class="para">There is one way to hold calls back:
+        <code class="methodname">FotSink<wbr>.set_save</code> to record,
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> or
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> to play. A new
+        kind of port, a new part of a page, anything that sets content
+        elsewhere than where its rule ran, uses these and nothing of its
+        own -- no second list of calls, no call of a builder from the
+        process context around the sink.</p>
+<p class="para">The reason is the stamp (<a class="xref" href="dev-fot.html#dev-fot-save">Section 11.3</a>).
+        The three procedures are where the PDF backend learns that
+        content went aside and where it came back, and from that an
+        engine that keeps its pages decides which elements it may take
+        again by themselves when the document changes
+        (<a class="xref" href="dev-session.html#dev-session-change">Section 15.6</a>,
+        <a class="xref" href="dev-processing.html#dev-processing-capture">Section 10.10.5</a>). Content that travels
+        another way is counted for the element in which it happens to
+        arrive: after a change elsewhere that element is put back from
+        its record with a neighbour's text in it, or without its own.
+        Nothing fails in a run of the whole document.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> holds the pages
+        of a change against the pages of a whole run.</p>
+</section>
+<section id="dev-fot-quirks" class="section">
+<h3 class="title"><span class="label">11.6.7. </span>A Ported Backend Writes the Reference's Bytes, Its Slips Included</h3>
+<p class="para"><span id="dev-fot-quirks-indexterm-1" class="indexterm"></span>For the five ported backends "right" has one definition: the
+        bytes the reference writes for the same stylesheet and
+        document. The formats are old and their readers are not at
+        hand, so no one here can judge whether another output would be
+        as good; and the suites are the only proof a change has. The
+        ports therefore carry what a reader of the code takes for
+        mistakes -- an attribute without its closing quote, a tag that
+        is closed twice, a language that falls through to its
+        neighbour, a header that gets the footer's size, the order of a
+        hash table -- each with a comment that names the place in the
+        reference. A change that tidies one turns a golden red, and the
+        golden is right.</p>
+<p class="para">The same discipline settles the base class. Where a builder
+        of the reference overrides nothing, the port writes out what
+        the base does, and the base is not always empty: a
+        <code class="literal">character</code> is written as its character by the
+        base, which is why the procedure of that name in the RTF, the
+        HTML and the MIF builder writes a character though the
+        reference's class has no such method, and why the sink writes
+        it for the transformation.</p>
+</section>
+<section id="dev-fot-parts" class="section">
+<h3 class="title"><span class="label">11.6.8. </span>Where a Backend Parts From the Reference, the Difference Is Named and Pinned</h3>
+<p class="para">The port does not follow the reference into a crash, and in
+        a few places not into its behaviour. Each such place has a
+        golden of the engine's own with the reason beside it, so that
+        "differs from the reference" is never the state of a test by
+        accident:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">where the reference dies -- content through ports under
+            <code class="option"><span class="nb">-t t</span>ex</code> and <code class="option"><span class="nb">-t m</span>if</code>, a
+            paragraph it has closed under <code class="option"><span class="nb">-t m</span>if</code>, a
+            <code class="literal">multi<span class="nb">-m</span>ode</code> inside a named mode, every
+            <code class="literal">emphasizing<span class="nb">-m</span>ark</code> -- the port finishes,
+            and the head of the suite's script says which fixtures
+            these are and at which line the reference fails;</p>
+</li>
+<li class="listitem"><p class="para">where the reference aborts on an assertion that a
+            document can trip, the port says so and ends with status
+            17 at the same place (<code class="function">trap</code>), and the
+            fixture expects that status;</p>
+</li>
+<li class="listitem"><p class="para">where a run of text is broken under
+            <code class="option"><span class="nb">-t f</span>ot</code>
+            (<a class="xref" href="dev-fot.html#dev-fot-fot">Section 11.4.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">the exit status: the reference ends with 0 after an
+            error of the stylesheet or of a file it could not write,
+            the engine with 1, so the suites take the status they want
+            from the messages (<code class="function">want_rc</code> in
+            <code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code>:
+            1 exactly where an error was said) and compare the messages
+            and the output with the reference's as before;</p>
+</li>
+<li class="listitem"><p class="para">an output option that is not known is an error, where
+            the reference passes it over; and <code class="option"><span class="nb">-o</span></code> names
+            the file of the transformation's own stream, where the
+            reference ignores it.</p>
+</li>
+</ul>
+</div>
+<p class="para">A new difference is added to this list by the same means: a
+        fixture, a golden, and the sentence that says why the
+        reference's output is not wanted. A difference without them is
+        a defect of the port.</p>
+</section>
+<section id="dev-fot-failed" class="section">
+<h3 class="title"><span class="label">11.6.9. </span>A File a Builder Could Not Write Makes the Status 1 Where the Builder Counts It</h3>
+<p class="para"><span id="dev-fot-failed-indexterm-1" class="indexterm"></span>Most of what can go wrong in a run is counted by the
+        interpreter, and the command line reads the count
+        (<a class="xref" href="dev-cli.html#dev-cli-status">Section 16.10.1</a>). A file is the builder's
+        affair. A builder that opens files itself counts every one it
+        could not open, write or close, says each where it happens, and
+        answers <code class="function">failed</code>; the command line asks when
+        the builder has ended and returns 1.
+        <code class="classname">TransformFOTBuilder</code> does (the files of
+        entities and of copies), and
+        <code class="classname">HtmlFOTBuilder</code> (its style sheet and its
+        documents). The run is not stopped at the first: the output is
+        written as far as it can be.</p>
+<p class="para">The other builders write no file of their own while the
+        calls come. The command line creates the file of
+        <code class="option"><span class="nb">-t f</span>ot</code>, <code class="option"><span class="nb">-t r</span>tf</code>,
+        <code class="option"><span class="nb">-t t</span>ex</code> and <code class="option"><span class="nb">-t m</span>if</code> before the
+        document is processed, and a name that cannot be created ends
+        the run there. The files of the further components of a MIF
+        book are written at the end, by
+        <code class="methodname">MifFOTBuilder<wbr>.commit</code>, which says a
+        file it cannot write and counts it
+        (<code class="methodname">MifFOTBuilder<wbr>.failed</code>); the run ends
+        with 1, where the reference's ends with the status the
+        stylesheet earned.</p>
+<p class="para">A new builder that writes files does as these three do,
+        and the arm of the command line asks it. The case of an entity
+        whose directory is not there, in
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, holds the
+        message, the content that went to the standard output instead,
+        and the status 1.</p>
+</section>
+<section id="dev-fot-page" class="section">
+<h3 class="title"><span class="label">11.6.10. </span>What a Builder Keeps Is Made on the Builder's Page</h3>
+<p class="para">A builder is made on a page of the run and keeps that page
+        as <code class="property">host</code>. Everything it holds on to from
+        one call to a later one -- a buffer, an entry of a stack, the
+        name of a file or of a directory, a string in a record of its
+        model -- is made there. A value built in the frame of a
+        procedure and stored in a field is a view into memory the next
+        call uses again (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>,
+        <a class="xref" href="dev-port.html">Chapter 4</a>).</p>
+<p class="para">Two forms of this are easy to write. A string made from a
+        literal and assigned to a field that lives long: made so, the
+        HTML backend's initial font family is a run of zero characters
+        of the right length in the style sheet, which is why
+        <code class="methodname">HtmlFOTBuilder.make</code> makes it on the
+        builder's page. And a string converted for a file's name
+        (<code class="methodname">TransformFOTBuilder<wbr>.stringc_<wbr>to_<wbr>string</code>,
+        <code class="methodname">TransformFOTBuilder<wbr>.join_path</code>), which
+        is read again when the file is closed: made in the frame, the
+        name is garbage by then and the file is not written, without a
+        message that names the cause. Both procedures make their result
+        on <code class="property">host</code> for that reason, and
+        <code class="property">copied</code> is given strings made anew
+        there.</p>
+<p class="para">The buffer of a file an <code class="literal">entity</code> writes is
+        the one thing made elsewhere on purpose: on the file's own
+        region, so that it can be given back
+        (<a class="xref" href="dev-fot.html#dev-fot-transform-files">Section 11.5.2</a>). Nothing may point
+        into that region once
+        <code class="methodname">TransformFOTBuilder<wbr>.end_<wbr>entity</code> has put
+        the outer buffer back.</p>
+</section>
+</section>
+<section id="dev-fot-tests" class="section">
+<h2 class="title"><span class="label">11.7. </span>The Tests</h2>
+<p class="para"><span id="dev-fot-tests-indexterm-1" class="indexterm"></span>Each backend has a suite, a directory under
+      <code class="filename">tests/<wbr>dazzle/</code> with a
+      <code class="filename made">run.sh</code>, fixtures, and goldens
+      (<code class="filename made">*.expected</code> for what is written,
+      <code class="filename made">*.expected.err</code> for what is said,
+      with the program's name made <code class="literal">PROG</code>). The head of
+      every script lists its fixtures and what each pins, and is the
+      first thing to read. The ported backends share the fixtures of
+      the fot suite: the same stylesheets and documents are run under
+      each.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it runs</th>
+<th class="entry" scope="col">Whose its goldens are</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code></td>
+<td class="entry">28 stylesheets under <code class="option"><span class="nb">-t f</span>ot</code>: the classes, the characteristics, ports, tables, the diagnostics, a <code class="literal">formatting-<wbr>instruction</code>; the name of the file by default</td>
+<td class="entry">the reference's; and <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code> for the one difference</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>rtf/<wbr>run.sh</code></td>
+<td class="entry">25 of them under <code class="option"><span class="nb">-t r</span>tf</code>, and text in Han and kana</td>
+<td class="entry">the reference's</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>tex/<wbr>run.sh</code></td>
+<td class="entry">25 under <code class="option"><span class="nb">-t t</span>ex</code>, and a <code class="literal">formatting-<wbr>instruction</code></td>
+<td class="entry">the reference's, but for <code class="literal">toy9</code>, <code class="literal">bad4</code> and <code class="literal">bad7</code>, where it dies: the engine's own</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>mif/<wbr>run.sh</code></td>
+<td class="entry">25 under <code class="option"><span class="nb">-t m</span>if</code>, and a book of three components</td>
+<td class="entry">the reference's, but for <code class="literal">toy6</code>, <code class="literal">toy8</code> and <code class="literal">toy9</code>: the engine's own</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>html/<wbr>run.sh</code></td>
+<td class="entry">25 under <code class="option"><span class="nb">-t h</span>tml</code>, which have no scroll and hold the style sheet, three with scrolls, links and several documents, and one with a <code class="literal">formatting-<wbr>instruction</code>; every file a run writes</td>
+<td class="entry">the reference's</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code></td>
+<td class="entry">the classes no other fixture uses, bundle by bundle, each under the backends that format it, those that only bracket it, and the transformation: 51 goldens of output, each with one of the messages</td>
+<td class="entry">the reference's where it runs; the engine's own for <code class="literal">inline3b</code>, <code class="literal">online1b</code> and <code class="literal">emph1</code>, and <code class="literal">addr3m</code> leaves out the one probe the reference dies of</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code></td>
+<td class="entry">the transformation among much else: the three forms of its output, <code class="literal">file<span class="nb">-c</span>opy</code>, an entity that cannot be opened, a file larger than its buffer, the options behind a type</td>
+<td class="entry">the engine's own for what the reference lacks (<code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, <code class="literal">file<span class="nb">-c</span>opy</code>, the status); the rest was held against the reference when it was written</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code></td>
+<td class="entry">the tests inside the modules, <code class="methodname">TransformFOTBuilder.test</code> and <code class="methodname">SgmlFOTBuilder.test</code> among them, which make the calls by hand</td>
+<td class="entry">strings in the tests</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A golden of the reference is made by running the reference,
+      built from <code class="filename">upstream/</code>, over the fixture
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>); it is never the engine's output
+      copied. A golden of the engine's own is the engine's output, read
+      before it is kept. Which is which decides what a red test means:
+      against a golden of the reference the port is wrong; against one
+      of its own, the change is to be read.</p>
+<p class="para">A suite builds the program unless it is handed one. With
+      <code class="envar">DAZZLE_<wbr>PREBUILT</code> set to a program, every suite of
+      this chapter runs against it:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/flowobj/run.sh</code></pre>
+<p class="para">The fot suite ends, when all is well, with the count of its
+      one difference:</p>
+<pre class="screen">
+textrun-deviation: PASS (text runs: ours 41, reference 52; content identical)
+dazzle-fot: PASS</pre>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> uses the same
+      variable to run thirteen suites, these among them, against the
+      program built for WebAssembly under the host a page gives it
+      (<a class="xref" href="dev-web.html">Chapter 17</a>), with the same goldens: a backend
+      writes the same bytes in a page as on the command line. It is
+      skipped by name where the tools for that build are
+      missing.</p>
+<p class="para">Two rules for a new fixture. Its stylesheet is pure ASCII
+      where its messages are compared: the reference reports a
+      character that is none of the document character set even in a
+      comment, the port does not, and the golden would record the
+      fixture's typing and not the feature. And a fixture for a new
+      call or class is run once inside a port
+      (<a class="xref" href="dev-fot.html#dev-fot-sink">Section 11.6.1</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-backends.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. The Backends</span></a><a rel="next" class="next" href="dev-lines.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. Paragraphs and Lines</span></a></nav>
+</footer>
+</body>
+</html>

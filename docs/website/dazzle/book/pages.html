@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 18. Pages</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 18. Pages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -526,7 +526,10 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       and a new column set begins under it.</p>
 <p class="para">A paragraph with <code class="literal">break-<wbr>before: 'column</code> begins
       the next column. A column set cannot stand inside another, nor in a
-      table cell, a header or a footer.</p>
+      table cell, a header or a footer. And a table is not at home in
+      one: where it is longer than its column, its next rows stand on
+      the next page, in the first column again, and the column beside
+      it stays empty. A long table is set outside the columns.</p>
 <p class="para">There are two shorter ways to columns, neither of them the
       standard's. The first is three characteristics of a simple page
       sequence that Jade's backend for RTF had and that the PDF backend
@@ -618,7 +621,10 @@ page
       block that stays whole could be parted. Balanced
       columns end at the next height at which everything that stays
       together does, and where there is no such height they end as
-      they would without the balance.</p>
+      they would without the balance. One case is not held: a block
+      that stays whole and was sent on from the foot of the page
+      before to the top of the last page of the columns may be
+      parted there by the balance.</p>
 <p class="para">Everything in such a sequence is in the columns, the title
       of the chapter too. A title across the measure with columns
       under it is the standard's way from the beginning of this

@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. The Expression Language: Read, Compiled, Run – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-language.html" title="Part III. The Language">
+<link rel="prev" href="part-dev-language.html" title="Part III. The Language">
+<link rel="next" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 7. The Expression Language: Read, Compiled, Run</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-interpreter" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>The Expression Language: Read, Compiled, Run</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-when"><span class="label">7.1. </span>What Happens When</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader"><span class="label">7.2. </span>The Reader</a><ol>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-tokens"><span class="label">7.2.1. </span>Tokens</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-data"><span class="label">7.2.2. </span>Data and Expressions</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-top"><span class="label">7.2.3. </span>The Forms at the Top</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-two"><span class="label">7.2.4. </span>What the Option -2 Changes Here</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-sgml"><span class="label">7.2.5. </span>Code That Was Markup First</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader-locations"><span class="label">7.2.6. </span>Where a Message Points</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-compiled"><span class="label">7.3. </span>From a Form to Instructions</a><ol>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-variables"><span class="label">7.3.1. </span>Where a Variable Lies</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-calls"><span class="label">7.3.2. </span>Calls, and Which of Them Are Tail Calls</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-lambda"><span class="label">7.3.3. </span>A lambda Becomes a Closure</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-others"><span class="label">7.3.4. </span>The Other Forms</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-make"><span class="label">7.3.5. </span>make and style: Which Class Takes Which Keyword</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-new-form"><span class="label">7.3.6. </span>Where a New Form Goes</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-new-keyword"><span class="label">7.3.7. </span>Where a New Keyword of a Class Goes</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-instructions"><span class="label">7.4. </span>The Instructions</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-machine"><span class="label">7.5. </span>The Machine</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-walk"><span class="label">7.6. </span>One Definition and One Rule, Followed</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-messages"><span class="label">7.7. </span>Messages</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-hold"><span class="label">7.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-leaf"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> Calls Nothing, and Its Arms Are the First Tags of the Union</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-width"><span class="label">7.8.2. </span>Every Instruction Is as Wide as the Widest Arm, so What Is Large Goes Behind a Reference</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-fail"><span class="label">7.8.3. </span>Only <code class="methodname">VM.fail</code> Makes <code class="property">sp</code> Negative, and Whoever Raises Returns What It Answers</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-report"><span class="label">7.8.4. </span>An Arm That Reports Does So in a Procedure of Its Own</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-null"><span class="label">7.8.5. </span>Null Is the End of a Chain; in a Tree It Is Only What the Form Lets Be Missing</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-counted"><span class="label">7.8.6. </span>An Instruction Finds Its Operands Where the Compiler Counted Them</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-tail"><span class="label">7.8.7. </span>What a Frame Holds at a Tail Call Is What Its Return Would Drop</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-mark"><span class="label">7.8.8. </span>A Frame Pushed Is a Mark Taken, and the Machine Tells the Mark of Everything It Keeps</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-arena"><span class="label">7.8.9. </span>What a Compilation Keeps Is Built on the Run Arena</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-early"><span class="label">7.8.10. </span>What the Compiler Knows, It Checks at Once: a Call of a Known Value That Is No Procedure Is an Error Though It Never Runs</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-late"><span class="label">7.8.11. </span>The Class of a make Is Looked Up When It Is Compiled, Not When It Is Read</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-thrice"><span class="label">7.8.12. </span>Which Class Takes Which Keyword Is Asked in Three Places, in One Order</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-prototype"><span class="label">7.8.13. </span>What Was Converted When Compiled Is a Prototype: a make Copies It</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-marked"><span class="label">7.8.14. </span>Every Arm of Expression Says Which Variables It Uses</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-token"><span class="label">7.8.15. </span>A Message of the Reader Is at the Start of a Token; a Form Keeps the Place of Its Word, a Call That of Its Parenthesis</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-recover"><span class="label">7.8.16. </span>The Reader Does Not Skip a Form It Could Not Read</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-keys"><span class="label">7.8.17. </span>A Form Is Known by Its Key, and the Keys of Expressions Are One Run of Numbers</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-query"><span class="label">7.8.18. </span>A Query Form Calls the Procedure of the Prolog, Whatever the Stylesheet Defines Under Its Name</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-sgml"><span class="label">7.8.19. </span>A Fixture With a Less-Than Sign in a Name Is a Marked Section, Not an Entity</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-numbers"><span class="label">7.8.20. </span>A Message's Number Is Its Place in the Catalog: Lines Are Added at the End</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-generated"><span class="label">7.8.21. </span>The Generated Module Is What the Generator Writes, and What Is the Port's Own in It Is a Line of <code class="filename">tools/<wbr>msggen.own</code></a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-silent"><span class="label">7.8.22. </span>Every Message of the Catalog Has a Caller, or a Reason Why Not</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-tests"><span class="label">7.9. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-interpreter-indexterm-1" class="indexterm"></span><span id="dev-interpreter-indexterm-2" class="indexterm"></span>A stylesheet is code. Before the first node of a document is
+    processed, the text of every definition and every construction rule
+    has been read into a tree, and a rule's tree has been compiled into
+    a chain of instructions; when a rule is carried out, a small stack
+    machine runs that chain and answers a value. This chapter follows
+    that way through the four modules that make it, and the fifth that
+    holds what the engine says when something is wrong:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Module</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>SchemeParser<wbr>.scaly</code></td>
+<td class="entry">the reader: characters to tokens, tokens to data and to
+            the tree of a form; the forms that may stand at the top of a
+            specification</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Expression<wbr>.scaly</code></td>
+<td class="entry">the tree of a form (<code class="classname">Expression</code>)
+            and its compilation: variables, calls, closures,
+            <code class="literal">make</code> and <code class="literal">style</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Insn<wbr>.scaly</code></td>
+<td class="entry">the instructions (<code class="classname">Insn</code>) and what
+            each does to the machine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>VM<wbr>.scaly</code></td>
+<td class="entry">the machine (<code class="classname">VM</code>): the value
+            stack, the control stack, the loop</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>InterpreterMessages<wbr>.scaly</code></td>
+<td class="entry">the messages of the engine, made by
+            <code class="filename">tools/<wbr>msggen.py</code> from a catalog</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The code is a port of the style engine of OpenJade, and it
+    keeps that program's division and its names: a comment at the head
+    of a routine says which routine of the original it is
+    (<code class="literal">SchemeParser::<wbr>parseBegin</code>,
+    <code class="literal">MakeExpression::<wbr>compile</code>), and where the two
+    differ the comment says why (<a class="xref" href="dev-port.html">Chapter 4</a>). The four
+    modules lean on three others that are the subject of their own
+    chapters and are only named here. The values an expression
+    computes, their memory and the primitives are
+    <a class="xref" href="dev-values.html">Chapter 8</a>. The identifiers, what a definition is
+    stored as and in which order definitions and rules are compiled are
+    <a class="xref" href="dev-rules.html">Chapter 9</a>; the state of a loaded specification is
+    the <code class="classname">Interpreter</code>, and reader, compiler and
+    machine all hold a reference to it. What becomes of the value a
+    rule answers is <a class="xref" href="dev-processing.html">Chapter 10</a>. The language
+    itself, seen from outside, is the first part of the user's book
+    (<a class="xref" href="expressions.html">Chapter 2, “Expressions” in <cite>User's Guide</cite></a> to <a class="xref" href="quantities.html">Chapter 6, “Quantities, Symbols and Keywords” in <cite>User's Guide</cite></a>),
+    and what of the standard the engine has is
+    <a class="xref" href="conformance.html#conformance-expressions">Section 36.3, “Clause 8: the expression language” in <cite>User's Guide</cite></a>.</p>
+<p class="para">Nothing between the tree and the machine is a second
+    implementation: there is one compiler and one interpreter of its
+    instructions. (The design note beside the sources,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>DESIGN.md</code>, ends with a
+    section on a compiler of the instruction graph to machine code;
+    that compiler is not in the tree, and a few comments still name
+    its helpers.)</p>
+<section id="dev-interpreter-when" class="section">
+<h2 class="title"><span class="label">7.1. </span>What Happens When</h2>
+<p class="para"><span id="dev-interpreter-when-indexterm-1" class="indexterm"></span><span id="dev-interpreter-when-indexterm-2" class="indexterm"></span>Three moments are to be kept apart, because a message is said
+      at one of them and a change belongs to one of them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Read</dt>
+<dd class="listitem"><p class="para">When the specification is loaded, a
+            <code class="classname">SchemeParser</code> is made for each stretch
+            of code -- the prolog the program carries, the definitions
+            of the command line (<code class="option"><span class="nb">-V</span></code>), and each body of
+            a specification in the order
+            <a class="xref" href="dev-rules.html">Chapter 9</a> gives them -- and its
+            <code class="methodname">SchemeParser<wbr>.parse</code> reads form after
+            form. A definition leaves its tree on its identifier
+            (<code class="methodname">Identifier<wbr>.set_<wbr>expression</code>); a
+            construction rule leaves its pattern and its tree in the
+            mode it is written in
+            (<code class="methodname">ProcessingMode<wbr>.add_rule</code>). Nothing
+            is compiled and nothing is evaluated yet, with two
+            exceptions: the operator of a query form
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-query">Section 7.8.18</a>) and the default
+            of a character property, which must be a constant.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Compiled</dt>
+<dd class="listitem"><p class="para">When everything is read,
+            <code class="methodname">Interpreter<wbr>.compile</code> compiles the
+            body of every rule of every mode. A definition is compiled
+            the first time compiled code refers to its name
+            (<code class="methodname">Identifier<wbr>.compute_<wbr>value</code>), which
+            for most definitions is during that same pass, from a
+            rule's body or from another definition; a definition
+            nothing refers to is never compiled. The messages of this
+            moment are those of
+            <a class="xref" href="appendix-messages.html#appendix-messages-load">Section C.4, “The engine, reading a stylesheet” in <cite>User's Guide</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Run</dt>
+<dd class="listitem"><p class="para">When a node is processed and a rule matches, the
+            process context evaluates the rule's instructions on its
+            machine (<code class="methodname">VM.eval</code>). The messages of
+            this moment are those of
+            <a class="xref" href="appendix-messages.html#appendix-messages-run">Section C.5, “The engine, processing a document” in <cite>User's Guide</cite></a>. Values of inherited
+            characteristics that are not constants, and of
+            non-inherited ones, are compiled with the rule and run
+            later still, when the flow object is carried out
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-make">Section 7.3.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-interpreter-reader" class="section">
+<h2 class="title"><span class="label">7.2. </span>The Reader</h2>
+<p class="para"><span id="dev-interpreter-reader-indexterm-1" class="indexterm"></span>A <code class="classname">SchemeParser</code> has the interpreter, an
+      <code class="classname">InputSource</code> of the parser package (the
+      text, with a cursor and with the origin its positions are told
+      by), the token it read last (<code class="property">current_<wbr>token</code>),
+      whether the option <code class="option"><span class="nb">-2</span></code> was given
+      (<code class="property">dsssl2</code>, asked of the interpreter once), and
+      the mode whose rules it is reading
+      (<code class="property">def_mode</code>: the initial mode, or the one a
+      <code class="literal">mode</code> form names). It reads by recursive
+      descent, one procedure a form, each answering whether it
+      succeeded.</p>
+<section id="dev-interpreter-reader-tokens" class="section">
+<h3 class="title"><span class="label">7.2.1. </span>Tokens</h3>
+<p class="para"><span id="dev-interpreter-reader-tokens-indexterm-1" class="indexterm"></span><code class="methodname">SchemeParser<wbr>.get_<wbr>token</code> takes a set of
+        bits, <code class="constant">ALLOW_<wbr>OPEN_<wbr>PAREN</code>,
+        <code class="constant">ALLOW_<wbr>IDENTIFIER</code>,
+        <code class="constant">ALLOW_<wbr>KEYWORD</code> and so on, that says which
+        tokens the caller can use at this place, and answers one of
+        the <code class="constant">TOKEN_<wbr>IDENTIFIER</code>,
+        <code class="constant">TOKEN_<wbr>NUMBER</code>, ... numbers. This is how
+        the grammar is written down: a procedure that wants the name
+        of a variable asks for <code class="constant">ALLOW_<wbr>IDENTIFIER</code>
+        alone, one that wants an expression for
+        <code class="constant">ALLOW_EXPR</code>, and a token that is not
+        allowed is the error, said by
+        <code class="methodname">SchemeParser<wbr>.token_<wbr>recover</code> ("unexpected
+        token", "unexpected end of file", or "missing closing
+        parenthesis" where a closing parenthesis alone was allowed).
+        The class of a character comes from a table of the interpreter
+        (<code class="methodname">Interpreter<wbr>.lex_<wbr>category</code>:
+        <code class="constant">LEX_LETTER</code>,
+        <code class="constant">LEX_DIGIT</code>,
+        <code class="constant">LEX_DELIMITER</code>, ...), because a
+        specification may declare more name characters and more
+        separators.</p>
+<p class="para">What the tokens are is the standard's, and three things
+        are worth knowing before changing the lexer. A comment ends at
+        a record end, the character 13, never at a line feed: the text
+        the reader gets has been through the SGML parser or through
+        <code class="function">normalize_<wbr>records</code>, and both give it
+        records. A keyword is a name that ends in a colon, and the
+        token is the name without it. A number is whatever begins like
+        one and runs to a delimiter; it is
+        <code class="methodname">Interpreter<wbr>.convert_<wbr>number</code> that
+        decides whether <code class="literal">12pt</code> or
+        <code class="literal">1.2.3</code> is one, and a quantity whose unit is not
+        known yet stays unresolved in the tree and gets its unit when
+        the code runs (the <code class="classname">ResolveQuantitiesInsn</code>
+        behind every constant), so that a unit may be defined behind
+        its first use.</p>
+</section>
+<section id="dev-interpreter-reader-data" class="section">
+<h3 class="title"><span class="label">7.2.2. </span>Data and Expressions</h3>
+<p class="para"><span id="dev-interpreter-reader-data-indexterm-1" class="indexterm"></span><span id="dev-interpreter-reader-data-indexterm-2" class="indexterm"></span>The reader makes two things of tokens.
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>datum</code> makes a
+        value: what stands behind a quote, the pattern of a rule, the
+        data of a <code class="literal">case</code> clause. A list becomes pairs,
+        a name a symbol, <code class="literal">'x</code> the list
+        <code class="literal">(quote x)</code>.
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>expr_full</code> makes an
+        <code class="classname">Expression</code>: a name becomes a variable, a
+        literal a constant, and an opening parenthesis goes to
+        <code class="methodname">SchemeParser<wbr>.parse_call</code>.</p>
+<p class="para"><span id="dev-interpreter-reader-data-indexterm-3" class="indexterm"></span>Which form a parenthesis opens is asked of the first
+        identifier in it, and not by its spelling: every name is one
+        <code class="classname">Identifier</code>
+        (<code class="methodname">Interpreter<wbr>.lookup</code>), and an
+        identifier that is a word of the language carries a
+        <em class="emphasis">syntactic key</em>, one of the constants
+        <code class="constant">SK_IF</code>, <code class="constant">SK_LET</code>,
+        <code class="constant">SK_MAKE</code>, ..., given to it when the
+        interpreter is made
+        (<code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_keys</code>).
+        <code class="methodname">SchemeParser<wbr>.parse_call</code> dispatches on
+        that key; an identifier without a key that it handles is the
+        operator of an ordinary call. The same table has the keys of
+        the forms at the top (<code class="constant">SK_DEFINE</code>,
+        <code class="constant">SK_ELEMENT</code>) and of the keywords a
+        <code class="literal">make</code> knows by key
+        (<code class="constant">SK_KEEP_<wbr>WITH_NEXT</code>,
+        <code class="constant">SK_SPACE_<wbr>BEFORE</code>), so one name may be a
+        form at the top, a clause of
+        <code class="literal">define-<wbr>language</code> and a keyword at once, as
+        <code class="literal">element</code> is.</p>
+<p class="para">Most forms are not kept as they are written. The reader
+        rewrites them into the few shapes the compiler has:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 30%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">Read by</th>
+<th class="entry" scope="col">Becomes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">if</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_if</code></td>
+<td class="entry"><code class="classname">IfExpr</code>; the third part may
+                be missing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cond</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_cond</code></td>
+<td class="entry">nested <code class="classname">IfExpr</code>, the last
+                alternative a <code class="classname">CondFailExpr</code>
+                unless there is an <code class="literal">else</code>; a clause
+                without a result gives its test</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">case</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_case</code></td>
+<td class="entry"><code class="classname">CaseExpr</code>: the data of all
+                clauses in one array, with where each clause
+                begins</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">and</code>, <code class="literal">or</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_and</code>,
+                <code class="methodname">SchemeParser<wbr>.parse_or</code></td>
+<td class="entry">none: a constant; one: itself; more:
+                <code class="classname">AndExpr</code> or
+                <code class="classname">OrExpr</code> nested to the
+                right</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">let</code>, <code class="literal">let*</code>,
+                <code class="literal">letrec</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_let</code>
+                and its two neighbours</td>
+<td class="entry"><code class="classname">LetExpr</code>,
+                <code class="classname">LetStarExpr</code>,
+                <code class="classname">LetrecExpr</code>; a named
+                <code class="literal">let</code> is the call of a
+                <code class="classname">LetrecExpr</code> that binds the name
+                to a <code class="classname">LambdaExpr</code> and answers
+                it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lambda</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_<wbr>lambda</code>,
+                <code class="methodname">SchemeParser<wbr>.parse_<wbr>formals</code></td>
+<td class="entry"><code class="classname">LambdaExpr</code> with a
+                <code class="classname">Signature</code>: how many arguments
+                are required, how many optional, whether a rest, and
+                the identifiers of the keyword arguments</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quasiquote</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_<wbr>quasiquote_<wbr>template</code></td>
+<td class="entry"><code class="classname">QuasiquoteExpr</code>: members,
+                which of them are spliced, and whether list, improper
+                list or vector</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">there-<wbr>exists?</code>,
+                <code class="literal">for<span class="nb">-a</span>ll?</code>,
+                <code class="literal">select<span class="nb">-e</span>ach</code>,
+                <code class="literal">union-<wbr>for<span class="nb">-e</span>ach</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_<wbr>special_<wbr>query</code></td>
+<td class="entry">a call of a procedure of the prolog with a
+                <code class="classname">LambdaExpr</code> of the variable and
+                the node list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">make</code>, <code class="literal">style</code>,
+                <code class="literal">with<span class="nb">-m</span>ode</code></td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_make</code>,
+                <code class="methodname">SchemeParser<wbr>.parse_<wbr>style</code>,
+                <code class="methodname">SchemeParser<wbr>.parse_<wbr>with_mode</code></td>
+<td class="entry"><code class="classname">MakeExpr</code>,
+                <code class="classname">StyleExpr</code>,
+                <code class="classname">WithModeExpr</code>
+                (<a class="xref" href="dev-interpreter.html#dev-interpreter-make">Section 7.3.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">begin</code>, <code class="literal">set!</code>
+                (only with <code class="option"><span class="nb">-2</span></code>)</td>
+<td class="entry"><code class="methodname">SchemeParser<wbr>.parse_<wbr>begin</code>,
+                <code class="methodname">SchemeParser<wbr>.parse_set</code></td>
+<td class="entry"><code class="classname">SequenceExpr</code>,
+                <code class="classname">AssignmentExpr</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="methodname">SchemeParser<wbr>.parse_<wbr>begin</code> is also
+        what reads every body -- of a <code class="literal">lambda</code>, a
+        <code class="literal">let</code>, a clause of a
+        <code class="literal">case</code>. Without <code class="option"><span class="nb">-2</span></code> a body is
+        exactly one expression; with it, a sequence. A definition
+        inside a body is read in neither mode.</p>
+</section>
+<section id="dev-interpreter-reader-top" class="section">
+<h3 class="title"><span class="label">7.2.3. </span>The Forms at the Top</h3>
+<p class="para"><span id="dev-interpreter-reader-top-indexterm-1" class="indexterm"></span><span id="dev-interpreter-reader-top-indexterm-2" class="indexterm"></span><code class="methodname">SchemeParser<wbr>.parse</code> is a loop that
+        wants an opening parenthesis and hands on to
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>top_<wbr>level</code>, which
+        wants an identifier and dispatches on its key. Each form has a
+        procedure named after the original's
+        (<code class="literal">doDefine</code> is
+        <code class="methodname">SchemeParser<wbr>.do_<wbr>define</code>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">What reading it leaves</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">define</code></td>
+<td class="entry">the tree on the identifier
+                (<code class="methodname">Identifier<wbr>.set_<wbr>expression</code>);
+                the form with a list of arguments is a
+                <code class="classname">LambdaExpr</code> made on the
+                spot</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">define<span class="nb">-u</span>nit</code></td>
+<td class="entry">the tree on the unit, worked out when a quantity
+                first needs it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">element</code>,
+                <code class="literal">default</code>, <code class="literal">root</code>,
+                <code class="literal">id</code>, <code class="literal">or<span class="nb">-e</span>lement</code>
+                (the last only with <code class="option"><span class="nb">-2</span></code>)</td>
+<td class="entry">a rule in <code class="property">def_mode</code>: the
+                pattern made of a datum
+                (<code class="methodname">Pattern<wbr>.convert</code>), the body
+                read by
+                <code class="methodname">SchemeParser<wbr>.parse_<wbr>rule_body</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mode</code></td>
+<td class="entry"><code class="property">def_mode</code> is the named mode
+                while the rules in the form are read; anything but
+                the five rule forms in it is "bad form ... in mode
+                group"</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>,
+                <code class="literal">declare-<wbr>characteristic</code>,
+                <code class="literal">declare-<wbr>initial-<wbr>value</code>,
+                <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code>
+                (<code class="option"><span class="nb">-2</span></code>)</td>
+<td class="entry">a binding made by the interpreter
+                (<code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>,
+                <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>,
+                <code class="methodname">Interpreter<wbr>.install_<wbr>initial_<wbr>value</code>,
+                <code class="methodname">Interpreter<wbr>.bind_<wbr>flow_<wbr>object_<wbr>macro</code>:
+                <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>language</code>,
+                <code class="literal">declare-<wbr>default-<wbr>language</code>, the three
+                declarations of character properties, and with
+                <code class="option"><span class="nb">-2</span></code>
+                <code class="literal">declare-<wbr>class-<wbr>attribute</code> and
+                <code class="literal">declare-<wbr>id-<wbr>attribute</code></td>
+<td class="entry">a language as the value of its name; tables of
+                the interpreter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>page-<wbr>model</code>,
+                <code class="literal">define-<wbr>column-<wbr>set-<wbr>model</code></td>
+<td class="entry">a definition whose tree is the call of a builder
+                with the clauses as arguments
+                (<code class="methodname">SchemeParser<wbr>.do_<wbr>define_<wbr>model</code>),
+                so that the model is made when its name is first
+                used</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>reference-<wbr>value<span class="nb">-t</span>ype</code></td>
+<td class="entry">nothing: skipped without a word
+                (<code class="methodname">SchemeParser<wbr>.skip_form</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Anything else is "unknown top level form", whether its
+        first word has no key or a key that means nothing there
+        (<code class="literal">if</code>). The checks for a second definition of
+        a name are in these procedures too, and they differ from form
+        to form in ways the comments spell out; the rule they share,
+        that the part of a specification read first wins and a second
+        definition in the same part is an error, is told with the
+        parts in <a class="xref" href="dev-rules.html">Chapter 9</a>.</p>
+<p class="para"><code class="methodname">SchemeParser<wbr>.parse_<wbr>rule_body</code> reads
+        one expression and the closing parenthesis. With
+        <code class="option"><span class="nb">-2</span></code> it looks at what it read: an expression
+        that is a keyword makes the rule a style rule, and the rest of
+        the body is read as keywords and values into one
+        <code class="classname">StyleExpr</code>
+        (<code class="constant">RT_STYLE</code>). The test is made on the
+        expression, a constant whose value is a keyword object, not on
+        the token, so reading is the same in both cases.</p>
+</section>
+<section id="dev-interpreter-reader-two" class="section">
+<h3 class="title"><span class="label">7.2.4. </span>What the Option -2 Changes Here</h3>
+<p class="para"><span id="dev-interpreter-reader-two-indexterm-1" class="indexterm"></span>The option reaches reader and compiler as one flag of the
+        interpreter (<code class="methodname">Interpreter<wbr>.is_<wbr>dsssl2</code>);
+        the primitives it adds are in
+        <a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>, what a user sees of it
+        in <a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1, “What the option <code class="option"><span class="nb">-2</span></code> adds” in <cite>User's Guide</cite></a>. In these
+        modules it does exactly this:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The keys installed with
+            <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key2</code>
+            exist: <code class="literal">begin</code>, <code class="literal">set!</code>,
+            <code class="literal">or<span class="nb">-e</span>lement</code>,
+            <code class="literal">declare-<wbr>class-<wbr>attribute</code>,
+            <code class="literal">declare-<wbr>id-<wbr>attribute</code>,
+            <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code>. Without the
+            option these names have no key, so the first two are
+            ordinary variables nobody defined and the others unknown
+            forms.</p>
+</li>
+<li class="listitem"><p class="para">Every key whose name ends in a question mark is also
+            given to the name without it
+            (<code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key</code>),
+            so <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext:</code> is a keyword of a
+            <code class="literal">make</code> and <code class="literal">for<span class="nb">-a</span>ll</code> a
+            query form.</p>
+</li>
+<li class="listitem"><p class="para">The lexer knows <code class="literal">#(</code> for a vector and
+            <code class="literal">#v</code> for the unspecified value.</p>
+</li>
+<li class="listitem"><p class="para">A body is a sequence of expressions
+            (<code class="methodname">SchemeParser<wbr>.parse_<wbr>begin</code>), and a
+            rule whose body begins with a keyword is a style
+            rule.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">declare-<wbr>characteristic</code> and
+            <code class="literal">declare-<wbr>char-<wbr>characteristic+<wbr>property</code>
+            take <code class="literal">#f</code> where the public identifier
+            stands
+            (<code class="methodname">SchemeParser<wbr>.get_<wbr>pubid_<wbr>token</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A new thing that belongs to the option is gated in the
+        same two ways and no third: a key that exists only with it, or
+        a test of <code class="property">dsssl2</code> in the one procedure
+        that reads the form.</p>
+</section>
+<section id="dev-interpreter-reader-sgml" class="section">
+<h3 class="title"><span class="label">7.2.5. </span>Code That Was Markup First</h3>
+<p class="para"><span id="dev-interpreter-reader-sgml-indexterm-1" class="indexterm"></span>The reader never sees a file. A stylesheet whose first
+        character that is not white space is a less-than sign is an
+        SGML document, parsed by the parser package, and what the
+        reader gets is the character data of a
+        <code class="tag">style-<wbr>specification<span class="nb">-b</span>ody</code> as the parser delivered it
+        (<a class="xref" href="dev-rules.html">Chapter 9</a>): entity references are replaced,
+        marked sections are resolved, and whatever the parser took for
+        markup is gone or was an error of the document. Any other file
+        is read as expressions alone, after
+        <code class="function">normalize_<wbr>records</code> made records of its
+        lines.</p>
+<p class="para">So in a file read as SGML the delimiters of markup are
+        recognized inside code, inside a string and inside a comment:
+        a less-than sign before a letter, <code class="literal">&#60;/</code>,
+        <code class="literal">&#60;!</code>, an ampersand before a letter, and
+        <code class="literal">&#60;?</code>, which opens a processing instruction.
+        The last is in the names of two procedures of the standard,
+        <code class="literal">char&#60;?</code> and
+        <code class="literal">string&#60;?</code>; a plain
+        <code class="literal">&#60;</code> or <code class="literal">&#60;=</code> before a
+        blank opens nothing and is read as written:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (before? a b) (char&#60;? a b))
+(<span class="k">element</span> p (literal <span class="s">"text "</span>))</code></pre>
+<pre class="screen">
+dazzle:less.dsl:3:30:E: entity end not allowed in processing instruction
+dazzle:less.dsl:2:27:E: unexpected end of file</pre>
+<p class="para">The first message is the parser's, the second the
+        reader's, which got the text up to <code class="literal">char</code> and
+        nothing behind it. The reader cannot mend this and does not
+        try: it does not decode a character reference in a name, so
+        <code class="literal">char&#38;#60;?</code> is no way out, and the one
+        that works is a marked section of character data around the
+        code (<a class="xref" href="expressions.html#expressions-markup">Section 2.7, “A trap: the stylesheet is a document” in <cite>User's Guide</cite></a>,
+        <a class="xref" href="specifications.html#specifications-markup">Section 34.7, “What the parser takes for markup” in <cite>User's Guide</cite></a>). The prolog the
+        program carries and the definitions of the command line are
+        handed to the reader directly and know none of this.</p>
+</section>
+<section id="dev-interpreter-reader-locations" class="section">
+<h3 class="title"><span class="label">7.2.6. </span>Where a Message Points</h3>
+<p class="para"><span id="dev-interpreter-reader-locations-indexterm-1" class="indexterm"></span>Every node of the tree carries a
+        <code class="classname">Location</code>: an origin and an index in it.
+        The origin belongs to the <code class="classname">InputSource</code>
+        and is what turns the index into a file, a line and a column
+        when a message is printed, across entities and marked sections
+        (the table for that is made where the body's text is gathered,
+        <a class="xref" href="dev-rules.html">Chapter 9</a>). The compiler copies the location
+        of a form into the instructions that may have to report, so a
+        message said while a rule runs still names the place in the
+        stylesheet. The reader takes every location from
+        <code class="methodname">SchemeParser<wbr>.cur_loc</code>, the start of the
+        token read last (<a class="xref" href="dev-interpreter.html#dev-interpreter-token">Section 7.8.15</a>).</p>
+</section>
+</section>
+<section id="dev-interpreter-compiled" class="section">
+<h2 class="title"><span class="label">7.3. </span>From a Form to Instructions</h2>
+<p class="para"><span id="dev-interpreter-compiled-indexterm-1" class="indexterm"></span><span id="dev-interpreter-compiled-indexterm-2" class="indexterm"></span><code class="classname">Expression</code> is one union with an arm
+      for each shape the reader makes: <code class="classname">ConstantExpr</code>,
+      <code class="classname">VariableExpr</code>, <code class="classname">IfExpr</code>,
+      <code class="classname">CallExpr</code>, <code class="classname">LambdaExpr</code>,
+      <code class="classname">MakeExpr</code> and the others of the table
+      above, each with its parts and its location. One procedure
+      compiles them all:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> compile(<span class="k">mutable</span> <span class="n">this</span>: ref[Expression], <span class="k">mutable</span> interp: ref[Interpreter],
+                  <span class="k">mutable</span> env: ref[Environment], stack_pos: int, next: ref[Insn]?) <span class="k">returns</span> ref[Insn]?</code></pre>
+<p class="para">It answers the first instruction of the code for the
+      expression, given <code class="property">next</code>, the instruction
+      that is to run when the expression has its value. Code is
+      therefore built from its end: to compile <code class="literal">(f a b)</code>
+      the call instruction is made first, then the code of
+      <code class="literal">b</code> with the call as its
+      <code class="property">next</code>, then the code of <code class="literal">a</code>
+      with that. There are no addresses and no labels; an instruction
+      holds its successors as references, a branch holds two, and a
+      chain ends where the successor is null. The agreement every arm
+      keeps is that its code leaves the stack as it found it with one
+      value more, and goes on to <code class="property">next</code>.</p>
+<p class="para">The compiler knows how deep the stack is at every
+      instruction, because it counts: <code class="property">stack_pos</code>
+      is the number of values the frame holds where this expression's
+      code begins, and whoever compiles a part passes the position
+      that part will find. The machine keeps no names. A variable is
+      read by its distance from the top of the stack, which the
+      compiler works out from <code class="property">stack_pos</code> and from
+      where the environment says the variable lies.</p>
+<p class="para"><code class="methodname">Expression<wbr>.optimize_<wbr>compile</code> is what
+      the callers use: it takes an expression that may be null (and
+      then answers <code class="property">next</code>) and calls
+      <code class="methodname">Expression<wbr>.compile</code>. The pass of the
+      original that folds constants before compiling,
+      <code class="methodname">Expression<wbr>.optimize</code>, answers its
+      argument here; what is folded is folded where a compile asks
+      (<a class="xref" href="dev-interpreter.html#dev-interpreter-early">Section 7.8.10</a>).</p>
+<section id="dev-interpreter-variables" class="section">
+<h3 class="title"><span class="label">7.3.1. </span>Where a Variable Lies</h3>
+<p class="para"><span id="dev-interpreter-variables-indexterm-1" class="indexterm"></span><span id="dev-interpreter-variables-indexterm-2" class="indexterm"></span>An <code class="classname">Environment</code> is what is in scope
+        while one procedure's body is compiled: a chain of
+        <code class="classname">FrameVarList</code>, each a list of variables
+        with the stack position its first one has, and
+        <code class="property">closure_vars</code>, the variables the procedure
+        took along from outside.
+        <code class="methodname">Environment<wbr>.lookup</code> looks through the
+        frame lists, innermost first, then the closure's, and says
+        which of the two it is, the index, and the variable's flags. A
+        name it does not find is a name of the top level.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 33%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The variable is</th>
+<th class="entry" scope="col">Read by</th>
+<th class="entry" scope="col">Where the value is at run time</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">an argument, or bound by a <code class="literal">let</code>
+                of this procedure</td>
+<td class="entry"><code class="classname">StackRefInsn</code></td>
+<td class="entry">on the value stack, <code class="property">index</code>
+                places from the top (a negative number: the variable's
+                place in the frame less
+                <code class="property">stack_pos</code>)</td>
+</tr>
+<tr class="row"><td class="entry">bound outside the <code class="literal">lambda</code> that
+                is being compiled</td>
+<td class="entry"><code class="classname">ClosureRefInsn</code></td>
+<td class="entry">in the display of the closure that is running
+                (<code class="methodname">VM.closure_ref</code>)</td>
+</tr>
+<tr class="row"><td class="entry">defined at the top, value known when
+                compiled</td>
+<td class="entry"><code class="classname">ConstantInsn</code></td>
+<td class="entry">in the instruction</td>
+</tr>
+<tr class="row"><td class="entry">defined at the top, value not known yet</td>
+<td class="entry"><code class="classname">TopRefInsn</code></td>
+<td class="entry">on the identifier, computed at the first run
+                that gets there
+                (<code class="methodname">Identifier<wbr>.compute_<wbr>value</code>)
+                and kept</td>
+</tr>
+<tr class="row"><td class="entry">not defined</td>
+<td class="entry"><code class="classname">ErrorInsn</code></td>
+<td class="entry">nowhere: "reference to undefined variable" is
+                said when the reference is compiled</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-interpreter-variables-indexterm-3" class="indexterm"></span>Before a scope is compiled the compiler walks its body once
+        to learn how each variable is used
+        (<code class="methodname">Expression<wbr>.mark_<wbr>bound_vars</code>), and
+        writes the answer into the flags of its
+        <code class="classname">BoundVar</code>:
+        <code class="constant">BV_USED</code>,
+        <code class="constant">BV_ASSIGNED</code> (a <code class="literal">set!</code>
+        names it, or it is bound by a <code class="literal">letrec</code>),
+        <code class="constant">BV_SHARED</code> (a <code class="literal">lambda</code>
+        inside the scope uses it) and <code class="constant">BV_UNINIT</code>
+        (a variable of a <code class="literal">letrec</code> while its
+        initializers are compiled). Two things are decided by them. A
+        variable that is assigned or shared lives in a
+        <em class="emphasis">box</em>, a value that holds a value
+        (<code class="methodname">BoundVar<wbr>.flags_<wbr>boxed</code>): the frame and
+        every closure that took it along hold the same box, so an
+        assignment is seen by all. The code that binds it is followed
+        by a <code class="classname">BoxInsn</code> (or
+        <code class="classname">BoxArgInsn</code> for an argument), a read by
+        an <code class="classname">UnboxInsn</code>. (The original gives a
+        box only to a variable that is both assigned and shared. With
+        either flag, as here, every variable a closure captures costs
+        a box; the values are the same. The original's test is not one
+        line away: what it leaves without a box has never been
+        compiled here, and with it the engine's own tests end in
+        <code class="methodname">Expression<wbr>.compile_<wbr>variable</code>, whose
+        short cut for a single binding that is popped answers the
+        instruction behind it where there may be none.) And a variable flagged
+        <code class="constant">BV_UNINIT</code> is read through a
+        <code class="classname">CheckInitInsn</code>, which says "reference to
+        uninitialized variable" where an initializer of a
+        <code class="literal">letrec</code> reads a variable before it has its
+        value.</p>
+</section>
+<section id="dev-interpreter-calls" class="section">
+<h3 class="title"><span class="label">7.3.2. </span>Calls, and Which of Them Are Tail Calls</h3>
+<p class="para"><span id="dev-interpreter-calls-indexterm-1" class="indexterm"></span><code class="methodname">Expression<wbr>.compile_call</code> first asks
+        whether the operator is a value it knows: it folds the
+        operator (<code class="methodname">Expression<wbr>.fold_<wbr>variable</code>),
+        and a name of the top level whose value can be had now -- a
+        primitive, a procedure defined with
+        <code class="literal">define</code> -- becomes that value. Then there
+        are two ways.</p>
+<p class="para">For a known operator the call is checked on the spot
+        (<code class="methodname">Expression<wbr>.check_<wbr>call_<wbr>arity</code>): a
+        value that is no procedure and a missing argument are an error
+        said now, and the call compiles to an
+        <code class="classname">ErrorInsn</code>; too many arguments and an
+        odd number of keyword arguments are said now and the surplus
+        is dropped. The instruction is a
+        <code class="classname">PrimitiveCallInsn</code> for a primitive and a
+        <code class="classname">FunctionCallInsn</code> for anything else,
+        each holding the value it calls.</p>
+<p class="para">For an operator that is only known when the code runs (a
+        local variable, the result of a call) the code of the operator
+        is compiled behind the arguments, so that the procedure lies
+        on top of them, and the instruction is an
+        <code class="classname">ApplyInsn</code>, which makes the same checks
+        when it runs (<code class="methodname">Insn.decode_args</code>).</p>
+<p class="para"><span id="dev-interpreter-calls-indexterm-2" class="indexterm"></span>A call is in tail position exactly when the instruction
+        that would follow it is a <code class="classname">ReturnInsn</code>
+        (<code class="methodname">Insn.is_<wbr>return</code> of
+        <code class="property">next</code>). No analysis finds this; it falls
+        out of building from the end, since the body of a
+        <code class="literal">lambda</code> is compiled with a return as its
+        <code class="property">next</code> and an <code class="literal">if</code> hands
+        the same <code class="property">next</code> to both branches. The
+        instructions that drop the variables of a
+        <code class="literal">let</code> would stand between a call and the
+        return, so <code class="methodname">Insn.make_<wbr>pop_<wbr>bindings</code>
+        folds itself into a return that follows it: the return learns
+        to drop more. A call in tail position compiles to a
+        <code class="classname">FunctionTailCallInsn</code> or a
+        <code class="classname">TailApplyInsn</code>, which carry the number
+        of values the caller's frame holds
+        (<code class="property">n_caller_args</code>, read off the return) and
+        no successor. With <code class="option"><span class="nb">-G</span></code> no call is compiled as
+        a tail call, so that the trace of an error names every
+        caller.</p>
+</section>
+<section id="dev-interpreter-lambda" class="section">
+<h3 class="title"><span class="label">7.3.3. </span>A lambda Becomes a Closure</h3>
+<p class="para"><span id="dev-interpreter-lambda-indexterm-1" class="indexterm"></span><span id="dev-interpreter-lambda-indexterm-2" class="indexterm"></span><code class="methodname">Expression<wbr>.compile_<wbr>lambda</code> makes two
+        pieces of code. The inner one is the body, compiled once, in
+        an environment of its own: the formal arguments as the one
+        frame list, and as closure variables those variables in scope
+        outside that the body really uses (all of them are listed,
+        the body is walked with
+        <code class="methodname">Expression<wbr>.mark_<wbr>bound_vars</code>, and
+        <code class="methodname">BoundVarList<wbr>.remove_<wbr>unused</code> drops the
+        rest). The body's <code class="property">next</code> is a
+        <code class="classname">ReturnInsn</code> that drops the arguments.
+        The outer one is what stands where the
+        <code class="literal">lambda</code> stands: it pushes the value of each
+        captured variable
+        (<code class="methodname">Expression<wbr>.compile_<wbr>push_vars</code>, the
+        box where the variable has one) and ends in a
+        <code class="classname">ClosureInsn</code>, which moves them into an
+        array, the <em class="emphasis">display</em>, and pushes a closure
+        value of signature, code and display. The index of a
+        <code class="classname">ClosureRefInsn</code> in the body is the
+        place in that array.</p>
+<p class="para"><span id="dev-interpreter-lambda-indexterm-3" class="indexterm"></span>A procedure with optional, rest or keyword arguments begins
+        with a <code class="classname">VarargsInsn</code>
+        (<code class="methodname">Expression<wbr>.compile_<wbr>lambda_<wbr>varargs</code>).
+        It holds a table of entry points, one for each number of
+        optional arguments a caller may have given and one more for a
+        call that goes on into the rest or the keywords. The entry
+        for <em class="emphasis">i</em> given arguments runs the
+        default of the next optional argument and falls into the
+        entry for <em class="emphasis">i</em> + 1; a default is compiled in
+        an environment that has the arguments before it and no
+        others. Keyword arguments are slots set to null, filled from
+        the arguments the call gave, and a chain of
+        <code class="classname">TestNullInsn</code> and
+        <code class="classname">SetKeyArgInsn</code> evaluates the default of
+        each that is still null. What a user sees of this is
+        <a class="xref" href="definitions.html#definitions-arguments">Section 3.6, “Arguments that may be left out” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-interpreter-others" class="section">
+<h3 class="title"><span class="label">7.3.4. </span>The Other Forms</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">if</code>, <code class="literal">and</code>,
+            <code class="literal">or</code></dt>
+<dd class="listitem"><p class="para">The test's code, then a
+              <code class="classname">TestInsn</code> with the two branches,
+              both compiled with the same <code class="property">next</code>.
+              An <code class="literal">if</code> without its third part and an
+              <code class="literal">and</code> are an
+              <code class="classname">AndInsn</code>, which keeps a false
+              value as the result; <code class="literal">or</code> is an
+              <code class="classname">OrInsn</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">let</code>, <code class="literal">let*</code></dt>
+<dd class="listitem"><p class="para">The initial values one after the other, each at the
+              next stack position, then the body in an environment
+              that has a frame list more
+              (<code class="methodname">Environment<wbr>.augment_<wbr>frame</code>),
+              then a <code class="classname">PopBindingsInsn</code> that
+              moves the result down over the variables.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">letrec</code></dt>
+<dd class="listitem"><p class="para">A null for each variable (in a box), then the
+              initial values, compiled in the body's environment so
+              that they see the variables, then a
+              <code class="classname">SetBoxInsn</code> for each that stores
+              the value into its variable. This is what a named
+              <code class="literal">let</code> is made of, so every loop of a
+              stylesheet goes through it
+              (<a class="xref" href="lists.html#lists-loop">Section 5.6, “A loop after all: the named <code class="literal">let</code>” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">case</code></dt>
+<dd class="listitem"><p class="para">The key's code and a chain of
+              <code class="classname">CaseInsn</code>, one for each datum,
+              each going to its clause's code or to the next datum;
+              at the end the <code class="literal">else</code> or a
+              <code class="classname">CaseFailInsn</code>. A quantity among
+              the data is resolved when the form is compiled.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cond</code> without
+            <code class="literal">else</code></dt>
+<dd class="listitem"><p class="para">ends in a <code class="classname">CondFailInsn</code>, which
+              reports and fails when it is reached.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a quasiquoted list</dt>
+<dd class="listitem"><p class="para">is built from its end with
+              <code class="classname">ConsInsn</code>, and
+              <code class="classname">AppendInsn</code> for a member that is
+              spliced.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">set!</code></dt>
+<dd class="listitem"><p class="para">The value's code and a
+              <code class="classname">StackSetBoxInsn</code> or
+              <code class="classname">ClosureSetBoxInsn</code>. A name of the
+              top level cannot be assigned: "assignment to top-level
+              variable", said when compiled.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">with<span class="nb">-m</span>ode</code></dt>
+<dd class="listitem"><p class="para">A <code class="classname">PushModeInsn</code>, the content,
+              a <code class="classname">PopModeInsn</code>: the mode is a
+              field of the machine that the primitives which make
+              sosofos read. A mode nobody defined is reported here
+              (<code class="methodname">Interpreter<wbr>.check_<wbr>mode_<wbr>defined</code>)
+              and compiled all the same.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-interpreter-make" class="section">
+<h3 class="title"><span class="label">7.3.5. </span>make and style: Which Class Takes Which Keyword</h3>
+<p class="para"><span id="dev-interpreter-make-indexterm-1" class="indexterm"></span><span id="dev-interpreter-make-indexterm-2" class="indexterm"></span>The reader knows nothing of flow object classes. It stores
+        the identifier of the class, the keywords in their order with
+        their value expressions, and the content expressions
+        (<code class="classname">MakeExpr</code>; a keyword behind the first
+        content expression is content, and of two equal keywords the
+        first counts).
+        <code class="methodname">Expression<wbr>.compile_make</code> is where a
+        <code class="literal">make</code> gets its meaning, and it is the
+        longest procedure of the module because it does at once what
+        the original spreads over three classes.</p>
+<p class="para">First the class. The identifier's value must be a flow
+        object class, which it is for the classes of the standard
+        (bound when the interpreter is made) and for a name a
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> or
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code> bound
+        (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>). The class is a
+        number, <code class="constant">FOC_PARAGRAPH</code>,
+        <code class="constant">FOC_ELEMENT</code>,
+        <code class="constant">FOC_MACRO</code>. A name that is none is "not
+        the name of any flow object class" and the
+        <code class="literal">make</code> goes on as a
+        <code class="literal">sequence</code>.</p>
+<p class="para">Then each keyword, in the order written, is put into one
+        class of keys. The questions are asked in this order and the
+        first that says yes decides:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Is the class a macro, and is this one of the
+            characteristics it declared
+            (<code class="methodname">MacroDef<wbr>.nic_<wbr>index</code>)?</p>
+</li>
+<li class="listitem"><p class="para">Is it a name a class of the transformation knows by
+            its spelling
+            (<code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>:
+            <code class="literal">gi:</code>, <code class="literal">attributes:</code>,
+            <code class="literal">system<span class="nb">-i</span>d:</code>, ...)?</p>
+</li>
+<li class="listitem"><p class="para">Is the class one with the non-inherited characteristics
+            of a displayed object (the list is written out in the
+            procedure), and is the key one of those
+            (<code class="methodname">Convert<wbr>.is_<wbr>display_<wbr>nic_key</code>)?
+            And for a display group,
+            <code class="literal">coalesce<span class="nb">-i</span>d:</code>.</p>
+</li>
+<li class="listitem"><p class="para">Is it a key of the class's own record of
+            non-inherited characteristics:
+            <code class="methodname">Convert<wbr>.is_<wbr>table_<wbr>nic_key</code>,
+            <code class="methodname">Convert<wbr>.is_<wbr>rule_<wbr>nic_key</code>,
+            <code class="methodname">Convert<wbr>.is_<wbr>fo_<wbr>nic_<wbr>ident</code> (links,
+            graphics, leaders, boxes, scores and the rest), or, for a
+            simple page sequence, one of the six headers and footers
+            (<code class="methodname">Expression<wbr>.hf_<wbr>part_<wbr>index</code>)?</p>
+</li>
+<li class="listitem"><p class="para">Is it <code class="literal">use:</code>?</p>
+</li>
+<li class="listitem"><p class="para">Is it <code class="literal">force!</code> and the name of an
+            inherited characteristic
+            (<code class="methodname">Expression<wbr>.force_<wbr>key_<wbr>target</code>), or
+            the name of one
+            (<code class="methodname">Identifier<wbr>.get_<wbr>inherited_c</code>)?</p>
+</li>
+<li class="listitem"><p class="para">Is it <code class="literal">label:</code> or
+            <code class="literal">content<span class="nb">-m</span>ap:</code>?</p>
+</li>
+</ol>
+</div>
+<p class="para">A keyword no question takes is "not a valid keyword in a
+        make expression for flow object class ...". The order is the
+        meaning: a macro may declare a characteristic named
+        <code class="literal">font<span class="nb">-s</span>ize</code> and shadow the inherited one,
+        because the first question is asked first.
+        <code class="methodname">Expression<wbr>.compile_<wbr>style</code> is the same
+        split with the questions 5 and 6 alone.</p>
+<p class="para">What is done with a keyword's value depends on its class
+        and on whether the value is a constant
+        (<code class="methodname">Expression<wbr>.constant_<wbr>datum</code>, after the
+        value was folded):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 36%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The keyword is</th>
+<th class="entry" scope="col">A constant value</th>
+<th class="entry" scope="col">Any other value</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">an inherited characteristic
+                (<code class="constant">KEY_IC_<wbr>CONST</code>)</td>
+<td class="entry">is converted now
+                (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>), a
+                wrong value said now</td>
+<td class="entry">is compiled into code of its own
+                (<code class="methodname">InheritedC<wbr>.make_var</code>) that
+                runs when the style is pushed, and again where
+                <code class="literal">inherited-</code> and
+                <code class="literal">actual-</code> ask</td>
+</tr>
+<tr class="row"><td class="entry">a non-inherited characteristic
+                (<code class="constant">KEY_TABLE_<wbr>CONST</code>,
+                <code class="constant">KEY_NIC</code>)</td>
+<td class="entry">is converted now into a prototype record the
+                instruction carries (a
+                <code class="classname">DisplayNIC</code>, the class's own
+                record, the six header and footer sosofos, the
+                macro's slots)</td>
+<td class="entry">is compiled into a chain of
+                <code class="classname">SetNicInsn</code> that the flow
+                object carries and that runs each time it is
+                processed</td>
+</tr>
+<tr class="row"><td class="entry">one of the four of a table cell its style needs
+                (<code class="constant">KEY_PSEUDO_NIC</code>)</td>
+<td class="entry">as above</td>
+<td class="entry">is evaluated right behind the
+                <code class="literal">make</code>, by a
+                <code class="classname">SetNicInsn</code> on the main
+                chain</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">use:</code>
+                (<code class="constant">KEY_USE</code>)</td>
+<td class="entry" colspan="2">is evaluated before the
+                <code class="literal">make</code> and must be a style; it is
+                the one keyword whose value lies on the stack</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">label:</code>,
+                <code class="literal">content<span class="nb">-m</span>ap:</code></td>
+<td class="entry" colspan="2">are evaluated behind the
+                flow object (a
+                <code class="classname">LabelSosofoInsn</code> wraps it) and
+                behind the content</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The keywords a class of the transformation knows by their
+        spelling always go the second way, constant or not: their
+        classes have no prototype.</p>
+<p class="para">The values that run later need the variables of the place
+        they were written in, long after that place's frame is gone.
+        So the compiler does for them what it does for a
+        <code class="literal">lambda</code>: it finds the variables in scope
+        that these value expressions use, compiles the expressions
+        against those as closure variables, and has the main chain
+        push them before the <code class="literal">make</code>. The whole
+        <code class="literal">make</code> ends in one
+        <code class="classname">MakeFlowObjInsn</code>, and what lies on the
+        stack when it runs is, from the bottom: the value of
+        <code class="literal">use:</code> if there is one, the content sosofos
+        (each checked by a <code class="classname">CheckSosofoInsn</code>),
+        the value of <code class="literal">content<span class="nb">-m</span>ap:</code>, and the captured
+        variables. <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code>
+        makes the flow object: a copy of each prototype, the lazy
+        chain, a style of the two arrays of characteristics
+        (<code class="property">specs</code>, and
+        <code class="property">force_<wbr>specs</code> for those with
+        <code class="literal">force!</code>) with the captured variables and
+        the current node, the content -- or, for a class that takes
+        content and got none, a sosofo that processes the children in
+        the current mode -- and pushes it as a sosofo. How that sosofo
+        is carried out, and how the lazy values are evaluated against
+        the style stack, is <a class="xref" href="dev-processing.html">Chapter 10</a>; the
+        kinds a characteristic's value is converted to are
+        <a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>.</p>
+<p class="para">A class that takes no content and is given some is an
+        error of the compile ("content expression cannot be
+        specified ..."); which class that is, is
+        <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code>, and for a
+        macro whether it declared <code class="literal">#!contents</code>.</p>
+<p class="para"><span id="dev-interpreter-make-indexterm-3" class="indexterm"></span>A flow object macro is the one class whose
+        <code class="literal">make</code> runs code of the stylesheet: its body.
+        The body is compiled the first time a
+        <code class="literal">make</code> of the macro is processed
+        (<code class="methodname">Expression<wbr>.macro_code</code>), into code
+        that begins with an
+        <code class="classname">UnpackMacroFlowObjInsn</code>: the flow
+        object is popped, its characteristics become the frame, one
+        slot each and one for the content, and a slot that is null
+        gets its declared default.</p>
+</section>
+<section id="dev-interpreter-new-form" class="section">
+<h3 class="title"><span class="label">7.3.6. </span>Where a New Form Goes</h3>
+<p class="para"><span id="dev-interpreter-new-form-indexterm-1" class="indexterm"></span><span id="dev-interpreter-new-form-indexterm-2" class="indexterm"></span>A form of the expression language owes, in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">a key: a constant in the block that begins with
+            <code class="constant">SK_NOTKEY</code>, and a line in
+            <code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_keys</code>
+            (<code class="methodname">Interpreter<wbr>.install_<wbr>syntactic_key2</code>
+            if the form is to exist only with <code class="option"><span class="nb">-2</span></code>).
+            The keys of expression forms are one run of numbers, from
+            <code class="constant">SK_QUOTE</code> to
+            <code class="constant">SK_ARROW</code>; a new one goes into it
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-keys">Section 7.8.17</a>);</p>
+</li>
+<li class="listitem"><p class="para">an arm in
+            <code class="methodname">SchemeParser<wbr>.parse_call</code> and a
+            procedure that reads it. If it can be rewritten into
+            shapes there are, as the query forms are, that is all the
+            compiler ever hears of it;</p>
+</li>
+<li class="listitem"><p class="para">else an arm of <code class="classname">Expression</code>, a
+            constructor, and a case in each procedure that goes
+            through all arms:
+            <code class="methodname">Expression<wbr>.location</code>,
+            <code class="methodname">Expression<wbr>.can_eval</code>,
+            <code class="methodname">Expression<wbr>.mark_<wbr>bound_vars</code>
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-marked">Section 7.8.14</a>) and
+            <code class="methodname">Expression<wbr>.compile</code>;</p>
+</li>
+<li class="listitem"><p class="para">and where its code needs an instruction there is not,
+            an arm of <code class="classname">Insn</code> in the tier it
+            belongs to
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-leaf">Section 7.8.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">the name in the language server's list of forms,
+            <code class="methodname">Knowledge<wbr>.is_<wbr>form_name</code> in
+            <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>knowledge<wbr>.scaly</code>,
+            which says 1 for a form and 2 for one of
+            <code class="option"><span class="nb">-2</span></code> (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A form at the top owes the first and the last of these,
+        an arm in
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>top_<wbr>level</code> (and in
+        <code class="methodname">SchemeParser<wbr>.do_mode</code> if it may stand
+        in a mode), and in the language server an arm in
+        <code class="methodname">Study<wbr>.top_form</code>
+        (<code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>study<wbr>.scaly</code>),
+        which reads what the form defines.
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> writes every form
+        the server lists, and a few names that are none, alone at the
+        top of a stylesheet and asks both: the engine, with and
+        without <code class="option"><span class="nb">-2</span></code>, whether it says "unknown top
+        level form", and the server what it says of it. A form the
+        engine got and the server did not fails there.</p>
+</section>
+<section id="dev-interpreter-new-keyword" class="section">
+<h3 class="title"><span class="label">7.3.7. </span>Where a New Keyword of a Class Goes</h3>
+<p class="para"><span id="dev-interpreter-new-keyword-indexterm-1" class="indexterm"></span><span id="dev-interpreter-new-keyword-indexterm-2" class="indexterm"></span>A new inherited characteristic is no change here at all: the
+        sixth question finds it on its identifier
+        (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>,
+        <a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>). A new
+        non-inherited characteristic of a class is a change to the
+        predicate of the fourth question, or of the second for a
+        class of the transformation, and to the conversion beside it
+        (<code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code> and its
+        neighbours, in <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code>);
+        if it is known by a key, the key as for a form. Three places
+        then ask the predicates in the same order and must go on
+        doing so (<a class="xref" href="dev-interpreter.html#dev-interpreter-thrice">Section 7.8.12</a>).</p>
+</section>
+</section>
+<section id="dev-interpreter-instructions" class="section">
+<h2 class="title"><span class="label">7.4. </span>The Instructions</h2>
+<p class="para"><span id="dev-interpreter-instructions-indexterm-1" class="indexterm"></span><code class="classname">Insn</code> is a union of 47 arms. Each arm
+      is a record of what the instruction needs -- an offset, a value,
+      a location for its message -- and its successors.
+      <code class="methodname">Insn.execute</code> does what the instruction
+      says to the machine and answers the instruction to run next;
+      null ends the run. The arms, by what they are for:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">For</th>
+<th class="entry" scope="col">Arms</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">pushing a value</td>
+<td class="entry"><code class="classname">ConstantInsn</code>,
+              <code class="classname">StackRefInsn</code>,
+              <code class="classname">FrameRefInsn</code>,
+              <code class="classname">ClosureRefInsn</code>,
+              <code class="classname">TopRefInsn</code>,
+              <code class="classname">ResolveQuantitiesInsn</code> (the
+              constant on top gets its units)</td>
+</tr>
+<tr class="row"><td class="entry">branching</td>
+<td class="entry"><code class="classname">TestInsn</code>,
+              <code class="classname">AndInsn</code>,
+              <code class="classname">OrInsn</code>,
+              <code class="classname">CaseInsn</code>,
+              <code class="classname">TestNullInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">the stack</td>
+<td class="entry"><code class="classname">PopInsn</code>,
+              <code class="classname">PopBindingsInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">calling and returning</td>
+<td class="entry"><code class="classname">PrimitiveCallInsn</code>,
+              <code class="classname">FunctionCallInsn</code>,
+              <code class="classname">FunctionTailCallInsn</code>,
+              <code class="classname">ApplyInsn</code>,
+              <code class="classname">TailApplyInsn</code>,
+              <code class="classname">ReturnInsn</code>,
+              <code class="classname">ClosureInsn</code>,
+              <code class="classname">VarargsInsn</code>,
+              <code class="classname">SetKeyArgInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">boxes and assignment</td>
+<td class="entry"><code class="classname">BoxInsn</code>,
+              <code class="classname">BoxArgInsn</code>,
+              <code class="classname">BoxStackInsn</code>,
+              <code class="classname">UnboxInsn</code>,
+              <code class="classname">SetBoxInsn</code>,
+              <code class="classname">SetImmediateInsn</code>,
+              <code class="classname">CheckInitInsn</code>,
+              <code class="classname">StackSetInsn</code>,
+              <code class="classname">StackSetBoxInsn</code>,
+              <code class="classname">ClosureSetBoxInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">making data</td>
+<td class="entry"><code class="classname">ConsInsn</code>,
+              <code class="classname">AppendInsn</code>,
+              <code class="classname">VectorInsn</code>,
+              <code class="classname">ListToVectorInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">flow objects and styles</td>
+<td class="entry"><code class="classname">MakeFlowObjInsn</code>,
+              <code class="classname">MakeStyleInsn</code>,
+              <code class="classname">SetNicInsn</code>,
+              <code class="classname">LabelSosofoInsn</code>,
+              <code class="classname">CheckSosofoInsn</code>,
+              <code class="classname">UnpackMacroFlowObjInsn</code>,
+              <code class="classname">PushModeInsn</code>,
+              <code class="classname">PopModeInsn</code></td>
+</tr>
+<tr class="row"><td class="entry">failing</td>
+<td class="entry"><code class="classname">ErrorInsn</code>,
+              <code class="classname">CondFailInsn</code>,
+              <code class="classname">CaseFailInsn</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-interpreter-instructions-indexterm-2" class="indexterm"></span>The dispatch is not one procedure but three, each calling the
+      next for an arm it does not have.
+      <code class="methodname">Insn.execute</code> has the fourteen arms that
+      need nothing but the value stack, and stays in a loop as long as
+      the successor is one of them.
+      <code class="methodname">Insn.execute_rest</code> has the fifteen that
+      call out -- a primitive, a return, a box -- without preparing
+      much for the call. <code class="methodname">Insn.execute_cold</code>
+      has the rest, among them everything that makes a flow object.
+      The split is for speed alone, and what it rests on is a rule of
+      this chapter (<a class="xref" href="dev-interpreter.html#dev-interpreter-leaf">Section 7.8.1</a>).</p>
+</section>
+<section id="dev-interpreter-machine" class="section">
+<h2 class="title"><span class="label">7.5. </span>The Machine</h2>
+<p class="para"><span id="dev-interpreter-machine-indexterm-1" class="indexterm"></span>A <code class="classname">VM</code> is two stacks and a handful of
+      registers.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The value stack</dt>
+<dd class="listitem"><p class="para"><code class="property">sbase</code>, an array of values;
+            <code class="property">sp</code>, the number in use;
+            <code class="property">frame_<wbr>start</code>, where the arguments of
+            the running procedure begin. Arguments, the variables of
+            <code class="literal">let</code> and all intermediate values lie
+            here. It grows by a new array twice the size
+            (<code class="methodname">VM.grow_<wbr>stack</code>); an instruction
+            that pushes asks <code class="methodname">VM.need_<wbr>stack</code>
+            first.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The registers of the running procedure</dt>
+<dd class="listitem"><p class="para"><code class="property">closure</code>, its display;
+            <code class="property">protect_<wbr>closure</code>, the closure value
+            itself; <code class="property">closure_loc</code>, where it was
+            called from; <code class="property">n_actual_args</code>, how many
+            arguments the call that is being made has.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The control stack</dt>
+<dd class="listitem"><p class="para"><span id="dev-interpreter-machine-indexterm-2" class="indexterm"></span><code class="property">csbase</code>, an array of
+            <code class="classname">ControlStackEntry</code>, and
+            <code class="property">csp</code>. An entry is what a call saves
+            of its caller: the three closure registers, the size of
+            the caller's frame, and <code class="property">next</code>, the
+            instruction behind the call.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What an expression may ask about</dt>
+<dd class="listitem"><p class="para"><code class="property">current_node</code>,
+            <code class="property">processing_mode</code> (with a stack of its
+            own for <code class="literal">with<span class="nb">-m</span>ode</code>),
+            <code class="property">current_<wbr>language</code>, and while a
+            characteristic's value is worked out
+            <code class="property">style_<wbr>stack</code>,
+            <code class="property">spec_level</code> and
+            <code class="property">actual_deps</code>. The process context
+            sets them around an evaluation
+            (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-interpreter-machine-indexterm-3" class="indexterm"></span><code class="methodname">VM.eval</code> takes the first instruction,
+      a display and one optional argument. It empties both stacks,
+      pushes the argument, and runs the loop
+      (<code class="methodname">VM.eval_loop</code>):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> insn: ref[Insn]? insn_in
+<span class="k">while</span> insn &#60;&#62; <span class="n">null</span>
+    insn := insn.execute(<span class="n">this</span>)</code></pre>
+<p class="para">When the chain has ended, the value on top of the stack is
+      the result. <code class="methodname">VM.eval_list</code> is the same
+      for a procedure called with several arguments.</p>
+<p class="para"><span id="dev-interpreter-machine-indexterm-4" class="indexterm"></span>A call is made by the value that is called
+      (<code class="methodname">ELObj.call</code>,
+      <a class="xref" href="dev-values.html">Chapter 8</a>). The arguments lie on top of the
+      stack and <code class="property">n_actual_args</code> says how many. For
+      a closure, <code class="methodname">VM.push_<wbr>frame</code> saves the
+      caller in a new control stack entry,
+      <code class="property">frame_<wbr>start</code> is set to the first argument,
+      the closure registers to the closure, and the next instruction
+      is the first of its code. Its
+      <code class="classname">ReturnInsn</code> takes the result off the top,
+      drops the arguments and whatever else the frame bound,
+      <code class="methodname">VM.pop_<wbr>frame</code> restores the caller, and
+      the result is pushed where the arguments were. A primitive
+      pushes no frame: it is handed a pointer to its arguments in the
+      stack (<code class="methodname">VM.sbase_at</code>), and its answer
+      replaces them (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>).</p>
+<p class="para">A tail call (<code class="methodname">ELObj<wbr>.tail_call</code>)
+      pushes no entry either. It moves the new arguments down over
+      the frame of the procedure that is making the call, sets
+      <code class="property">frame_<wbr>start</code> and the closure registers, and
+      goes on with the callee's code; the entry on the control stack
+      is still the one of the original caller, and the callee's
+      return goes there. A loop written as a named
+      <code class="literal">let</code> therefore runs in one frame and one
+      entry however often it goes round. A primitive called in tail
+      position does the caller's return itself.</p>
+<p class="para"><span id="dev-interpreter-machine-indexterm-5" class="indexterm"></span><code class="literal">call<span class="nb">-w</span>ith-<wbr>current-<wbr>continuation</code> (with
+      <code class="option"><span class="nb">-2</span></code>) makes a continuation value that remembers
+      the sizes of the two stacks, written into it when the procedure
+      it is given to is called
+      (<code class="methodname">VM.set_<wbr>closure_<wbr>arg_to_cc</code>). Calling
+      the continuation cuts both stacks back to those sizes
+      (<code class="methodname">VM.unwind_<wbr>control_<wbr>stack</code>) and returns
+      its argument from that frame. It can only leave: when the frame
+      it belongs to returns, <code class="methodname">VM.pop_<wbr>frame</code>
+      marks the continuation dead, and a later call of it is "invalid
+      call to continuation".</p>
+<p class="para"><span id="dev-interpreter-machine-indexterm-6" class="indexterm"></span>An error ends an evaluation at once. The instruction that
+      finds it says its message and returns
+      <code class="methodname">VM.fail</code>, which sets
+      <code class="property">sp</code> to -1 and answers null: the loop ends,
+      and <code class="methodname">VM.eval_loop</code>, seeing the negative
+      <code class="property">sp</code>, answers the interpreter's one error
+      value in the place of a result. There is nothing like an
+      exception that code of the stylesheet could catch; a rule whose
+      evaluation answers the error value has failed, and the process
+      context decides what becomes of the node. With
+      <code class="option"><span class="nb">-G</span></code> <code class="methodname">VM.stack_<wbr>trace</code>
+      first prints a line "called from here" for
+      <code class="property">closure_loc</code> and for that of every entry of
+      the control stack:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (first x) (car x))
+(<span class="k">define</span> (second x) (string-append <span class="s">"a"</span> (first x)))
+(<span class="k">define</span> (third x) (string-append <span class="s">"b"</span> (second x)))
+(<span class="k">root</span> (literal (third <span class="n">5</span>)))</code></pre>
+<pre class="screen">
+dazzle:trace.dsl:2:18:E: 1st argument for primitive "car" of wrong type: "5" not a pair
+dazzle:trace.dsl:3:38:I: called from here
+dazzle:trace.dsl:4:37:I: called from here
+dazzle:trace.dsl:5:15:I: called from here</pre>
+<p class="para">Without the option only the first line is printed. That the
+      option also turns tail calls into ordinary ones is for this
+      list: a caller whose frame a tail call gave up would be missing
+      from it.</p>
+<p class="para">One machine belongs to a process context and runs the rules.
+      But an evaluation often begins while another is under way: a
+      primitive that is given a procedure calls it, a definition's
+      value is needed for the first time, a characteristic's value is
+      asked. Each of these makes a machine of its own
+      (<code class="methodname">VM.make</code>) and runs it to its end
+      before the outer one goes on; the machines share nothing but
+      the interpreter. The frames of all of them are known to the
+      frame mark, which is taken at every
+      <code class="methodname">VM.push_<wbr>frame</code> and looked at at every
+      return. What the mark is and what it gives back is
+      <a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>; what the machine owes it is
+      <a class="xref" href="dev-interpreter.html#dev-interpreter-mark">Section 7.8.8</a>.</p>
+</section>
+<section id="dev-interpreter-walk" class="section">
+<h2 class="title"><span class="label">7.6. </span>One Definition and One Rule, Followed</h2>
+<p class="para"><span id="dev-interpreter-walk-indexterm-1" class="indexterm"></span><span id="dev-interpreter-walk-indexterm-2" class="indexterm"></span>A stylesheet of two forms, with a document whose paragraphs
+      are <code class="tag">p</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (twice x) (* <span class="n">2</span> x))
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">12pt</span>
+    <span class="a">start-indent:</span> (twice <span class="n">6pt</span>)
+    (process-children)))</code></pre>
+<p class="para"><em class="emphasis">Read.</em>
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>top_<wbr>level</code> finds the
+      key <code class="constant">SK_DEFINE</code> and calls
+      <code class="methodname">SchemeParser<wbr>.do_<wbr>define</code>. An opening
+      parenthesis follows, so this is the form with arguments:
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>formals</code> reads
+      <code class="literal">x</code>,
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>begin</code> the body, a
+      <code class="classname">CallExpr</code> of the variable
+      <code class="literal">*</code> with a constant and a variable. A
+      <code class="classname">LambdaExpr</code> with the signature "one
+      required argument" is stored on the identifier
+      <code class="literal">twice</code>. The second form has the key
+      <code class="constant">SK_ELEMENT</code>:
+      <code class="methodname">SchemeParser<wbr>.do_<wbr>element</code> reads the datum
+      <code class="literal">p</code> and makes a pattern of it, and
+      <code class="methodname">SchemeParser<wbr>.parse_<wbr>rule_body</code> gets, by
+      way of <code class="methodname">SchemeParser<wbr>.parse_make</code>, a
+      <code class="classname">MakeExpr</code> with the identifier
+      <code class="literal">paragraph</code>, two keys with a constant and a
+      call, and one content expression, a call without arguments. The
+      rule goes into the initial mode.</p>
+<p class="para"><em class="emphasis">Compiled.</em>
+      <code class="methodname">Interpreter<wbr>.compile</code> comes to the rule
+      and compiles its body with a
+      <code class="classname">CheckSosofoInsn</code> as
+      <code class="property">next</code> and an empty environment.
+      <code class="methodname">Expression<wbr>.compile_make</code> finds
+      <code class="constant">FOC_PARAGRAPH</code>. Both keywords are inherited
+      characteristics. <code class="literal">12pt</code> is a constant and is
+      converted into the characteristic at once.
+      <code class="literal">(twice 6pt)</code> is not, so it is compiled into
+      code of its own, and here the definition is needed for the
+      first time: folding the operator asks for the value of
+      <code class="literal">twice</code>, the
+      <code class="classname">LambdaExpr</code> is compiled -- its body into
+      <code class="classname">ConstantInsn</code> 2,
+      <code class="classname">StackRefInsn</code> -2,
+      <code class="classname">FunctionTailCallInsn</code> of the primitive
+      <code class="literal">*</code>, around it a
+      <code class="classname">ClosureInsn</code> -- and, since making a
+      closure needs nothing that is not there yet, run at once on a
+      machine made for it. The closure is the value of
+      <code class="literal">twice</code> from now on, and the code of the
+      characteristic is <code class="classname">ConstantInsn</code> 6pt, a
+      <code class="classname">FunctionCallInsn</code> holding that closure,
+      and an end. (Behind every constant that was read, as these
+      two, stands a <code class="classname">ResolveQuantitiesInsn</code>,
+      which gives a quantity its unit and leaves any other value as
+      it is.) The content expression compiles to a
+      <code class="classname">PrimitiveCallInsn</code>. The rule's chain is
+      four instructions long:
+      <code class="classname">PrimitiveCallInsn</code>
+      (<code class="literal">process-<wbr>children</code>),
+      <code class="classname">CheckSosofoInsn</code>,
+      <code class="classname">MakeFlowObjInsn</code>,
+      <code class="classname">CheckSosofoInsn</code>.</p>
+<p class="para"><em class="emphasis">Run.</em> For each <code class="tag">p</code> the process
+      context finds the rule
+      (<a class="xref" href="dev-rules.html#dev-rules-match">Section 9.9</a>) and evaluates the chain.
+      The primitive pushes a sosofo that will process the children;
+      the make instruction pops it, makes a paragraph flow object
+      with a style of the two characteristics, and pushes that as a
+      sosofo; the chain ends and the sosofo is the rule's value.
+      <code class="literal">twice</code> has not been called yet. It is called
+      when the process context carries the sosofo out and pushes the
+      style: the code of <code class="literal">start-<wbr>indent:</code> runs on a
+      machine of its own, the call pushes a frame, the tail call of
+      the primitive multiplies and returns, and 12pt is converted to
+      the characteristic. With <code class="option"><span class="nb">-t f</span>ot</code> the result can
+      be read:</p>
+<pre class="screen">
+&#60;paragraph font-size="12pt" start-indent="12pt"&#62;</pre>
+</section>
+<section id="dev-interpreter-messages" class="section">
+<h2 class="title"><span class="label">7.7. </span>Messages</h2>
+<p class="para"><span id="dev-interpreter-messages-indexterm-1" class="indexterm"></span><span id="dev-interpreter-messages-indexterm-2" class="indexterm"></span>Everything the engine says about a stylesheet, from
+      "unexpected token" to "called from here", is declared in one
+      place, the catalog of the original,
+      <code class="filename">upstream/<wbr>style/<wbr>InterpreterMessages.msg</code>. A
+      line of it is a message:
+      <code class="literal">E1+callNonFunction++call of non<span class="nb">-f</span>unction object %1</code>
+      is one, and
+      <code class="literal">E1+duplicateDefinition++<wbr>identifier %1 already defined in same part+first definition was here</code>
+      one with a second line. The fields are parted by plus signs: the kind (a letter, as
+      in <a class="xref" href="appendix-messages.html#appendix-messages-form">Section C.1, “The form of a message” in <cite>User's Guide</cite></a>) with the number of
+      arguments, the name, a clause of the standard (none here), the
+      text with <code class="literal">%1</code> for the first argument, and
+      where there is a fifth field, the text of a second line that
+      names another place.
+      <code class="filename">tools/<wbr>msggen.py</code> makes of the catalog the
+      module <code class="classname">InterpreterMessages</code>: for every
+      line a function of its name that answers a
+      <code class="classname">MessageType</code> -- number, text, kind --, and
+      for a fifth field a second function with
+      <code class="literal">_aux</code> at the name that answers the bare
+      <code class="classname">MessageFragment</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/msggen.py upstream/style/InterpreterMessages.msg</code></pre>
+<p class="para">The same script makes the parser's tables
+      (<a class="xref" href="dev-parser.html">Chapter 5</a>), and the types are the parser
+      package's. This table holds three messages more than its
+      catalog: those of the backend for RTF, which reports through
+      the interpreter. They stand behind the others with the numbers
+      their own catalog gives them, because a line of
+      <code class="filename">tools/<wbr>msggen.own</code> says so; nothing is
+      written into a table by hand, and
+      <code class="filename">tests/<wbr>generated.sh</code> holds every table
+      against what the script writes.</p>
+<p class="para"><span id="dev-interpreter-messages-indexterm-3" class="indexterm"></span>A message is said in two steps, because the original's
+      messenger works so:</p>
+<pre class="programlisting">
+<code class="language-scaly">interp.set_next_location(loc)
+interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
+<p class="para"><code class="methodname">Interpreter<wbr>.set_<wbr>next_<wbr>location</code> says
+      where; the next message takes the location and clears it, and
+      a message said without one has no file and no line.
+      <code class="methodname">Interpreter<wbr>.message0</code>,
+      <code class="methodname">Interpreter<wbr>.message1</code> and
+      <code class="methodname">Interpreter<wbr>.message2</code> take none, one
+      and two texts; <code class="methodname">Interpreter<wbr>.message3</code>
+      has the shape of the messages about a primitive's argument (a
+      name, an ordinal, a printed value);
+      <code class="methodname">Interpreter<wbr>.message_num</code> takes a
+      number. A value is printed into the text by the caller, with
+      the printer of the values. All of them end in
+      <code class="methodname">Interpreter.emit</code>, which resolves the
+      location to file, line and column, formats the line the user's
+      book describes, hands it to the place messages are written or
+      held (<a class="xref" href="dev-cli.html">Chapter 16</a>), and counts it if it is an
+      error. The second line of a message is said after it with
+      <code class="methodname">Interpreter<wbr>.emit_aux</code>, the fragment and
+      the other place. The reader has two procedures of its own,
+      <code class="methodname">SchemeParser<wbr>.message0</code> and
+      <code class="methodname">SchemeParser<wbr>.message1</code>, that set the
+      location of the current token first.</p>
+<p class="para">A message has a number, its position in the catalog, kept
+      in the fragment. The engine does not print it: the option
+      <code class="option"><span class="nb">-n</span></code> adds numbers to what the parser says about
+      a document and changes nothing in a line of the engine
+      (<a class="xref" href="command-line.html#command-line-messages">Section 33.10, “Messages” in <cite>User's Guide</cite></a>).</p>
+<p class="para">Not every message of the program is of this catalog. The
+      three of the RTF backend stand at the end of the generated
+      module, with the numbers their own catalog gives them (4000 to
+      4002); the two of the page model, which the original does not
+      have, are a small definition of their own,
+      <code class="classname">PageModelMessages</code>, in the module of the
+      primitives (5000, 5001); those of the command line are with
+      the command line (<a class="xref" href="dev-cli.html">Chapter 16</a>).</p>
+<p class="para"><span id="dev-interpreter-messages-indexterm-4" class="indexterm"></span>The user's appendix (<a class="xref" href="appendix-messages.html">Appendix C, “Messages” in <cite>User's Guide</cite></a>) is
+      not made from the catalog. It is a text with examples: each
+      message it explains is provoked by a stylesheet or a document
+      under <code class="filename">book<span class="nb">/e</span>xamples/<wbr>39-<wbr>messages/</code>, and what
+      the engine printed there is recorded and laid into the appendix
+      when the book is built (<a class="xref" href="dev-books.html">Chapter 20</a>). A message
+      whose text changes therefore fails the examples, and a new
+      message is in the appendix only when somebody writes its entry.
+      The tables of the two reference appendices are made by
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code> from what the
+      language server says of the engine; messages are not among
+      them.</p>
+<p class="para">To add a message: a line at the END of the catalog (or, for
+      a thing the original does not have, a function in a definition
+      of its own with a number far from the catalog's), the generator
+      run and its output written over the module
+      (<a class="xref" href="dev-interpreter.html#dev-interpreter-generated">Section 7.8.21</a>); a call where the
+      thing is found; a fixture whose expected error output has the
+      line.</p>
+</section>
+<section id="dev-interpreter-hold" class="section">
+<h2 class="title"><span class="label">7.8. </span>What Must Hold</h2>
+<section id="dev-interpreter-leaf" class="section">
+<h3 class="title"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> Calls Nothing, and Its Arms Are the First Tags of the Union</h3>
+<p class="para"><span id="dev-interpreter-leaf-indexterm-1" class="indexterm"></span>The loop of the machine runs
+        <code class="methodname">Insn.execute</code> for every step of every
+        expression, and three properties of that procedure are worth
+        more than anything else that could be done for the speed of
+        the engine. They are easy to lose, and nothing fails when
+        they are lost; the engine is only slower.</p>
+<p class="para">It is a leaf: on no path does it call anything. A
+        procedure that calls on any path gets a stack frame, and
+        every step then pays for making and leaving it. So an arm
+        that needs a call is not in this procedure but in
+        <code class="methodname">Insn.execute_rest</code>; an arm whose call
+        takes many or large arguments (the fifteen of
+        <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code>, a
+        <code class="classname">Signature</code> by value) one tier further,
+        in <code class="methodname">Insn.execute_cold</code>, because what an
+        arm stages for a call sizes the frame of the whole procedure.
+        An arm lives in exactly one of the three. The four arms that
+        push would need a call for the rare case that the stack is
+        full; they ask <code class="methodname">VM.needs_grow</code>, which
+        only compares, and leave through
+        <code class="methodname">Insn.execute_grow</code>, where the four
+        are written a second time. Whoever changes
+        <code class="classname">StackRefInsn</code>,
+        <code class="classname">ClosureRefInsn</code>,
+        <code class="classname">ConstantInsn</code> or
+        <code class="classname">FrameRefInsn</code> changes it in both.</p>
+<p class="para">Its arms are the first of the union, and together. The
+        tag of an arm is its place in the declaration of
+        <code class="classname">Insn</code>, and a compiler makes a jump
+        table of a run of cases only where they are next to each
+        other and enough of them (thirteen at least on a 64-bit ARM).
+        With the same arms scattered through the declaration the
+        dispatch is a chain of comparisons and the gain is gone. This
+        is why the declaration is in an order no reader would choose,
+        why <code class="classname">ErrorInsn</code> stands among the hot
+        arms (it needs no call and fills the run), and why
+        <code class="classname">CaseInsn</code>, whose comparison is a call,
+        is the last of the second tier and not here. The same holds
+        for each tier's run.</p>
+<p class="para">It is a loop: as long as the successor is an arm of this
+        tier it goes on without returning to
+        <code class="methodname">VM.eval_loop</code>.</p>
+<p class="para">A new instruction is put into the tier its body belongs
+        to and into that tier's run in the declaration. The check for
+        the first tier is one look at the disassembly of the
+        procedure: no call instruction and no saving of registers in
+        it. No suite holds this: an engine that
+        lost it passes every test.</p>
+</section>
+<section id="dev-interpreter-width" class="section">
+<h3 class="title"><span class="label">7.8.2. </span>Every Instruction Is as Wide as the Widest Arm, so What Is Large Goes Behind a Reference</h3>
+<p class="para">A union has the size of its largest arm, and every
+        instruction of every stylesheet is one. The arm of
+        <code class="literal">make</code> has fifteen fields; it is therefore
+        the one arm that is a reference to its record
+        (<code class="classname">MakeFlowObjInsn</code>, made by
+        <code class="methodname">Insn.make_<wbr>flow_obj</code>), and a field
+        added to it widens nothing. The widest arm that lies in the
+        union itself is <code class="classname">VarargsInsn</code>, at 72
+        bytes: a <code class="classname">Signature</code> by value, the
+        table of entry points, their number and a location. That is
+        why
+        <code class="property">keys</code> of a
+        <code class="classname">Signature</code> is a bare pointer with its
+        length in <code class="property">n_key</code> beside it, and
+        <code class="property">entry_<wbr>points</code> likewise: a view with its
+        own length there makes every instruction of every stylesheet
+        eight bytes wider. Before adding a field to any arm, look at
+        which arm is the widest; a field that would make a new widest
+        arm goes into a record behind a reference, as the
+        <code class="literal">make</code> arm's do.</p>
+<p class="para">The dispatch reads the union through the reference it
+        has (<code class="literal">choose this</code>). Dereferencing it first
+        copies the whole union to the stack before the tag is
+        looked at, on every step.</p>
+</section>
+<section id="dev-interpreter-fail" class="section">
+<h3 class="title"><span class="label">7.8.3. </span>Only <code class="methodname">VM.fail</code> Makes <code class="property">sp</code> Negative, and Whoever Raises Returns What It Answers</h3>
+<p class="para"><span id="dev-interpreter-fail-indexterm-1" class="indexterm"></span>The loop does not test for an error after a step. It can
+        do without because the only code that sets the error state,
+        <code class="methodname">VM.fail</code>, also answers the null that
+        ends the chain, and every instruction that raises writes
+        <code class="literal">return vm.fail()</code>. An arm that set
+        <code class="property">sp</code> to -1 and went on to a successor
+        would let the next instruction store below the stack. A
+        search for <code class="literal">set_sp(0 - 1)</code> in the package
+        finds nothing, and must go on finding nothing. There is one
+        place where the null travels through a second procedure:
+        <code class="methodname">VM.apply_<wbr>shuffle</code> fails and answers
+        false, and its one caller turns that into null.</p>
+<p class="para">The other half: <code class="methodname">VM.fail</code> answers
+        null always, so its result is never to be unwrapped into a
+        reference that cannot be null. A procedure that reports and
+        then returns the unwrapped result prints its message and
+        ends the program with it. A procedure that can fail answers
+        an optional instruction; one that cannot be given that type
+        reports and leaves the failing to its caller, as
+        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code> does.</p>
+</section>
+<section id="dev-interpreter-report" class="section">
+<h3 class="title"><span class="label">7.8.4. </span>An Arm That Reports Does So in a Procedure of Its Own</h3>
+<p class="para">Saying a message allocates: the arguments, a printed
+        value. A procedure that allocates sets up a region for it on
+        entry, on every path, also on the thousand that report
+        nothing; inlined into the dispatch, that is paid by every
+        step that enters the tier. So the
+        arms of the second tier that can report --
+        <code class="classname">CheckInitInsn</code>, the two assignments,
+        <code class="classname">AppendInsn</code> -- hold only the test, and
+        the reporting is in
+        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code>,
+        <code class="methodname">Insn.read_<wbr>only_fail</code> and
+        <code class="methodname">Insn.splice_<wbr>not_<wbr>list_fail</code>. The
+        dispatch of the primitives keeps the same rule
+        (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>). A new check in a
+        hot arm is written the same way: test in the arm, words
+        elsewhere.</p>
+</section>
+<section id="dev-interpreter-null" class="section">
+<h3 class="title"><span class="label">7.8.5. </span>Null Is the End of a Chain; in a Tree It Is Only What the Form Lets Be Missing</h3>
+<p class="para">The two structures use null differently, and their fields
+        say which. In an instruction every successor may be null:
+        <code class="property">next</code>, both branches of a
+        <code class="classname">TestInsn</code>, the entries of a
+        <code class="classname">VarargsInsn</code> for a number of arguments
+        the signature cannot have. Null there is how a chain ends,
+        and a reader of a successor must not unwrap it. So are the
+        prototypes and the two arrays of characteristics of a
+        <code class="classname">MakeFlowObjInsn</code>, which the compiler
+        makes only when there is something to put in.</p>
+<p class="para">In an <code class="classname">Expression</code> a part is null
+        only where the form may lack it: the third part of an
+        <code class="literal">if</code>, the <code class="literal">else</code> of a
+        <code class="literal">case</code>, the default of an optional argument.
+        Everything else the reader has checked before it made the
+        node, and the constructors take what cannot be null as such.
+        A new arm declares each part as what it is, so that the
+        compiler of the engine finds the place that forgot to
+        look.</p>
+<p class="para">Saying so costs nothing. A reference that may be null is
+        the same pointer as one that may not, at the
+        same place in its record, so a field declared as what it is
+        never widens <code class="classname">Insn</code>
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-width">Section 7.8.2</a>): there is no
+        reason of size to leave a null undeclared.</p>
+</section>
+<section id="dev-interpreter-counted" class="section">
+<h3 class="title"><span class="label">7.8.6. </span>An Instruction Finds Its Operands Where the Compiler Counted Them</h3>
+<p class="para">Nothing at run time knows what a slot of the stack holds.
+        A <code class="classname">StackRefInsn</code> reads so many places
+        below the top because, when it was compiled,
+        <code class="property">stack_pos</code> said so many values would lie
+        there. The number is right only if every arm of the compiler
+        passes to each part the position that part will really find:
+        <code class="property">stack_pos</code> plus the number of values
+        pushed before it. <code class="methodname">Expression<wbr>.compile_make</code>
+        shows what that takes -- slots, then content, then the map,
+        then the captured variables, each compiled at the sum of what
+        lies under it -- and the defaults of keyword arguments show
+        what a slip costs: their environment is cut to the arguments
+        in scope, the offsets are derived from its size, and one
+        variable too many in it reads a slot below the frame. No
+        message and no crash follows, only a wrong value. An arm that
+        pushes a value the compiler did not count, or an instruction
+        that leaves the stack other than its compiler assumed, is the
+        same mistake from the other side.</p>
+<p class="para">An instruction that pushes makes room first
+        (<code class="methodname">VM.need_<wbr>stack</code>, or in the first tier
+        <code class="methodname">VM.needs_grow</code>); one that only
+        replaces what it popped need not, which is why
+        <code class="methodname">Insn.exec_<wbr>make_<wbr>flow_obj</code> asks for
+        room exactly when it popped nothing.</p>
+</section>
+<section id="dev-interpreter-tail" class="section">
+<h3 class="title"><span class="label">7.8.7. </span>What a Frame Holds at a Tail Call Is What Its Return Would Drop</h3>
+<p class="para">A tail call throws the caller's frame away by moving its
+        own arguments down <code class="property">n_caller_args</code> places.
+        That number is not counted again; it is read off the
+        <code class="classname">ReturnInsn</code> the call stands before
+        (<code class="methodname">Insn.return_n</code>), and that return
+        knows the arguments and, because
+        <code class="methodname">Insn.make_<wbr>pop_<wbr>bindings</code> folded them
+        in, every variable of a <code class="literal">let</code> around the
+        call. Two things follow. Instructions that drop bindings are
+        made with <code class="methodname">Insn.make_<wbr>pop_<wbr>bindings</code> and
+        never with <code class="methodname">Insn.raw_<wbr>pop_<wbr>bindings</code>, or
+        a call in the body of a <code class="literal">let</code> is no tail
+        call any more and a loop that was flat grows the control
+        stack with every round. And whatever a new form keeps on the
+        stack across its body must be dropped by an instruction the
+        fold knows, or the tail call leaves it lying under the new
+        frame.</p>
+<p class="para">With <code class="option"><span class="nb">-G</span></code> the compiler makes no tail call
+        (<code class="methodname">Interpreter<wbr>.get_<wbr>debug_mode</code> in
+        <code class="methodname">Expression<wbr>.compile_call</code>). A
+        stylesheet with a long loop needs far more memory under the
+        option; that is the option's price and no defect.
+        <code class="methodname">SchemeParser<wbr>.eval_test</code> holds the
+        flat loop with a named <code class="literal">let</code> of 100 000
+        rounds.</p>
+</section>
+<section id="dev-interpreter-mark" class="section">
+<h3 class="title"><span class="label">7.8.8. </span>A Frame Pushed Is a Mark Taken, and the Machine Tells the Mark of Everything It Keeps</h3>
+<p class="para"><span id="dev-interpreter-mark-indexterm-1" class="indexterm"></span><span id="dev-interpreter-mark-indexterm-2" class="indexterm"></span>The frame mark gives the memory of a procedure call back
+        when the call returns, if nothing made during the call is
+        still reachable (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>). The
+        machine is where it learns of calls and of the stores that
+        make something reachable. A change to the machine keeps
+        these:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="methodname">VM.push_<wbr>frame</code> ends with
+            <code class="methodname">FrameMark.push</code>, and whatever
+            pops a frame tells the mark before it calls
+            <code class="methodname">VM.pop_<wbr>frame</code>. Three places pop.
+            Two know the value the frame yields and ask
+            <code class="methodname">FrameMark.pop</code> with it: the
+            <code class="classname">ReturnInsn</code> and the tail call of a
+            primitive (<code class="methodname">ELObj<wbr>.prim_<wbr>tail_call</code>).
+            Where that answers true the frame is held by its result
+            alone and was not rewound, and both hand the result to
+            <code class="methodname">ELObj<wbr>.evacuate</code> and go on with
+            what it answers. The third, the call of a continuation
+            (<code class="methodname">ELObj<wbr>.continuation_call</code>), has
+            no result of one frame and says
+            <code class="methodname">FrameMark<wbr>.pop_<wbr>unknown</code>, which
+            publishes. A fourth place that pops does as one of these
+            does. It may leave a true answer of
+            <code class="methodname">FrameMark.pop</code> alone: the frame
+            is then not rewound and its memory stands until a frame
+            around it is given back, which is sound
+            (<a class="xref" href="dev-values.html#dev-values-evacuation">Section 8.9.2</a>). What it may
+            not do is use the result it had after it handed it to
+            <code class="methodname">ELObj<wbr>.evacuate</code>: that value lies
+            in memory that was given back.</p>
+</li>
+<li class="listitem"><p class="para">The two stacks are memory the machine keeps across
+            calls. Where they grow, in
+            <code class="methodname">VM.grow_<wbr>stack</code> and
+            <code class="methodname">VM.push_<wbr>frame</code>, the new array is
+            made while some frame is running, and the machine tells
+            the mark (<code class="methodname">FrameMark<wbr>.store</code> with
+            the machine as the object stored into). Without that the
+            return of that frame gives the new stack back while the
+            machine still uses it: an expression forty calls deep in
+            a characteristic's value loses the characteristic and
+            says nothing. <code class="methodname">VM.make</code> allocates
+            both stacks at their first size for the same reason; a
+            stack made at the first push would be such a store for
+            every machine.</p>
+</li>
+<li class="listitem"><p class="para">An instruction that stores into a value that was
+            there before says so first:
+            <code class="classname">SetBoxInsn</code> with
+            <code class="methodname">FrameMark<wbr>.store</code> and the box,
+            the two assignments with
+            <code class="methodname">FrameMark<wbr>.publish</code>. A new
+            instruction that writes into an existing value -- not one
+            that makes a new value from old ones -- owes one of the
+            two. So does a primitive that writes into a value it was
+            handed, as <code class="literal">vector<span class="nb">-s</span>et!</code> does; the list
+            of all such places is
+            <a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">VM.unwind_<wbr>control_<wbr>stack</code>
+            publishes before it drops frames, since frames that end
+            without a return have not been looked at.</p>
+</li>
+<li class="listitem"><p class="para">An evaluation inside another runs on its own machine
+            and counts its frames from one.
+            <code class="methodname">VM.eval</code> and
+            <code class="methodname">VM.eval_list</code> therefore bracket
+            the run with
+            <code class="methodname">FrameMark<wbr>.nest_<wbr>under</code> and
+            <code class="methodname">FrameMark<wbr>.nest_back</code>; a third
+            entry into the loop does the same.</p>
+</li>
+</ul>
+</div>
+<p class="para">The gate is <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code>,
+        with <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>
+        for the stacks; it runs with the mark on and off, and the
+        variable that turns the mark off
+        (<code class="envar">DAZZLE_<wbr>FRAME_MARK</code>) is the first thing to try
+        when an output is wrong for no reason.</p>
+</section>
+<section id="dev-interpreter-arena" class="section">
+<h3 class="title"><span class="label">7.8.9. </span>What a Compilation Keeps Is Built on the Run Arena</h3>
+<p class="para">Instructions and values are allocated on the page
+        <code class="methodname">Interpreter<wbr>.get_host</code> answers, and
+        while a rule is evaluated that is a scratch region which is
+        given back when the node is done
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>). Most compiling
+        happens before any node. Two compilations happen in the
+        middle of one: a definition whose value is first asked for
+        while a rule runs (the <code class="classname">TopRefInsn</code>),
+        and the body of a flow object macro. Both keep their result
+        for the rest of the run -- on the identifier, on the macro's
+        definition -- so both take the scratch region out of play
+        while they work, with
+        <code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code> and
+        null, and put it back
+        (<code class="methodname">Identifier<wbr>.compute_<wbr>value</code>,
+        <code class="methodname">Expression<wbr>.compile_<wbr>macro</code>). Left out,
+        the first use is right and the second reads freed memory;
+        for the macro that shows as a second
+        <code class="literal">make</code> that does nothing. Anything new that
+        is compiled or computed on demand and remembered does the
+        same; what the reader itself must keep it makes on
+        <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code>, as
+        <code class="methodname">SchemeParser<wbr>.do_<wbr>define_<wbr>language</code>
+        does.</p>
+</section>
+<section id="dev-interpreter-early" class="section">
+<h3 class="title"><span class="label">7.8.10. </span>What the Compiler Knows, It Checks at Once: a Call of a Known Value That Is No Procedure Is an Error Though It Never Runs</h3>
+<p class="para"><span id="dev-interpreter-early-indexterm-1" class="indexterm"></span><span id="dev-interpreter-early-indexterm-2" class="indexterm"></span>There is no pass that folds constants. Folding is done at
+        the four places where the compiler asks whether something is
+        a value already: the operator of a call, the test of an
+        <code class="literal">if</code>, the value of a keyword in a
+        <code class="literal">make</code> or <code class="literal">style</code>, and the
+        default of a character property. Each calls
+        <code class="methodname">Expression<wbr>.fold_<wbr>variable</code>, which
+        turns a name of the top level into its value if the
+        definition can be evaluated now
+        (<code class="methodname">Expression<wbr>.can_eval</code>: it refers to
+        no name of the top level that has no value yet, and to no
+        unit that is not defined), and then looks
+        (<code class="methodname">Expression<wbr>.constant_<wbr>value</code>,
+        <code class="methodname">Expression<wbr>.constant_<wbr>datum</code>). What
+        follows from a value known at compile time is observable, in
+        three ways a change can break.</p>
+<p class="para">A call whose operator is known is checked when it is
+        compiled. A stylesheet that asks for an external procedure
+        the engine may not have gets <code class="literal">#f</code> for it
+        (<a class="xref" href="extensions.html#extensions-door">Section 37.1, “Asking for an extension” in <cite>User's Guide</cite></a>), and guarding the call
+        with <code class="literal">and</code> does not help, because both
+        parts of an <code class="literal">and</code> are compiled:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> known? (external-procedure <span class="s">"UNREGISTERED::Nobody//Procedure::nothing"</span>))
+(<span class="k">define</span> (ask x) (<span class="k">and</span> known? (known? x)))
+(<span class="k">element</span> section (literal (<span class="k">if</span> (ask <span class="n">1</span>) <span class="s">"yes"</span> <span class="s">"no"</span>)))
+(<span class="k">element</span> p (literal <span class="s">"text "</span>))</code></pre>
+<pre class="screen">
+dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
+<p class="para">The document has no <code class="tag">section</code> and the output is
+        right; the message is said all the same and the run ends with
+        status 1, because the rule was compiled and with it the
+        definition it uses.</p>
+<p class="para">An <code class="literal">if</code> whose test is a known value
+        compiles only the branch that is taken. With
+        <code class="literal">(if known? (known? x) #f)</code> in the place of
+        the <code class="literal">and</code> the same stylesheet says nothing.
+        The dead branch is not looked at in any way: a
+        <code class="literal">make</code> in it of a class the engine does not
+        have, or with a wrong constant value, is silent too. The test
+        must be a value for that, a name defined as
+        <code class="literal">#f</code> or as what
+        <code class="literal">external-<wbr>procedure</code> answers; where it is a
+        call, however plain, both branches are compiled and the
+        unknown class is reported. This is what stylesheets rely on that are written
+        for more than one engine, and a compiler that became more
+        thorough here would make them fail.</p>
+<p class="para">And what is not referred to is not compiled. A definition
+        that no rule and no compiled definition uses may hold any
+        error and says nothing. Rule bodies, by contrast, are all
+        compiled when the stylesheet is loaded, whether the document
+        has their element or not. The order in which they are, and so
+        the order of the messages, is the rules' chapter's
+        (<a class="xref" href="dev-rules.html">Chapter 9</a>).</p>
+<p class="para">The engine suite pins the messages of compile time in its
+        expected error outputs
+        (<code class="filename">tests/<wbr>dazzle/<wbr>engine/</code>, the cases
+        <code class="literal">key1</code>, <code class="literal">macro2</code> and the
+        <code class="literal">diag</code> group); the three behaviours above
+        have no case of their own, and the stylesheets of this
+        section are the way to see them.</p>
+</section>
+<section id="dev-interpreter-late" class="section">
+<h3 class="title"><span class="label">7.8.11. </span>The Class of a make Is Looked Up When It Is Compiled, Not When It Is Read</h3>
+<p class="para">The reader stores the identifier of the class and
+        nothing more. A stylesheet may therefore use a class in a
+        rule and declare it further down, or in an entity that is
+        taken in last, which real stylesheets do; resolving the name
+        in <code class="methodname">SchemeParser<wbr>.parse_make</code> would
+        refuse them. The price is that the reader cannot tell a
+        keyword from content by the class: it goes by the order
+        alone (keywords first).</p>
+<p class="para">When the class turns out to be unknown, the compiler
+        says so once and treats the form as a
+        <code class="literal">sequence</code>, and it says nothing about the
+        keywords that are no inherited characteristics: there is no
+        class to refuse them. A change that reports each of them
+        buries the one message that matters under a line for every
+        keyword of every <code class="literal">make</code> of an undeclared
+        class (the case <code class="literal">macro1b</code> of the engine
+        suite holds this).</p>
+</section>
+<section id="dev-interpreter-thrice" class="section">
+<h3 class="title"><span class="label">7.8.12. </span>Which Class Takes Which Keyword Is Asked in Three Places, in One Order</h3>
+<p class="para"><span id="dev-interpreter-thrice-indexterm-1" class="indexterm"></span>The questions of <a class="xref" href="dev-interpreter.html#dev-interpreter-make">Section 7.3.5</a> are
+        asked when a <code class="literal">make</code> is compiled
+        (<code class="methodname">Expression<wbr>.compile_make</code>); again when
+        a value that was not a constant is stored into the flow
+        object (<code class="methodname">Insn.exec_<wbr>set_nic</code>, which
+        must come to the same record the compiler chose); and a
+        third time outside the engine, by the language server, which
+        wants to say which keywords a class takes before any
+        stylesheet is run and repeats the compiler's steps with the
+        compiler's predicates
+        (<code class="methodname">Knowledge<wbr>.admits</code>). A keyword added
+        to a predicate is known to all three at once. A new question,
+        or a changed order, is a change to all three.</p>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the
+        third against the first without reading either: it writes a
+        stylesheet with a rule for every pair of a class and a
+        keyword that any class has, loads it with the engine, and
+        compares the pairs the engine refuses ("is not a valid
+        keyword in a make expression") with what the server says.
+        It does the same for content, with a
+        <code class="literal">make</code> of every class that has some. A
+        change to the split that this test does not notice has
+        changed nothing a stylesheet can see.</p>
+</section>
+<section id="dev-interpreter-prototype" class="section">
+<h3 class="title"><span class="label">7.8.13. </span>What Was Converted When Compiled Is a Prototype: a make Copies It</h3>
+<p class="para">The records of non-inherited characteristics that the
+        compiler fills from constant values hang on the instruction,
+        and the instruction runs once for every node its rule
+        matches. <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code>
+        therefore gives each flow object a copy
+        (<code class="methodname">TableNIC.copy</code> and its like,
+        <code class="methodname">FlowObj<wbr>.macro_copy</code> for a macro), and
+        the values that are computed later are written into the
+        copy. A record shared with the instruction would carry the
+        value computed for one node into the next. A new kind of
+        record gets its copy there, and its arm in
+        <code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code>.</p>
+</section>
+<section id="dev-interpreter-marked" class="section">
+<h3 class="title"><span class="label">7.8.14. </span>Every Arm of Expression Says Which Variables It Uses</h3>
+<p class="para"><span id="dev-interpreter-marked-indexterm-1" class="indexterm"></span>A closure takes along only the variables its body uses, and
+        a <code class="literal">let</code> learns from the same walk which of
+        its variables need a box. The walk is
+        <code class="methodname">Expression<wbr>.mark_<wbr>bound_vars</code>, and an
+        arm it does not descend into hides the uses inside it. With
+        the arm of <code class="literal">make</code> missing there, a
+        variable of a <code class="literal">let</code> that is used only
+        inside a <code class="literal">make</code> inside a
+        <code class="literal">lambda</code> is not captured, and the stylesheet
+        is told of a reference to an undefined variable that is
+        plainly bound. A new arm of
+        <code class="classname">Expression</code> that has parts walks all of
+        them; one that binds variables wraps the walk of its body in
+        <code class="methodname">BoundVarList<wbr>.rebind</code> and
+        <code class="methodname">BoundVarList<wbr>.unbind</code>, as the
+        <code class="literal">let</code> arms do, so that an inner variable of
+        the same name does not mark the outer one.</p>
+</section>
+<section id="dev-interpreter-token" class="section">
+<h3 class="title"><span class="label">7.8.15. </span>A Message of the Reader Is at the Start of a Token; a Form Keeps the Place of Its Word, a Call That of Its Parenthesis</h3>
+<p class="para">The location the reader gives to anything is the start
+        of the token it read last
+        (<code class="methodname">InputSource<wbr>.token_<wbr>start_<wbr>location</code>),
+        never the position of the cursor, which is behind the token
+        and often in the next line. Three conventions rest on that
+        and are visible in every message: a special form has the
+        location of its first word, a call that of its opening
+        parenthesis (taken in
+        <code class="methodname">SchemeParser<wbr>.parse_call</code> before the
+        operator is read), and a definition that of the word
+        <code class="literal">define</code>, taken on entry. The expected error
+        outputs of the engine suite and of the book's examples hold
+        lines and columns; a procedure that reads one token more
+        before it takes its location moves a column in dozens of
+        them.</p>
+</section>
+<section id="dev-interpreter-recover" class="section">
+<h3 class="title"><span class="label">7.8.16. </span>The Reader Does Not Skip a Form It Could Not Read</h3>
+<p class="para">After an error at the top the loop of
+        <code class="methodname">SchemeParser<wbr>.parse</code> does not look for
+        the end of the broken form. It reads on token by token, with
+        messages turned off, until an opening parenthesis followed by
+        a word it knows begins a form again -- wherever that is:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(bogus (<span class="k">define</span> x <span class="s">"defined all the same"</span>))
+(<span class="k">root</span> (literal x))</code></pre>
+<pre class="screen">
+dazzle:wreck.dsl:2:1:E: unknown top level form "bogus"
+dazzle:wreck.dsl:2:40:E: unexpected token ")"
+defined all the same</pre>
+<p class="para">This is the original's behaviour and it is kept, because
+        what follows a mistake in a real stylesheet depends on it:
+        only the first of several unknown forms in a row is reported,
+        and a construction rule inside a form that was refused is
+        installed all the same. One form is skipped as a whole and
+        silently, <code class="literal">declare-<wbr>reference-<wbr>value<span class="nb">-t</span>ype</code>
+        (<code class="methodname">SchemeParser<wbr>.parse_<wbr>top_<wbr>level</code>). In the
+        same spirit <code class="methodname">SchemeParser<wbr>.token_<wbr>recover</code>,
+        where only a closing parenthesis was allowed, puts the token
+        back and answers success: a second expression in a body
+        without <code class="option"><span class="nb">-2</span></code> is said as a missing closing
+        parenthesis, and the reading goes on as if the parenthesis
+        had been there, so the expression is read again in the place
+        of whatever was to follow -- a second message of the same
+        words inside a rule, an unknown form at the top. The cases
+        <code class="literal">query4</code> and <code class="literal">query5</code> of
+        the engine suite hold both.</p>
+</section>
+<section id="dev-interpreter-keys" class="section">
+<h3 class="title"><span class="label">7.8.17. </span>A Form Is Known by Its Key, and the Keys of Expressions Are One Run of Numbers</h3>
+<p class="para">A word of the language used as a variable is an error
+        ("syntactic keyword ... used as variable"), but only for the
+        words of expressions: <code class="literal">element</code>,
+        <code class="literal">mode</code> and every keyword of a
+        <code class="literal">make</code> have keys too and are ordinary names
+        in an expression. <code class="methodname">SchemeParser<wbr>.is_<wbr>expression_key</code>
+        tells the two apart by number: <code class="constant">SK_DEFINE</code>,
+        and everything from <code class="constant">SK_QUOTE</code> to
+        <code class="constant">SK_ARROW</code>. A new expression form gets a
+        number inside that run and a new key of any other kind one
+        outside it, or a stylesheet that has a variable of that name
+        stops loading. The numbers themselves mean nothing else and
+        may be moved, together.</p>
+<p class="para">One place is not the original's. The message is said
+        where such a word stands as an argument,
+        <code class="literal">(list define)</code>. At the head of a list in a
+        body, where the reader has no form for it --
+        <code class="literal">(define m 2)</code> or <code class="literal">(else 2)</code>
+        inside a procedure -- the original says the same message when
+        it loads the stylesheet; the engine compiles a call of a
+        variable of that name and says nothing until the body is
+        evaluated, and then that the variable is not defined. No case
+        of a suite has such a head.</p>
+<p class="para">That a form is found by its key and never by comparing
+        its name is what lets one identifier serve as a form, a
+        clause and a keyword, and what makes the option
+        <code class="option"><span class="nb">-2</span></code> a matter of which keys exist. A key that
+        is installed and that nothing reads is harmless; the table
+        follows the original's on purpose, and the case
+        <code class="literal">key3</code> of the engine suite holds that four
+        keys which are installed and never asked for change nothing a
+        stylesheet can see.</p>
+</section>
+<section id="dev-interpreter-query" class="section">
+<h3 class="title"><span class="label">7.8.18. </span>A Query Form Calls the Procedure of the Prolog, Whatever the Stylesheet Defines Under Its Name</h3>
+<p class="para"><code class="literal">select<span class="nb">-e</span>ach</code> is read as a call of
+        <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>, but not of whatever that
+        name means when the call runs:
+        <code class="methodname">SchemeParser<wbr>.parse_<wbr>special_<wbr>query</code> asks
+        the identifier for the value it had from the prolog
+        (<code class="methodname">Identifier<wbr>.compute_<wbr>builtin_<wbr>value</code>)
+        and puts that value into the tree as a constant. A stylesheet
+        that defines its own <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>
+        changes its own calls and no query form. For this alone an
+        identifier remembers the built-in definition when it is
+        defined again
+        (<code class="methodname">Identifier<wbr>.maybe_<wbr>save_<wbr>builtin</code>). The
+        value is asked for before the two arguments are read, since
+        asking may run code; and the variable of the form is the
+        argument of a <code class="literal">lambda</code>, so it is in scope in
+        the expression and not in the node list. The case
+        <code class="literal">query1</code> holds the value and the scope.</p>
+</section>
+<section id="dev-interpreter-sgml" class="section">
+<h3 class="title"><span class="label">7.8.19. </span>A Fixture With a Less-Than Sign in a Name Is a Marked Section, Not an Entity</h3>
+<p class="para">What <a class="xref" href="dev-interpreter.html#dev-interpreter-reader-sgml">Section 7.2.5</a> says
+        of stylesheets holds for the tests' own. Code that is taken
+        into a stylesheet as an external entity is parsed as SGML
+        like the file that names it, so a fixture that calls
+        <code class="literal">char&#60;?</code> or has an ampersand before a
+        letter in a string cannot be a <code class="literal">.scm</code> file
+        of its own; it is written into the stylesheet inside a marked
+        section of character data, as the fixtures of
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/</code> and the language
+        cases of <code class="filename">tests/<wbr>dazzle/<wbr>prims/</code> are. The
+        reader is not the place to mend this: by the time it reads,
+        the text is gone.</p>
+</section>
+<section id="dev-interpreter-numbers" class="section">
+<h3 class="title"><span class="label">7.8.20. </span>A Message's Number Is Its Place in the Catalog: Lines Are Added at the End</h3>
+<p class="para"><code class="filename">tools/<wbr>msggen.py</code> numbers the messages
+        by counting the lines of the catalog, a second line of a
+        message taking a number of its own. A line put in between
+        moves every number behind it, and a line taken out too; the
+        catalog has a notation for a message that is gone and keeps
+        its number (a line that begins with a hyphen), and one for
+        going on at a given number (<code class="literal">=4000</code>). The
+        numbers are not printed today, but they are the original's,
+        the parser's are printed with <code class="option"><span class="nb">-n</span></code> by the same
+        machinery, and a reader who compares with the original's
+        sources finds a message by its number. So: a new message at
+        the end; a message that is no longer said stays, or becomes
+        a hyphen.</p>
+<p class="para">The texts are the original's as well, to the letter, and
+        one of them shows it: the catalog's line for a value that is
+        "not a positive integer" ends in the middle of the word, and
+        so does the message.</p>
+</section>
+<section id="dev-interpreter-generated" class="section">
+<h3 class="title"><span class="label">7.8.21. </span>The Generated Module Is What the Generator Writes, and What Is the Port's Own in It Is a Line of <code class="filename">tools/<wbr>msggen.own</code></h3>
+<p class="para"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>InterpreterMessages<wbr>.scaly</code>
+        begins with the words that it is generated and not to be
+        edited, and it is the generator's output byte for byte. What
+        the table has that its catalog has not is said to the
+        generator, in <code class="filename">tools/<wbr>msggen.own</code>, which
+        <code class="filename">tools/<wbr>msggen.py</code> reads with every
+        catalog. A line there is one of two things. The line
+        <code class="literal">with+InterpreterMessages+<wbr>upstream/<wbr>jade/<wbr>RtfMessages.msg</code>
+        takes the messages of another catalog in behind those of the
+        table's own, with the numbers that other catalog gives them:
+        so the three of the RTF backend come into the interpreter's
+        table. A line that begins with <code class="literal">text</code> and
+        names a catalog, a message and a text gives that message a
+        text of the port's own, and the table then has the original's
+        text in a comment above the function. Each line has its
+        reason in a comment above it.</p>
+<p class="para">So nothing is written into the module by hand: a change
+        made there is undone by the next run of the generator, and
+        before that it fails
+        <code class="filename">tests/<wbr>generated.sh</code>, which makes every
+        table of messages again (and those of the names of characters
+        and the data of the engine: <a class="xref" href="dev-values.html#dev-values-generated">Section 8.14.15</a>)
+        and compares each with the one that is checked in. The same test holds that the generator stops at a
+        <code class="literal">text</code> line for a message its catalog has
+        not, so a text of the port's own cannot outlive its
+        message.</p>
+</section>
+<section id="dev-interpreter-silent" class="section">
+<h3 class="title"><span class="label">7.8.22. </span>Every Message of the Catalog Has a Caller, or a Reason Why Not</h3>
+<p class="para">The catalog is also a list of everything the original
+        checks. A function of
+        <code class="classname">InterpreterMessages</code> that nothing calls
+        is either a check that was not ported -- a mistake in a
+        stylesheet that this engine passes over in silence, with the
+        output of the original's error path or without --, or a
+        message of something the engine does not have. Going through
+        the module for functions without a caller is how the first
+        kind is found; the group of cases <code class="literal">diag1</code> to
+        <code class="literal">diag7c</code> of the engine suite is what such a
+        walk leaves, each a stylesheet whose point is that the error
+        output is not empty. A message that cannot be said here has a
+        comment at the place it would be said that tells why
+        (<code class="methodname">Insn.read_<wbr>only_fail</code> is one: the
+        test that guards it is ported, and the bit it tests is never
+        set in this engine).</p>
+</section>
+</section>
+<section id="dev-interpreter-tests" class="section">
+<h2 class="title"><span class="label">7.9. </span>The Tests</h2>
+<p class="para"><span id="dev-interpreter-tests-indexterm-1" class="indexterm"></span><span id="dev-interpreter-tests-indexterm-2" class="indexterm"></span>Four suites hold these modules. All but the first run the
+      program over stylesheets and compare what it writes and what it
+      says with recorded files; how they are started, and with which
+      engine, is <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The tests the modules carry: the package's
+            <code class="function">test</code> calls each module's, and
+            <code class="methodname">SchemeParser.test</code> is the one for
+            this chapter. Its first half
+            (<code class="methodname">SchemeParser<wbr>.reader_test</code>) reads
+            data and prints them back: numbers in every radix,
+            strings with named characters, lists, the abbreviations,
+            a comment ended by a record end, a vector refused without
+            <code class="option"><span class="nb">-2</span></code>. Its second half
+            (<code class="methodname">SchemeParser<wbr>.eval_test</code>) reads,
+            compiles and runs expressions on a machine
+            (<code class="methodname">SchemeParser<wbr>.eval_str</code> is the
+            whole pipeline in ten lines, and the place to try a new
+            form first): arithmetic, <code class="literal">lambda</code>,
+            <code class="literal">let</code> and <code class="literal">let*</code>, the
+            long loop, recursion of two procedures that call each
+            other, strings and characters, with <code class="option"><span class="nb">-2</span></code>
+            vectors, <code class="literal">begin</code> and
+            <code class="literal">set!</code>, quasiquote,
+            <code class="literal">apply</code>, continuations; then queries
+            over a small grove and a few whole stylesheets through
+            the transformation backend.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>engine/</code></dt>
+<dd class="listitem"><p class="para">56 cases, each a run of a stylesheet with its expected output
+            and expected error output: the table of keys with and
+            without <code class="option"><span class="nb">-2</span></code>, every form at the top and
+            its checks for a second definition, the query forms, the
+            body of one or several expressions, recovery after a
+            broken form, flow object macros, and a group of cases
+            each of which holds that one mistake is not passed over
+            in silence. This is where a
+            change to the reader or to what the compiler reports is
+            held, by line and column. The script stops at the first
+            case that fails, so one failure hides all cases behind
+            it: a red run is run again after its fix.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>prims/</code></dt>
+<dd class="listitem"><p class="para">18 cases for the primitives
+            (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>). For this
+            chapter: the pair <code class="literal">gate1</code> and
+            <code class="literal">dsssl2</code>, one stylesheet run without and
+            with <code class="option"><span class="nb">-2</span></code>, and <code class="literal">vec1</code>,
+            which needs the lexer's vectors.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/</code></dt>
+<dd class="listitem"><p class="para">Five stylesheets whose messages name places in
+            specifications that are several documents. It holds that
+            a location still resolves to its file and line when the
+            parse it came from has been given back
+            (<a class="xref" href="dev-rules.html">Chapter 9</a>); the case
+            <code class="literal">extok</code> is an error raised while a rule
+            runs, in code that was taken in as an entity.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code></dt>
+<dd class="listitem"><p class="para">The language server against the engine: every form
+            at the top, every pair of a class and a keyword, every
+            class with content
+            (<a class="xref" href="dev-interpreter.html#dev-interpreter-thrice">Section 7.8.12</a>,
+            <a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two more touch the subject from the side.
+      <code class="filename">tests/<wbr>dazzle/<wbr>coding/</code> is about the encodings
+      of what the backends write; its two stylesheets take their
+      code from an entity. And the examples of the
+      user's book are run again when the book is built: those of
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>39-<wbr>messages/</code> hold the words
+      and places of the messages a user meets.</p>
+<p class="para">At this state of the sources the four that run the program
+      say:</p>
+<pre class="screen">
+dazzle-engine: PASS
+dazzle-prims: PASS
+specarena: PASS (5 fixtures x 2 modes; arena engaged, condition (b) holds, chunks coalesced, DZ_SPEC_ARENA=0 disables)
+dazzle-coding: PASS (192 cells)</pre>
+<p class="para">The expected files of the engine, prims and specarena
+      suites are the output of the original program for the same
+      input, but for the few deviations their scripts name
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>). A change that makes one differ
+      is either a mistake or a decision to part from the original,
+      and the second kind is written down where the suite's script
+      lists its cases.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-language.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. The Language</span></a><a rel="next" class="next" href="dev-values.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. Values, Their Memory, and the Primitives</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 21. How a Change Is Made – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-release.html" title="Part VI. Releases and the Books">
+<link rel="prev" href="dev-books.html" title="Chapter 20. How These Books Are Made">
+<link rel="next" href="index-developer.html" title="Index">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-release.html">Part VI. Releases and the Books</a></li><li><span aria-current="page">Chapter 21. How a Change Is Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-books.html" title="Chapter 20. How These Books Are Made"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Chapter 21. </span>How a Change Is Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">21.1. </span>The README Is the Record of What Is Here and What Is Not</a></li>
+<li class="section"><a href="dev-change.html#dev-change-standard"><span class="label">21.2. </span>dazzle and the Standard</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-standard-reference"><span class="label">21.2.1. </span>What a Document and a Stylesheet Mean Is Not dazzle's to Decide</a></li>
+<li class="section"><a href="dev-change.html#dev-change-standard-extension"><span class="label">21.2.2. </span>What Is Beyond the Standard Is an Extension, and Is Asked For by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-readers"><span class="label">21.3. </span>What Others Lean On Is Not Broken Without a Word</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-readers-what"><span class="label">21.3.1. </span>The Five Interfaces</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readers-probe"><span class="label">21.3.2. </span>A Reader Asks by Trying, So a New Thing Must Be Something One Can Try</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readers-first"><span class="label">21.3.3. </span>What a Reader Needs Is Made Here First, and Every Commit of the Main Branch Is One Somebody May Build</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">21.4. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">21.5. </span>What a Commit Says</a></li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">21.6. </span>Which Suites a Change Owes</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>The chapters before this one say how each piece of dazzle is
+    built and what must hold inside it. This one is about what holds
+    across all of them: the rules by which a change of any kind is made
+    in this repository. There are six. The README says what dazzle does,
+    and a change says so there. What a document and a stylesheet mean
+    is the standard's, and what dazzle has beyond it is asked for by
+    name. Others have built on the engine, and what they lean on is not
+    broken without a word. The tree is public, and some things do not
+    belong in it. A commit says what is true now. And a change of each
+    kind owes certain suites.</p>
+<section id="dev-change-readme" class="section">
+<h2 class="title"><span class="label">21.1. </span>The README Is the Record of What Is Here and What Is Not</h2>
+<p class="para"><span id="dev-change-readme-indexterm-1" class="indexterm"></span><span id="dev-change-readme-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> at the top of the repository is
+      not an introduction with a link to the documentation. It is the
+      record of the engine, some sixteen hundred lines: what each
+      backend does, what the PDF backend sets and how, the command
+      line, the programs in a page, the language server, a release,
+      each said in whole sentences and in the words a user would use.
+      Where a thing is measured, the number is there with what it was
+      measured on. And where somebody might expect a thing and will
+      not find it, the record says that too, behind the words
+      <em class="emphasis">Not here</em>, or as a plain "is not acted
+      on".</p>
+<p class="para">That last part is the unusual one and the most useful. A
+      list of features says nothing of the edges. "Footnotes at the
+      foot of the page" leaves a reader to find out by trying what
+      happens in two columns; "Not here: a foot for each column of a
+      column set" says it.</p>
+<p class="para">The rule that follows: <em class="emphasis">a change that adds a
+      capability, takes one away or moves an edge says so in the
+      README, in the same commit.</em> Not in a later one. The
+      record is only worth reading if it is true at every commit, and
+      the commit is the one moment at which the person who knows
+      exactly what changed is looking at it. A change that moves no
+      edge, a fault mended in something the README already says the
+      engine does, changes no sentence there.</p>
+<p class="para">Three smaller records follow the same rule one level down:
+      the head of each script under <code class="filename">tools/</code> and
+      <code class="filename">tests/</code>, which says what the script does,
+      what it needs and what it skips;
+      <code class="filename">editors/<wbr>vscode/<wbr>README.md</code> for the extension;
+      and <code class="filename">tests/<wbr>sgml/<wbr>README.md</code> for the corpus of
+      the parser. The user's book follows the README, a chapter at a
+      time, in commits of its own
+      (<a class="xref" href="dev-books.html">Chapter 20</a>).</p>
+</section>
+<section id="dev-change-standard" class="section">
+<h2 class="title"><span class="label">21.2. </span>dazzle and the Standard</h2>
+<p class="para"><span id="dev-change-standard-indexterm-1" class="indexterm"></span>dazzle is an implementation of a standard, ISO/IEC 10179, and
+      a port of an implementation that was the reference for it for
+      twenty years. That gives every question about what a stylesheet
+      means an answer that is not an opinion, and it gives a change a
+      first question to ask: is this what the standard says, or is it
+      something of dazzle's own?</p>
+<section id="dev-change-standard-reference" class="section">
+<h3 class="title"><span class="label">21.2.1. </span>What a Document and a Stylesheet Mean Is Not dazzle's to Decide</h3>
+<p class="para">Where the standard says what an expression evaluates to,
+        what a rule matches or what a characteristic does, the engine
+        does that. Where the standard leaves room, or where an existing
+        stylesheet depends on how Jade read it, the original decides:
+        the C++ sources of OpenSP and OpenJade lie in
+        <code class="filename">upstream/</code>, still build, and are the
+        reference. Where the port and the original disagree about what
+        a run <em class="emphasis">writes</em>, the port is wrong, and the
+        suites hold it to that with outputs the original produced
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>,
+        <a class="xref" href="dev-port.html">Chapter 4</a>).</p>
+<p class="para">Two things are outside that rule, on purpose, and the
+        README names both. The backend that sets pages and writes PDF
+        is dazzle's own; the original has none, and its recorded
+        outputs are dazzle's, looked at when they were recorded. And
+        what a command does that is <em class="emphasis">wrong</em> is
+        dazzle's: the original reports most mistakes of a command line
+        and goes on, and ends with the status 0 after an error in a
+        stylesheet; dazzle refuses what it cannot make sense of and
+        ends with 1 after any error (<a class="xref" href="dev-cli.html">Chapter 16</a>). A
+        recorded output that pins "status 0 beside an error" is wrong
+        there, not the engine.</p>
+<p class="para">What the engine does not have of the standard is said, not
+        hidden: the user's book has a chapter that goes through the
+        standard feature by feature
+        (<a class="xref" href="conformance.html">Chapter 36, “dazzle and the Standard” in <cite>User's Guide</cite></a>), and a change that closes a gap
+        or opens one changes that chapter's source in the round that
+        follows.</p>
+</section>
+<section id="dev-change-standard-extension" class="section">
+<h3 class="title"><span class="label">21.2.2. </span>What Is Beyond the Standard Is an Extension, and Is Asked For by Name</h3>
+<p class="para"><span id="dev-change-standard-extension-indexterm-1" class="indexterm"></span>The standard has a door for what it does not define, and
+        everything dazzle adds to the language goes through it. A flow
+        object class, a characteristic or a procedure that is not the
+        standard's has a public identifier, and a stylesheet asks for
+        it by that identifier
+        (<a class="xref" href="extensions.html#extensions-door">Section 37.1, “Asking for an extension” in <cite>User's Guide</cite></a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> file-copy
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>)
+(<span class="k">declare-characteristic</span> page-number-once?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::page-number-once?"</span> <span class="n">#f</span>)
+(<span class="k">define</span> class-known?
+  (<span class="k">or</span> (external-procedure
+        <span class="s">"UNREGISTERED::Dazzle//Procedure::flow-object-class?"</span>)
+      (<span class="k">lambda</span> (identifier) <span class="n">#f</span>)))</code></pre>
+<p class="para">Nothing of dazzle's own is a name the engine simply knows.
+        The reason is the other engines. A stylesheet that uses only
+        the standard and such declarations is a stylesheet for every
+        conforming engine: one that does not know an identifier takes
+        the declaration and makes as little of it as it can. A name
+        that dazzle knew by itself would be an error anywhere
+        else.</p>
+<p class="para">The rules for an extension, each of which one of those in
+        the engine was made by:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">The owner says whose it is.</em> What
+            dazzle adds is <code class="literal">UNREGISTERED::<wbr>Dazzle</code>.
+            What Jade, OpenJade or a backend's author had keeps the
+            identifier it had there, so that a stylesheet written for
+            those means the same here. An extension another engine
+            already has under a name is taken under that name, not
+            made a second time.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A stylesheet that does not ask for it sets
+            what it set.</em> An extension changes nothing by
+            being there. The initial value of a new characteristic is
+            the behaviour of the engine before it existed. (Doing what
+            the standard says, where the engine did not, is another
+            matter: that may move the pages of existing stylesheets,
+            and the README says so in that commit.)</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">It is bound under the backends that act on
+            it</em>, and under the others the declaration is
+            taken and means as little as it can: a characteristic is
+            accepted and does nothing, a class makes nothing of itself
+            and only of its content. A class that takes
+            <em class="emphasis">no</em> content cannot be left to that:
+            unknown, it would process the children of the current node
+            in its place. Such a class is bound under every backend and
+            does nothing where it has no meaning, as
+            <code class="literal">file<span class="nb">-c</span>opy</code> is
+            (<a class="xref" href="dev-fot.html">Chapter 11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A stylesheet can ask whether it is
+            there</em> and do without. A procedure is asked for
+            with <code class="literal">external-<wbr>procedure</code>, which answers
+            <code class="literal">#f</code> for an identifier the engine does not
+            know. A class cannot be asked for by declaring it, since a
+            declaration never fails; the procedure
+            <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> says whether the
+            running backend has it, and it is itself asked for in the
+            way of the third form above, with a procedure put in its
+            place that says no, so that the same stylesheet runs in an
+            engine that has neither
+            (<a class="xref" href="conformance.html#conformance-expressions-asking">Section 36.3.2, “Asking the engine” in <cite>User's Guide</cite></a>). Written
+            the other way, with <code class="literal">and</code> before the call,
+            an engine without the procedure complains of a call of
+            what is no function.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">It is listed, described and
+            recorded</em>: in <code class="classname">Extensions</code>
+            of the engine, in the language server's notes, in the
+            README, and in the user's book
+            (<a class="xref" href="dev-lsp.html#dev-lsp-extensions-list">Section 18.8.2</a> has the
+            list and the test that holds it).</p>
+</li>
+</ul>
+</div>
+<p class="para">Three things that are not asked for by a public identifier
+        go the same way in spirit. An option of the command line that
+        is new, <code class="option"><span class="nb">--o</span>rigins</code> or
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, leaves what a command without it
+        writes as it was, to the byte, and the suites hold the old
+        outputs beside the new. The option <code class="option"><span class="nb">-2</span></code> is the
+        original's switch for its experimental forms, and what it
+        switches on is not on without it. And a variable of the
+        environment the engine reads beyond the original's
+        (<code class="envar">DAZZLE_<wbr>FONTS</code>,
+        <code class="envar">DAZZLE_<wbr>HYPHENATION</code>) changes nothing while it is
+        not set.</p>
+</section>
+</section>
+<section id="dev-change-readers" class="section">
+<h2 class="title"><span class="label">21.3. </span>What Others Lean On Is Not Broken Without a Word</h2>
+<p class="para"><span id="dev-change-readers-indexterm-1" class="indexterm"></span><span id="dev-change-readers-indexterm-2" class="indexterm"></span>dazzle is a program one runs, and it is also a part of other
+      programs. dazy, an editor for documents that dazzle sets, is the
+      public example: it shows the pages the engine laid out, keeps an
+      engine in its page, edits a stylesheet with the language server
+      beside it, and builds all three from a commit of this repository
+      that it names. Nothing here runs its tests. Other readers cannot
+      be seen at all: a script that calls <b class="command">dazzle</b>
+      and looks at its status, a page that unpacked the web archive of
+      some release, an editor that starts the language server.</p>
+<p class="para">The rule that lets them live with a moving engine has two
+      halves. <em class="emphasis">What is there stays as it is</em>: a
+      thing a reader may have built on keeps its name, its place and
+      its meaning. And <em class="emphasis">what is new lies beside it</em>:
+      a new option, a new field at the end, a new key, a new export, a
+      new file, so that an older reader does not meet it and a newer
+      one can ask whether it is there. Where something that is there
+      must change after all, the commit and the README say what a
+      reader has to do, in that commit.</p>
+<section id="dev-change-readers-what" class="section">
+<h3 class="title"><span class="label">21.3.1. </span>The Five Interfaces</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The command line</dt>
+<dd class="listitem"><p class="para">Its options and what each means; the status, 0 where
+              nothing but warnings was said and 1 after any error; that
+              a command which is refused reads and writes nothing; and
+              the form of a message, the program's name, the file, the
+              line, the column and a letter for its kind, each behind a
+              colon, which the language server, the problem matcher of
+              the extension and every editor that jumps to a message
+              take apart. The first line of
+              <b class="command">dazzl<span class="nb">e -v</span></b> is read too: the installers
+              start the engine with it before they put anything in
+              place, and a release compares it with its stamp.
+              <a class="xref" href="dev-cli.html">Chapter 16</a> has the rules;
+              <a class="xref" href="command-line.html">Chapter 33, “The Command Line” in <cite>User's Guide</cite></a> is what a user was
+              told.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The page description</dt>
+<dd class="listitem"><p class="para">What <code class="option"><span class="nb">-t c</span>anvas</code> writes, with
+              <code class="option"><span class="nb">--o</span>rigins</code> and <code class="option"><span class="nb">--a</span>part</code>:
+              the operations of a page and the numbers of each, in
+              their order; what a line, a mark and a run say of the
+              document. Much of it is arrays read by position, so a new
+              thing is a number <em class="emphasis">behind</em> those that
+              are there, or a new key of a page, never a number put in
+              between. A mark had six numbers, then ten, then eleven,
+              and a reader written for six still reads the first six.
+              <a class="xref" href="dev-pages.html">Chapter 14</a>;
+              <a class="xref" href="page-description.html">Chapter 24, “The Page Description” in <cite>User's Guide</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The files for a web page</dt>
+<dd class="listitem"><p class="para">Their names, what the modules of JavaScript export,
+              the fields of what a run and a session answer, and the
+              routines the libraries export
+              (<a class="xref" href="dev-web.html#dev-web-names">Section 17.7.2</a>,
+              <a class="xref" href="dev-session.html">Chapter 15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The language server</dt>
+<dd class="listitem"><p class="para">The protocol is not dazzle's to change. What is
+              dazzle's: the names of the settings, the codes of the
+              problems, by which a client may know one, the two
+              requests of the server's own, and what
+              <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> prints
+              (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Section 18.8.15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A release</dt>
+<dd class="listitem"><p class="para">The names of its files, what an archive unpacks
+              into and where the programs lie in it, the form of the
+              checksum beside a file, and the options of the two
+              installers. The installers of every user are those of the
+              main branch, and they must install every release that is
+              out, the older ones too: an installer that asks an
+              archive for a file it has only since last week says "this
+              release has no" such program and goes on
+              (<a class="xref" href="dev-release.html#dev-release-installers">Section 19.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-change-readers-probe" class="section">
+<h3 class="title"><span class="label">21.3.2. </span>A Reader Asks by Trying, So a New Thing Must Be Something One Can Try</h3>
+<p class="para">No reader of the engine asks for its version to decide what
+        it can do. A version says when a program was built, and a
+        reader that keeps a table of versions is wrong for every
+        engine built from a commit between two of them. A reader asks
+        the thing itself: a stylesheet asks
+        <code class="literal">external-<wbr>procedure</code> for a procedure and
+        <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> for a class; a page looks
+        whether a description names the notes of a page, whether a mark
+        has its seventh number, whether an answer has the field it
+        wants; a script runs the option on a document of two lines and
+        looks at what came out.</p>
+<p class="para">The engine's side of that bargain is to make the new thing
+        such that trying it tells. It must not be taken silently for
+        something older. An option of a backend the engine does not
+        know is refused, with the status 1, where an older engine took
+        the beginning of the name for the backend and wrote the plain
+        output without a word. A new field is absent in an older
+        answer, not present with another meaning. And what an older
+        engine does with the new input, takes it and does nothing, or
+        refuses it, is said in the README beside the new thing, because
+        a reader has to handle exactly that case.</p>
+</section>
+<section id="dev-change-readers-first" class="section">
+<h3 class="title"><span class="label">21.3.3. </span>What a Reader Needs Is Made Here First, and Every Commit of the Main Branch Is One Somebody May Build</h3>
+<p class="para">A reader that names a commit of this repository, as dazy
+        does, may name any commit of the main branch, not only those a
+        release was made of. So the main branch builds, and its suites
+        pass, at every commit; a change that is half of something is
+        not committed there.</p>
+<p class="para">And the order is fixed. What a reader needs of the engine,
+        a field more in the page description, a characteristic, a
+        mended layout, is made here, with the tests here, and is on
+        the main branch here before the reader's change that names it
+        is pushed anywhere. Until then the reader's code works with
+        the older engine too, and its tests skip by name what that
+        engine cannot do. The other order leaves a reader that names a
+        commit nobody can fetch.</p>
+</section>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">21.4. </span>The Tree Is Public</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Everything in the repository is read by strangers, and is
+      written for them.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Its language is English</em>: code,
+          comments, the records, the messages of the tests, the
+          commits.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A comment explains the code to whoever reads
+          the file</em>: what a procedure is for, why it is
+          written the odd way it is, what breaks otherwise. Where the
+          reason is a measurement or a failure, the comment says the
+          number or the failure, and may say the day, so that a reader
+          can judge how old it is. It is not an account of the work:
+          no record of a session, no reference to a
+          conversation.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No working notes.</em> Plans, lists of
+          what to do next, findings kept for later: none of it is in
+          the tree. What was learned and holds goes into a comment, a
+          test, a record or this book; the rest is somebody's
+          notebook.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nothing of anybody else.</em> No name of
+          an employer, a customer or a project that uses the engine, no
+          document or stylesheet of theirs as a fixture, no path of a
+          private machine, no address of a person. What was learned
+          from somebody's stylesheet is written as what the engine does
+          or lacks; a document that showed a fault is made anew, small,
+          with words of its own. The suites of the parser and of the
+          engine may take further documents from directories that are
+          never committed
+          (<code class="filename">tests/<wbr>sgml/<wbr>README.md</code> says how); such a
+          directory is named for what it is, never for where its
+          documents came from.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nothing whose licence does not allow
+          it.</em> The original under
+          <code class="filename">upstream/</code> is there with its licences,
+          which are this repository's ancestors
+          (<a class="xref" href="appendix-heritage.html">Appendix E, “From Jade to dazzle” in <cite>User's Guide</cite></a>). The DocBook
+          stylesheets the language server is measured on are not in
+          the repository; a suite names where it expects them and is
+          skipped by name without them. No font of a vendor and no
+          hyphenation patterns of a real language are in the tree: the
+          fonts of the fixtures are synthetic, and the patterns the
+          examples part words by are a few lines for a language made up
+          for them.</p>
+</li>
+</ul>
+</div>
+<p class="para">Before a commit, read the diff once as a stranger would, for
+      these.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">21.5. </span>What a Commit Says</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>The subject of a commit in this repository is not fifty
+      characters. It says, in whole sentences and in the words of the
+      README, <em class="emphasis">what is true now</em>: a topic where
+      there is one, a colon or a dash, and what holds of it since this
+      commit. It is as long as that takes, and then there is no body.
+      Three from the history:</p>
+<pre class="screen">
+The dazzle Book has file-copy and flow-object-class? in its two appendices of reference, each with a line of its own
+
+keep-with-previous? under a paragraph holds on to its last lines, not to all of it -- the paragraph before is parted like any other and the lines widow-count keeps together go along, the whole of it only where it has too few lines to be parted; a block that says keep-with-next? itself goes along whole as before
+
+The transformation writes what is read as HTML: -t sgml-html is -t sgml-raw with a line end right behind a start tag or before an end tag written as the line end it is -- the two others write a character reference there, which an SGML parser needs and which HTML keeps as a carriage return at the head of every paragraph --, and what -t sgml and -t sgml-raw write is the bytes it was</pre>
+<p class="para">What they have in common:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The topic is a thing by the name a user knows it by: a
+          characteristic, an option, a backend, the book. Not a file
+          and not a verb. "The transformation writes", not "add
+          set_html to the builder".</p>
+</li>
+<li class="listitem"><p class="para">The sentence is in the present tense and says a fact
+          about dazzle that a user could check. What was wrong before
+          appears, where it helps, as an aside between dashes.</p>
+</li>
+<li class="listitem"><p class="para">What a reader who leans on the engine needs is in it:
+          the third says, in its last clause, that nothing written
+          before changes. That clause is the "word" of the section
+          above.</p>
+</li>
+<li class="listitem"><p class="para">How it was done is not in it. That is in the diff, and
+          where it is not obvious, in a comment.</p>
+</li>
+</ul>
+</div>
+<p class="para">A subject of this kind is easy to write exactly when the
+      commit is one thing, and hard when it is three; that is its
+      second use. And because it is in the README's words, the
+      sentence it adds to the README and the subject are usually the
+      same sentence, which is a quick test of
+      <a class="xref" href="dev-change.html#dev-change-readme">Section 21.1</a>. A commit of the book begins
+      "The dazzle Book" and ends, where it changed them, with the
+      counts of its commands, stylesheets and pages. The history then
+      reads as the record does, in order:
+      <b class="command">gi<span class="nb">t l</span>o<span class="nb">g --f</span>ormat=%s</b> is a changelog nobody has
+      to write. The earlier part of the history, the port itself, is
+      in short subjects with bodies; the rule holds for what came
+      since the engine was first released.</p>
+</section>
+<section id="dev-change-suites" class="section">
+<h2 class="title"><span class="label">21.6. </span>Which Suites a Change Owes</h2>
+<p class="para"><span id="dev-change-suites-indexterm-1" class="indexterm"></span>The suites themselves, what each needs and how long it takes,
+      are in <a class="xref" href="dev-testing.html">Chapter 3</a>.
+      <code class="filename">tests/<wbr>run.sh</code> runs all that a machine can
+      run, and is what is owed before a commit when in doubt. This
+      table says which part of it speaks for a change of each kind,
+      and what else such a change owes that is no suite.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">what changed</th>
+<th class="entry" scope="col">suites</th>
+<th class="entry" scope="col">and besides</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the parser, <code class="filename">packages/<wbr>opensp/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>, the corpus;
+              <code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>; then all of
+              <code class="filename">tests/<wbr>run.sh</code>, since the engine and
+              the language server are built on it</td>
+<td class="entry">the corpus fails on more documents as on fewer: a
+              document added is recorded with the reference
+              (<a class="xref" href="dev-parser.html">Chapter 5</a>), and the driver refuses
+              the port's own program as the one that records
+              (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a table a script wrote, or the script: a message
+              table, the names of characters, the files the program
+              carries</td>
+<td class="entry"><code class="filename">tests/<wbr>generated.sh</code>, which makes
+              every such table again and compares</td>
+<td class="entry">the change is made in the script or in what it
+              reads, never in the table; a text of a message that is
+              not the original's is a line of
+              <code class="filename">tools/<wbr>msggen.own</code>
+              (<a class="xref" href="dev-port.html#dev-port-tables">Section 4.7.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a script of the tests that records expected
+              results</td>
+<td class="entry"><code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code></td>
+<td class="entry">what compares with the original is recorded from
+              the original
+              (<a class="xref" href="dev-change.html#dev-change-recorded">A recorded output is changed by a decision, not by a
+          command</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the language or the processing, in
+              <code class="filename">packages/<wbr>dazzle/</code></td>
+<td class="entry">the engine's suites of
+              <code class="filename">tests/<wbr>run.sh</code>;
+              <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, which holds what
+              the server says of the language against the engine;
+              the examples of the book,
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">a name of the language that came or went: the
+              reference of the user's book is made from what the
+              server prints (<a class="xref" href="dev-books.html">Chapter 20</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a backend of the original</td>
+<td class="entry">its suite under <code class="filename">tests/<wbr>dazzle/</code>,
+              natively and through
+              <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></td>
+<td class="entry">its recorded outputs are the original's and are not
+              recorded anew to make a test pass
+              (<a class="xref" href="dev-change.html#dev-change-standard-reference">Section 21.2.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the layout or the PDF backend</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>;
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">a recorded page description that changed is looked
+              at as pages before it is recorded; the engine that keeps
+              runs the same layout
+              (<a class="xref" href="dev-layout.html">Chapter 13</a>,
+              <a class="xref" href="dev-session.html">Chapter 15</a>); the README</td>
+</tr>
+<tr class="row"><td class="entry">the page description</td>
+<td class="entry">the same, and
+              <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code> for the module
+              that draws it</td>
+<td class="entry">new things behind what is there
+              (<a class="xref" href="dev-change.html#dev-change-readers-what">Section 21.3.1</a>); the
+              reference chapter of the user's book</td>
+</tr>
+<tr class="row"><td class="entry">the command line</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, and
+              every suite of the engine for the status, which each
+              takes from the messages
+              (<code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code>);
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>, which runs
+              every refusal the book shows</td>
+<td class="entry">the README's section on the command line; the
+              installers and the release read the first line of
+              <code class="option"><span class="nb">-v</span></code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>,
+              <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>,
+              <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, the two pages in
+              a browser (<a class="xref" href="dev-web.html#dev-web-tests">Section 17.8</a>)</td>
+<td class="entry">names and exports stay
+              (<a class="xref" href="dev-web.html#dev-web-names">Section 17.7.2</a>); the README the web
+              archive carries is written in
+              <code class="filename">tools/<wbr>release-<wbr>web.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">the language server,
+              <code class="filename">packages/<wbr>dssslls/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> and
+              <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, once with the
+              large stylesheets where the machine has them</td>
+<td class="entry">what <code class="option"><span class="nb">--k</span>nowledge</code> prints: the book's
+              recorded copy
+              (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Section 18.8.15</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the extension,
+              <code class="filename">editors/<wbr>vscode/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>, in
+              <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>;
+              <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code> by hand, with an
+              editor named</td>
+<td class="entry">the version of the manifest
+              (<a class="xref" href="dev-lsp.html#dev-lsp-entry-thin">Section 18.8.18</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a script of the release, the workflow, an
+              installer</td>
+<td class="entry"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code>;
+              <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> for
+              <code class="filename">tools/<wbr>next-<wbr>version.sh</code> and the line
+              the release scripts stamp
+              (<a class="xref" href="dev-release.html#dev-release-versions">Section 19.7</a>); a run
+              of the workflow without <code class="literal">publish</code>;
+              <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> by hand
+              against an archive</td>
+<td class="entry">the installers are fetched from the main branch by
+              every user from the moment they are pushed; the
+              Installation book shows their help and their output in
+              recorded examples
+              (<a class="xref" href="dev-release.html#dev-release-installer-prefix">Section 19.12.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">the book, <code class="filename">book/</code></td>
+<td class="entry">the checks of the book
+              (<a class="xref" href="dev-books.html">Chapter 20</a>)</td>
+<td class="entry">a commit of its own, whose subject begins "The
+              dazzle Book"</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two rules sit over the table.</p>
+<div class="variablelist">
+<dl>
+<div id="dev-change-skipped" class="varlistentry">
+<dt class="term">A suite that skipped is not a suite that passed</dt>
+<dd class="listitem"><p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Every script of the tests says by name what it could not
+            run on this machine: no wasi-sdk, no node that starts, no
+            Chrome, no large stylesheets, no editor. That line is to
+            be read. A change to the thing that was skipped is not
+            held by a green run: on a machine without a wasi-sdk every
+            suite of <code class="filename">web/</code> is one line that says
+            so, and <code class="filename">tests/<wbr>run.sh</code> ends with "tests:
+            all suites PASS".</p>
+</dd>
+</div>
+<div id="dev-change-recorded" class="varlistentry">
+<dt class="term">A recorded output is changed by a decision, not by a
+          command</dt>
+<dd class="listitem"><p class="para">Most suites compare with files that were recorded, and
+            most have a switch that records them anew. Used to make a
+            failing test pass, that switch turns the suite into a
+            record of whatever the engine does. An output of the
+            original's backends is recorded from the original, and
+            what the parser writes for a document of the corpus from
+            the original's <b class="command">onsgmls</b>: the corpus
+            driver and the two suites with a matrix of encodings end
+            with the status 2 and write nothing where the program
+            handed to their <code class="option"><span class="nb">--b</span>less</code> is the port's
+            own. The four entries of the corpus that hold what the
+            port does on purpose where a command is wrong say
+            <code class="literal">OWN=1</code> in their manifests, are left
+            alone by <code class="option"><span class="nb">--b</span>less</code> and are recorded with
+            <code class="option"><span class="nb">--b</span>less<span class="nb">-o</span>wn</code>, which takes the port's
+            program and no other
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Section 3.11.1</a>;
+            <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> holds
+            it). An output of dazzle's own is looked at, as pages or
+            as text, and recorded when it is what was meant, and the
+            commit says in its subject what changed in what the
+            engine writes.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-books.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. How These Books Are Made</span></a><a rel="next" class="next" href="index-developer.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

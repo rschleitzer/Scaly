@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. Values, Their Memory, and the Primitives – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-language.html" title="Part III. The Language">
+<link rel="prev" href="dev-interpreter.html" title="Chapter 7. The Expression Language: Read, Compiled, Run">
+<link rel="next" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 8. Values, Their Memory, and the Primitives</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-interpreter.html" title="Chapter 7. The Expression Language: Read, Compiled, Run"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-values" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>Values, Their Memory, and the Primitives</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-values.html#dev-values-union"><span class="label">8.1. </span>A Value Is One Union</a></li>
+<li class="section"><a href="dev-values.html#dev-values-names"><span class="label">8.2. </span>Identifiers, Symbols and Keywords</a></li>
+<li class="section"><a href="dev-values.html#dev-values-strings"><span class="label">8.3. </span>Strings, and Strings Not Yet Put Together</a></li>
+<li class="section"><a href="dev-values.html#dev-values-numbers"><span class="label">8.4. </span>Numbers, Lengths and Quantities</a></li>
+<li class="section"><a href="dev-values.html#dev-values-callable"><span class="label">8.5. </span>What Can Be Called</a></li>
+<li class="section"><a href="dev-values.html#dev-values-nodelists"><span class="label">8.6. </span>Node Lists</a></li>
+<li class="section"><a href="dev-values.html#dev-values-sosofos"><span class="label">8.7. </span>Sosofos and Flow Objects as Values</a></li>
+<li class="section"><a href="dev-values.html#dev-values-printing"><span class="label">8.8. </span>Equality and the Printed Form</a></li>
+<li class="section"><a href="dev-values.html#dev-values-memory"><span class="label">8.9. </span>Where a Value Lies, and When Its Memory Is Given Back</a><ol>
+<li class="section"><a href="dev-values.html#dev-values-frames"><span class="label">8.9.1. </span>A Frame's Span: the Frame Mark</a></li>
+<li class="section"><a href="dev-values.html#dev-values-evacuation"><span class="label">8.9.2. </span>A Result Carried Out of Its Frame</a></li>
+<li class="section"><a href="dev-values.html#dev-values-memo"><span class="label">8.9.3. </span>Memos: What Is Filled Later Than It Is Made</a></li>
+<li class="section"><a href="dev-values.html#dev-values-switches"><span class="label">8.9.4. </span>Switching the Mark Off, and Seeing That It Is On</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-values.html#dev-values-primitives"><span class="label">8.10. </span>The Procedures the Engine Brings</a><ol>
+<li class="section"><a href="dev-values.html#dev-values-primitive"><span class="label">8.10.1. </span>Adding a Primitive</a></li>
+<li class="section"><a href="dev-values.html#dev-values-extensions"><span class="label">8.10.2. </span>External Procedures, and the List of What Is Beyond the Standard</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-values.html#dev-values-numbers-cache"><span class="label">8.11. </span>The Number Cache</a></li>
+<li class="section"><a href="dev-values.html#dev-values-languages"><span class="label">8.12. </span>Languages</a></li>
+<li class="section"><a href="dev-values.html#dev-values-tables"><span class="label">8.13. </span>Tables of Names, and the Character Tables</a></li>
+<li class="section"><a href="dev-values.html#dev-values-hold"><span class="label">8.14. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-values.html#dev-values-host"><span class="label">8.14.1. </span>What a Value Holds Lies on a Page That Lives as Long as the Value</a></li>
+<li class="section"><a href="dev-values.html#dev-values-permanent"><span class="label">8.14.2. </span>What Outlives the Rule Is Made on the Run's Arena, With the Evaluation Region Taken Out of Play</a></li>
+<li class="section"><a href="dev-values.html#dev-values-store"><span class="label">8.14.3. </span>A Store Into an Object Older Than the Running Frame Tells the Frame Mark</a></li>
+<li class="section"><a href="dev-values.html#dev-values-memo-seam"><span class="label">8.14.4. </span>Storage a Value Is Completed With Comes From <code class="methodname">memo_host</code> or <code class="methodname">view_host</code>, Never From the Value's Own Page</a></li>
+<li class="section"><a href="dev-values.html#dev-values-evac"><span class="label">8.14.5. </span>What <code class="methodname">evac_ok</code> Does Not Name Is Not Carried Out of a Frame</a></li>
+<li class="section"><a href="dev-values.html#dev-values-declarations"><span class="label">8.14.6. </span>A Node of a Declaration Lives on the Region It Was Asked On, and No Pointer to It Is Kept Beyond</a></li>
+<li class="section"><a href="dev-values.html#dev-values-brackets"><span class="label">8.14.7. </span>Whoever Sets the Evaluation Region Says Whose Memos It Has, and Whoever Evaluates Inside an Evaluation Moves the Mark's Base</a></li>
+<li class="section"><a href="dev-values.html#dev-values-off"><span class="label">8.14.8. </span>A Run With the Frame Mark Off Is Right, and Stays Tested</a></li>
+<li class="section"><a href="dev-values.html#dev-values-hot"><span class="label">8.14.9. </span>The Primitives of the First Half Keep the Numbers 0 to 24, and No Arm There Allocates on a Region of Its Own</a></li>
+<li class="section"><a href="dev-values.html#dev-values-width"><span class="label">8.14.10. </span>A Value Stays Six Words: A New Arm Is No Wider Than a Node List, and a Record of Several Fields Is Built in One Place</a></li>
+<li class="section"><a href="dev-values.html#dev-values-shapes"><span class="label">8.14.11. </span>A Node List Is Read Through Its Accessors, and a List With <code class="property">single</code> Set Has Nothing Else</a></li>
+<li class="section"><a href="dev-values.html#dev-values-index"><span class="label">8.14.12. </span><code class="property">element_<wbr>index</code> Is an Element's Place in the Order of the Document, and the Number Cache Stands on It</a></li>
+<li class="section"><a href="dev-values.html#dev-values-listed"><span class="label">8.14.13. </span>A Name the Engine Binds Beyond the Standard Is Listed in <code class="classname">Extensions</code></a></li>
+<li class="section"><a href="dev-values.html#dev-values-keys"><span class="label">8.14.14. </span>The Key of a Name Table Lives as Long as the Table, and a Table Is Made on a Page</a></li>
+<li class="section"><a href="dev-values.html#dev-values-generated"><span class="label">8.14.15. </span>A Character Table Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-values.html#dev-values-original"><span class="label">8.14.16. </span>A Primitive Accepts, Answers and Complains as the Original Does</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-values.html#dev-values-tests"><span class="label">8.15. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-values-indexterm-1" class="indexterm"></span>Every expression of a stylesheet evaluates to a value: a
+    number, a string, a list, a node list, a sosofo, a procedure. This
+    chapter is about those values as the engine holds them. It has three
+    subjects, each with a module of its own: what a value is made of
+    (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ELObj<wbr>.scaly</code>), on
+    which region of memory a value lies and when that region is given
+    back (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code>,
+    with the regions the interpreter keeps), and the procedures the
+    engine brings
+    (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Primitive<wbr>.scaly</code>).
+    Beside them lie the smaller modules those three lean on:
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>NumberCache<wbr>.scaly</code>
+    behind the numbering procedures,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>LangObj<wbr>.scaly</code> for
+    the value of a <code class="literal">define-<wbr>language</code>,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>NameTable<wbr>.scaly</code>
+    for every table that maps a name to one object,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Extensions<wbr>.scaly</code>,
+    which lists what the engine has beyond the standard, the character
+    tables <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>CharNames<wbr>.scaly</code>,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Sdata<wbr>.scaly</code> and
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>CharProps<wbr>.scaly</code>,
+    and <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>TestScratch<wbr>.scaly</code>
+    for the tests that write files.</p>
+<p class="para">What a stylesheet sees of all this is in the user's book: the
+    kinds of value in <a class="xref" href="quantities.html#quantities-kinds">Section 6.6, “The kinds of value so far” in <cite>User's Guide</cite></a>, the procedures
+    in <a class="xref" href="appendix-procedures.html">Appendix A, “The Procedures of the Expression Language” in <cite>User's Guide</cite></a>. How an expression is read
+    and compiled into the instructions that make and pass these values
+    is <a class="xref" href="dev-interpreter.html">Chapter 7</a>; what the sosofo of a rule
+    becomes is <a class="xref" href="dev-processing.html">Chapter 10</a>. A reader who is here to
+    add a procedure goes to <a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>; one
+    who is here because a value was gone, or a file came out wrong and
+    came out right with <code class="envar">DAZZLE_<wbr>FRAME_MARK</code><code class="literal">=0</code>,
+    goes to <a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a> and then to
+    <a class="xref" href="dev-values.html#dev-values-hold">Section 8.14</a>.</p>
+<section id="dev-values-union" class="section">
+<h2 class="title"><span class="label">8.1. </span>A Value Is One Union</h2>
+<p class="para"><span id="dev-values-union-indexterm-1" class="indexterm"></span>The original has a class for every kind of value, some forty of
+      them under one base class. Here they are the arms of one union,
+      <code class="classname">ELObj</code>, and each arm is a small record.
+      Nothing is cast: a routine that needs to know what it has asks
+      with <code class="literal">choose</code>, and what was a virtual method is a
+      function of the union with an <code class="literal">else</code> for the
+      arms it has nothing to say of.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> is_pair(<span class="n">this</span>: ref[ELObj]) <span class="k">returns</span> bool
+{
+    <span class="k">choose</span> <span class="n">this</span>
+        <span class="k">when</span> p: Pair
+            <span class="k">return</span> <span class="n">true</span>
+        <span class="k">else</span>
+            <span class="k">return</span> <span class="n">false</span>
+    <span class="n">false</span>
+}</code></pre>
+<p class="para">The union has thirty-nine arms. The table says what each
+      holds; the sections behind it go into those that need more than
+      a line.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 19%"><col style="width: 25%"><col style="width: 56%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Arm</th>
+<th class="entry" scope="col">Record</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Error</code>, <code class="literal">Unspecified</code>, <code class="literal">Nil</code>, <code class="literal">True</code>, <code class="literal">False</code></td>
+<td class="entry"><code class="classname">ErrorObj</code> and four more, without fields</td>
+<td class="entry">Nothing. The interpreter makes one of each for a run, so two of them are the same value exactly when they are the same object.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Symbol</code></td>
+<td class="entry"><code class="classname">SymbolObj</code></td>
+<td class="entry">Its name, and <code class="property">c_value</code>: the number a backend knows the symbol by, 0 for a symbol no characteristic takes.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Keyword</code></td>
+<td class="entry"><code class="classname">KeywordObj</code></td>
+<td class="entry">The <code class="classname">Identifier</code> of its name. Two keywords are equal when they hold the same identifier.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Pair</code>, <code class="literal">Vec</code></td>
+<td class="entry"><code class="classname">PairObj</code>, <code class="classname">VectorObj</code></td>
+<td class="entry"><code class="property">car</code> and <code class="property">cdr</code>; a buffer of elements and its length. A vector is there only with the option <code class="option"><span class="nb">-2</span></code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Chr</code>, <code class="literal">Str</code>, <code class="literal">StrCat</code></td>
+<td class="entry"><code class="classname">CharObj</code>, <code class="classname">StringObj</code>, <code class="classname">StrCatObj</code></td>
+<td class="entry">A code point; a text; a text not yet put together (<a class="xref" href="dev-values.html#dev-values-strings">Section 8.3</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Int</code>, <code class="literal">Real</code>, <code class="literal">Length</code>, <code class="literal">Quantity</code>, <code class="literal">UnresolvedLength</code>, <code class="literal">UnresolvedQuantity</code></td>
+<td class="entry"><code class="classname">IntegerObj</code> to <code class="classname">UnresolvedQuantityObj</code></td>
+<td class="entry">The numbers (<a class="xref" href="dev-values.html#dev-values-numbers">Section 8.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">LenSpec</code>, <code class="literal">DispSpace</code>, <code class="literal">InlSpace</code></td>
+<td class="entry"><code class="classname">LengthSpecObj</code>, <code class="classname">DisplaySpaceObj</code>, <code class="classname">InlineSpaceObj</code></td>
+<td class="entry">A pointer each: to an <code class="classname">EngLenSpec</code> (a length with the factors of <code class="literal">display<span class="nb">-s</span>ize</code>, <code class="literal">table<span class="nb">-u</span>nit</code> and the two sides of a decorated area), to the <code class="classname">DisplaySpace</code> or <code class="classname">InlineSpace</code> record of the style machinery.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Box</code></td>
+<td class="entry"><code class="classname">BoxObj</code></td>
+<td class="entry">A cell for a variable that is assigned or closed over before it has its value: what <code class="literal">letrec</code>, a named <code class="literal">let</code> and <code class="literal">set!</code> need.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Closure</code>, <code class="literal">Primitive</code>, <code class="literal">ApplyFn</code>, <code class="literal">CallCCFn</code>, <code class="literal">Continuation</code></td>
+<td class="entry"><code class="classname">ClosureObj</code>, <code class="classname">PrimitiveObj</code>, two without fields, <code class="classname">ContinuationObj</code></td>
+<td class="entry">What can be called (<a class="xref" href="dev-values.html#dev-values-callable">Section 8.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">NodeList</code></td>
+<td class="entry"><code class="classname">NodeListObj</code></td>
+<td class="entry">Nodes of a grove, in one of four shapes (<a class="xref" href="dev-values.html#dev-values-nodelists">Section 8.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Sosofo</code>, <code class="literal">FlowObjBox</code>, <code class="literal">Generated</code></td>
+<td class="entry"><code class="classname">SosofoObj</code>, <code class="classname">FlowObjBox</code>, <code class="classname">GeneratedObj</code></td>
+<td class="entry">What a rule answers with, and what a <code class="literal">make</code> carries (<a class="xref" href="dev-values.html#dev-values-sosofos">Section 8.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Style</code></td>
+<td class="entry"><code class="classname">StyleObjRec</code></td>
+<td class="entry">The characteristics of a <code class="literal">style</code> or a <code class="literal">make</code> as the compiler laid them out (<code class="classname">VarStyleRec</code>), the style it uses, or the parts of a <code class="literal">merge-<wbr>style</code>. What happens with them is <a class="xref" href="dev-processing.html">Chapter 10</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Color</code>, <code class="literal">ColorSpace</code></td>
+<td class="entry"><code class="classname">ColorObjRec</code>, <code class="classname">ColorSpaceObjRec</code></td>
+<td class="entry">Three numbers from 0 to 255: every colour is device RGB once it is made, whatever space it was said in. A colour space is its kind (<code class="constant">CS_RGB</code> to <code class="constant">CS_A</code>) and, for the CIE spaces, a <code class="classname">CieData</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Addr</code></td>
+<td class="entry"><code class="classname">AddressObj</code></td>
+<td class="entry">A pointer to an <code class="classname">AddressRec</code>: the kind of address, a node, up to three strings.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GlyphId</code>, <code class="literal">Gst</code></td>
+<td class="entry"><code class="classname">GlyphIdObj</code>, <code class="classname">GlyphSubstTableObj</code></td>
+<td class="entry">A public identifier with a number; a table of pairs of them.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Language</code></td>
+<td class="entry"><code class="classname">LanguageObj</code></td>
+<td class="entry">A pointer to a <code class="classname">LangObj</code> (<a class="xref" href="dev-values.html#dev-values-languages">Section 8.12</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Model</code></td>
+<td class="entry"><code class="classname">ModelObjRec</code></td>
+<td class="entry">A pointer to a <code class="classname">ModelData</code>: a page model, a column-set model, or a part on the way to one (<code class="constant">MODEL_PAGE</code> to <code class="constant">MODEL_<wbr>DECORATION</code>). The backend that lays out pages reads it (<a class="xref" href="dev-layout.html">Chapter 13</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A value is made by one of the functions
+      <code class="methodname">ELObj<wbr>.make_<wbr>integer</code>,
+      <code class="methodname">ELObj<wbr>.make_pair</code>,
+      <code class="methodname">ELObj<wbr>.make_<wbr>node_<wbr>singleton</code> and so on, and
+      every one of them takes as its first argument the page the value
+      is to lie on. That argument is the whole of the engine's memory
+      management seen from here: there is no collector, and which page a
+      caller names decides how long the value lives
+      (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>). A value is then known by
+      its address. <code class="literal">eq?</code>-like identity, the interning
+      of symbols and the test for the error object all compare
+      addresses, so a value is never moved; a routine that changes one,
+      such as <code class="methodname">ELObj<wbr>.set_car</code>, writes a new arm
+      into the same place.</p>
+<p class="para"><span id="dev-values-union-indexterm-2" class="indexterm"></span>A union is as wide as its widest arm, and that is paid by
+      every value of a run, the small integers included. The widest arm
+      is <code class="classname">NodeListObj</code> with five words, so a value
+      is six words with its tag. Several shapes in the module exist only
+      to keep it there: a closure and a primitive hold their
+      <code class="classname">Signature</code> behind a pointer, an address its
+      record, a sosofo is a kind and exactly two pointers, and the
+      characteristics of a flow object, a dozen strings and more, lie in
+      a record of their own (<code class="classname">FlowObj</code>) that a
+      one-pointer arm refers to. The fields <code class="property">start</code>
+      and <code class="property">named</code> of a node list are two 32-bit
+      numbers side by side so that they share one word
+      (<a class="xref" href="dev-values.html#dev-values-width">Section 8.14.10</a>).</p>
+</section>
+<section id="dev-values-names" class="section">
+<h2 class="title"><span class="label">8.2. </span>Identifiers, Symbols and Keywords</h2>
+<p class="para"><span id="dev-values-names-indexterm-1" class="indexterm"></span>An <code class="classname">Identifier</code> is not a value. It is the
+      cell of a name at the top level of a stylesheet: its name, the
+      value or the expression it is defined by
+      (<code class="property">value</code>, <code class="property">expr</code>,
+      <code class="property">insn</code>), the part of the specification that
+      defined it, its syntactic key where the name is one a form or a
+      <code class="literal">make</code> knows (the constants
+      <code class="constant">SK_DEFINE</code> and the rest), and the inherited
+      characteristic the name denotes, if any. There is one identifier
+      for a name (<code class="methodname">Interpreter<wbr>.lookup</code>), so
+      identifiers are compared by address; what the interpreter keeps
+      in them and how definitions take precedence over each other is
+      <a class="xref" href="dev-rules.html">Chapter 9</a>.</p>
+<p class="para"><code class="methodname">Identifier<wbr>.compute_<wbr>value</code> is where the
+      value of a definition comes into being: at the first use, the
+      expression is compiled and run on a virtual machine of its own,
+      and the result is kept in the identifier for the rest of the run.
+      Because it is kept, it must not lie on a region that goes sooner:
+      the routine takes the evaluation region out of play while it
+      works and puts it back afterwards
+      (<a class="xref" href="dev-values.html#dev-values-permanent">Section 8.14.2</a>).
+      <code class="property">being_<wbr>computed</code> is set meanwhile, and a
+      definition that needs its own value to get it is reported as a
+      loop.</p>
+<p class="para">A redefined procedure of the engine keeps its first definition
+      in a second identifier, <code class="property">builtin</code>
+      (<code class="methodname">Identifier<wbr>.maybe_<wbr>save_<wbr>builtin</code>). Only the
+      forms that are rewritten into calls use it:
+      <code class="literal">there-<wbr>exists?</code> must reach the engine's
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> in a stylesheet that defined
+      a procedure of that name itself
+      (<code class="methodname">Identifier<wbr>.compute_<wbr>builtin_<wbr>value</code>).</p>
+<p class="para">A symbol is a value and is interned too:
+      <code class="methodname">Interpreter<wbr>.make_<wbr>symbol</code> answers the one
+      <code class="classname">SymbolObj</code> of a name. A keyword is made
+      anew each time and is equal to another by the identifier it
+      holds. Both tables, and the table of the identifiers, are a
+      <code class="classname">NamedTable</code>
+      (<a class="xref" href="dev-values.html#dev-values-tables">Section 8.13</a>) on the run's arena.</p>
+</section>
+<section id="dev-values-strings" class="section">
+<h2 class="title"><span class="label">8.3. </span>Strings, and Strings Not Yet Put Together</h2>
+<p class="para"><span id="dev-values-strings-indexterm-1" class="indexterm"></span>A string is a <code class="classname">StringObj</code>: one
+      <code class="classname">StringC</code>, which is a pointer to code points
+      of 32 bits and a count. Strings do not change, so two values may
+      share one buffer, and a view of a string
+      (<code class="methodname">ELObj<wbr>.string_data</code>) is the buffer
+      itself.</p>
+<p class="para">A stylesheet that generates a file appends strings to strings,
+      level under level, and the whole file is one string in the end.
+      Made eagerly, every level would hold a copy of everything under
+      it until its region goes, where the original's collector frees
+      them at once. So <code class="literal">string-<wbr>append</code> answers a
+      <code class="classname">StrCatObj</code> where the result is longer than
+      256 characters: the list of its arguments
+      (<code class="property">parts</code>) and their total length, with nothing
+      copied. The first routine that needs the characters calls
+      <code class="methodname">ELObj<wbr>.string_data</code>, which fills one buffer
+      from the parts and <em class="emphasis">overwrites the value in place</em>
+      with a <code class="literal">Str</code> arm that holds it. The value has
+      the same address before and after, and every holder of it now
+      holds a plain string. <code class="methodname">ELObj<wbr>.string_size</code>
+      answers the length without doing that;
+      <code class="methodname">ELObj<wbr>.normalize_<wbr>string</code> does it for a
+      routine that is about to look at the arm, as the printer and the
+      comparison do.</p>
+<p class="para">Two things in the filling are there for a reason that does not
+      show. <code class="methodname">ELObj<wbr>.strcat_fill</code> walks the parts
+      with a stack of its own and not by calling itself: a loop that
+      appends one string at a time makes a value as deep as the loop is
+      long, and a recursion that deep runs off the stack of a
+      WebAssembly instance. And the buffer is allocated where it stays,
+      on the page in <code class="property">memo</code>
+      (<a class="xref" href="dev-values.html#dev-values-memo">Section 8.9.3</a>), with no buffer in between
+      on the caller's page: such a buffer would be a second copy of a whole generated file, and one too large for a page of the region, which no frame around it could give back.</p>
+<p class="para">Whoever makes a string hands it its text in one of two ways.
+      <code class="methodname">ELObj<wbr>.make_<wbr>string</code> copies the text onto
+      the page of the value; most callers have it from somewhere they
+      do not own, a buffer of the parser or an array on the stack.
+      <code class="methodname">ELObj<wbr>.make_<wbr>string_<wbr>adopt</code> takes a buffer
+      as it is and is right only for one that already lies on that
+      page and is not written again
+      (<a class="xref" href="dev-values.html#dev-values-host">Section 8.14.1</a>).</p>
+</section>
+<section id="dev-values-numbers" class="section">
+<h2 class="title"><span class="label">8.4. </span>Numbers, Lengths and Quantities</h2>
+<p class="para">The user's book introduces lengths as numbers with a unit
+      (<a class="xref" href="quantities.html#quantities-lengths">Section 6.1, “Lengths with units” in <cite>User's Guide</cite></a>). In the engine a number is
+      one of four arms, by two questions: is it exact, and has it a
+      dimension. <code class="classname">IntegerObj</code> is exact without
+      one, <code class="classname">RealObj</code> inexact without one,
+      <code class="classname">LengthObj</code> an exact length in the units of
+      the run (<code class="methodname">Interpreter<wbr>.get_<wbr>units_<wbr>per_inch</code>:
+      72000 to the inch for most backends), and
+      <code class="classname">QuantityObj</code> a real with any dimension,
+      which is what the product of two lengths is.
+      <code class="methodname">ELObj<wbr>.quantity_<wbr>value</code> answers all four in
+      one shape, a <code class="classname">QuantityValue</code> with
+      <code class="constant">QT_LONG</code> or <code class="constant">QT_DOUBLE</code>
+      and the dimension, and the arithmetic of
+      <code class="classname">Primitive</code> is written against that.</p>
+<p class="para">Two questions are asked of a number, and they differ on
+      purpose. <code class="methodname">ELObj<wbr>.is_real</code> is true of an
+      integer, a real and a quantity of dimension 0;
+      <code class="methodname">ELObj<wbr>.quantity_<wbr>value</code> answers for a
+      length too. So a length is a quantity and not a number:
+      <code class="literal">(number? 12pt)</code> is false and
+      <code class="literal">(quantity? 12pt)</code> true, as in the original,
+      and a procedure says which of the two it asked by the message it
+      gives for a wrong argument.</p>
+<p class="para">A number written with a unit that the reader does not know
+      yet, because <code class="literal">define<span class="nb">-u</span>nit</code> may stand behind its
+      use, is an <code class="classname">UnresolvedLengthObj</code> or
+      <code class="classname">UnresolvedQuantityObj</code> with a pointer to
+      the unit. <code class="methodname">ELObj<wbr>.resolve_<wbr>quantities</code> makes
+      the number of it when the definitions are in, and says
+      "undefinedQuantity" for a unit that never was defined.</p>
+</section>
+<section id="dev-values-callable" class="section">
+<h2 class="title"><span class="label">8.5. </span>What Can Be Called</h2>
+<p class="para"><span id="dev-values-callable-indexterm-1" class="indexterm"></span>Five arms are procedures to a stylesheet
+      (<code class="methodname">ELObj<wbr>.is_<wbr>function</code>). Each answers its
+      <code class="classname">Signature</code>: how many arguments it needs,
+      how many more it takes, whether any number may follow, and its
+      keywords. The compiler holds a call against it
+      (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">ClosureObj</code></dt>
+<dd class="listitem"><p class="para">A <code class="literal">lambda</code> that was evaluated: its
+            code and the values it closed over
+            (<code class="property">display</code>).
+            <code class="methodname">ELObj.call</code> pushes a frame of the
+            virtual machine and answers the code;
+            <code class="methodname">ELObj<wbr>.tail_call</code> moves the
+            arguments down over the caller's and answers the code
+            without a new frame.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">PrimitiveObj</code></dt>
+<dd class="listitem"><p class="para">A procedure of the engine: a number,
+            <code class="property">prim_id</code>, and the identifier it was
+            installed under, which is asked for its name when a message
+            needs one. <code class="methodname">ELObj<wbr>.prim_call</code> hands
+            both to <code class="methodname">Primitive<wbr>.dispatch</code>
+            (<a class="xref" href="dev-values.html#dev-values-primitives">Section 8.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ApplyFn</code>, <code class="literal">CallCCFn</code>, <code class="classname">ContinuationObj</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">apply</code> and
+            <code class="literal">call<span class="nb">-w</span>ith-<wbr>current-<wbr>continuation</code> are no
+            primitives, because they do not answer a value: they
+            rearrange the stacks of the machine and go on
+            (<code class="methodname">ELObj<wbr>.apply_call</code>,
+            <code class="methodname">ELObj<wbr>.callcc_call</code>). A continuation
+            can only be used to leave: it remembers how high the two
+            stacks stood, and
+            <code class="methodname">ELObj<wbr>.continuation_call</code> cuts them
+            back to there. One that is called after the call that made
+            it has returned says "continuationDead". The second and
+            third exist only with the option <code class="option"><span class="nb">-2</span></code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-values-nodelists" class="section">
+<h2 class="title"><span class="label">8.6. </span>Node Lists</h2>
+<p class="para"><span id="dev-values-nodelists-indexterm-1" class="indexterm"></span><span id="dev-values-nodelists-indexterm-2" class="indexterm"></span>A node list is the value a stylesheet works with most, and the
+      one that costs most where it is made carelessly. One record
+      serves every node list:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> NodeListObj (nodes: ref[Array[ref[GroveNode]?]]?, start: i32, named: i32,
+                    prefix: ref[Array[int]]?, gen: ref[SelectGen]?, single: ref[GroveNode]?)</code></pre>
+<p class="para">The fields are read together, and which of them are set makes
+      four shapes.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">One node: <code class="property">single</code></dt>
+<dd class="listitem"><p class="para"><code class="methodname">ELObj<wbr>.make_<wbr>node_<wbr>singleton</code>
+            puts the node into the value itself, and
+            <code class="property">nodes</code>, <code class="property">prefix</code>
+            and <code class="property">gen</code> are null.
+            <code class="literal">current<span class="nb">-n</span>ode</code> is called for nearly every
+            expression of a rule, and with this shape it is one
+            allocation. A null node in that field is the empty
+            list.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An array: <code class="property">nodes</code> from <code class="property">start</code></dt>
+<dd class="listitem"><p class="para">The members are the elements of the array from
+            <code class="property">start</code> on.
+            <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code> is the same array with
+            <code class="property">start</code> one higher
+            (<code class="methodname">ELObj<wbr>.node_<wbr>list_rest</code>): nothing is
+            copied, so walking a list to its end costs a value a
+            step.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An array of runs: <code class="property">prefix</code></dt>
+<dd class="listitem"><p class="para">The children of an element are, to the standard, one
+            node for every character of its text. The grove keeps a run
+            of characters as one node
+            (<a class="xref" href="dev-grove.html">Chapter 6</a>), and a list that held a
+            pointer for every character would be a hundred times the
+            text. So the array holds the runs, and
+            <code class="property">prefix</code> says at which position of the
+            list each member begins, with one more entry for the total.
+            <code class="property">start</code> and the index of
+            <code class="methodname">ELObj<wbr>.node_<wbr>list_node</code> then count
+            characters; the member is found by a binary search
+            (<code class="methodname">ELObj<wbr>.locate_<wbr>member</code>), and the
+            node of one character is made
+            (<code class="methodname">GroveNode<wbr>.char_view</code>) only when a
+            caller asks for that position. A list with no prefix and a
+            list whose members all stand for one position mean the
+            same.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A list not yet walked: <code class="property">gen</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-values-nodelists-indexterm-3" class="indexterm"></span><span id="dev-values-nodelists-indexterm-4" class="indexterm"></span>The array is there and empty, and a
+            <code class="classname">SelectGen</code> knows how to fill it:
+            <code class="constant">GEN_SELECT</code> by holding the members of
+            another list against a pattern
+            (<code class="literal">select-<wbr>elements</code>),
+            <code class="constant">GEN_CONCAT</code> by taking two lists one
+            after the other (<code class="literal">node<span class="nb">-l</span>ist</code>), and
+            <code class="constant">GEN_CHILDREN</code>,
+            <code class="constant">GEN_DESCENDANTS</code>,
+            <code class="constant">GEN_PRECED</code>,
+            <code class="constant">GEN_FOLLOW</code> by walking the grove from
+            each member of a list. Every accessor first asks the
+            generator for as much as it needs
+            (<code class="methodname">ELObj<wbr>.force_gen</code>):
+            <code class="literal">node<span class="nb">-l</span>ist-<wbr>empty?</code> for one member,
+            <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> for all. A stylesheet
+            that asks whether an element has a child of some name pays
+            for the children up to the first that matches.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What a generator does is the original's, object for object;
+      the original walks lazily everywhere, and an eager array in any of these places makes a stylesheet quadratic in the width of an element or the length of a list. Three decisions in
+      it are measurements and are said at the code: a select stops
+      exactly where it was asked to, because each of its steps runs a
+      pattern, while a walk along an axis doubles what it has when it
+      is asked for more, so that a caller who steps through a whole
+      list pays once; a concatenation of concatenations is flattened in
+      one pass through all levels
+      (<code class="methodname">ELObj<wbr>.concat_fill</code>), which is what makes
+      a fold that appends one node at a time linear; and
+      <code class="literal">children</code> of a list whose members have at most
+      <code class="constant">AXIS_EAGER_MAX</code> children together is made as
+      an array at once
+      (<code class="methodname">ELObj<wbr>.make_<wbr>children_<wbr>eager</code>), because a
+      generator costs more than eight pointers.</p>
+<p class="para"><code class="property">named</code> makes a list a named node list
+      (<a class="xref" href="groves.html#groves-named">Section 14.6, “Named node lists” in <cite>User's Guide</cite></a>): <code class="constant">NNL_ELEMENTS</code>,
+      <code class="constant">NNL_ATTRIBUTES</code> and the others say by which
+      property a member is found and through which table a name is
+      folded first. It is the kind of the list and no second arm,
+      since every routine that asks for a node list would need the
+      second arm too. A list derived from a named one is an ordinary
+      list.</p>
+<p class="para">Code outside the module does not look into the record. It
+      asks <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>is_<wbr>empty</code>,
+      <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>count</code> and
+      <code class="methodname">ELObj<wbr>.node_<wbr>list_node</code> where it means
+      positions, and <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member_<wbr>count</code>,
+      <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member</code> and
+      <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member_skip</code> where a run
+      of characters may be taken as one thing, which is cheaper by the
+      length of the text (<a class="xref" href="dev-values.html#dev-values-shapes">Section 8.14.11</a>).</p>
+</section>
+<section id="dev-values-sosofos" class="section">
+<h2 class="title"><span class="label">8.7. </span>Sosofos and Flow Objects as Values</h2>
+<p class="para"><span id="dev-values-sosofos-indexterm-1" class="indexterm"></span>A sosofo is a description of what is to be made, and stays one
+      until the rule has returned (<a class="xref" href="sosofos.html#sosofos-why">Section 10.5, “Why it is made this way” in <cite>User's Guide</cite></a>). The
+      value is small: a kind and two pointers,
+      <code class="property">parts</code> and <code class="property">aux</code>, whose
+      meaning the kind decides.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 31%"><col style="width: 31%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col"><code class="property">parts</code></th>
+<th class="entry" scope="col"><code class="property">aux</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SOSO_APPEND</code> (an empty one is the empty sosofo)</td>
+<td class="entry">the sosofos, in order</td>
+<td class="entry">nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LITERAL</code></td>
+<td class="entry">nothing</td>
+<td class="entry">the string</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_<wbr>CHILDREN</code>, <code class="constant">SOSO_PROCESS_<wbr>CHILDREN_TRIM</code>, <code class="constant">SOSO_PROCESS_<wbr>NODE_LIST</code>, <code class="constant">SOSO_PROCESS_NODE</code></td>
+<td class="entry">the processing mode that was current when the sosofo was made</td>
+<td class="entry">the node list, or the one node as a list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_NEXT_<wbr>MATCH</code>, <code class="constant">SOSO_PAGE_<wbr>NUMBER</code></td>
+<td class="entry">nothing</td>
+<td class="entry">nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_FLOWOBJ</code></td>
+<td class="entry">the content</td>
+<td class="entry">a <code class="classname">FlowObjBox</code> with the flow object</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LABEL</code>, <code class="constant">SOSO_CONTENT_MAP</code>, <code class="constant">SOSO_DISCARD_<wbr>LABELED</code></td>
+<td class="entry">a <code class="classname">SosofoCtlRec</code>: the symbol or the map, and the place in the stylesheet</td>
+<td class="entry">the sosofo it is about</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PAGE_TYPE</code></td>
+<td class="entry">two sosofos: the one for the page asked for, the one for the others</td>
+<td class="entry">an integer: first page or front page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_CURRENT_<wbr>NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry">nothing</td>
+<td class="entry">the node as a list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_GENERAL_<wbr>INDIRECT</code>, <code class="constant">SOSO_NUMBER_<wbr>INDIRECT</code></td>
+<td class="entry">the generated objects, or one with its format and numbers</td>
+<td class="entry">the procedure, or nothing</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two of these put into <code class="property">parts</code> what is no
+      array of values: a processing mode, and a
+      <code class="classname">SosofoCtlRec</code>. The field is the place for
+      it because there is no third one, and only the routine that walks
+      a sosofo, <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code>,
+      and the accessor <code class="methodname">ELObj<wbr>.sosofo_ctl</code> read
+      it back as what it is. A new kind of sosofo that needs a third
+      thing packs it the same way, behind one of the two.</p>
+<p class="para"><span id="dev-values-sosofos-indexterm-2" class="indexterm"></span><code class="classname">FlowObj</code> is what a <code class="literal">make</code>
+      evaluated to: the class as a number
+      (<code class="constant">FOC_PARAGRAPH</code>,
+      <code class="constant">FOC_ELEMENT</code> and so on;
+      <code class="constant">FOC_UNKNOWN</code> for a declared class no backend
+      of the run has, <code class="constant">FOC_MACRO</code> for one a
+      stylesheet defined), the strings the classes of the
+      transformation take (<code class="property">gi</code>,
+      <code class="property">atts</code>, <code class="property">system_id</code>,
+      <code class="property">data</code> and the others, set by name through
+      <code class="methodname">FlowObj<wbr>.set_char</code>), the style, and the
+      characteristics that are not inherited
+      (<code class="property">dnic</code>, <code class="property">nic</code>,
+      <code class="property">nic_code</code>). It is a record and no arm, and
+      it does double duty: the same record, in a
+      <code class="classname">FlowObjBox</code>, is the value an identifier is
+      bound to by <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>, which
+      is how a <code class="literal">make</code> finds its class. Which class
+      takes which keyword, and how the characteristics are worked out
+      when the flow object is processed, is
+      <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a> and
+      <a class="xref" href="dev-processing.html#dev-processing-characteristic">Section 10.10.9</a>.</p>
+<p class="para">A <code class="classname">GeneratedObj</code> is a number the layout
+      will know and the stylesheet does not yet: the page number
+      (<code class="constant">GEN_PAGE_<wbr>NUMBER</code>) or the pages a node takes
+      (<code class="constant">GEN_TOTAL_<wbr>NODE_<wbr>PAGES</code>). The indirect sosofos
+      are made of them.</p>
+</section>
+<section id="dev-values-printing" class="section">
+<h2 class="title"><span class="label">8.8. </span>Equality and the Printed Form</h2>
+<p class="para"><span id="dev-values-printing-indexterm-1" class="indexterm"></span><code class="methodname">ELObj<wbr>.equal</code> is
+      <code class="literal">equal?</code>: the same object, or
+      <code class="methodname">ELObj<wbr>.is_<wbr>equal</code>, which compares what the
+      two hold. <code class="methodname">ELObj.eqv</code> differs for a vector
+      alone, which is equivalent only to itself. Both are the
+      original's, with what is odd in it, because a stylesheet written
+      for it may lean on that:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">two strings with the same text are equivalent, not only
+          equal;</p>
+</li>
+<li class="listitem"><p class="para">a string of one character is equal to that character, and
+          the character is not equal to the string: the string's
+          comparison takes anything with text in it, the character's
+          takes a character;</p>
+</li>
+<li class="listitem"><p class="para">an integer is equal to no real, <code class="literal">2</code> not
+          to <code class="literal">2.0</code>;</p>
+</li>
+<li class="listitem"><p class="para">a length is equal to a quantity of the same value and
+          dimension 1;</p>
+</li>
+<li class="listitem"><p class="para">two node lists, two sosofos, two styles are equal only
+          if they are the same object
+          (<code class="literal">node<span class="nb">-l</span>ist=?</code> is the procedure that
+          compares node lists).</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="methodname">ELObj<wbr>.print</code> writes a value into an
+      <code class="classname">OutputCharStream</code>, which is an array of
+      code points. It is what a message shows of a wrong argument and
+      what the external procedure <code class="literal">debug</code> says
+      (<a class="xref" href="expressions.html#expressions-workbench">Section 2.1, “A workbench” in <cite>User's Guide</cite></a>). A real is written as
+      C's <code class="literal">%g</code> writes it, by a routine of the module's
+      own (<code class="methodname">ELObj<wbr>.print_<wbr>double</code>); a length in
+      points, a quantity with its dimension behind the unit. What has
+      no written form is "unknown object" and its address:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> debug (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
+(debug (list <span class="n">1</span> <span class="n">2.5</span> <span class="n">12pt</span> (* <span class="n">2pt</span> <span class="n">3pt</span>) <span class="s">"a\"b"</span> <span class="n">#\a</span> 'sym <span class="a">key:</span> <span class="n">#t</span>))
+(debug (current-node))</code></pre>
+<pre class="screen">
+dazzle:ask.dsl:9:12:I: debug "(1 2.5 12pt 6pt2 "a\"b" #\a sym key: #t)"
+dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
+<p class="para">A test that compares messages replaces that number
+      (<code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code> does).</p>
+</section>
+<section id="dev-values-memory" class="section">
+<h2 class="title"><span class="label">8.9. </span>Where a Value Lies, and When Its Memory Is Given Back</h2>
+<p class="para"><span id="dev-values-memory-indexterm-1" class="indexterm"></span>The original frees a value when its collector finds that
+      nothing reaches it. This engine has no collector. Memory is
+      allocated in regions and a region is given back whole
+      (<a class="xref" href="dev-port.html">Chapter 4</a> says what that means for the whole
+      program), so the question "when is this value freed" is the
+      question "on which region was it made". There are six answers,
+      and a seventh that is a stretch of one of them.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 33%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Region</th>
+<th class="entry" scope="col">Who has it</th>
+<th class="entry" scope="col">What lies on it, and until when</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the run's arena</td>
+<td class="entry"><code class="property">host</code> of the interpreter; <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code></td>
+<td class="entry">The interpreter, the identifiers and symbols, the compiled code, the primitives, the value of every definition, the grove, languages, page models, the number cache. Until the run ends.</td>
+</tr>
+<tr class="row"><td class="entry">a rule's bracket</td>
+<td class="entry"><code class="property">eval_region</code>, set by <code class="methodname">ProcessContext<wbr>.process_node</code> around the rule of one node</td>
+<td class="entry">Every value the evaluation of that rule makes, the sosofo it answers with, the virtual machines made on the way. Until the node is processed, its children included.</td>
+</tr>
+<tr class="row"><td class="entry">a frame's span</td>
+<td class="entry">the columns of <code class="classname">FrameMark</code></td>
+<td class="entry">What the body of one procedure allocated on the bracket's region, from where the region stood when the procedure was entered. Until the procedure returns, if nothing of it can be reached then.</td>
+</tr>
+<tr class="row"><td class="entry">the bracket's memo region</td>
+<td class="entry"><code class="property">memo_region</code>; <code class="methodname">Interpreter<wbr>.memo_host</code></td>
+<td class="entry">The text of a string that was put together later than it was made. With the bracket.</td>
+</tr>
+<tr class="row"><td class="entry">the bracket's view region</td>
+<td class="entry"><code class="property">view_region</code>; <code class="methodname">Interpreter<wbr>.view_host</code></td>
+<td class="entry">The arrays of node lists that are filled as they are asked. With the bracket, and for a list a frame made and dropped, with the frame.</td>
+</tr>
+<tr class="row"><td class="entry">the evacuation region</td>
+<td class="entry"><code class="property">evac_region</code>; <code class="methodname">Interpreter<wbr>.get_<wbr>evac_<wbr>region</code></td>
+<td class="entry">The copy of a result while the frame it was made in is given back. Empty between two uses.</td>
+</tr>
+<tr class="row"><td class="entry">a region of one call</td>
+<td class="entry">a primitive that calls a procedure, such as <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code></td>
+<td class="entry">What that call made. Until it has answered.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-values-memory-indexterm-2" class="indexterm"></span>Code that makes a value does not choose among these. It asks
+      <code class="methodname">Interpreter<wbr>.get_host</code>, which answers the
+      evaluation region where one is set and the run's arena otherwise:
+      while a stylesheet is loaded and compiled, everything is
+      permanent; while a rule is carried out, everything is the rule's.
+      A primitive is handed that page as <code class="literal">host</code>. The
+      exceptions name their page themselves, and each is a thing that
+      must outlive the rule: an interned name, the value of a
+      definition, a memo (<a class="xref" href="dev-values.html#dev-values-permanent">Section 8.14.2</a>).</p>
+<p class="para">Regions nest as the processing does. The bracket of a node is
+      an exclusive page of the region that was current, so it goes with
+      it at the latest; its memo and view regions are exclusive pages
+      of the bracket. A value on an inner region may refer to one on an
+      outer region, and to the run's arena, and never the other way
+      round. What the bracket is made of on the side of the processing
+      -- when it is kept beyond its node, what a session keeps of it --
+      is <a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>.</p>
+<p class="para">One rule of a stylesheet shows the travel:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    (literal (string-append (number-&#62;string (child-number)) <span class="s">". "</span>))
+    (process-children)))</code></pre>
+<p class="para">When a <code class="tag">title</code> is processed, a bracket is opened.
+      <code class="literal">child-<wbr>number</code> makes an integer on it,
+      <code class="literal">number<span class="nb">-&#62;</span>string</code> and
+      <code class="literal">string-<wbr>append</code> a string each,
+      <code class="literal">literal</code> and <code class="literal">process-<wbr>children</code>
+      a sosofo each, the <code class="literal">make</code> a
+      <code class="classname">FlowObj</code> and a sosofo around the two. The
+      machine answers that last sosofo, and the processing walks it:
+      the paragraph is begun at the backend, the characters of the
+      string are handed over, the children are processed, each in a bracket inside this
+      one. Then the bracket is given back, and of everything the rule
+      made nothing is left. Only the number cache remembers the
+      <code class="tag">title</code>, and it lies on the run's arena.</p>
+<section id="dev-values-frames" class="section">
+<h3 class="title"><span class="label">8.9.1. </span>A Frame's Span: the Frame Mark</h3>
+<p class="para"><span id="dev-values-frames-indexterm-1" class="indexterm"></span>A bracket is enough for a stylesheet that formats a document.
+        It is not enough for one that generates code: a rule of such a
+        stylesheet calls thousands of procedures, most of which build a
+        list or a string, take one thing from it and return, and all of
+        that would stand until the rule is done. So inside a bracket
+        every frame of the virtual machine is a span of its own. When a
+        closure is called, <code class="methodname">VM.push_<wbr>frame</code> calls
+        <code class="methodname">FrameMark.push</code>, which notes where the
+        region's bump pointer stands: the mark. When the frame returns,
+        <code class="methodname">FrameMark.pop</code> puts the pointer back to
+        the mark, and everything the body allocated is free again. A
+        region for every frame would cost too much; a mark costs a few
+        stores.</p>
+<p class="para">Putting the pointer back is sound only if nothing above the
+        mark can be reached afterwards, and the module is the test for
+        that. It does not look for references. It asks six questions
+        that cost a comparison each and are true only where no
+        reference can exist, and rewinds when all six hold.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Valid.</em> The mark was taken on the
+            region that is still the evaluation region. Every change of
+            that region raises a generation number
+            (<code class="methodname">FrameMark<wbr>.region</code>, called by
+            <code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code>), and
+            a frame of another generation is left alone.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The chain.</em> The page the mark lies
+            on is still part of the region, and the pages the frame
+            added behind it go back with it. The runtime's
+            <code class="methodname">Page.rewind</code> checks this and
+            changes nothing where it does not hold.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Exclusive.</em> No allocation too large
+            for a page was made inside the span. Such a block has a
+            page of its own, entered in a list at the page it was asked
+            from, and that list must stand as the push saw it, for the
+            mark's page and for the region's first page.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The result.</em> The value the frame
+            returns does not lie in the span
+            (<code class="methodname">FrameMark<wbr>.in_span</code>): an address
+            compared with the mark and with the pages behind it. It is
+            the one way out of a frame that the frame itself owns, and
+            the one condition a caller can lift
+            (<a class="xref" href="dev-values.html#dev-values-evacuation">Section 8.9.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Quiet.</em> Nothing was published while
+            the frame ran. A publication is a store that could have put
+            a pointer to something in the span into an object that
+            outlives it. There is one counter for all frames,
+            <code class="constant">FM_EPOCH</code>, and a frame compares it with
+            what it was at its push. That is enough because of how
+            frames nest: while a frame is live, only it and the frames
+            it called run, and the span of every frame around it
+            contains its own.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No backfill.</em> The region's first
+            page served no allocation while the frame ran.
+            <code class="methodname">Page.allocate</code> takes from the page
+            it is called on while that page has room, and every
+            constructor of a value calls it on the region's first page.
+            So the end of the region is not the only place where new
+            objects appear: a first page with a few free bytes hands
+            out small objects <em class="emphasis">below</em> every live
+            mark, and a rewind above them would leave them pointing at
+            freed memory. The first page's bump pointer is compared
+            with what it was at the push.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-values-frames-indexterm-2" class="indexterm"></span>Condition 5 is the one that other code has to keep, because
+        the stores are not in this module. Each place that writes into
+        an object which may be older than the running frame tells the
+        mark: <code class="methodname">FrameMark<wbr>.publish</code> where the
+        store is one that always can, and
+        <code class="methodname">FrameMark<wbr>.store</code> with the object
+        written into where that depends on the object.
+        <code class="methodname">FrameMark<wbr>.store_on</code> decides by the
+        target. An object on another region can never come to hold a
+        pointer into the span by growing: what it grows by is allocated
+        on its own region. An object inside the innermost frame's span
+        dies with the span. Only a target on the evaluation region and
+        below that mark publishes. The places that tell the mark are
+        few, and the list is in <a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>.</p>
+<p class="para">The state of the mark is one block of memory,
+        <code class="property">frame_mark</code> of the interpreter, made by
+        <code class="methodname">FrameMark<wbr>.create</code> and copied into every
+        <code class="classname">VM</code>; a null block is the mark switched
+        off, and every hook begins with that test. The block holds a
+        few words for the whole (<code class="constant">FM_HEAD</code> the
+        region, <code class="constant">FM_GEN</code>,
+        <code class="constant">FM_EPOCH</code>, <code class="constant">FM_TOP</code> the
+        innermost live frame, <code class="constant">FM_REWOUND</code> the
+        rewinds done) and then <code class="constant">FM_COLS</code> words for
+        each of <code class="constant">FM_MAX_<wbr>DEPTH</code> frames: the mark's
+        page and address (<code class="constant">FC_PAGE</code>,
+        <code class="constant">FC_OFF</code>), the two lists of condition 3, the
+        first page's pointer of condition 6, the generation and the
+        counter, and the same again for the view region. A frame deeper
+        than the block has columns for is counted and not marked. The
+        layout as one block, addressed by offsets, is a measurement and
+        not a taste: the hooks run for every call a stylesheet makes,
+        and a field that is added goes into the block.</p>
+<p class="para"><span id="dev-values-frames-indexterm-3" class="indexterm"></span>An evaluation may run inside another. A primitive that calls a
+        procedure, the forcing of a definition, a characteristic worked
+        out while a flow object is processed: each runs on a machine of
+        its own, which counts its frames from one. Their columns must
+        not be those of the frames that are live around them.
+        <code class="methodname">VM.eval</code> therefore moves the base of
+        the columns behind the innermost live frame
+        (<code class="methodname">FrameMark<wbr>.nest_<wbr>under</code>) and puts it
+        back when it is done
+        (<code class="methodname">FrameMark<wbr>.nest_back</code>). A primitive
+        that also changes the region, as
+        <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> does for each member, keeps
+        the generation and the counter as well and restores all four
+        (<code class="methodname">FrameMark.nest</code>,
+        <code class="methodname">FrameMark<wbr>.unnest</code>): what the inner
+        evaluation stored, it stored into objects of its own region,
+        which is gone.</p>
+</section>
+<section id="dev-values-evacuation" class="section">
+<h3 class="title"><span class="label">8.9.2. </span>A Result Carried Out of Its Frame</h3>
+<p class="para"><span id="dev-values-evacuation-indexterm-1" class="indexterm"></span>Most frames that cannot be rewound fail condition 4 alone: a
+        procedure builds a list and returns it. For those,
+        <code class="methodname">FrameMark.pop</code> answers true -- "held by
+        its result, and not rewound". Three places pop a frame. Two of
+        them know the value the frame yields and ask
+        <code class="methodname">FrameMark.pop</code> with it: the
+        <code class="literal">Return</code> arm of <code class="classname">Insn</code>
+        and <code class="methodname">ELObj<wbr>.prim_<wbr>tail_call</code>, the tail
+        call of a primitive. Both hand the result to
+        <code class="methodname">ELObj<wbr>.evacuate</code> where the answer is
+        true, before <code class="methodname">VM.pop_<wbr>frame</code>, because
+        the evacuation finds the leaving frame by the machine's
+        <code class="property">csp</code>. The third,
+        <code class="methodname">ELObj<wbr>.continuation_call</code>, has no
+        result of one frame to report and says
+        <code class="methodname">FrameMark<wbr>.pop_<wbr>unknown</code>, which is a
+        publication and nothing else
+        (<a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>). A true answer is an
+        offer and no duty: a caller that leaves it alone has a frame
+        that was not rewound, whose span stands until a frame around
+        it is given back or the bracket is, and nothing is wrong.
+        <code class="methodname">ELObj<wbr>.evacuate</code> itself declines so
+        whenever one of its tests fails. Where all of them hold, it
+        takes the result
+        out of the span, rewinds the frame
+        (<code class="methodname">FrameMark<wbr>.rewind_at</code>) and makes the
+        result again at the mark. A string is carried over on the
+        stack; anything else is copied to the evacuation region and
+        from there back
+        (<code class="methodname">ELObj<wbr>.evac_<wbr>clone</code>). What the result
+        refers to outside the span is older than the frame and is kept
+        as it is. An object that is reached twice is copied once: the
+        first copy leaves a forwarding address in the dead original, so
+        a list that shares a tail still shares it.</p>
+<p class="para">It is tried only where it can pay and cannot go wrong, in
+        this order:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="methodname">ELObj<wbr>.evac_kind</code>: the result is
+            of a kind that can be copied at all. A node list with a
+            generator, a closure, a sosofo are turned away before a
+            page is looked at.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">FrameMark<wbr>.span_<wbr>collect</code>: the
+            span has not run on over more pages than
+            <code class="constant">FM_SPAN_<wbr>LIMIT</code> says (16 unless
+            <code class="envar">DAZZLE_<wbr>EVACUATE</code> says another number). The
+            pages are walked once and remembered, since every later
+            question "does this lie in the frame" would walk them
+            again.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ELObj<wbr>.evac_ok</code>: everything the
+            result reaches inside the span can be copied, and it is not
+            too much: a string of up to 1000 characters, a string not
+            yet put together of up to 100 parts, pairs, numbers and
+            characters, a node list without a generator whose array has
+            at most 64 members and lies outside the span as its nodes
+            do; 2000 objects in all.</p>
+</li>
+<li class="listitem"><p class="para">The span holds clearly more than the result
+            (<code class="methodname">FrameMark<wbr>.span_at</code>): a list built
+            by a recursion that is no tail call would be copied at
+            every level otherwise.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">FrameMark<wbr>.can_<wbr>rewind</code>:
+            conditions 2 and 3 hold, asked before anything is copied,
+            because a result that was copied out and a frame that then
+            stays would be a result made twice. If the rewind fails all
+            the same, the program ends with status 3 and says so; it
+            does not go on with a value in two places.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="methodname">ELObj<wbr>.evac_ok</code> is a list of kinds
+        and of the pointers in each, and it is closed: what it does not
+        name is not carried out
+        (<a class="xref" href="dev-values.html#dev-values-evac">Section 8.14.5</a>).</p>
+</section>
+<section id="dev-values-memo" class="section">
+<h3 class="title"><span class="label">8.9.3. </span>Memos: What Is Filled Later Than It Is Made</h3>
+<p class="para"><span id="dev-values-memo-indexterm-1" class="indexterm"></span><span id="dev-values-memo-indexterm-2" class="indexterm"></span>Two kinds of value are completed after they are made: a string
+        that is put together at its first use, and a node list that is
+        filled as it is asked. The storage they are completed with has
+        to live as long as the value. The usual way to say that in this
+        code is <code class="literal">Page.get(value)</code>, "the region the
+        value lies on", and against brackets it is right. Against the
+        frame mark it is not, because within one region that answer is
+        the region's <em class="emphasis">end</em>: the buffer of a list
+        made three frames up would be allocated inside the span of the
+        frame that happens to ask, and be gone when that frame
+        returns.</p>
+<p class="para">So such storage lies beside the evaluation region and never
+        at its end, and one function says where.
+        <code class="methodname">Interpreter<wbr>.memo_host</code>, given the page a
+        value is made on, answers: that page, where the mark is off;
+        the bracket's memo region, where the value is made on the
+        current evaluation region; and the run's arena in every other
+        case. The last case is what makes a value that is forced with
+        the evaluation region taken out of play -- the value of a
+        definition -- keep its memo for good. A string not yet put
+        together takes its answer with it when it is made
+        (<code class="property">memo</code> of <code class="classname">StrCatObj</code>,
+        from <code class="methodname">ELObj<wbr>.make_<wbr>strcat</code>), because the
+        routine that fills it later has the value and no
+        interpreter.</p>
+<p class="para"><span id="dev-values-memo-indexterm-3" class="indexterm"></span>The arrays of a node list (<code class="property">out</code>,
+        <code class="property">prefix</code> and <code class="property">path</code> of
+        its <code class="classname">SelectGen</code>) go to
+        <code class="methodname">Interpreter<wbr>.view_host</code>: the bracket's
+        view region under the same condition, else what
+        <code class="methodname">Interpreter<wbr>.memo_host</code> says. The view
+        region has a mark of its own in every frame, taken together
+        with the frame's, and when a frame is rewound the view region
+        is put back to that mark too
+        (<code class="methodname">FrameMark<wbr>.rewind_<wbr>views</code>): every list
+        the frame made died with it, so their arrays may go. One thing
+        can forbid that. A list that is older than the frame and is
+        asked for more inside it grows its array above the frame's
+        view mark, and that array belongs to a list that lives on.
+        Every routine that grows such an array therefore calls
+        <code class="methodname">FrameMark<wbr>.view_<wbr>grows</code> with the
+        generator first, and it takes the view mark away from every
+        live frame that is younger than the list. Without the view region the arrays of all lists of a rule would stand until the rule is done.</p>
+<p class="para">A string put together on the memo region, or a list filled
+        on the view region, is a store into an older object like any
+        other and would be a publication. It is none, because the
+        target of the store was chosen so that it cannot be: a pointer
+        from the value into the memo region points at something that
+        lives at least as long as the value. That is the whole reason
+        for the seam, and why it is on exactly when the mark is. The
+        fills still call <code class="methodname">FrameMark<wbr>.store</code> with
+        the array, for the cases where the function answered the
+        value's own page.</p>
+</section>
+<section id="dev-values-switches" class="section">
+<h3 class="title"><span class="label">8.9.4. </span>Switching the Mark Off, and Seeing That It Is On</h3>
+<p class="para"><span id="dev-values-switches-indexterm-1" class="indexterm"></span><span id="dev-values-switches-indexterm-2" class="indexterm"></span>Conditions 1 to 4 and 6 are arguments about addresses the frame
+        owns. Condition 5 rests on every store having been found, and
+        nothing proves that: a store nobody told the mark of shows only
+        when an output differs. The mark is therefore on by default
+        <em class="emphasis">and</em> can be switched off, and the switch is
+        part of the design. With the environment variable
+        <code class="envar">DAZZLE_<wbr>FRAME_MARK</code> set to <code class="literal">0</code>
+        (or to nothing), or with the option
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>rame<span class="nb">-m</span>ark</code>
+        (<code class="methodname">Interpreter<wbr>.disable_<wbr>frame_mark</code>),
+        there is no block: no frame is marked,
+        <code class="methodname">FrameMark.pop</code> answers false, and
+        <code class="methodname">Interpreter<wbr>.memo_host</code> answers the
+        value's own page, so the memo seam is off with it. A run that
+        writes a wrong file with the mark and the right one without it
+        has named the mechanism; that is the first thing to try.</p>
+<p class="para">Two more variables switch parts of it:
+        <code class="envar">DAZZLE_<wbr>EVACUATE</code> is the number of pages a span
+        may have run on for its result to be carried out, 0 for never;
+        <code class="envar">DAZZLE_<wbr>VIEWS</code><code class="literal">=0</code> leaves the view
+        region out, so that the arrays of node lists go where
+        <code class="methodname">Interpreter<wbr>.memo_host</code> says. And
+        <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code> prints after the run how
+        many frames were rewound. That number is the proof that the
+        mark is on at all: a mark that is silently off passes every
+        comparison of outputs there is. The code generator of
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code>, run by
+        hand in an empty directory with the directories its files go
+        to:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle --frame-mark-stats -t sgml -d tests/dazzle/framemark/spec/scaly.dsl tests/sgml/corpus/scaly/scaly.sgm
+DAZZLE_FRAME_MARK=<span class="n">0</span> dazzle --frame-mark-stats -t sgml -d ...
+DAZZLE_EVACUATE=<span class="n">0</span> dazzle --frame-mark-stats -t sgml -d ...</code></pre>
+<pre class="screen">
+frame-mark: 6808 rewound
+frame-mark: 0 rewound
+frame-mark: 3701 rewound</pre>
+<p class="para">The files written are the same bytes in all three. None of
+        these switches is in the user's book: they are for whoever
+        works on the engine.</p>
+</section>
+</section>
+<section id="dev-values-primitives" class="section">
+<h2 class="title"><span class="label">8.10. </span>The Procedures the Engine Brings</h2>
+<p class="para"><span id="dev-values-primitives-indexterm-1" class="indexterm"></span><span id="dev-values-primitives-indexterm-2" class="indexterm"></span>A stylesheet finds some 650 procedures defined before its first
+      line (<a class="xref" href="appendix-procedures.html#appendix-procedures-list">Section A.2, “Procedures” in <cite>User's Guide</cite></a>). They come from
+      three places. A primitive is written in the engine;
+      <code class="classname">Primitive</code> has all of them. A procedure of
+      the prolog is written in the style language, in
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/<wbr>builtins.dsl</code>,
+      which is loaded before every stylesheet
+      (<a class="xref" href="dev-rules.html#dev-rules-data">Section 9.2</a>); <code class="literal">map</code>,
+      <code class="literal">cadr</code> and the procedures over node lists that
+      the standard itself defines by others are there. And for every
+      inherited characteristic two procedures are made when the
+      characteristic is installed, <code class="literal">inherited-</code> and
+      <code class="literal">actual-</code> with its name
+      (<a class="xref" href="appendix-procedures.html#appendix-procedures-families">Section A.3, “Procedures that come in families” in <cite>User's Guide</cite></a>). To a
+      stylesheet they are all alike, and it may define any of them
+      again. The difference is cost, which the user's book says
+      (<a class="xref" href="groves.html#groves-cost">Section 14.9, “Primitives and the prolog” in <cite>User's Guide</cite></a>), and where a message comes from:
+      an error inside a procedure of the prolog names the primitive it
+      called.</p>
+<p class="para">The original has a class for each primitive. Here a primitive
+      is a number, a constant <code class="literal">PRIM_</code> with its name,
+      and one arm of one dispatch. A call arrives so: the compiled code
+      has the arguments on the stack of the machine and the value of
+      the procedure, a <code class="classname">PrimitiveObj</code>; the
+      instruction for a call of a known primitive, or
+      <code class="methodname">ELObj<wbr>.prim_call</code> for any other, hands
+      <code class="methodname">Primitive<wbr>.dispatch</code> the number, the
+      identifier, the count of the arguments, a pointer to the first
+      of them, the machine, the interpreter and the place of the call
+      in the stylesheet. No frame is pushed for a primitive: its
+      arguments are read where they stand.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> dispatch(id: int, <span class="k">mutable</span> name: ref[Identifier]?, n_args: int,
+                   <span class="k">mutable</span> args: pointer[pointer[ELObj]], <span class="k">mutable</span> ctx: ref[VM],
+                   <span class="k">mutable</span> interp: ref[Interpreter], <span class="k">mutable</span> loc: Location) <span class="k">returns</span> ref[ELObj]
+{
+    <span class="k">let</span> host interp.get_host()
+    <span class="k">let</span> a0: ref[ELObj] *args
+    <span class="k">if</span> id = PRIM_CAR
+    {
+        <span class="k">if</span> a0.is_pair() = <span class="n">false</span>
+            <span class="k">return</span> Primitive.arg_error_not_a_pair(interp, loc, name, <span class="n">0</span>, a0)
+        <span class="k">return</span> a0.get_car() <span class="k">as</span> ref[ELObj]
+    }
+    ...
+    Primitive.dispatch_rest(id, name, n_args, args, ctx, interp, loc)
+}</code></pre>
+<p class="para"><span id="dev-values-primitives-indexterm-3" class="indexterm"></span>The dispatch is in two halves, and the split is a measurement.
+      <code class="methodname">Primitive<wbr>.dispatch</code> has twenty-four arms,
+      those that make up nearly all the calls of a run:
+      <code class="literal">car</code>, <code class="literal">cdr</code>,
+      <code class="literal">null?</code>, <code class="literal">equal?</code>,
+      <code class="literal">cons</code>, <code class="literal">list</code>, the
+      comparisons, <code class="literal">current<span class="nb">-n</span>ode</code>,
+      <code class="literal">gi</code>, <code class="literal">children</code>,
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code>,
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code>,
+      <code class="literal">attribute-<wbr>string</code>,
+      <code class="literal">select-<wbr>elements</code> and a few more. Everything else is
+      one call deeper, in
+      <code class="methodname">Primitive<wbr>.dispatch_rest</code>, a flat sequence
+      of <code class="literal">if id = </code> lines. The first half is kept
+      cheap in two ways that a change can undo without any test
+      noticing (<a class="xref" href="dev-values.html#dev-values-hot">Section 8.14.9</a>).</p>
+<p class="para">The number of the arguments needs no check in an arm. The
+      compiler held the call against the signature, and a call of a
+      value that is known only at run time is held against it when it
+      is made. What an arm checks is the kind of each argument, and it
+      follows a few conventions throughout:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A value is made on <code class="literal">host</code>, which is
+          <code class="methodname">Interpreter<wbr>.get_host</code>. A truth value
+          is <code class="methodname">Interpreter<wbr>.make_bool</code>, the empty
+          list <code class="methodname">Interpreter<wbr>.make_nil</code>: the
+          singletons of the run.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-values-primitives-indexterm-4" class="indexterm"></span>An argument of the wrong kind is
+          <code class="methodname">Primitive<wbr>.arg_<wbr>error</code> with the
+          message, the identifier, the index of the argument counted
+          from 0 and the argument itself. It prints the argument, says
+          the message with the name of the primitive and the number of
+          the argument counted from 1, and answers the error object. An
+          error that is not about one argument is
+          <code class="methodname">Primitive<wbr>.simple_<wbr>error</code>. The messages
+          are those of <code class="classname">InterpreterMessages</code>
+          (<a class="xref" href="dev-interpreter.html#dev-interpreter-messages">Section 7.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">The arm returns what those answered. The error object is
+          a value like another to the dispatch; the caller compares the
+          result with it and ends the evaluation
+          (<code class="methodname">VM.fail</code>). A helper that called
+          another evaluation asks
+          <code class="methodname">Interpreter<wbr>.is_<wbr>error</code> of what came
+          back and hands the error on without a second message.</p>
+</li>
+<li class="listitem"><p class="para">The checks stand in the order the original makes them.
+          With two wrong arguments, the order decides which message a
+          stylesheet's author reads, and the tests compare
+          messages.</p>
+</li>
+<li class="listitem"><p class="para">An optional node is the current node where it is left
+          out: <code class="methodname">VM.get_<wbr>current_node</code>, and
+          <code class="methodname">Primitive<wbr>.simple_<wbr>error</code> with
+          "noCurrentNode" where there is none, as in the evaluation of
+          a definition.</p>
+</li>
+<li class="listitem"><p class="para">Keywords of a primitive arrive among the rest of the
+          arguments. <code class="methodname">Primitive<wbr>.decode_<wbr>key_args</code>
+          takes the syntactic keys the primitive knows and answers, for
+          each, where its value stands; an odd count, an argument that
+          is no keyword and a keyword it does not know are its
+          messages.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-values-primitives-indexterm-5" class="indexterm"></span>A name the stylesheet hands in -- of an element, of an
+          attribute -- is compared with the grove's through
+          <code class="methodname">GiMatch<wbr>.equal</code> and
+          <code class="methodname">AttrLookup<wbr>.index_of</code>, or is folded
+          once with <code class="methodname">Primitive<wbr>.convert_<wbr>general_name</code>
+          before the loop of the arm compares it; never as the
+          stylesheet wrote it. Each way the name that
+          was handed in is folded through the table of the node's
+          grove and compared with the name the parser stored, which is
+          folded already; one side, as a pattern does it
+          (<a class="xref" href="dev-rules.html#dev-rules-fold">Section 9.11.20</a>). In a document that folds
+          names <code class="literal">(attribute-<wbr>string "KIND")</code> finds the
+          attribute <code class="literal">kind</code>; in XML, whose table
+          changes nothing, it answers <code class="literal">#f</code>. A grove
+          made by hand, as a self-test makes one, has no table
+          (<code class="methodname">GroveInfo.of</code> answers null), and
+          there the name is compared as it is.</p>
+</li>
+</ul>
+</div>
+<p class="para">A small one, whole:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> string_ref(host: ref[Page], <span class="k">mutable</span> interp: ref[Interpreter], name: ref[Identifier]?,
+                     <span class="k">mutable</span> obj: ref[ELObj], <span class="k">mutable</span> k_obj: ref[ELObj], loc: Location) <span class="k">returns</span> ref[ELObj]
+{
+    <span class="k">if</span> obj.has_string_data() = <span class="n">false</span>
+        <span class="k">return</span> Primitive.arg_error(interp, loc, InterpreterMessages.notAString(), name, <span class="n">0</span>, obj)
+    <span class="k">if</span> k_obj.is_exact_integer() = <span class="n">false</span>
+        <span class="k">return</span> Primitive.arg_error(interp, loc, InterpreterMessages.notAnExactInteger(), name, <span class="n">1</span>, k_obj)
+    <span class="k">let</span> s obj.string_data(host)
+    <span class="k">let</span> k k_obj.exact_integer_value()
+    <span class="k">if</span> (k &#60; <span class="n">0</span>) <span class="k">or</span> ((k <span class="k">as</span> size_t) &#62;= s.get_size())
+        <span class="k">return</span> Primitive.simple_error(interp, loc, InterpreterMessages.outOfRange())
+    ELObj.make_char(host, s.get(k <span class="k">as</span> size_t))
+}</code></pre>
+<p class="para">The module is ten thousand lines, and nearly all of it is
+      such helpers, in families that follow the standard's clauses.
+      Knowing the families is knowing where to look.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Family</th>
+<th class="entry" scope="col">What to know of it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">lists, booleans, symbols, keywords</td>
+<td class="entry">Small arms, many of them in the first half of the dispatch. <code class="methodname">Primitive<wbr>.build_list</code> makes the pairs of <code class="literal">list</code> from the last argument to the first.</td>
+</tr>
+<tr class="row"><td class="entry">numbers and quantities</td>
+<td class="entry"><code class="methodname">Primitive<wbr>.arith_add</code>, <code class="methodname">Primitive<wbr>.arith_mul</code> and the others compute in whole numbers while both sides are exact and nothing overflows (<code class="methodname">Primitive<wbr>.add_<wbr>overflows</code>, <code class="methodname">Primitive<wbr>.mul_<wbr>overflows</code>) and in reals from then on; the dimension is carried along and a sum of two different dimensions is an error. <code class="methodname">Primitive<wbr>.arith_spec</code> takes over where an operand is a length specification.</td>
+</tr>
+<tr class="row"><td class="entry">strings and characters</td>
+<td class="entry"><code class="literal">string-<wbr>append</code> answers a string not yet put together (<a class="xref" href="dev-values.html#dev-values-strings">Section 8.3</a>). <code class="literal">number<span class="nb">-&#62;</span>string</code>, <code class="literal">string<span class="nb">-&#62;</span>number</code> and <code class="literal">format-<wbr>number</code> have readers and writers of their own. The comparisons that depend on a language ask the current one (<a class="xref" href="dev-values.html#dev-values-languages">Section 8.12</a>).</td>
+</tr>
+<tr class="row"><td class="entry">vectors, <code class="literal">quantity<span class="nb">-&#62;</span>string</code></td>
+<td class="entry">Only with the option <code class="option"><span class="nb">-2</span></code> (<a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1, “What the option <code class="option"><span class="nb">-2</span></code> adds” in <cite>User's Guide</cite></a>).</td>
+</tr>
+<tr class="row"><td class="entry">node lists</td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code>, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code>, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>ef</code>, <code class="literal">node<span class="nb">-l</span>ist</code>, <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code>, <code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code> work on the shapes of <a class="xref" href="dev-values.html#dev-values-nodelists">Section 8.6</a> and keep a list unwalked where they can.</td>
+</tr>
+<tr class="row"><td class="entry">the axes and what a node says</td>
+<td class="entry"><code class="literal">children</code>, <code class="literal">parent</code>, <code class="literal">ancestor</code>, <code class="literal">descendants</code>, <code class="literal">preced</code>, <code class="literal">follow</code>, <code class="literal">select-<wbr>elements</code>, <code class="literal">gi</code>, <code class="literal">data</code>, <code class="literal">attribute-<wbr>string</code>, <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>, the tests for the first and last sibling. Most take a node list or nothing and then mean the current node.</td>
+</tr>
+<tr class="row"><td class="entry">numbering</td>
+<td class="entry"><code class="literal">child-<wbr>number</code>, <code class="literal">element-<wbr>number</code>, <code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code>, <code class="literal">ancestor-<wbr>child-<wbr>number</code>, <code class="literal">hierarchical-<wbr>number</code> and <code class="literal">hierarchical-<wbr>number-<wbr>recursive</code>, over the number cache (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Section 8.11</a>).</td>
+</tr>
+<tr class="row"><td class="entry">entities, notations, named node lists</td>
+<td class="entry"><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code> and its relatives; <code class="literal">named<span class="nb">-n</span>ode</code>, <code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code> and <code class="literal">named-<wbr>node-<wbr>list-<wbr>normalize</code>, which fold a name by the table the kind of the list says.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-p</span>roperty</code> and the nodes of declarations</td>
+<td class="entry">The largest family: <code class="methodname">Primitive<wbr>.node_<wbr>property_<wbr>value</code> answers a property by the class of the node, and the helpers before it make the nodes of the document type that a property leads to -- element types, attribute definitions, content tokens (<a class="xref" href="dev-values.html#dev-values-declarations">Section 8.14.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry">sosofos, styles, spaces</td>
+<td class="entry"><code class="literal">literal</code>, <code class="literal">sosofo-<wbr>append</code>, <code class="literal">process-<wbr>children</code> and the other makers of <a class="xref" href="dev-values.html#dev-values-sosofos">Section 8.7</a>; <code class="literal">merge-<wbr>style</code>; <code class="literal">display-<wbr>space</code> and <code class="literal">inline-<wbr>space</code>, whose keywords come through <code class="methodname">Primitive<wbr>.decode_<wbr>key_args</code>.</td>
+</tr>
+<tr class="row"><td class="entry">page models</td>
+<td class="entry"><code class="methodname">Primitive<wbr>.make_<wbr>model</code> behind the procedures a <code class="literal">define-<wbr>page-<wbr>model</code> is made of. The two messages of this family alone are not generated: <code class="classname">PageModelMessages</code> at the head of the module.</td>
+</tr>
+<tr class="row"><td class="entry">colours</td>
+<td class="entry"><code class="literal">color-<wbr>space</code> and <code class="literal">color</code>: eight kinds of colour space, each converted to device RGB when a colour is made. The functions a CIE space is given are procedures of the stylesheet and are called (<code class="methodname">Primitive<wbr>.apply_<wbr>color_func</code>).</td>
+</tr>
+<tr class="row"><td class="entry">time, glyphs, addresses</td>
+<td class="entry"><code class="literal">time</code> and the comparisons of times written as strings; <code class="literal">glyph<span class="nb">-i</span>d</code> and <code class="literal">glyph-<wbr>subst-<wbr>table</code>; <code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code>, <code class="literal">idref-<wbr>address</code> and the others, which make an <code class="classname">AddressObj</code>.</td>
+</tr>
+<tr class="row"><td class="entry">other documents and files</td>
+<td class="entry"><code class="literal">sgml<span class="nb">-p</span>arse</code> parses a second document into a grove of its own; the external procedure <code class="literal">read<span class="nb">-e</span>ntity</code> answers the content of a file.</td>
+</tr>
+<tr class="row"><td class="entry">procedures that call a procedure</td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code>, <code class="literal">map<span class="nb">-c</span>onstructor</code> and <code class="literal">with<span class="nb">-l</span>anguage</code> run the procedure they are given on a machine of their own, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> also on a region of its own for each member (<a class="xref" href="dev-values.html#dev-values-frames">Section 8.9.1</a>). The other procedures over node lists that take a procedure, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> among them, are written in the prolog over these.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The yardstick for each is the original: what it accepts,
+      which message it gives, what it answers in the cases the standard
+      leaves open. Where the original does something that looks wrong
+      and a stylesheet can see it, the port does the same and says so
+      at the code, and the user's book says it where an author may
+      meet it (<a class="xref" href="conformance.html#conformance-jade">Section 36.8, “Where Jade's way was kept” in <cite>User's Guide</cite></a>). The file to hold a
+      helper against is
+      <code class="filename">upstream/<wbr>style/<wbr>primitive.cxx</code>, where each
+      primitive is a <code class="literal">DEFPRIMITIVE</code> with its name.</p>
+<section id="dev-values-primitive" class="section">
+<h3 class="title"><span class="label">8.10.1. </span>Adding a Primitive</h3>
+<p class="para"><span id="dev-values-primitive-indexterm-1" class="indexterm"></span><span id="dev-values-primitive-indexterm-2" class="indexterm"></span>A new procedure of the engine owes six things, and the engine
+        builds and runs with any of the last four missing.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">A number.</em> A constant among the
+            <code class="literal">PRIM_</code> constants at the head of
+            <code class="classname">Primitive</code>, one above the highest.
+            The numbers follow the order of the original's table,
+            <code class="filename">upstream/<wbr>style/<wbr>primitive.h</code>, with a few
+            holes where that table names something it never defines; a
+            new one goes at the end. It does not go into the range
+            0 to 24 (<a class="xref" href="dev-values.html#dev-values-hot">Section 8.14.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A signature and a registration.</em> One
+            line in <code class="methodname">Interpreter<wbr>.install_<wbr>primitives</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.install_primitive(<span class="s">"string-append"</span>, PRIM_STRING_APPEND, Signature(<span class="n">0</span>, <span class="n">0</span>, <span class="n">true</span>))
+<span class="n">this</span>.install_primitive(<span class="s">"child-number"</span>, PRIM_CHILD_NUMBER, Signature(<span class="n">0</span>, <span class="n">1</span>, <span class="n">false</span>))
+<span class="n">this</span>.install_primitive2(<span class="s">"vector-ref"</span>, PRIM_VECTOR_REF, Signature(<span class="n">2</span>, <span class="n">0</span>, <span class="n">false</span>))</code></pre>
+<p class="para">The three numbers of a
+            <code class="classname">Signature</code> are the arguments that
+            must be there, those that may follow, and whether any
+            number may come after them.
+            <code class="methodname">Interpreter<wbr>.install_<wbr>primitive</code>
+            makes the <code class="classname">PrimitiveObj</code> on the run's
+            arena, binds it to the identifier as a definition of the
+            part before all parts, so that any definition of a
+            stylesheet wins over it, and enters it in the table of
+            external procedures under the standard's public identifier
+            with the name behind it.
+            <code class="methodname">Interpreter<wbr>.install_<wbr>primitive2</code> does
+            the same only when the run has the option
+            <code class="option"><span class="nb">-2</span></code>; without it the name is an undefined
+            variable, as in the original. A procedure that is to be
+            reached by a public identifier alone is the subject of
+            <a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">An arm.</em> A line in
+            <code class="methodname">Primitive<wbr>.dispatch_rest</code> that hands
+            the arguments to a helper, and the helper, written to the
+            conventions above. The helper takes <code class="literal">host</code>
+            and makes its result there; what it must keep longer it
+            makes on a page that lasts
+            (<a class="xref" href="dev-values.html#dev-values-permanent">Section 8.14.2</a>). If it calls a
+            procedure of the stylesheet, it does so on a machine of its
+            own, as <code class="methodname">Primitive<wbr>.node_<wbr>list_map</code>
+            does. If it stores into an object it did not make, it tells
+            the frame mark (<a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The original's behaviour, as a test.</em>
+            A case in <code class="filename">tests/<wbr>dazzle/<wbr>prims/</code>: a
+            stylesheet that calls the procedure with every kind of
+            argument it accepts and every kind it refuses, and the
+            output and the messages the original gives for it
+            (<a class="xref" href="dev-values.html#dev-values-tests">Section 8.15</a>). For a procedure the
+            original does not have there is no such output; then the
+            expected files are what was reasoned out and read, and the
+            case says so.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The language server.</em> It learns the
+            name and the signature by itself, since it asks an
+            interpreter of the engine for everything that is defined
+            (<a class="xref" href="dev-lsp.html">Chapter 18</a>). What it cannot learn is the
+            sentence it shows for the procedure; that is written in its
+            module <code class="classname">notes</code>.
+            <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the
+            server's table against the engine: it counts the
+            procedures, so that a table that lost some fails, and
+            looks at the signatures of a few.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The book.</em> The list of procedures in
+            <a class="xref" href="appendix-procedures.html">Appendix A, “The Procedures of the Expression Language” in <cite>User's Guide</cite></a> is not written by
+            hand. <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code> makes it
+            from what the language server printed when the book's
+            examples were recorded
+            (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>37-<wbr>reference/<wbr>expected/<wbr>knowledge.out</code>),
+            and takes the line beside each name from
+            <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code>, where it has one
+            under <code class="literal">[procedure]</code>, and from the server
+            otherwise. So: record that example anew with the new engine
+            and server
+            (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> with
+            <code class="option"><span class="nb">--r</span>ecord</code> and the directory), write the
+            line, and run <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code>,
+            which writes the appendix again; with
+            <code class="option"><span class="nb">--c</span>heck</code> it says which chapter is not what
+            its template gives, and the script fails for a name of the
+            standard that has no line anywhere. A number of procedures
+            that the book says in a sentence is made the same way and
+            follows. <a class="xref" href="dev-books.html">Chapter 20</a> has the whole of
+            it.</p>
+</li>
+</ol>
+</div>
+<p class="para">A procedure that can be written in the style language
+        without being slow belongs in the prolog instead, and owes only
+        the test and the book. It becomes a primitive when it is called
+        for every node or walks what a primitive can index.</p>
+</section>
+<section id="dev-values-extensions" class="section">
+<h3 class="title"><span class="label">8.10.2. </span>External Procedures, and the List of What Is Beyond the Standard</h3>
+<p class="para"><span id="dev-values-extensions-indexterm-1" class="indexterm"></span><span id="dev-values-extensions-indexterm-2" class="indexterm"></span>The standard gives a stylesheet one door to what an engine has
+        beyond it: <code class="literal">(external-<wbr>procedure "...")</code> with a
+        public identifier answers the procedure, or
+        <code class="literal">#f</code> where the engine has none, so a
+        stylesheet can ask before it calls
+        (<a class="xref" href="extensions.html#extensions-procedures">Section 37.2, “The external procedures” in <cite>User's Guide</cite></a>). In the engine the
+        door is a table, <code class="property">external_<wbr>proc_<wbr>table</code> of the
+        interpreter: pairs of a public identifier and a value
+        (<code class="classname">ExternalProc</code>), searched from the front
+        by <code class="methodname">Interpreter<wbr>.lookup_<wbr>external_proc</code>.
+        The primitive <code class="literal">external-<wbr>procedure</code> is that
+        lookup. Every primitive of the standard is in the table under
+        <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//</span><wbr>Procedure::</code> and its name
+        -- which is how a stylesheet that defined
+        <code class="literal">car</code> again still reaches the engine's -- and
+        nine more under the identifiers of three owners:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.install_x_primitive(<span class="s">"UNREGISTERED::James Clark//Procedure::"</span>, <span class="s">"debug"</span>, PRIM_DEBUG, Signature(<span class="n">1</span>, <span class="n">0</span>, <span class="n">false</span>))
+<span class="n">this</span>.install_x_primitive(<span class="s">"UNREGISTERED::OpenJade//Procedure::"</span>, <span class="s">"sgml-parse"</span>, PRIM_X_SGML_PARSE, Signature(<span class="n">1</span>, <span class="n">0</span>, <span class="n">true</span>))
+<span class="n">this</span>.install_x_primitive(<span class="s">"UNREGISTERED::Dazzle//Procedure::"</span>, <span class="s">"flow-object-class?"</span>, PRIM_IS_FLOW_OBJECT_CLASS, Signature(<span class="n">1</span>, <span class="n">0</span>, <span class="n">false</span>))</code></pre>
+<p class="para"><code class="methodname">Interpreter<wbr>.install_<wbr>x_<wbr>primitive</code>
+        enters the primitive in the table and binds no name: such a
+        procedure exists for a stylesheet only once it asked for it and
+        gave it a name of its own. Two of the nine have the name of a
+        primitive of the standard and are another procedure:
+        <code class="literal">sgml<span class="nb">-p</span>arse</code> with one more keyword, and
+        <code class="literal">expt</code>, which keeps the dimension of a
+        quantity.</p>
+<p class="para">An external procedure is a primitive in everything else: a
+        number, an arm, a helper, a test. What it owes beyond
+        <a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A public identifier under the engine's own owner,
+            <code class="literal">UNREGISTERED::<wbr>Dazzle<span class="nb">//</span><wbr>Procedure::</code>, unless
+            the procedure is one that Jade or OpenJade has, with the
+            same meaning; then it has theirs, so that their stylesheets
+            run.</p>
+</li>
+<li class="listitem"><p class="para">A sentence in the language server's
+            <code class="classname">notes</code> (its function
+            <code class="function">extension</code>, by the last part of the
+            identifier). The identifier and the signature the server
+            reads from the table itself; in
+            <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> every external
+            procedure the server offers must be in what the engine's
+            table has, and the engine is asked for each whether it
+            takes the number of arguments the server says.</p>
+</li>
+<li class="listitem"><p class="para">A line under <code class="literal">[extension-<wbr>procedure]</code>
+            in <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code>, the example
+            recorded anew and the chapters built, as for a primitive.
+            The table of <a class="xref" href="appendix-procedures.html#appendix-procedures-external">Section A.4, “Procedures by public identifier” in <cite>User's Guide</cite></a>
+            is made of it. A line for a name the recorded engine does
+            not have stops the build.</p>
+</li>
+<li class="listitem"><p class="para">A place in the user's chapter on extensions, where a
+            stylesheet's author learns what it is for
+            (<a class="xref" href="extensions.html#extensions-procedures">Section 37.2, “The external procedures” in <cite>User's Guide</cite></a>), and, if the
+            procedure is the engine's own, in the list of what the
+            engine has beyond the standard
+            (<a class="xref" href="conformance.html">Chapter 36, “dazzle and the Standard” in <cite>User's Guide</cite></a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-values-extensions-indexterm-3" class="indexterm"></span>The procedure <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> shows the
+        principle an extension of this kind follows: it asks the engine
+        and keeps no list. A stylesheet gives it the public identifier
+        of a flow object class and learns whether a
+        <code class="literal">make</code> of that class would make something
+        under the backend of the run.
+        <code class="methodname">Primitive<wbr>.flow_<wbr>object_<wbr>class_prim</code> does
+        what a <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> with that
+        identifier does: it hands the identifier to
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>
+        with an identifier no stylesheet can write (its name has blanks
+        in it) and looks at the class that came out. So its answer is
+        the declaration's answer, and a class that is added to that
+        routine (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>) is known to it
+        without a change here. A class of the standard is asked by
+        <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//F</span>low Object Class::</code> and
+        its name, and found through the identifier of that name.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> class? (external-procedure <span class="s">"UNREGISTERED::Dazzle//Procedure::flow-object-class?"</span>))
+(debug (class? <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>))
+(debug (class? <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote"</span>))
+(debug (class? <span class="s">"ISO/IEC 10179:1996//Flow Object Class::no-such"</span>))</code></pre>
+<pre class="screen">
+dazzle:ask.dsl:10:12:I: debug "#t"
+dazzle:ask.dsl:11:12:I: debug "#f"
+dazzle:ask.dsl:13:12:I: debug "#f"</pre>
+<p class="para">That is with <code class="option"><span class="nb">-t s</span>gml</code>; with
+        <code class="option"><span class="nb">-t p</span>df</code> the second line is
+        <code class="literal">#t</code>. Each question makes a flow object on the
+        run's arena, so the procedure is one to ask in a definition and
+        not for every node.</p>
+<p class="para">The classes and characteristics beyond the standard are
+        bound in the same spirit, by code that compares identifiers
+        (<a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>), and that leaves
+        nothing to enumerate: there is no table to walk. The language
+        server needs to enumerate them, to offer them and to explain
+        them. <code class="classname">Extensions</code> is the list for that
+        and for nothing else: three functions that answer text, a line
+        an identifier --
+        <code class="methodname">Extensions<wbr>.flow_<wbr>object_<wbr>classes</code>,
+        <code class="methodname">Extensions<wbr>.characteristics</code>, and
+        <code class="methodname">Extensions<wbr>.keywords</code> for the keywords of
+        the transformation's classes that are no characteristic of the
+        standard. The engine never reads them. The server takes the
+        identifiers from there and then asks an interpreter what it
+        makes of each, backend by backend, so a name in the list that
+        nothing binds is seen by the asking. The other direction has a
+        test (<a class="xref" href="dev-values.html#dev-values-listed">Section 8.14.13</a>).</p>
+</section>
+</section>
+<section id="dev-values-numbers-cache" class="section">
+<h2 class="title"><span class="label">8.11. </span>The Number Cache</h2>
+<p class="para"><span id="dev-values-numbers-cache-indexterm-1" class="indexterm"></span><code class="literal">(element-<wbr>number)</code> is the number of an element
+      among all elements of its name in the document
+      (<a class="xref" href="numbering.html#numbering-count">Section 21.1, “Counting elements” in <cite>User's Guide</cite></a>). Counted honestly, it is a
+      walk from the beginning of the document for every call, and a
+      stylesheet that numbers its footnotes pays the square of their
+      count. The original keeps, for each name, the last node it
+      answered and its number, and counts on from there; since a
+      document is processed from front to back, the next question is
+      nearly always a few elements further on.
+      <code class="classname">NumberCache</code> is that cache, with the
+      original's rules: one position for a name, so that numbering two
+      things by turns defeats it without making it wrong; a position
+      is used only if it lies before the node asked for, in the same
+      grove; otherwise the count begins at the document element.
+      <code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code> and the form with an
+      element that resets the count use
+      <code class="methodname">NumberCache<wbr>.element_<wbr>number_<wbr>after</code>, which
+      keeps the last resetting element as well.</p>
+<p class="para">Counting on needs "the next element in the order of the
+      document" as one step. The original has that in the layout of its
+      grove. Here <code class="methodname">GroveInfo<wbr>.elem_<wbr>order_of</code>
+      makes, at the first numbering of a run, an array of all elements
+      of the grove in document order, and the step is the next entry
+      of the array: an element's place in it is its
+      <code class="property">element_<wbr>index</code>, the number the builder of
+      the grove gave it at its start tag. The array's builder checks
+      that for every element, and a grove where it does not hold has
+      no array; the cache then walks
+      (<code class="methodname">NumberCache<wbr>.walk_upto</code>), as it does for
+      the trees a unit test makes by hand
+      (<a class="xref" href="dev-values.html#dev-values-index">Section 8.14.12</a>).</p>
+<p class="para"><code class="literal">child-<wbr>number</code> has a cache of the same kind
+      for each level of the tree and each name
+      (<code class="methodname">NumberCache<wbr>.child_<wbr>number</code>): the last
+      child answered, its number and where it stood among its
+      siblings. The place is a hint that is verified before it is
+      used.</p>
+<p class="para">The cache lies on the run's arena. The procedures reach it
+      through three methods of the interpreter,
+      <code class="methodname">Interpreter<wbr>.element_<wbr>number</code>,
+      <code class="methodname">Interpreter<wbr>.element_<wbr>number_<wbr>after</code> and
+      <code class="methodname">Interpreter<wbr>.child_<wbr>number</code>, which pass
+      that arena, and the cache copies the name it files an entry
+      under: the name a primitive hands in lies on a region that goes.
+      The cache is the interpreter's
+      (<code class="property">number_<wbr>cache</code>), so an engine that is kept
+      between two calls keeps it with the interpreter
+      (<a class="xref" href="dev-session.html#dev-session-kept">Section 15.2</a>). A setting of the whole
+      document begins with the cache as the load of the stylesheet
+      left it, because the memory is put back. A change is run by the
+      same interpreter without that, into a grove read anew, and the
+      cache still holds the positions of the run before. So "in the
+      same grove" is asked of the groves themselves:
+      <code class="methodname">GroveInfo<wbr>.same_<wbr>grove</code> compares the
+      records the two nodes' groves are known by
+      (<code class="methodname">GroveInfo.of</code>), and a record is made
+      with its grove. It is not asked of the grove's index, as the
+      original asks and as every place does that writes an index out
+      (<code class="methodname">GroveInfo<wbr>.index_of</code>): the index is 0
+      for the document in every run
+      (<code class="methodname">GroveBuilder<wbr>.begin</code> as
+      <code class="classname">Cli</code> calls it). By the indexes a position
+      of the document before would pass for one of the changed
+      document, and an element a change processes would be numbered
+      on from it. A position of another grove is not used, and the
+      count begins at the document element. Two groves made by hand,
+      which have no record, count as one.</p>
+<p class="para">The case is a part of
+      <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
+      (<code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>numbers.sgml</code> with
+      <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>numbers.dsl</code>): two
+      parts of paragraphs, each of which says its number among the
+      paragraphs of the document, among those of its part, and by
+      part and paragraph (<code class="literal">element-<wbr>number</code>,
+      <code class="literal">child-<wbr>number</code>,
+      <code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code>). Six changes are made
+      in the last part, one after the other: the text of a paragraph
+      changed, a paragraph made an element of another name,
+      paragraphs put in and taken out. After each the pages are held
+      against a setting of the whole document. Elements a change
+      does <em class="emphasis">not</em> process keep the number their
+      rule made (<a class="xref" href="dev-session.html#dev-session-provisional">Section 15.7</a>), which
+      is why every change of the test that moves a number reaches to
+      the end of its part; what is exact is the number of an element the change
+      processes.</p>
+</section>
+<section id="dev-values-languages" class="section">
+<h2 class="title"><span class="label">8.12. </span>Languages</h2>
+<p class="para"><span id="dev-values-languages-indexterm-1" class="indexterm"></span>The procedures that compare or change the case of characters
+      do it by a language: the one a stylesheet declared as default,
+      or the one <code class="literal">with<span class="nb">-l</span>anguage</code> made current
+      (<a class="xref" href="extensions.html#extensions-declarations">Section 37.7, “Declarations for characters and languages” in <cite>User's Guide</cite></a>). Without one they are
+      an error, "noCurrentLanguage"; that is the original's reading of
+      the standard and it surprises stylesheet authors, who expect
+      <code class="literal">char<span class="nb">-u</span>pcase</code> to work by itself.</p>
+<p class="para">The value of a <code class="literal">define-<wbr>language</code> is a
+      <code class="classname">LangObj</code> behind a
+      <code class="literal">Language</code> arm. It has two halves. The case
+      tables are pairs of characters, read by
+      <code class="methodname">LangObj<wbr>.to_<wbr>upper</code> and
+      <code class="methodname">LangObj<wbr>.to_<wbr>lower</code>. The collation is the
+      standard's model: collating elements of one or several
+      characters, collating symbols, and an order in which each
+      position has a weight on each of a number of levels, a level
+      being read forward or backward. The reader of the stylesheet
+      fills a <code class="classname">LangBuildData</code> clause by clause
+      (<code class="methodname">LangObj<wbr>.add_<wbr>collating_pos</code>,
+      <code class="methodname">LangObj<wbr>.add_<wbr>level_<wbr>weight</code> and the
+      others), and <code class="methodname">LangObj<wbr>.compile</code> makes the
+      <code class="classname">LangData</code> the comparisons read.
+      <code class="methodname">LangObj<wbr>.compare</code> cuts both strings into
+      collating elements, the longest that matches first, and compares
+      their weights level by level up to the level the caller asked
+      for: <code class="literal">string-<wbr>equiv?</code> names it,
+      <code class="literal">string&#60;?</code> takes them all.</p>
+<p class="para">Two consequences of the model are the original's and are
+      held by tests. A language without a collation has no levels, and
+      on no levels any two strings are equal: there
+      <code class="literal">string&#60;?</code> is false and
+      <code class="literal">string&#60;=?</code> true for every pair. And a
+      character the order does not name sorts by the default position,
+      or before everything where the order has none.</p>
+<p class="para">A language lies on the run's arena whenever it is made; it
+      outlives the rule in which <code class="literal">with<span class="nb">-l</span>anguage</code> was
+      evaluated. The external procedure <code class="literal">language</code>,
+      which in OpenJade answers a language of the system, answers
+      <code class="literal">#f</code> here.</p>
+</section>
+<section id="dev-values-tables" class="section">
+<h2 class="title"><span class="label">8.13. </span>Tables of Names, and the Character Tables</h2>
+<p class="para"><span id="dev-values-tables-indexterm-1" class="indexterm"></span>Identifiers, symbols, the entries of the number cache and the
+      rules of a processing mode by element name are all found by a
+      name, millions of times in a run.
+      <code class="classname">NameTable</code> is the one hash table behind
+      them: open addressing with linear probing, a power of two in
+      size, grown at three quarters full, entries never removed. It
+      stores a <code class="classname">NamedRef</code>, an opaque pointer;
+      <code class="classname">NamedTable</code> is the typed face of it and
+      what code uses. Three things about it are easy to get wrong
+      (<a class="xref" href="dev-values.html#dev-values-keys">Section 8.14.14</a>): the key is not copied, a
+      table finds its page by its own address, and
+      <code class="methodname">NamedTable<wbr>.insert</code> does not look whether
+      the name is there.</p>
+<p class="para"><span id="dev-values-tables-indexterm-2" class="indexterm"></span>Three modules are tables of characters. They are installed when
+      the interpreter is made, before the stylesheet is read.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">CharNames</code></dt>
+<dd class="listitem"><p class="para">The 894 names a stylesheet may write behind
+            <code class="literal">#\</code>, each with its code point, entered by
+            <code class="methodname">Interpreter<wbr>.def_char</code>
+            (<a class="xref" href="appendix-procedures.html#appendix-procedures-data">Section A.5, “Units and named characters” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Sdata</code></dt>
+<dd class="listitem"><p class="para">The 884 names of SDATA entities with the character each
+            stands for, entered by
+            <code class="methodname">Interpreter<wbr>.def_<wbr>sdata_char</code> and
+            read by <code class="methodname">Interpreter<wbr>.sdata_map</code> when
+            a document has such an entity.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">CharProps</code></dt>
+<dd class="listitem"><p class="para">The properties of characters the standard defines
+            (<code class="literal">space?</code>, <code class="literal">input-<wbr>whitespace?</code>,
+            <code class="literal">punct?</code>, the script, where a line may
+            break), as tables of ranges, <code class="constant">CP_SPACE</code>
+            to <code class="constant">CP_BREAK</code>, and the code that
+            installs them as the defaults of
+            <code class="literal">char<span class="nb">-p</span>roperty</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The first two are not installed in the strict mode of the
+      option <code class="option"><span class="nb">-s</span></code>; the properties are, with empty
+      tables. All three are made from the original's tables by a
+      script, and not by hand
+      (<a class="xref" href="dev-values.html#dev-values-generated">Section 8.14.15</a>).</p>
+<p class="para"><span id="dev-values-tables-indexterm-3" class="indexterm"></span>One more small module belongs to no value.
+      <code class="classname">TestScratch</code> answers the directory in which
+      a self-test of the package may write a file
+      (<code class="methodname">TestScratch.dir</code>: the environment's
+      <code class="envar">TMP</code>, else <code class="envar">TEMP</code>, else
+      <code class="filename made"><span class="nb">/t</span>mp</code>, with forward slashes) and
+      a path in it (<code class="methodname">TestScratch.path</code>). The
+      self-tests of the reader, of the loader of specifications and of
+      the transformation's backend write their fixtures there, and a
+      new self-test that needs a file does the same: a path written
+      into a test is a path of one system. The slashes are forward on
+      every system because the ported storage manager parts a
+      directory from a file name at <code class="literal">/</code> alone. For
+      the same reason a fixture that names a second file names it
+      relative to itself and writes both into the directory, as the
+      suites' stylesheets reach their document types: the
+      stylesheet of
+      <code class="methodname">DssslSpecEventHandler.test</code> has its
+      meta-DTD as <code class="literal">SYSTEM "dazzle_<wbr>spec_<wbr>test_<wbr>meta.dtd"</code>,
+      the file beside it. A path with a drive is absolute in a system
+      identifier only as a letter, a colon and a forward slash
+      (<code class="function">sp_is_absolute</code>); a backslash inside a
+      document is no separator, so an identifier that held the
+      directory as Windows spells it would not be found.</p>
+</section>
+<section id="dev-values-hold" class="section">
+<h2 class="title"><span class="label">8.14. </span>What Must Hold</h2>
+<p class="para">Most of these rules are about memory, and a broken one does
+      not fail where it was broken. A value on the wrong page, a store
+      the frame mark was not told of, a pointer kept beyond its region:
+      each reads memory that was given back, which usually still holds
+      what it held, so the run is right until some other allocation
+      takes the place. The suites run under
+      <code class="envar">SCALY_<wbr>POISON</code> for that reason
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>), and each rule below says what
+      holds it.</p>
+<section id="dev-values-host" class="section">
+<h3 class="title"><span class="label">8.14.1. </span>What a Value Holds Lies on a Page That Lives as Long as the Value</h3>
+<p class="para">A value is made on the page its maker is handed, and every
+        buffer it points to must live at least as long. The text a
+        caller has in its hand often does not: it is an array on the
+        stack, a buffer of the parser, a string put together on a page
+        that the next line gives back. So
+        <code class="methodname">ELObj<wbr>.make_<wbr>string</code> and
+        <code class="methodname">ELObj<wbr>.make_<wbr>symbol</code> copy the text onto
+        the page of the value, and that copy is the default.
+        <code class="methodname">ELObj<wbr>.make_<wbr>string_<wbr>adopt</code> skips the copy
+        and is right only when both of its conditions hold: the buffer
+        was allocated on that same page, and nobody writes to it again.
+        A string is shared by every value that was made from it, so a
+        buffer that is written after it was adopted changes strings a
+        stylesheet has already compared.</p>
+<p class="para"><code class="methodname">FlowObj<wbr>.set_char</code> shows the same rule
+        from the other side. A flow object takes the string of a
+        characteristic, which may be a whole generated file. It copies
+        the text onto its own page only where a frame could give the
+        text back -- where the buffer lies on the evaluation region
+        itself -- and takes a buffer on the memo region, in a block of
+        its own or in the grove as it is. A new record that keeps a
+        string asks the same question: on which region does this
+        buffer lie, and does that region outlive me.</p>
+<p class="para">A pointer the other way is always sound: a value on a
+        rule's region may hold a node of the grove, an identifier, a
+        symbol, the value of a definition. What breaks the rule shows
+        under <code class="envar">SCALY_<wbr>POISON</code> as a wrong character or a
+        crash in the suites of the engine; without it, as an output
+        that differs once in many runs.</p>
+</section>
+<section id="dev-values-permanent" class="section">
+<h3 class="title"><span class="label">8.14.2. </span>What Outlives the Rule Is Made on the Run's Arena, With the Evaluation Region Taken Out of Play</h3>
+<p class="para"><span id="dev-values-permanent-indexterm-1" class="indexterm"></span>Whatever is kept in an object of the run must lie on the run's
+        arena, and <code class="methodname">Interpreter<wbr>.get_host</code> does
+        not answer that arena while a rule is carried out. There are
+        two ways to get it right, and the code uses both.</p>
+<p class="para">A routine that makes one thing asks
+        <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code> for the
+        page: the interning of an identifier or a symbol, a language,
+        a page model, the key of an entry in the number cache, the
+        flow object that <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> makes
+        for its question. A routine that runs an
+        <em class="emphasis">evaluation</em> whose result is kept cannot
+        hand a page to everything that evaluation makes. It sets the
+        evaluation region to null for the time, so that
+        <code class="methodname">Interpreter<wbr>.get_host</code> answers the
+        arena for every value made on the way, and puts the region
+        back afterwards.
+        <code class="methodname">Identifier<wbr>.compute_<wbr>value</code> does that
+        for the value of a definition, and the expansion of a flow
+        object macro does.</p>
+<p class="para">The rule is easy to break by caching. A table that
+        remembers what an expression gave, a field of the interpreter
+        that keeps the last result, a record of the processing that
+        holds a value across two nodes: if the value was made by
+        <code class="methodname">Interpreter<wbr>.get_host</code> during a rule,
+        it is gone when the node is done and the cache points at
+        freed memory. Models are the proof by construction that the
+        other way works: a <code class="classname">ModelData</code> is always
+        made on the arena, and for that reason alone the
+        <code class="literal">Model</code> arm needs no place in the list of
+        <a class="xref" href="dev-values.html#dev-values-evac">Section 8.14.5</a>.</p>
+</section>
+<section id="dev-values-store" class="section">
+<h3 class="title"><span class="label">8.14.3. </span>A Store Into an Object Older Than the Running Frame Tells the Frame Mark</h3>
+<p class="para"><span id="dev-values-store-indexterm-1" class="indexterm"></span>Condition 5 of the frame mark is only as true as the list of
+        stores behind it. The places that tell the mark are these, and
+        a new one is added to them in the same change that adds the
+        store:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the instruction that fills the box of a
+            <code class="literal">letrec</code> or a named
+            <code class="literal">let</code>
+            (<code class="methodname">FrameMark<wbr>.store</code> with the box:
+            the box usually belongs to the frame that fills it);</p>
+</li>
+<li class="listitem"><p class="para">the two instructions of an assignment, which write
+            into a box on the stack or in a closure
+            (<code class="methodname">FrameMark<wbr>.publish</code>);</p>
+</li>
+<li class="listitem"><p class="para">the control stack cut back by a continuation
+            (<code class="methodname">FrameMark<wbr>.pop_<wbr>unknown</code> in
+            <code class="methodname">ELObj<wbr>.continuation_call</code>,
+            <code class="methodname">FrameMark<wbr>.publish</code> in
+            <code class="methodname">VM.unwind_<wbr>control_<wbr>stack</code>);</p>
+</li>
+<li class="listitem"><p class="para">the two stacks of a machine where they grow
+            (<code class="methodname">VM.grow_<wbr>stack</code>,
+            <code class="methodname">VM.push_<wbr>frame</code>, with the machine
+            as the target): the new stack is allocated at the end of
+            the region, inside the span of whichever frame made it
+            grow, and the machine lives on;</p>
+</li>
+<li class="listitem"><p class="para">every routine that fills the arrays of a node list
+            later than the list was made
+            (<code class="methodname">ELObj<wbr>.concat_fill</code>,
+            <code class="methodname">ELObj<wbr>.force_<wbr>select</code>,
+            <code class="methodname">ELObj<wbr>.force_axis</code>,
+            <code class="methodname">ELObj<wbr>.gen_<wbr>make_<wbr>prefix</code>,
+            <code class="methodname">ELObj<wbr>.path_push</code>), with the array
+            as the target;</p>
+</li>
+<li class="listitem"><p class="para">the two primitives that write into a vector,
+            <code class="literal">vector<span class="nb">-s</span>et!</code> and
+            <code class="literal">vector<span class="nb">-f</span>ill!</code> of the option
+            <code class="option"><span class="nb">-2</span></code>
+            (<code class="methodname">Primitive<wbr>.vector_set</code>,
+            <code class="methodname">Primitive<wbr>.vector_fill</code>, with the
+            vector as the target, before they write).</p>
+</li>
+</ul>
+</div>
+<p class="para">Three stores into older objects tell nothing, each because
+        its target cannot lie on a region that is marked: the views a
+        node of the grove keeps of itself, on the node's own page; the
+        first definition of an identifier that was defined again, in an
+        identifier of the run's arena; and the text of a string that is
+        put together, on the page chosen when the string was made
+        (<a class="xref" href="dev-values.html#dev-values-memo-seam">Section 8.14.4</a>).</p>
+<p class="para">What goes wrong without the call is quiet. The frame that
+        stored returns a value that lies outside its span, the mark
+        finds nothing against it, the span is given back, and the old
+        object holds a pointer into memory that the next call fills
+        with something else. The vector shows it in three lines. A
+        stylesheet fills one from inside a procedure it calls for
+        that:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (put! v i)
+  (vector-set! v i (string-append <span class="s">"made-in-frame-"</span> (number-&#62;string i)))
+  <span class="n">#t</span>)</code></pre>
+<p class="para">The string is made in the frame of
+        <code class="literal">put!</code>, the vector is older, and
+        <code class="literal">put!</code> answers <code class="literal">#t</code>, which
+        lies on the run's arena. Were the mark not told, nothing
+        would speak against the rewind when <code class="literal">put!</code>
+        returns: the string would go back with the span, and the
+        vector's member
+        would be whatever the next call makes at that address; with
+        <code class="envar">DAZZLE_<wbr>FRAME_MARK</code><code class="literal">=0</code> the same
+        stylesheet would be right. A new primitive that writes a value
+        into an object it was given owes the call from the start. The
+        gates:
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>vectorstore.dsl</code>,
+        which sets and fills vectors from inside frames and is held
+        against the flow object tree the original writes, with the
+        mark on, with the mark and <code class="envar">SCALY_<wbr>POISON</code>, and
+        with the mark off;
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>,
+        which recurses until the control stack of a machine has grown
+        under a live mark, run the same three ways; and for the rest that
+        the code generator of the same suite writes the bytes the
+        original writes.</p>
+</section>
+<section id="dev-values-memo-seam" class="section">
+<h3 class="title"><span class="label">8.14.4. </span>Storage a Value Is Completed With Comes From <code class="methodname">memo_host</code> or <code class="methodname">view_host</code>, Never From the Value's Own Page</h3>
+<p class="para">Code that grows something for an existing object is used to
+        asking <code class="literal">Page.get</code> of the object for the page.
+        Inside one region that answer is the region's end, which is
+        inside the span of the frame that runs, whatever frame made the
+        object. So a buffer that completes a value which may be older
+        than the running frame is allocated on what
+        <code class="methodname">Interpreter<wbr>.memo_host</code> answered when
+        the value was made, and the arrays of a node list on what
+        <code class="methodname">Interpreter<wbr>.view_host</code> answered. That
+        holds for a new kind of lazy value as it does for the two
+        there are, and for every container that is grown off a
+        container handed in.</p>
+<p class="para">Two duties come with the view region. A routine that grows
+        an array there for a list that may be older than the running
+        frame calls <code class="methodname">FrameMark<wbr>.view_<wbr>grows</code>
+        with the list's generator before it grows anything; otherwise
+        the frame's rewind puts the view region back over the array of
+        a list that lives on, and the list reads members that another
+        list has since written. And such an array is never given to a
+        value that is carried out of a frame: the evacuation refuses a
+        list whose arrays lie on the view region
+        (<code class="methodname">FrameMark<wbr>.in_<wbr>views</code>).</p>
+<p class="para">The seam follows the mark. With the mark off, both
+        functions answer the value's own page, which is right against
+        brackets and costs nothing; the seam without the mark would
+        only keep memory longer.
+        <code class="envar">DAZZLE_<wbr>VIEWS</code><code class="literal">=0</code> is the way to
+        ask whether a wrong output comes from the view region: with it
+        the arrays go to the memo region and stay for the
+        bracket.</p>
+</section>
+<section id="dev-values-evac" class="section">
+<h3 class="title"><span class="label">8.14.5. </span>What <code class="methodname">evac_ok</code> Does Not Name Is Not Carried Out of a Frame</h3>
+<p class="para"><span id="dev-values-evac-indexterm-1" class="indexterm"></span>A result is carried out of its frame by copying it, and a copy
+        is right only if every pointer in the object is followed and
+        judged. <code class="methodname">ELObj<wbr>.evac_ok</code> names the kinds
+        for which that is done -- strings, strings not yet put
+        together, pairs, integers, reals, characters, lengths,
+        quantities, and node lists without a generator -- and answers
+        false for everything else, so a frame that returns anything
+        else is simply left standing. That <code class="literal">else</code> is
+        what makes a new arm of the union safe by default.</p>
+<p class="para">The other half of the pair is not safe by default.
+        <code class="methodname">ELObj<wbr>.evac_<wbr>clone</code> copies an object it
+        has no arm for byte for byte, pointers and all. So a kind is
+        added in three places at once or not at all:
+        <code class="methodname">ELObj<wbr>.evac_kind</code>, which lets it in;
+        <code class="methodname">ELObj<wbr>.evac_ok</code>, with a judgement for
+        every pointer the kind holds; and
+        <code class="methodname">ELObj<wbr>.evac_<wbr>clone</code>, with a copy for
+        every pointer the judgement allowed to lie in the span. A kind
+        in the first two and not in the third is carried out with
+        pointers into the span that was just given back.</p>
+<p class="para">The judgements that are there say what to think of. A node
+        of a list must lie outside the span, because nodes are not
+        copied (<a class="xref" href="dev-values.html#dev-values-declarations">Section 8.14.6</a>). The array
+        of a list must lie outside the span and not on the view
+        region. A string's text may lie in the span, up to a length,
+        because it is copied with the string. And the limits -- 2000
+        objects, 1000 characters, 100 parts, 64 members -- are part of
+        the judgement: beyond them the copy costs more than the span
+        it frees, and the walk itself must not become the cost of
+        every return.</p>
+</section>
+<section id="dev-values-declarations" class="section">
+<h3 class="title"><span class="label">8.14.6. </span>A Node of a Declaration Lives on the Region It Was Asked On, and No Pointer to It Is Kept Beyond</h3>
+<p class="para"><span id="dev-values-declarations-indexterm-1" class="indexterm"></span>A node of the grove lies on the grove's region and stays;
+        code everywhere keeps pointers to nodes without a thought, and
+        may. One kind of node is the exception. The nodes that stand
+        for the document type -- an element type, an attribute
+        definition, a notation, a model group, a content token -- and
+        the nodes of the default value an attribute definition has
+        are not built with the grove. A property that leads to one makes
+        it at that moment, with
+        <code class="methodname">GroveNode<wbr>.make_decl</code> on the
+        <code class="literal">host</code> of the primitive that was asked
+        (<a class="xref" href="dev-grove.html">Chapter 6</a> says why they are made on
+        demand). During a rule that is the evaluation region, and
+        inside a frame it is the frame's span.</p>
+<p class="para">So a node that came out of a node list is not known to
+        outlive the rule, or even the frame, and three things follow.
+        The evacuation checks every node of a list against the span
+        and leaves the frame standing if one lies in it. Nothing that
+        is kept across rules keeps a node it got from a stylesheet's
+        value without knowing its class; the number cache is safe
+        because its procedures refuse everything but an element before
+        they reach it. And a routine that opens a region of its own
+        and hands back nodes made inside must copy such a node out, or
+        refuse it.</p>
+<p class="para"><code class="methodname">Primitive<wbr>.node_<wbr>list_map</code> is such a
+        routine: every member is mapped on a region of its own, which
+        is given back before the next. What a call answered is
+        therefore taken node by node through
+        <code class="methodname">Primitive<wbr>.node_kept</code>. A node of the
+        grove is handed on as it is. A node that lies on the call's
+        region is made again on the page of the list that is answered,
+        with its texts (<code class="methodname">Primitive<wbr>.text_kept</code>)
+        and with the two nodes it leads to, its owner and the node it
+        is a part of, where they lie on that region too. Its views are
+        not copied; they are made again when asked for, and two nodes
+        are the same by what they stand for and not by their address
+        (<code class="methodname">GroveNode<wbr>.node_same</code>).</p>
+<p class="para">A node is copied once for a call: the routine keeps every
+        node it copied beside its copy, so that two nodes of one
+        answer with one owner have one copy of the owner. That memo is
+        read only from where the answer of the member at hand began.
+        The region of the next member is often the same page again,
+        and a node made on it has the address a node of the member
+        before had; a memo read from its beginning would hand out the
+        copy of that other node.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(node-property 'class-name
+  (node-list-first
+    (node-list-map (<span class="k">lambda</span> (n) (node-property 'element-type n))
+                   (children (current-node)))))</code></pre>
+<p class="para">This answers <code class="literal">element<span class="nb">-t</span>ype</code>, as the
+        property of the node asked without the map does. Without the
+        copy the list holds nodes on a region that was given back, and
+        the property is read from whatever lies there: another class
+        is answered, or the program ends.
+        <code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>map1.dsl</code> maps into
+        element types, attribute definitions, model groups, the
+        tokens of a content model and the values of attributes, asks
+        each list member by member and through the map, with work in
+        between that fills the memory the calls gave back, and is held
+        against the original's output. Whether a view that the grove
+        keeps at a node is ever made at such a node from a later frame
+        has not been gone through; the head of
+        <code class="classname">FrameMark</code> says so, and whoever makes a
+        grove or an identifier on an evaluation region owes the mark
+        the two hooks that the grove and the identifiers do without
+        (<a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>).</p>
+</section>
+<section id="dev-values-brackets" class="section">
+<h3 class="title"><span class="label">8.14.7. </span>Whoever Sets the Evaluation Region Says Whose Memos It Has, and Whoever Evaluates Inside an Evaluation Moves the Mark's Base</h3>
+<p class="para">A bracket is three regions, and the interpreter is told of
+        each: <code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code>,
+        <code class="methodname">Interpreter<wbr>.set_memo</code> with the region
+        and its memo region, and
+        <code class="methodname">Interpreter<wbr>.set_<wbr>views</code>. The second
+        names the region the memo region belongs to, and
+        <code class="methodname">Interpreter<wbr>.memo_host</code> answers the memo
+        region only for a value made on exactly that region. A new
+        bracket that sets the evaluation region and does not call
+        <code class="methodname">Interpreter<wbr>.set_memo</code> is therefore
+        safe and slow in the one way that does not show: every memo of
+        a value made on it goes to the run's arena and stays until the
+        run ends. A stylesheet that builds a file of a megabyte inside
+        such a bracket keeps a megabyte for each time it does. Each of
+        the three is put back to what it was when the bracket closes,
+        before the region is given back.</p>
+<p class="para">The mark has state of its own that a bracket and an inner
+        evaluation must leave as they found it. An evaluation on a
+        machine of its own goes through <code class="methodname">VM.eval</code>
+        or <code class="methodname">VM.eval_list</code>, which move the base
+        of the frame columns behind the frames that are live and put
+        it back. Code that starts a machine by another road, or that
+        changes the region around an evaluation, does what
+        <code class="methodname">Primitive<wbr>.node_<wbr>list_map</code> does: it
+        reads the base, the generation, the innermost frame and the
+        counter with <code class="methodname">FrameMark<wbr>.nest_<wbr>state</code>,
+        calls <code class="methodname">FrameMark.nest</code>, and after the
+        region is back, <code class="methodname">FrameMark<wbr>.unnest</code> with
+        the four. Without it the inner machine's first frame takes the
+        columns of the outer machine's first frame, and from then on
+        the mark judges stores against a frame that is not the one
+        that runs: targets are taken for the innermost frame's own
+        that are not, or every store publishes and nothing is given
+        back. The first is a wrong output in a few stylesheets out of
+        many; the second is memory, and
+        <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code> shows it as a number that
+        fell.</p>
+</section>
+<section id="dev-values-off" class="section">
+<h3 class="title"><span class="label">8.14.8. </span>A Run With the Frame Mark Off Is Right, and Stays Tested</h3>
+<p class="para">The switch of <a class="xref" href="dev-values.html#dev-values-switches">Section 8.9.4</a> is the
+        one tool there is for a failure of condition 5, and it works
+        only while the engine without the mark is the engine that was
+        tested. Three things keep it so. Every hook begins with the
+        test for a null block and does nothing else then; code beside
+        the hooks does not come to depend on the mark having run, and
+        the memo seam is the model: with the mark off it answers the
+        value's own page, as an engine without a mark would.
+        <code class="methodname">Interpreter<wbr>.disable_<wbr>frame_mark</code> runs
+        before the first machine is made, because a machine copies
+        the block when it is made. And the suite of the mark runs the
+        engine's unit tests and the code generator with the mark off
+        and holds them to the same expected files; every other suite
+        runs with it on.</p>
+<p class="para">A third state is the one to fear: a mark that is on and
+        never rewinds. It passes every comparison of outputs, on and
+        off. Only the count does not pass, and the suite holds that a
+        run of the code generator rewinds at least a hundred frames
+        with the mark on and none with either switch.</p>
+</section>
+<section id="dev-values-hot" class="section">
+<h3 class="title"><span class="label">8.14.9. </span>The Primitives of the First Half Keep the Numbers 0 to 24, and No Arm There Allocates on a Region of Its Own</h3>
+<p class="para">The first half of the dispatch is fast for two reasons that
+        are properties of the compiled code and not of the source, so
+        nothing fails when one is lost; the run is slower by an amount
+        nobody notices in one change.</p>
+<p class="para">The compiler turns a chain of comparisons with a constant
+        into a table of jumps only where the constants are many and
+        close together. So the twenty-four primitives of
+        <code class="methodname">Primitive<wbr>.dispatch</code> have the numbers
+        from 0 to 24 (one number in that range is unused), out of the
+        order of the original's table, and they stay there. A new
+        primitive gets a number above all others. A primitive is moved
+        into the first half only by a measurement that says it belongs
+        there, and then it takes the unused number or the range is
+        made anew as a whole.</p>
+<p class="para">And a routine in Scaly that allocates on its own region
+        pays for that region at its entry and at every return, whether
+        the allocation is reached or not. A message is such an
+        allocation: each accessor of
+        <code class="classname">InterpreterMessages</code> makes its message on
+        the caller's page. So no arm of the first half names a message.
+        The arms call four helpers that do,
+        <code class="methodname">Primitive<wbr>.arg_<wbr>error_<wbr>not_<wbr>a_pair</code>,
+        <code class="methodname">Primitive<wbr>.arg_<wbr>error_<wbr>not_<wbr>a_<wbr>string</code>,
+        <code class="methodname">Primitive<wbr>.arg_<wbr>error_<wbr>not_<wbr>a_<wbr>node_list</code>
+        and <code class="methodname">Primitive<wbr>.error_<wbr>no_<wbr>current_node</code>,
+        one call deeper, and a new check in that half uses one of them
+        or gets a helper of its own. What tells is the disassembly of
+        the compiled routine, whose entry stores a pair of zeros for a
+        region where there is one. The same two rules hold one level
+        up, for the instructions of the machine
+        (<a class="xref" href="dev-interpreter.html">Chapter 7</a>).</p>
+</section>
+<section id="dev-values-width" class="section">
+<h3 class="title"><span class="label">8.14.10. </span>A Value Stays Six Words: A New Arm Is No Wider Than a Node List, and a Record of Several Fields Is Built in One Place</h3>
+<p class="para">Every value of a run has the size of the widest arm of
+        <code class="classname">ELObj</code>, and a run makes millions of
+        them. A new arm that holds more than five words, or a field
+        added to <code class="classname">NodeListObj</code>, widens them all;
+        the tests pass and the memory of every run grows by a sixth
+        or more. What is large goes behind a pointer, as the
+        signatures, the addresses and the flow objects do. In
+        <code class="classname">NodeListObj</code> the two 32-bit fields stand
+        next to each other, and a field put between them costs a word
+        for the same reason. A sosofo stays a kind and two pointers
+        (<a class="xref" href="dev-values.html#dev-values-sosofos">Section 8.7</a>). The check is the
+        compiler's intermediate code, which says the type of the union
+        as a tag and what follows it: five words of 64 bits, forty
+        bytes, is what to find there in a build for a 64-bit
+        machine.</p>
+<p class="para">The second half of the rule is about how Scaly constructs.
+        A record is constructed by position, and a construction with
+        an argument too few compiles and leaves the last field with
+        whatever was in memory. So
+        <code class="classname">NodeListObj</code> has one constructor that
+        names every field, and no shorter one beside it for the common
+        case; and <code class="classname">SelectGen</code>, with seventeen
+        fields, is constructed in exactly one place,
+        <code class="methodname">SelectGen.make</code>, which every maker of
+        a lazy list calls. A field added to either is added there, and
+        to every call of the one constructor in the same change.
+        <a class="xref" href="dev-port.html">Chapter 4</a> has the rule for the whole
+        port.</p>
+</section>
+<section id="dev-values-shapes" class="section">
+<h3 class="title"><span class="label">8.14.11. </span>A Node List Is Read Through Its Accessors, and a List With <code class="property">single</code> Set Has Nothing Else</h3>
+<p class="para">The four shapes of <a class="xref" href="dev-values.html#dev-values-nodelists">Section 8.6</a>
+        share one record, and a routine that reads
+        <code class="property">nodes</code> directly is right for one of them.
+        It sees an empty array where a generator has not been asked
+        yet, a null where the node is in the value, and runs of
+        characters where the list has a position for each character.
+        All three are ways to lose nodes without a message. Code
+        outside the accessors of <code class="classname">ELObj</code> asks
+        the accessors, and there is no routine that hands out the
+        array.</p>
+<p class="para">Two questions must not be mixed.
+        <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>count</code> and
+        <code class="methodname">ELObj<wbr>.node_<wbr>list_node</code> count positions
+        as a stylesheet counts them, a character each; they are right
+        everywhere and cost a node for each character asked.
+        <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member_<wbr>count</code> and
+        <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member</code> count members,
+        a run of characters as one; they are for a routine that treats
+        a run as a whole -- the text of <code class="literal">data</code>, the
+        processing of children -- and
+        <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>member_skip</code> says how
+        many characters of the first member are already behind the
+        start. An index from one counting used with the other is
+        right for every list without text in it.</p>
+<p class="para">Inside the module the invariant of the inline node is what
+        every arm leans on: where <code class="property">single</code> is set,
+        <code class="property">nodes</code>, <code class="property">prefix</code> and
+        <code class="property">gen</code> are null, and each accessor tests
+        <code class="property">single</code> first. A maker that sets it
+        together with one of the others makes a list that is one thing
+        to half the accessors and another to the rest.
+        <code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code> holds the
+        accessors against the original over lists that cross the
+        boundaries of runs: its cases <code class="literal">chars1</code> and
+        <code class="literal">chars2</code>.</p>
+</section>
+<section id="dev-values-index" class="section">
+<h3 class="title"><span class="label">8.14.12. </span><code class="property">element_<wbr>index</code> Is an Element's Place in the Order of the Document, and the Number Cache Stands on It</h3>
+<p class="para"><span id="dev-values-index-indexterm-1" class="indexterm"></span>The number cache steps from one element to the next by taking
+        the entry behind it in the array of
+        <code class="methodname">GroveInfo<wbr>.elem_<wbr>order_of</code>, and it finds
+        an element's entry by the element's
+        <code class="property">element_<wbr>index</code>. It also decides whether a
+        remembered position lies before the node asked for by
+        comparing the two indexes. Both are right only while the index
+        of every element is its place among the start tags of its
+        grove, counted from 0, for as long as the grove lives. And an
+        index says a place in one grove: the cache counts on from a
+        remembered position only where
+        <code class="methodname">GroveInfo<wbr>.same_<wbr>grove</code> says that it
+        and the node asked for are of one grove
+        (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Section 8.11</a>), because a
+        document read again is another grove with the same
+        indexes.</p>
+<p class="para">So nothing writes that field after the builder of the grove
+        did. A feature that wants another number for an element -- one
+        that stays the same when a changed document is read again, one
+        that counts something else -- keeps a table of its own beside
+        the grove and leaves the field alone
+        (<a class="xref" href="dev-grove.html">Chapter 6</a> has the rule on the grove's side,
+        <a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a> what a session does).
+        Were the field renumbered under a cache that holds positions,
+        <code class="literal">element-<wbr>number</code> would count on from the
+        wrong element and answer a number that is off by a few,
+        without a message; and the array's own check is made once,
+        when the array is built, and would not see it. The cases
+        <code class="literal">num5</code> and <code class="literal">num7</code> of
+        <code class="filename">tests/<wbr>dazzle/<wbr>prims/<wbr>run.sh</code> hold the cache
+        in every state it can be in: the same node asked twice, a node
+        before the remembered one, two names by turns, and the list
+        form mixed in.</p>
+</section>
+<section id="dev-values-listed" class="section">
+<h3 class="title"><span class="label">8.14.13. </span>A Name the Engine Binds Beyond the Standard Is Listed in <code class="classname">Extensions</code></h3>
+<p class="para">The engine does not need the list, so it cannot miss an
+        entry; the language server does, and a class or a
+        characteristic that is bound and not listed is one the server
+        calls unknown in a stylesheet that the engine sets without a
+        word. The rule is one line of
+        <code class="classname">Extensions</code> for every identifier that the
+        binding code compares, in the same change.</p>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds it, and
+        how it does is itself something to keep. It reads the source
+        of the engine: the bodies of
+        <code class="methodname">Interpreter<wbr>.match_<wbr>rtf_<wbr>extension</code>,
+        <code class="methodname">Interpreter<wbr>.match_<wbr>pdf_<wbr>extension</code>,
+        <code class="methodname">Interpreter<wbr>.match_<wbr>tex_<wbr>extension</code>,
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>
+        and
+        <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>,
+        and of <code class="function">is_transform_<wbr>nic_name</code> for the
+        keywords, and takes every name that is compared there in the
+        one form the code uses. A name found so and missing in the
+        server's table fails the test. So does one of the five
+        procedures of the interpreter in which the pattern finds
+        nothing: binding code that was renamed, moved to another
+        routine or rewritten to compare in another way is reported as
+        "compares nothing any more", and the test is then taught where
+        the extensions are bound now. (The sixth has no such line:
+        renamed, it passes -- <a class="xref" href="dev-rules.html#dev-rules-listed">Section 9.11.15</a>.) A new backend with
+        extensions of its own adds its routine to that list.</p>
+<p class="para">Two numbers elsewhere follow the list.
+        <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> counts the classes
+        the server offers inside a
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>, twelve; and the
+        tables of the book's appendix have a line for each entry
+        (<code class="literal">[extension-<wbr>class]</code> and
+        <code class="literal">[extension-<wbr>characteristic]</code> in
+        <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code>), made as
+        <a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a> says.</p>
+</section>
+<section id="dev-values-keys" class="section">
+<h3 class="title"><span class="label">8.14.14. </span>The Key of a Name Table Lives as Long as the Table, and a Table Is Made on a Page</h3>
+<p class="para"><code class="classname">NameTable</code> stores a key as it is
+        handed in: the pointer to the characters and their count, not
+        a copy. The caller hands in the name that the stored object
+        itself holds -- <code class="methodname">Identifier<wbr>.get_name</code>
+        of the identifier, the name of the symbol -- or a copy it made
+        on the table's page, as the number cache does for the name of
+        an element. A key that is a temporary, a string put together
+        on the stack for the lookup and then used for the insert,
+        makes an entry that is found until the stack is written over
+        and then never again: the same name is interned twice, and two
+        symbols with one name are not <code class="literal">eq?</code>.</p>
+<p class="para">A <code class="classname">NamedTable</code> is constructed on a
+        page, with the page named in the construction, because it
+        takes the page its entries go to from its own address. One
+        made as a local value takes the stack for a page. And
+        <code class="methodname">NamedTable<wbr>.insert</code> assumes that the
+        name is absent; every caller looks first, and one that does
+        not has two entries for a name, of which the older is found.
+        The self-test of the module, in the unit tests, holds the
+        growth and the lookups; these three rules it cannot hold,
+        because each is about the caller.</p>
+</section>
+<section id="dev-values-generated" class="section">
+<h3 class="title"><span class="label">8.14.15. </span>A Character Table Is Changed in Its Generator</h3>
+<p class="para"><code class="classname">CharNames</code> and
+        <code class="classname">Sdata</code> are the output of
+        <code class="filename">tools/<wbr>chartablegen.py</code>, which reads the
+        original's two tables,
+        <code class="filename">upstream/<wbr>style/<wbr>charNames.h</code> and
+        <code class="filename">upstream/<wbr>style/<wbr>sdata.h</code>, and writes a
+        module each; the files say so in their first lines. The tables
+        of ranges in <code class="classname">CharProps</code> are the output of
+        <code class="filename">tools/<wbr>charpropgen.py</code> from
+        <code class="filename">upstream/<wbr>style/<wbr>charProps.h</code>; that one
+        prints to its standard output, and the tables are laid into
+        the module above the code that installs them, which is written
+        by hand.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/chartablegen.py CharNames upstream/style/charNames.h &#62; packages/dazzle/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/dazzle/CharNames.scaly
+tools/chartablegen.py Sdata upstream/style/sdata.h &#62; packages/dazzle/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/dazzle/Sdata.scaly</code></pre>
+<p class="para">The module that is checked in is byte for byte what the
+        script writes, and the way to see that a table is still the
+        original's is to run the script and compare;
+        <code class="filename">tests/<wbr>generated.sh</code> does that for
+        <code class="classname">CharNames</code> and
+        <code class="classname">Sdata</code>, as it does for the message
+        tables (<a class="xref" href="dev-interpreter.html#dev-interpreter-generated">Section 7.8.21</a>), and not
+        for the tables of <code class="classname">CharProps</code>. A change
+        made in
+        the output -- another form for an entry, the entries split
+        over more routines so that none is too long for the compiler
+        -- is undone by the next run and, until then, makes that
+        comparison useless. It is made in the script. The same holds
+        for the one thing about the form that is not obvious: a table
+        of <code class="classname">CharProps</code> is one array literal on
+        one line, however long, and stays so.</p>
+</section>
+<section id="dev-values-original" class="section">
+<h3 class="title"><span class="label">8.14.16. </span>A Primitive Accepts, Answers and Complains as the Original Does</h3>
+<p class="para">The standard leaves much of a procedure open: which of two
+        wrong arguments is reported, what the empty node list gives,
+        whether a result is exact. Stylesheets were written against
+        what Jade and OpenJade do in those cases, and the tests of this
+        chapter compare with what the original's program printed. So a
+        helper is written beside the original's code for the same
+        primitive and follows it check by check, and where it leaves
+        the original it says so in a comment at the place, with the
+        reason. Three kinds of place are marked so in the module and
+        are not to be "fixed" in passing:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">behaviour that looks like a slip and is the
+            original's: <code class="literal">(sqrt 2)</code> answers a quantity
+            of dimension 0 and prints as one; the external
+            <code class="literal">expt</code> raises a plain number to its own
+            power, whatever its second argument is;</p>
+</li>
+<li class="listitem"><p class="para">behaviour the original has only by its collector or its
+            locale, which the port does not reproduce and says:
+            a value marked read-only, the external procedure
+            <code class="literal">language</code>;</p>
+</li>
+<li class="listitem"><p class="para">places where the original stops with an assertion, and
+            the port answers something consistent instead:
+            <code class="literal">preced</code> of a character,
+            <code class="literal">child-<wbr>number</code> of a node of a
+            declaration.</p>
+</li>
+</ul>
+</div>
+<p class="para">What an author of stylesheets needs to know of these is in
+        the user's book (<a class="xref" href="conformance.html#conformance-expressions">Section 36.3, “Clause 8: the expression language” in <cite>User's Guide</cite></a>,
+        <a class="xref" href="conformance.html#conformance-jade">Section 36.8, “Where Jade's way was kept” in <cite>User's Guide</cite></a>), and a change to any of
+        them is a change there too.</p>
+</section>
+</section>
+<section id="dev-values-tests" class="section">
+<h2 class="title"><span class="label">8.15. </span>The Tests</h2>
+<p class="para"><span id="dev-values-tests-indexterm-1" class="indexterm"></span>Four suites and two tests of the language server hold what
+      this chapter says. <a class="xref" href="dev-testing.html">Chapter 3</a> has how the
+      suites are run together and what they need.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The unit tests of the package, which chain the
+            self-test of every module that has one. Of this chapter's
+            modules two have: <code class="methodname">ELObj.test</code>, for
+            the printed form and the three equalities, value by value,
+            and <code class="methodname">NameTable.test</code>. The expected
+            output includes a message for a wrong argument of
+            <code class="literal">string-<wbr>append</code>, so the wording of
+            <code class="methodname">Primitive<wbr>.arg_<wbr>error</code> is held here
+            as well.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>prims/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The primitives that no document of the corpus reaches,
+            each against the output and the messages of the original's
+            program. A case is a stylesheet
+            <code class="filename">tests/<wbr>dazzle/<wbr>prims/<wbr><var class="replaceable">name</var>.dsl</code>,
+            a document, and beside them the expected output and,
+            where the case is about messages, the expected messages.
+            The cases: <code class="literal">num1</code>,
+            <code class="literal">num2</code> and <code class="literal">num6</code> the
+            arithmetic, with the exactness and the dimension of each
+            result and the message of each refusal;
+            <code class="literal">num3</code> the external
+            <code class="literal">expt</code>;
+            <code class="literal">num4</code> the numbering procedures,
+            <code class="literal">num5</code> and <code class="literal">num7</code> the
+            number cache; <code class="literal">list1</code> lists and
+            quantities; <code class="literal">gate1</code> and
+            <code class="literal">dsssl2</code> which names exist without and
+            with the option <code class="option"><span class="nb">-2</span></code>;
+            <code class="literal">vec1</code> the vectors;
+            <code class="literal">ent1</code> entities and notations;
+            <code class="literal">proc1</code> and <code class="literal">proc2</code>
+            the procedures that process nodes, the sosofos with a
+            label and <code class="literal">merge-<wbr>style</code>;
+            <code class="literal">lang1</code> and <code class="literal">lang2</code>
+            languages; <code class="literal">time1</code> and
+            <code class="literal">time2</code> the time. A new primitive gets a
+            case or a place in one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">The procedures over the grove against the original:
+            the axes (<code class="literal">axis1</code>), node lists over runs
+            of characters (<code class="literal">chars1</code>,
+            <code class="literal">chars2</code>), the characters the nodes of
+            entity references hand a backend
+            (<code class="literal">chars3</code>), the
+            properties of every class of node, those of declarations
+            included (<code class="literal">props1</code> to
+            <code class="literal">props5</code>), a second document parsed
+            (<code class="literal">parse1</code>, <code class="literal">parse2</code>),
+            <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> over nodes that are made
+            when asked (<code class="literal">map1</code>,
+            <a class="xref" href="dev-values.html#dev-values-declarations">Section 8.14.6</a>), and names
+            beyond U+00FF asked every way a stylesheet names a thing,
+            in XML and under a declaration that folds them
+            (<code class="literal">names1</code>,
+            <code class="literal">names2</code>). The grove itself is
+            <a class="xref" href="dev-grove.html">Chapter 6</a>; what this chapter has in the
+            suite is the shapes of a node list.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-values-tests-indexterm-2" class="indexterm"></span>The frame mark, in three steps: it is on by default,
+            shown by the count of rewinds of a code generator whose
+            files are held to the checksums of what the original
+            writes
+            (<code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>expected<wbr>.cksum</code>);
+            both switches turn it off; and with it off the unit tests
+            and the same generator still give their expected output.
+            Two fixtures more are each run three ways, with the mark,
+            with the mark and <code class="envar">SCALY_<wbr>POISON</code>, and
+            without, and held against the flow object tree the
+            original writes: <code class="literal">stackgrow</code> grows the
+            control stack of a machine under a live mark, and
+            <code class="literal">vectorstore</code> writes into vectors from
+            inside frames
+            (<a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>, <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code></dt>
+<dd class="listitem"><p class="para">The language server's table of the language against
+            the engine, the list of
+            <code class="classname">Extensions</code> against the engine's
+            source, and the external procedures against the engine's
+            table (<a class="xref" href="dev-values.html#dev-values-listed">Section 8.14.13</a>,
+            <a class="xref" href="dev-values.html#dev-values-extensions">Section 8.10.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">With an engine that is built, the two suites that compare
+      with the original take seconds:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=bin/dazzle tests/dazzle/prims/run.sh
+DAZZLE_PREBUILT=bin/dazzle tests/dazzle/grove/run.sh</code></pre>
+<pre class="screen">
+dazzle-prims: PASS
+dazzle-grove: PASS</pre>
+<p class="para">The test of the server's table is given the two programs, a
+      directory to write in and the SGML declaration for XML, and its
+      last line says how much it held: 658 procedures read from the
+      engine, and of the extensions 12 classes, 42 characteristics and
+      9 procedures.</p>
+<p class="para"><span id="dev-values-tests-indexterm-3" class="indexterm"></span>Two scripts beside the suites measure and do not judge, and the
+      suites do not run them.
+      <code class="filename">tests/<wbr>dazzle/<wbr>nsweep/<wbr>run.sh</code> asks of each
+      primitive over node lists whether its cost grows with the square
+      of the width of an element, by timing the same stylesheet over
+      documents of doubling size, and asks the original the same, so
+      that what is quadratic in both is told from what only the port
+      made so. It is the tool to run after a change to the shapes of
+      <a class="xref" href="dev-values.html#dev-values-nodelists">Section 8.6</a> or to the number cache,
+      since a list that became eager again fails no test.
+      <code class="filename">tests/<wbr>dazzle/<wbr>memhw.sh</code> measures the most
+      memory the code generator of the frame mark's suite takes; it is
+      the number to look at after a change to
+      <a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>.</p>
+<p class="para">What no test holds: that the first half of the dispatch is
+      still compiled into a table and without a region
+      (<a class="xref" href="dev-values.html#dev-values-hot">Section 8.14.9</a>), the width of a value
+      (<a class="xref" href="dev-values.html#dev-values-width">Section 8.14.10</a>), and the completeness of the
+      list of stores (<a class="xref" href="dev-values.html#dev-values-store">Section 8.14.3</a>). The first
+      two are read off the compiled code; the third has only the
+      outputs of the code generators, compared with the mark on and
+      off.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-interpreter.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. The Expression Language: Read, Compiled, Run</span></a><a rel="next" class="next" href="dev-rules.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. A Specification Loaded: Definitions, Rules and Modes</span></a></nav>
+</footer>
+</body>
+</html>

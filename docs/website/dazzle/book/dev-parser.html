@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. The Parser – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="part-dev-parser.html" title="Part II. The Parser">
+<link rel="prev" href="part-dev-parser.html" title="Part II. The Parser">
+<link rel="next" href="dev-grove.html" title="Chapter 6. The Grove">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-parser.html">Part II. The Parser</a></li><li><span aria-current="page">Chapter 5. The Parser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-parser.html" title="Part II. The Parser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-parser.html" title="Part II. The Parser"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-grove.html" title="Chapter 6. The Grove"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-parser" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>The Parser</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-parser.html#dev-parser-modules"><span class="label">5.1. </span>The Modules</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-run"><span class="label">5.2. </span>One Parse</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-entities"><span class="label">5.3. </span>Entities, Files and the Text Being Read</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-catalogs"><span class="label">5.4. </span>Catalogs</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-scanner"><span class="label">5.5. </span>The Declaration, the Syntax and the Scanner</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-names"><span class="label">5.6. </span>Names in Any Script</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dtd"><span class="label">5.7. </span>The Document Type and Its Automata</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-events"><span class="label">5.8. </span>Events</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-messages"><span class="label">5.9. </span>Messages</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-encodings"><span class="label">5.10. </span>Encodings, File Names and Line Ends</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-onsgmls"><span class="label">5.11. </span>The Program <b class="command">onsgmls</b></a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dazy"><span class="label">5.12. </span>What dazy Takes of the Parser</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-must"><span class="label">5.13. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-parser.html#dev-parser-catalog-beside"><span class="label">5.13.1. </span>A catalog is read beside every file argument, and its declaration is that parse's</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-catalog-names"><span class="label">5.13.2. </span>A name in a catalog is folded as the syntax of the document folds names</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-options-own"><span class="label">5.13.3. </span>Every parse has options of its own</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-msg-fd"><span class="label">5.13.4. </span>A message goes through the state's descriptor, never to the standard error by hand</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-signature"><span class="label">5.13.5. </span>The parse is called by position, from five places</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-automaton-names"><span class="label">5.13.6. </span>The routines of the automaton keep their names and what they answer</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-drained"><span class="label">5.13.7. </span>An event is gone at the next drain</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-whole-queue"><span class="label">5.13.8. </span>Whoever needs every event after the parse says so before it</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-one-coding-system"><span class="label">5.13.9. </span>One coding system reads everything of a run</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-charset-fixed"><span class="label">5.13.10. </span>For <b class="command">onsgmls</b>, <code class="envar">SP_ENCODING</code> alone decides nothing</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-boundary"><span class="label">5.13.11. </span>A file name comes in through the boundary</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dtd-kept"><span class="label">5.13.12. </span>What a declaration leaves beside the document type goes into <code class="classname">DtdKept</code></a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-inputsource-init"><span class="label">5.13.13. </span>An <code class="classname">InputSource</code> is made by its routines, not by its fields</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-slices"><span class="label">5.13.14. </span>A buffer that knows its length is a <code class="classname">Slice</code>, and the bare pointers that are left each have a reason</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-attributed"><span class="label">5.13.15. </span>What can have attributes is told apart by a flag, not by its type</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-exit"><span class="label">5.13.16. </span>The status and the messages are part of what is compared</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-parser.html#dev-parser-tests"><span class="label">5.14. </span>What Holds the Parser</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-parser-indexterm-1" class="indexterm"></span>Whatever dazzle reads, it reads through one parser: the
+    document, its document type, every entity, the catalogs, and the
+    stylesheet too, which is an SGML document before it is a program.
+    The parser is the package <code class="literal">opensp</code>, a port of
+    OpenSP 1.5.2, in
+    <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/</code>. This chapter
+    says how it is laid out, how one parse runs from the names of files
+    to a queue of events, and what must hold when it is changed. What
+    the parser does for whoever uses it -- the catalogs, the search
+    path, the encodings, the messages -- is in
+    <a class="xref" href="command-line.html">Chapter 33, “The Command Line” in <cite>User's Guide</cite></a> and is not said again here.</p>
+<p class="para">The parser knows nothing of DSSSL and nothing of pages. It is
+    used by three programs of the repository and by one outside it:
+    <b class="command">onsgmls</b>, which is its own program and prints
+    what it parsed; <b class="command">dazzle</b>, which builds a grove
+    from its events (<a class="xref" href="dev-grove.html">Chapter 6</a>) and reads a
+    stylesheet through it (<a class="xref" href="dev-interpreter.html">Chapter 7</a>);
+    <b class="command">dssslls</b>, which has the engine linked in; and
+    the editor dazy, which holds a document against the document type
+    the parser read (<a class="xref" href="dev-parser.html#dev-parser-dazy">Section 5.12</a>).</p>
+<section id="dev-parser-modules" class="section">
+<h2 class="title"><span class="label">5.1. </span>The Modules</h2>
+<p class="para"><span id="dev-parser-modules-indexterm-1" class="indexterm"></span>The root of the package,
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp<wbr>.scaly</code>, declares
+      fifty-eight modules, each a file of the same name under
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/</code>. The order of
+      the declarations is the order of the layers: a module reads the
+      constants of those declared before it. They carry the names of
+      the classes of the original, and a reader who knows OpenSP finds
+      his way by them.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Modules</th>
+<th class="entry" scope="col">What they are</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="classname">StringC</code>, <code class="classname">CodingSystem</code>, <code class="classname">CodingSystemKit</code>, <code class="classname">CharsetDecl</code>, <code class="classname">CharsetRegistry</code></td>
+<td class="entry">text as characters of 32 bits; the decoders that make it of bytes and the encoders that write it; character sets by their registered names</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Message</code> and fifteen modules whose names end in <code class="literal">Messages</code></td>
+<td class="entry">a message with its severity and its arguments, and the tables of all messages, made by a script (<a class="xref" href="dev-parser.html#dev-parser-messages">Section 5.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Location</code></td>
+<td class="entry">where a character came from (<code class="classname">Location</code>, <code class="classname">Origin</code>), and the text being read (<code class="classname">InputSource</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Storage</code>, <code class="classname">ExternalId</code>, <code class="classname">EntityCatalog</code>, <code class="classname">EntityManager</code>, <code class="classname">Entity</code></td>
+<td class="entry">file names, external identifiers, catalogs, what a parse is told about files (<code class="classname">EmConfig</code>), the kinds of entity</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Tokens</code>, <code class="classname">Sd</code>, <code class="classname">Syntax</code>, <code class="classname">SdParser</code></td>
+<td class="entry">the SGML declaration and the concrete syntax it makes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">ISet</code>, <code class="classname">CharMap</code>, <code class="classname">XcharMap</code>, <code class="classname">SubstTable</code>, <code class="classname">Partition</code>, <code class="classname">Trie</code>, <code class="classname">ModeInfo</code>, <code class="classname">Recognizer</code></td>
+<td class="entry">the scanner: sets and maps over every character there is, the tables names are folded by (<a class="xref" href="dev-parser.html#dev-parser-names">Section 5.6</a>), and for each of the parser's modes a trie that finds the next token, built from the syntax</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Attribute</code>, <code class="classname">AttributeList</code>, <code class="classname">Notation</code>, <code class="classname">ShortReferenceMap</code>, <code class="classname">ElementType</code>, <code class="classname">ContentToken</code>, <code class="classname">Dtd</code>, <code class="classname">Lpd</code>, <code class="classname">Id</code></td>
+<td class="entry">what the declarations of a document type make: element types with their content models as automata, attribute definitions, entities, notations, link process definitions, the table of IDs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">OpenElement</code>, <code class="classname">ContentState</code></td>
+<td class="entry">the elements that are open while the instance is read, each with its place in its content model</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Options</code>, <code class="classname">ParserOptions</code></td>
+<td class="entry">the scanner of a command line; the warnings <code class="option"><span class="nb">-w</span></code> switches on</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Event</code>, <code class="classname">ParserState</code>, <code class="classname">Parser</code></td>
+<td class="entry">what a parse says, what it holds while it runs, and the parse itself</td>
+</tr>
+<tr class="row"><td class="entry"><code class="classname">Esis</code>, <code class="classname">Rast</code>, <code class="classname">ArcEngine</code></td>
+<td class="entry">two writers of what was parsed, and architectural forms (<code class="option"><span class="nb">-A</span></code>): a second pass over the events</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two of the files are most of the package.
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Parser<wbr>.scaly</code>
+      has some twenty thousand lines and every routine that reads
+      markup; <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>ParserState<wbr>.scaly</code>
+      has five thousand and everything a parse holds. In the original
+      the class <code class="classname">Parser</code> is derived from
+      <code class="classname">ParserState</code>; here a
+      <code class="classname">Parser</code> is two fields, the page it
+      allocates on and a reference to its
+      <code class="classname">ParserState</code>, and its routines reach the
+      state through that reference.</p>
+<p class="para">The comment at the head of a module says what the module
+      holds and which files of the original it was made from. The file
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>DESIGN.md</code> is another
+      kind of record: the log of the port, stage by stage, where
+      "deferred" means deferred on the day a section was written. It
+      says so at its head, and is worth reading for why a type has the
+      shape it has; for what is there, the routines themselves are the
+      answer.</p>
+</section>
+<section id="dev-parser-run" class="section">
+<h2 class="title"><span class="label">5.2. </span>One Parse</h2>
+<p class="para"><span id="dev-parser-run-indexterm-1" class="indexterm"></span>Every parse goes through one procedure,
+      <code class="methodname">Parser<wbr>.parse_<wbr>document_<wbr>to_<wbr>state</code>. It takes
+      twenty-six arguments -- the names of the files, what the command
+      line said, where messages go, whether and to whom events are
+      handed while the parse runs -- and answers the
+      <code class="classname">ParserState</code> the parse leaves. Four
+      routines beside it are that call with most arguments fixed:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Parser<wbr>.parse_<wbr>to_esis</code></dt>
+<dd class="listitem"><p class="para">for <b class="command">onsgmls</b>: the parse, then
+            <code class="methodname">Esis.write</code> or
+            <code class="methodname">Rast.write</code> over what it
+            left.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Parser<wbr>.parse_<wbr>simple_<wbr>stream</code></dt>
+<dd class="listitem"><p class="para">for the document of a run of the engine, and for every
+            document a stylesheet loads with
+            <code class="literal">sgml<span class="nb">-p</span>arse</code>: the events are handed to a
+            routine of the caller while the parse runs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Parser<wbr>.parse_spec</code>, <code class="methodname">Parser<wbr>.parse_<wbr>simple_cat</code></dt>
+<dd class="listitem"><p class="para">for a specification -- the stylesheet that is named,
+            and every one it uses: the catalogs of
+            <code class="option"><span class="nb">-c</span></code> and behind them the catalog the
+            engine carries, the search directories, the restriction
+            of <code class="option"><span class="nb">-R</span></code> and the options of
+            <code class="option"><span class="nb">-i</span></code> and <code class="option"><span class="nb">-w</span></code>, the events
+            of the whole parse kept, and messages laid aside for the
+            loader to release.
+            <code class="methodname">parse_<wbr>simple_cat</code> is the same
+            without the options, and nothing calls it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Parser<wbr>.parse_<wbr>simple</code></dt>
+<dd class="listitem"><p class="para">a file and nothing else, for the tests the modules
+            carry.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What the procedure does, in its order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The state.</em>
+          <code class="methodname">ParserState.make</code>, then what the
+          caller said is laid into it: the options, the limit of
+          errors, the descriptor messages go to, the
+          <code class="classname">EmConfig</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A provisional declaration.</em> An
+          <code class="classname">Sd</code> with the defaults of the original
+          and the reference concrete syntax: the SGML declaration is
+          itself read with a syntax.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The catalog.</em> One
+          <code class="classname">EntityCatalog</code> for the parse, filled
+          from every catalog file in a fixed order
+          (<a class="xref" href="dev-parser.html#dev-parser-catalogs">Section 5.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The document is opened.</em> With one
+          file argument that file, looked for as it is named and then
+          in the search directories
+          (<code class="methodname">Parser<wbr>.resolve_<wbr>doc_file</code>). With
+          several, all of them become one entity, one behind the
+          other, each a <code class="classname">DocSegment</code> that keeps
+          its own name and its own line numbers: that is how
+          <code class="filename made">xml.dcl</code> named before a
+          document is the document's SGML declaration. A file that is
+          not there is told when reading comes to where it would
+          begin. A file argument is the name of a file and nothing
+          else: written as a formal system identifier
+          (<code class="literal">&#60;OSFILE&#62;doc.sgml</code>), which the
+          original takes, it is looked for as a file of that name and
+          not found.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The SGML declaration.</em>
+          <code class="methodname">Parser<wbr>.scan_<wbr>for_<wbr>sgml_decl</code> looks at
+          the head of the document; where none stands there, the file
+          the catalog names with <code class="literal">SGMLDECL</code> is
+          tried; else the declaration is implied. A declaration found
+          is parsed by <code class="methodname">Parser<wbr>.parse_<wbr>sgml_decl</code>
+          into a new <code class="classname">Sd</code> and one or two
+          <code class="classname">Syntax</code> (a declaration may give the
+          prolog another syntax than the instance).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The recognizers.</em>
+          <code class="methodname">Parser<wbr>.install_<wbr>recognizers</code> builds
+          the tries of the modes from the syntax that is now
+          known.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The document.</em>
+          <code class="methodname">Parser<wbr>.parse_<wbr>document</code>:
+          <code class="methodname">Parser<wbr>.parse_<wbr>prolog</code> reads the
+          document type declaration and with it the
+          <code class="classname">Dtd</code>; then the recognizers of content
+          are built, which need the short references of that document
+          type, and <code class="methodname">Parser<wbr>.do_<wbr>content</code> reads
+          the instance to its end, queueing an
+          <code class="classname">Event</code> for everything it finds.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What comes behind.</em> With
+          <code class="option"><span class="nb">-A</span></code> <code class="methodname">ArcEngine<wbr>.transform</code>
+          puts the events of an architecture in the place of the
+          document's; where the errors reached the limit, the line
+          that says so is written; and the caller is told whether the
+          document conformed.</p>
+</li>
+</ol>
+</div>
+<p class="para">A parse that could open nothing answers early, with
+      <code class="literal">early_<wbr>empty</code> set: <b class="command">onsgmls</b>
+      then writes no output at all, as the original does, where a
+      state without events would still be written as a line or
+      two.</p>
+</section>
+<section id="dev-parser-entities" class="section">
+<h2 class="title"><span class="label">5.3. </span>Entities, Files and the Text Being Read</h2>
+<p class="para"><span id="dev-parser-entities-indexterm-1" class="indexterm"></span>An <code class="classname">Entity</code> is a union of four
+      records: <code class="classname">InternalEntity</code>, whose text is in
+      the declaration; <code class="classname">ExternalTextEntity</code>, a
+      file to be parsed; <code class="classname">ExternalDataEntity</code>, a
+      file with a notation that is only named to the application; and
+      <code class="classname">SubdocEntity</code>. An external one keeps the
+      directory of the file it was declared in: a relative system
+      identifier is looked for from there, not from the document.</p>
+<p class="para"><span id="dev-parser-entities-indexterm-2" class="indexterm"></span>When an external entity is declared,
+      <code class="methodname">Parser<wbr>.generate_<wbr>system_id</code> asks the
+      catalog and stores what it found as the entity's
+      <dfn class="firstterm">effective system identifier</dfn>, a text in
+      the notation of formal system identifiers, which
+      <b class="command">onsgmls</b> prints as it is. It has three forms,
+      and <code class="methodname">Parser<wbr>.fsi_<wbr>parse</code> takes one apart
+      again when the entity is opened:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;OSFILE&#62;path</code></dt>
+<dd class="listitem"><p class="para">a file, found when the entity was declared;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;OSFILE SOIBASE='base'&#62;name</code></dt>
+<dd class="listitem"><p class="para">a name looked for only at the opening: beside the
+            file named as the base, then in each search
+            directory;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">&#60;CATALOG PUBLIC="id"&#62;&#60;OSFILE&#62;catalog</code></dt>
+<dd class="listitem"><p class="para">a catalog the public identifier is delegated to,
+            and asked when the entity is opened.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The second form is made only where search directories were
+      named (<code class="option"><span class="nb">-D</span></code>, <code class="envar">SGML_SEARCH_PATH</code>):
+      without them a relative name can lie in one place only and is
+      resolved at once. The opening is
+      <code class="methodname">Parser<wbr>.fsi_open</code>; with
+      <code class="option"><span class="nb">-R</span></code> it refuses a path outside what may be
+      read.</p>
+<p class="para"><span id="dev-parser-entities-indexterm-3" class="indexterm"></span>What is being read is a stack of
+      <code class="classname">InputSource</code> in the
+      <code class="classname">ParserState</code>
+      (<code class="methodname">push_input</code>,
+      <code class="methodname">pop_input_<wbr>stack</code>): the document at the
+      bottom, on it every entity that is open. A source is of one of
+      two kinds, and both read alike. One holds all of its text in
+      memory: an internal entity, a literal, the standard input. The
+      other is a window over a file that stays on the disk
+      (<code class="classname">SourceFill</code>,
+      <code class="methodname">Parser<wbr>.make_<wbr>char_<wbr>source_<wbr>path_cs</code>): it
+      decodes a block when the scanner comes to its end, and gives the
+      descriptor back at the end of the entity. A document of some
+      megabytes costs a window and not four bytes a character.</p>
+<p class="para"><span id="dev-parser-entities-indexterm-4" class="indexterm"></span>Decoding and the ends of records are done in one pass.
+      The kind of line end a file has is found once, from its first
+      line end (<code class="methodname">Parser<wbr>.detect_<wbr>record_type</code>:
+      <code class="constant">RT_LF</code>, <code class="constant">RT_CRLF</code>,
+      <code class="constant">RT_CR</code>, <code class="constant">RT_ASIS</code>), and
+      the text the scanner sees has SGML's records whatever the file
+      has: a record start, the character 10, at the beginning of each
+      record and a record end, 13, at its end. So a line end of a file
+      with line feeds is two characters to the parser, and every index
+      a <code class="classname">Location</code> holds counts them so.</p>
+<p class="para">A <code class="classname">Location</code> is an
+      <code class="classname">Origin</code> and an index into it. An origin
+      knows the name of its file, where its records begin, and the
+      location it was referred to from, so a message can say the line
+      and the column in the right file, and with <code class="option"><span class="nb">-e</span></code>
+      the chain of entities that led there. Origins live as long as
+      the parse (<a class="xref" href="dev-port.html#dev-port-memory">Section 4.5</a>): a location is
+      good for a message long after its text was read.</p>
+</section>
+<section id="dev-parser-catalogs" class="section">
+<h2 class="title"><span class="label">5.4. </span>Catalogs</h2>
+<p class="para"><span id="dev-parser-catalogs-indexterm-1" class="indexterm"></span>A parse has one <code class="classname">EntityCatalog</code>, and
+      every catalog file is read into it. The order is the order of
+      the original, and it decides, since of two entries for one key
+      the first read is the one found:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">the files named with <code class="option"><span class="nb">-c</span></code>, each of which
+          must be there;</p>
+</li>
+<li class="listitem"><p class="para">a file named <code class="filename made">catalog</code>
+          beside every file argument, as the argument is written, each
+          directory once -- nothing for the standard input, and not at
+          all where <code class="envar">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code> says no;
+          with <code class="option"><span class="nb">-C</span></code> the file arguments are themselves
+          catalogs and the document is their
+          <code class="literal">DOCUMENT</code> entry;</p>
+</li>
+<li class="listitem"><p class="para">the files of <code class="envar">SGML_CATALOG_<wbr>FILES</code>, passed
+          over without a word where one is missing.</p>
+</li>
+</ol>
+</div>
+<p class="para">Behind each file come the catalogs it names with
+      <code class="literal">CATALOG</code>, depth first.
+      <code class="methodname">Parser<wbr>.parse_<wbr>catalog_file</code> finds and
+      decodes a file and drives this; the reading itself is
+      <code class="methodname">CatalogParser<wbr>.parse_into</code>, which only
+      collects: entries into the catalog, messages into a list the
+      parser then says through its own reporter, and the catalogs
+      named into another list. The entries read are
+      <code class="literal">PUBLIC</code>, <code class="literal">SYSTEM</code>,
+      <code class="literal">ENTITY</code>, <code class="literal">DOCTYPE</code>,
+      <code class="literal">LINKTYPE</code>, <code class="literal">NOTATION</code>,
+      <code class="literal">SGMLDECL</code>, <code class="literal">DOCUMENT</code>,
+      <code class="literal">DELEGATE</code>, <code class="literal">OVERRIDE</code>,
+      <code class="literal">BASE</code> and <code class="literal">CATALOG</code>;
+      <code class="literal">DTDDECL</code> is read and nothing is done with
+      it.</p>
+<p class="para">The one question asked of a catalog is
+      <code class="methodname">EntityCatalog<wbr>.lookup_<wbr>external</code>: a system
+      identifier, a public identifier and a name go in, and the entry
+      of the catalog read first wins, a system identifier before a
+      public one before a name where two are of the same catalog --
+      and where the declaration has a system identifier of its own, a
+      <code class="literal">PUBLIC</code> entry is taken only if
+      <code class="literal">OVERRIDE</code> says so.
+      <code class="methodname">Parser<wbr>.catalog_<wbr>effective_id</code> makes the
+      effective system identifier of the answer.</p>
+</section>
+<section id="dev-parser-scanner" class="section">
+<h2 class="title"><span class="label">5.5. </span>The Declaration, the Syntax and the Scanner</h2>
+<p class="para"><span id="dev-parser-scanner-indexterm-1" class="indexterm"></span>SGML has no fixed tokens. Which characters open a tag,
+      end a reference or are part of a name is said by the SGML
+      declaration, and may be said otherwise by every document; and
+      what a character means depends on where the parser is -- in
+      content, in a tag, in a literal, in a comment. The parser
+      therefore builds its scanner for each document, in three
+      steps.</p>
+<p class="para">The declaration is read into two records. An
+      <code class="classname">Sd</code> holds what it says about the
+      document as a whole: the character set, the features that
+      are on (omitted tags, short tags, link types, concurrent
+      document types), the capacities. A
+      <code class="classname">Syntax</code> holds the concrete syntax: the
+      delimiters by their roles, the function characters, which
+      characters begin and continue a name, how names are folded
+      to one case, the quantities (how long a name may be).
+      <code class="classname">SdParser</code> has the tables of the
+      declaration's own keywords;
+      <code class="methodname">Parser<wbr>.parse_<wbr>sgml_decl</code> does the
+      reading. A parse without a declaration takes the defaults of
+      the original, with what the command line switched
+      (<code class="methodname">apply_<wbr>sd_<wbr>overrides</code>).</p>
+<p class="para">Then, for each of the 45 modes the parser can be in
+      (<code class="constant">grpMode</code>, <code class="constant">mdMode</code>,
+      <code class="constant">econMode</code> for element content,
+      <code class="constant">mconMode</code> for mixed content,
+      <code class="constant">cconMode</code> for character data, and so on;
+      the list is at the head of
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>ModeInfo<wbr>.scaly</code>),
+      <code class="classname">ModeInfo</code> says which tokens can begin
+      there: a delimiter, a delimiter with what must follow it, a
+      set of characters, a function character. A
+      <code class="classname">Partition</code> sorts the characters into
+      classes, so that all characters no mode can tell apart have
+      one code (<a class="xref" href="dev-parser.html#dev-parser-names">Section 5.6</a>), and a
+      <code class="classname">TrieBuilder</code> threads
+      the code sequence of every token of a mode into a trie.
+      Where two tokens begin alike, the longer wins, and of two of
+      one length the one with the higher priority: a delimiter
+      before a function character before data.</p>
+<p class="para">Scanning is then one call,
+      <code class="methodname">ParserState<wbr>.get_<wbr>token</code> with a mode:
+      <code class="methodname">Recognizer<wbr>.recognize</code> walks the trie
+      of that mode along the text of the source on top of the
+      stack, marks how long the token is, and answers its number,
+      one of the 62 of
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Tokens<wbr>.scaly</code>.
+      The loops of the parser are all of one form: a token is
+      taken in the mode the place asks for, and a routine is called
+      by the token. <code class="methodname">Parser<wbr>.do_<wbr>content</code> is
+      the largest of them, for the content of the instance:
+      <code class="constant">tokenEe</code> ends an entity and pops the
+      source, a start tag open goes to
+      <code class="methodname">parse_<wbr>start_tag</code>, an entity reference
+      open to <code class="methodname">parse_<wbr>entity_<wbr>reference</code>, and
+      a character that begins no markup is data.</p>
+<p class="para">The tries are built in three groups, each when what it
+      needs is known (<code class="methodname">Parser<wbr>.compile_<wbr>modes</code>).
+      Where an SGML declaration is found, the nine modes it is read
+      in are compiled from the provisional syntax, before the
+      declaration is parsed
+      (<code class="methodname">install_<wbr>sd_<wbr>recognizers</code>). Those of the
+      prolog are built as soon as the syntax is known
+      (<code class="methodname">install_<wbr>recognizers</code>). Those of content need
+      the document type: its short reference maps add delimiters
+      of their own, among them sequences of blanks of any length
+      (<code class="methodname">TrieBuilder<wbr>.recognize_b</code>), so
+      <code class="methodname">install_<wbr>content_<wbr>recognizers</code> runs
+      when the prolog has been read.</p>
+</section>
+<section id="dev-parser-names" class="section">
+<h2 class="title"><span class="label">5.6. </span>Names in Any Script</h2>
+<p class="para"><span id="dev-parser-names-indexterm-1" class="indexterm"></span><span id="dev-parser-names-indexterm-2" class="indexterm"></span><span id="dev-parser-names-indexterm-3" class="indexterm"></span>Which characters make a name is the declaration's to
+      say, and the declaration for XML says it of whole alphabets.
+      So nothing of the scanner is a table of 256 entries. The structures are the original's:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">XcharMap</code>, <code class="classname">CharMap</code></dt>
+<dd class="listitem"><p class="para">a value for every character and for the end of an
+            entity. An <code class="classname">XcharMap</code> is a plain
+            array up to U+FFFF, asked once for every character
+            scanned, and a <code class="classname">CharMap</code> behind it
+            for the rest: planes, pages and columns that are made
+            only where a range does not fill them, so that a map
+            that says one thing of a whole plane holds one value
+            for it. Both take the type of their values as a
+            parameter: a category of a byte in the syntax, a code
+            of sixteen bits in a partition.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Partition</code></dt>
+<dd class="listitem"><p class="para">the classes of characters a group of modes cannot
+            tell apart, made as the original makes them: a list of
+            classes that begins as one class of all characters and
+            is refined by every character that is a delimiter or a
+            function character, each with the characters that fold
+            to it, and by every set the modes ask for (name start
+            characters, digits, the significant ones). What is left
+            is numbered, and the map from a character to its code
+            is filled range by range.
+            <code class="methodname">Parser<wbr>.compile_<wbr>modes</code> makes one
+            partition for the modes of the SGML declaration, one for
+            those of the prolog and one for those of the instance,
+            and the recognizers of a group share its map.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">SubstTable</code></dt>
+<dd class="listitem"><p class="para">how a name is folded: the first 256 characters in
+            an array, the pairs beyond them in a list that is
+            sorted once and then searched. A
+            <code class="classname">Syntax</code> has one that folds
+            (<code class="property">upper_<wbr>subst</code>, filled from
+            <code class="literal">LCNMSTRT</code>, <code class="literal">UCNMSTRT</code>
+            and their fellows) and one that does not, and
+            <code class="literal">NAMECASE</code> chooses between them twice:
+            for general names (<code class="methodname">Syntax.fold</code>)
+            and for the names of entities
+            (<code class="methodname">Syntax<wbr>.fold_<wbr>entity</code>). The
+            second is asked wherever the original asks it: the name
+            in an entity declaration, in a reference, in the value
+            of an attribute declared <code class="literal">ENTITY</code> or
+            <code class="literal">ENTITIES</code>, in <code class="option"><span class="nb">-i</span></code>.
+            <code class="methodname">SubstTable<wbr>.inverse</code> answers
+            which characters fold to one, which the partition and
+            the map of plain data need.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">An element named in Greek, an ID in Cyrillic and an
+      entity in Han are therefore read as the original reads them,
+      with the declaration for XML and with a declaration of one's
+      own that folds such letters; and the engine, whose grove
+      takes the table of general names from the parse, folds a
+      name a stylesheet writes the same way before it compares
+      (<a class="xref" href="dev-rules.html#dev-rules-fold">Section 9.11.20</a>). One end is the
+      original's too: a name ends at U+FFFF. Where the character
+      set of a run is fixed -- in the engine always, in
+      <b class="command">onsgmls</b> where
+      <code class="envar">SP_CHARSET_<wbr>FIXED</code> says so
+      (<a class="xref" href="dev-parser.html#dev-parser-encodings">Section 5.10</a>) -- the internal
+      character set ends there, and a declaration that names a
+      character beyond it as a name character is told so
+      (<code class="literal">there is no unique character in the internal
+      character set</code>), by both programs in the same
+      words. Where it is not fixed, <b class="command">onsgmls</b> takes
+      such a declaration without a message, as the original does,
+      and a character beyond U+FFFF in a name of the document is
+      refused where it stands. The part of a
+      <code class="classname">CharMap</code> above U+FFFF so holds nothing a
+      name of a document reaches; the test of the module holds it
+      to the original, also where the original is odd: a range that
+      fills a whole column of a plane that was not split yet sets the
+      page the column lies in
+      (<code class="methodname">CharMap<wbr>.set_<wbr>range</code> says so at the
+      place).</p>
+<p class="para">Held by six entries of the corpus whose names begin with
+      <code class="literal">synth-<wbr>names-</code> and
+      <code class="literal">synth-<wbr>sd-<wbr>namecase-<wbr>entity</code> -- names in every
+      place a name can stand, in a document type of several files,
+      the errors of names that are not names, two declarations that
+      fold --, by the two cases <code class="literal">names1</code> and
+      <code class="literal">names2</code> of
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code>, where a
+      stylesheet asks for such names every way it can, and by the
+      tests the four modules carry.</p>
+</section>
+<section id="dev-parser-dtd" class="section">
+<h2 class="title"><span class="label">5.7. </span>The Document Type and Its Automata</h2>
+<p class="para"><span id="dev-parser-dtd-indexterm-1" class="indexterm"></span>The declarations of a prolog are read by routines named
+      after them (<code class="methodname">parse_<wbr>element_decl</code>,
+      <code class="methodname">parse_<wbr>attlist_decl</code>,
+      <code class="methodname">parse_<wbr>entity_decl</code>,
+      <code class="methodname">parse_<wbr>notation_decl</code> and the others of
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Parser<wbr>.scaly</code>),
+      all over one routine that reads a parameter of a declaration,
+      <code class="methodname">parse_<wbr>param</code>. What they make is a
+      <code class="classname">Dtd</code>: tables of element types, of general
+      and parameter entities, of notations and of short reference
+      maps, each found by name.</p>
+<p class="para"><span id="dev-parser-dtd-indexterm-2" class="indexterm"></span>A content model is parsed into a tree of
+      <code class="classname">CmNode</code> -- groups with a connector, and
+      leaves that are an element type or character data -- and
+      <code class="methodname">ContentToken<wbr>.compile</code> makes an automaton
+      of it by the construction of the original: for every leaf the
+      leaves that may follow it, with the bookkeeping that
+      <code class="literal">&#38;</code> groups need, and a list of the
+      ambiguities found. The result is a
+      <code class="classname">CompiledModelGroup</code> in the
+      <code class="classname">ElementDefinition</code> of the element type.
+      The class hierarchy of the original (model groups of three
+      kinds, leaves of three kinds) is one record here, told apart by
+      two fields: the construction changes nodes in place and links
+      them to each other, which a union does not serve.</p>
+<p class="para">Reading an instance, each
+      <code class="classname">OpenElement</code> on the stack of
+      <code class="classname">ContentState</code> holds a
+      <code class="classname">MatchState</code>, a place in the automaton of
+      its element, and a start tag is taken where
+      <code class="methodname">ContentToken<wbr>.ms_<wbr>try_<wbr>transition</code> moves
+      that place on. Where it does not, the parser asks what could be
+      implied -- an omitted start tag, an omitted end tag -- and
+      tries again; that is the recovery of
+      <code class="methodname">try_imply_tag</code> and its neighbours in
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Parser<wbr>.scaly</code>.</p>
+<p class="para"><span id="dev-parser-dtd-indexterm-3" class="indexterm"></span>A start tag that was taken has its attributes read by
+      <code class="methodname">parse_<wbr>attribute_spec</code> into an
+      <code class="classname">AttributeList</code>, against the
+      <code class="classname">AttributeDefinitionList</code> of its element
+      type: each value is cut into tokens and checked as its
+      declared value asks, and what the tag does not say is filled
+      in from the defaults, so that the event carries every
+      attribute the element has, with a mark on those that were
+      specified. A value of the type ID is entered into the table
+      of the parse (<code class="methodname">ParserState<wbr>.define_id</code>),
+      a reference to one is noted
+      (<code class="methodname">note_idref</code>), and when the instance
+      ends, <code class="methodname">Parser<wbr>.check_<wbr>idrefs</code> says every
+      reference no element answered -- the one message of the
+      parser whose letter is X, and one the engine counts as an
+      error.</p>
+<p class="para">A document with link types is read twice where one was
+      activated (<code class="option"><span class="nb">-a</span></code>): the first pass reads the
+      prolog to learn the link process definitions, and
+      <code class="methodname">Parser<wbr>.maybe_<wbr>start_<wbr>pass2</code> then throws
+      its events away and begins again from the first character
+      with the links in force. That is the reason a parse with
+      <code class="option"><span class="nb">-a</span></code> hands no events on while it runs.</p>
+<p class="para">The analysis of a content model needs sets that are dead
+      when the automaton stands. They are made on a page of their own
+      that is given back at the end of
+      <code class="methodname">compile</code>, and not on the page of the
+      document type, where they would stay for the whole run: with
+      DocBook's document type that is a tenth of the memory of a
+      parse. <code class="envar">SP_CM_SCRATCH</code><code class="literal">=0</code> puts
+      them back where they were, and
+      <code class="filename">tests/<wbr>sgml/<wbr>cmscratch/<wbr>run.sh</code> holds that both
+      ways give the same output.</p>
+</section>
+<section id="dev-parser-events" class="section">
+<h2 class="title"><span class="label">5.8. </span>Events</h2>
+<p class="para"><span id="dev-parser-events-indexterm-1" class="indexterm"></span>The original calls a handler for every thing it parses, and
+      the handler is an object of the application. The port has no
+      handler: the parser appends an <code class="classname">Event</code> to
+      a queue in the <code class="classname">ParserState</code>
+      (<code class="methodname">queue_<wbr>event</code>), and whoever wants the
+      document reads the queue. An event is one record for all kinds,
+      told apart by a number (<code class="constant">EV_START_<wbr>ELEMENT</code>,
+      <code class="constant">EV_END_<wbr>ELEMENT</code>,
+      <code class="constant">EV_DATA</code>, <code class="constant">EV_PI</code>,
+      <code class="constant">EV_ENTITY_REF</code>,
+      <code class="constant">EV_END_<wbr>PROLOG</code> and eight more): the element
+      type, the attributes of a start tag, the characters of data, a
+      location. What only few kinds carry lies behind one pointer
+      (<code class="classname">EventAux</code>), since nearly every event of a
+      document is character data and pays for every field the record
+      has.</p>
+<p class="para">There are three readers of the queue in the repository:
+      <code class="classname">Esis</code> and <code class="classname">Rast</code>,
+      which write it out; <code class="methodname">GroveBuilder.feed</code>,
+      which makes the nodes of a grove
+      (<a class="xref" href="dev-grove.html#dev-grove-builder">Section 6.2</a>); and the loader of a
+      stylesheet, which walks the events of a specification
+      (<a class="xref" href="dev-interpreter.html">Chapter 7</a>).</p>
+<p class="para"><span id="dev-parser-events-indexterm-2" class="indexterm"></span>A queue of every event of a document, kept to the end, is
+      most of the memory of a parse. So the queue is drained while
+      the parse runs. With
+      <code class="methodname">ParserState<wbr>.enable_<wbr>streaming</code> (the ESIS
+      writer) or <code class="methodname">ParserState<wbr>.enable_<wbr>streaming_cb</code>
+      (a routine of the caller, and a pointer to its own state) the
+      events are made on a page of their own, and
+      <code class="methodname">Parser<wbr>.stream_<wbr>drain</code>, called from the
+      loop of <code class="methodname">do_content</code>, hands them on
+      whenever <code class="constant">EV_STREAM_<wbr>CHUNK</code> of them wait, 2048.
+      Then the queue is emptied and the page given back
+      (<code class="methodname">clear_<wbr>events</code>,
+      <code class="methodname">reset_<wbr>event_<wbr>scratch</code>). A reader takes
+      the events from <code class="methodname">get_drained</code> to
+      <code class="methodname">n_events</code>, and the caller of the parse
+      takes the last ones itself when the parse has answered.</p>
+<p class="para">Draining is switched off where the whole queue is needed
+      after the parse: for RAST, for architectural forms, for
+      activated link types (whose second pass throws away what the
+      first queued) and for a parse of the prolog alone. And the
+      loader of a stylesheet asks for it not at all, and sets
+      <code class="property">coalesce_data</code> in its
+      <code class="classname">EmConfig</code> instead: it keeps every event
+      of a specification until it has read it.</p>
+</section>
+<section id="dev-parser-messages" class="section">
+<h2 class="title"><span class="label">5.9. </span>Messages</h2>
+<p class="para"><span id="dev-parser-messages-indexterm-1" class="indexterm"></span>The texts of the messages are the original's, with its
+      numbers and its severities. They are not written in the
+      modules: <code class="filename">tools/<wbr>msggen.py</code> reads a file
+      <code class="filename made">.msg</code> of
+      <code class="filename">upstream/<wbr>opensp<span class="nb">/l</span>ib/</code> or
+      <code class="filename">upstream/<wbr>opensp/<wbr>nsgmls/</code> and writes a
+      module with one function for each message, which answers a
+      <code class="classname">MessageType</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/msggen.py upstream/opensp/lib/ParserMessages.msg &#62; packages/opensp/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/opensp/ParserMessages.scaly</code></pre>
+<p class="para">The fifteen tables of the parser and the one of the engine,
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>InterpreterMessages<wbr>.scaly</code>,
+      are what the script writes, byte for byte, and
+      <code class="filename">tests/<wbr>generated.sh</code> makes each again and
+      compares. Two things in them are the port's own, and both are
+      written where the script reads them, in
+      <code class="filename">tools/<wbr>msggen.own</code>, each with its reason. One
+      text: the help for <code class="option"><span class="nb">-f</span></code> in
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>CmdLineAppMessages<wbr>.scaly</code>
+      says "Write" where the original says "Append", because
+      <code class="option"><span class="nb">-f</span></code> writes its file anew, in the original too;
+      the table has the original's text in a comment at the line. And
+      one table taken into another: the three messages of the backend
+      for RTF stand at the end of the interpreter's, with the numbers
+      their own file gives them. A table is never edited, and a line
+      of the port's own that is not in that file does not survive the
+      next run of the script (<a class="xref" href="dev-port.html#dev-port-tables">Section 4.7.3</a>).</p>
+<p class="para">A message is said through the
+      <code class="classname">ParserState</code>:
+      <code class="methodname">report_at</code> with a location,
+      <code class="methodname">report_<wbr>noloc</code> without, and in
+      <code class="classname">Parser</code> a family of short forms
+      (<code class="methodname">report0_at</code>,
+      <code class="methodname">report1_at</code> and so on, by the number
+      and kind of the arguments). The state counts the errors, stops
+      the parse at the limit (<code class="constant">ERROR_<wbr>LIMIT</code>, 200,
+      or what <code class="option"><span class="nb">-E</span></code> says), formats the line as the
+      original does -- the program, the file, line and column, the
+      letter of the severity, the text -- and writes it to the
+      descriptor it was given, 2 or the file of <code class="option"><span class="nb">-f</span></code>
+      (<code class="methodname">write_<wbr>stderr</code>). Where the caller gave
+      it a hold (<code class="property">msg_hold</code> of the
+      <code class="classname">EmConfig</code>), the line is laid there and
+      not written (<code class="methodname">emit_or_hold</code>,
+      <code class="methodname">release_held</code>): the loader of a
+      stylesheet reads several documents and says their messages in
+      the order a reader expects. <a class="xref" href="appendix-messages.html">Appendix C, “Messages” in <cite>User's Guide</cite></a>
+      has the form of a message and what the common ones mean.</p>
+</section>
+<section id="dev-parser-encodings" class="section">
+<h2 class="title"><span class="label">5.10. </span>Encodings, File Names and Line Ends</h2>
+<p class="para"><span id="dev-parser-encodings-indexterm-1" class="indexterm"></span>Inside the parser a character is a number of 32 bits and a
+      text is a <code class="classname">StringC</code>; bytes exist only at
+      the edge. A <code class="classname">CodingSystem</code> is a record
+      with a kind (identity, UTF-8, the detection of XML, two and four
+      bytes fixed, UTF-16, EUC, Shift-JIS, Big5, and a table over one
+      of them) that answers one question, which character begins at a
+      byte and how many bytes it is
+      (<code class="methodname">decode_one</code>). The two that must look
+      at the beginning of a file first, the detection of XML and a
+      byte order mark, are settled before the loop by
+      <code class="methodname">CodingSystemKit<wbr>.resolve_<wbr>input</code>, which
+      answers how many bytes to pass over and which decoder reads up
+      to where and which from there. The encoders, and the names by
+      which both are chosen, are in
+      <code class="classname">CodingSystemKit</code>.</p>
+<p class="para">Which coding system a run reads with is decided by the
+      program, from the environment, as the original decides it; the
+      parser is handed the result in the
+      <code class="classname">EmConfig</code>
+      (<code class="property">input_cs</code>). The rule differs between the
+      two programs, and
+      <a class="xref" href="command-line.html#command-line-encoding">Section 33.11, “Encodings and line ends” in <cite>User's Guide</cite></a> has what a user sees of
+      it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-parser-encodings-indexterm-2" class="indexterm"></span><span id="dev-parser-encodings-indexterm-3" class="indexterm"></span><b class="command">onsgmls</b> asks
+          <code class="envar">SP_CHARSET_<wbr>FIXED</code> first. Only where that says
+          <code class="literal">YES</code> or <code class="literal">1</code> are the
+          characters of a document translated into one fixed
+          character set, and only then is <code class="envar">SP_ENCODING</code>
+          the name looked at; without it the name is
+          <code class="envar">SP_BCTF</code>, and <code class="envar">SP_ENCODING</code> means
+          nothing.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-parser-encodings-indexterm-4" class="indexterm"></span><b class="command">dazzle</b> is, in the words of the
+          original, an application that requires Unicode inside: its
+          character set is always fixed, whatever
+          <code class="envar">SP_CHARSET_<wbr>FIXED</code> says, and
+          <code class="envar">SP_ENCODING</code> is always the name
+          (<code class="methodname">parse_<wbr>simple_<wbr>stream</code> passes
+          <code class="literal">true</code> for it, without asking).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-parser-encodings-indexterm-5" class="indexterm"></span><span id="dev-parser-encodings-indexterm-6" class="indexterm"></span>The original is compiled for file names of one kind, POSIX
+      or MS-DOS, and with them for a line end and for the character
+      that parts a list of paths. One source serves every system
+      here, so all three are asked when the program runs, by routines
+      at the head of
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Storage<wbr>.scaly</code>:
+      <code class="function">sp_msdos_<wbr>filenames</code> answers by
+      <code class="envar">SP_FILENAMES</code> (<code class="literal">msdos</code>,
+      <code class="literal">posix</code>), else by whether the environment has
+      <code class="literal">OS=Windows_NT</code>, as every process of that
+      system has; <code class="function">sp_crlf_<wbr>lines</code> by
+      <code class="envar">SP_LINE_TERM</code> (<code class="literal">crlf</code>,
+      <code class="literal">lf</code>), else as the file names. The convention
+      is taken in at the boundary of a program and nowhere else: a
+      name that comes from the command line has its backslashes made
+      slashes where it stands (<code class="function">sp_slashes</code>), an
+      entry of <code class="envar">SGML_CATALOG_<wbr>FILES</code> or
+      <code class="envar">SGML_SEARCH_PATH</code> as it is cut from the list
+      (<code class="function">sp_file_name</code>), and everything behind
+      divides a path at the slash alone.
+      <code class="function">sp_is_absolute</code> knows a leading slash and a
+      drive letter on every system. The line end is asked by the
+      transformation backend when it writes
+      (<a class="xref" href="dev-fot.html">Chapter 11</a>), and by nothing else.</p>
+</section>
+<section id="dev-parser-onsgmls" class="section">
+<h2 class="title"><span class="label">5.11. </span>The Program <b class="command">onsgmls</b></h2>
+<p class="para"><span id="dev-parser-onsgmls-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>programs/<wbr>onsgmls<wbr>.scaly</code>
+      is the command line of the original's program of that name: its
+      options scanned by <code class="classname">Options</code>, the
+      environment read, an <code class="classname">EmConfig</code> filled,
+      one call of <code class="methodname">Parser<wbr>.parse_<wbr>to_esis</code> for
+      each document, and the status 1 where a document did not
+      conform. Its head lists the options. It exists for two reasons.
+      It is the instrument the parser is tested with: the corpus of
+      <code class="filename">tests<span class="nb">/s</span>gml/</code> compares what it writes with
+      what the original wrote
+      (<a class="xref" href="dev-testing.html#dev-testing-corpus">Section 3.3</a>). And it is a tool for
+      whoever writes documents and stylesheets, which is why a
+      release hands it out.</p>
+<p class="para">The program shows what an application of the parser owes it
+      before the first parse, and <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>
+      does the same (<a class="xref" href="dev-cli.html">Chapter 16</a>): the coding system of
+      the run installed
+      (<code class="methodname">EmConfig<wbr>.install_<wbr>app_<wbr>input_cs</code>), the
+      encoder of the messages installed, the file names of the
+      command line taken in
+      (<a class="xref" href="dev-parser.html#dev-parser-boundary">Section 5.13.11</a>).</p>
+</section>
+<section id="dev-parser-dazy" class="section">
+<h2 class="title"><span class="label">5.12. </span>What dazy Takes of the Parser</h2>
+<p class="para"><span id="dev-parser-dazy-indexterm-1" class="indexterm"></span>The editor dazy keeps a document as a tree of its own and
+      holds every change against the document type. It does not have
+      a second reading of DTDs for that. Its package declares
+      <code class="literal">opensp</code> and links a checkout of this
+      repository in as its <code class="filename made">packages/<wbr>opensp</code>,
+      and it uses three things of the parser:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the parse:
+          <code class="methodname">Parser<wbr>.parse_<wbr>document_<wbr>to_<wbr>state</code>,
+          called directly, with an <code class="classname">EmConfig</code> of
+          its own, and the events of the state it answers
+          (<code class="methodname">get_events</code>);</p>
+</li>
+<li class="listitem"><p class="para">the document type the parse left
+          (<code class="classname">Dtd</code>,
+          <code class="classname">ElementType</code>,
+          <code class="classname">ElementDefinition</code>, the attribute
+          definitions) -- read, never changed;</p>
+</li>
+<li class="listitem"><p class="para">the automaton of a content model, asked as the parser
+          asks it. A <code class="classname">MatchState</code> is made for an
+          element (<code class="methodname">ContentToken<wbr>.make_<wbr>match_<wbr>state</code>
+          over <code class="methodname">ElementDefinition<wbr>.compiled_<wbr>model_<wbr>group</code>),
+          moved over the children the element has
+          (<code class="methodname">ms_try_<wbr>transition</code>,
+          <code class="methodname">ms_try_<wbr>transition_<wbr>pcdata</code>), asked
+          whether the content may end there
+          (<code class="methodname">ms_is_finished</code>) and what may come
+          next (<code class="methodname">ms_possible_<wbr>transitions</code>); and
+          to try a continuation without losing the place a state is
+          copied and two are compared
+          (<code class="methodname">ms_copy</code>,
+          <code class="methodname">ms_equals</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">So a question of the editor -- may this element stand here,
+      what may be laid around these -- has the answer the parser
+      would give when it reads the saved file, because it is the same
+      automaton. Nothing in this repository tests dazy; what holds the
+      seam is dazy's own suite, built against the parser of a checkout
+      (<a class="xref" href="dev-parser.html#dev-parser-signature">Section 5.13.5</a>).</p>
+</section>
+<section id="dev-parser-must" class="section">
+<h2 class="title"><span class="label">5.13. </span>What Must Hold</h2>
+<section id="dev-parser-catalog-beside" class="section">
+<h3 class="title"><span class="label">5.13.1. </span>A catalog is read beside every file argument, and its declaration is that parse's</h3>
+<p class="para"><span id="dev-parser-catalog-beside-indexterm-1" class="indexterm"></span>The file <code class="filename made">catalog</code> is
+        looked for beside each file a parse is given, not beside the
+        document alone. A stylesheet is a parse of its own, with the
+        stylesheet as its one file argument; so a catalog beside a
+        stylesheet is read for the stylesheet, and an
+        <code class="literal">SGMLDECL</code> entry in it gives the stylesheet
+        that declaration. With the declaration for XML the document
+        type that reads a stylesheet is then read in XML's syntax,
+        which does not know its declarations as they are written:
+        the first message is <code class="literal">unknown declaration type
+        "element"</code>, at a line of the engine's own
+        <code class="filename made">style-<wbr>sheet.dtd</code>, the last
+        that the specification has not the DSSSL architecture as a
+        base, nothing is written and the status is 1. And
+        <code class="filename made">xml.dcl</code> named before a
+        document is a file argument too: the catalog beside it is
+        read. This is the original's behaviour and is kept; the
+        consequence is where files are laid. A catalog with
+        <code class="literal">SGMLDECL</code> belongs beside the documents it is
+        for, and a stylesheet in a directory without one -- which is
+        why the stylesheet these books are set with has a directory
+        to itself (<a class="xref" href="command-line.html#command-line-catalogs-declaration">Section 33.7.2, “The SGML declaration from a catalog” in <cite>User's Guide</cite></a>).
+        The part of
+        <code class="methodname">parse_<wbr>document_<wbr>to_<wbr>state</code> that reads
+        the catalogs says which files are asked; a change there is
+        held by the corpus, whose entries named
+        <code class="literal">synth-<wbr>catalog</code> and
+        <code class="literal">synth-<wbr>search</code> have catalogs in every
+        position.</p>
+</section>
+<section id="dev-parser-catalog-names" class="section">
+<h3 class="title"><span class="label">5.13.2. </span>A name in a catalog is folded as the syntax of the document folds names</h3>
+<p class="para">The entries <code class="literal">DOCTYPE</code>,
+        <code class="literal">ENTITY</code>, <code class="literal">LINKTYPE</code> and
+        <code class="literal">NOTATION</code> of a catalog are found by a
+        name, and whether <code class="literal">Book</code> finds
+        <code class="literal">book</code> depends on the document: on
+        whether its concrete syntax folds names
+        (<code class="methodname">Syntax<wbr>.namecase_<wbr>general</code>, which is
+        what <code class="methodname">catalog_<wbr>effective_id</code> and
+        <code class="methodname">lookup_<wbr>doctype</code> are handed). The
+        <code class="classname">Sd</code> has a flag of nearly the same
+        name, and that one is not set where the declaration came
+        from a file: asked instead, a <code class="literal">DOCTYPE</code>
+        entry never matches in XML. A new lookup by name asks the
+        syntax. The entry <code class="literal">synth-<wbr>catalog-<wbr>doctype<span class="nb">-n</span>ame</code>
+        of the corpus holds it.</p>
+</section>
+<section id="dev-parser-options-own" class="section">
+<h3 class="title"><span class="label">5.13.3. </span>Every parse has options of its own</h3>
+<p class="para">A parse writes into the
+        <code class="classname">ParserOptions</code> it was given: the SGML
+        declaration it reads switches features and warnings there.
+        A second parse handed the same object would begin with what
+        the first one's declaration left -- the stylesheet read
+        with what the declaration for XML of some other document
+        switched on. So the command line makes one object for the
+        document and another for the stylesheet, into which the
+        names of <code class="option"><span class="nb">-i</span></code> and <code class="option"><span class="nb">-w</span></code> are
+        entered again, and a new caller that parses twice does the
+        same. A specification that another one uses is a parse more
+        for each: the loader of a stylesheet keeps the options as no
+        parse has written into them
+        (<code class="methodname">DssslSpecEventHandler<wbr>.set_<wbr>parse</code>)
+        and hands every such parse a copy
+        (<code class="methodname">ParserOptions.copy</code>).</p>
+</section>
+<section id="dev-parser-msg-fd" class="section">
+<h3 class="title"><span class="label">5.13.4. </span>A message goes through the state's descriptor, never to the standard error by hand</h3>
+<p class="para"><code class="option"><span class="nb">-f</span></code> sends the messages of a run into a
+        file. The original does that by putting the file in the
+        place of the standard error for the whole process, which
+        one of the systems the port runs on cannot do. Here the
+        descriptor is a number that is handed along
+        (<code class="property">msg_fd</code> of the
+        <code class="classname">ParserState</code> and of the encoder of
+        the messages) and every message is written to it
+        (<code class="methodname">write_<wbr>stderr</code>). A line that is put
+        together by hand -- a backend's, about a file it could not
+        write -- is written with
+        <code class="methodname">ParserState.say</code>,
+        <code class="methodname">say_bytes</code> and
+        <code class="methodname">say_nl</code>, which ask the encoder of the
+        messages for the descriptor. A new place that
+        writes a line to the descriptor 2 itself, or through the
+        runtime's routine for the standard error
+        (<code class="function">scaly_<wbr>eputs</code>), is right in every
+        test but the one with <code class="option"><span class="nb">-f</span></code>, where its line
+        is missing from the file and stands on the screen. What is
+        left to that routine is no message of a run: the counts
+        that <code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code> and
+        <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code> print for their suites,
+        and two lines that say the engine's memory is in a state it
+        must not be in.</p>
+</section>
+<section id="dev-parser-signature" class="section">
+<h3 class="title"><span class="label">5.13.5. </span>The parse is called by position, from five places</h3>
+<p class="para"><span id="dev-parser-signature-indexterm-1" class="indexterm"></span>A call in Scaly gives its arguments in their order,
+        without names.
+        <code class="methodname">Parser<wbr>.parse_<wbr>document_<wbr>to_<wbr>state</code> has
+        twenty-six, many of them of the same type side by side --
+        five numbers, six truth values, three lists of strings that may
+        be null. It is called by the four routines beside it in
+        <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Parser<wbr>.scaly</code>
+        and, outside this repository, by dazy's package. An argument
+        added in the middle compiles in a caller that was not
+        changed wherever the types still fit, with every later
+        argument one place off. So a new argument goes to the end,
+        every one of the five calls is changed in the same commit as
+        far as it is this repository's, and dazy's package is built
+        and its suite run against the changed parser before the
+        change is released (<a class="xref" href="dev-change.html">Chapter 21</a>): its call
+        fails to compile where the count differs, and that is the
+        kind failure. The same holds for the fields of
+        <code class="classname">EmConfig</code>, which every caller reaches
+        by name but which has an <code class="literal">init</code> that sets
+        each one: a new field is set there.</p>
+</section>
+<section id="dev-parser-automaton-names" class="section">
+<h3 class="title"><span class="label">5.13.6. </span>The routines of the automaton keep their names and what they answer</h3>
+<p class="para"><span id="dev-parser-automaton-names-indexterm-1" class="indexterm"></span>The seven routines of
+        <code class="classname">ContentToken</code> named in
+        <a class="xref" href="dev-parser.html#dev-parser-dazy">Section 5.12</a> and
+        <code class="methodname">compiled_<wbr>model_<wbr>group</code> are used by
+        another repository, which is pinned to a commit of this one
+        and moves to a newer one by hand. Renaming one, or changing
+        what <code class="methodname">ms_possible_<wbr>transitions</code> lists
+        (for every leaf the automaton would go to next its element
+        type, which a leaf of character data has not), is a change
+        to dazy. The parser's own
+        use of them is held by the corpus; the test of the module
+        (<code class="methodname">ContentToken.test</code>, run by
+        <code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>) holds the automaton
+        for sequences, choices, repetition, mixed content and
+        <code class="literal">&#38;</code> groups.</p>
+</section>
+<section id="dev-parser-drained" class="section">
+<h3 class="title"><span class="label">5.13.7. </span>An event is gone at the next drain</h3>
+<p class="para"><span id="dev-parser-drained-indexterm-1" class="indexterm"></span>While events are handed on during the parse, an event and
+        the characters of its data lie on a page that is given back
+        when the reader returns. A reader that keeps a reference to
+        an event, or to the text of one, reads memory that was
+        released. What it keeps it copies onto a page of its own, as
+        <code class="methodname">GroveBuilder.feed</code> copies the name of
+        an element and the characters of data. Two things an event
+        points to are safe, because the parser does not make them on
+        that page when the reader is a routine of the caller: the
+        element type, which is the document type's, and the list of
+        attributes of a start tag
+        (<code class="methodname">ParserState<wbr>.attribute_host</code> decides
+        the page: the page of the run for such a reader, and also
+        wherever the document type has an attribute with the default
+        <code class="literal">#CURRENT</code>, whose value a later element
+        reads again). The dazzle suites and the corpus run with
+        <code class="envar">SCALY_<wbr>POISON</code> set, which overwrites every page
+        when it is given back
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Section 3.11.3</a>): a reader that kept
+        too much fails there at once, and passes by luck
+        without.</p>
+</section>
+<section id="dev-parser-whole-queue" class="section">
+<h3 class="title"><span class="label">5.13.8. </span>Whoever needs every event after the parse says so before it</h3>
+<p class="para">A pass over the whole queue -- the RAST writer, the
+        engine of architectural forms, anything new of that kind --
+        finds an empty queue behind a parse that drained. The gate is
+        in <code class="methodname">parse_<wbr>document_<wbr>to_<wbr>state</code>, where
+        streaming is switched on only if none of them was asked for:
+        a new consumer of the whole queue gets its condition there.
+        The entries <code class="literal">synth<span class="nb">-a</span>rc</code> of the corpus and
+        those with <code class="literal">RAST=1</code> in their
+        <code class="filename made">manifest</code> hold the two that
+        exist.</p>
+</section>
+<section id="dev-parser-one-coding-system" class="section">
+<h3 class="title"><span class="label">5.13.9. </span>One coding system reads everything of a run</h3>
+<p class="para"><span id="dev-parser-one-coding-system-indexterm-1" class="indexterm"></span>The original has one coding system for a run and reaches
+        it through its application object: the document, its
+        document type and entities, the catalogs, the stylesheet
+        and every document a stylesheet loads are decoded with it.
+        The routines of the port that make an
+        <code class="classname">EmConfig</code> themselves have no such
+        object, and a new <code class="classname">EmConfig</code> begins with
+        the identity. So the program installs its coding system once,
+        in a cell of the process
+        (<code class="methodname">EmConfig<wbr>.install_<wbr>app_<wbr>input_cs</code>,
+        <code class="varname">APP_INPUT_CS</code>), and every place that makes
+        an <code class="classname">EmConfig</code> calls
+        <code class="methodname">adopt_<wbr>app_<wbr>input_cs</code> right behind it.
+        A new such place that forgets the call reads its files byte
+        for byte whatever the environment says, and nothing fails
+        until a stylesheet has a character beyond ASCII in it -- or,
+        under an encoding that gives a byte of ASCII another meaning,
+        until a backslash in a string of a stylesheet stops being
+        one. <code class="filename">tests/<wbr>dazzle/<wbr>coding/<wbr>run.sh</code> runs
+        every backend under every encoding the environment and
+        <code class="option"><span class="nb">-b</span></code> can choose.</p>
+</section>
+<section id="dev-parser-charset-fixed" class="section">
+<h3 class="title"><span class="label">5.13.10. </span>For <b class="command">onsgmls</b>, <code class="envar">SP_ENCODING</code> alone decides nothing</h3>
+<p class="para"><span id="dev-parser-charset-fixed-indexterm-1" class="indexterm"></span>A document in UTF-8 parsed by <b class="command">onsgmls</b>
+        with <code class="envar">SP_ENCODING</code><code class="literal">=utf<span class="nb">-8</span></code> and
+        nothing else is read byte by byte, as a character set of
+        eight bits. The first byte of a character of several that
+        stands in a name is then refused -- <code class="literal">character ...
+        invalid</code>, at the first letter beyond ASCII -- and
+        the parse cannot continue. The variable is looked at only
+        together with
+        <code class="envar">SP_CHARSET_<wbr>FIXED</code><code class="literal">=YES</code>. Every
+        entry of the corpus whose catalog names the declaration for
+        XML says so in its <code class="filename made">manifest</code>
+        (<code class="literal">SP_ENV=" SP_CHARSET_<wbr>FIXED=YES SP_ENCODING=XML "</code>),
+        and a new entry of that kind must: without it, what is
+        recorded as the expected output of a valid document is two
+        errors and a parse cut short. An entry that says nothing of the
+        kind needs nothing: the files of every such entry are ASCII,
+        which is read the same byte by byte and character by
+        character. The entries with a declaration of their own and
+        letters beyond ASCII
+        (<code class="filename">tests/<wbr>sgml/<wbr>corpus/<wbr>synth-<wbr>names-<wbr>beyond<span class="nb">-b</span>mp/</code>,
+        <code class="filename">tests/<wbr>sgml/<wbr>corpus/<wbr>synth-<wbr>names-<wbr>wide<span class="nb">-f</span>old/</code>)
+        fix the character set as well, with
+        <code class="literal">SP_ENCODING=utf<span class="nb">-8</span></code>, and so do those that
+        try an encoding. The engine needs neither
+        (<a class="xref" href="dev-parser.html#dev-parser-encodings">Section 5.10</a>).</p>
+</section>
+<section id="dev-parser-boundary" class="section">
+<h3 class="title"><span class="label">5.13.11. </span>A file name comes in through the boundary</h3>
+<p class="para"><span id="dev-parser-boundary-indexterm-1" class="indexterm"></span>Behind the command line and the environment every path
+        has slashes. A new option of a program that takes a file
+        name, or a new variable of the environment that lists paths,
+        passes it through <code class="function">sp_slashes</code> or
+        <code class="function">sp_file_name</code> where it is read, as
+        <code class="option"><span class="nb">-d</span></code>, <code class="option"><span class="nb">-c</span></code>,
+        <code class="option"><span class="nb">-D</span></code>, <code class="option"><span class="nb">-o</span></code> and the documents
+        do. One that does not works on every system but Windows,
+        where a batch file hands the program
+        <code class="literal">dir\style.dsl</code>: read as a POSIX name it has
+        no directory, the entities of that stylesheet are looked for
+        where the program was started, and the run ends with the
+        bare text of the document and the status 0. The test is the
+        part "MS-DOS file names" of
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, with exactly
+        that as the case that must fail without the conversion; it
+        runs on every system, since
+        <code class="envar">SP_FILENAMES</code><code class="literal">=msdos</code> changes
+        only how names are read. A name stays as it was taken in: a
+        message names a file with slashes, also where the command
+        line had backslashes. Not taken in: a backslash in a
+        system identifier inside a document or a catalog is a
+        character of the name.</p>
+</section>
+<section id="dev-parser-dtd-kept" class="section">
+<h3 class="title"><span class="label">5.13.12. </span>What a declaration leaves beside the document type goes into <code class="classname">DtdKept</code></h3>
+<p class="para"><span id="dev-parser-dtd-kept-indexterm-1" class="indexterm"></span><span id="dev-parser-dtd-kept-indexterm-2" class="indexterm"></span>A page that keeps the engine and sets a document again
+        after every change (<a class="xref" href="dev-session.html">Chapter 15</a>) would read
+        the document type anew each time, which with DocBook's is
+        most of the time and of the memory of a small parse. So a
+        parse may leave its document type for the next
+        (<code class="property">dtd_keep</code> of the
+        <code class="classname">EmConfig</code>;
+        <code class="methodname">Parser<wbr>.keep_<wbr>doctype</code> records it with
+        the text of the declaration behind the name), and the next is
+        offered it (<code class="property">dtd_offer</code>).
+        <code class="methodname">Parser<wbr>.doctype_<wbr>as_kept</code> takes it
+        where the text of the declaration is, character for
+        character, the text it was read from, and where the document
+        type still holds what it held when its declaration ended
+        (<code class="methodname">DtdKept<wbr>.is_<wbr>as_left</code> counts element
+        types, entities, notations and attribute lists: an instance
+        that implied a definition or defaulted an entity has left it
+        another). Then nothing of the declaration is parsed. Whether
+        the files the declaration names are still the files they
+        were, the parser does not ask; the caller vouches for it, and
+        offers nothing where it cannot.</p>
+<p class="para">Two things follow from where
+        <code class="methodname">keep_doctype</code> is called: for the first
+        document type of a document, and only where the count of
+        errors is what it was when the declaration began. A document
+        type whose declaration was read with an error is never left
+        for the next parse; every run reads it anew and says its
+        errors again. And a declaration that only warned is kept, and
+        a run that takes it says none of its warnings: nothing of a
+        declaration that is taken is parsed, so no message of it is
+        said a second time.</p>
+<p class="para">The rule: whatever the parse of a declaration notes in
+        the <code class="classname">ParserState</code> beside the
+        <code class="classname">Dtd</code>, and the instance or a grove later
+        asks for, is a field of <code class="classname">DtdKept</code> too,
+        written by <code class="methodname">keep_doctype</code> and laid
+        back when the document type is taken -- so far the entities
+        that were defaulted (<code class="property">defaulted</code>) and
+        whether the prolog had a declaration of architectural form
+        definition requirements
+        (<code class="property">had_afdr_decl</code>). A new such note that is
+        left out is right in every run of the program and missing in
+        the second setting of a session.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code> sets documents
+        again and again beside a document type of two thousand
+        declarations and holds each against a run of the whole.</p>
+</section>
+<section id="dev-parser-inputsource-init" class="section">
+<h3 class="title"><span class="label">5.13.13. </span>An <code class="classname">InputSource</code> is made by its routines, not by its fields</h3>
+<p class="para">The record <code class="classname">InputSource</code> gives
+        defaults to its fields, and so the language takes
+        <code class="literal">InputSource(origin, pointer, length)</code> as a
+        construction by position: three fields set, the rest at their
+        defaults, and no <code class="literal">init</code> run. The field that
+        says where the text ends then stays 0, and every source made
+        so reads as empty -- with no message and the status 0: every
+        internal entity of a document, where its source is made so.
+        A source is made with <code class="literal">InputSource(origin)</code>
+        for an empty one, <code class="literal">InputSource(origin, view)</code>
+        for text in memory, and the routines
+        <code class="methodname">make_stream</code> and
+        <code class="methodname">make_stream_file</code> for the other two;
+        and after a change to the parameters of an
+        <code class="literal">init</code> of any record that has defaults,
+        every place that constructs one is looked at by hand. The
+        compiler has nothing to say
+        (<a class="xref" href="dev-port.html#dev-port-positional">Section 4.7.4</a>).</p>
+</section>
+<section id="dev-parser-slices" class="section">
+<h3 class="title"><span class="label">5.13.14. </span>A buffer that knows its length is a <code class="classname">Slice</code>, and the bare pointers that are left each have a reason</h3>
+<p class="para"><span id="dev-parser-slices-indexterm-1" class="indexterm"></span>Text and bytes go between the routines of the parser as
+        views with a length -- <code class="literal">Slice[u32]</code> for
+        characters, <code class="literal">Slice[u8]</code> for the bytes of a
+        file -- and an index beyond the length stops the program
+        where it happens. A <code class="classname">StringC</code> is
+        handed over as <code class="methodname">as_slice</code>, a new
+        buffer comes from <code class="function">allocate_<wbr>slice</code> and
+        is cut to what was filled with
+        <code class="methodname">slice_to</code>. A new routine that takes
+        a pointer and a count beside it is a step back: the pair
+        can disagree, and nothing checks it.</p>
+<p class="para">A few fields are still bare pointers, on purpose, and a
+        comment at each says why: the window of an
+        <code class="classname">InputSource</code>, which is read for every
+        character of every document and would pay a check each
+        time; the locations of the characters of an attribute
+        value, where the length is the string's and a second copy
+        of it is megabytes over a large document. The window is
+        handed out as a view all the same
+        (<code class="methodname">get_contents</code>). The locations are
+        never read as an array, because the field has three forms --
+        one location for each character, or the first alone where
+        every character follows the one before it in one origin, kept
+        in one of two places: a reader asks
+        <code class="methodname">Text.has_locs</code> and
+        <code class="methodname">Text.loc_at</code> for one, and the few
+        that keep a view have it copied out by
+        <code class="methodname">Text.locs_on</code>. And a view of nothing is
+        asked by its <code class="property">data</code>: comparing the view
+        itself with <code class="literal">null</code> compiles and then
+        faults.</p>
+</section>
+<section id="dev-parser-attributed" class="section">
+<h3 class="title"><span class="label">5.13.15. </span>What can have attributes is told apart by a flag, not by its type</h3>
+<p class="para">An element type and a notation both have a list of
+        attribute definitions, and one declaration names several
+        of either. In the original both are derived from one class
+        and a list of that class holds them. Here the two records
+        share nothing, and the list that
+        <code class="methodname">parse_<wbr>attlist_decl</code> fills holds
+        <code class="classname">AttributedRef</code>, a pointer that says
+        nothing about what it points to; every reader casts it by
+        the flag beside the list that says whether the declaration
+        was one for notations (<code class="literal">is_notation</code>).
+        It is the one such list in the parser. A reader that casts
+        without asking compiles, and reads an element type as a
+        notation -- so does a second list of that kind, which
+        should rather be two lists with their types. The entries of
+        the corpus whose names begin with
+        <code class="literal">synth-<wbr>decl-<wbr>attlist</code> read both
+        kinds.</p>
+</section>
+<section id="dev-parser-exit" class="section">
+<h3 class="title"><span class="label">5.13.16. </span>The status and the messages are part of what is compared</h3>
+<p class="para">The corpus does not ask whether a document parsed. It
+        holds the output, the status and the messages of
+        <b class="command">onsgmls</b> against those of the original for
+        the same document, and a document that is wrong must be
+        wrong in the same words at the same line and column. A
+        change that makes the parser more forgiving, or says an error
+        better, fails the corpus and should: where the port and the
+        original differ, the port is wrong
+        (<a class="xref" href="dev-port.html#dev-port-reference">Section 4.7.1</a>). What dazzle does
+        differently on purpose is done in the programs, around the
+        parser, and said in the file
+        <code class="filename">README.md</code>.</p>
+</section>
+</section>
+<section id="dev-parser-tests" class="section">
+<h2 class="title"><span class="label">5.14. </span>What Holds the Parser</h2>
+<p class="para"><span id="dev-parser-tests-indexterm-1" class="indexterm"></span>Seven suites of <code class="filename">tests/<wbr>run.sh</code>, described
+      in <a class="xref" href="dev-testing.html">Chapter 3</a>:
+      <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>, the corpus of 386
+      documents against what the original wrote;
+      <code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>, the tests the modules
+      carry in themselves, forty-two of them;
+      <code class="filename">tests/<wbr>sgml/<wbr>cmscratch/<wbr>run.sh</code>,
+      <code class="filename">tests/<wbr>sgml/<wbr>quiet/<wbr>run.sh</code> and
+      <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code>, three gates of
+      one thing each; the corpus a second time against the parser
+      built for a web page
+      (<code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>); and the parser's
+      sample page in a browser
+      (<code class="filename">tests/<wbr>sgml/<wbr>page.sh</code>). Every suite of the
+      engine holds the parser besides, since nothing reaches the
+      engine but through it.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-parser.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. The Parser</span></a><a rel="next" class="next" href="dev-grove.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. The Grove</span></a></nav>
+</footer>
+</body>
+</html>
