@@ -40,7 +40,7 @@
 </ol>
 </nav>
 <p class="para">Eine Zeile installiert die drei Programme auf einem Rechner mit
-    einem der sechs Systeme. Dieses Kapitel sagt, was diese Zeile holt
+    einem der fünf Systeme. Dieses Kapitel sagt, was diese Zeile holt
     und was sie tut, was sich von den beiden Skripten dahinter sonst noch
     verlangen lässt und welche Wege es daneben gibt: das Archiv von Hand
     zu holen oder die Programme mit den Scaly-Werkzeugen zu bauen.</p>
@@ -114,8 +114,10 @@ PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer
       Reihenfolge:</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Das Skript stellt fest, welches der sechs Systeme es vor
-          sich hat; ist es keines davon, meldet es das und endet. Einer
+<li class="listitem"><p class="para">Das Skript stellt fest, welches der fünf Systeme es vor
+          sich hat; ist es keines davon, meldet es das und endet. Auf
+          einem Mac mit Intel-Prozessor nennt es das letzte Release, das
+          Programme für ihn hat, und die Zeile, die es installiert. Einer
           Shell, die auf einem Apple-Chip übersetzt läuft, und einer
           PowerShell für x64 auf einem Windows für arm64 glaubt es nicht:
           Es befragt den Rechner selbst.</p>
@@ -342,6 +344,18 @@ dazzle-install: error: no such option: --quiet (--version &#60;tag&#62;, --prefi
 <pre class="screen">
 $ <kbd class="userinput">mkdir fetched; sh at-home.sh --from fetched</kbd>
 dazzle-install: error: no archive for SYSTEM lies in fetched</pre>
+<p class="para">Einen Mac mit Intel-Prozessor kennt das Skript, aber kein neues
+      Release hat noch Programme für ihn. Zwei kleine Skripte im
+      Verzeichnis <code class="filename">intel</code>, ein
+      <b class="command">uname</b> und ein <b class="command">sysctl</b>, die
+      antworten wie auf einem solchen Mac, zeigen, was es dort meldet. Es
+      meldet das nur, wenn nichts genannt wurde: Mit
+      <code class="option"><span class="nb">--v</span>ersion</code> holt es das genannte Release, und mit
+      <code class="option"><span class="nb">--f</span>rom</code> nimmt es das Archiv, das es bekommt:</p>
+<pre class="screen">
+$ <kbd class="userinput">PATH="$PWD/intel:$PATH" sh at-home.sh</kbd>
+dazzle-install: error: there are no programs for Macs with an Intel processor any more. The last release that has them is 2026-12-29-8252935; this installs it:
+  curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --version 2026-12-29-8252935</pre>
 <p class="para">Ist das Archiv erzeugt, installiert das Skript es:</p>
 <pre class="screen">
 $ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched</kbd>
@@ -410,7 +424,7 @@ home</pre>
 $ <kbd class="userinput">sh at-home.sh --uninstall</kbd>
 dazzle-install: error: no dazzle is installed in home/.dazzle (there is no VERSION file of it there)</pre>
 <p class="para">Nicht ausprobiert werden mit diesen Befehlen das Holen, die
-      sechs wirklichen Archive und <code class="filename">install.ps1</code>. Diese
+      fünf wirklichen Archive und <code class="filename">install.ps1</code>. Diese
       drei werden ausprobiert, wenn ein Release entsteht: Bevor es
       herausgegeben wird, installiert das Skript des jeweiligen Systems
       jedes Archiv auf einem Rechner, der nichts gebaut hat

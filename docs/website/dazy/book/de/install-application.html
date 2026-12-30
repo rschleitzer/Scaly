@@ -79,8 +79,8 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry">macOS auf Apple-Chips, auf Intel</td>
-<td class="entry"><code class="literal">darwin-<wbr>arm64</code>, <code class="literal">darwin-<wbr>x86_64</code></td>
+<tr class="row"><td class="entry">macOS auf Apple-Chips</td>
+<td class="entry"><code class="literal">darwin-<wbr>arm64</code></td>
 <td class="entry">macOS 13 und neuer</td>
 </tr>
 <tr class="row"><td class="entry">Linux auf x86-64, auf arm64</td>
@@ -105,7 +105,10 @@
       Commit des Release; neben dem Archiv liegt eine Datei gleichen
       Namens, die auf <code class="filename">.sha256</code> endet. Ein Release kann ohne
       das Archiv für eines dieser Systeme erscheinen und es später
-      bekommen (<a class="xref" href="install-keeping.html#program-install-lacking">Abschnitt 4.2</a>). Auf jedem anderen
+      bekommen (<a class="xref" href="install-keeping.html#program-install-lacking">Abschnitt 4.2</a>). Für einen Mac mit
+      Intel-Prozessor ist <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>9-<wbr>e93ed2b</code> das letzte
+      Release: Das Skript sagt das dort und nennt die Zeile, die es
+      installiert. Auf jedem anderen
       System wird das Programm aus seinen Quellen gebaut (<a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
 </section>
 <section id="program-install-does" class="section">
@@ -242,7 +245,7 @@ dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
       System installieren lässt und dort funktioniert, zeigt dieses Buch
       nicht; das sichert der Workflow des Repositorys, der ein Release
       herstellt (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>,
-      <a class="xref" href="dev-release.html">Kapitel 24, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>): Sechs Rechner, die nichts gebaut
+      <a class="xref" href="dev-release.html">Kapitel 24, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>): Fünf Rechner, die nichts gebaut
       haben, einer für jedes System, installieren das Gebaute mit
       <code class="filename">install.sh</code> oder
       <code class="filename">install.ps1</code> und führen unter node

@@ -75,8 +75,8 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry">macOS on Apple silicon, on Intel</td>
-<td class="entry"><code class="literal">darwin-<wbr>arm64</code>, <code class="literal">darwin-<wbr>x86_64</code></td>
+<tr class="row"><td class="entry">macOS on Apple silicon</td>
+<td class="entry"><code class="literal">darwin-<wbr>arm64</code></td>
 <td class="entry">macOS 13 and newer</td>
 </tr>
 <tr class="row"><td class="entry">Linux on x86-64, on arm64</td>
@@ -101,7 +101,10 @@
       commit of the release, and has a file of the same name ending in
       <code class="filename">.sha256</code> beside it. A release may come out
       without the archive of one of these systems and get it later
-      (<a class="xref" href="install-keeping.html#program-install-lacking">Section 4.2</a>). On any other system
+      (<a class="xref" href="install-keeping.html#program-install-lacking">Section 4.2</a>). For a Mac with an Intel
+      processor <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>9-<wbr>e93ed2b</code> is the last
+      release: the script says so there, with the line that installs it.
+      On any other system
       the program is built from its sources (<a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>).</p>
 </section>
 <section id="program-install-does" class="section">
@@ -232,7 +235,7 @@ dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
       a stand-in archive, on one machine. That every archive of a
       release installs and works on its system is not shown here; it
       is held by the workflow that makes a release, in the repository
-      (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>, <a class="xref" href="dev-release.html">Chapter 24, “A Release” in <cite>Developer's Guide</cite></a>): six
+      (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>, <a class="xref" href="dev-release.html">Chapter 24, “A Release” in <cite>Developer's Guide</cite></a>): five
       machines that have built nothing, one of each system, install
       what was built, with <code class="filename">install.sh</code> or
       <code class="filename">install.ps1</code>, and run

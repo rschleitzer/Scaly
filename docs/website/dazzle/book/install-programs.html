@@ -40,7 +40,7 @@
 </ol>
 </nav>
 <p class="para">One line installs the three programs on a machine of one of the
-    six systems. This chapter says what that line fetches and what it
+    five systems. This chapter says what that line fetches and what it
     does, what else the two scripts behind it can be asked for, and the
     ways around them: an archive fetched by hand, and the programs
     built by the Scaly tools.</p>
@@ -111,8 +111,10 @@ PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer
       order:</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">It asks the machine which of the six systems it is, and
-          says so and ends where it is none of them. A shell that
+<li class="listitem"><p class="para">It asks the machine which of the five systems it is, and
+          says so and ends where it is none of them; on a Mac with an
+          Intel processor it names the last release that has programs
+          for it, and the line that installs that one. A shell that
           runs translated on Apple silicon, and a PowerShell for x64
           on an arm64 Windows, are not believed: the machine itself is
           asked.</p>
@@ -332,6 +334,18 @@ dazzle-install: error: no such option: --quiet (--version &#60;tag&#62;, --prefi
 <pre class="screen">
 $ <kbd class="userinput">mkdir fetched; sh at-home.sh --from fetched</kbd>
 dazzle-install: error: no archive for SYSTEM lies in fetched</pre>
+<p class="para">The script knows a Mac with an Intel processor too, but no new
+      release has programs for one. Two small scripts in the
+      directory <code class="filename">intel</code>, a <b class="command">uname</b>
+      and a <b class="command">sysctl</b> that answer as those of such a
+      Mac do, show what the script says there. It says it only where
+      nothing was named: with <code class="option"><span class="nb">--v</span>ersion</code> it fetches the
+      release it is told, and with <code class="option"><span class="nb">--f</span>rom</code> it takes the
+      archive it is handed:</p>
+<pre class="screen">
+$ <kbd class="userinput">PATH="$PWD/intel:$PATH" sh at-home.sh</kbd>
+dazzle-install: error: there are no programs for Macs with an Intel processor any more. The last release that has them is 2026-12-29-8252935; this installs it:
+  curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --version 2026-12-29-8252935</pre>
 <p class="para">With the archive made, the script installs it:</p>
 <pre class="screen">
 $ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched</kbd>
@@ -396,7 +410,7 @@ home</pre>
 <pre class="screen">
 $ <kbd class="userinput">sh at-home.sh --uninstall</kbd>
 dazzle-install: error: no dazzle is installed in home/.dazzle (there is no VERSION file of it there)</pre>
-<p class="para">What these commands do not try is the fetching, the six
+<p class="para">What these commands do not try is the fetching, the five
       real archives, and <code class="filename">install.ps1</code>. Those are
       tried where a release is made: each archive is installed by the
       script of its system, on a machine that has built nothing,

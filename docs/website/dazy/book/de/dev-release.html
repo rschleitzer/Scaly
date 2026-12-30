@@ -57,15 +57,15 @@
 </ol>
 </nav>
 <p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>Ein Release von dazy besteht aus Dateien, die an einem Git-Tag
-    des Repositorys hängen: die Anwendung für sechs Systeme, der Editor
+    des Repositorys hängen: die Anwendung für fünf Systeme, der Editor
     für eine Webseite als ein einziges Archiv und das dazy-Buch als
     ein PDF für jedes seiner drei Bücher, auf Englisch und auf Deutsch,
     jede Datei mit ihrer Prüfsumme daneben. Wer dazy installiert, bekommt
     eine davon (<a class="xref" href="install-what.html">Kapitel 1, „Was es zu installieren gibt“ im Buch <cite>Installation</cite></a>). Dieses Kapitel
     beschreibt, wie sie entstehen: das eine Skript, das jedes Archiv
     baut, die zwei Commits, mit denen ein Release außer mit seinem
-    eigenen gebaut wird, und der Workflow, der das Skript auf sieben
-    Rechnern ausführt und dessen Archive auf sechs weiteren nachweist.
+    eigenen gebaut wird, und der Workflow, der das Skript auf sechs
+    Rechnern ausführt und dessen Archive auf fünf weiteren nachweist.
     Es sagt, was nachgewiesen wird, bevor etwas herausgegeben wird, und
     was an einem Release Byte für Byte gleich ist, wo immer es gebaut
     wird, und was nicht. Und es beschreibt die Seiten, auf denen sich
@@ -92,7 +92,6 @@
             <a class="xref" href="dev-app-page.html#dev-app-page-help">Abschnitt 19.15</a>), vier Lizenzen und eine
             Datei <code class="filename made">VERSION</code>. Die Systeme
             sind <code class="literal">darwin-<wbr>arm64</code>,
-            <code class="literal">darwin-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>aarch64</code>,
             <code class="literal">windows-<wbr>x86_64</code> und
@@ -144,7 +143,7 @@
       die Seite, wie die Anwendung sie hat, mit den Lizenzen und einer
       Datei <code class="filename made">BUILT</code>. Die Seite ist
       WebAssembly und JavaScript und für jedes System dieselbe; deshalb
-      wird sie einmal gebaut und den sechs Rechnern übergeben, die
+      wird sie einmal gebaut und den fünf Rechnern übergeben, die
       Programme bauen.</p>
 </section>
 <section id="dev-release-script" class="section">
@@ -344,7 +343,7 @@ pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">program</code></dt>
-<dd class="listitem"><p class="para">Sechs Rechner, einer für jedes System, führen
+<dd class="listitem"><p class="para">Fünf Rechner, einer für jedes System, führen
             <b class="command">tools/<wbr>release.sh</b> mit
             <code class="envar">RELEASE_PAGE</code> aus: Das Programm wird gebaut,
             das Archiv gepackt und wieder ausgepackt, und
@@ -354,7 +353,7 @@ pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">fresh</code></dt>
-<dd class="listitem"><p class="para">Sechs Rechner, die nichts gebaut haben, jeder mit drei
+<dd class="listitem"><p class="para">Fünf Rechner, die nichts gebaut haben, jeder mit drei
             Dateien des Quellbaums und dem Archiv seines Systems: Das
             Installationsskript installiert,
             <code class="filename">tests/<wbr>fresh.mjs</code> geht vom installierten
@@ -595,7 +594,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
 </section>
 <section id="dev-release-one-source" class="section">
 <h3 class="title"><span class="label">24.6.6. </span>Das Programm ist ein einziger Quelltext für drei Systeme</h3>
-<p class="para">Die sechs Programme werden aus demselben
+<p class="para">Die fünf Programme werden aus demselben
         <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code> gebaut, und nichts darin
         wird beim Kompilieren entschieden: Was sich zwischen den
         Systemen unterscheidet, wird zur Laufzeit abgefragt, und was

@@ -57,13 +57,13 @@
 </ol>
 </nav>
 <p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>A release of dazy is a set of files that hang on a tag of the
-    repository: the application for six systems, the editor for a web
+    repository: the application for five systems, the editor for a web
     page as one archive, and The dazy Book as a PDF for each of its three
     books, in English and in German, each file with its checksum beside it. Whoever installs dazy gets one of them
     (<a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>). This chapter says how they are
     made: the one script that builds every archive, the two commits a
     release is built with beside its own, the workflow that runs the
-    script on seven machines and proves its archives on six more, what
+    script on six machines and proves its archives on five more, what
     is proved before anything is laid out, what of a release is the same bytes wherever it is built and
     what is not, and the pages on which the editor is tried without
     installing it.</p>
@@ -87,7 +87,6 @@
             <a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>), four licences, and a
             file <code class="filename made">VERSION</code>. The systems
             are <code class="literal">darwin-<wbr>arm64</code>,
-            <code class="literal">darwin-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>aarch64</code>,
             <code class="literal">windows-<wbr>x86_64</code> and
@@ -136,7 +135,7 @@
       the page as the application has it, with the licences and a file
       <code class="filename made">BUILT</code>. The page is WebAssembly and
       JavaScript and the same for every system, so it is built once and
-      handed to the six machines that build programs.</p>
+      handed to the five machines that build programs.</p>
 </section>
 <section id="dev-release-script" class="section">
 <h2 class="title"><span class="label">24.2. </span>The Script</h2>
@@ -313,7 +312,7 @@ pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">program</code></dt>
-<dd class="listitem"><p class="para">Six machines, one for each system, run
+<dd class="listitem"><p class="para">Five machines, one for each system, run
             <b class="command">tools/<wbr>release.sh</b> with
             <code class="envar">RELEASE_PAGE</code>: the program built, the archive
             packed, unpacked, and <code class="filename">tests/<wbr>app.sh</code> run
@@ -323,7 +322,7 @@ pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">fresh</code></dt>
-<dd class="listitem"><p class="para">Six machines that have built nothing, each with three
+<dd class="listitem"><p class="para">Five machines that have built nothing, each with three
             files of the tree and the archive of its system: the
             installer installs, <code class="filename">tests/<wbr>fresh.mjs</code> goes
             from the installed command to a sentence saved in a book, the
@@ -538,7 +537,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
 </section>
 <section id="dev-release-one-source" class="section">
 <h3 class="title"><span class="label">24.6.6. </span>The Program Is One Source for Three Systems</h3>
-<p class="para">The six programs are built from the same
+<p class="para">The five programs are built from the same
         <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>, and nothing in it is
         decided when it is compiled: what differs between the systems is
         asked at run time, and what is not in every C library lies in the

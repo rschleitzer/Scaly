@@ -91,7 +91,7 @@ dazzle-pdf: dazzle-pdf: PASS
 dazzle-unit: dazzle: PASS
 dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
 generated: generated: PASS (19 tables are what their scripts write)
-release-layout: release-layout: PASS (99 checks)
+release-layout: release-layout: PASS (96 checks)
 release-versions: release-versions: PASS (26 checks)
 dazzle-page: page: all 23 checks PASS
 sgml: 386 of 386 models ESIS-identical
@@ -461,7 +461,7 @@ opensp: PASS (42 passed)</pre>
       (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
 <p class="para"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code> holds the
       scripts that plan a release and lay it out, against a
-      stand-in for the hub that keeps a release as a directory: 99
+      stand-in for the hub that keeps a release as a directory: 96
       checks of what is built, what goes out, and what happens
       where one system failed. It builds nothing.
       <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> tries
@@ -476,7 +476,7 @@ opensp: PASS (42 passed)</pre>
       of test: it installs an archive of a release on a machine as
       a user would and does what the first chapter of the
       <cite class="citetitle">User's Guide</cite> does; the workflow runs
-      it on each of the six systems before anything is laid out
+      it on each of the five systems before anything is laid out
       (<a class="xref" href="dev-release.html">Chapter 19</a>).</p>
 <p class="para">And every command these books show is run again when the
       books are built, its output held against what is printed:

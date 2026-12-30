@@ -47,27 +47,26 @@
 <li class="section"><a href="dev-release.html#dev-release-tree"><span class="label">19.12.2. </span>The Script Stamps the Tree It Runs In</a></li>
 <li class="section"><a href="dev-release.html#dev-release-trains"><span class="label">19.12.3. </span>A Change to the Training Material Can Break a Release Here</a></li>
 <li class="section"><a href="dev-release.html#dev-release-material"><span class="label">19.12.4. </span>A Profile Is of Its Material, and the Archive Says Which</a></li>
-<li class="section"><a href="dev-release.html#dev-release-profile-fits"><span class="label">19.12.5. </span>A Profile Fits Every Function, or It Is Borrowed and Says So</a></li>
-<li class="section"><a href="dev-release.html#dev-release-intel"><span class="label">19.12.6. </span>The Intel Mac's Leg Hangs on the Other Mac's</a></li>
-<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">19.12.7. </span>What Is Laid Out Is What Was Proved, System by System</a></li>
-<li class="section"><a href="dev-release.html#dev-release-never-replaced"><span class="label">19.12.8. </span>A File on a Release That Is Out Is Never Replaced</a></li>
-<li class="section"><a href="dev-release.html#dev-release-plan-first"><span class="label">19.12.9. </span>The Legs Come From the Plan, and the Two Scripts Are Tried Before Anything Is Built</a></li>
-<li class="section"><a href="dev-release.html#dev-release-artifact-names"><span class="label">19.12.10. </span>What Is a Part of a Release Is Named for It, and Nothing Else Is</a></li>
-<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">19.12.11. </span>A Program Is Linked for the Oldest System Promised</a></li>
-<li class="section"><a href="dev-release.html#dev-release-line-ends"><span class="label">19.12.12. </span>Files Are as They Are in the Repository, on Every System</a></li>
-<li class="section"><a href="dev-release.html#dev-release-installer-prefix"><span class="label">19.12.13. </span>An Installer Writes Nothing Outside Its Directory, and Removes Only What It Laid There</a></li>
-<li class="section"><a href="dev-release.html#dev-release-shell"><span class="label">19.12.14. </span>Two Traps of the Shell in a Step of a Workflow</a></li>
-<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">19.12.15. </span>What Is the Same Bytes, and What Is Not</a></li>
-<li class="section"><a href="dev-release.html#dev-release-fonts"><span class="label">19.12.16. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
-<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">19.12.17. </span>The Books Are Named One by One, the Languages Are Found</a></li>
-<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">19.12.18. </span>The Programs Are Not Signed</a></li>
+<li class="section"><a href="dev-release.html#dev-release-profile-fits"><span class="label">19.12.5. </span>A Profile Fits Every Function</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">19.12.6. </span>What Is Laid Out Is What Was Proved, System by System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-never-replaced"><span class="label">19.12.7. </span>A File on a Release That Is Out Is Never Replaced</a></li>
+<li class="section"><a href="dev-release.html#dev-release-plan-first"><span class="label">19.12.8. </span>The Legs Come From the Plan, and the Two Scripts Are Tried Before Anything Is Built</a></li>
+<li class="section"><a href="dev-release.html#dev-release-artifact-names"><span class="label">19.12.9. </span>What Is a Part of a Release Is Named for It, and Nothing Else Is</a></li>
+<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">19.12.10. </span>A Program Is Linked for the Oldest System Promised</a></li>
+<li class="section"><a href="dev-release.html#dev-release-line-ends"><span class="label">19.12.11. </span>Files Are as They Are in the Repository, on Every System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-installer-prefix"><span class="label">19.12.12. </span>An Installer Writes Nothing Outside Its Directory, and Removes Only What It Laid There</a></li>
+<li class="section"><a href="dev-release.html#dev-release-shell"><span class="label">19.12.13. </span>Two Traps of the Shell in a Step of a Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">19.12.14. </span>What Is the Same Bytes, and What Is Not</a></li>
+<li class="section"><a href="dev-release.html#dev-release-fonts"><span class="label">19.12.15. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
+<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">19.12.16. </span>The Books Are Named One by One, the Languages Are Found</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">19.12.17. </span>The Programs Are Not Signed</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">19.13. </span>The Tests That Hold It</a></li>
 </ol>
 </nav>
 <p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>A release of dazzle is a set of files that hang on a tag of the
-    repository: the three programs for six systems, the same programs
+    repository: the three programs for five systems, the same programs
     for a web page, the extension for Visual Studio Code as a package
     for each system, and The dazzle Book as a PDF for each of its three
     books, in English and in German, each file with its checksum beside it. Whoever installs dazzle gets some of them
@@ -106,7 +105,6 @@
             stylesheet, and a file
             <code class="filename made">VERSION</code>. The systems are
             <code class="literal">darwin-<wbr>arm64</code>,
-            <code class="literal">darwin-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>x86_64</code>,
             <code class="literal">linux-<wbr>aarch64</code>,
             <code class="literal">windows-<wbr>x86_64</code> and
@@ -123,8 +121,8 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename made">dsssl-<wbr><var class="replaceable">version</var>-<wbr><var class="replaceable">target</var>.vsix</code>,
           <code class="filename made">dsssl-<wbr><var class="replaceable">version</var>.vsix</code></dt>
-<dd class="listitem"><p class="para">The extension, six packages with the programs of one
-            system in each and a seventh without a program
+<dd class="listitem"><p class="para">The extension, five packages with the programs of one
+            system in each and a sixth without a program
             (<a class="xref" href="dev-release.html#dev-release-vsix">Section 19.5</a>). The version is the
             extension's own.</p>
 </dd>
@@ -144,7 +142,7 @@
           <code class="filename made"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code></dt>
 <dd class="listitem"><p class="para">The same three books in German. The file of a book in
             another language says the language before its ending
-            (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
+            (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.16</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -159,10 +157,8 @@
       what it was built from, a line each: dazzle with its version, day
       and commit and the system; the package pdf with its version and
       the git tree of that version's directory; the address of the
-      repository; the commit of the material the profiles were trained
-      on; and, where the profiles were another system's, whose, and how
-      many functions were built without their counts. Its first line is
-      what the engine says of itself.</p>
+      repository; and the commit of the material the profiles were
+      trained on. Its first line is what the engine says of itself.</p>
 </section>
 <section id="dev-release-script" class="section">
 <h2 class="title"><span class="label">19.2. </span>The Script That Builds an Archive</h2>
@@ -227,15 +223,6 @@
 <td class="entry">a checkout of the training material, to train on in
               place of one fetched. It is written into: use a clone
               made for this</td>
-</tr>
-<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>PROFILES_OUT</code></td>
-<td class="entry">a directory this run writes its profiles into, for a
-              machine that cannot train</td>
-</tr>
-<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>PROFILES</code></td>
-<td class="entry">such a directory, written on another machine: this
-              run builds nothing instrumented and trains nothing
-              (<a class="xref" href="dev-release.html#dev-release-profile-fits">Section 19.12.5</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>SYSTEM</code></td>
 <td class="entry">the system's name in the archive, for a machine the
@@ -351,12 +338,10 @@
       <b class="command">dazzle</b> and
       <code class="filename made">xml.dcl</code> in its
       <code class="filename made">bin/</code>, and one package without a
-      program. So one machine makes the packages for all six
+      program. So one machine makes the packages for all five
       systems.</p>
 <p class="para">The names behind the version are the targets Visual Studio
       Code knows a system by, which are not the names of the archives:
-      <code class="literal">darwin<span class="nb">-x</span>64</code> for
-      <code class="literal">darwin-<wbr>x86_64</code>,
       <code class="literal">linux<span class="nb">-x</span>64</code> and <code class="literal">linux-<wbr>arm64</code>
       for the two of Linux, <code class="literal">win32<span class="nb">-x</span>64</code> and
       <code class="literal">win32-<wbr>arm64</code> for the two of Windows. The pairs
@@ -455,26 +440,23 @@
 <dt class="term"><code class="literal">plan</code></dt>
 <dd class="listitem"><p class="para">first tries the two scripts that decide over a release
             against a stand-in
-            (<a class="xref" href="dev-release.html#dev-release-plan-first">Section 19.12.9</a>), then runs
+            (<a class="xref" href="dev-release.html#dev-release-plan-first">Section 19.12.8</a>), then runs
             <code class="filename">tools/<wbr>release-<wbr>plan.sh</code>: the name of the
             release, and which of the later jobs run with which
             legs.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">darwin-<wbr>arm64</code>,
-          <code class="literal">darwin-<wbr>x86_64</code>, <code class="literal">linux</code>,
+<dt class="term"><code class="literal">darwin-<wbr>arm64</code>, <code class="literal">linux</code>,
           <code class="literal">windows</code></dt>
 <dd class="listitem"><p class="para">a leg for each system: the machine prepared, then
             <b class="command">tools/<wbr>release.sh</b>, unchanged. The two of
             Linux build in a container of the oldest system the
             archive is promised for
-            (<a class="xref" href="dev-release.html#dev-release-oldest">Section 19.12.11</a>); the two of Windows
+            (<a class="xref" href="dev-release.html#dev-release-oldest">Section 19.12.10</a>); the two of Windows
             unpack the LLVM they need and skip the engine's suites,
             which do not pass under that system's shell yet and are
-            said as skipped one by one; the Intel Mac's takes the
-            profiles of the other Mac's
-            (<a class="xref" href="dev-release.html#dev-release-intel">Section 19.12.6</a>).</p>
+            said as skipped one by one.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -557,10 +539,9 @@
 <code class="language-sh">gh workflow run release                     <span class="c"># build, prove, rehearse</span>
 gh workflow run release -f publish=<span class="n">true</span>     <span class="c"># ... and lay it out</span>
 gh workflow run release -f publish=<span class="n">true</span> \
-   -f without=<span class="s">"darwin-arm64 darwin-x86_64"</span>  <span class="c"># ... even without the Macs</span>
+   -f without=darwin-arm64                  <span class="c"># ... even without the Mac</span>
 gh workflow run release --ref <span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">89dfd6c</span> \
-   -f only=<span class="s">"darwin-arm64 darwin-x86_64"</span> -f publish=<span class="n">true</span>
-                                            <span class="c"># hand them in later</span></code></pre>
+   -f only=darwin-arm64 -f publish=<span class="n">true</span>     <span class="c"># hand it in later</span></code></pre>
 </section>
 <section id="dev-release-publish" class="section">
 <h2 class="title"><span class="label">19.9. </span>The Plan, and Laying a Release Out</h2>
@@ -569,15 +550,13 @@ gh workflow run release --ref <span class="n">2026</span>-<span class="n">12</sp
 <p class="para"><code class="filename">tools/<wbr>release-<wbr>plan.sh</code> takes the inputs
       <code class="option"><span class="nb">--o</span>nly</code> and <code class="option"><span class="nb">--w</span>ithout</code> and
       writes lines of a name and a value, as a step of a workflow
-      hands on its outputs. Run in a tree at the commit of this
-      chapter, with nothing asked for, it wrote this, the last two
-      lists shortened here:</p>
+      hands on its outputs. With nothing asked for it writes this, the
+      last two lists shortened here:</p>
 <pre class="screen">
-tag=2026-12-26-89dfd6c
+tag=2026-12-30-f6681aa
 whole=true
-systems=darwin-arm64 darwin-x86_64 linux-x86_64 linux-aarch64 windows-x86_64 windows-arm64
-arm64=archive
-intel=true
+systems=darwin-arm64 linux-x86_64 linux-aarch64 windows-x86_64 windows-arm64
+darwin=true
 linux=true
 linux_legs={"include":[{"system":"linux-x86_64","runner":"ubuntu-24.04"},{"system":"linux-aarch64","runner":"ubuntu-24.04-arm"}]}
 windows=true
@@ -586,12 +565,11 @@ proofs={"include":[...]}</pre>
 <p class="para"><code class="literal">whole</code> says whether this run makes
       everything or only the systems of <code class="option"><span class="nb">--o</span>nly</code>; the
       three lists are the matrices of the jobs that have legs
-      (<a class="xref" href="dev-release.html#dev-release-plan-first">Section 19.12.9</a>). For the jobs
+      (<a class="xref" href="dev-release.html#dev-release-plan-first">Section 19.12.8</a>). For the jobs
       whose legs are a matrix, the machine each system is built on, and
       for Windows the LLVM it unpacks, are named in this script and not
-      in the workflow; the two legs for a Mac are jobs of their own
-      there. The script
-      publishes nothing; with <code class="option"><span class="nb">--p</span>ublish</code> and
+      in the workflow; the leg for the Mac is a job of its own there.
+      The script publishes nothing; with <code class="option"><span class="nb">--p</span>ublish</code> and
       <code class="option"><span class="nb">--o</span>nly</code> it asks whether the release to hand in
       to is there, and that is its one question to the
       outside.</p>
@@ -610,11 +588,11 @@ proofs={"include":[...]}</pre>
           without all of them it lays out nothing. The books in
           another language it lays out where the run made them, and
           then all three of that language or nothing
-          (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
+          (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.16</a>).</p>
 </li>
 <li class="listitem"><p class="para">A release is made as a prerelease and stays one while
           files are hung on it. A release that is out is only added
-          to (<a class="xref" href="dev-release.html#dev-release-never-replaced">Section 19.12.8</a>).</p>
+          to (<a class="xref" href="dev-release.html#dev-release-never-replaced">Section 19.12.7</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="filename made">SHA256SUMS</code> and the text
           of the release are written from what hangs on it afterwards:
@@ -641,7 +619,9 @@ proofs={"include":[...]}</pre>
       the machine, not of the shell: a shell that runs translated on
       Apple silicon, and a PowerShell for one processor on a Windows
       for another, say the wrong one, and the machine itself is asked.
-      They find the release, the newest by where the address of the
+      A Mac with an Intel processor, for which no new release has
+      programs, is told the last one that has them, unless a release or
+      a directory with an archive was named. They find the release, the newest by where the address of the
       latest release leads, or the one named. They fetch the archive
       and the checksum beside it and refuse an archive without one.
       They unpack inside the directory they install into. They start
@@ -685,7 +665,7 @@ proofs={"include":[...]}</pre>
 <li class="listitem"><p class="para">the commands of the book's first chapter, as the book
           prints them, with the installed engine on the search path:
           what is written is what the book shows. A command is started
-          without a shell, the same way on six systems, so one that
+          without a shell, the same way on five systems, so one that
           needs a shell is passed over by name; four or more must
           remain;</p>
 </li>
@@ -704,7 +684,11 @@ proofs={"include":[...]}</pre>
 <li class="listitem"><p class="para">the installer's help, as a file and through a pipe, and a
           second installation at another place, in a directory with a
           blank in its name, taken away again without the first one's
-          programs or the catalog the engine laid out;</p>
+          programs or the catalog the engine laid out; and, off Windows,
+          what the installer does on a Mac with an Intel processor and
+          in a shell translated on Apple silicon, with a
+          <b class="command">uname</b> and a <b class="command">sysctl</b> that
+          answer as those would;</p>
 </li>
 <li class="listitem"><p class="para">the installer once more, to take it all away: nothing is
           left.</p>
@@ -790,9 +774,9 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         whole way of an archive but the proof. And whoever changes the
         third step here keeps it able to train on an older state of the
         material as well as on the newest: a system handed in to a
-        release, and a machine that borrows profiles, train on the
-        state the release was trained on, which may be from before the
-        change. That is why the script still knows the two scripts the
+        release may be built with the state the release was trained on
+        (<a class="xref" href="dev-release.html#dev-release-material">Section 19.12.4</a>), and that may be from
+        before the change. That is why the script still knows the two scripts the
         material had before <code class="filename made">docs<span class="nb">/b</span>ooks.sh</code>.</p>
 <p class="para">Held by a run of the workflow without
         <code class="literal">publish</code>, and by nothing else: the suites of
@@ -820,74 +804,33 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         <code class="envar">SCALY_<wbr>TRAIN</code>.</p>
 </section>
 <section id="dev-release-profile-fits" class="section">
-<h3 class="title"><span class="label">19.12.5. </span>A Profile Fits Every Function, or It Is Borrowed and Says So</h3>
-<p class="para"><span id="dev-release-profile-fits-indexterm-1" class="indexterm"></span><span id="dev-release-profile-fits-indexterm-2" class="indexterm"></span>A profile trained in the run that uses it fits the program
+<h3 class="title"><span class="label">19.12.5. </span>A Profile Fits Every Function</h3>
+<p class="para"><span id="dev-release-profile-fits-indexterm-1" class="indexterm"></span>A profile trained in the run that uses it fits the program
         exactly. One warning of the compiler that a function's profile
         is out of date, or that its control flow changed, means the
         program built in the fourth step is not the program trained in
         the third, and the script stops.</p>
-<p class="para">One machine cannot train: no LLVM of the needed version is
-        to be had for the Intel Mac, neither built by a package
-        manager nor published. Its archive is built with the profiles
-        of the Mac on Apple silicon. That works because a profile
-        counts the blocks of the compiler's code before a processor is
-        chosen, and that code is the same for both in all but a few
-        functions, twenty of the engine's three thousand and nine of
-        the parser's nine hundred when it was measured. Those few are
-        built without their counts. The script lets a borrowed profile
-        misfit up to a hundred functions of a program, says the number
-        in its output and in <code class="filename made">VERSION</code>,
-        and stops at more: that would be another program's profile.
-        It also stops at a profile of another commit, which a file
-        <code class="filename made">trained</code> in the directory
-        says, and it trains nothing but fetches the material at the
-        very commit the profiles were trained on, because the parser's
-        check holds its ESIS against the borrowed one.</p>
-<p class="para">The checks of the fifth step are the same either way, and
-        run on the machine that borrowed. There is another way, which
-        is not built: the Mac that can train links an instrumented
-        program for the other processor too and could train it under
-        the system's translation, which would give a profile that fits
-        wholly, at the price of more minutes on the machine that is
-        hardest to get.</p>
-</section>
-<section id="dev-release-intel" class="section">
-<h3 class="title"><span class="label">19.12.6. </span>The Intel Mac's Leg Hangs on the Other Mac's</h3>
-<p class="para">Since one leg builds with what another wrote, the two are
-        tied in three places, and each must know of the tie. The
-        workflow starts the Intel leg only where the other succeeded,
-        and it does so by what the leg's condition does
-        <em class="emphasis">not</em> say: the leg needs the other, and its
-        <code class="literal">if</code> asks the plan alone and names no status
-        function, so the workflow's own rule holds, that a job runs
-        when all it needs succeeded. A <code class="literal">!cancelled()</code>
-        there, as the jobs behind the legs have it to go on without a
-        leg that failed, would start the Intel leg after the other
-        failed, and it would find no profiles to fetch: the other leg
-        hands them on in its last step, behind the build and its checks.
-        The plan refuses <code class="literal">without</code> for
-        <code class="literal">darwin-<wbr>arm64</code> alone, at the start of the run:
-        without that leg there are no profiles for the other either,
-        and a run that learns so at its end has built everything for
-        nothing. And with <code class="literal">only</code> for the Intel Mac
-        alone, the plan has the other leg run for its profiles
-        (<code class="literal">arm64=profiles</code>): the whole script runs, and
-        its archive is neither handed on nor proved nor laid out.</p>
-<p class="para">The profiles are an artifact of the run and belong to no
-        release. Their artifact has a name that does not begin as the
-        files of a release do, on purpose
-        (<a class="xref" href="dev-release.html#dev-release-artifact-names">Section 19.12.10</a>).</p>
+<p class="para">So a profile is not handed on, neither from another commit
+        nor from another system: the compiler's code before a processor
+        is chosen is nearly the same for two of them, and nearly is a
+        few functions that do not fit. Every leg trains the programs it
+        builds. A system for which the LLVM that Scaly was built with
+        is not to be had cannot train, and gets no archive.</p>
+<p class="para">Held by the script, which counts those warnings in the
+        builds of <b class="command">dazzle</b> and
+        <b class="command">onsgmls</b> and goes on only where there is
+        none.</p>
 </section>
 <section id="dev-release-proved" class="section">
-<h3 class="title"><span class="label">19.12.7. </span>What Is Laid Out Is What Was Proved, System by System</h3>
+<h3 class="title"><span class="label">19.12.6. </span>What Is Laid Out Is What Was Proved, System by System</h3>
 <p class="para"><span id="dev-release-proved-indexterm-1" class="indexterm"></span>A release is not all or nothing. A machine for one system may
         not be to be had on a given day: a job that no machine took is
         given up after a quarter of an hour, and for one kind of
         machine that happens. The workflow is built around it.</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">As little as can be runs on a scarce machine: the two
-            legs that build for a Mac and their two proofs. The web
+<li class="listitem"><p class="para">As little as can be runs on a scarce machine: the leg
+            that builds for the Mac and its proof. The web
             archive, the books, the packages of the extension and the
             laying out run on Linux. The proof of a Mac whose leg built
             no archive is not even sent to a Mac: it runs where a
@@ -926,7 +869,7 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         whole.</p>
 </section>
 <section id="dev-release-never-replaced" class="section">
-<h3 class="title"><span class="label">19.12.8. </span>A File on a Release That Is Out Is Never Replaced</h3>
+<h3 class="title"><span class="label">19.12.7. </span>A File on a Release That Is Out Is Never Replaced</h3>
 <p class="para">While a release is being laid out it is a prerelease, and
         its files may be hung on it in any order and again. Once it is
         out, somebody may have fetched any of its files, and the
@@ -935,7 +878,7 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         one that hangs there is dropped, with a line that says whether
         it was the same file or another.</p>
 <p class="para">This is what makes the two ways of handing a system in
-        safe. The failed jobs of a run, run again, pack all seven
+        safe. The failed jobs of a run, run again, pack all six
         packages of the extension anew, and the run that hands in one
         system makes a package without a program of its own; neither
         replaces what is out. Held by
@@ -944,7 +887,7 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         stand-in noted as replaced.</p>
 </section>
 <section id="dev-release-plan-first" class="section">
-<h3 class="title"><span class="label">19.12.9. </span>The Legs Come From the Plan, and the Two Scripts Are Tried Before Anything Is Built</h3>
+<h3 class="title"><span class="label">19.12.8. </span>The Legs Come From the Plan, and the Two Scripts Are Tried Before Anything Is Built</h3>
 <p class="para"><span id="dev-release-plan-first-indexterm-1" class="indexterm"></span>Which systems a run builds is decided once, in
         <code class="literal">plan</code>, which writes the matrices of the later
         jobs as its outputs. The obvious other way, a fixed matrix and
@@ -958,7 +901,9 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         scripts and in their test; a machine for it in the plan; its
         target in the two tables of the extension's packages; a job
         or a leg in the workflow; and a case in each
-        installer.</p>
+        installer. A system that is given up leaves all of these but
+        the last: its installer goes on knowing it, and names the last
+        release that has programs for it.</p>
 <p class="para">The two scripts decide at the very end of a run what all the
         machines before them worked for. A slip in them
         that shows only there is the dearest kind. So they are tried
@@ -974,7 +919,7 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         builds nothing, needs a shell and a tool that computes a
         checksum, and is in <code class="filename">tests/<wbr>run.sh</code>:</p>
 <pre class="screen">
-release-layout: PASS (99 checks)</pre>
+release-layout: PASS (96 checks)</pre>
 <p class="para">The stand-in knows exactly the calls the two scripts make
         and ends with the status 2 at any other. So a new call, or a
         new option of one, in either script is added to the stand-in
@@ -985,21 +930,20 @@ release-layout: PASS (99 checks)</pre>
         name without it.</p>
 </section>
 <section id="dev-release-artifact-names" class="section">
-<h3 class="title"><span class="label">19.12.10. </span>What Is a Part of a Release Is Named for It, and Nothing Else Is</h3>
+<h3 class="title"><span class="label">19.12.9. </span>What Is a Part of a Release Is Named for It, and Nothing Else Is</h3>
 <p class="para">The job that lays a release out takes every artifact of the
         run whose name begins <code class="literal">release-</code>, and the
         proofs by <code class="literal">proved-</code>. An artifact that is no
-        part of a release must not begin so: the profiles one leg lends
-        another are <code class="literal">profiles-<wbr>darwin</code>. And every
+        part of a release must not begin so. And every
         upload says that it replaces: a job run again lays its files
         over those of the try before, which a second upload under the
         same name would otherwise refuse. The job of the extension
         counts what it packed against the archives it found, one
-        package more than archives, not against seven: a run that lost
+        package more than archives, not against six: a run that lost
         a leg has fewer.</p>
 </section>
 <section id="dev-release-oldest" class="section">
-<h3 class="title"><span class="label">19.12.11. </span>A Program Is Linked for the Oldest System Promised</h3>
+<h3 class="title"><span class="label">19.12.10. </span>A Program Is Linked for the Oldest System Promised</h3>
 <p class="para">A program linked on a build machine asks for that machine's
         C library unless it is built against an older one. On Linux the
         programs are therefore built in a container of the oldest
@@ -1018,7 +962,7 @@ release-layout: PASS (99 checks)</pre>
         machine has.</p>
 </section>
 <section id="dev-release-line-ends" class="section">
-<h3 class="title"><span class="label">19.12.12. </span>Files Are as They Are in the Repository, on Every System</h3>
+<h3 class="title"><span class="label">19.12.11. </span>Files Are as They Are in the Repository, on Every System</h3>
 <p class="para">Three places would otherwise differ on Windows, and each
         was a failure once. The checkout: a git that turns line ends on
         the way out hands the archive a declaration nobody wrote and
@@ -1032,7 +976,7 @@ release-layout: PASS (99 checks)</pre>
         blanks.</p>
 </section>
 <section id="dev-release-installer-prefix" class="section">
-<h3 class="title"><span class="label">19.12.13. </span>An Installer Writes Nothing Outside Its Directory, and Removes Only What It Laid There</h3>
+<h3 class="title"><span class="label">19.12.12. </span>An Installer Writes Nothing Outside Its Directory, and Removes Only What It Laid There</h3>
 <p class="para"><span id="dev-release-installer-prefix-indexterm-1" class="indexterm"></span>The promise of the installers is that they are safe to run
         from one line. Four rules keep it.</p>
 <div class="itemizedlist">
@@ -1071,11 +1015,12 @@ release-layout: PASS (99 checks)</pre>
         message is a recording to make again
         (<a class="xref" href="dev-books.html">Chapter 20</a>).</p>
 <p class="para">Held by the proof, which looks for what is left over,
-        installs a second time elsewhere and takes that away, and asks
-        for the help both ways.</p>
+        installs a second time elsewhere and takes that away, asks
+        for the help both ways, and looks that a run that ends early
+        made no directory.</p>
 </section>
 <section id="dev-release-shell" class="section">
-<h3 class="title"><span class="label">19.12.14. </span>Two Traps of the Shell in a Step of a Workflow</h3>
+<h3 class="title"><span class="label">19.12.13. </span>Two Traps of the Shell in a Step of a Workflow</h3>
 <p class="para">Both passed every reading and were found by a run.</p>
 <p class="para">A command negated with <code class="literal">!</code> never fails a
         step: the shell's rule that ends a script at a failing command
@@ -1090,7 +1035,7 @@ release-layout: PASS (99 checks)</pre>
         output away and let it read to the end.</p>
 </section>
 <section id="dev-release-same-bytes" class="section">
-<h3 class="title"><span class="label">19.12.15. </span>What Is the Same Bytes, and What Is Not</h3>
+<h3 class="title"><span class="label">19.12.14. </span>What Is the Same Bytes, and What Is Not</h3>
 <p class="para"><span id="dev-release-same-bytes-indexterm-1" class="indexterm"></span>What the programs <em class="emphasis">write</em> is held byte for
         byte, at every release: the generated files of the training
         material by the profiled engine, the ESIS of the profiled
@@ -1116,11 +1061,11 @@ release-layout: PASS (99 checks)</pre>
         <code class="filename made">SHA256SUMS</code>. A checksum on the
         same server as its file catches a damaged download, not a
         forged release; the README says so to users, and
-        <a class="xref" href="dev-release.html#dev-release-unsigned">Section 19.12.18</a> says what would
+        <a class="xref" href="dev-release.html#dev-release-unsigned">Section 19.12.17</a> says what would
         change it.</p>
 </section>
 <section id="dev-release-fonts" class="section">
-<h3 class="title"><span class="label">19.12.16. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</h3>
+<h3 class="title"><span class="label">19.12.15. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</h3>
 <p class="para">A PDF holds the fonts of the machine it is set on. The
         books' stylesheets ask for Times New Roman, Helvetica and
         Courier New, and where those are not, the engine takes the
@@ -1143,7 +1088,7 @@ release-layout: PASS (99 checks)</pre>
         release out to read.</p>
 </section>
 <section id="dev-release-languages" class="section">
-<h3 class="title"><span class="label">19.12.17. </span>The Books Are Named One by One, the Languages Are Found</h3>
+<h3 class="title"><span class="label">19.12.16. </span>The Books Are Named One by One, the Languages Are Found</h3>
 <p class="para"><span id="dev-release-languages-indexterm-1" class="indexterm"></span>A release has the books of every language the tree has a set
         in: the English one, and one more for each
         <code class="filename made">book<span class="nb">/d</span>azzle-<wbr>book<wbr>.<var class="replaceable">language</var>.xml</code>
@@ -1180,7 +1125,7 @@ release-layout: PASS (99 checks)</pre>
         language.</p>
 </section>
 <section id="dev-release-unsigned" class="section">
-<h3 class="title"><span class="label">19.12.18. </span>The Programs Are Not Signed</h3>
+<h3 class="title"><span class="label">19.12.17. </span>The Programs Are Not Signed</h3>
 <p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>No certificate says who built the programs: no notarisation
         of the platform for macOS, no certificate Windows knows.
         (On Apple silicon the linker signs a program with no identity,
