@@ -276,7 +276,11 @@ if ! "$TOOL" build --target $TT --cluster web/cluster/render.scaly -o "$WORK/clu
   built=0
 fi
 if [ $built -eq 1 ]; then
-  "$NODE" --no-warnings tests/cluster/wasm.mjs "packages/scaly/$(tools/version.sh scaly)/web" "$WORK/cluster" || failed=1
+  # with a standard input that stays open and says nothing: a helper that only
+  # sleeps must not wait for it (the host read the input at every poll, and the
+  # render farm then stopped wherever this suite had such an input)
+  "$NODE" --no-warnings tests/cluster/wasm.mjs "packages/scaly/$(tools/version.sh scaly)/web" "$WORK/cluster" \
+    < <(exec sleep 120 2> /dev/null) || failed=1
 else
   failed=1
 fi

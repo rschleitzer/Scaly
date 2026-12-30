@@ -579,10 +579,12 @@ export class Wasi {
       // stack, until the memory passed 2 GB.
       poll_oneoff(in_ptr, out_ptr, nsubscriptions, nevents_ptr) {
         const v = w.view();
-        let soonest = Infinity;
+        let soonest = Infinity, input = false;
         for (let i = 0; i < nsubscriptions; i++) {
           const s = in_ptr + 48 * i;
-          if (v.getUint8(s + 8) !== 0) { soonest = 0; break; }
+          const kind = v.getUint8(s + 8);
+          if (kind === 1 && w.fds[v.getUint32(s + 16, true)]?.kind === 'stdin') input = true;
+          if (kind !== 0) { soonest = 0; continue; }
           let ns = Number(v.getBigUint64(s + 24, true));
           if (v.getUint16(s + 40, true) & 1) {        // an absolute time on that clock
             const now = v.getUint32(s + 16, true) === 0 ? Date.now() * 1e6 : performance.now() * 1e6;
@@ -591,7 +593,10 @@ export class Wasi {
           soonest = Math.min(soonest, Math.max(0, ns));
         }
         if (soonest > 0 && soonest !== Infinity) sleep_ms(soonest / 1e6);
-        w.stdin_ready(false);
+        // standard input is asked for only where the program waits for it: the
+        // host may read all of it, and a pipe nobody closes would then hold a
+        // program that only sleeps (a cluster's helper in a worker of node)
+        if (input) w.stdin_ready(false);
         for (let i = 0; i < nsubscriptions; i++) {
           const s = in_ptr + 48 * i, e = out_ptr + 32 * i;
           const tag = v.getUint8(s + 8);
