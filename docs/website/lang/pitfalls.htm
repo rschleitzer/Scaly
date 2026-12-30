@@ -38,12 +38,12 @@
 <li class="section"><a href="pitfalls.htm#pitfalls-signs"><span class="label">13.1. </span>Signs, Operators and Lines</a><ol>
 <li class="section"><a href="pitfalls.htm#pitfalls-assign"><span class="label">13.1.1. </span><code class="code">=</code> Compares, <code class="code">:=</code> Assigns</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-not"><span class="label">13.1.2. </span>Negation Is <code class="code">not</code>, and <code class="code">!</code> Is Something Else</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-not-number"><span class="label">13.1.3. </span>A Number Is Taken as a Condition, and <code class="code">not</code> Turns Its Bits</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-not-number"><span class="label">13.1.3. </span>A Number Is No Condition, Not Even Behind <code class="code">not</code></a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-caret"><span class="label">13.1.4. </span><code class="code">^</code> Is No Operator: Exclusive Or Is the Word <code class="code">xor</code></a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-compare-bits"><span class="label">13.1.5. </span>A Comparison Binds Tighter Than <code class="code">xor</code>, <code class="code">&#38;</code> and <code class="code">|</code></a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-as"><span class="label">13.1.6. </span><code class="code">as</code> Casts Everything That Stands Before It</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-mixed"><span class="label">13.1.7. </span>An Integer Does Not Become a Floating-Point Number by Itself</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-narrowed"><span class="label">13.1.8. </span>A Construction and the Value of a Constant Cut a Number Without a Word</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-narrowed"><span class="label">13.1.8. </span>A Number Fits Its Place or It Is Refused, Wherever It Is Written</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-shift"><span class="label">13.1.9. </span>A Shift Has the Width of Its Left Side</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-unsigned"><span class="label">13.1.10. </span>A Length Is Unsigned: One Less Than Nothing Is Very Much</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-nan"><span class="label">13.1.11. </span><code class="code">&#60;&#62;</code> Does Not Find a NaN</a></li>
@@ -60,13 +60,13 @@
 <li class="section"><a href="pitfalls.htm#pitfalls-method-tuple"><span class="label">13.2.3. </span>A Method Is Called with Its Tuple, and a String's Length Is a Method</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-condition-call"><span class="label">13.2.4. </span>A Function's Name as a Condition Is Not Its Call</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-generic"><span class="label">13.2.5. </span>A Generic Type Is Constructed with Its Arguments</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-generic-named"><span class="label">13.2.6. </span>A Generic Function in a Namespace Is Called by Its Bare Name</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-generic-mixed"><span class="label">13.2.7. </span>The Arguments of a Generic Function Are of One Type, and Nobody Checks</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-generic-named"><span class="label">13.2.6. </span>A Type the Arguments Do Not Say Is Written at the Call</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-generic-mixed"><span class="label">13.2.7. </span>The First Argument Decides the Type of a Generic Function</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-let"><span class="label">13.2.8. </span>A <code class="code">let</code> and a Parameter Are Not Assigned To</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-copy"><span class="label">13.2.9. </span>A Record Bound to a New Name Is a Copy</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-when-copy"><span class="label">13.2.10. </span>The Binding of a <code class="code">when</code> Is a Copy, Too</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-else"><span class="label">13.2.11. </span>Nobody Asks for the Missing <code class="code">else</code></a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-closure-record"><span class="label">13.2.12. </span>A Closure Gets a Name Before It Goes into a Record</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-else"><span class="label">13.2.11. </span>A <code class="code">choose</code> That Is a Statement Passes Over a Variant</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-closure-record"><span class="label">13.2.12. </span>A Closure in a Field Gets a Name Before It Is Called</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-return"><span class="label">13.2.13. </span>A Value in the Middle of a Body Answers Nothing</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-mutable"><span class="label">13.2.14. </span>What Is Written Is Marked, Twice</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-pure"><span class="label">13.2.15. </span>A Function Cannot Print, and Reads Nothing That Changes</a></li>
@@ -81,9 +81,9 @@
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-number"><span class="label">13.3.4. </span>Some Places Take the Address of a Reference, Not Its Value</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-let"><span class="label">13.3.5. </span>Assigning to a <code class="code">let</code> Reference Changes the Object</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-null"><span class="label">13.3.6. </span>Only <code class="code">ref[T]?</code> Can Be Nothing — and It Is Tested Before It Is Read</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-null-value"><span class="label">13.3.7. </span>A Bare <code class="code">null</code> Is Taken Where a Value Is Meant</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-null-value"><span class="label">13.3.7. </span>A Bare <code class="code">null</code> Is Refused Where a Value Is Meant</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-slot"><span class="label">13.3.8. </span>A Slot for a Reference Is Read in Two Steps</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-address-number"><span class="label">13.3.9. </span>A Number Has an Address Only in a <code class="code">var</code></a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-address-number"><span class="label">13.3.9. </span>The Address of a Number That Is No <code class="code">var</code> Is That of a Copy</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-other-type"><span class="label">13.3.10. </span>An Object Is Not Written Through a Pointer of Another Type</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-escape"><span class="label">13.3.11. </span>What a Routine Builds Does Not Outlive It by Itself</a></li>
 </ol>
@@ -185,46 +185,43 @@ exit status 4</pre>
         first two as well.</p>
 </section>
 <section id="pitfalls-not-number" class="section">
-<h3 class="title"><span class="label">13.1.3. </span>A Number Is Taken as a Condition, and <code class="code">not</code> Turns Its Bits</h3>
-<p class="para"><span id="pitfalls-not-number-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A condition is a
-        <code class="code">bool</code>, but an <code class="code">if</code> takes an integer as
-        well: zero is false, everything else is true. In front of an
-        integer, <code class="code">not</code> is no negation. It turns every bit, and
-        the result is zero for -1 alone:</p>
+<h3 class="title"><span class="label">13.1.3. </span>A Number Is No Condition, Not Even Behind <code class="code">not</code></h3>
+<p class="para"><span id="pitfalls-not-number-indexterm-1" class="indexterm"></span>A condition is a <code class="code">bool</code>. A number, a
+        reference or a record in its place is refused, by
+        <code class="code">if</code> and <code class="code">while</code> as by <code class="code">not</code>,
+        <code class="code">and</code> and <code class="code">or</code>; there is no zero that
+        counts as false:</p>
 <pre class="programlisting">
 <code>let left 2
 if not left
-    print "nothing left"
-if left = 0
-    print "really nothing left"</code></pre>
+    print "nothing left"</code></pre>
 <pre class="screen">
-nothing left</pre>
-<p class="para"><code class="code">not left</code> is -3 here, and so the branch is taken.
-        Write the comparison that is meant, <code class="code">if left = 0</code>.
-        <code class="code">and</code> and <code class="code">or</code> refuse a number, and so does
-        the cast <code class="code">n as bool</code>.</p>
+$ scaly run left.scaly || echo "exit status $?"
+left.scaly:2:8: error: not takes a bool, and this is int: compare it (x &#60;&#62; 0)
+exit status 4</pre>
+<p class="para">Write the comparison that is meant, <code class="code">if left = 0</code>,
+        and for a reference that may be null
+        <code class="code">if r &#60;&#62; null</code>. A cast is no way out:
+        <code class="code">n as bool</code> is refused too.</p>
 </section>
 <section id="pitfalls-caret" class="section">
 <h3 class="title"><span class="label">13.1.4. </span><code class="code">^</code> Is No Operator: Exclusive Or Is the Word <code class="code">xor</code></h3>
-<p class="para"><span id="pitfalls-caret-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> An operator's name is made of the
+<p class="para"><span id="pitfalls-caret-indexterm-1" class="indexterm"></span>An operator's name is made of the
         characters <code class="code">+ - * / = % &#38; | ~ &#60; &#62;</code>, and the
         caret is not among them: with a name behind it, it is the mark
         that says in which region a value is built
         (<a class="xref" href="types.htm#types-lifetime-explicit">Section 16.14.3</a>). Between two names
         the caret and the second name are read as that mark on the
-        first. The compiler as it is today takes the mark there without
-        a word, though nothing is built: nothing is computed, and the
-        program runs:</p>
+        first, and what stands behind the mark must be a page:</p>
 <pre class="programlisting">
 <code>let a 6
 let b 3
-print "a ^ b is `a ^ b`, a xor b is `a xor b`"</code></pre>
+print "a ^ b is `a ^ b`"</code></pre>
 <pre class="screen">
-a ^ b is 6, a xor b is 5</pre>
-<p class="para"><code class="code">a ^ b</code> answered <code class="code">a</code>. That is what the
-        compiler does today and nothing to build on: the line is a
-        mistake whatever it answers. Not every caret gets this far.
-        Before a number, as in <code class="code">a ^ 2</code>, the parser stops with
+$ scaly run caret.scaly || echo "exit status $?"
+caret.scaly:3:20: error: not a page: b is int -- the exclusive or of two values is written xor; behind a type, a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
+exit status 4</pre>
+<p class="para">Before a number, as in <code class="code">a ^ 2</code>, the parser stops with
         <samp class="computeroutput">expected identifier</samp>, and a name
         the program does not know is refused as an <samp class="computeroutput">unknown
         page name</samp>. The exclusive or of two integers is
@@ -232,7 +229,7 @@ a ^ b is 6, a xor b is 5</pre>
 </section>
 <section id="pitfalls-compare-bits" class="section">
 <h3 class="title"><span class="label">13.1.5. </span>A Comparison Binds Tighter Than <code class="code">xor</code>, <code class="code">&#38;</code> and <code class="code">|</code></h3>
-<p class="para"><span id="pitfalls-compare-bits-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> Arithmetic combines before a
+<p class="para"><span id="pitfalls-compare-bits-indexterm-1" class="indexterm"></span>Arithmetic combines before a
         comparison does, so <code class="code">a + b = 5</code> needs no parentheses.
         <code class="code">&#38;</code>, <code class="code">xor</code> and <code class="code">|</code> are
         weaker than the comparisons, as their kin are in C
@@ -243,16 +240,23 @@ a ^ b is 6, a xor b is 5</pre>
 <code>let a 6
 let b 3
 if a xor b = 3
-    print "taken, though a xor b is `a xor b`"
+    print "taken"</code></pre>
+<pre class="screen">
+$ scaly run bits.scaly || echo "exit status $?"
+bits.scaly:3:1: error: xor between int and a bool: compare the number (x &#60;&#62; 0)
+exit status 4</pre>
+<pre class="programlisting">
+<code>let a 6
+let b 3
 if (a xor b) = 5
     print "with parentheses: 5"</code></pre>
 <pre class="screen">
-taken, though a xor b is 5
 with parentheses: 5</pre>
 <p class="para"><code class="code">a xor b = 3</code> is <code class="code">a xor (b = 3)</code>, and
-        since <code class="code">b</code> is 3, that is 6 <code class="code">xor</code> true: not
-        zero, and so the branch is taken. Put the operation on bits in
-        parentheses when its result is compared.</p>
+        a number beside a <code class="code">bool</code> has no
+        <code class="code">xor</code>, no <code class="code">&#38;</code> and no <code class="code">|</code>. Put
+        the operation on bits in parentheses when its result is
+        compared.</p>
 </section>
 <section id="pitfalls-as" class="section">
 <h3 class="title"><span class="label">13.1.6. </span><code class="code">as</code> Casts Everything That Stands Before It</h3>
@@ -273,6 +277,17 @@ print "`wrong` and `right`"</code></pre>
         <code class="code">(done / all) as double</code>: 3 divided by 4 among
         integers is 0. Cast each operand in parentheses, as the second
         binding does.</p>
+<p class="para">In a condition the cast takes the comparison along, and that
+        is refused:</p>
+<pre class="programlisting">
+<code>let name "Ada"
+var i 0
+while i &#60; name.length() as int
+    i := i + 1</code></pre>
+<pre class="screen">
+$ scaly run count.scaly || echo "exit status $?"
+count.scaly:3:25: error: while takes a bool, and this is int: a cast takes the whole operation before it, the comparison too - write a &#60; (b as int)
+exit status 4</pre>
 </section>
 <section id="pitfalls-mixed" class="section">
 <h3 class="title"><span class="label">13.1.7. </span>An Integer Does Not Become a Floating-Point Number by Itself</h3>
@@ -300,38 +315,32 @@ $ scaly run narrow.scaly || echo "exit status $?"
 narrow.scaly:2:1: error: the initializer narrows int into u8: a narrowing write is spelled with its cast (as u8)
 exit status 4</pre>
 <p class="para">A literal that fits its target needs no cast, and one that
-        does not fit is an error (<a class="xref" href="types.htm#types-literals">Section 16.5</a>). Two
-        places are not that careful
+        does not fit is an error (<a class="xref" href="types.htm#types-literals">Section 16.5</a>). That
+        holds wherever a number is written
         (<a class="xref" href="pitfalls.htm#pitfalls-narrowed">Section 13.1.8</a>).</p>
 </section>
 <section id="pitfalls-narrowed" class="section">
-<h3 class="title"><span class="label">13.1.8. </span>A Construction and the Value of a Constant Cut a Number Without a Word</h3>
-<p class="para"><span id="pitfalls-narrowed-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> Two places do not ask for the
-        cast that a narrowing write takes everywhere else. A variable
-        or a computed number that fills a field of a construction is cut
-        to the width of the field, and so is a single literal that is the
-        whole value of a constant or a global:</p>
+<h3 class="title"><span class="label">13.1.8. </span>A Number Fits Its Place or It Is Refused, Wherever It Is Written</h3>
+<p class="para"><span id="pitfalls-narrowed-indexterm-1" class="indexterm"></span>A number is held against the type of the place it goes
+        into, and that is not only a binding or an argument: a field of a
+        construction, a field's default, the variant of a union, the value
+        of a constant and each element of a constant array ask for it
+        too.</p>
 <pre class="programlisting">
 <code>define Pixel(x: u8, y: u8)
 define top: u8 300
 
 let far 300
 let p Pixel(far, 2)
-print "`p.x as int` and `top as int`"</code></pre>
+print "`p.x as int`"</code></pre>
 <pre class="screen">
-44 and 44</pre>
-<p class="para">A literal in the construction, <code class="code">Pixel(300, 2)</code>, is
-        refused, and so is <code class="code">define top: u8 200 + 100</code>. Test a
-        value before it goes into a narrower field, and count the bits of
-        a constant.</p>
-<p class="para">Into a wider field a number does not go safely either: a
-        <code class="code">u8</code> of 200 in a field of type <code class="code">int</code> becomes
-        -56. With its cast, <code class="code">n as int</code>, it stays 200. And for
-        the value of a union's variant nothing is compared at all, not
-        even a literal: <code class="code">300</code> for a variant of type
-        <code class="code">u8</code> is cut, and <code class="code">3</code> for one of type
-        <code class="code">f64</code> is not 3 but its bits read as a floating-point
-        number. Write <code class="code">3.0</code>.</p>
+$ scaly run pixel.scaly || echo "exit status $?"
+pixel.scaly:2:16: error: the constant 300 does not fit u8, the type it is declared
+pixel.scaly:5:12: error: the value of Pixel.x narrows int into u8: a narrowing write is spelled with its cast (as u8)
+exit status 4</pre>
+<p class="para">The cast <code class="code">far as u8</code> cuts the number to 44, and
+        nothing asks again: test the value before. Into a wider field a
+        number goes without a cast and stays what it is.</p>
 </section>
 <section id="pitfalls-shift" class="section">
 <h3 class="title"><span class="label">13.1.9. </span>A Shift Has the Width of Its Left Side</h3>
@@ -519,39 +528,28 @@ exit status 2</pre>
 </section>
 <section id="pitfalls-one-letter" class="section">
 <h3 class="title"><span class="label">13.1.16. </span>No Type Is Named with One Capital Letter</h3>
-<p class="para"><span id="pitfalls-one-letter-indexterm-1" class="indexterm"></span>A single capital letter is the name of a type parameter,
-        wherever it stands. A type of your own with such a name is
-        accepted, and then half of what belongs to it is not
-        found:</p>
+<p class="para"><span id="pitfalls-one-letter-indexterm-1" class="indexterm"></span>A type parameter is a name in the brackets of a generic
+        definition, and by custom it is a single capital letter. A type of
+        your own may have such a name. But where a generic definition has a
+        parameter of the same name, its body means your type:</p>
 <pre class="programlisting">
-<code>define V(x: int)
+<code>define T(x: int)
+
+define Twin[T](v: T)
 {
-    operator +(this, other: V) returns V
-        V(x + other.x)
+    function sum(this) returns T
+        v + v
 }
 
-let sum V(1) + V(2)
-print "`sum.x`"</code></pre>
+let twin Twin[int](4)
+print "`twin.sum()`"</code></pre>
 <pre class="screen">
-$ scaly run letter.scaly || echo "exit status $?"
-letter.scaly:7:10: error: V declares no operator '+'
+$ scaly run twin.scaly || echo "exit status $?"
+twin.scaly:6:9: error: T declares no operator '+'
 exit status 4</pre>
-<p class="para">Worse is what is <em class="emphasis">not caught</em>. The parts of
-        a construction are not compared with the fields: a value of
-        another type passes, and so does a construction with one value too
-        few:</p>
-<pre class="programlisting">
-<code>define P(x: int, y: int)
-
-let p P("text", 2)
-print "`p.y`"</code></pre>
-<pre class="screen">
-2</pre>
-<p class="para">With the name <code class="code">Point</code> the compiler refuses that
-        line. In a generic function it is the other way round: its type
-        parameter is one capital letter and nothing longer.
-        <code class="code">function pick[Item](a: Item) returns Item</code> is refused
-        with <samp class="computeroutput">unknown type: Item</samp>.</p>
+<p class="para">Name the type with a word.</p>
+<p class="para">A type parameter may be a word too,
+        <code class="code">function pick[Item](a: Item) returns Item</code>.</p>
 </section>
 </section>
 <section id="pitfalls-calls" class="section">
@@ -621,10 +619,10 @@ print "`name.length()` letters, `names.length` name"</code></pre>
 </section>
 <section id="pitfalls-condition-call" class="section">
 <h3 class="title"><span class="label">13.2.4. </span>A Function's Name as a Condition Is Not Its Call</h3>
-<p class="para"><span id="pitfalls-condition-call-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A method without its tuple is
-        refused; a function at the top level is not. As the condition
-        of an <code class="code">if</code> its bare name is neither true nor false, and
-        neither branch runs:</p>
+<p class="para"><span id="pitfalls-condition-call-indexterm-1" class="indexterm"></span>A function's bare name is no call and no value: as a
+        condition, behind <code class="code">return</code>, in a binding with a type
+        and as a statement of its own it is refused, like a method
+        without its tuple (<a class="xref" href="pitfalls.htm#pitfalls-method-tuple">Section 13.2.3</a>):</p>
 <pre class="programlisting">
 <code>function ready() returns bool
     true
@@ -632,11 +630,15 @@ print "`name.length()` letters, `names.length` name"</code></pre>
 if ready
     print "ready"
 else
-    print "not ready"
-print "done"</code></pre>
+    print "not ready"</code></pre>
 <pre class="screen">
-done</pre>
-<p class="para">Write <code class="code">if ready()</code>.</p>
+$ scaly run ready.scaly || echo "exit status $?"
+ready.scaly:4:1: error: 'ready' is a function and stands here without its tuple - a call takes it: 'ready()', and its address is '&#38;ready'
+exit status 4</pre>
+<p class="para">Write <code class="code">if ready()</code>. The bare name is right where a
+        <code class="code">delegate</code> is declared as the parameter, and in
+        <code class="code">let other ready</code>, which gives the function a second
+        name (<a class="xref" href="types.htm#types-closures-delegates">Section 16.10.2</a>).</p>
 </section>
 <section id="pitfalls-generic" class="section">
 <h3 class="title"><span class="label">13.2.5. </span>A Generic Type Is Constructed with Its Arguments</h3>
@@ -654,61 +656,51 @@ exit status 4</pre>
 <p class="para">Write <code class="code">Pair[int](20, 22)</code>.</p>
 </section>
 <section id="pitfalls-generic-named" class="section">
-<h3 class="title"><span class="label">13.2.6. </span>A Generic Function in a Namespace Is Called by Its Bare Name</h3>
-<p class="para"><span id="pitfalls-generic-named-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> Called through its namespace
-        (<a class="xref" href="definitions.htm#def-namespaces">Section 18.4</a>), a generic function is not made
-        for the type of its argument, and what comes back has no
-        meaning:</p>
+<h3 class="title"><span class="label">13.2.6. </span>A Type the Arguments Do Not Say Is Written at the Call</h3>
+<p class="para"><span id="pitfalls-generic-named-indexterm-1" class="indexterm"></span>A generic function takes its types from its arguments. A
+        type parameter that stands in no parameter is said by none of
+        them:</p>
 <pre class="programlisting">
 <code>define Tools
 {
-    function count[T](a: Vector[T]) returns int
-        a.length as int
+    function bytes[T](n: int) returns int
+        n * (sizeof T as int)
 }
 
-print "`Tools.count(Vector[int](3))` elements"</code></pre>
+print "`Tools.bytes(3)`"</code></pre>
 <pre class="screen">
-0 elements</pre>
-<p class="para">The same happens to a generic method of a record,
-        <code class="code">s.count(v)</code>. Name the function in a <code class="code">use</code>
-        and call it by its bare name, or define it at the top level:</p>
-<pre class="programlisting">
-<code>use elements.Tools.count
-
-define Tools
-{
-    function count[T](a: Vector[T]) returns int
-        a.length as int
-}
-
-print "`count(Vector[int](3))` elements"</code></pre>
-<pre class="screen">
-$ scaly run elements.scaly
-3 elements</pre>
+$ scaly run bytes.scaly || echo "exit status $?"
+bytes.scaly:7:8: error: the arguments of 'Tools.bytes' do not say its type arguments: declared bytes[T](n: int)
+exit status 4</pre>
+<p class="para">Write the type arguments behind the name,
+        <code class="code">Tools<wbr>.bytes[u16](3)</code>, which is 6. That goes for a
+        function in a namespace, a function of a record called through
+        the record's name and a free one. A method called on a value,
+        <code class="code">s.count(v)</code>, takes no written list: its types have to
+        come from the arguments.</p>
 </section>
 <section id="pitfalls-generic-mixed" class="section">
-<h3 class="title"><span class="label">13.2.7. </span>The Arguments of a Generic Function Are of One Type, and Nobody Checks</h3>
-<p class="para"><span id="pitfalls-generic-mixed-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A function
-        <code class="code">larger[T](a: T, b: T)</code> is made for the type of its
-        first argument. <code class="code">larger(1, 2.5)</code> is therefore the one
-        for <code class="code">int</code>; it is handed a floating-point number all the
-        same and answers a number without meaning. Give both arguments
-        one type, with a point in the literal or with a cast:</p>
+<h3 class="title"><span class="label">13.2.7. </span>The First Argument Decides the Type of a Generic Function</h3>
+<p class="para"><span id="pitfalls-generic-mixed-indexterm-1" class="indexterm"></span>A function <code class="code">larger[T](a: T, b: T)</code> is made for
+        the type of its first argument, and the others have to fit
+        it:</p>
 <pre class="programlisting">
 <code>function larger[T](a: T, b: T) returns T
     if a &#62; b: a else b
 
-print "`larger(1.0, 2.5)`"</code></pre>
+print "`larger(1, 2.5)`"</code></pre>
 <pre class="screen">
-2.5</pre>
-<p class="para">Naming the type, <code class="code">larger[f64](1, 2.5)</code>, does not
-        convert the arguments either. And one generic routine of the
-        standard library goes wrong inside another generic routine:
-        <code class="code">allocate_<wbr>slice[Cell[T]](page, n)</code> there makes a slice
-        of <code class="code">T</code>, not of <code class="code">Cell[T]</code>. Bound to
-        <code class="code">Slice[Cell[T]]</code> it is refused, bound without a type it
-        is not. Use a <code class="code">Vector[Cell[T]](n)</code> in its
-        place.</p>
+$ scaly run larger.scaly || echo "exit status $?"
+larger.scaly:4:15: error: argument type mismatch for larger: argument 2 is f64, expected int
+exit status 4</pre>
+<p class="para">Give both arguments one type, with a point in the literal
+        or with a cast: <code class="code">larger(1.0, 2.5)</code> is 2.5. Naming the
+        type, <code class="code">larger[f64](1, 2.5)</code>, converts no integer
+        either (<a class="xref" href="pitfalls.htm#pitfalls-mixed">Section 13.1.7</a>). The order counts among
+        integers of different widths too: beside a <code class="code">u8</code> named
+        <code class="code">small</code>, <code class="code">larger(1, small)</code> is an
+        <code class="code">int</code> and <code class="code">larger(small, 1)</code> a
+        <code class="code">u8</code>.</p>
 </section>
 <section id="pitfalls-let" class="section">
 <h3 class="title"><span class="label">13.2.8. </span>A <code class="code">let</code> and a Parameter Are Not Assigned To</h3>
@@ -752,6 +744,23 @@ p.x is 1, q.x is 10</pre>
         that marks the parameter <code class="code">mutable</code>
         (<a class="xref" href="types.htm#types-params-mutation">Section 16.8.2</a>);
         <a class="xref" href="pitfalls.htm#pitfalls-spellings">Section 13.3.1</a> has the choices.</p>
+<p class="para">One <code class="code">let</code> is no copy: that of a container that
+        grows by itself, an <code class="classname">Array</code>, a
+        <code class="classname">List</code> or a
+        <code class="classname">StringBuilder</code>. Bound to the name of such a
+        container it is a second name for it, and what is added through
+        one is seen through the other. A <code class="code">var</code> is a container
+        of its own, which begins with the same elements:</p>
+<pre class="programlisting">
+<code>var a Array[int]()
+a.add 1
+let b a
+b.add 2
+var c a
+c.add 3
+print "a has `a.length`, b has `b.length`, c has `c.length`"</code></pre>
+<pre class="screen">
+a has 2, b has 2, c has 3</pre>
 </section>
 <section id="pitfalls-when-copy" class="section">
 <h3 class="title"><span class="label">13.2.10. </span>The Binding of a <code class="code">when</code> Is a Copy, Too</h3>
@@ -795,36 +804,17 @@ choose s
         print "empty"</code></pre>
 <pre class="screen">
 the radius is 5</pre>
+<p class="para">The same is said where the payload is a container that grows
+        and the arm calls <code class="code">add</code> on it: the element would go into
+        a copy.</p>
 </section>
 <section id="pitfalls-else" class="section">
-<h3 class="title"><span class="label">13.2.11. </span>Nobody Asks for the Missing <code class="code">else</code></h3>
-<p class="para"><span id="pitfalls-else-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A <code class="code">try</code> or a
-        <code class="code">choose</code> whose arms leave out a variant is accepted
-        without an <code class="code">else</code>. In a <code class="code">try</code> over a routine
-        that throws, the error that no arm names then runs the last
-        arm:</p>
-<pre class="programlisting">
-<code>define Problem union(Empty: int, TooLong: int)
-
-function check(n: int) returns int throws Problem
-{
-    if n = 0
-        throw Problem.Empty(0)
-    if n &#62; 9
-        throw Problem.TooLong(n)
-    n
-}
-
-try let v check(0)
-    when e: TooLong
-        print "too long: `e`"</code></pre>
-<pre class="screen">
-too long: 0</pre>
-<p class="para">The error was <code class="code">Empty</code>. A <code class="code">choose</code> that
-        is a statement does nothing for such a variant; one that is a
-        value, as the body of a function is, answers a number without
-        meaning. Write the <code class="code">else</code> unless the arms name every
-        variant:</p>
+<h3 class="title"><span class="label">13.2.11. </span>A <code class="code">choose</code> That Is a Statement Passes Over a Variant</h3>
+<p class="para"><span id="pitfalls-else-indexterm-1" class="indexterm"></span><em class="emphasis">Caught where a value is wanted.</em> A
+        <code class="code">choose</code> used as a value, as the body of a function is,
+        names every variant or has an <code class="code">else</code>; so does a
+        <code class="code">try</code> over a routine that throws. The compiler names what
+        is missing:</p>
 <pre class="programlisting">
 <code>define Shape union(Circle: int, Square: int, Empty)
 
@@ -832,18 +822,36 @@ function area(s: Shape) returns int
     choose s
         when r: Circle: 3 * r * r
         when a: Square: a * a
-        else 0
 
 print "`area(Shape.Square(3))` and `area(Shape.Empty)`"</code></pre>
 <pre class="screen">
-9 and 0</pre>
+$ scaly run area.scaly || echo "exit status $?"
+area.scaly:4:5: error: this choose is a value and has none for Empty: name every variant in a when arm, or write an else
+exit status 4</pre>
+<p class="para"><em class="emphasis">Not caught.</em> A <code class="code">choose</code> that is a
+        statement does nothing for a variant no arm names, and says nothing.
+        A variant added to the union later is passed over in the same
+        way:</p>
+<pre class="programlisting">
+<code>define Shape union(Circle: int, Square: int, Empty)
+
+procedure draw(s: Shape)
+    choose s
+        when r: Circle
+            print "a circle of `r`"
+
+draw(Shape.Circle(3))
+draw(Shape.Square(3))
+print "done"</code></pre>
+<pre class="screen">
+a circle of 3
+done</pre>
 </section>
 <section id="pitfalls-closure-record" class="section">
-<h3 class="title"><span class="label">13.2.12. </span>A Closure Gets a Name Before It Goes into a Record</h3>
-<p class="para"><span id="pitfalls-closure-record-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A lambda written among the values of
-        a construction spoils it: the other fields are lost, and so is the
-        closure. Bound to a name of its delegate type first, it is
-        right:</p>
+<h3 class="title"><span class="label">13.2.12. </span>A Closure in a Field Gets a Name Before It Is Called</h3>
+<p class="para"><span id="pitfalls-closure-record-indexterm-1" class="indexterm"></span>A lambda may stand among the
+        values of a construction. To call the closure that then lies in
+        the field, bind it to a name of its delegate type first:</p>
 <pre class="programlisting">
 <code>define Op delegate(int) returns int
 define Step(name: String, act: Op)
@@ -856,16 +864,12 @@ define Step(name: String, act: Op)
 }
 
 let n 10
-let lost Step("times ten", \x: x * n)
-let times: Op \x: x * n
-let kept Step("times ten", times)
-print "[`lost.name`]"
-print "[`kept.name`] `kept.run(4)`"</code></pre>
+let step Step("times ten", \x: x * n)
+let act: Op step.act
+print "[`step.name`] `step.run(4)` `act(5)`"</code></pre>
 <pre class="screen">
-[]
-[times ten] 40</pre>
-<p class="para">To call a closure that lies in a field, bind it first, as
-        <code class="code">run</code> does. A parameter that takes a closure is
+[times ten] 40 50</pre>
+<p class="para"><em class="emphasis">Not caught</em> are three things. A parameter that takes a closure is
         declared with the delegate type itself. A <code class="code">ref[Op]</code>
         handed to it is accepted, and the system ends the program at the
         call. Nor do <code class="code">a[i]</code> and a <code class="code">for</code> over an
@@ -874,16 +878,12 @@ print "[`kept.name`] `kept.run(4)`"</code></pre>
 </section>
 <section id="pitfalls-return" class="section">
 <h3 class="title"><span class="label">13.2.13. </span>A Value in the Middle of a Body Answers Nothing</h3>
-<p class="para"><span id="pitfalls-return-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught</em> in a branch. The value of a body is its
+<p class="para"><span id="pitfalls-return-indexterm-1" class="indexterm"></span>The value of a body is its
         <em class="emphasis">last</em> expression
         (<a class="xref" href="tutorial.htm#tut-functions">Section 2.4.4</a>); a value that stands alone
-        further up answers nothing. Directly among the statements of a
-        body the compiler refuses such a value — <samp class="computeroutput">the
-        result of operator '<span class="nb">-'</span> is discarded - this statement has no
-        effect</samp> for a line <code class="code">0 - 1</code> there. In
-        the branch of an <code class="code">if</code> the compiler as it is today
-        takes it without a word: the value is computed and dropped, and
-        the body goes on:</p>
+        further up answers nothing, and the compiler refuses it, among
+        the statements of a body as in a branch of an <code class="code">if</code>
+        and in the body of a loop:</p>
 <pre class="programlisting">
 <code>function sign(n: int) returns int
 {
@@ -894,7 +894,9 @@ print "[`kept.name`] `kept.run(4)`"</code></pre>
 
 print "the sign of -5 is `sign(0 - 5)`"</code></pre>
 <pre class="screen">
-the sign of -5 is 1</pre>
+$ scaly run sign.scaly || echo "exit status $?"
+sign.scaly:4:9: error: this value is dropped: a branch in the middle of a body and the body of a loop answer nothing - write 'return' to answer it, 'target := value' to keep it
+exit status 4</pre>
 <p class="para">An answer before the end takes <code class="code">return</code>:</p>
 <pre class="programlisting">
 <code>function sign(n: int) returns int
@@ -909,6 +911,24 @@ print "the sign of -5 is `sign(0 - 5)`"</code></pre>
 the sign of -5 is -1</pre>
 <p class="para">Or make the <code class="code">if</code> itself the last expression, with
         both branches: <code class="code">if n &#60; 0: 0 - 1 else 1</code>.</p>
+<p class="para">One value is let pass in an arm, the number 0: an arm that
+        has nothing to do is written <code class="code">else 0</code>.</p>
+<p class="para">The same holds at the end. A body that returns a value ends
+        every path in one, or leaves with <code class="code">return</code>; an
+        <code class="code">if</code> without <code class="code">else</code>, a binding, an
+        assignment or a loop is no such end:</p>
+<pre class="programlisting">
+<code>function big(n: int) returns int
+{
+    if n &#62; 2
+        1
+}
+
+print "`big(5)`"</code></pre>
+<pre class="screen">
+$ scaly run big.scaly || echo "exit status $?"
+big.scaly:3:5: error: 'big' returns int, and its body can end here in an 'if' without an 'else' - end every path in a value or a 'return'
+exit status 4</pre>
 </section>
 <section id="pitfalls-mutable" class="section">
 <h3 class="title"><span class="label">13.2.14. </span>What Is Written Is Marked, Twice</h3>
@@ -1100,18 +1120,15 @@ size.scaly:2:27: error: the arms of this value are int and f64: every arm answer
 exit status 4</pre>
 <p class="para">And an <code class="code">if</code> without <code class="code">else</code> has no value
         where its condition is false
-        (<a class="xref" href="controlflow.htm#cf-overview">Section 20.1</a>). Today the compiler notices that
-        late: the message names the routine as the linker spells it
-        (<code class="code">main</code> is the program's statements) and no line, and
-        the status is 14, not 4:</p>
+        (<a class="xref" href="controlflow.htm#cf-overview">Section 20.1</a>), and is refused as one:</p>
 <pre class="programlisting">
 <code>let n 3
 let size if n &#62; 2: 1
 print "`size`"</code></pre>
 <pre class="screen">
 $ scaly run noelse.scaly || echo "exit status $?"
-Emitter: the arms of a binding's value do not all answer a value of one type in main
-exit status 14</pre>
+noelse.scaly:2:10: error: this value can end here in an 'if' without an 'else' - every path of a value answers one
+exit status 4</pre>
 </section>
 </section>
 <section id="pitfalls-lifetimes" class="section">
@@ -1368,26 +1385,27 @@ print "`x_of(null)`"</code></pre>
         the routine (<a class="xref" href="failures.htm">Chapter 14</a>).</p>
 </section>
 <section id="pitfalls-null-value" class="section">
-<h3 class="title"><span class="label">13.3.7. </span>A Bare <code class="code">null</code> Is Taken Where a Value Is Meant</h3>
-<p class="para"><span id="pitfalls-null-value-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A record is a value and cannot be
-        nothing. A binding of its type takes <code class="code">null</code> all the
-        same, and the first read ends the program with status 139:</p>
+<h3 class="title"><span class="label">13.3.7. </span>A Bare <code class="code">null</code> Is Refused Where a Value Is Meant</h3>
+<p class="para"><span id="pitfalls-null-value-indexterm-1" class="indexterm"></span>A record, a union, a tuple and a number are values and cannot
+        be nothing. Where one is declared — at a binding, in an
+        assignment, in what a routine returns, at an argument, in a field
+        of a construction — a bare <code class="code">null</code> is
+        refused:</p>
 <pre class="programlisting fragment">
 <code>define Box(var width: int, var height: int)
 
-let b: Box null
-print "`b.height`"</code></pre>
-<p class="para">The same holds for a <code class="code">String</code> and a
-        <code class="code">Slice</code>. An argument of a function is checked, and
-        <code class="code">null</code> is refused there; the field of a construction
-        takes it and is filled with zeros. Declare what may be missing as
-        <code class="code">ref[Box]?</code>, and write an empty view as
-        <code class="code">Slice[int]()</code>.</p>
-<p class="para">In a construction a bare <code class="code">null</code> can also pass by the
-        <code class="code">init</code>. It has no type, so it fits no parameter of type
-        <code class="code">pointer[int]</code> or <code class="code">Slice[int]</code>. If there are
-        as many values as fields, the fields are filled in order, and the
-        <code class="code">init</code> never runs:</p>
+let b: Box null</code></pre>
+<pre class="programlisting fragment">
+<code>box.scaly:3:1: error: null for a value: Box is held by value and cannot be nothing - a place that may hold nothing is declared ref[Box]?</code></pre>
+<p class="para">Declare what may be missing as <code class="code">ref[Box]?</code>, and
+        write an empty view as <code class="code">Slice[int]()</code>. One place takes
+        the <code class="code">null</code> for a value: a field of type
+        <code class="code">Slice</code> or <code class="code">String</code> in a construction that
+        fills the fields in order. It is filled with zeros, and that is an
+        empty view, an empty text.</p>
+<p class="para">For a parameter of type <code class="code">ref[T]?</code> or
+        <code class="code">pointer[T]</code> the bare <code class="code">null</code> is right, in an
+        <code class="code">init</code> as in any routine:</p>
 <pre class="programlisting">
 <code>define Reading(at: pointer[int], n: int)
 {
@@ -1398,14 +1416,14 @@ print "`b.height`"</code></pre>
     }
 }
 
-let wrong Reading(null, 3)
-let right Reading(null as pointer[int], 3)
-print "`wrong.n` and `right.n`"</code></pre>
+let first Reading(null, 3)
+print "`first.n`"</code></pre>
 <pre class="screen">
-3 and 300</pre>
-<p class="para">Give the <code class="code">null</code> its type. A parameter of type
-        <code class="code">ref[T]?</code> or <code class="code">pointer[void]</code> takes the bare
-        one.</p>
+300</pre>
+<p class="para">Where an <code class="code">init</code> with as many parameters wants a
+        value there, a <code class="code">Slice[u8]</code> say, the construction is
+        refused; the fields are not filled past the
+        <code class="code">init</code>.</p>
 </section>
 <section id="pitfalls-ref-slot" class="section">
 <h3 class="title"><span class="label">13.3.8. </span>A Slot for a Reference Is Read in Two Steps</h3>
@@ -1442,34 +1460,42 @@ print "`x_in(&#38;got)`"</code></pre>
         <code class="code">ref[Point]?</code> and do without the slot.</p>
 </section>
 <section id="pitfalls-address-number" class="section">
-<h3 class="title"><span class="label">13.3.9. </span>A Number Has an Address Only in a <code class="code">var</code></h3>
-<p class="para"><span id="pitfalls-address-number-indexterm-1" class="indexterm"></span><em class="emphasis">Not caught.</em> A number bound with
-        <code class="code">let</code>, or handed in as a parameter, lies nowhere in
-        memory. <code class="code">&#38;</code> in front of its name hands on the
-        number itself as if it were an address, and the program ends with
-        status 139 or reads something else:</p>
-<pre class="programlisting fragment">
-<code>procedure show(n: ref[int])
-    print "`n`"
-
-let five 5
-show(&#38;five)</code></pre>
-<p class="para">Copy the number into a <code class="code">var</code> and take the address of
-        that. To read a record through a reference no such step is
-        needed: <code class="code">&#38;p</code> is a reference to a copy where
-        <code class="code">p</code> is a <code class="code">let</code>. What a procedure writes
-        through it, though, never reaches <code class="code">p</code>, and two such
-        references to one <code class="code">p</code> are not the same. A record that
-        is to be changed is bound with <code class="code">var</code>.</p>
+<h3 class="title"><span class="label">13.3.9. </span>The Address of a Number That Is No <code class="code">var</code> Is That of a Copy</h3>
+<p class="para"><span id="pitfalls-address-number-indexterm-1" class="indexterm"></span>A number bound with <code class="code">let</code>, one handed in as a
+        parameter, a constant and the result of a call lie nowhere in
+        memory. <code class="code">&#38;</code> in front of one answers a reference to
+        a copy, which is good for reading:</p>
 <pre class="programlisting">
 <code>procedure show(n: ref[int])
     print "`n`"
 
 let five 5
-var copy five
-show(&#38;copy)</code></pre>
+show(&#38;five)</code></pre>
 <pre class="screen">
 5</pre>
+<p class="para">What is written there would be lost, so a routine that
+        declares the parameter <code class="code">mutable</code> is not given such a
+        copy: <code class="code">bump(&#38;five)</code> is refused with <code class="code">bump
+        writes through this argument, and five has no place of its
+        own</code>. Copy the number into a <code class="code">var</code> and take the
+        address of that:</p>
+<pre class="programlisting">
+<code>procedure bump(mutable n: ref[int])
+    n := n + 1
+
+let five 5
+var copy five
+bump(&#38;copy)
+print "`copy`"</code></pre>
+<pre class="screen">
+6</pre>
+<p class="para">With a record the second half is <em class="emphasis">not
+        caught</em>: <code class="code">&#38;p</code> is a reference to a copy
+        too where <code class="code">p</code> is a <code class="code">let</code>, and what a
+        procedure writes through it never reaches <code class="code">p</code>, without
+        a message. Two such references to one <code class="code">p</code> are not the
+        same, either. A record that is to be changed is bound with
+        <code class="code">var</code>.</p>
 </section>
 <section id="pitfalls-other-type" class="section">
 <h3 class="title"><span class="label">13.3.10. </span>An Object Is Not Written Through a Pointer of Another Type</h3>
@@ -1548,7 +1574,9 @@ exit status 4</pre>
         same message: <code class="code">h.view := s.as_slice()</code> for a string
         <code class="code">s</code> the procedure built would leave the holder a view
         of memory that is gone. A view owns nothing; what is to stay is
-        the string.</p>
+        the string. It does not help to have the view made by another
+        routine: where a call only hands back the address it was given,
+        its result is refused as well.</p>
 <p class="para">The message names the two marks that say where a value is
         built (<a class="xref" href="types.htm#types-lifetime-explicit">Section 16.14.3</a>).
         <code class="code">#</code> builds it where the caller's values live:</p>
@@ -1754,8 +1782,10 @@ if miss = null
 slot 0 holds 7
 slot 2 is not there</pre>
 <p class="para">The star reads through the tested reference. Without it the
-        backticks are handed the reference itself: the program runs, and
-        what it prints is not the number.</p>
+        backticks are handed something that may be nothing, and the
+        compiler refuses it: <code class="literal">optional reference where a number is
+        wanted</code>. A method that takes a number refuses it the same
+        way.</p>
 </section>
 <section id="pitfalls-vector" class="section">
 <h3 class="title"><span class="label">13.5.3. </span>A <code class="code">Vector</code> Does Not Grow</h3>
@@ -1811,25 +1841,30 @@ if ages["Nobody"] = null
 <pre class="screen">
 Ada is 36
 Nobody is not in the map</pre>
-<p class="para">An assignment to an entry is <em class="emphasis">not caught</em>,
-        and it changes nothing. Write through the reference:</p>
+<p class="para">An assignment to an entry is refused for the same
+        reason:</p>
+<pre class="programlisting">
+<code>var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+let ages HashMap[String, int](b)
+ages["Ada"] := 37</code></pre>
+<pre class="screen">
+$ scaly run entry.scaly || echo "exit status $?"
+entry.scaly:4:1: error: cannot assign through what the subscript answers: there may be nothing there - bind it, test it and write through it (let r x, if r &#60;&#62; null, *r := value)
+exit status 4</pre>
+<p class="para">Write through the reference, once it is tested:</p>
 <pre class="programlisting">
 <code>var b HashMapBuilder[String, int]()
 b.add("Ada", 36)
 let ages HashMap[String, int](b)
 
-ages["Ada"] := 37
 let a ages["Ada"]
 if a &#60;&#62; null
-{
-    print "Ada is `*a`"
     *a := 37
-}
 let again ages["Ada"]
 if again &#60;&#62; null
     print "Ada is `*again`"</code></pre>
 <pre class="screen">
-Ada is 36
 Ada is 37</pre>
 <p class="para">A key that the map does not have comes in only with a new
         map.</p>

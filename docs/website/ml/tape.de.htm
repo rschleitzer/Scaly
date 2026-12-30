@@ -298,6 +298,12 @@ procedure backward(mutable loss: Value)
       und jede Rechnung rundet auf sie. In anderer Reihenfolge wird an
       anderen Stellen gerundet. Am Ergebnis ändert das nichts: Beide
       Programme raten 188 der 200 Testpunkte richtig.</p>
+<p class="para">Die Ziffern in der Tabelle sind die eines Prozessors, der in einer
+      Operation multipliziert und addiert und dabei einmal rundet, wie jeder
+      arm64-Prozessor. Ein Programm für x86_64 rundet dort zweimal, wenn es
+      nicht mit <b class="command"><span class="nb">-m</span>cpu=x86<span class="nb">-6</span>4<span class="nb">-v</span>3</b> für einen neueren
+      Prozessor gebaut ist. Auf einem solchen Rechner können die Fehler, die
+      dieses Buch zeigt, deshalb in den letzten Ziffern anders aussehen.</p>
 <p class="para"><span id="tape-same-indexterm-3" class="indexterm"></span><span id="tape-same-indexterm-4" class="indexterm"></span><span id="tape-same-indexterm-5" class="indexterm"></span><span id="tape-same-indexterm-6" class="indexterm"></span>Ganz umsonst ist das Band nicht. Es legt für jeden Wert eine
       zweite Matrix an, und es bildet auch Ableitungen, die niemand braucht,
       die nach den Punkten. Für 50 000 Lernschritte braucht es 1,65 Sekunden

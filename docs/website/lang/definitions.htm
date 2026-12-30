@@ -173,9 +173,10 @@ function before(month: int) returns int
 print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</code></pre>
 <p class="para">An element of such an array is read by its index, and where a
       <code class="literal">pointer[int]</code> is asked, the name stands for the
-      address of the first element. It is no container: it has no length,
-      its index is not checked, and a <code class="literal">for</code> counts over a
-      number, as above. The compiler of today refuses
+      address of the first element. It is no container: it has no length
+      to ask for, and a <code class="literal">for</code> counts over a
+      number, as above. An index outside it ends the program, as one
+      outside a container does (<a class="xref" href="failures.htm#failures-stops">Section 14.1</a>). The compiler of today refuses
       neither a <code class="literal">for</code> over the array itself nor an
       assignment to an element, and the program then breaks off or computes
       nonsense.</p>
@@ -242,7 +243,8 @@ print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 6
       The clause behind a signature takes the bare name of a global, not
       <code class="literal">Ledger<wbr>.booked</code>. A namespace has no object, so its
       routines are declared without <code class="literal">this</code>. A generic
-      function in a namespace is a trap of its own
+      function is called through the namespace like any other; where its
+      arguments do not say its types, the types are written
       (<a class="xref" href="pitfalls.htm#pitfalls-generic-named">Section 13.2.6</a>).</p>
 </section>
 <section id="def-extern" class="section">

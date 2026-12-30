@@ -189,8 +189,10 @@ print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</code></pre>
 <p class="para">Ein Element eines solchen Arrays wird über seinen Index gelesen,
       und wo ein <code class="literal">pointer[int]</code> verlangt ist, steht der
       Name für die Adresse des ersten Elements. Ein Container ist es nicht:
-      Es hat keine Länge, sein Index wird nicht geprüft, und ein
-      <code class="literal">for</code> zählt über eine Zahl, wie oben. Der heutige
+      Es hat keine Länge, nach der man fragen könnte, und ein
+      <code class="literal">for</code> zählt über eine Zahl, wie oben. Ein Index
+      außerhalb des Arrays beendet das Programm wie einer außerhalb eines
+      Containers (<a class="xref" href="failures.htm#failures-stops">Abschnitt 14.1</a>). Der heutige
       Compiler lehnt weder ein <code class="literal">for</code> über das Array selbst
       noch eine Zuweisung an ein Element ab, und das Programm bricht dann
       ab oder rechnet Unsinn.</p>
@@ -258,8 +260,10 @@ print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 6
       Signatur nimmt den bloßen Namen einer globalen Variable, nicht
       <code class="literal">Ledger<wbr>.booked</code>. Zu einem Namensraum gibt es kein
       Objekt, deshalb werden seine Routinen ohne <code class="literal">this</code>
-      deklariert. Eine generische Funktion in einem Namensraum ist eine
-      eigene Falle (<a class="xref" href="pitfalls.htm#pitfalls-generic-named">Abschnitt 13.2.6</a>).</p>
+      deklariert. Eine generische Funktion wird über den
+      Namensraum aufgerufen wie jede andere; wo ihre Argumente ihre Typen
+      nicht nennen, werden die Typen geschrieben
+      (<a class="xref" href="pitfalls.htm#pitfalls-generic-named">Abschnitt 13.2.6</a>).</p>
 </section>
 <section id="def-extern" class="section">
 <h2 class="title"><span class="label">18.5. </span>Routinen von C und für C</h2>

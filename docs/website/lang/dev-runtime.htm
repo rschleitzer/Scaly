@@ -73,7 +73,7 @@
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.18. </span>The Chain of Catch Points Goes With the Fiber at Every Crossing</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.19. </span>A Check Has a Fixture That Makes It Fail</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.20. </span>A <code class="code">try</code> Over a Call That Throws Is No Catch Point</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.21. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.21. </span>A Kind No Arm Names Goes Further Out Where There Is No <code class="code">else</code></a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.22. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></a></li>
 </ol>
 </li>
@@ -178,7 +178,7 @@
       <code class="function">scaly_<wbr>aligned_<wbr>alloc</code> and
       <code class="function">scaly_<wbr>aligned_free</code> — and it defines the
       types a caught failure is handed over in,
-      <code class="classname">RuntimeFault</code> and its seven records
+      <code class="classname">RuntimeFault</code> and its eight records
       (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Section 12.4.3</a>). A size of the C
       side is <code class="code">c_size</code> there and a C <code class="code">int</code> is
       <code class="code">i32</code>; why is
@@ -572,7 +572,7 @@
         received from another machine, the allocator finding no memory,
         the scheduler finding nothing that can run. Each calls a helper
         and does nothing else.</p>
-<p class="para"><span id="dev-runtime-failure-checks-indexterm-2" class="indexterm"></span>The compiler puts in three itself.
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-2" class="indexterm"></span>The compiler puts in six itself.
         <code class="methodname">Emitter<wbr>.emit_<wbr>null_<wbr>unwrap_trap</code> stands
         at every <code class="code">x as ref[T]</code> over a value that may be null:
         a comparison, a branch into a block that calls
@@ -585,6 +585,28 @@
         emitter writes,
         which calls the same <code class="function">scaly_<wbr>panic_oob</code> the
         containers call.</p>
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-4" class="indexterm"></span>The other three stand where the operation itself has no
+        answer. <code class="methodname">Emitter<wbr>.emit_<wbr>divisor_<wbr>check</code> asks a
+        divisor whether it is zero, the lanes of a vector all at once:
+        arm64 answers 0
+        there, x86_64 ends the process, WebAssembly the module, and to LLVM
+        the result is undefined. (The smallest number divided by
+        <code class="code"><span class="nb">-1</span></code> is as undefined to it;
+        <code class="methodname">Emitter<wbr>.emit_<wbr>signed_<wbr>division</code> makes it wrap,
+        without a stop.) A divisor LLVM knows not to be zero folds the
+        question away, so <code class="code">n / 10</code> has none in the module, and a
+        zero written as the divisor is refused by the planner
+        (<code class="methodname">Planner<wbr>.report_<wbr>zero_<wbr>divisor</code>).
+        <code class="code">unwrap()</code> of an option asks as the cast
+        does, by the null or by the tag of the union
+        (<code class="methodname">Emitter<wbr>.emit_<wbr>none_trap</code>). And
+        <code class="methodname">Emitter<wbr>.emit_<wbr>array_<wbr>address</code> asks the index of
+        an array of fixed size, known by its own name: a pointer taken from
+        the array has no length and is not asked. A kernel for a graphics
+        card asks the same of a divisor and raises its flag
+        (<a class="xref" href="scaling-gpu.htm">Chapter 8, “The Graphics Card” in <cite>User's Guide</cite></a>). The C++ emitter writes these last three, with
+        templates that call the same helpers, and not the first
+        three.</p>
 <p class="para">That a check costs little rests on two attributes the
         emitter puts on a helper wherever a module declares it
         (<code class="methodname">Emitter<wbr>.mark_<wbr>noreturn_<wbr>callee</code>):
@@ -602,7 +624,7 @@
 <h3 class="title"><span class="label">12.4.2. </span>The One Place a Failure Goes Through</h3>
 <p class="para"><span id="dev-runtime-failure-place-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-place-indexterm-2" class="indexterm"></span>Every kind of failure that can be caught has one helper in
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>,
-        and the seven have the same four steps, in this order (the
+        and the eight have the same four steps, in this order (the
         writing of the message is shortened here):</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">procedure</span> scaly_panic_oob(<span class="k">mutable</span> what: pointer[const_char], index: size_t, length: size_t)
@@ -696,12 +718,17 @@
 <td class="entry"><code class="function">scaly_<wbr>panic_<wbr>deadlock</code></td>
 <td class="entry">the scheduler: nothing can make progress</td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">DivisionByZero</code>: <code class="property">where</code></td>
+<td class="entry">26</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_<wbr>division</code></td>
+<td class="entry">an integer division or remainder whose divisor is zero; <code class="property">where</code> is the mangled name of the routine</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para">The first five each have one status, written in the helper.
-        The last two take the status as a parameter. The sites of a
+<p class="para">Six of them each have one status, written in the helper.
+        Those of a refused resource and of a deadlock take the status as a parameter. The sites of a
         refused resource are different conditions, and the status is
         the only thing that says which; the three sites of a deadlock
         all hand in 106.</p>
@@ -915,7 +942,8 @@ try.catch:
   ]
 
 try.unmatched:
-  br label %try.end
+  call void @_Z17scaly_panic_againv()
+  unreachable
 
 try.arm:
   call void @scaly_panic_fill(ptr %panic.payload)
@@ -1092,15 +1120,16 @@ the program goes on
         a <code class="classname">Slice</code> takes none. And in a region received
         from another process
         <code class="methodname">Emitter<wbr>.emit_<wbr>region_<wbr>vector_body</code> rewrites
-        the pointer of a <code class="classname">Vector</code> and walks all its
-        elements, as is right for a buffer that came along.</p>
-<p class="para">A <code class="classname">Slice</code> comes out of such a message right only
-        where its elements hold no pointers.
-        The compiler does not refuse it, but its walker knows the pointer
-        only as one to a single element: in a
-        <code class="literal">Slice[String]</code> the elements behind the first keep
-        the sender's addresses. Where the buffer did not travel at all, both
-        types end the receipt with status 18. Whether a
+        the pointer of either and walks all its elements, as is right for a
+        buffer that came along.</p>
+<p class="para">A message with a <code class="classname">Slice</code> arrives whole
+        where the view is the only one on its elements
+        (<code class="filename">tests/<wbr>regress/<wbr>walker_<wbr>slice<wbr>.scaly</code>). Two views on
+        the same elements, or a view beside the container it looks into, are
+        walked twice when the elements hold pointers, and an address that
+        was rewritten once is outside the region the second time: status 18.
+        Where the buffer did not travel at all, both types end the receipt
+        with the same status. Whether a
         <code class="classname">Slice</code> is empty is asked with
         <code class="literal">length = 0</code>; a test against null is refused
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>slice_<wbr>null_<wbr>test<wbr>.scaly</code>).
@@ -1157,7 +1186,7 @@ the program goes on
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
         writes the same numbers out as constants
         (<code class="constant">SCALY_<wbr>FAULT_<wbr>OUT_<wbr>OF_<wbr>BOUNDS</code> 0 to
-        <code class="constant">SCALY_<wbr>FAULT_<wbr>DEADLOCK</code> 6). A new kind is
+        <code class="constant">SCALY_<wbr>FAULT_<wbr>DIVISION</code> 7). A new kind is
         appended in both files, in the same order, with a case in
         <code class="function">scaly_<wbr>panic_fill</code> for its record. The
         planner and the emitter read the union and know no kind; all
@@ -1184,8 +1213,10 @@ the program goes on
         <code class="function">scaly_<wbr>panic_mark</code> and
         <code class="function">scaly_<wbr>panic_<wbr>unwind_to</code> by theirs, as it
         does <code class="methodname">TaskGroup<wbr>.cancel_word</code>,
-        <code class="function">scaly_<wbr>panic_oob</code> for the checks it writes
-        itself, and <code class="function">scaly_<wbr>eputs</code> for the line of
+        <code class="function">scaly_<wbr>panic_oob</code> and
+        <code class="function">scaly_<wbr>panic_<wbr>division</code> for the checks it writes
+        itself (the C++ emitter names these two and
+        <code class="function">scaly_<wbr>panic_null</code> as well), and <code class="function">scaly_<wbr>eputs</code> for the line of
         <code class="methodname">Emitter<wbr>.emit_<wbr>jit_<wbr>missing</code>. A mangled
         name holds the types of the parameters. Whoever changes a
         parameter of one of these routines changes the name, and the
@@ -1548,31 +1579,37 @@ Vector[]: index out of bounds (index 2, length 2)
         two meanings at a time; no fixture holds this one.</p>
 </section>
 <section id="dev-runtime-must-unnamed" class="section">
-<h3 class="title"><span class="label">12.5.21. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></h3>
-<p class="para"><span id="dev-runtime-must-unnamed-indexterm-1" class="indexterm"></span>The switch over the kind has a default. With an
+<h3 class="title"><span class="label">12.5.21. </span>A Kind No Arm Names Goes Further Out Where There Is No <code class="code">else</code></h3>
+<p class="para"><span id="dev-runtime-must-unnamed-indexterm-1" class="indexterm"></span><span id="dev-runtime-must-unnamed-indexterm-2" class="indexterm"></span>The switch over the kind has a default. With an
         <code class="code">else</code> it is the <code class="code">else</code>. Without one it is
-        a block that goes on behind the <code class="code">try</code>
-        (<code class="code">try.unmatched</code> in the listing of
-        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Section 12.4.5</a>): the failure
-        was caught and unwound, no arm ran, and the program continues
-        with whatever the <code class="code">try</code> was to bind, which is
-        then nothing anybody may read. The program of
-        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Section 12.4.5</a> with one arm, for the
-        wrong kind:</p>
-<pre class="programlisting">
-<code class="language-scaly">    <span class="k">try</span> <span class="k">let</span> x third(v)
-        <span class="k">when</span> e: NullReference
-            print <span class="s">"caught: a null"</span>
-    print <span class="s">"the program goes on"</span>
-    <span class="n">0</span></code></pre>
-<pre class="screen">
-the program goes on
-0</pre>
-<p class="para">It is not raised again for an outer catch point, and it
-        does not end the process. A <code class="code">try</code> with arms that
-        must not lose a failure has an <code class="code">else</code>. The fixtures
-        that cross kinds and arms all write one, so no test holds what
-        happens without.</p>
+        <code class="code">try.unmatched</code> in the listing of
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Section 12.4.5</a>, a call of
+        <code class="function">scaly_<wbr>panic_<wbr>again</code>
+        (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>),
+        which never returns. The failure was caught and unwound this far,
+        and goes on as if this <code class="code">try</code> were not there: with a
+        catch point further out, <code class="function">scaly_<wbr>panic_<wbr>reraise</code>
+        jumps to it with everything the failure carried, and it is not
+        counted a second time; without one, the helper of the kind speaks
+        and exits, so that the words and the status are those of a failure
+        nobody guarded. A block that ran on behind the <code class="code">try</code>
+        instead would hand the program a binding nobody wrote, and the
+        failure would be lost without a word.</p>
+<p class="para">A new kind therefore gets a case in
+        <code class="function">scaly_<wbr>panic_<wbr>again</code> as well, beside the places
+        of <a class="xref" href="dev-runtime.htm#dev-runtime-must-order">Section 12.5.4</a>; without it the failure
+        speaks as an index out of bounds.
+        <code class="methodname">Region<wbr>.panic_<wbr>again</code> is the same for a
+        program that uses <code class="methodname">Region<wbr>.run_<wbr>guarded</code>, and
+        it is what keeps the routine in the image of the compiler, where a
+        program run from memory finds it
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-must-jit">Section 12.5.12</a>).
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>unnamed_<wbr>fault_<wbr>goes_<wbr>on<wbr>.scaly</code>
+        holds the way to an outer catch point, the count and the regions;
+        <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>unnamed_<wbr>fault<wbr>.scaly</code> holds
+        the end without one. What an arm may leave out where the error is
+        <em class="emphasis">thrown</em> is not decided here: the planner
+        refuses it (<a class="xref" href="types.htm#types-errors-try">Section 16.11.3, “The <code class="literal">try</code>/<code class="literal">when</code> Pattern” in <cite>User's Guide</cite></a>).</p>
 </section>
 <section id="dev-runtime-must-arm" class="section">
 <h3 class="title"><span class="label">12.5.22. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></h3>
@@ -1597,7 +1634,7 @@ the program goes on
 <dt class="term"><code class="filename">tests/<wbr>regress/</code></dt>
 <dd class="listitem"><p class="para">The fixtures named <code class="filename made">trap_…</code>: each
             check ending the process with its status and message. Those
-            named <code class="filename made">try_…</code>: five of the seven kinds
+            named <code class="filename made">try_…</code>: six of the eight kinds
             caught (a refused resource and a deadlock are with the
             fibers), by an arm and by an <code class="code">else</code>, with the
             record's fields, the catcher's locals and the regions

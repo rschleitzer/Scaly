@@ -97,12 +97,12 @@
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
 
-let b other.unwrap()   ; the option's: the Box, without a test</code></pre>
-<p class="para">The option's <code class="literal">unwrap</code> tests nothing. On a value
-      that is nothing it answers all the same, and what the program reads
-      from the answer is without meaning, or ends the program without a
-      message (<a class="xref" href="failures.htm#failures-unnoticed">Section 14.8</a>,
-      <a class="xref" href="failures.htm#failures-not-caught">Section 14.7</a>).</p>
+let b other.unwrap()   ; the option's: the Box, or a failure</code></pre>
+<p class="para">The option's <code class="literal">unwrap</code> asks. On a value that is
+      nothing it ends the program as <code class="literal">as ref[T]</code> over a null
+      does, with status 21, and a <code class="literal">try</code> catches it as a
+      <code class="literal">NullReference</code> (<a class="xref" href="failures.htm#failures-catch">Section 14.3</a>).
+      <code class="literal">unwrap_or</code> has the value to answer instead.</p>
 </section>
 <section id="category-IF-EXPRESSIONS" class="section">
 <h2 class="title"><span class="label">20.2. </span>If Expressions</h2>

@@ -328,14 +328,17 @@ published: json 0.2.0 is published and differs here:
 <section id="dev-change-ci" class="section">
 <h3 class="title"><span class="label">20.3.1. </span>A Push Proves Nothing</h3>
 <p class="para"><span id="dev-change-ci-indexterm-1" class="indexterm"></span>No workflow of this repository runs when a commit is pushed.
-        The two there are, in <code class="filename">.github/<wbr>workflows/</code>,
-        are started by hand:
+        The three there are, in
+        <code class="filename">.github/<wbr>workflows/</code>, are started by hand:
         <code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> builds the
         archives of a release, once it has checked that the seed comes
-        out of the compiler written as C++; and
+        out of the compiler written as C++;
+        <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code> runs
+        suites of the bar and those of the installer on two Windows
+        machines (<a class="xref" href="dev-change.htm#dev-change-systems">Section 20.3.2</a>); and
         <code class="filename">.github/<wbr>workflows/<wbr>bench-<wbr>json.yml</code> measures
-        one package on an x86_64 processor. Neither runs a suite. A green mark beside a commit, where
-        there is one, says that an archive was built.</p>
+        one package on an x86_64 processor. A green mark beside a commit, where
+        there is one, says that one of these three ended well, and no more.</p>
 <p class="para">So nothing catches a change that was pushed without the
         bar; the next person finds it, in a bar that is red for a reason
         that is not theirs. The bar on a machine is the gate, and it is
@@ -507,7 +510,7 @@ published: json 0.2.0 is published and differs here:
 <li class="listitem"><p class="para"><code class="code">ref[T]</code> for a value the routine fills for its
           caller, and <code class="code">ref[ref[X]?]</code> where what it fills is
           itself a reference
-          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Section 7.11.9</a>);</p>
+          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Section 7.11.12</a>);</p>
 </li>
 <li class="listitem"><p class="para"><code class="code">ref[Page]</code> for a page, and
           <code class="code">Slice[T]</code> for a buffer with its length.</p>

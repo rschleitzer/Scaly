@@ -220,8 +220,7 @@ let x 42             ; x is int
       declared <code class="literal">int</code>, and an operation over such — keeps its
       exact value until it meets the type it is used as, and then it must fit
       that type. A constant that does not fit is a compile-time error, not a
-      value cut to the width (<a class="xref" href="pitfalls.htm#pitfalls-narrowed">Section 13.1.8</a> has the
-      exception):</p>
+      value cut to the width (<a class="xref" href="pitfalls.htm#pitfalls-narrowed">Section 13.1.8</a>):</p>
 <pre class="programlisting">
 <code>
 let a: u8 200 + 55   ; 255
@@ -563,7 +562,10 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
 <p class="para"><span id="types-closures-lifetime-indexterm-1" class="indexterm"></span><span id="types-closures-lifetime-indexterm-2" class="indexterm"></span>A closure bound to a local variable lives on the stack frame and
         dies with it. A closure <em class="emphasis">returned</em> from a function
         must outlive the frame, so the compiler allocates it on the caller's
-        region automatically — factory functions work:</p>
+        region automatically, behind <code class="literal">return</code> and as the
+        last expression of the body alike — factory functions work. So does
+        a routine that answers a record or a variant with a lambda among
+        its values:</p>
 <pre class="programlisting">
 <code>
 define IntFn delegate(int) returns int
@@ -657,10 +659,11 @@ try let v read_thing(false)
         print "other error"
       </code></pre>
 <p class="para">If not all error variants are covered by <code class="literal">when</code>
-        arms, write an <code class="literal">else</code> clause. The compiler does not
-        ask for it, and an error that no arm names then runs the last arm
-        (<a class="xref" href="pitfalls.htm#pitfalls-else">Section 13.2.11</a>). An arm that does not leave the
-        routine lets it go on without a value in the binding
+        arms, write an <code class="literal">else</code> clause. The compiler refuses a
+        <code class="literal">try</code> that leaves a variant out, and an arm that
+        names something the call does not throw. An error that is no union has
+        no variants to name: an <code class="literal">else</code> takes it. An arm that does not leave the
+        routine lets it go on with zero in the binding
         (<a class="xref" href="failures.htm#failures-catch-care">Section 14.3.1</a>).</p>
 </section>
 <section id="types-errors-propagate" class="section">
@@ -689,24 +692,16 @@ function process(x: int) returns int throws E
 <code>
 throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</code></pre>
 <p class="para">What a thrown value holds must outlive the routine as well, and
-        the compiler does not see to that everywhere yet. Where the
-        routine's own result is a plain value such as a number, and where
-        the string is bound to a name before it is thrown, a string that
-        the routine builds for the error stays in the routine's region,
-        with the suffix or without it, and is gone when the caller reads
-        it. Build such a string in the caller's region with
-        <code class="literal">#</code>
-        (<a class="xref" href="types.htm#types-lifetime-explicit">Section 16.14.3</a>):</p>
+        the compiler sees to that: a string or a container that the routine
+        builds for the error, in the throw itself or bound to a name before
+        it, lies in the caller's region. It needs no mark:</p>
 <pre class="programlisting">
 <code>
-throw ParseError.InvalidSyntax(String#("expected `n`"))</code></pre>
-<p class="para">That is long enough for a caller that handles the error itself.
-        It is not long enough for one that throws the error on
-        (<a class="xref" href="types.htm#types-errors-propagate">Section 16.11.4</a>): the string lies in that
-        caller's region and is gone where the next caller reads it. A text
-        that is a plain literal, as in
-        <code class="literal">ParseError<wbr>.InvalidSyntax("expected a number")</code>,
-        needs no <code class="literal">#</code> and may be thrown on.</p>
+throw ParseError.InvalidSyntax("expected `n`")</code></pre>
+<p class="para">A caller that throws the error on
+        (<a class="xref" href="types.htm#types-errors-propagate">Section 16.11.4</a>), as it is or as part of
+        an error of its own, hands its own caller's region down, so that the
+        string is there for whoever handles the error in the end.</p>
 </section>
 </section>
 <section id="types-unions" class="section">
@@ -727,6 +722,10 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </code></pre>
+<p class="para">The payload is held against the type the variant declares, as a
+      value is against the type of its binding: <code class="code">Shape<wbr>.Circle("5")</code>
+      is refused, and so are <code class="code">Shape<wbr>.Circle()</code> and
+      <code class="code">Shape<wbr>.Empty(5)</code>.</p>
 <p class="para">A variant may be written without its union where only one union
       in sight has a variant of that name, or where the type that is
       expected says which union is meant. Otherwise the bare name is
@@ -762,9 +761,16 @@ choose s
     when b: Box: b.width * b.height
     else 0.0</code></pre>
 <p class="para">If not all variants are covered, write an <code class="literal">else</code>
-        clause. The compiler does not ask for it, and a
-        <code class="literal">choose</code> used as a value then has none for the
-        variant left out (<a class="xref" href="pitfalls.htm#pitfalls-else">Section 13.2.11</a>).</p>
+        clause. The compiler asks for it where the
+        <code class="literal">choose</code> is used as a value; as a statement it does
+        nothing for the variant left out (<a class="xref" href="pitfalls.htm#pitfalls-else">Section 13.2.11</a>).
+        An arm that names a type which is no variant of the union is
+        refused.</p>
+<p class="para">A <code class="literal">choose</code> over a call that
+        <code class="literal">throws</code> has the two arms <code class="literal">Error</code>
+        and <code class="literal">Success</code>; the first binds the error, the second
+        the result. The arm for the error, or an <code class="literal">else</code>, is
+        not to be left out.</p>
 </section>
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Option Type</h3>
@@ -963,9 +969,8 @@ function dangling() returns pointer[int]
             stands for — for tying an allocation's lifetime to a specific
             longer-lived object, such as a collection it is stored
             into. In a method, <code class="literal">^this</code> is the region the
-            receiver lives in. Any other name must hold a page: a name
-            bound with <code class="literal">let</code>, a parameter or a field of
-            the receiver, of type <code class="literal">ref[Page]</code> or
+            receiver lives in. Any other name must hold a page: a local
+            name, a parameter or a field of the receiver, of type <code class="literal">ref[Page]</code> or
             <code class="literal">pointer[Page]</code>.</p>
 </dd>
 </div>
@@ -1020,16 +1025,13 @@ for b in shelf.boxes
     sum := sum + b.v
 print "`sum`"                          ; 6
       </code></pre>
-<p class="para">The collection itself is not a page. The compiler does not
-        refuse <code class="literal">Box^boxes(v)</code> today, but the program is
-        wrong: when it runs, it is ended by the system or goes on with
-        numbers without meaning. Today the same happens to
-        <code class="literal">Box^page(3)</code> where <code class="literal">page</code> was
-        bound with <code class="literal">var</code>: bind a page with
-        <code class="literal">let</code>. Nor does every value live on a page: an
-        <code class="literal">Array</code> does, and so does a record that holds
-        one, but a local record of plain values lives on the stack and has
-        no page to ask for.</p>
+<p class="para">The collection itself is not a page, and
+        <code class="literal">Box^boxes(v)</code> is refused with <code class="literal">not a
+        page</code>, the name and its type. The compiler does not take
+        the page from the collection by itself, because not every value
+        lives on a page: an <code class="literal">Array</code> does, and so does a
+        record that holds one, but a local record of plain values lives on
+        the stack and has no page to ask for.</p>
 </section>
 <section id="types-lifetime-byvalue" class="section">
 <h3 class="title"><span class="label">16.14.4. </span>By-Value Returns</h3>

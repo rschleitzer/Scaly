@@ -102,12 +102,13 @@
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
 
-let b other.unwrap()   ; the option's: the Box, without a test</code></pre>
-<p class="para">Das <code class="literal">unwrap</code> der Option testet nichts. Auch bei
-      einem Wert, der fehlt, liefert es etwas, und was das Programm daraus
-      liest, ist ohne Bedeutung oder beendet das Programm ohne eine Meldung
-      (<a class="xref" href="failures.htm#failures-unnoticed">Abschnitt 14.8</a>,
-      <a class="xref" href="failures.htm#failures-not-caught">Abschnitt 14.7</a>).</p>
+let b other.unwrap()   ; the option's: the Box, or a failure</code></pre>
+<p class="para">Das <code class="literal">unwrap</code> der Option prüft. Bei einem Wert, der
+      fehlt, beendet es das Programm wie <code class="literal">as ref[T]</code> bei null,
+      mit Status 21, und ein <code class="literal">try</code> fängt es als
+      <code class="literal">NullReference</code> ab (<a class="xref" href="failures.htm#failures-catch">Abschnitt 14.3</a>).
+      <code class="literal">unwrap_or</code> bekommt den Wert mit, den es stattdessen
+      liefern soll.</p>
 </section>
 <section id="category-IF-EXPRESSIONS" class="section">
 <h2 class="title"><span class="label">20.2. </span>Ausdrücke mit if</h2>

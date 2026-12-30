@@ -229,8 +229,8 @@ let x 42             ; x is int
       Operation mit solchen Werten – behält ihren genauen Wert, bis sie auf
       den Typ trifft, als der sie verwendet wird, und in diesen Typ muss sie
       dann passen. Eine Konstante, die nicht passt, ist ein Fehler beim
-      Kompilieren; ihr Wert wird nicht auf die Breite des Typs gekürzt (die
-      Ausnahme steht in <a class="xref" href="pitfalls.htm#pitfalls-narrowed">Abschnitt 13.1.8</a>):</p>
+      Kompilieren; ihr Wert wird nicht auf die Breite des Typs gekürzt
+      (<a class="xref" href="pitfalls.htm#pitfalls-narrowed">Abschnitt 13.1.8</a>):</p>
 <pre class="programlisting">
 <code>
 let a: u8 200 + 55   ; 255
@@ -602,8 +602,12 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
 <p class="para"><span id="types-closures-lifetime-indexterm-1" class="indexterm"></span><span id="types-closures-lifetime-indexterm-2" class="indexterm"></span>Eine an eine lokale Variable gebundene Closure lebt im Stackframe
         und vergeht mit ihm. Eine Closure, die von einer Funktion
         <em class="emphasis">zurückgegeben</em> wird, muss den Stackframe überleben; der
-        Compiler legt sie deshalb von selbst in der Region des Aufrufers an –
-        eine Funktion kann also Funktionen herstellen:</p>
+        Compiler legt sie deshalb von selbst in der Region des Aufrufers an,
+        hinter <code class="literal">return</code> ebenso wie als letzter Ausdruck des
+        Rumpfs –
+        eine Funktion kann also Funktionen herstellen. Dasselbe gilt, wenn
+        eine Routine einen Record oder eine Variante liefert, unter deren
+        Werten ein Lambda steht:</p>
 <pre class="programlisting">
 <code>
 define IntFn delegate(int) returns int
@@ -705,10 +709,11 @@ try let v read_thing(false)
       </code></pre>
 <p class="para">Decken die <code class="literal">when</code>-Zweige nicht alle Varianten des
         Fehlers ab, schreiben Sie eine <code class="literal">else</code>-Klausel. Der
-        Compiler verlangt sie nicht, und ein Fehler, den kein Zweig nennt,
-        führt dann den letzten Zweig aus
-        (<a class="xref" href="pitfalls.htm#pitfalls-else">Abschnitt 13.2.11</a>). Verlässt ein Zweig die Routine
-        nicht, läuft sie ohne einen Wert in der Bindung weiter
+        Compiler lehnt ein <code class="literal">try</code> ab, das eine Variante
+        auslässt, und ebenso einen Zweig, der etwas nennt, das der Aufruf nicht
+        wirft. Ein Fehler, der keine Union ist, hat keine Varianten, die man
+        nennen könnte: Ihn nimmt ein <code class="literal">else</code>. Verlässt ein Zweig die Routine
+        nicht, läuft sie mit null in der Bindung weiter
         (<a class="xref" href="failures.htm#failures-catch-care">Abschnitt 14.3.1</a>).</p>
 </section>
 <section id="types-errors-propagate" class="section">
@@ -741,27 +746,18 @@ function process(x: int) returns int throws E
 <code>
 throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</code></pre>
 <p class="para">Auch was ein geworfener Wert enthält, muss die Routine überleben,
-        und dafür sorgt der Compiler noch nicht überall. In zwei Fällen bleibt
-        eine Zeichenkette, die die Routine für den Fehler zusammensetzt, in
-        der Region der Routine: wenn deren eigenes Ergebnis ein einfacher Wert
-        wie eine Zahl ist, und ebenso, wenn die Zeichenkette an einen Namen
-        gebunden wird, bevor sie geworfen wird. Das gilt mit dem Suffix wie
-        ohne das Suffix, und wenn der Aufrufer die Zeichenkette liest, ist sie
-        verschwunden. Bauen Sie eine solche Zeichenkette mit
-        <code class="literal">#</code> in der Region des Aufrufers
-        (<a class="xref" href="types.htm#types-lifetime-explicit">Abschnitt 16.14.3</a>):</p>
+        und dafür sorgt der Compiler: Eine Zeichenkette oder ein Container,
+        den die Routine für den Fehler baut, im Werfen selbst oder vorher an
+        einen Namen gebunden, liegt in der Region des Aufrufers. Eine Marke
+        ist dafür nicht nötig:</p>
 <pre class="programlisting">
 <code>
-throw ParseError.InvalidSyntax(String#("expected `n`"))</code></pre>
-<p class="para">Das ist lange genug für einen Aufrufer, der den Fehler selbst
-        behandelt. Es ist nicht lange genug für einen, der den Fehler
-        weiterwirft (<a class="xref" href="types.htm#types-errors-propagate">Abschnitt 16.11.4</a>): Die
-        Zeichenkette liegt in der Region dieses Aufrufers und ist
-        verschwunden, wenn der nächste Aufrufer sie liest. Ein Text, der ein
-        einfaches Literal ist wie in
-        <code class="literal">ParseError<wbr>.InvalidSyntax("expected a number")</code>,
-        braucht kein <code class="literal">#</code> und darf weitergeworfen
-        werden.</p>
+throw ParseError.InvalidSyntax("expected `n`")</code></pre>
+<p class="para">Ein Aufrufer, der den Fehler weiterwirft
+        (<a class="xref" href="types.htm#types-errors-propagate">Abschnitt 16.11.4</a>), unverändert oder als Teil
+        eines eigenen Fehlers, reicht die Region seines eigenen Aufrufers
+        nach unten weiter. So ist die Zeichenkette noch da, wenn der Fehler
+        am Ende behandelt wird.</p>
 </section>
 </section>
 <section id="types-unions" class="section">
@@ -783,6 +779,10 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </code></pre>
+<p class="para">Die Nutzdaten müssen zu dem Typ passen, den die Variante
+      deklariert, wie der Wert einer Bindung zu deren Typ:
+      <code class="code">Shape<wbr>.Circle("5")</code> wird abgelehnt, ebenso
+      <code class="code">Shape<wbr>.Circle()</code> und <code class="code">Shape<wbr>.Empty(5)</code>.</p>
 <p class="para">Eine Variante darf ohne ihre Union stehen, wenn nur eine
       sichtbare Union eine Variante dieses Namens hat oder wenn der
       erwartete Typ sagt, welche Union gemeint ist. Sonst ist der bloße
@@ -822,10 +822,16 @@ choose s
     when b: Box: b.width * b.height
     else 0.0</code></pre>
 <p class="para">Sind nicht alle Varianten abgedeckt, schreiben Sie eine
-        <code class="literal">else</code>-Klausel. Der Compiler verlangt sie nicht,
-        und ein <code class="literal">choose</code>, das als Wert dient, hat dann für
-        die ausgelassene Variante keinen
-        (<a class="xref" href="pitfalls.htm#pitfalls-else">Abschnitt 13.2.11</a>).</p>
+        <code class="literal">else</code>-Klausel. Der Compiler verlangt sie, wo das
+        <code class="literal">choose</code> als Wert dient; als Anweisung tut es bei der
+        ausgelassenen Variante nichts (<a class="xref" href="pitfalls.htm#pitfalls-else">Abschnitt 13.2.11</a>). Ein
+        Zweig, der einen Typ nennt, der keine Variante der Union ist, wird
+        abgelehnt.</p>
+<p class="para">Ein <code class="literal">choose</code> über einen Aufruf, der mit
+        <code class="literal">throws</code> deklariert ist, hat die beiden Zweige
+        <code class="literal">Error</code> und <code class="literal">Success</code>; der erste
+        bindet den Fehler, der zweite das Ergebnis. Der Zweig für den Fehler
+        oder ein <code class="literal">else</code> darf nicht fehlen.</p>
 </section>
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Der Typ Option</h3>
@@ -1040,9 +1046,8 @@ function dangling() returns pointer[int]
             bestimmtes, länger lebendes Objekt gebunden, etwa an eine
             Sammlung, in der der Wert abgelegt wird. In einer Methode ist
             <code class="literal">^this</code> die Region, in der der Empfänger lebt.
-            Jeder andere Name muss eine Speicherseite enthalten: ein mit
-            <code class="literal">let</code> gebundener Name, ein Parameter oder ein
-            Feld des Empfängers, vom Typ <code class="literal">ref[Page]</code> oder
+            Jeder andere Name muss eine Speicherseite enthalten: ein lokaler
+            Name, ein Parameter oder ein Feld des Empfängers, vom Typ <code class="literal">ref[Page]</code> oder
             <code class="literal">pointer[Page]</code>.</p>
 </dd>
 </div>
@@ -1098,16 +1103,14 @@ for b in shelf.boxes
     sum := sum + b.v
 print "`sum`"                          ; 6
       </code></pre>
-<p class="para">Die Sammlung selbst ist keine Speicherseite. Der Compiler lehnt
-        <code class="literal">Box^boxes(v)</code> heute nicht ab, aber das Programm ist
-        falsch: Wenn es läuft, wird es vom System beendet oder rechnet mit
-        Zahlen ohne Bedeutung weiter. Dasselbe geschieht heute bei
-        <code class="literal">Box^page(3)</code>, wenn <code class="literal">page</code> mit
-        <code class="literal">var</code> gebunden wurde: Binden Sie eine Speicherseite
-        mit <code class="literal">let</code>. Auch lebt nicht jeder Wert auf einer
-        Speicherseite: Ein <code class="literal">Array</code> tut es und ebenso ein
-        Record, der eines enthält; ein lokaler Record aus einfachen Werten
-        dagegen lebt auf dem Stack und hat keine Seite, nach der man fragen
+<p class="para">Die Sammlung selbst ist keine Speicherseite, und
+        <code class="literal">Box^boxes(v)</code> wird abgelehnt: Die Meldung
+        <code class="literal">not a page</code> nennt den Namen und seinen Typ. Der
+        Compiler nimmt die Seite nicht von selbst aus der Sammlung, denn
+        nicht jeder Wert lebt auf einer Speicherseite: Ein
+        <code class="literal">Array</code> tut es und ebenso ein Record, der eines
+        enthält; ein lokaler Record aus einfachen Werten dagegen lebt auf
+        dem Stack und hat keine Seite, nach der man fragen
         könnte.</p>
 </section>
 <section id="types-lifetime-byvalue" class="section">

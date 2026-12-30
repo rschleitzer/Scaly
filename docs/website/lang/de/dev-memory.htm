@@ -482,7 +482,7 @@
         Routine, die es nicht sagt, entscheidet
         <code class="methodname">Planner<wbr>.function_<wbr>needs_<wbr>caller_page</code>, und
         jede Stelle, die einen Aufruf oder eine Definition plant, fragt
-        dort, damit beide übereinstimmen. Acht Regeln werden der Reihe nach
+        dort, damit beide übereinstimmen. Neun Regeln werden der Reihe nach
         geprüft, und die erste, die zutrifft, gewährt die Seite:</p>
 <div class="orderedlist">
 <ol type="1">
@@ -497,7 +497,9 @@
           <code class="function">body_may_<wbr>allocate</code> (eine Referenz auf einen
           Typparameter, die null sein darf, braucht ohne weitere Prüfung
           keine Seite: Eine solche Routine kann das, worauf die Referenz
-          zeigt, nicht konstruieren).</p>
+          zeigt, nicht konstruieren). Ob ein Name aus einem einzelnen
+          Großbuchstaben ein Typparameter ist oder ein Record des Programms,
+          fragt <code class="methodname">Planner<wbr>.returns_<wbr>into_<wbr>caller_page</code>.</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">proc_needs_<wbr>caller_<wbr>page_<wbr>for_<wbr>storage</code>:
           Die Routine ruft <code class="literal">add</code> oder
@@ -552,6 +554,18 @@
           konnte die Regel dem Aufruf nicht folgen, so wird der Aufruf
           abgelehnt
           (<code class="methodname">Planner<wbr>.report_<wbr>lost_<wbr>store_page</code>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Planner<wbr>.throws_<wbr>built_<wbr>value</code>:
+          Die Routine wirft einen Fehler, der eine Zeichenkette, einen
+          Container oder eine Referenz enthalten kann, und wenigstens einer
+          ihrer geworfenen Werte enthält mehr als Literale. Der Rückgabetyp
+          sagt darüber nichts: Eine Routine mit
+          <code class="literal">returns int throws E</code> gibt den Text in
+          <code class="literal">E</code> trotzdem heraus. Auch eine Routine, die einen
+          gefangenen Fehler weiterwirft, braucht die Seite, und
+          <code class="methodname">Planner<wbr>.promote_<wbr>caught_call</code> übergibt sie
+          dem Aufruf, dessen Fehler gefangen wird
+          (<code class="filename">tests/<wbr>regress/<wbr>thrown_<wbr>built_<wbr>value<wbr>.scaly</code>).</p>
 </li>
 </ol>
 </div>
@@ -1305,13 +1319,33 @@ print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></cod
         länger; eine, die übersehen wird, hinterlässt eine Sicht auf eine
         zurückgegebene Seite, bei Status 0.
         <code class="filename">tests/<wbr>regress/<wbr>returned_<wbr>view_<wbr>of_<wbr>local<wbr>.scaly</code>
-        sichert fünf Schreibweisen. Nur für die Rückgabe wird so gesorgt:
+        sichert sechs Schreibweisen. Nur für die Rückgabe wird so gesorgt:
         Eine Sicht auf einen lokalen Wert, die im Speicher des Aufrufers
         abgelegt wird, lehnt die Escape-Prüfung ab, und ihre Quelle ist von
         Hand auf einer Seite zu bauen
         (<code class="filename">tests/<wbr>escape/<wbr>negp_<wbr>view_<wbr>of_<wbr>frame_<wbr>array<wbr>.scaly</code>
         und sein Nachbar
         <code class="filename">tests/<wbr>escape/<wbr>posp_<wbr>view_<wbr>of_<wbr>host_<wbr>array<wbr>.scaly</code>).</p>
+<p class="para"><span id="dev-memory-must-view-source-indexterm-2" class="indexterm"></span>Hinter einem Aufruf wird nichts verlegt:
+        <code class="literal">wrap(&#38;buf[0], 1)</code> gibt die Adresse zurück, die
+        es bekommen hat, und was dort liegt, liegt auf diesem Frame.
+        <code class="methodname">Planner<wbr>.view_<wbr>points_here</code> weist ein solches
+        Ergebnis ab, wenn alle Rümpfe geplant sind: wo es zurückgegeben wird,
+        auch wenn es vorher an einen Namen gebunden wurde, und wo es durch
+        einen Parameter gespeichert wird. Die Methode erkennt die gerufene
+        Routine an ihrer Residenzklasse, 3 oder 5, und beurteilt nur ein
+        Argument, das nirgendwo anders hinführen kann: die Adresse von Zahlen
+        oder einfachen Records, oder eine Zeichenkette oder einen Container
+        aus solchen, deren Puffer zu diesem Frame gehört. Ein lokaler Record,
+        der eine Sicht oder eine Referenz enthält, beweist nichts, denn die
+        Routine kann zurückgeben, worauf der Record verweist. Eine
+        Sicht, die ein Aufruf in einem Record zurückgibt, wird ebenso
+        beurteilt, nach dem, was die Felder des Records zeigen können
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>through_<wbr>helper<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>of_<wbr>text_<wbr>through_<wbr>helper<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>in_<wbr>record<wbr>.scaly</code>,
+        dagegen
+        <code class="filename">tests/<wbr>regress/<wbr>view_<wbr>through_<wbr>helper_<wbr>ok<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-parts" class="section">
 <h3 class="title"><span class="label">8.3.13. </span>Eine Kopie nimmt den Kopf mit, nicht die Teile</h3>
@@ -1370,16 +1404,22 @@ print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></cod
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>local_<wbr>variant<wbr>.scaly</code>,
         dagegen
         <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>variant_<wbr>on_<wbr>page_<wbr>ok<wbr>.scaly</code>).
-        Einige Wege sieht keines von beiden, und der Aufrufer liest
-        freigegebenen Speicher: ein Feld eines lokalen Records
-        (<code class="literal">out := h.v</code>), die Bindung eines
-        <code class="literal">when</code>, der Wert eines <code class="literal">if</code>,
-        ein Record, dessen Feld nach der Konstruktion zugewiesen wurde, eine
-        Konstruktion, die dem Parameter selbst zugewiesen wird
-        (<code class="literal">out := String(b)</code>), und ein Teil, der mit
-        <code class="literal">#</code> gebaut ist, wenn der Aufrufer nur seinen
-        eigenen Parameter weiterreicht. Dort wird der Wert mit <code class="literal">^name</code> auf der Seite des
-        Ziels gebaut.</p>
+        Sie verfolgt den Puffer durch die Teile eines lokalen Werts: ein
+        Feld, auch eines, das erst nach der Konstruktion zugewiesen wurde,
+        was ein Zweig eines <code class="literal">choose</code> bindet, die Zweige
+        eines mit <code class="literal">if</code> gewählten Werts
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>field_<wbr>of_<wbr>local<wbr>.scaly</code>
+        und zwei weitere daneben, dagegen
+        <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>part_<wbr>of_<wbr>local_<wbr>ok<wbr>.scaly</code>).</p>
+<p class="para">Ein mit <code class="literal">#</code> markierter Teil liegt auf der Seite
+        des Aufrufers, und das genügt nur, wenn der Aufrufer das Ziel selbst
+        hat. Ein Aufrufer, der bloß seinen eigenen Parameter weiterreicht,
+        muss eine Seite seines Aufrufers weitergeben können. Deshalb zählt
+        Regel 8 eine markierte Konstruktion wie eine unmarkierte und eine
+        generische, <code class="literal">h.v := Vector[int](n)</code>, wie
+        <code class="literal">String(s)</code>; sie folgt auch einer Adresse,
+        <code class="literal">inner(&#38;h.s, n)</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>store_<wbr>mark_<wbr>across_<wbr>routines<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-construct" class="section">
 <h3 class="title"><span class="label">8.3.14. </span>Ein Objekt, das seine Routine überlebt, wird auf seiner Seite konstruiert</h3>
@@ -1498,6 +1538,22 @@ scaly build --release stamp.scaly -o stamp &#38;&#38; ./stamp</code></pre>
         noch ein Feld ist, ist ein Fehler und keine Konstruktion, die
         stillschweigend wegfällt
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unknown_<wbr>page_<wbr>name<wbr>.scaly</code>).</p>
+<p class="para">Auch ein Name, der bekannt ist, muss eine Speicherseite
+        enthalten: Der Emitter reicht seinen Inhalt unverändert an
+        <code class="code">Page.allocate</code> weiter, und die Bytes eines Containers
+        oder einer Zahl würden beschrieben, als wären sie der Kopf einer
+        Seite. <code class="methodname">Planner<wbr>.names_<wbr>a_page</code> verlangt genau
+        eine Referenz auf eine <code class="code">Page</code>, in jeder ihrer
+        Schreibweisen, und ein <code class="code">var</code> wird zuerst aus seinem Platz
+        geladen (<code class="methodname">Emitter<wbr>.page_<wbr>in_slot</code>). Eine neue
+        Art, den Namen einer Seite zu schreiben, geht durch beide. Das
+        sichern
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>container<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>field<wbr>.scaly</code>
+        und
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>box<wbr>.scaly</code>;
+        was erlaubt bleibt, sichert
+        <code class="filename">tests/<wbr>regress/<wbr>page_<wbr>name_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-memory-must-resident" class="section">
 <h3 class="title"><span class="label">8.3.18. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</h3>
@@ -1526,6 +1582,33 @@ scaly build --release stamp.scaly -o stamp &#38;&#38; ./stamp</code></pre>
         für die Vektoren
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector<wbr>.scaly</code> und
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector_<wbr>ir<wbr>.scaly</code>.</p>
+<p class="para"><span id="dev-memory-must-resident-indexterm-2" class="indexterm"></span>Ein Record eines solchen Typs kommt auch ohne Konstruktion zu einem
+        Namen: als Kopie, <code class="literal">var m l</code>, oder als Antwort eines
+        Aufrufs. Seinen Platz legt dann
+        <code class="methodname">Emitter<wbr>.resident_<wbr>binding_slot</code> auf der Seite
+        des Frames an, und die Variable enthält die Adresse, wie bei einem
+        Record, der dort konstruiert wurde. Ein <code class="literal">let</code> wird
+        als Wert gehalten und hat gar keinen Platz; eine Prozedur, die man
+        darauf aufruft, änderte deshalb jedes Mal eine neue Kopie.
+        <code class="methodname">Planner<wbr>.binding_<wbr>grows</code> gibt ihm einen, wenn
+        die Routine eine solche Prozedur auf dem Namen aufruft
+        (<code class="filename">tests/<wbr>regress/<wbr>resident_<wbr>copy<wbr>.scaly</code>). Ein
+        <code class="literal">let</code>, das an den Namen eines solchen Containers
+        gebunden wird, ist keine Kopie, sondern ein zweiter Name dafür und
+        bekommt keinen Platz: Nach <code class="literal">let r acc</code> kommt
+        <code class="literal">r.add(v)</code> bei <code class="literal">acc</code> an
+        (<code class="filename">tests/<wbr>regress/<wbr>container_<wbr>second_<wbr>name<wbr>.scaly</code>). Bei der
+        Bindung eines <code class="literal">when</code> wird ein solcher Aufruf
+        abgelehnt
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>when_<wbr>binding_<wbr>grows<wbr>.scaly</code>,
+        dagegen
+        <code class="filename">tests/<wbr>regress/<wbr>when_<wbr>binding_<wbr>procedure_<wbr>ok<wbr>.scaly</code>).
+        Wer einen Record nach seinem Typ kopiert, muss dessen Aufbau sehen:
+        Ein <code class="classname">StringBuilder</code> war für
+        <code class="methodname">Emitter<wbr>.map_type</code> außerhalb des
+        Standardpakets ein bloßer Zeiger, und seine Adresse wurde dorthin
+        geschrieben, wo der Record hingehört
+        (<code class="filename">tests/<wbr>regress/<wbr>string_<wbr>builder_<wbr>field<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-copying-add" class="section">
 <h3 class="title"><span class="label">8.3.19. </span>Ob <code class="literal">add</code> sein Argument behält, ist eine Frage an den Elementtyp</h3>

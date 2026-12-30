@@ -79,7 +79,7 @@ sh install.sh</code></pre>
       shell that runs the script: it is written behind the bar, before
       <b class="command">sh</b>, not before <b class="command">curl</b>:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh</code></pre>
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> sh</code></pre>
 <p class="para">In PowerShell a variable is set before the line, and it stays
       set in that window:</p>
 <pre class="programlisting">
@@ -583,7 +583,12 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </li>
 <li class="listitem"><p class="para">Only now the installed
           <code class="filename made">toolchain</code> is moved aside,
-          the new one takes its name, and the old one is removed.</p>
+          the new one takes its name, and the old one is removed.
+          Windows renames no directory while a program has a file in it
+          open. If that is so with the installed toolchain — an editor
+          with Scaly's language server, a REPL —, the installer says so
+          and ends, and the toolchain stays as it was. If another program still holds
+          the new directory, the installer copies it into place.</p>
 </li>
 <li class="listitem"><p class="para"><span id="install-installer-windows-indexterm-5" class="indexterm"></span>It makes a <code class="filename made">bin</code> in the
           prefix if there is none, where
@@ -727,6 +732,11 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <li class="listitem"><p class="para">the system is neither macOS nor Linux; there is no
           <b class="command">curl</b> or <b class="command">wget</b>, or no
           <b class="command">tar</b>;</p>
+</li>
+<li class="listitem"><p class="para">the machine is a Mac with an Intel processor
+          (<a class="xref" href="install-what.htm#install-what-systems">Section 1.3</a>), or the shell runs as
+          an Intel program under Rosetta on one with Apple silicon: the
+          message holds the line to type instead;</p>
 </li>
 <li class="listitem"><p class="para">the license was not accepted, or there was no terminal to
           ask on;</p>

@@ -117,10 +117,10 @@
 <p class="para"><span id="install-verifying-hand-indexterm-1" class="indexterm"></span><span id="install-verifying-hand-indexterm-2" class="indexterm"></span>Nothing has to be run to look at what an installer would
       fetch. The archives and their checksums are plain files:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
-curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>.tar.gz
-curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>-darwin-arm64.tar.gz
-shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span></code></pre>
+<code class="language-sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>-darwin-arm64.tar.gz
+shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span></code></pre>
 <p class="para">The last command holds each of the two archives against its
       line in the list and prints its name with
       <samp class="computeroutput">OK</samp>, or with
@@ -149,7 +149,7 @@ shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class=
       in a directory <code class="filename made">downloads</code> and the
       installer beside that directory:</p>
 <pre class="programlisting">
-<code class="language-sh">SCALY_INSTALL_BASE=<span class="s">"file://$PWD"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh install.sh</code></pre>
+<code class="language-sh">SCALY_INSTALL_BASE=<span class="s">"file://$PWD"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> sh install.sh</code></pre>
 <p class="para">This is how the installer's own test installs, with
       <b class="command">curl</b>: from archives in a directory, checksums
       included. Without
@@ -278,8 +278,8 @@ json.ll: OK</pre>
 </div>
 <p class="para">In a checkout, one script does the whole comparison:</p>
 <pre class="programlisting">
-<code class="language-sh">tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
-tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> linux-x86_64</code></pre>
+<code class="language-sh">tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>
+tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> linux-x86_64</code></pre>
 <p class="para">The first line takes the archive of this machine's system,
       the second names one. The script fetches the archive, its
       <code class="filename made">.buildinfo</code> and the profile from

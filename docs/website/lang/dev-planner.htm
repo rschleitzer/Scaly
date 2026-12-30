@@ -62,34 +62,42 @@
 </li>
 <li class="section"><a href="dev-planner.htm#dev-planner-diagnostics"><span class="label">7.10. </span>Diagnostics and Exit Statuses</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-must"><span class="label">7.11. </span>What Must Hold</a><ol>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-diagnostic"><span class="label">7.11.1. </span>What Would Be Dropped Is a Diagnostic With Its Place</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-unknown"><span class="label">7.11.2. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-tuple"><span class="label">7.11.3. </span>A Method Named Without Its Tuple Is Not a Call</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-narrowing"><span class="label">7.11.4. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.5. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.6. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.7. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-option"><span class="label">7.11.8. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-through"><span class="label">7.11.9. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-address"><span class="label">7.11.10. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-reference"><span class="label">7.11.11. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-target"><span class="label">7.11.12. </span>An Assignment That Would Reach No Memory Is Reported</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.13. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.14. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-construction"><span class="label">7.11.15. </span>A Construction by Position Is Compared With the Fields, One by One</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.16. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.17. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.18. </span>An Instance a Match Names Is Planned</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.19. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.20. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.21. </span>One Symbol Has One Declaration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-identity"><span class="label">7.11.22. </span>A Planned Type Has Its Symbol From the Moment It Is Made</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-global"><span class="label">7.11.23. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-order"><span class="label">7.11.24. </span>A Global Is Planned Where the Walk Meets It, and Not Before</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-constant"><span class="label">7.11.25. </span>What a Global Begins With Folds Exactly, or It Is Refused</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.26. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.27. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.28. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-cover"><span class="label">7.11.1. </span>Arms Without an <code class="code">else</code> Are Held Against the Union</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-diagnostic"><span class="label">7.11.2. </span>What Would Be Dropped Is a Diagnostic With Its Place</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-unknown"><span class="label">7.11.3. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-condition"><span class="label">7.11.4. </span>A Condition Is a <code class="code">bool</code>, and a Routine's Name Is No Value</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-open-end"><span class="label">7.11.5. </span>A Value Is Answered on Every Path, and None Is Dropped</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-tuple"><span class="label">7.11.6. </span>A Method Named Without Its Tuple Is Not a Call</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-narrowing"><span class="label">7.11.7. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.8. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.9. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.10. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-option"><span class="label">7.11.11. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-through"><span class="label">7.11.12. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-address"><span class="label">7.11.13. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-reference"><span class="label">7.11.14. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-target"><span class="label">7.11.15. </span>An Assignment That Would Reach No Memory Is Reported</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.16. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.17. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-construction"><span class="label">7.11.18. </span>A Construction by Position Is Compared With the Fields, One by One</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-payload"><span class="label">7.11.19. </span>A Variant's Payload Is Fitted to Its Arm, Wherever the Variant Is Built</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-closure"><span class="label">7.11.20. </span>A Lambda Where a Delegate Is Declared Becomes a Closure There</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.21. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.22. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.23. </span>An Instance a Match Names Is Planned</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-bindings"><span class="label">7.11.24. </span>An Instance Is Planned Under Its Own Bindings Alone</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-owner"><span class="label">7.11.25. </span>An Instance Belongs to the Namespace of Its Declaration, However It Is Called</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-parameter"><span class="label">7.11.26. </span>A Type Parameter Is Known by Its Missing Symbol, Not by One Letter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.27. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.28. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.29. </span>One Symbol Has One Declaration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-identity"><span class="label">7.11.30. </span>A Planned Type Has Its Symbol From the Moment It Is Made</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-global"><span class="label">7.11.31. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-order"><span class="label">7.11.32. </span>A Global Is Planned Where the Walk Meets It, and Not Before</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-constant"><span class="label">7.11.33. </span>What a Global Begins With Folds Exactly, or It Is Refused</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.34. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.35. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.36. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-planner.htm#dev-planner-tests"><span class="label">7.12. </span>The Tests That Hold the Pass</a></li>
@@ -200,7 +208,7 @@ Planning completed successfully</pre>
       own, a name may be used above its definition and in another module
       than the one that defines it; a global is the exception, because
       its value is needed too
-      (<a class="xref" href="dev-planner.htm#dev-planner-must-order">Section 7.11.24</a>). The driver
+      (<a class="xref" href="dev-planner.htm#dev-planner-must-order">Section 7.11.32</a>). The driver
       registers the packages this way;
       <code class="function">plan_module</code> registers the tree of its module
       before it plans a member of it, and
@@ -208,7 +216,7 @@ Planning completed successfully</pre>
       of the input first (<code class="function">register_<wbr>sibling_<wbr>programs</code>).
       A tree is thus walked more than once, and what registration
       checks it checks on a concept's or a routine's first registration
-      only (<a class="xref" href="dev-planner.htm#dev-planner-must-members">Section 7.11.26</a>).</p>
+      only (<a class="xref" href="dev-planner.htm#dev-planner-must-members">Section 7.11.34</a>).</p>
 </section>
 <section id="dev-planner-gives" class="section">
 <h2 class="title"><span class="label">7.3. </span>What the Planner Gives: the Plan</h2>
@@ -349,7 +357,7 @@ Planning completed successfully</pre>
       nesting of the body it plans: every nested operand is one more
       <code class="function">plan_operand</code> on the stack, and a deep
       nesting in one routine can exhaust it
-      (<a class="xref" href="dev-planner.htm#dev-planner-must-nesting">Section 7.11.28</a>).</p>
+      (<a class="xref" href="dev-planner.htm#dev-planner-must-nesting">Section 7.11.36</a>).</p>
 </section>
 <section id="dev-planner-types" class="section">
 <h2 class="title"><span class="label">7.5. </span>Types and What Is Inferred</h2>
@@ -478,7 +486,7 @@ Planning completed successfully</pre>
         the scope stack (<code class="property">scope_<wbr>isolation_base</code>), so
         that a bare name in a generic method does not find a local of
         the routine that happened to use the type, and the current file
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-file">Section 7.11.20</a>).</p>
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-file">Section 7.11.28</a>).</p>
 <p class="para">A generic type is also planned without arguments, as its
         template: <code class="property">is_generic_<wbr>placeholder</code> of the
         <code class="classname">PlannedStructure</code> or
@@ -512,26 +520,40 @@ Planning completed successfully</pre>
         and <code class="function">infer_<wbr>type_<wbr>arguments</code> matches them
         against the argument types position by position.
         <code class="function">match_<wbr>type_<wbr>pattern</code> does one position: a
-        parameter type whose name is one capital letter binds that name
-        to the argument's type. That is how the pass knows a type
-        parameter (<code class="function">is_generic_<wbr>type_<wbr>param_name</code>); it
-        does not look at the function's own list. Otherwise the two
+        parameter type whose name stands in the function's own list
+        (<code class="function">declares_<wbr>parameter</code>) binds that name to
+        the argument's type. Otherwise the two
         names must be equal, and then
         the generic arguments are matched pairwise, so
         <code class="code">Vector[T]</code> against <code class="code">Vector[int]</code> binds
         <code class="code">T</code> and against <code class="code">Array[int]</code> binds
-        nothing. The pass takes the candidate when the bindings found are
-        at least as many as the function's type parameters — a count:
-        it does not ask whether each parameter is bound, nor whether
-        two positions that bind one parameter bind it alike. Then
-        <code class="function">instantiate_<wbr>generic_<wbr>function</code> pushes the
-        bindings and calls <code class="function">plan_function</code>, which
-        records the instance among the planned routines.</p>
+        nothing. The pass takes the candidate when
+        each of the function's type parameters is bound
+        (<code class="function">parameters_<wbr>named_in</code>); of two positions that
+        bind one parameter the first one counts, and
+        <code class="function">report_<wbr>instance_<wbr>arg_<wbr>types</code> holds all the
+        arguments against the parameters of the instance
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-arguments">Section 7.11.17</a>). Then
+        <code class="function">generic_<wbr>instance_<wbr>match</code> has
+        <code class="function">instantiate_<wbr>generic_<wbr>function</code> put the
+        bindings in the place of those in force and call
+        <code class="function">plan_function</code>, which records the instance
+        among the planned routines.</p>
 <p class="para">A type parameter that stands only in the return type has
         nothing to be inferred from. The caller writes the list,
         <code class="code">f[u64](n)</code>, and the overload choice binds it by
         position before any other pass
         (<code class="function">instantiate_<wbr>explicit_<wbr>generic_call</code>).</p>
+<p class="para">A generic routine that a namespace, a record or a union
+        declares is resolved by
+        <code class="function">generic_<wbr>member_<wbr>match</code>, which the lookup of a
+        method and those of a static ask first. It takes the generic
+        routine when a list is written or when no other routine of the
+        name takes the arguments, infers or binds the list in the same
+        way, and holds the arguments against the parameters. The
+        instance is planned with its owner: in the owner's scope, with
+        the owner's own type arguments bound, and with the owner in its
+        symbol.</p>
 <p class="para"><span id="dev-planner-generics-functions-indexterm-2" class="indexterm"></span>A generic function is planned once more, as written:
         <code class="function">plan_function</code> (in
         <code class="function">plan_function_<wbr>planned</code>, which it wraps)
@@ -542,7 +564,7 @@ Planning completed successfully</pre>
         if nothing instantiates the routine; a call in it that takes a
         value of a type parameter cannot be judged and waits for the
         instances
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-template">Section 7.11.19</a>).</p>
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-template">Section 7.11.27</a>).</p>
 <p class="para"><code class="classname">GenericWork</code> keeps the instantiations
         of functions under way, each as the function's name and the
         symbols of its arguments
@@ -734,7 +756,7 @@ _Z5pickiii</pre>
         <code class="function">report_<wbr>unread_<wbr>operation</code> and planned no
         further: the driver answers its first thing so that the caller
         has an operand to go on with
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-refusal">Section 7.11.5</a>). The reasons and
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-refusal">Section 7.11.8</a>). The reasons and
         what is said:</p>
 <div class="variablelist">
 <dl>
@@ -905,7 +927,7 @@ print <span class="s">"`c` `d` `e` `f`\n"</span></code></pre>
         operation is not a refuge for what found nothing: where a
         record meets it, <code class="function">report_<wbr>undeclared_<wbr>operator</code>
         and the checks beside it report
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-operator">Section 7.11.7</a>).</p>
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-operator">Section 7.11.10</a>).</p>
 <p class="para">If the protocol gives no answer, the table step reports
         <samp class="computeroutput">the protocol of an operation
         (scaly/<wbr>operation<wbr>.scaly) does not answer this sequence of
@@ -1069,7 +1091,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         candidate only to compare them, in a routine that keeps nothing
         (<code class="function">candidate_<wbr>matches</code>);
         <code class="function">check_<wbr>function_<wbr>match</code> builds the
-        <code class="classname">MethodMatch</code> for the winner alone.</p>
+        <code class="classname">MethodMatch</code> for the winner alone. The
+        passes that convert an argument leave the generic candidates
+        out, whose types come from the arguments as they are.</p>
 </section>
 <section id="dev-planner-calls-methods" class="section">
 <h3 class="title"><span class="label">7.9.2. </span>Methods, Operators, Initializers</h3>
@@ -1097,7 +1121,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         tuple follows it, <code class="function">report_<wbr>unresolved_<wbr>method_call</code>
         reports a method that is not found. A method named last
         without its tuple is not a call
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-tuple">Section 7.11.3</a>).</p>
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-tuple">Section 7.11.6</a>).</p>
 </section>
 </section>
 <section id="dev-planner-diagnostics" class="section">
@@ -1126,7 +1150,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
       nor the REPL prints it; all three read
       <code class="property">diagnostics</code>. A new check that must stop a compile calls
       <code class="function">add_diagnostic</code>
-      (<a class="xref" href="dev-planner.htm#dev-planner-must-diagnostic">Section 7.11.1</a>).</p>
+      (<a class="xref" href="dev-planner.htm#dev-planner-must-diagnostic">Section 7.11.2</a>).</p>
 <p class="para">The messages are plain strings built at the place of the
       check; there is no table of them and no numbering. Many checks
       are a routine named <code class="code">report_</code> and what it reports
@@ -1188,8 +1212,36 @@ missing.scaly:5:7: error: function not found: shwo</pre>
       links, runs and answers something else with status 0. A fault in
       this pass is rarely a crash; it is a program that is quietly a
       different program. So the rules below are about saying it.</p>
+<section id="dev-planner-must-cover" class="section">
+<h3 class="title"><span class="label">7.11.1. </span>Arms Without an <code class="code">else</code> Are Held Against the Union</h3>
+<p class="para"><span id="dev-planner-must-cover-indexterm-1" class="indexterm"></span>The emitter writes a switch over the tag, and where no
+        <code class="code">else</code> was written it has nothing to put behind the
+        tags no arm names. So the planner makes sure that there are none
+        where it matters: <code class="methodname">Planner<wbr>.report_<wbr>try_<wbr>left_open</code>
+        for a <code class="code">try</code> over a call that throws,
+        <code class="methodname">Planner<wbr>.report_<wbr>open_<wbr>choose</code> for a
+        <code class="code">choose</code> whose value is used, asked where values are
+        consumed (<code class="methodname">Planner<wbr>.settle_<wbr>value_arms</code>) and at
+        the end of a body, through the arms of every join that hands the
+        value on. A new place that consumes a value asks it too. A
+        <code class="code">choose</code> that is a statement is not asked: it does
+        nothing for the variant left out, which is what it says.</p>
+<p class="para">An arm that names no variant of the union is refused, whether
+        or not the name is a type. It has no tag, and the number it would
+        keep, 0, is that of the first variant. A <code class="code">choose</code> over a
+        throwing call compares the status and not a tag; it has the arms
+        <code class="code">Error</code> and <code class="code">Success</code> and no other
+        (<code class="methodname">Planner<wbr>.report_<wbr>throws_<wbr>choose</code>). Left
+        unasked, each of these compiles: another variant's arm runs with a
+        payload that is not its own, or a routine answers bytes nobody
+        wrote. The fixtures are <code class="filename">tests/<wbr>regress/<wbr>xfail_try_*</code>
+        and <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>choose_*</code>, with
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arms_<wbr>cover_<wbr>ok<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>regress/<wbr>choose_<wbr>open_<wbr>ok<wbr>.scaly</code> for what
+        stays legal.</p>
+</section>
 <section id="dev-planner-must-diagnostic" class="section">
-<h3 class="title"><span class="label">7.11.1. </span>What Would Be Dropped Is a Diagnostic With Its Place</h3>
+<h3 class="title"><span class="label">7.11.2. </span>What Would Be Dropped Is a Diagnostic With Its Place</h3>
 <p class="para"><span id="dev-planner-must-diagnostic-indexterm-1" class="indexterm"></span>Wherever a routine of the Planner gives up on a construct
         the user wrote — the name is unknown, nothing matches, the
         shape is none it knows — it calls
@@ -1208,7 +1260,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         that shows what stays legal beside it.</p>
 </section>
 <section id="dev-planner-must-unknown" class="section">
-<h3 class="title"><span class="label">7.11.2. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</h3>
+<h3 class="title"><span class="label">7.11.3. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</h3>
 <p class="para"><span id="dev-planner-must-unknown-indexterm-1" class="indexterm"></span>A name the Planner cannot resolve stays a
         <code class="classname">PlannedType</code>, a name and no value, and
         nothing downstream objects to one: the call it was an argument
@@ -1216,10 +1268,11 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         check for it, <code class="function">report_<wbr>unknown_<wbr>identifier</code>,
         is called where an operation ends as a value: at an argument of
         a call, at a value in parentheses, at the source of an
-        assignment, at a returned value; the initializer of a binding
-        and the two sides of an operator say the same in their own
-        routines. A new position where a collapsed operation is used as
-        a value calls it too.
+        assignment, at a returned value, at the initializer of a
+        binding, at the two sides of an operator. A new position where
+        a collapsed operation is used as a value calls it too, or
+        rather <code class="function">report_<wbr>valueless_name</code>
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-condition">Section 7.11.4</a>).
         <code class="function">unknown_<wbr>identifier_name</code> decides what
         counts as unknown.</p>
 <p class="para">Held by
@@ -1230,8 +1283,70 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         what must stay unreported is
         <code class="filename">tests/<wbr>regress/<wbr>unknown_<wbr>name_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-planner-must-condition" class="section">
+<h3 class="title"><span class="label">7.11.4. </span>A Condition Is a <code class="code">bool</code>, and a Routine's Name Is No Value</h3>
+<p class="para"><span id="dev-planner-must-condition-indexterm-1" class="indexterm"></span>The Emitter tests a condition against zero, whatever its type,
+        and what has no value at all it leaves out together with both
+        branches. So <code class="function">report_<wbr>condition</code> holds every
+        condition against <code class="code">bool</code>: that of an
+        <code class="code">if</code> and a <code class="code">while</code>, the operand of
+        <code class="code">not</code>, and the delayed right side of <code class="code">and</code>
+        and <code class="code">or</code>, which is put in as a branch and which the
+        check of two numbers in a logical operator never sees. A new
+        construct with a condition calls it. A type that is not known
+        yet is left alone, and so is the body of a template: its
+        instances are judged.</p>
+<p class="para">A routine's bare name stays a
+        <code class="classname">PlannedType</code>, as an unknown name does, but
+        <code class="function">unknown_<wbr>identifier_name</code> lets it pass.
+        <code class="function">report_<wbr>valueless_name</code> refuses both, and is
+        the one to call where an operation ends as a value. Arguments
+        and the components of a construction call
+        <code class="function">report_<wbr>unknown_<wbr>identifier</code> alone: there a
+        routine's name is right where a <code class="code">delegate</code> is
+        declared, and otherwise the match of the call refuses it.</p>
+<p class="para">Held by the fixtures
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>condition_*.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>routine_<wbr>returned<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>routine_<wbr>statement<wbr>.scaly</code>;
+        what must stay legal is
+        <code class="filename">tests/<wbr>regress/<wbr>condition_<wbr>ok<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-planner-must-open-end" class="section">
+<h3 class="title"><span class="label">7.11.5. </span>A Value Is Answered on Every Path, and None Is Dropped</h3>
+<p class="para"><span id="dev-planner-must-open-end-indexterm-1" class="indexterm"></span>A body that ends without its value answers 0 or what lies in
+        the register, and the caller cannot tell. So
+        <code class="function">report_<wbr>open_end</code> walks the end of every body
+        that returns a value: an <code class="code">if</code> or a
+        <code class="code">match</code> without an <code class="code">else</code>, a binding, an
+        assignment, an empty block, a call that answers nothing and a
+        loop that its condition or its own <code class="code">break</code> can leave
+        are no ends. <code class="function">report_<wbr>open_<wbr>value</code> asks the
+        same where a value is taken: a binding's initializer, the source
+        of an assignment, an argument, a returned value. Both read
+        <code class="function">action_<wbr>open_end</code>: a new control structure
+        gets its case there, or its body ends silently. It does not
+        judge a <code class="code">try</code>, nor the missing <code class="code">else</code> of a
+        <code class="code">choose</code>.</p>
+<p class="para">The other side is <code class="function">report_<wbr>dropped_leaf</code>:
+        a name, a constant or an operator's result as the last thing of
+        a branch in the middle of a body, or of a loop's body, goes
+        nowhere. The number 0 is let pass, as the way an arm is written
+        that does nothing.</p>
+<p class="para">Whether a <code class="code">break</code> leaves the loop in question is
+        <code class="function">action_<wbr>contains_<wbr>break</code> with its
+        <code class="code">reach</code>: 1 counts the loop's own, where the narrowing
+        behind a <code class="code">while</code> asks for any (0).</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>open_<wbr>end_*.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dropped_*.scaly</code> and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>value_<wbr>if_<wbr>without_<wbr>else<wbr>.scaly</code>;
+        what must stay legal is
+        <code class="filename">tests/<wbr>regress/<wbr>open_<wbr>end_<wbr>ok<wbr>.scaly</code>.</p>
+</section>
 <section id="dev-planner-must-tuple" class="section">
-<h3 class="title"><span class="label">7.11.3. </span>A Method Named Without Its Tuple Is Not a Call</h3>
+<h3 class="title"><span class="label">7.11.6. </span>A Method Named Without Its Tuple Is Not a Call</h3>
 <p class="para"><span id="dev-planner-must-tuple-indexterm-1" class="indexterm"></span><code class="code">x.m</code> is the method and <code class="code">x.m()</code> the
         call. Where a chain ends in a method and no tuple follows —
         alone, before an operator, before a postfix —
@@ -1247,32 +1362,46 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>method_<wbr>without_<wbr>tuple<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-narrowing" class="section">
-<h3 class="title"><span class="label">7.11.4. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</h3>
+<h3 class="title"><span class="label">7.11.7. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</h3>
 <p class="para"><span id="dev-planner-must-narrowing-indexterm-1" class="indexterm"></span>Because every integer type is compatible with every other,
         compatibility alone would let a wide value into a narrow place
         and lose its upper half without a word. Where a value is
         written — a typed binding, an assignment, an argument, a
-        returned value — <code class="function">report_<wbr>integer_<wbr>narrowing</code>
+        returned value, a component of a construction by position, a
+        field's default, the value of a union's variant, a lane of a
+        vector — <code class="function">report_<wbr>integer_<wbr>narrowing</code>
         and <code class="function">report_<wbr>return_<wbr>narrowing</code> refuse a
         source that is wider than its target, unless it is a constant
         that fits (it is retyped to the target) or the source wrote the
         cast. The other direction needs nothing from the source; the
-        value is widened by the signedness of its own type. A new place
-        where a value is stored under a declared type calls the check
-        with the name of the position, which is the first words of the
-        message.</p>
+        value is widened by the signedness of its own type. A place that is
+        no parameter and no binding calls
+        <code class="function">fit_integer_<wbr>value</code>, which does all of it —
+        the constant, the arms of a value <code class="code">if</code>, the check and
+        the widening — with the name of the position, the first words of
+        the message. Without it the Emitter stores the value at its own
+        width: a narrow one leaves what was in the upper half, or fills
+        it with the wrong sign. A default is judged once, where its
+        field is declared (<code class="function">plan_property</code>), because
+        a construction that takes it may stand in another file.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>binding<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>set<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>set<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>return_<wbr>narrows<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>component<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>generic<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>default<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>variant<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>return_<wbr>narrows<wbr>.scaly</code>;
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>integer_<wbr>narrowing_<wbr>lane<wbr>.scaly</code>;
         what stays legal, by
-        <code class="filename">tests/<wbr>regress/<wbr>integer_<wbr>width_<wbr>mixing<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>integer_<wbr>width_<wbr>mixing<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>narrowing_<wbr>ok<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>narrowing_<wbr>ok<wbr>.scaly</code>.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>integer_<wbr>component_<wbr>width<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-refusal" class="section">
-<h3 class="title"><span class="label">7.11.5. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</h3>
+<h3 class="title"><span class="label">7.11.8. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</h3>
 <p class="para"><span id="dev-planner-must-refusal-indexterm-1" class="indexterm"></span><code class="function">operation</code> is the only reading of an
         operation. When <code class="function">operation_read</code> refuses a
         sequence, <code class="function">report_<wbr>unread_<wbr>operation</code> reports
@@ -1299,7 +1428,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         and <code class="filename">tests/<wbr>regress/<wbr>precedence_<wbr>call<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-levels" class="section">
-<h3 class="title"><span class="label">7.11.6. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</h3>
+<h3 class="title"><span class="label">7.11.9. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</h3>
 <p class="para"><span id="dev-planner-must-levels-indexterm-1" class="indexterm"></span>The Planner holds no table of operators and no order among
         them. A change to how strongly an operator binds, or a new
         operator with a level, is a change to the
@@ -1318,7 +1447,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         (<a class="xref" href="dev-testing.htm">Chapter 4</a>).</p>
 </section>
 <section id="dev-planner-must-operator" class="section">
-<h3 class="title"><span class="label">7.11.7. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</h3>
+<h3 class="title"><span class="label">7.11.10. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</h3>
 <p class="para"><span id="dev-planner-must-operator-indexterm-1" class="indexterm"></span>The last resort of
         <code class="function">raw_operation</code> is the machine's operation.
         A record is handled by its address, so the machine's
@@ -1349,7 +1478,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>float_<wbr>widths_<wbr>written<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-option" class="section">
-<h3 class="title"><span class="label">7.11.8. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></h3>
+<h3 class="title"><span class="label">7.11.11. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></h3>
 <p class="para"><span id="dev-planner-must-option-indexterm-1" class="indexterm"></span><code class="code">ref[T]?</code> has no type of its own in the model:
         the Modeler writes it as <code class="code">Option[ref[T]]</code>, so the
         <code class="property">name</code> of its planned type is
@@ -1380,9 +1509,21 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         and
         <code class="filename">tests/<wbr>regress/<wbr>address_<wbr>of_<wbr>optional_<wbr>cell<wbr>.scaly</code>;
         no test finds a new place that does.</p>
+<p class="para">The arguments of a method have a case of their own, because
+        that check takes the option and the reference off before it
+        compares. A <code class="code">ref[int]?</code> where the number is wanted
+        would pass, and nothing reads it: the address goes on as the
+        number. <code class="function">report_<wbr>optional_<wbr>number</code> refuses it,
+        and with it a <code class="code">ref[int]?</code> in an interpolation, which is
+        an argument of <code class="code">append</code>. Held by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>optional_<wbr>number_<wbr>append<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>optional_<wbr>number_<wbr>method<wbr>.scaly</code>;
+        what stays legal, by
+        <code class="filename">tests/<wbr>regress/<wbr>optional_<wbr>number_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-through" class="section">
-<h3 class="title"><span class="label">7.11.9. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</h3>
+<h3 class="title"><span class="label">7.11.12. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</h3>
 <p class="para"><span id="dev-planner-must-through-indexterm-1" class="indexterm"></span><span id="dev-planner-must-through-indexterm-2" class="indexterm"></span>A <code class="code">ref[T]</code> that reaches a place declared
         <code class="code">T</code> is the value it refers to, and
         <code class="function">deref_<wbr>ref_<wbr>into_<wbr>pointee</code> puts the load into
@@ -1435,7 +1576,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         No test holds what a cast of a cell answers.</p>
 </section>
 <section id="dev-planner-must-address" class="section">
-<h3 class="title"><span class="label">7.11.10. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</h3>
+<h3 class="title"><span class="label">7.11.13. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</h3>
 <p class="para"><span id="dev-planner-must-address-indexterm-1" class="indexterm"></span><code class="code">&#38;</code> answers the address of a place in
         memory. A parameter or a <code class="code">let</code> that is itself a
         reference or a pointer has none: it is a value in a register,
@@ -1447,7 +1588,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         for the Planner as the Emitter does it.</p>
 <p class="para">If the type said <code class="code">ref[ref[X]]</code> for a value that
         is a <code class="code">ref[X]</code>, every rule that counts levels
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Section 7.11.9</a>) would have to
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Section 7.11.12</a>) would have to
         forgive one level, and would then leave out a load it owes
         somewhere else. A change to what the Emitter answers for
         <code class="code">&#38;</code> changes this function with it.</p>
@@ -1456,9 +1597,26 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>address_<wbr>of_<wbr>cell_<wbr>type<wbr>.scaly</code>,
         whose expected messages name the two types.</p>
+<p class="para">A number without a place — a <code class="code">let</code>, a parameter, a
+        constant, a result — has no address of its own either, and no type
+        that is one already. The Emitter puts a copy into the frame and
+        answers its address. Two rules follow, and both ask
+        <code class="function">number_<wbr>without_<wbr>place</code>. The type is that of a
+        reference into the frame, a parameter's too, so that the escape
+        check refuses to let it out. And
+        <code class="methodname">WriteCensus<wbr>.note_<wbr>lost_<wbr>write</code> refuses the
+        argument where the callee writes the parameter, since the write
+        would reach nothing the program can read again. A record is not
+        asked the second question. Held by
+        <code class="filename">tests/<wbr>regress/<wbr>address_<wbr>of_<wbr>number<wbr>.scaly</code>;
+        the two refusals by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>address_<wbr>of_<wbr>parameter_<wbr>returned<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>address_<wbr>of_<wbr>number_<wbr>written<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>address_<wbr>of_<wbr>number_<wbr>written_<wbr>top<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-reference" class="section">
-<h3 class="title"><span class="label">7.11.11. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</h3>
+<h3 class="title"><span class="label">7.11.14. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</h3>
 <p class="para"><span id="dev-planner-must-reference-indexterm-1" class="indexterm"></span>A reference and a pointer are the same to LLVM, and a
         container is a record, so the machine has an answer for every
         operation on them, and it is a wrong one: a step of one byte, a
@@ -1517,7 +1675,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>slice_<wbr>view_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-target" class="section">
-<h3 class="title"><span class="label">7.11.12. </span>An Assignment That Would Reach No Memory Is Reported</h3>
+<h3 class="title"><span class="label">7.11.15. </span>An Assignment That Would Reach No Memory Is Reported</h3>
 <p class="para"><span id="dev-planner-must-target-indexterm-1" class="indexterm"></span>The Emitter stores where the target has a place, and for a
         target without one it emits nothing. The Planner has to say so
         before: <code class="function">report_<wbr>unassignable_<wbr>ref_<wbr>target</code>
@@ -1530,7 +1688,12 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         the record does not declare. The second asks for the type of the
         answer (<code class="function">planned_<wbr>type_<wbr>is_slot</code>), not for the
         name of the container: a subscript that answers a reference or a
-        pointer names a place, and the store arrives.</p>
+        pointer names a place, and the store arrives.
+        <code class="function">report_<wbr>placeless_<wbr>target</code> has the rest: a
+        constant and an element of a constant array, what an operator or
+        a routine answers by value, a field of such a record, and an
+        option over a reference (<code class="code">map[key] := v</code>), for which
+        the Emitter has no store.</p>
 <p class="para">The other half: a target that has a place keeps it in
         every spelling. <code class="code">(p).x := v</code>,
         <code class="code">(*p).x := v</code> and
@@ -1543,17 +1706,19 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unassignable_<wbr>ref_<wbr>target<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>set_<wbr>on_<wbr>let_<wbr>or_<wbr>param<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>subscript_<wbr>assignment<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>subscript_<wbr>assignment<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_*.scaly</code>
         and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unknown_<wbr>target_<wbr>field<wbr>.scaly</code>;
         the stores that must arrive, by
         <code class="filename">tests/<wbr>regress/<wbr>dereffed_<wbr>member_<wbr>store<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>cast_<wbr>member_<wbr>store<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>cast_<wbr>member_<wbr>store<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>place_<wbr>ok<wbr>.scaly</code>
         and
         <code class="filename">tests/<wbr>regress/<wbr>subscript_<wbr>assignment_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-method" class="section">
-<h3 class="title"><span class="label">7.11.13. </span>A Method of a Value Is Not Looked Up Among the Free Functions</h3>
+<h3 class="title"><span class="label">7.11.16. </span>A Method of a Value Is Not Looked Up Among the Free Functions</h3>
 <p class="para"><span id="dev-planner-must-method-indexterm-1" class="indexterm"></span>In <code class="code">b.tag(5)</code> the call reaches the resolution
         as the name <code class="code">tag</code> with the receiver beside it. A
         free function <code class="code">tag</code> that takes one integer matches
@@ -1573,7 +1738,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         (<code class="function">lookup_<wbr>functions_<wbr>preferring</code>).</p>
 </section>
 <section id="dev-planner-must-arguments" class="section">
-<h3 class="title"><span class="label">7.11.14. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</h3>
+<h3 class="title"><span class="label">7.11.17. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</h3>
 <p class="para"><span id="dev-planner-must-arguments-indexterm-1" class="indexterm"></span>The comparison of argument types with parameter types
         lives in the passes that choose among overloads, and a lookup
         that finds one routine of the name has nothing to choose. If
@@ -1586,21 +1751,30 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         by type (<code class="function">refine_<wbr>static_<wbr>overload</code>,
         <code class="function">report_<wbr>static_<wbr>arg_<wbr>types</code>) and reported
         where the count is wrong, and a call on a receiver counts the
-        receiver among its arguments. A new way of resolving a call
+        receiver among its arguments. The arguments of a generic
+        function are compared with the parameters of its instance
+        (<code class="function">report_<wbr>instance_<wbr>arg_<wbr>types</code>), because
+        inference looks only at the positions that name a type
+        parameter, and there at the first. A new way of resolving a call
         that does not go through the passes owes the same
         comparison.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>method_<wbr>arg_<wbr>type<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>static_<wbr>arg_<wbr>type<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>static_<wbr>call_<wbr>arity<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>static_<wbr>call_<wbr>arity<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>receiver_<wbr>arity<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>two_<wbr>types<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>two_<wbr>types_<wbr>written<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>receiver_<wbr>arity<wbr>.scaly</code>;
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>plain_<wbr>argument<wbr>.scaly</code>;
         what such a check must not refuse — it is easy to make it
         refuse correct calls — by
-        <code class="filename">tests/<wbr>regress/<wbr>method_<wbr>arg_<wbr>type_<wbr>ok<wbr>.scaly</code>.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>method_<wbr>arg_<wbr>type_<wbr>ok<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>one_<wbr>type<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-construction" class="section">
-<h3 class="title"><span class="label">7.11.15. </span>A Construction by Position Is Compared With the Fields, One by One</h3>
+<h3 class="title"><span class="label">7.11.18. </span>A Construction by Position Is Compared With the Fields, One by One</h3>
 <p class="para"><span id="dev-planner-must-construction-indexterm-1" class="indexterm"></span><span id="dev-planner-must-construction-indexterm-2" class="indexterm"></span>A construction whose arguments match no <code class="code">init</code>
         fills the fields in the order they are declared; one that names
         its fields is put into that order first
@@ -1631,18 +1805,23 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         that happens to name as many values as the record has fields
         goes on compiling, and the <code class="code">init</code> no longer
         runs.</p>
-<p class="para">Two things pass that should not. A bare <code class="code">null</code>
-        has the type <code class="code">pointer[void]</code>, which matches a
-        parameter of type <code class="code">pointer[X]</code> of an
-        <code class="code">init</code> in no pass; the check above leaves such an
-        argument alone, and where the number of arguments is that of the
-        fields, the fields are filled and the <code class="code">init</code> does not
-        run. <code class="code">null as pointer[X]</code> finds it. And an integer
-        that is no constant is not asked for its width
-        (<a class="xref" href="dev-planner.htm#dev-planner-must-narrowing">Section 7.11.4</a>): an
-        <code class="code">int</code> goes into an <code class="code">i32</code> field with its
-        upper half cut off, where the same argument of an
-        <code class="code">init</code> is refused.</p>
+<p class="para">A number takes the type of its field
+        (<code class="function">fit_number_<wbr>components</code>,
+        <a class="xref" href="dev-planner.htm#dev-planner-must-narrowing">Section 7.11.7</a>).</p>
+<p class="para">A bare <code class="code">null</code> has the type
+        <code class="code">pointer[void]</code>, which matches a parameter of type
+        <code class="code">pointer[X]</code> in none of the passes by type. So
+        <code class="function">find_null_<wbr>initializer</code> asks the operands once
+        more where no <code class="code">init</code> was found: the null itself fits a
+        <code class="code">pointer[X]</code>, a variable of type
+        <code class="code">pointer[void]</code> does not. Where an <code class="code">init</code> of
+        that arity wants a value in its place, the construction is refused
+        (<code class="function">report_<wbr>null_<wbr>for_<wbr>value</code>), or the fields would
+        be filled and the <code class="code">init</code> would not run. The same
+        message stands at every place that is declared to hold a value
+        (<code class="function">type_holds_<wbr>a_<wbr>value</code>); a component for a
+        <code class="classname">Slice</code> or a <code class="classname">String</code> is
+        let through, because the zeros it leaves are the empty one.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>tuple_<wbr>component_<wbr>type<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>tuple_<wbr>component_<wbr>option<wbr>.scaly</code>
@@ -1652,11 +1831,73 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>tuple_<wbr>component_<wbr>type_<wbr>ok<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>tuple_<wbr>component_<wbr>option_<wbr>ok<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>init_<wbr>arity_<wbr>type_<wbr>ok<wbr>.scaly</code>. No
-        test holds the two things that pass.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>init_<wbr>arity_<wbr>type_<wbr>ok<wbr>.scaly</code>. For
+        the null: <code class="filename">tests/<wbr>regress/<wbr>null_<wbr>finds_<wbr>init<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>null_<wbr>for_<wbr>value_<wbr>ok<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>null_<wbr>for_<wbr>value_<wbr>field<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>null_<wbr>for_<wbr>value_<wbr>init<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-planner-must-payload" class="section">
+<h3 class="title"><span class="label">7.11.19. </span>A Variant's Payload Is Fitted to Its Arm, Wherever the Variant Is Built</h3>
+<p class="para"><span id="dev-planner-must-payload-indexterm-1" class="indexterm"></span>The Emitter copies a payload into the union as it is handed
+        over. Not compared, a text in an <code class="code">int</code> arm is read
+        back as an address, and a <code class="code">u8</code> in one leaves seven of
+        its eight bytes as they were. So every place that builds a
+        variant from a payload calls
+        <code class="function">fit_variant_<wbr>payload</code>: the construction with
+        the union's name, the one by the bare name, and the change of a
+        bare name to the union its place expects
+        (<code class="function">retarget_<wbr>bare_<wbr>variant</code>). It asks everything
+        a payload is asked, in one order: whether there is one where the
+        arm declares it, and none where it does not; whether it is a
+        bare <code class="code">null</code>; then a lambda becomes its closure
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-closure">Section 7.11.20</a>), reference and value
+        are told apart
+        (<code class="function">report_<wbr>variant_<wbr>payload_<wbr>shape</code>), a number
+        takes its width
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-narrowing">Section 7.11.7</a>), and what still
+        does not conform is refused. A second routine beside it would
+        convert what the first has judged.</p>
+<p class="para">The arm of a generic union is read under the arguments of
+        the construction
+        (<code class="function">enter_<wbr>concept_<wbr>generic_<wbr>scope</code>); where they
+        are not bound, nothing is judged. A bare name that several
+        unions declare is fitted when its union is known, not
+        before.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>payload_*.scaly</code>; what
+        a payload takes, by
+        <code class="filename">tests/<wbr>regress/<wbr>payload_<wbr>type_<wbr>ok<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-planner-must-closure" class="section">
+<h3 class="title"><span class="label">7.11.20. </span>A Lambda Where a Delegate Is Declared Becomes a Closure There</h3>
+<p class="para"><span id="dev-planner-must-closure-indexterm-1" class="indexterm"></span>A lambda literal has no value of its own: it is made for
+        the delegate it meets. So every place where a value is written
+        under a declared type hands it to
+        <code class="function">closure_<wbr>for_<wbr>lambda_arg</code>, which takes a
+        function's name and a method's too: an argument, a component of
+        a construction (<code class="function">closure_<wbr>components</code>), the
+        value of a variant (<code class="function">fit_variant_<wbr>payload</code>),
+        an assignment. A place that leaves it out emits nothing for the
+        lambda, and with it the store it was part of is gone: every
+        field of the record is empty, without a message.</p>
+<p class="para">Such a closure is made on the frame. In what a routine
+        answers it is moved to the caller's page
+        (<code class="function">promote_<wbr>escaping_guts</code>,
+        <code class="function">promote_<wbr>tail_<wbr>operand</code>), in a record placed
+        by name to that page; what is left on the frame and leaves it
+        is refused. <code class="function">holds_<wbr>stack_<wbr>closure</code> asks the
+        question of a record and a variant as well, and of the names
+        bound to them.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>closure_<wbr>in_<wbr>construction<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>closure_<wbr>store_<wbr>escape<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>closure_<wbr>record_<wbr>escape<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-widening" class="section">
-<h3 class="title"><span class="label">7.11.16. </span>An Integer Argument Takes the Overload That Does Not Narrow It</h3>
+<h3 class="title"><span class="label">7.11.21. </span>An Integer Argument Takes the Overload That Does Not Narrow It</h3>
 <p class="para"><span id="dev-planner-must-widening-indexterm-1" class="indexterm"></span>Every integer type is compatible with every other, so the
         compatible pass alone would give an <code class="code">i32</code> argument
         to whichever integer overload comes first in the list — to an
@@ -1674,7 +1915,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>static_<wbr>overload_<wbr>by_<wbr>type<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-explicit" class="section">
-<h3 class="title"><span class="label">7.11.17. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</h3>
+<h3 class="title"><span class="label">7.11.22. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</h3>
 <p class="para"><span id="dev-planner-must-explicit-indexterm-1" class="indexterm"></span>A generic function whose parameters are all concrete
         matches a call as it stands, in the exact pass, and the match
         would name the template: a symbol without type arguments, a
@@ -1686,20 +1927,25 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="function">report_<wbr>generic_<wbr>without_<wbr>arguments</code> refuses a
         construction of a generic record without its arguments instead
         of constructing the template. A call or a construction must
-        never come out bound to a template. The inference pass does not
-        hold this by itself: it counts bindings
-        (<a class="xref" href="dev-planner.htm#dev-planner-generics-functions">Section 7.6.2</a>), so where one
-        type parameter is bound at two positions, another that no
-        position names is still left unbound, and its
-        <code class="code">sizeof</code> is the placeholder's.</p>
+        never come out bound to a template. So a way to resolve a call
+        that meets a routine with type parameters of its own hands it to
+        <code class="function">generic_<wbr>instance_<wbr>match</code>, which answers an
+        instance; and where a type parameter is neither written nor said
+        by an argument, the call is refused. That goes for the members
+        of a namespace and of a record too: a call that takes the
+        declaration as it stands compiles, runs an empty body and
+        answers any number.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>free_<wbr>function<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>free_<wbr>function_<wbr>widths<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>free_<wbr>function_<wbr>widths<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>member_<wbr>call<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>free_<wbr>unsaid<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>member_<wbr>unsaid<wbr>.scaly</code>
         and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>without_<wbr>arguments<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-instance" class="section">
-<h3 class="title"><span class="label">7.11.18. </span>An Instance a Match Names Is Planned</h3>
+<h3 class="title"><span class="label">7.11.23. </span>An Instance a Match Names Is Planned</h3>
 <p class="para"><span id="dev-planner-must-instance-indexterm-1" class="indexterm"></span>Inside an instance of a generic function its type
         parameters are bound. A call from there to another generic
         function with the same parameter names matches in the exact
@@ -1717,8 +1963,78 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>nested_<wbr>instance<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-planner-must-bindings" class="section">
+<h3 class="title"><span class="label">7.11.24. </span>An Instance Is Planned Under Its Own Bindings Alone</h3>
+<p class="para"><span id="dev-planner-must-bindings-indexterm-1" class="indexterm"></span>Nearly every generic routine calls its type parameter
+        <code class="code">T</code>, and <code class="property">type_substitutions</code>
+        answers the first entry of a name. Bindings that are only added
+        behind those in force are therefore not seen: in an instance for
+        <code class="code">int</code>, <code class="code">allocate_<wbr>slice[Rec[T]]</code> would make
+        a slice of <code class="code">int</code>, and every element would be read and
+        written at the wrong stride, without a message. So
+        <code class="function">own_type_<wbr>bindings</code> puts the bindings of the
+        routine, and those of the generic type that declares it, in the
+        place of the caller's, and
+        <code class="function">restore_<wbr>type_<wbr>bindings</code> brings these back;
+        <code class="function">instantiate_<wbr>generic</code> does the same for a type
+        where a parameter of its name is bound to something else. The
+        caller's locals, its record and its namespace are set aside with
+        them. A binding that itself mentions a type parameter, as in a
+        template, is not planned under at all: <code class="code">T</code> bound to
+        <code class="code">Rec[T]</code> has no end, so
+        <code class="function">generic_<wbr>instance_<wbr>match</code> makes only the
+        signature and puts the type in afterwards, once.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>foreign_<wbr>binding<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>member_<wbr>call<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>generic_<wbr>endless<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-planner-must-owner" class="section">
+<h3 class="title"><span class="label">7.11.25. </span>An Instance Belongs to the Namespace of Its Declaration, However It Is Called</h3>
+<p class="para"><span id="dev-planner-must-owner-indexterm-1" class="indexterm"></span>A generic routine of a namespace is called through it,
+        by its bare name behind a <code class="code">use</code>, or from inside.
+        <code class="function">generic_<wbr>free_<wbr>match</code> gives the instance of
+        a bare call its namespace as owner, so that its body finds its
+        siblings and its symbol says where it is from. Named as a free
+        function, two routines of one name in two namespaces would be
+        one symbol, and every call would reach the body that is kept.
+        <code class="function">siblings_<wbr>first</code> puts the routines of the
+        namespace the call stands in before those a <code class="code">use</code>
+        names.</p>
+<p class="para">Every package that calls such a routine defines the
+        instance. <code class="function">tool.is_<wbr>instance_<wbr>symbol</code> has to
+        know it for one, by the names
+        <code class="function">generic_<wbr>function_<wbr>names</code> lists, or a program
+        with two such packages is refused.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>two_<wbr>namespaces<wbr>.scaly</code>
+        and by the part <code class="literal">instances</code> of
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>.</p>
+</section>
+<section id="dev-planner-must-parameter" class="section">
+<h3 class="title"><span class="label">7.11.26. </span>A Type Parameter Is Known by Its Missing Symbol, Not by One Letter</h3>
+<p class="para"><span id="dev-planner-must-parameter-indexterm-1" class="indexterm"></span>A check that leaves a value alone because its type is
+        still a type parameter asks
+        <code class="function">is_type_<wbr>parameter</code> of the planned type: a
+        parameter nothing binds has no symbol, a record has one
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-identity">Section 7.11.30</a>). Asked of the name,
+        <code class="function">is_generic_<wbr>type_<wbr>param_name</code>, a record
+        <code class="code">P</code> passes for a parameter: its constructions are
+        not counted, its operators are not found, and nothing says so.
+        The question of the name is left where only a type as written
+        is at hand. <code class="function">needs_<wbr>implicit_<wbr>return_page</code> is
+        such a place, and it is a gap: a routine that returns a record
+        of one letter gets no caller page.</p>
+<p class="para">Held by
+        <code class="filename">tests/<wbr>regress/<wbr>one_<wbr>letter_<wbr>type<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>count<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>component<wbr>.scaly</code>.
+        No test holds the gap.</p>
+</section>
 <section id="dev-planner-must-template" class="section">
-<h3 class="title"><span class="label">7.11.19. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</h3>
+<h3 class="title"><span class="label">7.11.27. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</h3>
 <p class="para"><span id="dev-planner-must-template-indexterm-1" class="indexterm"></span>While <code class="property">planning_<wbr>template</code> is set, a
         value of a type parameter has no type: a member of it is a
         placeholder, a name bound to it is void. A check that judged
@@ -1739,7 +2055,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>template_<wbr>misspelt_<wbr>callee<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-file" class="section">
-<h3 class="title"><span class="label">7.11.20. </span>A Diagnostic Carries the File Its Offset Counts In</h3>
+<h3 class="title"><span class="label">7.11.28. </span>A Diagnostic Carries the File Its Offset Counts In</h3>
 <p class="para"><span id="dev-planner-must-file-indexterm-1" class="indexterm"></span><span id="dev-planner-must-file-indexterm-2" class="indexterm"></span>A span is two offsets and no file.
         <code class="function">add_diagnostic</code> stamps the Planner's
         <code class="property">file</code>, which
@@ -1762,7 +2078,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         whose expected text is a path and a position.</p>
 </section>
 <section id="dev-planner-must-symbol" class="section">
-<h3 class="title"><span class="label">7.11.21. </span>One Symbol Has One Declaration</h3>
+<h3 class="title"><span class="label">7.11.29. </span>One Symbol Has One Declaration</h3>
 <p class="para"><span id="dev-planner-must-symbol-indexterm-1" class="indexterm"></span>Routines are emitted so that the linker keeps one body for
         a symbol. Two declarations that mangle alike — two records of
         one name in two modules, each with a method of one name and
@@ -1787,7 +2103,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         with a function and a record of one name.</p>
 </section>
 <section id="dev-planner-must-identity" class="section">
-<h3 class="title"><span class="label">7.11.22. </span>A Planned Type Has Its Symbol From the Moment It Is Made</h3>
+<h3 class="title"><span class="label">7.11.30. </span>A Planned Type Has Its Symbol From the Moment It Is Made</h3>
 <p class="para"><span id="dev-planner-must-identity-indexterm-1" class="indexterm"></span><span id="dev-planner-must-identity-indexterm-2" class="indexterm"></span>Two types are equal when their
         <code class="property">mangled_name</code> is, the cache of instances is
         keyed by it, and the Emitter finds a layout with it. A
@@ -1812,7 +2128,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         Nothing runs it by itself: no suite sets the variable.</p>
 </section>
 <section id="dev-planner-must-global" class="section">
-<h3 class="title"><span class="label">7.11.23. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</h3>
+<h3 class="title"><span class="label">7.11.31. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</h3>
 <p class="para"><span id="dev-planner-must-global-indexterm-1" class="indexterm"></span>A constant or a <code class="code">mutable</code> global has one entry,
         under its bare name, wherever it is declared. A qualified name
         is accepted where the qualifier is the namespace or the module
@@ -1821,10 +2137,14 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         planned as the bare one; another qualifier is reported
         (<code class="function">report_<wbr>qualified_<wbr>global</code>). Without the
         report such a name is planned as a type, which has no value, and
-        the statement around it is left out. That still happens to a
-        name of three parts, <code class="code">module<wbr>.Box<wbr>.LIMIT</code>, because both
-        routines look at names of two parts alone: such a name is
-        written with its last qualifier or with none.</p>
+        the statement around it is left out. The
+        qualifier may be as long as the path to the global is:
+        <code class="code">Box.LIMIT</code>, <code class="code">module<wbr>.Box<wbr>.LIMIT</code> and the
+        program's name in front of it are one. A name whose last part
+        is no global is judged by
+        <code class="function">qualified_<wbr>ref_<wbr>is_<wbr>dangling</code>, and a longer
+        one, or one behind a module, where it ends as a value, by
+        <code class="function">report_<wbr>dotted_<wbr>nothing</code>.</p>
 <p class="para">Where two packages declare one name, the bare name means
         that of the package the text stands in, then that of a package
         it declares; if that does not decide,
@@ -1837,15 +2157,18 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         program would read its own copy while the package counts in the
         other. A new way to reach a global keeps both.</p>
 <p class="para">Held by
-        <code class="filename">tests/<wbr>regress/<wbr>qualified_<wbr>global<wbr>.scaly</code> and
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>qualified_<wbr>global<wbr>.scaly</code>;
+        <code class="filename">tests/<wbr>regress/<wbr>qualified_<wbr>global<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>qualified_<wbr>global_<wbr>path<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>qualified_<wbr>global<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>qualified_<wbr>global_<wbr>path<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>path<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>in_<wbr>module<wbr>.scaly</code>;
         for two packages by the part <code class="literal">pkgglobals</code> of
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, which runs its program
-        from memory, built and built for release. No test holds the
-        name of three parts.</p>
+        from memory, built and built for release.</p>
 </section>
 <section id="dev-planner-must-order" class="section">
-<h3 class="title"><span class="label">7.11.24. </span>A Global Is Planned Where the Walk Meets It, and Not Before</h3>
+<h3 class="title"><span class="label">7.11.32. </span>A Global Is Planned Where the Walk Meets It, and Not Before</h3>
 <p class="para"><span id="dev-planner-must-order-indexterm-1" class="indexterm"></span>Types and routines are found through the registries and may
         be used above their definition and before their module: a field
         may name a type of a module declared later, with its
@@ -1879,7 +2202,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>foreign_<wbr>constant<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-constant" class="section">
-<h3 class="title"><span class="label">7.11.25. </span>What a Global Begins With Folds Exactly, or It Is Refused</h3>
+<h3 class="title"><span class="label">7.11.33. </span>What a Global Begins With Folds Exactly, or It Is Refused</h3>
 <p class="para"><span id="dev-planner-must-constant-indexterm-1" class="indexterm"></span><span id="dev-planner-must-constant-indexterm-2" class="indexterm"></span>The value of a <code class="code">define</code>, and the first value of
         a <code class="code">mutable</code>, stand in the object file; there is no
         code that computes them. <code class="function">fold_initializer</code>
@@ -1888,14 +2211,18 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         must fit the declared type. What does not fold is a diagnostic,
         never a 0 that the program goes on with. An expression of
         floating-point numbers does not fold, not even
-        <code class="code"><span class="nb">-1</span>.5</code>; a single literal is taken. That single literal is also the gap: it is not
-        held against its type, and <code class="code">define B: u8 300</code> is 44,
-        where <code class="code">100 + 200</code> is refused.</p>
+        <code class="code"><span class="nb">-1</span>.5</code>; a single literal is taken. A
+        single literal is held against the type as well, by
+        <code class="function">check_<wbr>literal_<wbr>initializer</code>: it goes into the
+        object file as it stands, so without the check
+        <code class="code">define B: u8 300</code> would be 44, and
+        <code class="code">define F: f64 3</code> a module that LLVM
+        refuses.</p>
 <p class="para">A constant array, <code class="code">define X: int[] [3, 5, 9]</code>,
         goes the same way element by element
         (<code class="function">prefold_<wbr>array_rows</code>,
-        <code class="function">fold_array_<wbr>elements</code>), and has the same
-        gap. Its elements are integers, the element of an array of
+        <code class="function">fold_array_<wbr>elements</code>), its literals
+        checked in the same way. Its elements are integers, the element of an array of
         one must be a literal, and a <code class="code">mutable</code> array is
         refused. The Emitter writes it as <code class="code">[N x T]</code>; its
         planned type is <code class="code">pointer[T]</code>, so that
@@ -1908,14 +2235,20 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>init_<wbr>exact<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>const_<wbr>array_<wbr>folded_<wbr>elements<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>global_<wbr>init_<wbr>nofold<wbr>.scaly</code>,
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>element<wbr>.scaly</code>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>element<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>array_<wbr>subscript<wbr>.scaly</code>;
+        for the literals by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>global_<wbr>literal_<wbr>kind<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>literal_<wbr>width<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>array_<wbr>subscript<wbr>.scaly</code>.
-        No test holds the literal that does not fit or the store into a
-        constant array.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>single_<wbr>width<wbr>.scaly</code>,
+        what stays legal by
+        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>.
+        No test holds the store into a constant array.</p>
 </section>
 <section id="dev-planner-must-members" class="section">
-<h3 class="title"><span class="label">7.11.26. </span>What Registration Judges It Judges Once, at the First Registration</h3>
+<h3 class="title"><span class="label">7.11.34. </span>What Registration Judges It Judges Once, at the First Registration</h3>
 <p class="para"><span id="dev-planner-must-members-indexterm-1" class="indexterm"></span>Some faults are of a declaration and not of any use of it:
         a field declared twice, a method named like a field (the field
         hides it at every call), a method with <code class="code">this</code> beside
@@ -1942,7 +2275,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>member_<wbr>names_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-lazy" class="section">
-<h3 class="title"><span class="label">7.11.27. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</h3>
+<h3 class="title"><span class="label">7.11.35. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</h3>
 <p class="para"><span id="dev-planner-must-lazy-indexterm-1" class="indexterm"></span>A lazy argument is not a value that could be passed: it is
         an operation planned where the body names it, in the scopes of
         the caller. There is nothing to call, so the walk skips such a
@@ -1959,7 +2292,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>lazy_<wbr>method<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-nesting" class="section">
-<h3 class="title"><span class="label">7.11.28. </span>Deep Nesting Ends in a Message, Not in a Crash</h3>
+<h3 class="title"><span class="label">7.11.36. </span>Deep Nesting Ends in a Message, Not in a Crash</h3>
 <p class="para"><span id="dev-planner-must-nesting-indexterm-1" class="indexterm"></span><span id="dev-planner-must-nesting-indexterm-2" class="indexterm"></span><span id="dev-planner-must-nesting-indexterm-3" class="indexterm"></span>The Planner recurses once for every level a construct is
         nested, and a long chain of <code class="code">else if</code> nests one
         level an arm. <code class="function">check_<wbr>nesting_<wbr>stack</code>, at the

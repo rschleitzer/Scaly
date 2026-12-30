@@ -449,7 +449,7 @@
         routine that does not,
         <code class="methodname">Planner<wbr>.function_<wbr>needs_<wbr>caller_page</code>
         decides, and every place that plans a call or a definition asks
-        it, so that both agree. Eight rules are asked in order, and the
+        it, so that both agree. Nine rules are asked in order, and the
         first that holds grants the page:</p>
 <div class="orderedlist">
 <ol type="1">
@@ -462,7 +462,10 @@
           there the body is asked:
           <code class="function">body_may_<wbr>allocate</code> (a nullable reference
           to a type parameter needs no page without asking: such a
-          routine cannot construct its referent).</p>
+          routine cannot construct its referent). Whether a name of one
+          capital letter is a type parameter or a record of the program,
+          <code class="methodname">Planner<wbr>.returns_<wbr>into_<wbr>caller_page</code>
+          asks.</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">proc_needs_<wbr>caller_<wbr>page_<wbr>for_<wbr>storage</code>:
           the routine calls <code class="literal">add</code> or
@@ -515,6 +518,17 @@
           state to a callee that keeps what it builds, and the rule
           could not follow the call, the call is refused
           (<code class="methodname">Planner<wbr>.report_<wbr>lost_<wbr>store_page</code>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Planner<wbr>.throws_<wbr>built_<wbr>value</code>:
+          the routine throws an error that can hold a string, a container
+          or a reference, and one of its throws carries more than literals.
+          The return type says nothing of it: a routine that
+          <code class="literal">returns int throws E</code> hands out the text of
+          <code class="literal">E</code> all the same. A routine that throws a caught
+          error on needs the page too, and
+          <code class="methodname">Planner<wbr>.promote_<wbr>caught_call</code> hands it to
+          the call whose error it catches
+          (<code class="filename">tests/<wbr>regress/<wbr>thrown_<wbr>built_<wbr>value<wbr>.scaly</code>).</p>
 </li>
 </ol>
 </div>
@@ -1223,12 +1237,29 @@ print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></cod
         collected without need only lives longer; one that is missed leaves
         a view of a page that went back, with status 0.
         <code class="filename">tests/<wbr>regress/<wbr>returned_<wbr>view_<wbr>of_<wbr>local<wbr>.scaly</code>
-        holds five ways of writing it. Only the return is mended so: a view
+        holds six ways of writing it. Only the return is mended so: a view
         of a local that is stored into the caller's memory is refused by the
         escape check, and its source is built on a page by hand
         (<code class="filename">tests/<wbr>escape/<wbr>negp_<wbr>view_<wbr>of_<wbr>frame_<wbr>array<wbr>.scaly</code>
         and its neighbour
         <code class="filename">tests/<wbr>escape/<wbr>posp_<wbr>view_<wbr>of_<wbr>host_<wbr>array<wbr>.scaly</code>).</p>
+<p class="para"><span id="dev-memory-must-view-source-indexterm-2" class="indexterm"></span>Behind a call nothing is moved: <code class="literal">wrap(&#38;buf[0], 1)</code>
+        hands back the address it was given, and what it was given lies on
+        this frame. <code class="methodname">Planner<wbr>.view_<wbr>points_here</code> refuses
+        such a result after all bodies are planned, where it is returned,
+        also bound to a name first, and where it is stored through a
+        parameter. It knows the routine by its residence class, 3 or 5, and
+        judges only an argument that can lead nowhere else: the address of
+        numbers or of plain records, or a string or a container of those
+        whose buffer is this frame's. A local record that holds a view or a
+        reference proves nothing, since the routine may hand back what the
+        record refers to. A view that comes back inside a record is judged in
+        the same way, by what the fields of the record can show
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>through_<wbr>helper<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>of_<wbr>text_<wbr>through_<wbr>helper<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>view_<wbr>in_<wbr>record<wbr>.scaly</code>,
+        against
+        <code class="filename">tests/<wbr>regress/<wbr>view_<wbr>through_<wbr>helper_<wbr>ok<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-parts" class="section">
 <h3 class="title"><span class="label">8.3.13. </span>A Copy Takes the Header Along, Not the Parts</h3>
@@ -1281,15 +1312,22 @@ print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></cod
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>local_<wbr>variant<wbr>.scaly</code>,
         against
         <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>variant_<wbr>on_<wbr>page_<wbr>ok<wbr>.scaly</code>).
-        Some ways are seen by neither, and the caller reads freed memory: a
-        field of a local record (<code class="literal">out := h.v</code>), the binding
-        of a <code class="literal">when</code>, the value of an
-        <code class="literal">if</code>, a record whose field was assigned after its
-        construction, a construction assigned to the parameter itself
-        (<code class="literal">out := String(b)</code>), and a part built with
-        <code class="literal">#</code> where the caller only hands its own parameter
-        on. There the value is built on the target's page
-        with <code class="literal">^name</code>.</p>
+        It follows the buffer through the parts of a local: a field, also
+        one assigned after the construction, what an arm of a
+        <code class="literal">choose</code> binds, the arms of a value chosen by
+        <code class="literal">if</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>field_<wbr>of_<wbr>local<wbr>.scaly</code>
+        and two more beside it, against
+        <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>part_<wbr>of_<wbr>local_<wbr>ok<wbr>.scaly</code>).</p>
+<p class="para">A part marked with <code class="literal">#</code> lies on the caller's
+        page, and that is enough only where the caller has the target. A
+        caller that merely hands its own parameter on needs a page of its
+        own caller to give, so rule 8 counts a marked construction like an
+        unmarked one, and a generic one,
+        <code class="literal">h.v := Vector[int](n)</code>, like
+        <code class="literal">String(s)</code>; it follows an address too,
+        <code class="literal">inner(&#38;h.s, n)</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>store_<wbr>mark_<wbr>across_<wbr>routines<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-construct" class="section">
 <h3 class="title"><span class="label">8.3.14. </span>An Object That Outlives Its Routine Is Constructed on Its Page</h3>
@@ -1398,6 +1436,21 @@ scaly build --release stamp.scaly -o stamp &#38;&#38; ./stamp</code></pre>
         nor a field is an error and not a construction dropped in
         silence
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unknown_<wbr>page_<wbr>name<wbr>.scaly</code>).</p>
+<p class="para">A name that is in scope has to hold a page, too: the Emitter
+        hands what it holds to <code class="code">Page.allocate</code> as it is, and the
+        bytes of a container or a number would be written as if they were
+        the header of a page.
+        <code class="methodname">Planner<wbr>.names_<wbr>a_page</code> asks for one
+        reference to a <code class="code">Page</code>, in any of its spellings, and a
+        <code class="code">var</code> is loaded from its slot first
+        (<code class="methodname">Emitter<wbr>.page_<wbr>in_slot</code>). A new way to write
+        a page's name goes through both. Held by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>container<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>field<wbr>.scaly</code>
+        and
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>page_<wbr>name_<wbr>box<wbr>.scaly</code>;
+        what stays legal, by
+        <code class="filename">tests/<wbr>regress/<wbr>page_<wbr>name_<wbr>ok<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-memory-must-resident" class="section">
 <h3 class="title"><span class="label">8.3.18. </span>A Type That Asks for the Page of Its Own Address Is Never Built on the Stack</h3>
@@ -1424,6 +1477,30 @@ scaly build --release stamp.scaly -o stamp &#38;&#38; ./stamp</code></pre>
         for the vectors
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector<wbr>.scaly</code> and
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector_<wbr>ir<wbr>.scaly</code>.</p>
+<p class="para"><span id="dev-memory-must-resident-indexterm-2" class="indexterm"></span>A record of such a type comes to a name also without a construction:
+        as a copy, <code class="literal">var m l</code>, or as the answer of a call.
+        Its slot is then made on the frame page by
+        <code class="methodname">Emitter<wbr>.resident_<wbr>binding_slot</code>, and the
+        variable holds the address, as for one constructed there. A
+        <code class="literal">let</code> is held as a value and has no slot at all, so
+        a procedure called on it would change a new copy each time;
+        <code class="methodname">Planner<wbr>.binding_<wbr>grows</code> gives it one where
+        the routine calls such a procedure on the name
+        (<code class="filename">tests/<wbr>regress/<wbr>resident_<wbr>copy<wbr>.scaly</code>). A
+        <code class="literal">let</code> bound to another name of such a container is
+        no copy but a second name for it, and gets no slot: with
+        <code class="literal">let r acc</code>, <code class="literal">r.add(v)</code> reaches
+        <code class="literal">acc</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>container_<wbr>second_<wbr>name<wbr>.scaly</code>). For the
+        binding of a <code class="literal">when</code> such a call is refused
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>when_<wbr>binding_<wbr>grows<wbr>.scaly</code>,
+        against
+        <code class="filename">tests/<wbr>regress/<wbr>when_<wbr>binding_<wbr>procedure_<wbr>ok<wbr>.scaly</code>).
+        Whatever copies a record by its type has to see its layout: a
+        <code class="classname">StringBuilder</code> was a mere pointer to
+        <code class="methodname">Emitter<wbr>.map_type</code> outside the standard
+        package, and its address was written where the record belonged
+        (<code class="filename">tests/<wbr>regress/<wbr>string_<wbr>builder_<wbr>field<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-copying-add" class="section">
 <h3 class="title"><span class="label">8.3.19. </span>Whether <code class="literal">add</code> Keeps Its Argument Is a Question to the Element Type</h3>

@@ -53,7 +53,7 @@
 <li class="section"><a href="dev-release.htm#dev-release-must-load"><span class="label">17.12.4. </span>The Programs Handed Out Load Nothing but the System's Own Libraries</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>A Profiled Program Replaces the Seed's Only If It Emits the Same and Runs a Program in Process</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>The Profile Is an Input of a Release and Is Kept beside the Archive</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Five Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-checked"><span class="label">17.12.8. </span>What Cannot Be Checked Is Not Installed</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.10. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
@@ -65,13 +65,13 @@
 <li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>What Holds It</a></li>
 </ol>
 </nav>
-<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>A release of Scaly is seven archives under one version: the
-    three programs for six systems, with LLVM linked into them, and one
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>A release of Scaly is six archives under one version: the
+    three programs for five systems, with LLVM linked into them, and one
     archive every system takes, the packages and the seed. The
     installers on scaly.io fetch them
     (<a class="xref" href="install-installer.htm">Chapter 2, “The Installers, Step by Step” in <cite>Installation</cite></a>). This chapter says how the
     archives are made and what is in them, what makes an archive the
-    same bytes when it is made again, the workflow that builds the six,
+    same bytes when it is made again, the workflow that builds the five,
     the script that puts everything on the site, the installers as
     whoever releases has to know them and the suite that holds them, the
     pins, and the steps in order. <code class="filename">RELEASING.md</code> at
@@ -81,7 +81,7 @@
     <a class="xref" href="dev-portal.htm">Chapter 18</a>.</p>
 <section id="dev-release-what" class="section">
 <h2 class="title"><span class="label">17.1. </span>What a Release Is Made Of</h2>
-<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Every archive has the version in its name, and the six with
+<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Every archive has the version in its name, and the five with
       programs the system as the installers ask for it:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -98,10 +98,6 @@
               LLVM</td>
 <td class="entry">the runner's macOS, 26, for which Homebrew builds its
               LLVM; no check reads it</td>
-</tr>
-<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>darwin-<wbr>x86_64<wbr>.tar.gz</code></td>
-<td class="entry">the runner <code class="literal">macos-<wbr>15-<wbr>intel</code></td>
-<td class="entry">the runner's macOS, 15, likewise</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
 <td class="entry">a container of AlmaLinux 9.8</td>
@@ -128,7 +124,7 @@
 </table>
 </div>
 </div>
-<p class="para">Beside each of the six lie two files that make it again: its
+<p class="para">Beside each of the five lie two files that make it again: its
       <code class="filename made">.buildinfo</code> and the profile the
       programs were optimised with
       (<a class="xref" href="dev-release.htm#dev-release-repro">Section 17.5</a>). Beside all of them lie the
@@ -175,9 +171,9 @@
 <pre class="programlisting">
 <code class="language-sh">tools/make-dist.sh [version] [outdir]     <span class="c"># default: the VERSION file, dist</span></code></pre>
 <pre class="screen">
-make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
+make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
   packages: scaly http https tls json compress pg redis h3 sqlite tds
-  publish with: tools/publish-install.sh 0.2.38</pre>
+  publish with: tools/publish-install.sh 0.2.39</pre>
 <p class="para">In the archive are</p>
 <div class="itemizedlist">
 <ul>
@@ -368,7 +364,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <section id="dev-release-workflow" class="section">
 <h2 class="title"><span class="label">17.6. </span>The Workflow</h2>
 <p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> builds the
-      six archives of programs, each on a machine of its system, and
+      five archives of programs, each on a machine of its system, and
       nothing else. It is started by hand, for the version of the file
       <code class="filename">VERSION</code> or one given as its input
       <code class="literal">version</code>, and builds the commit it was started
@@ -457,12 +453,12 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           in.</p>
 </li>
 <li class="listitem"><p class="para">It looks in <code class="filename made">dist/</code> for the
-          six archives, the build information of each and the profile
+          five archives, the build information of each and the profile
           that names, and stops when one is missing, unless
           <code class="option"><span class="nb">--p</span>artial</code> is given.</p>
 </li>
-<li class="listitem"><p class="para">It writes the checksums of the seven archives and of
-          what lies beside the six, and asks the site for those of the
+<li class="listitem"><p class="para">It writes the checksums of the six archives and of
+          what lies beside the five, and asks the site for those of the
           version. Where the site has them, the version is published,
           and the upload is refused, unless
           <code class="option"><span class="nb">--o</span>verwrite</code> is given or the two are the same
@@ -649,6 +645,14 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
       <code class="envar">INSTALL_<wbr>WINDOWS_<wbr>ARCHIVES</code> names a directory with the
       two archives already made, for work on the installer without
       building them each time.</p>
+<p class="para"><span id="dev-release-gate-indexterm-7" class="indexterm"></span><span id="dev-release-gate-indexterm-8" class="indexterm"></span>What
+      <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> is for the shell
+      installer, <code class="filename">tests/<wbr>install/<wbr>checks-<wbr>windows.sh</code> is
+      for the other: archives of a few bytes from a server on the
+      machine, and nothing built. Who has no Windows machine starts
+      <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code> by hand,
+      which runs both suites on GitHub's, for x64 and for arm64, and
+      those of the bar beside them; it publishes nothing.</p>
 <p class="para">Neither suite is in the bar: each builds the programs with
       whole-program optimisation several times over. The suites write
       nothing into the tree and leave the user's own installation
@@ -742,10 +746,12 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <li class="listitem"><p class="para">The installer's suite,
           <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, and
           <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> on a
-          Windows machine.</p>
+          Windows machine, one's own or, by
+          <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code>,
+          GitHub's.</p>
 </li>
 <li class="listitem"><p class="para">The workflow, started by hand for the pushed commit, and
-          all six of its legs waited for.</p>
+          all five of its legs waited for.</p>
 </li>
 <li class="listitem"><p class="para">The upload: <b class="command">tools/<wbr>publish-<wbr>install.s<span class="nb">h --r</span>un
           <var class="replaceable">id</var></b>, with
@@ -788,7 +794,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <section id="dev-release-must-trust" class="section">
 <h3 class="title"><span class="label">17.12.2. </span>No Archive Is Built of a Seed That Does Not Come Out of the C++</h3>
 <p class="para">The programs of a release are built from the committed
-        seed, on six machines nobody watches. Whether that seed is what
+        seed, on five machines nobody watches. Whether that seed is what
         the sources say is asked once, before the first of them starts:
         the job <code class="literal">trust</code> runs
         <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code>, the job
@@ -872,14 +878,14 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         missing, like a missing archive.</p>
 </section>
 <section id="dev-release-must-six" class="section">
-<h3 class="title"><span class="label">17.12.7. </span>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</h3>
+<h3 class="title"><span class="label">17.12.7. </span>All Five Archives Go Up Together, the Pointer after Them, the Installers Last</h3>
 <p class="para">An installer reads <code class="filename made">latest</code>
         and then fetches what it names. If the pointer moved before the
         archives were there, or with one system's archive missing, a
         user of that system would get a failed download, or on macOS and
         Linux a build from the seed where a ready-made program was
         promised; on Windows, which has no other route, no
-        installation. So the upload stops when one of the six, or what
+        installation. So the upload stops when one of the five, or what
         belongs beside it, is not in
         <code class="filename made">dist/</code>, and its order is fixed:
         archives, then the version's checksums, without which no
@@ -913,8 +919,8 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </section>
 <section id="dev-release-must-commit" class="section">
 <h3 class="title"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</h3>
-<p class="para">The six archives are built by the workflow from the commit
-        it was started at; the seventh is made by the upload from the
+<p class="para">The five archives are built by the workflow from the commit
+        it was started at; the sixth is made by the upload from the
         tree it runs in. A release whose packages are newer than its
         compiler, or whose seed is not the one its programs came from,
         installs and then fails in ways no suite saw. The upload is run
@@ -1011,7 +1017,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
       <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> hold the
       installers and the archives together, by both routes on macOS and
       Linux. <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> holds the
-      license texts, the six archives being there, and the version
+      license texts, the five archives being there, and the version
       being new, and <code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> shows the rest.
       <code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> holds, after a
       release, that an archive is what its commit and its profile

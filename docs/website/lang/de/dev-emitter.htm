@@ -91,13 +91,14 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.14. </span>--no-tests lässt nur eine Funktion weg, die nichts nimmt</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.15. </span>Eine Operation fragt ihre Operanden, was sie sind</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.16. </span>Ein Wert, der einen Zweig verlässt, dominiert die Stelle, an der die Zweige zusammentreffen</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.17. </span>Der Frame wird freigegeben, nachdem das Ergebnis gelesen ist</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.18. </span>Ein Auffangpunkt wird vor dem eingerichtet, was er schützt</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.19. </span>Der JIT gibt nur dem einen Rumpf, was niemand definiert</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.20. </span>Eine Variable der Debug-Information steht an einem eigenen Stackplatz und sagt, ob er eine Adresse enthält</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.21. </span>Jede Instanz eines Generics hat in der Debug-Information einen eigenen Namen</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.22. </span>Ohne -g hat ein Modul keine Debug-Metadaten, und -g ändert keinen Code</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.23. </span>Das C++ sagt, was die IR sagt</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-wrapper"><span class="label">10.10.17. </span>Was eine werfende Routine liefert, hat auf beiden Seiten den Typ der Routine</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.18. </span>Der Frame wird freigegeben, nachdem das Ergebnis gelesen ist</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.19. </span>Ein Auffangpunkt wird vor dem eingerichtet, was er schützt</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.20. </span>Der JIT gibt nur dem einen Rumpf, was niemand definiert</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.21. </span>Eine Variable der Debug-Information steht an einem eigenen Stackplatz und sagt, ob er eine Adresse enthält</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.22. </span>Jede Instanz eines Generics hat in der Debug-Information einen eigenen Namen</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.23. </span>Ohne -g hat ein Modul keine Debug-Metadaten, und -g ändert keinen Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.24. </span>Das C++ sagt, was die IR sagt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>Was den Emitter sichert</a></li>
@@ -588,7 +589,7 @@ declare i32 @abs(i32)</pre>
           (<code class="function">get_or_<wbr>create_<wbr>local_page</code>), und seine Seite
           entsteht dort, wo etwas in ihr angelegt wird. Jeder Weg aus der
           Routine heraus gibt den Frame frei (<a class="xref" href="dev-memory.htm">Kapitel 8</a>,
-          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Abschnitt 10.10.17</a>).</p>
+          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Abschnitt 10.10.18</a>).</p>
 </li>
 <li class="listitem"><p class="para">Aus einem <code class="code">return f(...)</code>, das in
           <code class="code">f</code> selbst steht, wird ein Sprung an den Anfang des
@@ -925,7 +926,7 @@ entry:
         nirgends definiert ist, und beendet den Prozess mit Status 25
         (<code class="function">emit_jit_<wbr>missing</code>). C-Funktionen behalten
         ihre Deklarationen
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Abschnitt 10.10.19</a>).</p>
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Abschnitt 10.10.20</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">jit_clear_<wbr>thread_<wbr>locals</code> nimmt
         jeder globalen Variablen, die das Modul definiert, das Kennzeichen
@@ -1423,9 +1424,9 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
 </div>
 <p class="para">Die drei Regeln, die sich leicht brechen lassen, ohne dass eine
       Meldung erscheint, stehen unter „Was gelten muss“:
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Abschnitt 10.10.20</a>,
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Abschnitt 10.10.21</a> und
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Abschnitt 10.10.22</a>.</p>
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Abschnitt 10.10.21</a>,
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Abschnitt 10.10.22</a> und
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Abschnitt 10.10.23</a>.</p>
 <section id="dev-emitter-debug-views" class="section">
 <h3 class="title"><span class="label">10.8.1. </span>Die Ansichten der Typen aus der Standardbibliothek</h3>
 <p class="para"><span id="dev-emitter-debug-views-indexterm-1" class="indexterm"></span><span id="dev-emitter-debug-views-indexterm-2" class="indexterm"></span>Die Debug-Information beschreibt die Container, wie sie sind, und so
@@ -1454,7 +1455,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         Ansichten daher ohne jede Einstellung.</p>
 <p class="para">Beide erkennen Typen an ihren Namen, und das ist ein Grund,
         warum es für die Namen eine Regel gibt
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Abschnitt 10.10.21</a>). Wie die Editoren
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Abschnitt 10.10.22</a>). Wie die Editoren
         einen Debugger damit starten, steht in
         <a class="xref" href="dev-editors.htm">Kapitel 15</a>.</p>
 </section>
@@ -1791,7 +1792,8 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         (<code class="function">is_concept_<wbr>template</code>,
         <code class="function">is_uninstantiated_<wbr>template</code>, das eine Vorlage an
         dem Typparameter aus einem Buchstaben erkennt, der in ihrem Symbol
-        übrig ist), und <code class="function">emit_template_<wbr>stubs</code> gibt jeder
+        übrig ist, und <code class="function">signature_<wbr>has_<wbr>unbound_type</code>, das
+        sie am Typ eines Parameters erkennt, den nichts aufgelöst hat), und <code class="function">emit_template_<wbr>stubs</code> gibt jeder
         von ihnen, die am Ende noch deklariert ist, einen leeren Rumpf, der
         0 zurückgibt.</p>
 <p class="para">Die Typen einer Vorlage sind nicht aufgelöst; ein Rumpf, der aus
@@ -1982,8 +1984,37 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         (das in der IR den Stackplatz verlangt) und
         <code class="filename">tests/<wbr>regress/<wbr>value_<wbr>arms_<wbr>settle<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-emitter-must-wrapper" class="section">
+<h3 class="title"><span class="label">10.10.17. </span>Was eine werfende Routine liefert, hat auf beiden Seiten den Typ der Routine</h3>
+<p class="para"><span id="dev-emitter-must-wrapper-indexterm-1" class="indexterm"></span><span id="dev-emitter-must-wrapper-indexterm-2" class="indexterm"></span><span id="dev-emitter-must-wrapper-indexterm-3" class="indexterm"></span>Der Platz für das Ergebnis einer werfenden Routine besteht aus
+        einem Statusbyte und einem Feld von Bytes, und nichts im Modul sagt,
+        was in dem Feld liegt. Beide Seiten fragen deshalb den Plan.
+        <code class="function">store_<wbr>success</code> schreibt das Ergebnis, am Ende
+        eines Rumpfs und bei einem <code class="code">return</code> gleich: Ein Record, der
+        als seine Adresse ankommt, wird geladen und ganz kopiert, eine Zahl
+        oder eine Referenz wird gespeichert, wie sie ist, und eine Prozedur,
+        die nichts liefert, schreibt ihren Status.
+        <code class="function">try_success_<wbr>value</code> und die Zusammenführung eines
+        <code class="code">choose</code> lesen es mit dem Typ, den der Aufruf im Plan hat,
+        nie nach dem, was die Bindung sagt, und nie mit einer angenommenen
+        Breite. Das Feld beginnt bei Byte 1: Ein Record wird in einen eigenen
+        Platz kopiert, bevor irgendetwas seine Adresse nimmt, und jedes Laden
+        und Speichern dort ist mit der Ausrichtung 1 gekennzeichnet.</p>
+<p class="para">Jedes Versehen hier bleibt stumm. Die Adresse eines Records, die
+        statt des Records geschrieben wird, zeigt in den Frame, der gerade
+        verlassen wird; ein Record, der als 64-Bit-Zahl gelesen wird, hat leere
+        Felder; ein Status, den niemand geschrieben hat, ist das, was auf dem
+        Stack des Aufrufers lag. Ein Aufruf, der als nicht werfend geplant ist,
+        während die gerufene Routine wirft, bekommt gar keinen Platz. Wer einen
+        Weg hinzufügt, einen Aufruf aufzulösen, gibt deshalb den Fehler weiter,
+        den die Routine deklariert, bei einem Operator wie bei einer
+        Funktion. <code class="filename">tests/<wbr>regress/<wbr>throws_<wbr>success_<wbr>types<wbr>.scaly</code>
+        sichert die Ergebnisse Typ für Typ, und
+        <code class="filename">tests/<wbr>regress/<wbr>throws_<wbr>free_<wbr>operator<wbr>.scaly</code> die
+        Operatoren.</p>
+</section>
 <section id="dev-emitter-must-release" class="section">
-<h3 class="title"><span class="label">10.10.17. </span>Der Frame wird freigegeben, nachdem das Ergebnis gelesen ist</h3>
+<h3 class="title"><span class="label">10.10.18. </span>Der Frame wird freigegeben, nachdem das Ergebnis gelesen ist</h3>
 <p class="para"><code class="function">emit_release_<wbr>before_<wbr>return</code> stellt die
         Freigabe des Frames der Routine unmittelbar vor den
         Rückkehrbefehl, hinter alles, was den zurückzugebenden Wert
@@ -2002,7 +2033,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         mit gesetztem <code class="envar">SCALY_<wbr>POISON</code> ausgeführt wird.</p>
 </section>
 <section id="dev-emitter-must-catch" class="section">
-<h3 class="title"><span class="label">10.10.18. </span>Ein Auffangpunkt wird vor dem eingerichtet, was er schützt</h3>
+<h3 class="title"><span class="label">10.10.19. </span>Ein Auffangpunkt wird vor dem eingerichtet, was er schützt</h3>
 <p class="para"><span id="dev-emitter-must-catch-indexterm-1" class="indexterm"></span><code class="function">emit_try_<wbr>panic_<wbr>catch</code> erzeugt den Aufruf, der den
         Auffangpunkt anlegt, und das <code class="code">setjmp</code>, bevor die
         geschützte Operation erzeugt wird. Die Funktion, die als
@@ -2028,7 +2059,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         Routine lesen.</p>
 </section>
 <section id="dev-emitter-must-jit-stubs" class="section">
-<h3 class="title"><span class="label">10.10.19. </span>Der JIT gibt nur dem einen Rumpf, was niemand definiert</h3>
+<h3 class="title"><span class="label">10.10.20. </span>Der JIT gibt nur dem einen Rumpf, was niemand definiert</h3>
 <p class="para"><code class="function">emit_jit_<wbr>stubs</code> gibt einer deklarierten
         Funktion, deren Name ein Scaly-Symbol ist, nur dann einen Rumpf,
         wenn <code class="function">dlsym</code> sie im Prozess des Compilers
@@ -2054,7 +2085,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         Zeile des Stubs und den Status 25.</p>
 </section>
 <section id="dev-emitter-must-debug-slot" class="section">
-<h3 class="title"><span class="label">10.10.20. </span>Eine Variable der Debug-Information steht an einem eigenen Stackplatz und sagt, ob er eine Adresse enthält</h3>
+<h3 class="title"><span class="label">10.10.21. </span>Eine Variable der Debug-Information steht an einem eigenen Stackplatz und sagt, ob er eine Adresse enthält</h3>
 <p class="para"><code class="function">debug_<wbr>declare_<wbr>value</code> legt den Wert eines
         <code class="code">let</code>, eines Parameters oder einer Schleifenvariablen
         in einem Stackplatz ab, den <code class="function">entry_<wbr>alloca</code>
@@ -2080,7 +2111,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         werden die Werte gelesen.</p>
 </section>
 <section id="dev-emitter-must-debug-names" class="section">
-<h3 class="title"><span class="label">10.10.21. </span>Jede Instanz eines Generics hat in der Debug-Information einen eigenen Namen</h3>
+<h3 class="title"><span class="label">10.10.22. </span>Jede Instanz eines Generics hat in der Debug-Information einen eigenen Namen</h3>
 <p class="para"><code class="function">di_display_name</code> benennt einen Typ nach
         seiner lesbaren Form mit ihren Argumenten,
         <code class="code">Vector[int]</code>, und weicht auf das Symbol des Typs aus,
@@ -2108,7 +2139,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         Record desselben Namens in zwei Definitionen).</p>
 </section>
 <section id="dev-emitter-must-debug-gated" class="section">
-<h3 class="title"><span class="label">10.10.22. </span>Ohne -g hat ein Modul keine Debug-Metadaten, und -g ändert keinen Code</h3>
+<h3 class="title"><span class="label">10.10.23. </span>Ohne -g hat ein Modul keine Debug-Metadaten, und -g ändert keinen Code</h3>
 <p class="para">Nichts von der Debug-Information entsteht, wenn
         <code class="property">emit_debug_info</code> nicht eingeschaltet ist, und
         was nur unter <code class="option"><span class="nb">-g</span></code> gelesen wird, bleibt von dem
@@ -2128,7 +2159,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         Kennzeichen der Debug-Information.</p>
 </section>
 <section id="dev-emitter-must-cpp" class="section">
-<h3 class="title"><span class="label">10.10.23. </span>Das C++ sagt, was die IR sagt</h3>
+<h3 class="title"><span class="label">10.10.24. </span>Das C++ sagt, was die IR sagt</h3>
 <p class="para">Wer ändert, wie der LLVM-Emitter etwas auswertet, erweitert, im
         Speicher anordnet oder übergibt, ändert im selben Commit auch
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>,

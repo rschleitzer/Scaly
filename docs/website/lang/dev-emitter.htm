@@ -91,13 +91,14 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.14. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.15. </span>An Operation Asks Its Operands What They Are</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.16. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.23. </span>The C++ Says What the IR Says</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-wrapper"><span class="label">10.10.17. </span>What a Throwing Routine Answers Has the Type of the Routine on Both Sides</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.18. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.19. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.20. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.21. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.22. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.23. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.24. </span>The C++ Says What the IR Says</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
@@ -576,7 +577,7 @@ declare i32 @abs(i32)</pre>
           page is made where something is allocated on it; every
           way out of the routine releases it
           (<a class="xref" href="dev-memory.htm">Chapter 8</a>,
-          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.17</a>).</p>
+          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.18</a>).</p>
 </li>
 <li class="listitem"><p class="para">A <code class="code">return f(...)</code> written inside
           <code class="code">f</code> becomes a jump to the head of the body
@@ -917,7 +918,7 @@ entry:
         defined nowhere in this run and ends the process with
         status 25 (<code class="function">emit_jit_<wbr>missing</code>). C
         functions keep their declarations
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Section 10.10.19</a>).</p>
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Section 10.10.20</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">jit_clear_<wbr>thread_<wbr>locals</code>
         takes the thread-local mark off every global the module
@@ -1417,9 +1418,9 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
 </div>
 <p class="para">The three rules that are easy to break without any
       message are under "What Must Hold":
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Section 10.10.20</a>,
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.21</a> and
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Section 10.10.22</a>.</p>
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Section 10.10.21</a>,
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.22</a> and
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Section 10.10.23</a>.</p>
 <section id="dev-emitter-debug-views" class="section">
 <h3 class="title"><span class="label">10.8.1. </span>The Views of the Standard Library's Types</h3>
 <p class="para"><span id="dev-emitter-debug-views-indexterm-1" class="indexterm"></span><span id="dev-emitter-debug-views-indexterm-2" class="indexterm"></span>The debug information describes the containers as they
@@ -1450,7 +1451,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         debugger shows the views without a setting.</p>
 <p class="para">Both match types by their names, which is one reason
         the names are a rule
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.21</a>). How the
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.22</a>). How the
         editors start a debugger with them is in
         <a class="xref" href="dev-editors.htm">Chapter 15</a>.</p>
 </section>
@@ -1788,7 +1789,8 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         (<code class="function">is_concept_<wbr>template</code>,
         <code class="function">is_uninstantiated_<wbr>template</code>, which
         knows a template by the one-letter type parameter left in
-        its symbol), and
+        its symbol, and <code class="function">signature_<wbr>has_<wbr>unbound_type</code>,
+        which knows it by a parameter's type that nothing resolved), and
         <code class="function">emit_template_<wbr>stubs</code> gives whatever
         of them is still declared at the end an empty body that
         returns zero.</p>
@@ -1981,8 +1983,36 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         (which asks for the slot in the IR) and
         <code class="filename">tests/<wbr>regress/<wbr>value_<wbr>arms_<wbr>settle<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-emitter-must-wrapper" class="section">
+<h3 class="title"><span class="label">10.10.17. </span>What a Throwing Routine Answers Has the Type of the Routine on Both Sides</h3>
+<p class="para"><span id="dev-emitter-must-wrapper-indexterm-1" class="indexterm"></span><span id="dev-emitter-must-wrapper-indexterm-2" class="indexterm"></span><span id="dev-emitter-must-wrapper-indexterm-3" class="indexterm"></span>The slot of a throwing routine is a status byte and a field
+        of bytes, and nothing in the module says what lies in the field.
+        So both sides ask the plan. <code class="function">store_<wbr>success</code>
+        writes the answer, at the end of a body and at a
+        <code class="code">return</code> alike: a record that arrives as its address
+        is loaded and copied whole, a number or a reference is stored as
+        it is, and a procedure that answers nothing writes its status.
+        <code class="function">try_success_<wbr>value</code> and the merge of a
+        <code class="code">choose</code> read it by the type the call has in the plan,
+        never by what the binding says or by a width assumed. The field
+        begins at byte 1: a record is copied into a slot of its own
+        before anything takes its address, and every load and store there
+        is marked with alignment 1.</p>
+<p class="para">Every slip here is silent. The address of a record written
+        instead of the record points into the frame that is just being
+        left; a record read as a 64-bit number has empty fields; a status
+        nobody wrote is what lay on the caller's stack. A call that is
+        planned as one that cannot throw while its callee does gets no
+        slot at all, so whoever adds a way to resolve a call hands on the
+        error the routine declares, for an operator as for a
+        function.
+        <code class="filename">tests/<wbr>regress/<wbr>throws_<wbr>success_<wbr>types<wbr>.scaly</code>
+        holds the answers type by type, and
+        <code class="filename">tests/<wbr>regress/<wbr>throws_<wbr>free_<wbr>operator<wbr>.scaly</code> the
+        operators.</p>
+</section>
 <section id="dev-emitter-must-release" class="section">
-<h3 class="title"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</h3>
+<h3 class="title"><span class="label">10.10.18. </span>The Frame Is Released After the Result Is Read</h3>
 <p class="para"><code class="function">emit_release_<wbr>before_<wbr>return</code> places
         the release of the routine's frame directly in front of
         the return instruction, behind everything that reads the
@@ -2000,7 +2030,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         which is run under <code class="envar">SCALY_<wbr>POISON</code>.</p>
 </section>
 <section id="dev-emitter-must-catch" class="section">
-<h3 class="title"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</h3>
+<h3 class="title"><span class="label">10.10.19. </span>A Catch Point Is Installed Before What It Guards</h3>
 <p class="para"><span id="dev-emitter-must-catch-indexterm-1" class="indexterm"></span><code class="function">emit_try_<wbr>panic_<wbr>catch</code> emits the
         push of the catch point and the <code class="code">setjmp</code> before
         the guarded operation is emitted, and the function called
@@ -2027,7 +2057,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         jump.</p>
 </section>
 <section id="dev-emitter-must-jit-stubs" class="section">
-<h3 class="title"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</h3>
+<h3 class="title"><span class="label">10.10.20. </span>The JIT Gives a Body Only to What Nobody Defines</h3>
 <p class="para"><code class="function">emit_jit_<wbr>stubs</code> gives a body to a
         declared function whose name is a Scaly symbol only if
         <code class="function">dlsym</code> does not find it in the
@@ -2053,7 +2083,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         the stub's line and the status 25.</p>
 </section>
 <section id="dev-emitter-must-debug-slot" class="section">
-<h3 class="title"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</h3>
+<h3 class="title"><span class="label">10.10.21. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</h3>
 <p class="para"><code class="function">debug_<wbr>declare_<wbr>value</code> spills the
         value of a <code class="code">let</code>, a parameter or a loop
         variable into a slot made with
@@ -2081,7 +2111,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         read.</p>
 </section>
 <section id="dev-emitter-must-debug-names" class="section">
-<h3 class="title"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</h3>
+<h3 class="title"><span class="label">10.10.22. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</h3>
 <p class="para"><code class="function">di_display_name</code> names a type by
         its readable form with its arguments,
         <code class="code">Vector[int]</code>, and falls back to the type's
@@ -2110,7 +2140,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         (a record of the same name in two definitions).</p>
 </section>
 <section id="dev-emitter-must-debug-gated" class="section">
-<h3 class="title"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</h3>
+<h3 class="title"><span class="label">10.10.23. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</h3>
 <p class="para">Nothing of the debug information is built unless
         <code class="property">emit_debug_info</code> is set, and what
         is only read under <code class="option"><span class="nb">-g</span></code> stays apart from
@@ -2130,7 +2160,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         none of four marks of debug information.</p>
 </section>
 <section id="dev-emitter-must-cpp" class="section">
-<h3 class="title"><span class="label">10.10.23. </span>The C++ Says What the IR Says</h3>
+<h3 class="title"><span class="label">10.10.24. </span>The C++ Says What the IR Says</h3>
 <p class="para">A change to how the LLVM emitter evaluates, widens,
         lays out or passes something is a change to
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>

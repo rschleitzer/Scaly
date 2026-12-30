@@ -53,7 +53,7 @@
 <li class="section"><a href="dev-release.htm#dev-release-must-load"><span class="label">17.12.4. </span>Die ausgelieferten Programme laden nichts als die eigenen Bibliotheken des Systems</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>Ein mit Profil gebautes Programm ersetzt das aus dem Seed nur, wenn es dasselbe erzeugt und ein Programm im eigenen Prozess ausführt</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>Das Profil ist eine Eingabe eines Release und wird neben dem Archiv aufbewahrt</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>Alle fünf Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-checked"><span class="label">17.12.8. </span>Was sich nicht prüfen lässt, wird nicht installiert</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.9. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.10. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
@@ -65,14 +65,14 @@
 <li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>Was es sichert</a></li>
 </ol>
 </nav>
-<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>Ein Release von Scaly besteht aus sieben Archiven unter einer
-    Version: den drei Programmen für sechs Systeme, in die LLVM
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>Ein Release von Scaly besteht aus sechs Archiven unter einer
+    Version: den drei Programmen für fünf Systeme, in die LLVM
     hineingelinkt ist, und einem Archiv, das jedes System nimmt, mit den
     Paketen und dem Seed. Die Installationsskripte auf scaly.io holen sie
     (<a class="xref" href="install-installer.htm">Kapitel 2, „Die Installationsskripte, Schritt für Schritt“ im Buch <cite>Installation</cite></a>). Dieses Kapitel sagt, wie die
     Archive erzeugt werden und was in ihnen ist, wodurch ein Archiv
     dieselben Bytes hat, wenn es noch einmal erzeugt wird, was der Workflow
-    tut, der die sechs baut, und was das Skript tut, das alles auf die
+    tut, der die fünf baut, und was das Skript tut, das alles auf die
     Website bringt. Es beschreibt die Installationsskripte so, wie jemand
     sie kennen muss, der ein Release herausgibt, die Suite, die sie
     sichert, was festgelegt ist, und die Schritte in ihrer Reihenfolge.
@@ -82,7 +82,7 @@
     Website ist das von <a class="xref" href="dev-portal.htm">Kapitel 18</a>.</p>
 <section id="dev-release-what" class="section">
 <h2 class="title"><span class="label">17.1. </span>Woraus ein Release besteht</h2>
-<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Jedes Archiv trägt die Version in seinem Namen, und die sechs mit
+<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Jedes Archiv trägt die Version in seinem Namen, und die fünf mit
       Programmen tragen dazu das System, wie die Installationsskripte
       danach fragen:</p>
 <div class="informaltable">
@@ -100,10 +100,6 @@
               Homebrew</td>
 <td class="entry">das macOS des Runners, 26, für das Homebrew sein LLVM
               baut; keine Prüfung liest es ab</td>
-</tr>
-<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>darwin-<wbr>x86_64<wbr>.tar.gz</code></td>
-<td class="entry">dem Runner <code class="literal">macos-<wbr>15-<wbr>intel</code></td>
-<td class="entry">das macOS des Runners, 15, ebenso</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
 <td class="entry">einem Container mit AlmaLinux 9.8</td>
@@ -132,7 +128,7 @@
 </table>
 </div>
 </div>
-<p class="para">Neben jedem der sechs liegen zwei Dateien, mit denen es sich noch
+<p class="para">Neben jedem der fünf liegen zwei Dateien, mit denen es sich noch
       einmal erzeugen lässt: seine
       <code class="filename made">.buildinfo</code> und das Profil, mit dem
       die Programme optimiert wurden
@@ -182,9 +178,9 @@
 <pre class="programlisting">
 <code class="language-sh">tools/make-dist.sh [version] [outdir]     <span class="c"># default: the VERSION file, dist</span></code></pre>
 <pre class="screen">
-make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
+make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
   packages: scaly http https tls json compress pg redis h3 sqlite tds
-  publish with: tools/publish-install.sh 0.2.38</pre>
+  publish with: tools/publish-install.sh 0.2.39</pre>
 <p class="para">Im Archiv sind</p>
 <div class="itemizedlist">
 <ul>
@@ -389,7 +385,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </section>
 <section id="dev-release-workflow" class="section">
 <h2 class="title"><span class="label">17.6. </span>Der Workflow</h2>
-<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> baut die sechs
+<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> baut die fünf
       Archive mit den Programmen, jedes auf einem Rechner seines Systems,
       und sonst nichts. Er wird von Hand gestartet, für die Version aus der
       Datei <code class="filename">VERSION</code> oder eine, die ihm als Eingabe
@@ -485,13 +481,13 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           Archiv mit den Paketen und dem Seed, aus dem Quellbaum, in dem es
           läuft.</p>
 </li>
-<li class="listitem"><p class="para">Es sucht in <code class="filename made">dist/</code> die sechs
+<li class="listitem"><p class="para">Es sucht in <code class="filename made">dist/</code> die fünf
           Archive, zu jedem die Buildinfo und das Profil, das diese nennt,
           und bricht ab, wenn etwas davon fehlt, sofern nicht
           <code class="option"><span class="nb">--p</span>artial</code> angegeben ist.</p>
 </li>
-<li class="listitem"><p class="para">Es schreibt die Prüfsummen der sieben Archive und dessen, was
-          neben den sechs liegt, und fragt die Website nach denen der
+<li class="listitem"><p class="para">Es schreibt die Prüfsummen der sechs Archive und dessen, was
+          neben den fünf liegt, und fragt die Website nach denen der
           Version. Hat die Website sie, ist die Version veröffentlicht,
           und das Hochladen wird abgelehnt, sofern nicht
           <code class="option"><span class="nb">--o</span>verwrite</code> angegeben ist oder beide Byte für
@@ -689,6 +685,16 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
       <code class="envar">INSTALL_<wbr>WINDOWS_<wbr>ARCHIVES</code> nennt ein Verzeichnis mit den
       beiden schon erzeugten Archiven, für die Arbeit am
       Installationsskript, ohne sie jedes Mal zu bauen.</p>
+<p class="para"><span id="dev-release-gate-indexterm-7" class="indexterm"></span><span id="dev-release-gate-indexterm-8" class="indexterm"></span>Was
+      <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> für das
+      Installationsskript der Shell ist, ist
+      <code class="filename">tests/<wbr>install/<wbr>checks-<wbr>windows.sh</code> für das
+      andere: Archive von wenigen Bytes von einem Server auf dem Rechner,
+      und nichts wird gebaut. Wer keinen Windows-Rechner hat, startet
+      <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code> von Hand;
+      dieser Workflow führt beide Suiten auf Rechnern von GitHub aus, für
+      x64 und für arm64, und daneben die der Messlatte; er veröffentlicht
+      nichts.</p>
 <p class="para">Keine der beiden Suiten gehört zur Messlatte: Jede baut die
       Programme mehrmals und optimiert dabei jedes als ganzes Programm. Die
       Suiten schreiben nichts in den Quellbaum und lassen die eigene
@@ -786,10 +792,12 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <li class="listitem"><p class="para">Die Suite der Installationsskripte,
           <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, und
           <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> auf einem
-          Windows-Rechner.</p>
+          Windows-Rechner, dem eigenen oder, mit
+          <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code>, einem
+          von GitHub.</p>
 </li>
 <li class="listitem"><p class="para">Der Workflow, von Hand für den hochgeladenen Commit
-          gestartet; abgewartet werden alle sechs Stränge.</p>
+          gestartet; abgewartet werden alle fünf Stränge.</p>
 </li>
 <li class="listitem"><p class="para">Das Hochladen: <b class="command">tools/<wbr>publish-<wbr>install.s<span class="nb">h --r</span>un
           <var class="replaceable">ID</var></b>, zuerst mit
@@ -835,7 +843,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <section id="dev-release-must-trust" class="section">
 <h3 class="title"><span class="label">17.12.2. </span>Kein Archiv wird aus einem Seed gebaut, der nicht aus dem C++ herauskommt</h3>
 <p class="para">Die Programme eines Release werden aus dem eingecheckten Seed
-        gebaut, auf sechs Rechnern, denen niemand zusieht. Ob dieser Seed
+        gebaut, auf fünf Rechnern, denen niemand zusieht. Ob dieser Seed
         das ist, was die Quellen sagen, wird einmal gefragt, bevor der
         erste von ihnen beginnt: Der Job <code class="literal">trust</code> lässt
         <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> laufen, der Job
@@ -928,7 +936,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         das wie ein fehlendes Archiv.</p>
 </section>
 <section id="dev-release-must-six" class="section">
-<h3 class="title"><span class="label">17.12.7. </span>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</h3>
+<h3 class="title"><span class="label">17.12.7. </span>Alle fünf Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</h3>
 <p class="para">Ein Installationsskript liest
         <code class="filename made">latest</code> und holt dann, was dort
         steht. Rückte dieser Zeiger weiter, bevor die Archive da sind oder
@@ -937,7 +945,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         Linux einen Build aus dem Seed, wo ein fertiges Programm
         versprochen war, und unter Windows, das keinen anderen Weg hat,
         keine Installation. Deshalb bricht das Hochladen ab, wenn eines der
-        sechs oder etwas, das daneben gehört, nicht in
+        fünf oder etwas, das daneben gehört, nicht in
         <code class="filename made">dist/</code> liegt, und seine Reihenfolge
         ist fest: die Archive, dann die Prüfsummen der Version, ohne die kein
         Installationsskript sie installiert, dann der Zeiger, dann die
@@ -975,8 +983,8 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </section>
 <section id="dev-release-must-commit" class="section">
 <h3 class="title"><span class="label">17.12.9. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</h3>
-<p class="para">Die sechs Archive baut der Workflow aus dem Commit, bei dem er
-        gestartet wurde; das siebte erzeugt das Hochladen aus dem
+<p class="para">Die fünf Archive baut der Workflow aus dem Commit, bei dem er
+        gestartet wurde; das sechste erzeugt das Hochladen aus dem
         Quellbaum, in dem es läuft. Ein Release, dessen Pakete neuer sind
         als sein Compiler oder dessen Seed nicht der ist, aus dem seine
         Programme kamen, lässt sich installieren und scheitert dann auf
@@ -1082,7 +1090,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
       Installationsskripte und die Archive zusammenpassen, unter macOS und
       Linux auf beiden Wegen.
       <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> sichert die Texte der
-      Lizenz, dass die sechs Archive da sind und dass die Version neu ist,
+      Lizenz, dass die fünf Archive da sind und dass die Version neu ist,
       und <code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> zeigt das Übrige.
       <code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> sichert nach einem
       Release, dass ein Archiv das ist, was sein Commit und sein Profil

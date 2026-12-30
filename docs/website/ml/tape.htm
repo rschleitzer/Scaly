@@ -292,6 +292,12 @@ procedure backward(mutable loss: Value)
       every operation rounds to them. In another order the rounding falls
       in other places. The outcome does not change: both programs get 188
       of the 200 test points right.</p>
+<p class="para">The digits in the table are those of a processor that multiplies
+      and adds in one operation, with one rounding, as every arm64
+      processor does. A program for x86_64 rounds twice there, unless it is
+      built for a newer processor with
+      <b class="command"><span class="nb">-m</span>cpu=x86<span class="nb">-6</span>4<span class="nb">-v</span>3</b>, and so the losses this book
+      prints may differ in their last digits on such a machine.</p>
 <p class="para"><span id="tape-same-indexterm-3" class="indexterm"></span><span id="tape-same-indexterm-4" class="indexterm"></span><span id="tape-same-indexterm-5" class="indexterm"></span><span id="tape-same-indexterm-6" class="indexterm"></span>The tape is not free. It makes a second matrix for every value,
       and it also forms derivatives nobody needs, the ones by the points.
       For 50,000 learning steps it takes 1.65 seconds instead of 1.02, both

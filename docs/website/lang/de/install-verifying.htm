@@ -126,10 +126,10 @@
       nichts ausführen. Die Archive und ihre Prüfsummen sind
       gewöhnliche Dateien:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
-curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>.tar.gz
-curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>-darwin-arm64.tar.gz
-shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span></code></pre>
+<code class="language-sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>-darwin-arm64.tar.gz
+shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span></code></pre>
 <p class="para">Der letzte Befehl prüft jedes der beiden Archive an seiner Zeile in
       der Liste und gibt den Namen des Archivs mit
       <samp class="computeroutput">OK</samp> aus, oder mit
@@ -156,7 +156,7 @@ shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class=
       Verzeichnis <code class="filename made">downloads</code> und das
       Installationsskript neben diesem Verzeichnis:</p>
 <pre class="programlisting">
-<code class="language-sh">SCALY_INSTALL_BASE=<span class="s">"file://$PWD"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh install.sh</code></pre>
+<code class="language-sh">SCALY_INSTALL_BASE=<span class="s">"file://$PWD"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> sh install.sh</code></pre>
 <p class="para">So installiert auch der eigene Test des Installationsskripts, mit
       <b class="command">curl</b>: aus Archiven in einem Verzeichnis, samt
       Prüfsummen. Ohne <code class="envar">SCALY_<wbr>VERSION</code> sucht das
@@ -288,8 +288,8 @@ json.ll: OK</pre>
 <p class="para">In einer Arbeitskopie erledigt ein einziges Skript den ganzen
       Vergleich:</p>
 <pre class="programlisting">
-<code class="language-sh">tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
-tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> linux-x86_64</code></pre>
+<code class="language-sh">tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span>
+tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> linux-x86_64</code></pre>
 <p class="para">Die erste Zeile nimmt das Archiv für das System dieses Rechners, die
       zweite nennt eines. Das Skript holt das Archiv, dessen
       <code class="filename made">.buildinfo</code> und das Profil von scaly.io

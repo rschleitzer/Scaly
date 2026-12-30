@@ -38,7 +38,7 @@
 <li class="section"><a href="failures.htm#failures-stops"><span class="label">14.1. </span>What Stops a Program</a></li>
 <li class="section"><a href="failures.htm#failures-statuses"><span class="label">14.2. </span>The Statuses</a></li>
 <li class="section"><a href="failures.htm#failures-catch"><span class="label">14.3. </span>Catching a Failure</a><ol>
-<li class="section"><a href="failures.htm#failures-catch-care"><span class="label">14.3.1. </span>Four Things to Know About <code class="code">try</code> Today</a></li>
+<li class="section"><a href="failures.htm#failures-catch-care"><span class="label">14.3.1. </span>Three Things to Know About <code class="code">try</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="failures.htm#failures-thrown"><span class="label">14.4. </span>Thrown Errors Are Another Matter</a></li>
@@ -142,8 +142,8 @@ exit status 3</pre>
 <td class="entry">not caught</td>
 </tr>
 <tr class="row"><td class="entry">15</td>
-<td class="entry"><samp class="computeroutput">Array[]: index out of bounds</samp>, and likewise <code class="code">Vector[]</code> and <code class="code">Slice[]</code>, and <code class="code">at</code> and <code class="code">put</code> of the three, as in <samp class="computeroutput">Vector.put:</samp></td>
-<td class="entry">an index outside its container</td>
+<td class="entry"><samp class="computeroutput">Array[]: index out of bounds</samp>, <code class="code">array[]</code> for an array of fixed size, and likewise <code class="code">Vector[]</code> and <code class="code">Slice[]</code>, and <code class="code">at</code> and <code class="code">put</code> of the three, as in <samp class="computeroutput">Vector.put:</samp></td>
+<td class="entry">an index outside its container or its array</td>
 <td class="entry"><code class="code">OutOfBounds</code></td>
 </tr>
 <tr class="row"><td class="entry">18</td>
@@ -158,7 +158,7 @@ exit status 3</pre>
 </tr>
 <tr class="row"><td class="entry">21</td>
 <td class="entry"><samp class="computeroutput">Scaly: null unwrapped as ref in</samp></td>
-<td class="entry"><code class="code">as ref[T]</code> met a null</td>
+<td class="entry"><code class="code">as ref[T]</code> met a null, or <code class="code">unwrap()</code> an option that is nothing</td>
 <td class="entry"><code class="code">NullReference</code></td>
 </tr>
 <tr class="row"><td class="entry">22</td>
@@ -170,6 +170,11 @@ exit status 3</pre>
 <td class="entry"><samp class="computeroutput">Page.allocate_<wbr>oversized: out of memory asking for</samp>; <code class="code">Page.create_<wbr>stack_<wbr>bucket</code>, <code class="code">Page.create_<wbr>heap_<wbr>bucket</code> or <code class="code">Region<wbr>.deserialize</code> may stand in the place of the first name</td>
 <td class="entry">the system gave no more memory</td>
 <td class="entry"><code class="code">OutOfMemory</code></td>
+</tr>
+<tr class="row"><td class="entry">26</td>
+<td class="entry"><samp class="computeroutput">Scaly: integer division by zero in</samp></td>
+<td class="entry">an integer division, or the remainder of one, by zero</td>
+<td class="entry"><code class="code">DivisionByZero</code></td>
 </tr>
 <tr class="row"><td class="entry">103</td>
 <td class="entry"><samp class="computeroutput">Fiber<wbr>.create: stack mmap: refused, asked for</samp></td>
@@ -306,6 +311,9 @@ print "`third_or_zero(a)`"</code></pre>
 <tr class="row"><td class="entry"><code class="code">Deadlock</code></td>
 <td class="entry"><code class="code">what</code></td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">DivisionByZero</code></td>
+<td class="entry"><code class="code">where</code>: the routine, as a C string</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -330,75 +338,62 @@ print "going on"</code></pre>
 a null in _Z4x_of6OptionIR5PointE
 going on</pre>
 <section id="failures-catch-care" class="section">
-<h3 class="title"><span class="label">14.3.1. </span>Four Things to Know About <code class="code">try</code> Today</h3>
-<p class="para">What this section says is what the compiler of this book
-        does with a <code class="code">try</code>, each shown by a program. None of it
-        is a rule of the language to build a program on.</p>
-<p class="para"><em class="emphasis">Arms without an <code class="code">else</code> let the other
-        kinds through — silently.</em> Where a failure is of a kind
-        no arm names and there is no <code class="code">else</code>, the program is
-        neither stopped nor told: it goes on behind the
-        <code class="code">try</code>. Here an index is out of bounds, the one arm
-        waits for a null, and the function answers as if nothing had
-        happened:</p>
+<h3 class="title"><span class="label">14.3.1. </span>Three Things to Know About <code class="code">try</code></h3>
+<p class="para"><em class="emphasis">Arms take the kinds they name, and no
+        other.</em> Where a failure is of a kind no arm names and
+        there is no <code class="code">else</code>, it goes on as if the
+        <code class="code">try</code> were not there: to a <code class="code">try</code> further
+        out, and where there is none, it ends the program with its own
+        message and status. Here an index is out of bounds and the arm in
+        <code class="code">fourth</code> waits for a null; the caller names the right
+        kind the first time, and nobody does the second:</p>
 <pre class="programlisting">
 <code>function fourth(a: Array[int]) returns int
 {
     try let x a[3]
         when e: NullReference
             return 0 - 1
-    7
+    x
+}
+
+function fourth_or_index(a: Array[int]) returns int
+{
+    try let x fourth(a)
+        when e: OutOfBounds
+            return e.index as int
+    x
 }
 
 var a Array[int]()
 a.add(1)
-print "went on and answered `fourth(a)`"</code></pre>
+print "`fourth_or_index(a)`"
+print "`fourth(a)`"</code></pre>
 <pre class="screen">
-went on and answered 7</pre>
-<p class="para">So end a <code class="code">try</code> that catches failures with an
-        <code class="code">else</code>, unless its arms name every kind the operation
-        can fail with.</p>
-<p class="para"><em class="emphasis">A branch that does not leave goes on without a
-        value.</em> After a caught failure the binding of the
-        <code class="code">try</code> was never given a value. A branch that returns,
-        as the one in <code class="code">third_<wbr>or_zero</code> above does, never meets
-        it. A branch that only prints and lets the program run on to a
-        line that reads the binding reads a number without meaning: the
-        program below printed a different one at each
-        <b class="command">scal<span class="nb">y r</span>un</b>.</p>
-<pre class="programlisting fragment">
+$ scaly run unnamed.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+3
+exit status 15</pre>
+<p class="para">A <code class="code">try</code> that must let no failure pass ends with an
+        <code class="code">else</code>.</p>
+<p class="para"><em class="emphasis">A branch that does not leave goes on with
+        zero.</em> Behind a caught failure or a thrown error the
+        binding of the <code class="code">try</code> was given no value by the
+        operation. A branch that returns, as the one in
+        <code class="code">third_<wbr>or_zero</code> above does, never meets it. Where a
+        branch lets the routine run on, the binding holds zero: 0,
+        <code class="code">false</code>, null, an empty text, a record of such
+        fields. That is no value the operation answered, so let the branch
+        leave, or note that it ran:</p>
+<pre class="programlisting">
 <code>var a Array[int]()
 a.add(1)
 try let x a[3]
 else
     print "no such slot"
 print "x is `x`"</code></pre>
-<p class="para"><em class="emphasis">Arms together with an <code class="code">else</code> belong in a
-        routine.</em> Among the statements of a program itself, a
-        <code class="code">try</code> with a <code class="code">when</code> arm and an
-        <code class="code">else</code> is more than <b class="command">scal<span class="nb">y r</span>un</b>
-        manages today, whether it catches a failure or handles a thrown
-        error. It does not refuse the program; it fails itself, with
-        status 134 and a message meant for its makers:</p>
-<pre class="programlisting fragment">
-<code>var a Array[int]()
-a.add(1)
-try let x a[3]
-    when e: NullReference
-        print "a null"
-    else
-        print "something else"
-print "going on"</code></pre>
-<pre class="programlisting fragment">
-<code>Basic Block in function 'main' does not have terminator!
-label %try.unmatched
-LLVM ERROR: Broken module found, compilation aborted!</code></pre>
-<p class="para"><b class="command">scal<span class="nb">y b</span>uild</b> built the same program, and
-        what it built caught the failure in its <code class="code">else</code>. The
-        same lines inside a procedure run and catch under
-        <b class="command">scal<span class="nb">y r</span>un</b> too. At the top level, arms alone
-        work there, as the programs above show, and so does an
-        <code class="code">else</code> alone.</p>
+<pre class="screen">
+no such slot
+x is 0</pre>
 <p class="para"><em class="emphasis">A <code class="code">try</code> over a routine that
         <code class="code">throws</code> handles what the routine throws, and no
         failure.</em> Its <code class="code">else</code> takes the thrown error
@@ -526,11 +521,11 @@ function checked(n: int) returns int
 print "`checked(5)`, `checked(0)` and `checked(12)`"</code></pre>
 <pre class="screen">
 5, 0 and 9</pre>
-<p class="para">The <code class="code">else</code> is not to be left out here either. The
-      compiler of this book accepted a <code class="code">try</code> over
-      <code class="code">check</code> that had the one arm for <code class="code">TooLong</code>
-      and no <code class="code">else</code>, and an <code class="code">Empty</code> error then ran
-      that arm, with its own value in the arm's binding.</p>
+<p class="para">The <code class="code">else</code> may be left out only where the arms name
+      every variant. With the one arm for <code class="code">TooLong</code> and no
+      <code class="code">else</code>, the compiler refuses the <code class="code">try</code> and
+      names what is missing: <samp class="computeroutput">this try has no arm for Empty
+      of Problem</samp>.</p>
 <p class="para">The difference is in who must act. A thrown error is the
       routine's way to say <span class="quote">“this can happen, deal with it”</span>,
       and it is the right way for whatever a caller can be expected to
@@ -653,7 +648,7 @@ exit status 15</pre>
 </section>
 <section id="failures-not-caught" class="section">
 <h2 class="title"><span class="label">14.7. </span>What Cannot Be Caught</h2>
-<p class="para"><span id="failures-not-caught-indexterm-1" class="indexterm"></span>A <code class="code">try</code> catches the seven kinds of
+<p class="para"><span id="failures-not-caught-indexterm-1" class="indexterm"></span>A <code class="code">try</code> catches the eight kinds of
       <a class="xref" href="failures.htm#failures-catch">Section 14.3</a>. The other failures Scaly notices
       — those the table of statuses calls not caught — end the program
       whatever <code class="code">try</code> stands around them. And where the system
@@ -699,23 +694,37 @@ let zero 0.0
 print "`more` and `1.0 / zero`"</code></pre>
 <pre class="screen">
 -9223372036854775808 and inf</pre>
-<p class="para">An integer that grows beyond its type wraps around; a
-      floating-point division by zero answers infinity. Two more have
-      no result worth the name. An <em class="emphasis">integer</em> division
-      by zero is not checked: on the machine this book's programs ran
-      on, a program that divided 7 by a zero went on and printed a
-      different number at each run. And <code class="code">unwrap()</code> on an
-      option that is nothing is not checked either: on an
-      <code class="code">Option[int]</code> that was <code class="code">None</code> it answered a
-      number without meaning, and the program ran on. Test a divisor
-      that can be zero, and ask an option with <code class="code">is_none()</code>,
-      or give <code class="code">unwrap_or</code> the value to answer in its
-      place.</p>
-<p class="para">Nor is every index checked. The check of
-      <a class="xref" href="failures.htm#failures-stops">Section 14.1</a> is that of the three containers;
-      the index of a fixed-size array, <code class="code">var buf int[2]</code>, is
-      not checked: a program that read <code class="code">buf[5]</code> went on with
-      whatever lay behind the array, a number without meaning.</p>
+<p class="para">An integer that grows beyond its type wraps around, and so does
+      the smallest number of a type divided by <code class="code"><span class="nb">-1</span></code>; a
+      floating-point division by zero answers infinity.</p>
+<p class="para"><span id="failures-unnoticed-indexterm-2" class="indexterm"></span>An <em class="emphasis">integer</em> division by zero has no
+      result to run on with, and is a failure like those of
+      <a class="xref" href="failures.htm#failures-stops">Section 14.1</a>. So are <code class="code">unwrap()</code> on an
+      option that is nothing and the index of a fixed-size array that lies
+      outside it:</p>
+<pre class="programlisting">
+<code>function share(total: int, heads: int) returns int
+    total / heads
+
+function share_or_nothing(total: int, heads: int) returns int
+{
+    try let s share(total, heads)
+        when d: DivisionByZero
+            return 0
+    s
+}
+
+print "`share_or_nothing(7, 0)`"
+print "`share(7, 0)`"</code></pre>
+<pre class="screen">
+$ scaly run share.scaly || echo "exit status $?"
+Scaly: integer division by zero in _Z5shareii
+0
+exit status 26</pre>
+<p class="para">What stays unnoticed is an access through a pointer: a
+      <code class="code">pointer[T]</code>, one taken from an array too, does not know
+      how many elements lie behind it, and <code class="code">p[i]</code> reads what is
+      there. A <code class="code">Slice</code> knows, and is checked.</p>
 </section>
 </section>
 </main>

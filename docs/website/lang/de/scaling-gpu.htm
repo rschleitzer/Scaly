@@ -255,12 +255,15 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</pre>
       nur ungefähr.</p>
 <p class="para">Die andere Hälfte des Versprechens betrifft Runden, in denen etwas
       schiefgeht. <span id="scaling-gpu-exact-indexterm-3" class="indexterm"></span>Auf dem Prozessor beendet ein Index außerhalb seines
-      Vektors das Programm mit dem Exit-Status 15, und auch eine Division durch
-      null beendet es. Eine Karte kann kein Programm beenden. Stattdessen
+      Vektors das Programm mit dem Exit-Status 15, eine ganzzahlige Division
+      durch null mit 26. Eine Karte kann kein Programm beenden. Stattdessen
       setzt ihre Runde ein Flag und berechnet nichts. Ist die Karte fertig und
       das Flag gesetzt, werden alle ihre Ergebnisse verworfen, und die
       Schleife läuft auf dem Prozessor – der in derselben Runde anhält wie
-      immer, mit demselben Exit-Status wie immer. Von
+      immer, mit demselben Exit-Status wie immer. Das Flag wird auch gesetzt,
+      wenn eine Runde auf etwas trifft, das nur der Prozessor berechnet, etwa
+      die kleinste Zahl, geteilt durch -1; dann läuft die Schleife auf dem
+      Prozessor einfach zu Ende. Von
       einer Schleife, die der Prozessor nicht zu Ende gebracht hätte, wird nie
       etwas behalten, was eine Karte berechnet hat.</p>
 <p class="para"><span id="scaling-gpu-exact-indexterm-4" class="indexterm"></span>Am ehesten würde eine Karte das Versprechen bei einer Summe

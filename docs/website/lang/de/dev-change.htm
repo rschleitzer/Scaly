@@ -349,15 +349,18 @@ published: json 0.2.0 is published and differs here:
 <section id="dev-change-ci" class="section">
 <h3 class="title"><span class="label">20.3.1. </span>Ein Push beweist nichts</h3>
 <p class="para"><span id="dev-change-ci-indexterm-1" class="indexterm"></span>Kein Workflow dieses Repositorys läuft, wenn ein Commit
-        hochgeladen wird. Die beiden, die es in
+        hochgeladen wird. Die drei, die es in
         <code class="filename">.github/<wbr>workflows/</code> gibt, werden von Hand
         gestartet: <code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> baut
         die Archive eines Release, nachdem er geprüft hat, dass der als
-        C++ geschriebene Compiler den Seed erzeugt; und
+        C++ geschriebene Compiler den Seed erzeugt;
+        <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code> führt
+        Suiten der Messlatte und die der Installationsskripte auf zwei
+        Windows-Rechnern aus (<a class="xref" href="dev-change.htm#dev-change-systems">Abschnitt 20.3.2</a>); und
         <code class="filename">.github/<wbr>workflows/<wbr>bench-<wbr>json.yml</code> misst ein
-        einzelnes Paket auf einem x86_64-Prozessor. Keiner der beiden
-        lässt eine Suite laufen. Steht neben einem Commit ein grüner
-        Haken, so sagt er, dass ein Archiv gebaut wurde.</p>
+        einzelnes Paket auf einem x86_64-Prozessor. Steht neben einem
+        Commit ein grüner Haken, so sagt er, dass einer von diesen dreien
+        gut ausging, und mehr nicht.</p>
 <p class="para">Es gibt also nichts, was eine Änderung abfängt, die ohne die
         Messlatte hochgeladen wurde. Der Nächste findet sie, wenn bei ihm
         die Messlatte rot ist, aus einem Grund, für den er nichts kann. Die Messlatte auf
@@ -558,7 +561,7 @@ published: json 0.2.0 is published and differs here:
 <li class="listitem"><p class="para"><code class="code">ref[T]</code> für einen Wert, den die Routine für ihren
           Aufrufer füllt, und <code class="code">ref[ref[X]?]</code>, wenn das, was sie
           füllt, selbst eine Referenz ist
-          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Abschnitt 7.11.9</a>);</p>
+          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Abschnitt 7.11.12</a>);</p>
 </li>
 <li class="listitem"><p class="para"><code class="code">ref[Page]</code> für eine Seite und
           <code class="code">Slice[T]</code> für einen Puffer mit seiner Länge.</p>

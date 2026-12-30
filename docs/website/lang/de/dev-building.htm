@@ -795,15 +795,17 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             des neuesten Toolsets und SDK, angehängt an
             <code class="envar">LIB</code> und <code class="envar">INCLUDE</code>
             (<a class="xref" href="dev-building.htm#dev-building-windows-names">Abschnitt 2.12.15</a>); das
-            Verzeichnis <code class="filename">tools<span class="nb">/w</span>in/</code> am Ende des
-            <code class="envar">PATH</code>; ein Python, das startet. Es setzt
+            Verzeichnis <code class="filename">tools/<wbr>win/<wbr>first/</code> am Anfang
+            des <code class="envar">PATH</code> und
+            <code class="filename">tools<span class="nb">/w</span>in/</code> an seinem Ende; ein Python,
+            das startet. Es setzt
             <code class="envar">SCALY_COFF</code> auf 1 und <code class="envar">SCALY_EXE</code>
             auf <code class="literal">.exe</code>; beide Variablen werden von den
             anderen Skripten abgefragt.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="filename">tools/<wbr>win<span class="nb">/a</span>r</code>, <code class="filename">tools/<wbr>win<span class="nb">/l</span>lc</code>, <code class="filename">tools/<wbr>win<span class="nb">/o</span>pt</code></dt>
+<dt class="term"><code class="filename">tools/<wbr>win/<wbr>first<span class="nb">/a</span>r</code>, <code class="filename">tools/<wbr>win<span class="nb">/l</span>lc</code>, <code class="filename">tools/<wbr>win<span class="nb">/o</span>pt</code></dt>
 <dd class="listitem"><p class="para">Drei Programme, die die Skripte unter diesem Namen
             aufrufen und die das Installationsprogramm nicht enthält,
             jedes nur ein paar Zeilen, die eines aufrufen, das darin
@@ -812,7 +814,12 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             <b class="command">clan<span class="nb">g -e</span>mit<span class="nb">-l</span>lvm</b>. Die letzten beiden
             nehmen nur die Argumente an, die ihnen die Skripte dieses
             Quellbaums übergeben, und lehnen jedes andere mit einer
-            Meldung ab. <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> lässt
+            Meldung ab. Das erste geht jedem anderen
+            <b class="command">ar</b> des Rechners vor: Das einer anderen
+            Toolchain nimmt Objektdateien für einen Prozessor, den es
+            nicht kennt, stillschweigend an und schreibt ein Archiv ohne
+            deren Symbole, und das Linken endet mit <code class="literal">undefined
+            symbol</code>. <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> lässt
             <code class="envar">LLC</code> und <code class="envar">OPT</code> auf sie zeigen,
             sofern die Variablen nicht gesetzt sind, und hat keinen
             Stellvertreter für <b class="command">llvm<span class="nb">-l</span>ink</b>.</p>

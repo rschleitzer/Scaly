@@ -144,8 +144,8 @@
 </section>
 <section id="install-what-systems" class="section">
 <h2 class="title"><span class="label">1.3. </span>The Systems, and What Each Gets</h2>
-<p class="para"><span id="install-what-systems-indexterm-1" class="indexterm"></span><span id="install-what-systems-indexterm-2" class="indexterm"></span>A version of the toolchain is seven archives. One is the same
-      for every system: the packages and the seed. The other six hold
+<p class="para"><span id="install-what-systems-indexterm-1" class="indexterm"></span><span id="install-what-systems-indexterm-2" class="indexterm"></span>A version of the toolchain is six archives. One is the same
+      for every system: the packages and the seed. The other five hold
       the programs, built for one system each:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -162,9 +162,6 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">version</var>-<wbr>darwin-<wbr>arm64<wbr>.tar.gz</code></td>
 <td class="entry">macOS 26 and newer on Apple silicon</td>
-</tr>
-<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">version</var>-<wbr>darwin-<wbr>x86_64<wbr>.tar.gz</code></td>
-<td class="entry">macOS 15 and newer on Intel</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">version</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
 <td class="entry">Linux with glibc 2.35 or newer on x86-64, on a
@@ -184,6 +181,9 @@
 </table>
 </div>
 </div>
+<p class="para"><span id="install-what-systems-indexterm-3" class="indexterm"></span>There is none for a Mac with an Intel processor: 0.2.38 was the
+      last version that had one, and it stays on the site. The installer
+      says so on such a Mac and names the line that installs it.</p>
 <p class="para">The Linux archives are built on AlmaLinux 9, the oldest
       system they are meant for, because a Linux program starts on the C
       library it was linked against and on newer ones. So they start on
@@ -191,7 +191,7 @@
       what is newer than these. RHEL 9 is in that list although its C
       library is called 2.34: it carries the function of 2.35 that the
       programs ask for.</p>
-<p class="para"><span id="install-what-systems-indexterm-3" class="indexterm"></span>The installer for macOS and Linux does not go by the name of a
+<p class="para"><span id="install-what-systems-indexterm-4" class="indexterm"></span>The installer for macOS and Linux does not go by the name of a
       system. It asks for the archive of the system and the processor
       the machine reports, unpacks it, and lets the compiler in it
       compile a program of one line. If that works, the programs are
@@ -258,7 +258,7 @@
 <tr class="row"><td class="entry"><code class="filename made">latest</code></td>
 <td class="entry">one line: the newest version</td>
 </tr>
-<tr class="row"><td class="entry">the seven archives</td>
+<tr class="row"><td class="entry">the six archives</td>
 <td class="entry">as the table above names them</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">SHA256SUMS-<wbr><var class="replaceable">version</var></code></td>
@@ -292,7 +292,7 @@
       <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>download/</code> shows the command for the
       system it is opened on.</p>
 <p class="para"><span id="install-what-where-indexterm-2" class="indexterm"></span>The toolchain has a version of its own, a number like
-      <code class="literal">0.2.38</code>. A version that is out does not change:
+      <code class="literal">0.2.39</code>. A version that is out does not change:
       its archives stay the bytes they were. An installer that is asked
       for no version reads <code class="filename made">latest</code> and
       takes what that names. The packages have versions of their own,

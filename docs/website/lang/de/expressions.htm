@@ -188,6 +188,18 @@
 </li>
 </ul>
 </div>
+<p class="para"><span id="expr-overview-indexterm-51" class="indexterm"></span>Zwei ganze Zahlen ergeben geteilt eine ganze Zahl:
+      <code class="literal">/</code> und <code class="literal">div</code> schneiden den Rest ab,
+      zur Null hin, und <code class="literal">%</code> und <code class="literal">mod</code>
+      liefern ihn, mit dem Vorzeichen der linken Seite
+      (<code class="literal"><span class="nb">-7</span> / 2</code> ist <code class="literal"><span class="nb">-3</span></code>,
+      <code class="literal"><span class="nb">-7</span> % 2</code> ist <code class="literal"><span class="nb">-1</span></code>). Ein Divisor, der
+      null ist, beendet das Programm mit Status 26 und lässt sich abfangen
+      (<a class="xref" href="failures.htm#failures-catch">Abschnitt 14.3</a>); einen, der als <code class="literal">0</code>
+      dasteht, lehnt der Compiler ab. Die kleinste Zahl eines Typs, geteilt
+      durch <code class="literal"><span class="nb">-1</span></code>, hat im Typ keinen Platz und springt auf
+      sich selbst zurück, ihr Rest ist 0. Dasselbe gilt für jede Spur (Lane)
+      eines Vektors, und es gilt auf jeder Zielplattform.</p>
 </section>
 <section id="category-LITERALS" class="section">
 <h2 class="title"><span class="label">19.2. </span>Literale</h2>

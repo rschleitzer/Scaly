@@ -276,34 +276,42 @@
 </li>
 <li class="section"><a href="dev-planner.htm#dev-planner-diagnostics"><span class="label">7.10. </span>Diagnostics and Exit Statuses</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-must"><span class="label">7.11. </span>What Must Hold</a><ol>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-diagnostic"><span class="label">7.11.1. </span>What Would Be Dropped Is a Diagnostic With Its Place</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-unknown"><span class="label">7.11.2. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-tuple"><span class="label">7.11.3. </span>A Method Named Without Its Tuple Is Not a Call</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-narrowing"><span class="label">7.11.4. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.5. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.6. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.7. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-option"><span class="label">7.11.8. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-through"><span class="label">7.11.9. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-address"><span class="label">7.11.10. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-reference"><span class="label">7.11.11. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-target"><span class="label">7.11.12. </span>An Assignment That Would Reach No Memory Is Reported</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.13. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.14. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-construction"><span class="label">7.11.15. </span>A Construction by Position Is Compared With the Fields, One by One</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.16. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.17. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.18. </span>An Instance a Match Names Is Planned</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.19. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.20. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.21. </span>One Symbol Has One Declaration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-identity"><span class="label">7.11.22. </span>A Planned Type Has Its Symbol From the Moment It Is Made</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-global"><span class="label">7.11.23. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-order"><span class="label">7.11.24. </span>A Global Is Planned Where the Walk Meets It, and Not Before</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-constant"><span class="label">7.11.25. </span>What a Global Begins With Folds Exactly, or It Is Refused</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.26. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.27. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.28. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-cover"><span class="label">7.11.1. </span>Arms Without an <code class="code">else</code> Are Held Against the Union</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-diagnostic"><span class="label">7.11.2. </span>What Would Be Dropped Is a Diagnostic With Its Place</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-unknown"><span class="label">7.11.3. </span>A Name That Resolves to Nothing Is Reported Wherever It Stands</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-condition"><span class="label">7.11.4. </span>A Condition Is a <code class="code">bool</code>, and a Routine's Name Is No Value</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-open-end"><span class="label">7.11.5. </span>A Value Is Answered on Every Path, and None Is Dropped</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-tuple"><span class="label">7.11.6. </span>A Method Named Without Its Tuple Is Not a Call</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-narrowing"><span class="label">7.11.7. </span>Reading Widens by Itself; a Write Into a Narrower Integer Takes a Cast</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.8. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.9. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.10. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-option"><span class="label">7.11.11. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-through"><span class="label">7.11.12. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-address"><span class="label">7.11.13. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-reference"><span class="label">7.11.14. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-target"><span class="label">7.11.15. </span>An Assignment That Would Reach No Memory Is Reported</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.16. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.17. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-construction"><span class="label">7.11.18. </span>A Construction by Position Is Compared With the Fields, One by One</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-payload"><span class="label">7.11.19. </span>A Variant's Payload Is Fitted to Its Arm, Wherever the Variant Is Built</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-closure"><span class="label">7.11.20. </span>A Lambda Where a Delegate Is Declared Becomes a Closure There</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.21. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.22. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.23. </span>An Instance a Match Names Is Planned</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-bindings"><span class="label">7.11.24. </span>An Instance Is Planned Under Its Own Bindings Alone</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-owner"><span class="label">7.11.25. </span>An Instance Belongs to the Namespace of Its Declaration, However It Is Called</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-parameter"><span class="label">7.11.26. </span>A Type Parameter Is Known by Its Missing Symbol, Not by One Letter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.27. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.28. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.29. </span>One Symbol Has One Declaration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-identity"><span class="label">7.11.30. </span>A Planned Type Has Its Symbol From the Moment It Is Made</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-global"><span class="label">7.11.31. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-order"><span class="label">7.11.32. </span>A Global Is Planned Where the Walk Meets It, and Not Before</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-constant"><span class="label">7.11.33. </span>What a Global Begins With Folds Exactly, or It Is Refused</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.34. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.35. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.36. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-planner.htm#dev-planner-tests"><span class="label">7.12. </span>The Tests That Hold the Pass</a></li>
@@ -470,13 +478,14 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.14. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.15. </span>An Operation Asks Its Operands What They Are</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.16. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.23. </span>The C++ Says What the IR Says</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-wrapper"><span class="label">10.10.17. </span>What a Throwing Routine Answers Has the Type of the Routine on Both Sides</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.18. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.19. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.20. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.21. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.22. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.23. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.24. </span>The C++ Says What the IR Says</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
@@ -571,7 +580,7 @@
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.18. </span>The Chain of Catch Points Goes With the Fiber at Every Crossing</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.19. </span>A Check Has a Fixture That Makes It Fail</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.20. </span>A <code class="code">try</code> Over a Call That Throws Is No Catch Point</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.21. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.21. </span>A Kind No Arm Names Goes Further Out Where There Is No <code class="code">else</code></a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.22. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></a></li>
 </ol>
 </li>
@@ -769,7 +778,7 @@
 <li class="section"><a href="dev-release.htm#dev-release-must-load"><span class="label">17.12.4. </span>The Programs Handed Out Load Nothing but the System's Own Libraries</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>A Profiled Program Replaces the Seed's Only If It Emits the Same and Runs a Program in Process</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>The Profile Is an Input of a Release and Is Kept beside the Archive</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Five Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-checked"><span class="label">17.12.8. </span>What Cannot Be Checked Is Not Installed</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.10. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>

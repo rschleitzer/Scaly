@@ -85,7 +85,7 @@ sh install.sh</code></pre>
       Strich, vor <b class="command">sh</b>, nicht vor
       <b class="command">curl</b>:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh</code></pre>
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> sh</code></pre>
 <p class="para">In der PowerShell wird eine Variable vor der Zeile gesetzt, und
       sie bleibt in diesem Fenster gesetzt:</p>
 <pre class="programlisting">
@@ -597,7 +597,14 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </li>
 <li class="listitem"><p class="para">Erst jetzt wird die installierte
           <code class="filename made">toolchain</code> beiseitegeschoben, die
-          neue bekommt ihren Namen, und die alte wird entfernt.</p>
+          neue bekommt ihren Namen, und die alte wird entfernt. Windows
+          benennt kein Verzeichnis um, solange ein Programm eine Datei darin
+          offen hält. Trifft das auf die installierte Toolchain zu – durch
+          einen Editor mit dem Sprachserver von Scaly oder eine REPL –, sagt
+          das Installationsskript das und endet, und die Toolchain bleibt,
+          wie sie war. Hält ein anderes
+          Programm noch das neue Verzeichnis offen, kopiert das Skript es an
+          seinen Platz.</p>
 </li>
 <li class="listitem"><p class="para"><span id="install-installer-windows-indexterm-5" class="indexterm"></span>Es legt im Präfix ein <code class="filename made">bin</code> an,
           wenn es dort keines gibt; dorthin legt
@@ -744,6 +751,11 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <li class="listitem"><p class="para">Das System ist weder macOS noch Linux; es gibt weder
           <b class="command">curl</b> noch <b class="command">wget</b>, oder es gibt
           kein <b class="command">tar</b>.</p>
+</li>
+<li class="listitem"><p class="para">Der Rechner ist ein Mac mit Intel-Prozessor
+          (<a class="xref" href="install-what.htm#install-what-systems">Abschnitt 1.3</a>), oder die Shell läuft auf
+          einem Mac mit Apple Silicon als Intel-Programm unter Rosetta: Die
+          Meldung enthält die Zeile, die stattdessen einzugeben ist.</p>
 </li>
 <li class="listitem"><p class="para">Der Lizenz wurde nicht zugestimmt, oder es gab kein Terminal,
           auf dem hätte gefragt werden können.</p>

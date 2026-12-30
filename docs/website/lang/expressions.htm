@@ -183,6 +183,17 @@
 </li>
 </ul>
 </div>
+<p class="para"><span id="expr-overview-indexterm-51" class="indexterm"></span>Two integers divide to an integer: <code class="literal">/</code> and
+      <code class="literal">div</code> cut off what is left over, towards zero, and
+      <code class="literal">%</code> and <code class="literal">mod</code> answer it, with the sign
+      of the left side (<code class="literal"><span class="nb">-7</span> / 2</code> is <code class="literal"><span class="nb">-3</span></code>,
+      <code class="literal"><span class="nb">-7</span> % 2</code> is <code class="literal"><span class="nb">-1</span></code>). A divisor that is
+      zero ends the program with status 26 and can be caught
+      (<a class="xref" href="failures.htm#failures-catch">Section 14.3</a>); one written as <code class="literal">0</code>
+      is refused by the compiler. The smallest number of a type divided by
+      <code class="literal"><span class="nb">-1</span></code> has no place in the type and wraps around to
+      itself, its remainder is 0. The same holds for each lane of a
+      vector, and it holds on every target.</p>
 </section>
 <section id="category-LITERALS" class="section">
 <h2 class="title"><span class="label">19.2. </span>Literals</h2>

@@ -56,7 +56,7 @@
       file <code class="filename made">VERSION</code> in it:</p>
 <pre class="screen">
 $ cat ~/.scaly/toolchain/VERSION
-0.2.38</pre>
+0.2.39</pre>
 <p class="para">On Windows the file is
       <code class="filename made">%USERPROFILE%\.scaly\toolchain\VERSION</code>.
       The programs have no option that prints it:
@@ -122,9 +122,9 @@ $ cat ~/.scaly/toolchain/VERSION
 <p class="para"><span id="install-keeping-version-indexterm-1" class="indexterm"></span><code class="envar">SCALY_<wbr>VERSION</code> names the version to install,
       newer or older than the one in place:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh</code></pre>
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> sh</code></pre>
 <pre class="programlisting">
-<code class="language-sh"><span class="e">$env</span>:SCALY_VERSION = <span class="s">'0.2.38'</span>; irm https://scaly.io/install.ps1 | iex</code></pre>
+<code class="language-sh"><span class="e">$env</span>:SCALY_VERSION = <span class="s">'0.2.39'</span>; irm https://scaly.io/install.ps1 | iex</code></pre>
 <p class="para">A version that is out does not change, so the same number is
       the same toolchain every time, and its archives are checked
       against the checksums of that version
@@ -143,7 +143,7 @@ $ cat ~/.scaly/toolchain/VERSION
 <p class="para"><span id="install-keeping-place-indexterm-1" class="indexterm"></span><span id="install-keeping-place-indexterm-2" class="indexterm"></span><code class="envar">SCALY_<wbr>PREFIX</code> names the directory Scaly is
       installed into:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX=<span class="s">"$HOME/scaly-0.2.38"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> SCALY_NO_MODIFY_PATH=<span class="n">1</span> sh</code></pre>
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX=<span class="s">"$HOME/scaly-0.2.39"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">39</span> SCALY_NO_MODIFY_PATH=<span class="n">1</span> sh</code></pre>
 <p class="para">The directory must be one you may write: the installer writes
       the prefix with your own rights and uses no
       <b class="command">sudo</b> for it. A toolchain in a prefix of its

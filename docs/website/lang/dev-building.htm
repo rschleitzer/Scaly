@@ -771,22 +771,29 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             and headers of the newest toolset and SDK, appended to
             <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>
             (<a class="xref" href="dev-building.htm#dev-building-windows-names">Section 2.12.15</a>); the
-            directory <code class="filename">tools<span class="nb">/w</span>in/</code> at the end of
-            the <code class="envar">PATH</code>; a Python that runs. It sets
+            directory <code class="filename">tools/<wbr>win/<wbr>first/</code> at the
+            front of the <code class="envar">PATH</code> and
+            <code class="filename">tools<span class="nb">/w</span>in/</code> at its end; a Python that
+            runs. It sets
             <code class="envar">SCALY_COFF</code> to 1 and
             <code class="envar">SCALY_EXE</code> to <code class="literal">.exe</code>,
             which the other scripts ask.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="filename">tools/<wbr>win<span class="nb">/a</span>r</code>, <code class="filename">tools/<wbr>win<span class="nb">/l</span>lc</code>, <code class="filename">tools/<wbr>win<span class="nb">/o</span>pt</code></dt>
+<dt class="term"><code class="filename">tools/<wbr>win/<wbr>first<span class="nb">/a</span>r</code>, <code class="filename">tools/<wbr>win<span class="nb">/l</span>lc</code>, <code class="filename">tools/<wbr>win<span class="nb">/o</span>pt</code></dt>
 <dd class="listitem"><p class="para">Three programs the scripts call by name and the
             installer does not have, each a few lines over one it
             has: <b class="command">llvm<span class="nb">-a</span>r</b>,
             <b class="command">clan<span class="nb">g -c</span></b> and
             <b class="command">clan<span class="nb">g -e</span>mit<span class="nb">-l</span>lvm</b>. The last two accept
             only the arguments the scripts of this tree give them and
-            refuse any other with a message.
+            refuse any other with a message. The first goes before
+            every other <b class="command">ar</b> of the machine: that of
+            another toolchain takes objects of a processor it does not
+            know without a word and writes an archive without their
+            symbols, and the link ends with <code class="literal">undefined
+            symbol</code>.
             <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> points
             <code class="envar">LLC</code> and <code class="envar">OPT</code> at them, unless
             they are set, and has no stand-in for
