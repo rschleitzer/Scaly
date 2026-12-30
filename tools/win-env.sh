@@ -14,10 +14,12 @@
 #            symptom is `LNK1181: cannot open input file 'ws2_32.lib'`.
 #   INCLUDE  the matching header directories, which clang's MSVC driver honours;
 #            without them a shim's `#include <winsock2.h>` is `file not found`.
-#   PATH     (again) tools/win at the END: `ar`, `llc` and `opt` stand-ins for
-#            the three names the bar's scripts call and this toolchain does not
-#            ship (llvm-ar, `clang -c`, `clang -emit-llvm`; each file says what
-#            it accepts). At the end, so a real one anywhere on PATH still wins.
+#   PATH     (again) tools/win at the END: `llc` and `opt`, stand-ins for two
+#            names the bar's scripts call and this toolchain does not ship
+#            (`clang -c`, `clang -emit-llvm`; each file says what it accepts).
+#            At the end, so a real one anywhere on PATH still wins.
+#            tools/win/first at the FRONT: `ar` is llvm-ar, whatever else has
+#            the name (tools/win/first/ar says why).
 #   PATH     (again) a real python3 when the one that resolves is the Microsoft
 #            Store stub, which prints an advertisement and exits 49: winget's
 #            Python.Python.3.13 lands under %LOCALAPPDATA%\Programs\Python and
@@ -106,6 +108,10 @@ SCALY_WIN_TOOLS="$(cygpath -u "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)")/w
 case ":$PATH:" in
   *":$SCALY_WIN_TOOLS:"*) ;;
   *) PATH="$PATH:$SCALY_WIN_TOOLS" ;;
+esac
+case ":$PATH:" in
+  *":$SCALY_WIN_TOOLS/first:"*) ;;
+  *) PATH="$SCALY_WIN_TOOLS/first:$PATH" ;;
 esac
 for t in ar llc opt; do
   if ! command -v "$t" >/dev/null 2>&1; then

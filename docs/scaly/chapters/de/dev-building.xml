@@ -739,15 +739,17 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             des neuesten Toolsets und SDK, angehängt an
             <envar>LIB</envar> und <envar>INCLUDE</envar>
             (<xref linkend="dev-building-windows-names"/>); das
-            Verzeichnis <filename>tools/win/</filename> am Ende des
-            <envar>PATH</envar>; ein Python, das startet. Es setzt
+            Verzeichnis <filename>tools/win/first/</filename> am Anfang
+            des <envar>PATH</envar> und
+            <filename>tools/win/</filename> an seinem Ende; ein Python,
+            das startet. Es setzt
             <envar>SCALY_COFF</envar> auf 1 und <envar>SCALY_EXE</envar>
             auf <literal>.exe</literal>; beide Variablen werden von den
             anderen Skripten abgefragt.</para>
         </listitem>
       </varlistentry>
       <varlistentry>
-        <term><filename>tools/win/ar</filename>, <filename>tools/win/llc</filename>, <filename>tools/win/opt</filename></term>
+        <term><filename>tools/win/first/ar</filename>, <filename>tools/win/llc</filename>, <filename>tools/win/opt</filename></term>
         <listitem>
           <para>Drei Programme, die die Skripte unter diesem Namen
             aufrufen und die das Installationsprogramm nicht enthält,
@@ -757,7 +759,12 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             <command>clang -emit-llvm</command>. Die letzten beiden
             nehmen nur die Argumente an, die ihnen die Skripte dieses
             Quellbaums übergeben, und lehnen jedes andere mit einer
-            Meldung ab. <filename>tools/llvm-env.sh</filename> lässt
+            Meldung ab. Das erste geht jedem anderen
+            <command>ar</command> des Rechners vor: Das einer anderen
+            Toolchain nimmt Objektdateien für einen Prozessor, den es
+            nicht kennt, stillschweigend an und schreibt ein Archiv ohne
+            deren Symbole, und das Linken endet mit <literal>undefined
+            symbol</literal>. <filename>tools/llvm-env.sh</filename> lässt
             <envar>LLC</envar> und <envar>OPT</envar> auf sie zeigen,
             sofern die Variablen nicht gesetzt sind, und hat keinen
             Stellvertreter für <command>llvm-link</command>.</para>

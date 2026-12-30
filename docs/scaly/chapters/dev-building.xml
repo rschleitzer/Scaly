@@ -715,15 +715,17 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             and headers of the newest toolset and SDK, appended to
             <envar>LIB</envar> and <envar>INCLUDE</envar>
             (<xref linkend="dev-building-windows-names"/>); the
-            directory <filename>tools/win/</filename> at the end of
-            the <envar>PATH</envar>; a Python that runs. It sets
+            directory <filename>tools/win/first/</filename> at the
+            front of the <envar>PATH</envar> and
+            <filename>tools/win/</filename> at its end; a Python that
+            runs. It sets
             <envar>SCALY_COFF</envar> to 1 and
             <envar>SCALY_EXE</envar> to <literal>.exe</literal>,
             which the other scripts ask.</para>
         </listitem>
       </varlistentry>
       <varlistentry>
-        <term><filename>tools/win/ar</filename>, <filename>tools/win/llc</filename>, <filename>tools/win/opt</filename></term>
+        <term><filename>tools/win/first/ar</filename>, <filename>tools/win/llc</filename>, <filename>tools/win/opt</filename></term>
         <listitem>
           <para>Three programs the scripts call by name and the
             installer does not have, each a few lines over one it
@@ -731,7 +733,12 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             <command>clang -c</command> and
             <command>clang -emit-llvm</command>. The last two accept
             only the arguments the scripts of this tree give them and
-            refuse any other with a message.
+            refuse any other with a message. The first goes before
+            every other <command>ar</command> of the machine: that of
+            another toolchain takes objects of a processor it does not
+            know without a word and writes an archive without their
+            symbols, and the link ends with <literal>undefined
+            symbol</literal>.
             <filename>tools/llvm-env.sh</filename> points
             <envar>LLC</envar> and <envar>OPT</envar> at them, unless
             they are set, and has no stand-in for

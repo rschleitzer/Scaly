@@ -1,0 +1,9 @@
+#!/bin/bash
+# `ar` for the Windows box. Git Bash ships no binutils, and the bar's scripts
+# call `ar rcs` by name; the LLVM installer ships llvm-ar, which reads and
+# writes the same archives (tools/win-archive.sh already builds the runtime
+# archive with it). tools/win-env.sh puts this directory at the FRONT of PATH:
+# an `ar` that some other toolchain brought (GNU's, for x86) takes an object of
+# another machine without a word, writes an archive without its symbols, and
+# the link ends with `undefined symbol`.
+exec llvm-ar "$@"

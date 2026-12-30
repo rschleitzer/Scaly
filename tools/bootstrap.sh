@@ -47,7 +47,7 @@ LINK="-L$LLVM_LIBDIR -l$LLVM_LIBNAME -lm"
 # the planner is bound in nesting depth. So there the main object is emitted
 # with -c and linked by hand through tools/win-link.sh, which is CI's rung 9
 # line (`-Xlinker -stack:67108864,1048576`, -lLLVM-C, -lws2_32, the archive).
-# `ar` is llvm-ar there (tools/win/ar, on PATH from tools/win-env.sh); a
+# `ar` is llvm-ar there (tools/win/first/ar, on PATH from tools/win-env.sh); a
 # `.a` archive is read by its magic, not its suffix.
 # ★Every stage is TWO programs over one package archive: scalyc (the compiler,
 # main.scaly) and its sibling scaly (the tool: REPL, run, build, test --

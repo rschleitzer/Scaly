@@ -121,9 +121,17 @@ SOFTWARE.
             if (Test-Path $latest) { $version = (Get-Content $latest -Raw).Trim() }
         } else {
             [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-            try { $version = ((Invoke-WebRequest -UseBasicParsing "$base/downloads/latest").Content | Out-String).Trim() } catch { $version = $null }
+            # Content is text only where the answer says that it is text; of
+            # another type Windows PowerShell hands over the bytes, and as
+            # text those are their numbers
+            try {
+                $said = (Invoke-WebRequest -UseBasicParsing "$base/downloads/latest").Content
+                if ($said -is [byte[]]) { $said = [System.Text.Encoding]::UTF8.GetString($said) }
+                $version = "$said".Trim()
+            } catch { $version = $null }
         }
-        if (-not $version) { throw "cannot read which version is the newest ($base ... latest) - set SCALY_VERSION to the version wanted" }
+        # ... and a page that some network puts in front of the site names none
+        if ($version -notmatch '^[0-9]+(\.[0-9]+)+$') { Say "error: cannot read which version is the newest ($base ... latest) - set SCALY_VERSION to the version wanted"; return }
     }
     $toolsMode = if ($env:SCALY_BUILD_TOOLS) { $env:SCALY_BUILD_TOOLS } else { 'install' }
 

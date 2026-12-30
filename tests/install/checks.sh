@@ -77,6 +77,7 @@ damage() {
 }
 
 base good
+base page;       printf '<!DOCTYPE html>\n<html><body>Please sign in.</body></html>\n' > "$D/latest"
 base none;       rm "$L"
 base broken;     mv "$L" "$L.500"
 base empty;      : > "$L"
@@ -143,6 +144,7 @@ for site in none broken; do
   stops "$site" "could not fetch $URL/$site/downloads/SHA256SUMS-$V" "$site"
   goes_on "$site, unchecked" "could not fetch $URL/$site/downloads/SHA256SUMS-$V" "$site" SCALY_UNCHECKED=1
 done
+stops page "names no version" page
 stops "none: the way round" "SCALY_UNCHECKED=1" none
 stops "none, SCALY_UNCHECKED=0" "could not fetch" none SCALY_UNCHECKED=0
 stops "a version that is not there" "is there such a version?" good SCALY_VERSION=9.9.8

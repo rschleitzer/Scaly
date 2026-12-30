@@ -201,6 +201,10 @@ jobs:
           echo "/tmp is $(cygpath -w /tmp)"
           . tools/win-env.sh
           echo "clang builds for $SCALY_WIN_TRIPLE: $(clang --version | head -1)"
+          # by these names the scripts call them; an `ar` of another toolchain
+          # makes archives without the symbols of this machine's objects
+          for t in ar llc opt clang python3 node; do echo "$t is $(command -v "$t" || echo missing)"; done
+          echo "every ar on the PATH: $(type -a -p ar | tr '\n' ' ')"
           case "$ARCH $SCALY_WIN_TRIPLE" in "arm64 aarch64-"*|"x86_64 x86_64-"*) ;; *) echo "this is not the machine the job is named after"; exit 1 ;; esac
 
       # ---- the installer -----------------------------------------------------

@@ -152,7 +152,8 @@ if [ -z "$VERSION" ]; then
   LATEST="$(mktemp)"
   fetch "$BASE_URL/downloads/latest" "$LATEST" || die "cannot read $BASE_URL/downloads/latest - set SCALY_VERSION to the version wanted"
   VERSION="$(tr -d ' \r\n' < "$LATEST")"; rm -f "$LATEST"
-  [ -n "$VERSION" ] || die "$BASE_URL/downloads/latest names no version"
+  # ... nor does a page that some network puts in front of the site
+  case "$VERSION" in ''|*[!0-9.]*) die "$BASE_URL/downloads/latest names no version - set SCALY_VERSION to the version wanted" ;; esac
 fi
 TARBALL="scaly-$VERSION.tar.gz"
 

@@ -7,6 +7,9 @@
 #   good       list, sums and programs as published: installed, no word of
 #              "not checked"; a SCALY_HOME that is set does not reach the
 #              programs while they are proved
+#   octets     the newest version and the list come as application/octet-stream
+#              (what a storage says of a file it was told no type of): installed
+#   page       a page of HTML in place of the newest version: stops
 #   missing    no list (404), a server that fails (500), an empty answer, a
 #              page of HTML in place of the list, no line for the packages, no
 #              line for the programs: the installer STOPS with status 1, says
@@ -92,6 +95,8 @@ damage() {
     "$L" > "$L.new" && mv "$L.new" "$L"
 }
 base good
+base octets;      : > "$D/latest.octets"; : > "$L.octets"
+base page;        printf '<!DOCTYPE html>\n<html><body>Please sign in.</body></html>\n' > "$D/latest"
 base none;        rm "$L"
 base broken;      mv "$L" "$L.500"
 base empty;       : > "$L"
@@ -150,6 +155,16 @@ if install good SCALY_HOME='C:\no-such-home'; then
 else
   bad "good: $(last)"
 fi
+
+# the newest version and the list, handed out as bytes and not as text
+before
+if install octets; then
+  says "scaly run: ok" && ! says "not checked" && [ -f "$P/toolchain/libexec/scaly.exe" ] && ok || bad "octets: $(last)"
+else
+  bad "octets: $(last)"
+fi
+# a page in place of the newest version: no version is made of it
+stops page "cannot read which version is the newest" page
 
 # missing
 for site in none broken; do
