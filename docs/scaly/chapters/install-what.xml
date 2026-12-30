@@ -108,8 +108,8 @@
 
   <section xml:id="install-what-systems">
     <title>The Systems, and What Each Gets</title>
-    <para><indexterm><primary>systems</primary></indexterm><indexterm><primary>archives of a version</primary></indexterm>A version of the toolchain is seven archives. One is the same
-      for every system: the packages and the seed. The other six hold
+    <para><indexterm><primary>systems</primary></indexterm><indexterm><primary>archives of a version</primary></indexterm>A version of the toolchain is six archives. One is the same
+      for every system: the packages and the seed. The other five hold
       the programs, built for one system each:</para>
     <informaltable>
       <tgroup cols="2">
@@ -132,10 +132,6 @@
             <entry>macOS 26 and newer on Apple silicon</entry>
           </row>
           <row>
-            <entry><filename role="made">scaly-<replaceable>version</replaceable>-darwin-x86_64.tar.gz</filename></entry>
-            <entry>macOS 15 and newer on Intel</entry>
-          </row>
-          <row>
             <entry><filename role="made">scaly-<replaceable>version</replaceable>-linux-x86_64.tar.gz</filename></entry>
             <entry>Linux with glibc 2.35 or newer on x86-64, on a
               processor of the level x86-64-v2 (SSE4.2 and POPCNT, which
@@ -156,6 +152,9 @@
         </tbody>
       </tgroup>
     </informaltable>
+    <para><indexterm><primary>Intel Mac</primary></indexterm>There is none for a Mac with an Intel processor: 0.2.38 was the
+      last version that had one, and it stays on the site. The installer
+      says so on such a Mac and names the line that installs it.</para>
     <para>The Linux archives are built on AlmaLinux 9, the oldest
       system they are meant for, because a Linux program starts on the C
       library it was linked against and on newer ones. So they start on
@@ -236,7 +235,7 @@
             <entry>one line: the newest version</entry>
           </row>
           <row>
-            <entry>the seven archives</entry>
+            <entry>the six archives</entry>
             <entry>as the table above names them</entry>
           </row>
           <row>

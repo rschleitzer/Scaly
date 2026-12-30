@@ -1,13 +1,13 @@
 <chapter xml:id="dev-release">
   <title>Ein Release</title>
-  <para><indexterm significance="preferred"><primary>Release</primary></indexterm><indexterm significance="preferred"><primary><filename>RELEASING.md</filename></primary></indexterm>Ein Release von Scaly besteht aus sieben Archiven unter einer
-    Version: den drei Programmen für sechs Systeme, in die LLVM
+  <para><indexterm significance="preferred"><primary>Release</primary></indexterm><indexterm significance="preferred"><primary><filename>RELEASING.md</filename></primary></indexterm>Ein Release von Scaly besteht aus sechs Archiven unter einer
+    Version: den drei Programmen für fünf Systeme, in die LLVM
     hineingelinkt ist, und einem Archiv, das jedes System nimmt, mit den
     Paketen und dem Seed. Die Installationsskripte auf scaly.io holen sie
     (<xref linkend="install-installer"/>). Dieses Kapitel sagt, wie die
     Archive erzeugt werden und was in ihnen ist, wodurch ein Archiv
     dieselben Bytes hat, wenn es noch einmal erzeugt wird, was der Workflow
-    tut, der die sechs baut, und was das Skript tut, das alles auf die
+    tut, der die fünf baut, und was das Skript tut, das alles auf die
     Website bringt. Es beschreibt die Installationsskripte so, wie jemand
     sie kennen muss, der ein Release herausgibt, die Suite, die sie
     sichert, was festgelegt ist, und die Schritte in ihrer Reihenfolge.
@@ -18,7 +18,7 @@
 
   <section xml:id="dev-release-what">
     <title>Woraus ein Release besteht</title>
-    <para><indexterm><primary>Release</primary><secondary>die Archive</secondary></indexterm>Jedes Archiv trägt die Version in seinem Namen, und die sechs mit
+    <para><indexterm><primary>Release</primary><secondary>die Archive</secondary></indexterm>Jedes Archiv trägt die Version in seinem Namen, und die fünf mit
       Programmen tragen dazu das System, wie die Installationsskripte
       danach fragen:</para>
     <informaltable>
@@ -40,11 +40,6 @@
               Homebrew</entry>
             <entry>das macOS des Runners, 26, für das Homebrew sein LLVM
               baut; keine Prüfung liest es ab</entry>
-          </row>
-          <row>
-            <entry><filename role="made">scaly-<replaceable>v</replaceable>-darwin-x86_64.tar.gz</filename></entry>
-            <entry>dem Runner <literal>macos-15-intel</literal></entry>
-            <entry>das macOS des Runners, 15, ebenso</entry>
           </row>
           <row>
             <entry><filename role="made">scaly-<replaceable>v</replaceable>-linux-x86_64.tar.gz</filename></entry>
@@ -77,7 +72,7 @@
         </tbody>
       </tgroup>
     </informaltable>
-    <para>Neben jedem der sechs liegen zwei Dateien, mit denen es sich noch
+    <para>Neben jedem der fünf liegen zwei Dateien, mit denen es sich noch
       einmal erzeugen lässt: seine
       <filename role="made">.buildinfo</filename> und das Profil, mit dem
       die Programme optimiert wurden
@@ -339,7 +334,7 @@
 
   <section xml:id="dev-release-workflow">
     <title>Der Workflow</title>
-    <para><indexterm significance="preferred"><primary><filename>.github/workflows/release.yml</filename></primary></indexterm><indexterm><primary>Release</primary><secondary>der Workflow</secondary></indexterm><filename>.github/workflows/release.yml</filename> baut die sechs
+    <para><indexterm significance="preferred"><primary><filename>.github/workflows/release.yml</filename></primary></indexterm><indexterm><primary>Release</primary><secondary>der Workflow</secondary></indexterm><filename>.github/workflows/release.yml</filename> baut die fünf
       Archive mit den Programmen, jedes auf einem Rechner seines Systems,
       und sonst nichts. Er wird von Hand gestartet, für die Version aus der
       Datei <filename>VERSION</filename> oder eine, die ihm als Eingabe
@@ -440,14 +435,14 @@
           läuft.</para>
       </listitem>
       <listitem>
-        <para>Es sucht in <filename role="made">dist/</filename> die sechs
+        <para>Es sucht in <filename role="made">dist/</filename> die fünf
           Archive, zu jedem die Buildinfo und das Profil, das diese nennt,
           und bricht ab, wenn etwas davon fehlt, sofern nicht
           <option>--partial</option> angegeben ist.</para>
       </listitem>
       <listitem>
-        <para>Es schreibt die Prüfsummen der sieben Archive und dessen, was
-          neben den sechs liegt, und fragt die Website nach denen der
+        <para>Es schreibt die Prüfsummen der sechs Archive und dessen, was
+          neben den fünf liegt, und fragt die Website nach denen der
           Version. Hat die Website sie, ist die Version veröffentlicht,
           und das Hochladen wird abgelehnt, sofern nicht
           <option>--overwrite</option> angegeben ist oder beide Byte für
@@ -776,7 +771,7 @@
       </listitem>
       <listitem>
         <para>Der Workflow, von Hand für den hochgeladenen Commit
-          gestartet; abgewartet werden alle sechs Stränge.</para>
+          gestartet; abgewartet werden alle fünf Stränge.</para>
       </listitem>
       <listitem>
         <para>Das Hochladen: <command>tools/publish-install.sh --run
@@ -826,7 +821,7 @@
     <section xml:id="dev-release-must-trust">
       <title>Kein Archiv wird aus einem Seed gebaut, der nicht aus dem C++ herauskommt</title>
       <para>Die Programme eines Release werden aus dem eingecheckten Seed
-        gebaut, auf sechs Rechnern, denen niemand zusieht. Ob dieser Seed
+        gebaut, auf fünf Rechnern, denen niemand zusieht. Ob dieser Seed
         das ist, was die Quellen sagen, wird einmal gefragt, bevor der
         erste von ihnen beginnt: Der Job <literal>trust</literal> lässt
         <filename>trust/check-gcc.sh</filename> laufen, der Job
@@ -924,7 +919,7 @@
     </section>
 
     <section xml:id="dev-release-must-six">
-      <title>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</title>
+      <title>Alle fünf Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</title>
       <para>Ein Installationsskript liest
         <filename role="made">latest</filename> und holt dann, was dort
         steht. Rückte dieser Zeiger weiter, bevor die Archive da sind oder
@@ -933,7 +928,7 @@
         Linux einen Build aus dem Seed, wo ein fertiges Programm
         versprochen war, und unter Windows, das keinen anderen Weg hat,
         keine Installation. Deshalb bricht das Hochladen ab, wenn eines der
-        sechs oder etwas, das daneben gehört, nicht in
+        fünf oder etwas, das daneben gehört, nicht in
         <filename role="made">dist/</filename> liegt, und seine Reihenfolge
         ist fest: die Archive, dann die Prüfsummen der Version, ohne die kein
         Installationsskript sie installiert, dann der Zeiger, dann die
@@ -973,8 +968,8 @@
 
     <section xml:id="dev-release-must-commit">
       <title>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</title>
-      <para>Die sechs Archive baut der Workflow aus dem Commit, bei dem er
-        gestartet wurde; das siebte erzeugt das Hochladen aus dem
+      <para>Die fünf Archive baut der Workflow aus dem Commit, bei dem er
+        gestartet wurde; das sechste erzeugt das Hochladen aus dem
         Quellbaum, in dem es läuft. Ein Release, dessen Pakete neuer sind
         als sein Compiler oder dessen Seed nicht der ist, aus dem seine
         Programme kamen, lässt sich installieren und scheitert dann auf
@@ -1085,7 +1080,7 @@
       Installationsskripte und die Archive zusammenpassen, unter macOS und
       Linux auf beiden Wegen.
       <filename>tools/publish-install.sh</filename> sichert die Texte der
-      Lizenz, dass die sechs Archive da sind und dass die Version neu ist,
+      Lizenz, dass die fünf Archive da sind und dass die Version neu ist,
       und <option>--dry-run</option> zeigt das Übrige.
       <filename>tools/verify-archive.sh</filename> sichert nach einem
       Release, dass ein Archiv das ist, was sein Commit und sein Profil

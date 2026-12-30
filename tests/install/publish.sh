@@ -41,7 +41,7 @@ echo '// one file' > "$X/packages/scalyc/0.2.1/scalyc/compiler/wasm_eh.cpp"
 for p in $(sed -n 's/^PACKAGES="\(.*\)"$/\1/p' "$ROOT/tools/make-dist.sh"); do
   mkdir -p "$X/packages/$p/0.0.1"; echo "; $p" > "$X/packages/$p/0.0.1/$p.scaly"
 done
-for a in darwin-arm64.tar.gz darwin-x86_64.tar.gz linux-aarch64.tar.gz linux-x86_64.tar.gz windows-arm64.zip windows-x86_64.zip; do
+for a in darwin-arm64.tar.gz linux-aarch64.tar.gz linux-x86_64.tar.gz windows-arm64.zip windows-x86_64.zip; do
   echo "$a" > "$X/dist/scaly-$V-$a"
   echo "profile none" > "$X/dist/scaly-$V-$a.buildinfo"
 done
@@ -98,7 +98,7 @@ if publish; then
   for f in $(awk '{ print $2 }' "$X/dist/SHA256SUMS"); do
     n="$(at "downloads/$f")"; [ -n "$n" ] && [ "$n" -lt "${mark:-0}" ] || late="$late $f"
   done
-  [ "$(wc -l < "$X/dist/SHA256SUMS" | tr -d ' ')" = 13 ] || late="$late the-list"
+  [ "$(wc -l < "$X/dist/SHA256SUMS" | tr -d ' ')" = 11 ] || late="$late the-list"
   [ "${mark:-0}" -lt "${latest:-0}" ] && [ "$(at downloads/SHA256SUMS)" -gt "${mark:-0}" ] || late="$late latest"
   [ "$(at install.sh)" -gt "${latest:-0}" ] && [ "$(at install.ps1)" -gt "${latest:-0}" ] || late="$late installers"
   [ -z "$late" ] && ok || bad "first: out of order or missing:$late"

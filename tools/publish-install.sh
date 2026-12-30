@@ -5,11 +5,11 @@
 #   - install.sh, install.ps1   -> s3://scaly.io/        (curl | sh, irm | iex)
 #   - LICENSE, THIRD-PARTY-LICENSES.txt, SHA256SUMS -> s3://scaly.io/downloads/
 #     (ours, those of what is linked into the programs, and the checksums of
-#     the seven files)
+#     the six files)
 #   - scaly-<ver>.tar.gz        -> s3://scaly.io/downloads/   (seed + packages + LICENSE),
 #                                  made here by tools/make-dist.sh
-#   - the SIX binary archives, every one found in dist/:
-#       scaly-<ver>-darwin-{arm64,x86_64}.tar.gz
+#   - the FIVE binary archives, every one found in dist/:
+#       scaly-<ver>-darwin-arm64.tar.gz
 #       scaly-<ver>-linux-{aarch64,x86_64}.tar.gz
 #       scaly-<ver>-windows-{arm64,x86_64}.zip
 #     They are built by the `release` workflow (gh workflow run release);
@@ -39,10 +39,10 @@
 #   version     default: the tree's VERSION file
 #   --overwrite replace a version that is published already (a published
 #               version does not change: for a botched upload only)
-#   --run <id>  fetch the six archives of that release run into dist/ (gh)
+#   --run <id>  fetch the five archives of that release run into dist/ (gh)
 #   --dry-run   say what would be uploaded, and whether the version is
 #               published already; upload and invalidate nothing
-#   --partial   go on although one of the six archives is missing
+#   --partial   go on although one of the five archives is missing
 set -e
 cd "$(dirname "$0")/.."
 VERSION="$(cat VERSION)"
@@ -112,7 +112,7 @@ tools/make-dist.sh "$VERSION"
 # that system) left in dist/.
 BINARIES=()
 MISSING=""
-for sys in darwin-arm64 darwin-x86_64 linux-aarch64 linux-x86_64; do
+for sys in darwin-arm64 linux-aarch64 linux-x86_64; do
   if [ -f "dist/scaly-$VERSION-$sys.tar.gz" ]; then BINARIES+=("dist/scaly-$VERSION-$sys.tar.gz"); else MISSING="$MISSING $sys"; fi
 done
 for sys in windows-arm64 windows-x86_64; do
@@ -131,12 +131,12 @@ done
 if [ -n "$MISSING" ]; then
   echo "publish-install: missing in dist/:$MISSING"
   if [ "$PARTIAL" != 1 ]; then
-    echo "publish-install: FAIL — all six archives are published together (--run <id> fetches them; --partial goes on without)"
+    echo "publish-install: FAIL — all five archives are published together (--run <id> fetches them; --partial goes on without)"
     exit 1
   fi
 fi
 
-# What a careful reader checks: SHA256SUMS of the seven files, in the form
+# What a careful reader checks: SHA256SUMS of the six files, in the form
 # `shasum -a 256 -c` reads; the same under the version's name: an older
 # version stays what it was and stays there.
 ( cd dist && shasum -a 256 "scaly-$VERSION.tar.gz" $(for b in "${BINARIES[@]}" "${EXTRAS[@]}"; do basename "$b"; done) | sed 's/ \*/  /' > SHA256SUMS )

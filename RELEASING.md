@@ -16,7 +16,6 @@ What goes out, what its numbers mean, and the steps in order.
 | archive | system |
 |---|---|
 | `scaly-<v>-darwin-arm64.tar.gz` | macOS 26 and newer, Apple silicon |
-| `scaly-<v>-darwin-x86_64.tar.gz` | macOS 15 and newer, Intel |
 | `scaly-<v>-linux-x86_64.tar.gz` | Linux with glibc 2.35 and newer (RHEL 9, Debian 12, Ubuntu 22.04), a processor of the level x86-64-v2 |
 | `scaly-<v>-linux-aarch64.tar.gz` | Linux with glibc 2.35 and newer, on arm64 |
 | `scaly-<v>-windows-x86_64.zip` | Windows 10 and newer |
@@ -82,15 +81,15 @@ declarations break.
    Windows machines, x64 and arm64; it publishes nothing.
 5. **The programs.** `gh workflow run release` first runs
    `trust/check-gcc.sh` (below, *The compiler as C++*) and goes no further
-   when the seed does not come out of the C++; then it builds the six archives on
+   when the seed does not come out of the C++; then it builds the five archives on
    GitHub's runners from the pushed commit (the version is the `VERSION`
    file's unless one is given) and hangs each on the GitHub release
-   `v<version>`, a prerelease so far. Wait for all six. It keeps no
+   `v<version>`, a prerelease so far. Wait for all five. It keeps no
    workflow artifacts — they count against the account's Actions storage —
    and refuses a version scaly.io already has.
 6. **The upload.** `tools/publish-install.sh --run <run id>` fetches the
    run's archives, makes the source archive of THIS tree, and uploads: the
-   seven files, then `SHA256SUMS-<version>` -- from there on the version is
+   six files, then `SHA256SUMS-<version>` -- from there on the version is
    published, and without it no installer installs it --, then
    `SHA256SUMS` and `downloads/latest`, the two installers last; then it
    marks the GitHub release as the latest. `--dry-run` shows the uploads,

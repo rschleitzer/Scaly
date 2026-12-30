@@ -39,7 +39,7 @@
 
     <section xml:id="tools-install-ready">
       <title>Fertig zum Ausführen, oder auf Ihrem Rechner gebaut</title>
-      <para>Für macOS auf Apple Silicon und auf Intel, für Linux auf arm64 und
+      <para>Für macOS auf Apple Silicon, für Linux auf arm64 und
         x86-64 und für Windows auf x64 und arm64 lädt das Installationsskript
         die Programme fertig zum Ausführen herunter;
         <xref linkend="install-what"/> nennt die Versionen jedes Systems, auf

@@ -754,6 +754,12 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           kein <command>tar</command>.</para>
       </listitem>
       <listitem>
+        <para>Der Rechner ist ein Mac mit Intel-Prozessor
+          (<xref linkend="install-what-systems"/>), oder die Shell läuft auf
+          einem Mac mit Apple Silicon als Intel-Programm unter Rosetta: Die
+          Meldung enthält die Zeile, die stattdessen einzugeben ist.</para>
+      </listitem>
+      <listitem>
         <para>Der Lizenz wurde nicht zugestimmt, oder es gab kein Terminal,
           auf dem hätte gefragt werden können.</para>
       </listitem>

@@ -11,7 +11,7 @@
 # tls, json, compress, pg, redis, h3, sqlite, tds) as sources.
 #
 # The programs are downloaded ready to run for
-#   macOS 26 (Apple silicon), macOS 15 and newer (Intel),
+#   macOS 26 (Apple silicon),
 #   Linux with glibc 2.35 or newer -- RHEL 9, Debian 12, Ubuntu 22.04 and
 #   later, NixOS too: the programs are given the C library's loader there
 #   (arm64, x86-64-v2)
@@ -20,6 +20,9 @@
 # Line Tools on macOS, clang through apt on Ubuntu -- and all that asks of you
 # is your password, once; SCALY_BUILD_TOOLS=skip leaves it out
 # (by hand: xcode-select --install; sudo apt install clang).
+#
+# For Macs with an Intel processor 0.2.38 is the last version; the script says
+# so there and names the line that installs it.
 #
 # On any other macOS or Linux, Scaly is BUILT here from its seed — the three
 # programs as LLVM IR — for which LLVM 21 must be present:
@@ -78,6 +81,17 @@ case "$OS" in
 esac
 
 SYSTEM="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
+# 0.2.38 has the last programs for Macs with an Intel processor. Whoever names
+# a version, or asks for the build from the seed, is taken at their word. A
+# shell under Rosetta calls itself x86_64 on Apple silicon too.
+if [ "$SYSTEM" = darwin-x86_64 ] && [ -z "$VERSION" ] && [ "${SCALY_FROM_SEED:-0}" != 1 ]; then
+  if [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" = 1 ]; then
+    die "this shell runs as an Intel program under Rosetta; for Apple silicon start the installer with
+  curl -fsSL $BASE_URL/install.sh | arch -arm64 /bin/sh"
+  fi
+  die "there are no programs for Macs with an Intel processor any more; 0.2.38 is the last version that has them:
+  curl -fsSL $BASE_URL/install.sh | SCALY_VERSION=0.2.38 sh"
+fi
 
 have curl || have wget || die "need curl or wget to download the distribution"
 have tar || die "need tar to unpack the distribution"

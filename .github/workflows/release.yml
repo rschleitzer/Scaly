@@ -1,9 +1,9 @@
-# The six binary archives the installers hand out, built natively, one runner
+# The five binary archives the installers hand out, built natively, one runner
 # per system — and nothing else. Dispatch by hand:
 #
 #   gh workflow run release                    # the version the tree's VERSION file names
 #   gh workflow run release -f version=0.1.1
-#   gh release download v<version> -D dist     # the six archives
+#   gh release download v<version> -D dist     # the five archives
 #
 # The archives are assets of a GitHub release `v<version>`, a PRERELEASE until
 # tools/publish-install.sh has put them on scaly.io and marks it the release.
@@ -17,9 +17,6 @@
 #
 # What it makes (the names docs/website/install.sh and install.ps1 ask for):
 #   scaly-<v>-darwin-arm64.tar.gz     macOS 26 (Tahoe) on Apple silicon
-#   scaly-<v>-darwin-x86_64.tar.gz    macOS on Intel — supported as long as
-#                                     Tahoe, the last macOS for Intel, gets
-#                                     security updates (decided 2026-10-04)
 #   scaly-<v>-linux-x86_64.tar.gz     glibc 2.34 and newer (RHEL 9, Debian 12,
 #                                     Ubuntu 22.04 ...), an x86-64-v2 CPU
 #   scaly-<v>-linux-aarch64.tar.gz    glibc 2.34 and newer
@@ -40,13 +37,16 @@
 #
 # NOT made here: scaly-<v>.tar.gz, the packages and the seed. It is the same
 # for every system and no build — tools/make-dist.sh on any machine, and
-# tools/publish-install.sh uploads all seven.
+# tools/publish-install.sh uploads all six.
 #
 # ★An archive runs on the system it was built on and newer ones, so each
 # build host is the OLDEST system we promise: for Linux an AlmaLinux 9
 # container (glibc 2.34; until 0.2.32 the Ubuntu 26.04 runner itself, glibc
-# 2.43), macOS 26 for Apple silicon. The Intel Mac leg runs on macos-15-intel — GitHub's last
-# Intel image — so that archive's floor is macOS 15, below what we promise.
+# 2.43), macOS 26 for Apple silicon.
+#
+# ★No archive for Intel Macs since 0.2.39 (0.2.38 has the last one): Homebrew
+# makes no packages for them any more, and a runner would compile LLVM itself
+# until its time is up. docs/website/install.sh says so on such a Mac.
 #
 # ★COST: every leg builds the compiler twice (the seed recipe, then with the
 # profile). Run it for a release, never per commit. The repository is public
@@ -117,7 +117,6 @@ jobs:
           - { system: linux-x86_64,  runner: ubuntu-24.04 }
           - { system: linux-aarch64, runner: ubuntu-24.04-arm }
           - { system: darwin-arm64,  runner: macos-26 }
-          - { system: darwin-x86_64, runner: macos-15-intel }
     steps:
       - uses: actions/checkout@v5
 

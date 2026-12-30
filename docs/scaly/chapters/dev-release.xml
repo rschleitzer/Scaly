@@ -1,12 +1,12 @@
 <chapter xml:id="dev-release">
   <title>A Release</title>
-  <para><indexterm significance="preferred"><primary>release</primary></indexterm><indexterm significance="preferred"><primary><filename>RELEASING.md</filename></primary></indexterm>A release of Scaly is seven archives under one version: the
-    three programs for six systems, with LLVM linked into them, and one
+  <para><indexterm significance="preferred"><primary>release</primary></indexterm><indexterm significance="preferred"><primary><filename>RELEASING.md</filename></primary></indexterm>A release of Scaly is six archives under one version: the
+    three programs for five systems, with LLVM linked into them, and one
     archive every system takes, the packages and the seed. The
     installers on scaly.io fetch them
     (<xref linkend="install-installer"/>). This chapter says how the
     archives are made and what is in them, what makes an archive the
-    same bytes when it is made again, the workflow that builds the six,
+    same bytes when it is made again, the workflow that builds the five,
     the script that puts everything on the site, the installers as
     whoever releases has to know them and the suite that holds them, the
     pins, and the steps in order. <filename>RELEASING.md</filename> at
@@ -17,7 +17,7 @@
 
   <section xml:id="dev-release-what">
     <title>What a Release Is Made Of</title>
-    <para><indexterm><primary>release</primary><secondary>the archives</secondary></indexterm>Every archive has the version in its name, and the six with
+    <para><indexterm><primary>release</primary><secondary>the archives</secondary></indexterm>Every archive has the version in its name, and the five with
       programs the system as the installers ask for it:</para>
     <informaltable>
       <tgroup cols="3">
@@ -38,11 +38,6 @@
               LLVM</entry>
             <entry>the runner's macOS, 26, for which Homebrew builds its
               LLVM; no check reads it</entry>
-          </row>
-          <row>
-            <entry><filename role="made">scaly-<replaceable>v</replaceable>-darwin-x86_64.tar.gz</filename></entry>
-            <entry>the runner <literal>macos-15-intel</literal></entry>
-            <entry>the runner's macOS, 15, likewise</entry>
           </row>
           <row>
             <entry><filename role="made">scaly-<replaceable>v</replaceable>-linux-x86_64.tar.gz</filename></entry>
@@ -73,7 +68,7 @@
         </tbody>
       </tgroup>
     </informaltable>
-    <para>Beside each of the six lie two files that make it again: its
+    <para>Beside each of the five lie two files that make it again: its
       <filename role="made">.buildinfo</filename> and the profile the
       programs were optimised with
       (<xref linkend="dev-release-repro"/>). Beside all of them lie the
@@ -318,7 +313,7 @@
   <section xml:id="dev-release-workflow">
     <title>The Workflow</title>
     <para><indexterm significance="preferred"><primary><filename>.github/workflows/release.yml</filename></primary></indexterm><indexterm><primary>release</primary><secondary>the workflow</secondary></indexterm><filename>.github/workflows/release.yml</filename> builds the
-      six archives of programs, each on a machine of its system, and
+      five archives of programs, each on a machine of its system, and
       nothing else. It is started by hand, for the version of the file
       <filename>VERSION</filename> or one given as its input
       <literal>version</literal>, and builds the commit it was started
@@ -412,13 +407,13 @@
       </listitem>
       <listitem>
         <para>It looks in <filename role="made">dist/</filename> for the
-          six archives, the build information of each and the profile
+          five archives, the build information of each and the profile
           that names, and stops when one is missing, unless
           <option>--partial</option> is given.</para>
       </listitem>
       <listitem>
-        <para>It writes the checksums of the seven archives and of
-          what lies beside the six, and asks the site for those of the
+        <para>It writes the checksums of the six archives and of
+          what lies beside the five, and asks the site for those of the
           version. Where the site has them, the version is published,
           and the upload is refused, unless
           <option>--overwrite</option> is given or the two are the same
@@ -730,7 +725,7 @@
       </listitem>
       <listitem>
         <para>The workflow, started by hand for the pushed commit, and
-          all six of its legs waited for.</para>
+          all five of its legs waited for.</para>
       </listitem>
       <listitem>
         <para>The upload: <command>tools/publish-install.sh --run
@@ -777,7 +772,7 @@
     <section xml:id="dev-release-must-trust">
       <title>No Archive Is Built of a Seed That Does Not Come Out of the C++</title>
       <para>The programs of a release are built from the committed
-        seed, on six machines nobody watches. Whether that seed is what
+        seed, on five machines nobody watches. Whether that seed is what
         the sources say is asked once, before the first of them starts:
         the job <literal>trust</literal> runs
         <filename>trust/check-gcc.sh</filename>, the job
@@ -866,14 +861,14 @@
     </section>
 
     <section xml:id="dev-release-must-six">
-      <title>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</title>
+      <title>All Five Archives Go Up Together, the Pointer after Them, the Installers Last</title>
       <para>An installer reads <filename role="made">latest</filename>
         and then fetches what it names. If the pointer moved before the
         archives were there, or with one system's archive missing, a
         user of that system would get a failed download, or on macOS and
         Linux a build from the seed where a ready-made program was
         promised; on Windows, which has no other route, no
-        installation. So the upload stops when one of the six, or what
+        installation. So the upload stops when one of the five, or what
         belongs beside it, is not in
         <filename role="made">dist/</filename>, and its order is fixed:
         archives, then the version's checksums, without which no
@@ -909,8 +904,8 @@
 
     <section xml:id="dev-release-must-commit">
       <title>The Archive of Packages and the Programs Are of One Commit</title>
-      <para>The six archives are built by the workflow from the commit
-        it was started at; the seventh is made by the upload from the
+      <para>The five archives are built by the workflow from the commit
+        it was started at; the sixth is made by the upload from the
         tree it runs in. A release whose packages are newer than its
         compiler, or whose seed is not the one its programs came from,
         installs and then fails in ways no suite saw. The upload is run
@@ -1012,7 +1007,7 @@
       <filename>tests/install/run-windows.sh</filename> hold the
       installers and the archives together, by both routes on macOS and
       Linux. <filename>tools/publish-install.sh</filename> holds the
-      license texts, the six archives being there, and the version
+      license texts, the five archives being there, and the version
       being new, and <option>--dry-run</option> shows the rest.
       <filename>tools/verify-archive.sh</filename> holds, after a
       release, that an archive is what its commit and its profile

@@ -111,9 +111,9 @@
 
   <section xml:id="install-what-systems">
     <title>Die Systeme, und was jedes bekommt</title>
-    <para><indexterm><primary>Systeme</primary></indexterm><indexterm><primary>Archive einer Version</primary></indexterm>Eine Version der Toolchain besteht aus sieben Archiven. Eines ist
+    <para><indexterm><primary>Systeme</primary></indexterm><indexterm><primary>Archive einer Version</primary></indexterm>Eine Version der Toolchain besteht aus sechs Archiven. Eines ist
       für alle Systeme gleich: Es enthält die Pakete und den Seed. Die
-      sechs anderen enthalten die Programme, jedes für ein System
+      fünf anderen enthalten die Programme, jedes für ein System
       gebaut:</para>
     <informaltable>
       <tgroup cols="2">
@@ -136,10 +136,6 @@
             <entry>macOS 26 und neuer auf Apple Silicon</entry>
           </row>
           <row>
-            <entry><filename role="made">scaly-<replaceable>Version</replaceable>-darwin-x86_64.tar.gz</filename></entry>
-            <entry>macOS 15 und neuer auf Intel</entry>
-          </row>
-          <row>
             <entry><filename role="made">scaly-<replaceable>Version</replaceable>-linux-x86_64.tar.gz</filename></entry>
             <entry>Linux mit glibc 2.35 oder neuer auf x86-64, auf einem
               Prozessor der Stufe x86-64-v2 (SSE4.2 und POPCNT, die
@@ -160,6 +156,10 @@
         </tbody>
       </tgroup>
     </informaltable>
+    <para><indexterm><primary>Intel-Mac</primary></indexterm>Für einen Mac mit Intel-Prozessor gibt es keines: 0.2.38 war die
+      letzte Version, die eines hatte, und sie bleibt auf der Website. Das
+      Installationsskript sagt das auf einem solchen Mac und nennt die
+      Zeile, mit der sie installiert wird.</para>
     <para>Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
       System, für das sie gedacht sind; denn ein Linux-Programm startet
       mit der C-Bibliothek, gegen die es gelinkt wurde, und mit neueren.
@@ -245,7 +245,7 @@
             <entry>eine Zeile: die neueste Version</entry>
           </row>
           <row>
-            <entry>die sieben Archive</entry>
+            <entry>die sechs Archive</entry>
             <entry>wie die Tabelle oben sie nennt</entry>
           </row>
           <row>

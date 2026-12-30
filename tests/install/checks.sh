@@ -18,6 +18,9 @@
 #              with SCALY_UNCHECKED=1 just the same
 #   nohash     a machine without sha256sum and shasum: stops, or goes on with
 #              SCALY_UNCHECKED=1
+#   intel      a Mac with an Intel processor: stops and names the last version
+#              that has programs for it, goes on where a version is named; a
+#              shell under Rosetta is told how to start the installer
 #   seed       on the route from the seed: a seed that is not the one its own
 #              list names, or that has no list, stops before anything is built
 # Nothing is fetched from anywhere else; HOME is a scratch directory.
@@ -172,6 +175,19 @@ for d in /usr/bin /bin /usr/sbin /sbin; do
 done
 stops nohash "neither sha256sum nor shasum" good PATH="$TMP/bin"
 goes_on "nohash, unchecked" "neither sha256sum nor shasum" good PATH="$TMP/bin" SCALY_UNCHECKED=1
+
+# intel: a uname and a sysctl that say what such a Mac says
+for m in intel rosetta; do
+  mkdir -p "$TMP/$m"
+  printf '#!/bin/sh\ncase "$1" in -s) echo Darwin ;; -m) echo x86_64 ;; *) echo Darwin ;; esac\n' > "$TMP/$m/uname"
+  chmod 755 "$TMP/$m/uname"
+done
+printf '#!/bin/sh\nexit 1\n' > "$TMP/intel/sysctl"
+printf '#!/bin/sh\necho 1\n' > "$TMP/rosetta/sysctl"
+chmod 755 "$TMP/intel/sysctl" "$TMP/rosetta/sysctl"
+stops intel "0.2.38 is the last version that has them" good PATH="$TMP/intel:$PATH"
+stops rosetta "runs as an Intel program under Rosetta" good PATH="$TMP/rosetta:$PATH"
+stops "intel, a version named" "is there such a version?" good PATH="$TMP/intel:$PATH" SCALY_VERSION=9.9.8
 
 # seed: an "LLVM" that is only there, since nothing of it is to be started
 mkdir -p "$TMP/llvm/bin" "$TMP/llvm/lib"

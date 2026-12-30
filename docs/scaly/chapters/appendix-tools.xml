@@ -36,7 +36,7 @@
 
     <section xml:id="tools-install-ready">
       <title>Ready to run, or built on your machine</title>
-      <para>For macOS on Apple silicon and on Intel, for Linux on arm64 and
+      <para>For macOS on Apple silicon, for Linux on arm64 and
         x86-64 and for Windows on x64 and arm64 the installer downloads the
         programs ready to run;
         <xref linkend="install-what"/> names the versions of each system
