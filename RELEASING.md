@@ -77,7 +77,9 @@ declarations break.
 3. **The version.** Raise `VERSION`, commit, push.
 4. **The installer gate.** `tests/install/run.sh` — archives of this tree
    into a scratch prefix by both routes (ready-made programs, the seed).
-   `tests/install/run-windows.sh` on a Windows machine.
+   `tests/install/run-windows.sh` on a Windows machine, or
+   `gh workflow run windows-check`: it and the suites of the bar on GitHub's
+   Windows machines, x64 and arm64; it publishes nothing.
 5. **The programs.** `gh workflow run release` first runs
    `trust/check-gcc.sh` (below, *The compiler as C++*) and goes no further
    when the seed does not come out of the C++; then it builds the six archives on

@@ -267,8 +267,8 @@
         <term><filename>.github/</filename>, <filename>.gitattributes</filename>, <filename>.gitignore</filename>, <filename>.vscode/</filename></term>
         <listitem>
           <para>What the tree says to the programs around it. Under
-            <filename>.github/workflows/</filename> lie two workflows,
-            both started by hand
+            <filename>.github/workflows/</filename> lie three workflows,
+            all started by hand
             (<xref linkend="dev-change-ci"/>,
             <xref linkend="dev-release-workflow"/>).
             <filename>.gitattributes</filename> is one rule,

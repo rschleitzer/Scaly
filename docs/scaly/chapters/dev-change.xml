@@ -289,14 +289,17 @@
     <section xml:id="dev-change-ci">
       <title>A Push Proves Nothing</title>
       <para><indexterm><primary>workflows, what they do not do</primary></indexterm>No workflow of this repository runs when a commit is pushed.
-        The two there are, in <filename>.github/workflows/</filename>,
-        are started by hand:
+        The three there are, in
+        <filename>.github/workflows/</filename>, are started by hand:
         <filename>.github/workflows/release.yml</filename> builds the
         archives of a release, once it has checked that the seed comes
-        out of the compiler written as C++; and
+        out of the compiler written as C++;
+        <filename>.github/workflows/windows-check.yml</filename> runs
+        suites of the bar and those of the installer on two Windows
+        machines (<xref linkend="dev-change-systems"/>); and
         <filename>.github/workflows/bench-json.yml</filename> measures
-        one package on an x86_64 processor. Neither runs a suite. A green mark beside a commit, where
-        there is one, says that an archive was built.</para>
+        one package on an x86_64 processor. A green mark beside a commit, where
+        there is one, says that one of these three ended well, and no more.</para>
       <para>So nothing catches a change that was pushed without the
         bar; the next person finds it, in a bar that is red for a reason
         that is not theirs. The bar on a machine is the gate, and it is

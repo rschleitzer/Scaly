@@ -1,0 +1,514 @@
+# The suites of tools/bar.sh that say something on Windows, and the suites of
+# the Windows installer, on GitHub's Windows machines -- for a change whose
+# author has none at hand, and before a release. Dispatch by hand:
+#
+#   gh workflow run windows-check                         # everything, x86_64 and arm64
+#   gh workflow run windows-check --ref <branch>
+#   gh workflow run windows-check -f arch=arm64 -f suites='lsp tool'
+#
+# It proves and PUBLISHES NOTHING: it reads the repository, needs no secret,
+# makes no release. What is left of a run are its logs, for three days.
+#
+# Two jobs an architecture, side by side:
+#   suites    bootstrap    tools/bootstrap.sh, stage 1 and stage 2
+#             seed         tools/seed.sh with that stage 2: its fixed point, the
+#                          AOT corpus, the language server's smoke -- and the
+#                          seven files it emits are the COMMITTED seed byte for
+#                          byte. One seed serves every target, so another text
+#                          is a finding; nothing is written into seed/.
+#             build        tools/build-from-seed.sh, always: the compiler, the
+#                          tool and the server the suites below are run with
+#             then one step a suite, each with its own time limit, each run
+#             whatever became of the ones before it
+#   install   install-checks   tests/install/checks-windows.sh: install.ps1
+#                              against a server on 127.0.0.1 whose list of
+#                              checksums is right, missing, empty, wrong
+#             install          tests/install/run-windows.sh: both archives made
+#                              of this tree, installed, and used
+#
+# A suite that cannot run here says SKIP and why; the summary shows those
+# lines, and a suite that skipped has held nothing. The last step fails the
+# job when a suite failed or came to no end.
+#
+# Not here: what the bar asks of other repositories (dazzle, tscaly), the
+# generated files (./mkp), the C++ in trust/ (a POSIX build; release.yml asks
+# it), and the published versions (tools/published.sh needs the history and is
+# the same on every system).
+name: windows-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      suites:
+        description: "all, or some of them, by name with blanks between: bootstrap seed regress selfhosted target wasm fiber escape pointer-report write-report task-plan gpu-plan gpu math tensor abi debuginfo jit aot lsp http json compress sqlite tds tls h3 pg redis tool tour book mlbook cluster install-checks install"
+        default: all
+      arch:
+        description: the machine
+        type: choice
+        default: both
+        options: [both, x86_64, arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.arch }} ${{ matrix.part }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'windows-11-arm' || 'windows-2025' }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.arch == 'both' && '["x86_64","arm64"]' || format('["{0}"]', inputs.arch)) }}
+        part: [suites, install]
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASKED: ${{ inputs.suites }}
+      PART: ${{ matrix.part }}
+      ARCH: ${{ matrix.arch }}
+      # tests/math/run.sh and the runners' own Python lines print more than ASCII
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # What every step below reads: where the logs go, and `suite`, which runs
+      # one suite and writes its verdict down.
+      - name: the suites asked for
+        id: asked
+        run: |
+          check="$(cygpath -u "$RUNNER_TEMP")/check"
+          mkdir -p "$check/logs" "$check/verdicts"
+          {
+            echo "CHECK=$check"
+            echo "CHECK_LOGS=$(cygpath -m "$check/logs")"
+            # one build cache for the run, as the bar has one
+            echo "SCALY_CACHE=$(cygpath -m "$check/cache")"
+          } >> "$GITHUB_ENV"
+
+          cat > "$check/suite.sh" <<'SUITE'
+          SUITES_suites="bootstrap seed regress selfhosted target wasm fiber escape pointer-report write-report task-plan gpu-plan gpu math tensor abi debuginfo jit aot lsp http json compress sqlite tds tls h3 pg redis tool tour book mlbook cluster"
+          SUITES_install="install-checks install"
+          if [ "$PART" = install ]; then MINE="$SUITES_install"; else MINE="$SUITES_suites"; fi
+          BIN="$PWD/scalyc/build/scalyc"
+          # asked <name>: was this suite asked for?
+          asked() { case " $ASKED " in *" all "*|*" $1 "*) return 0 ;; *) return 1 ;; esac; }
+          # suite <name> <minutes> <command...>: into logs/<name>.log, its end
+          # onto the page, its verdict into verdicts/<name>
+          suite() {
+            local name="$1" limit="$2" rc=0 st took p; shift 2
+            if [ "$name" != build ] && ! asked "$name"; then echo "$name: not asked for"; return 0; fi
+            st=$(date +%s)
+            echo "NO END" > "$CHECK/verdicts/$name"
+            /usr/bin/timeout -k 20 "${limit}m" "$@" < /dev/null > "$CHECK/logs/$name.log" 2>&1 || rc=$?
+            took=$(( $(date +%s) - st ))
+            if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then
+              echo "$name: no end after $limit minutes" >> "$CHECK/logs/$name.log"
+              # what the limit left behind would hold files of the next suite
+              for p in scalyc scaly scalyls scalyc_stage1 scalyc_stage2 scalyc_seed; do
+                taskkill //F //T //IM "$p.exe" > /dev/null 2>&1 || true
+              done
+            fi
+            if [ "$rc" = 0 ]; then
+              echo "ok $took" > "$CHECK/verdicts/$name"
+              tail -n 25 "$CHECK/logs/$name.log"
+            else
+              echo "FAIL($rc) $took" > "$CHECK/verdicts/$name"
+              tail -n 250 "$CHECK/logs/$name.log"
+              echo "::error::$name failed with status $rc after $took s"
+            fi
+            return "$rc"
+          }
+          SUITE
+
+          . "$check/suite.sh"
+          for s in $ASKED; do
+            case " all $SUITES_suites $SUITES_install " in *" $s "*) ;; *) echo "::error::there is no suite '$s'"; exit 1 ;; esac
+          done
+          any=no
+          for s in $MINE; do if asked "$s"; then any=yes; fi; done
+          echo "any=$any" >> "$GITHUB_OUTPUT"
+          echo "asked for: $ASKED; for this job: $any"
+
+      # LLVM as release.yml has it: clang from the standalone archive, unpacked
+      # and never installed, first on PATH for this job alone.
+      - name: LLVM 21.1.8, unpacked
+        if: steps.asked.outputs.any == 'yes'
+        run: |
+          case "$ARCH" in arm64) installer=LLVM-21.1.8-woa64.exe ;; *) installer=LLVM-21.1.8-win64.exe ;; esac
+          # outside the checkout: suites walk through that
+          cd "$(cygpath -u "$RUNNER_TEMP")"
+          command -v 7z > /dev/null || { echo "no 7z on this runner"; exit 1; }
+          curl -fsSL --retry 3 -o llvm21.exe \
+            "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/$installer"
+          # relative target: an argument that does not begin with `/` is left alone by MSYS
+          7z x -bso0 -bsp0 llvm21.exe -ollvm21
+          rm -f llvm21.exe
+          for f in bin/clang.exe bin/lld-link.exe bin/llvm-ar.exe bin/llvm-nm.exe bin/llvm-objdump.exe bin/llvm-profdata.exe bin/LLVM-C.dll lib/LLVM-C.lib; do
+            [ -f "llvm21/$f" ] || { echo "the archive did not yield $f"; ls llvm21 llvm21/bin | head -120; exit 1; }
+          done
+          cygpath -w "$PWD/llvm21/bin" >> "$GITHUB_PATH"
+          # named, or tests/platform.sh takes the LLVM the image has installed,
+          # which is of another version
+          echo "LLVM_LIBDIR=$PWD/llvm21/lib" >> "$GITHUB_ENV"
+          echo "LLVM_LIBNAME=LLVM-C" >> "$GITHUB_ENV"
+
+      # The installer's archive lacks the C++ headers (tools/wasmeh.sh) and
+      # llvm-pdbutil (tests/debuginfo); the release's tarball has both, and the
+      # static libraries the archive of programs is linked with. The `suites`
+      # job links the DLL, as a developer's build on Windows does.
+      - name: LLVM's headers, llvm-pdbutil, static libraries
+        if: steps.asked.outputs.any == 'yes'
+        run: |
+          case "$ARCH" in arm64) libs=aarch64 ;; *) libs=x86_64 ;; esac
+          name="clang+llvm-21.1.8-$libs-pc-windows-msvc"
+          cd "$(cygpath -u "$RUNNER_TEMP")"
+          dir="$PWD/llvm-static"
+          mkdir -p "$dir"
+          curl -fL --retry 3 -o llvm.tar.xz \
+            "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/$name.tar.xz"
+          if [ "$PART" = install ]; then
+            tar -xJf llvm.tar.xz -C "$dir" --strip-components=1 --wildcards "$name/lib/LLVM*.lib" "$name/bin/llvm-config.exe" "$name/include" \
+              || tar -xJf llvm.tar.xz -C "$dir" --strip-components=1 "$name/lib" "$name/bin/llvm-config.exe" "$name/include"
+            [ -f "$dir/lib/LLVMCore.lib" ] || { echo "no LLVMCore.lib after unpacking"; ls "$dir"; exit 1; }
+          else
+            tar -xJf llvm.tar.xz -C "$dir" --strip-components=1 "$name/include" "$name/bin/llvm-pdbutil.exe"
+            mkdir -p llvm21/include
+            for h in llvm llvm-c lld; do cp -R "$dir/include/$h" llvm21/include/; done
+            [ -f llvm21/bin/llvm-pdbutil.exe ] || cp "$dir/bin/llvm-pdbutil.exe" llvm21/bin/
+          fi
+          rm -f llvm.tar.xz
+          [ -f "$dir/include/llvm/Target/TargetMachine.h" ] || { echo "no C++ headers after unpacking"; ls "$dir"; exit 1; }
+
+      - name: python3, git, and what the machine is
+        if: steps.asked.outputs.any == 'yes'
+        run: |
+          # an installation of Python has python.exe and not always python3.exe,
+          # and Windows answers the second name with an advertisement
+          if ! python3 -c 'import sys' > /dev/null 2>&1; then
+            py="$(cygpath -u "$(python -c 'import sys; print(sys.executable)' | tr -d '\r')")"
+            cp "$py" "$(dirname "$py")/python3.exe"
+            hash -r
+          fi
+          python3 -c 'import sys, platform; print("python3", sys.version, platform.machine())'
+          # `scaly publish` commits, in repositories the suites make
+          git config --global user.name "windows-check"
+          git config --global user.email "windows-check@example.invalid"
+          echo "$(uname -sm), $(nproc) processors, $(git --version), $(bash --version | head -1)"
+          echo "/tmp is $(cygpath -w /tmp)"
+          . tools/win-env.sh
+          echo "clang builds for $SCALY_WIN_TRIPLE: $(clang --version | head -1)"
+          case "$ARCH $SCALY_WIN_TRIPLE" in "arm64 aarch64-"*|"x86_64 x86_64-"*) ;; *) echo "this is not the machine the job is named after"; exit 1 ;; esac
+
+      # ---- the installer -----------------------------------------------------
+      - name: install-checks
+        if: ${{ !cancelled() && matrix.part == 'install' && steps.asked.outputs.any == 'yes' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite install-checks 20 tests/install/checks-windows.sh
+      - name: install
+        if: ${{ !cancelled() && matrix.part == 'install' && steps.asked.outputs.any == 'yes' }}
+        timeout-minutes: 130
+        run: |
+          . "$CHECK/suite.sh"
+          suite install 120 env SCALY_STATIC_LLVM_DIR="$(cygpath -u "$RUNNER_TEMP")/llvm-static" tests/install/run-windows.sh
+
+      # ---- the compiler ------------------------------------------------------
+      - name: bootstrap
+        if: ${{ !cancelled() && matrix.part == 'suites' && steps.asked.outputs.any == 'yes' }}
+        timeout-minutes: 65
+        run: |
+          . "$CHECK/suite.sh"
+          cat > "$CHECK/bootstrap.sh" <<'BOOTSTRAP'
+          tools/bootstrap.sh > "$CHECK/logs/bootstrap-all.log" 2>&1; rc=$?
+          cat "$CHECK/logs/bootstrap-all.log"
+          [ "$rc" = 0 ] || exit "$rc"
+          grep -q '^bootstrap: OK' "$CHECK/logs/bootstrap-all.log" || { echo "bootstrap: no OK line"; exit 1; }
+          if grep -q 'Emitter:' "$CHECK/logs/bootstrap-all.log"; then echo "bootstrap: the emitter stopped somewhere"; exit 1; fi
+          BOOTSTRAP
+          suite bootstrap 60 bash "$CHECK/bootstrap.sh"
+      - name: seed
+        if: ${{ !cancelled() && matrix.part == 'suites' && steps.asked.outputs.any == 'yes' }}
+        timeout-minutes: 95
+        run: |
+          . "$CHECK/suite.sh"
+          cat > "$CHECK/seed.sh" <<'SEED'
+          # without a stage 2 (not asked for, or failed) tools/seed.sh bootstraps
+          tools/seed.sh /tmp/scalyc_stage2 /tmp/windows-check-seed || exit 1
+          rc=0
+          for f in main scaly_main scalyc scaly scalyls scalyls_main json; do
+            if cmp "/tmp/windows-check-seed/$f.ll" "seed/$f.ll"; then echo "seed: $f.ll is the committed one"
+            else
+              echo "seed: $f.ll DIFFERS from the committed one:"
+              diff "seed/$f.ll" "/tmp/windows-check-seed/$f.ll" | cut -c1-300 | head -n 30
+              rc=1
+            fi
+          done
+          [ "$rc" = 0 ] && echo "seed: all seven files are the committed seed, byte for byte"
+          exit "$rc"
+          SEED
+          suite seed 90 bash "$CHECK/seed.sh"
+      - name: build
+        id: build
+        if: ${{ !cancelled() && matrix.part == 'suites' && steps.asked.outputs.any == 'yes' }}
+        timeout-minutes: 80
+        run: |
+          . "$CHECK/suite.sh"
+          cat > "$CHECK/build.sh" <<'BUILD'
+          tools/build-from-seed.sh scalyc/build/scalyc || exit 1
+          # the packages' interfaces, into the cache: every suite reads them
+          tools/interfaces.sh scalyc/build/scalyc || exit 1
+          BUILD
+          suite build 75 bash "$CHECK/build.sh"
+
+      # ---- the suites, with that compiler ------------------------------------
+      - name: regress
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 65
+        run: |
+          . "$CHECK/suite.sh"
+          suite regress 60 tests/regress/run.sh "$BIN"
+      - name: selfhosted
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite selfhosted 30 tests/selfhosted/run.sh "$BIN"
+      - name: target
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite target 15 tests/target/run.sh "$BIN"
+      - name: wasm
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite wasm 30 tests/wasm/run.sh "$BIN"
+      - name: fiber
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite fiber 30 tests/fiber/run.sh "$BIN"
+      - name: escape
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite escape 20 tests/escape/run.sh "$BIN"
+      - name: pointer-report
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite pointer-report 20 tests/pointer-report/run.sh "$BIN"
+      - name: write-report
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite write-report 20 tests/write-report/run.sh "$BIN"
+      - name: task-plan
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite task-plan 20 tests/task-plan/run.sh "$BIN"
+      - name: gpu-plan
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite gpu-plan 20 tests/gpu-plan/run.sh "$BIN"
+      - name: gpu
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite gpu 20 tests/gpu/run.sh "$BIN"
+      - name: math
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 65
+        run: |
+          . "$CHECK/suite.sh"
+          suite math 60 tests/math/run.sh "$BIN"
+      - name: tensor
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 50
+        run: |
+          . "$CHECK/suite.sh"
+          suite tensor 45 tests/tensor/run.sh "$BIN"
+      - name: abi
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite abi 20 tests/abi/run.sh
+      - name: debuginfo
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          # LLVM's lldb is linked with Python 3.11; without it the suite says that
+          # it leaves the checks of values out
+          for d in /c/hostedtoolcache/windows/Python/3.11*/*/; do
+            if [ -f "$d/python311.dll" ]; then PATH="$PATH:${d%/}"; fi
+          done
+          suite debuginfo 20 tests/debuginfo/run.sh "$BIN"
+      - name: jit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite jit 15 tests/jit/run.sh "$BIN"
+      - name: aot
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite aot 30 tools/aot_corpus.sh "$BIN" aot
+      - name: lsp
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 65
+        run: |
+          . "$CHECK/suite.sh"
+          suite lsp 60 env SCALYLS_BUDGET_MS=300000 SCALYLS_PREBUILT="$PWD/scalyc/build/scalyls" tests/lsp/run.sh "$BIN"
+      - name: http
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite http 30 tests/http/run.sh "$BIN"
+      - name: json
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 25
+        run: |
+          . "$CHECK/suite.sh"
+          suite json 20 tests/json/run.sh "$BIN"
+      - name: compress
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite compress 15 tests/compress/run.sh "$BIN"
+      - name: sqlite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite sqlite 15 tests/sqlite/run.sh "$BIN"
+      - name: tds
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite tds 15 tests/tds/run.sh "$BIN"
+      - name: tls
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite tls 15 tests/tls/run.sh "$BIN"
+      - name: h3
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite h3 15 tests/h3/run.sh "$BIN"
+      - name: pg
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite pg 15 tests/pg/run.sh "$BIN"
+      - name: redis
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          . "$CHECK/suite.sh"
+          suite redis 15 tests/redis/run.sh "$BIN"
+      - name: tool
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 65
+        run: |
+          . "$CHECK/suite.sh"
+          suite tool 60 tests/tool/run.sh "$BIN"
+      - name: tour
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 45
+        run: |
+          . "$CHECK/suite.sh"
+          suite tour 40 tests/tour/run.sh "$BIN"
+      - name: book
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 50
+        run: |
+          . "$CHECK/suite.sh"
+          suite book 45 tests/book/run.sh "$BIN"
+      - name: mlbook
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 50
+        run: |
+          . "$CHECK/suite.sh"
+          suite mlbook 45 tests/mlbook/run.sh "$BIN"
+      # bound by timing: last, with nothing beside it
+      - name: cluster
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          . "$CHECK/suite.sh"
+          suite cluster 30 tests/cluster/run.sh "$BIN"
+
+      # ---- the end -----------------------------------------------------------
+      - name: verdict
+        if: ${{ always() && steps.asked.outputs.any == 'yes' }}
+        run: |
+          . "$CHECK/suite.sh"
+          bad=""
+          [ "$PART" = install ] || MINE="bootstrap seed build ${MINE#bootstrap seed }"
+          {
+            echo "### windows-check, $ARCH, $PART"
+            echo
+            echo "| suite | verdict | seconds | its last line |"
+            echo "|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for s in $MINE; do
+            [ "$s" = build ] || asked "$s" || continue
+            v="$(cat "$CHECK/verdicts/$s" 2>/dev/null || echo "NOT RUN")"
+            took=""
+            case "$v" in ok\ *|FAIL*) took="${v##* }"; v="${v% *}" ;; esac
+            line=""
+            if [ -f "$CHECK/logs/$s.log" ]; then
+              line="$(grep -v '^[[:space:]]*$' "$CHECK/logs/$s.log" | tail -n 1 | tr -d '\r' | tr '|`<>' '/   ' | cut -c1-160 || true)"
+            fi
+            printf '%-15s %-10s %5s  %s\n' "$s" "$v" "$took" "$line"
+            echo "| $s | $v | $took | $line |" >> "$GITHUB_STEP_SUMMARY"
+            [ "$v" = ok ] || bad="$bad $s"
+          done
+          # a suite that skipped held nothing: which, and why
+          skips="$(cd "$CHECK/logs" && grep -H -a 'SKIP' -- *.log | tr -d '\r' | cut -c1-220 | sort -u | head -n 80 || true)"
+          if [ -n "$skips" ]; then
+            echo; echo "left out, by the suites' own words:"; echo "$skips"
+            { echo; echo "Left out, by the suites' own words:"; echo; echo '```'; echo "$skips"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # small, for the upload
+          for f in "$CHECK"/logs/*.log; do
+            [ -f "$f" ] || continue
+            tail -c 1000000 "$f" > "$f.end" && mv "$f.end" "$f"
+          done
+          if [ -n "$bad" ]; then echo "::error::not green on $ARCH:$bad"; exit 1; fi
+          echo "all green"
+      - name: the logs, for three days
+        if: ${{ always() && steps.asked.outputs.any == 'yes' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-check-${{ matrix.arch }}-${{ matrix.part }}
+          path: ${{ env.CHECK_LOGS }}/*.log
+          retention-days: 3
+          if-no-files-found: ignore

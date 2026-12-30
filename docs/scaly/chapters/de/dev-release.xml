@@ -656,6 +656,16 @@
       <envar>INSTALL_WINDOWS_ARCHIVES</envar> nennt ein Verzeichnis mit den
       beiden schon erzeugten Archiven, für die Arbeit am
       Installationsskript, ohne sie jedes Mal zu bauen.</para>
+    <para><indexterm><primary><filename>tests/install/checks-windows.sh</filename></primary></indexterm><indexterm><primary><filename>.github/workflows/windows-check.yml</filename></primary></indexterm>Was
+      <filename>tests/install/checks.sh</filename> für das
+      Installationsskript der Shell ist, ist
+      <filename>tests/install/checks-windows.sh</filename> für das
+      andere: Archive von wenigen Bytes von einem Server auf dem Rechner,
+      und nichts wird gebaut. Wer keinen Windows-Rechner hat, startet
+      <filename>.github/workflows/windows-check.yml</filename> von Hand;
+      dieser Workflow führt beide Suiten auf Rechnern von GitHub aus, für
+      x64 und für arm64, und daneben die der Messlatte; er veröffentlicht
+      nichts.</para>
     <para>Keine der beiden Suiten gehört zur Messlatte: Jede baut die
       Programme mehrmals und optimiert dabei jedes als ganzes Programm. Die
       Suiten schreiben nichts in den Quellbaum und lassen die eigene
@@ -760,7 +770,9 @@
         <para>Die Suite der Installationsskripte,
           <filename>tests/install/run.sh</filename>, und
           <filename>tests/install/run-windows.sh</filename> auf einem
-          Windows-Rechner.</para>
+          Windows-Rechner, dem eigenen oder, mit
+          <filename>.github/workflows/windows-check.yml</filename>, einem
+          von GitHub.</para>
       </listitem>
       <listitem>
         <para>Der Workflow, von Hand für den hochgeladenen Commit

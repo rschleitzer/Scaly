@@ -90,22 +90,8 @@ base badseed
 rm "$TMP/d/seed/SHA256SUMS"
 base nolistseed
 
-# the server: files of the sites; a file <name>.500 is a failure of the server
-cat > "$TMP/serve.py" <<'PY'
-import functools, http.server, os, sys
-class Handler(http.server.SimpleHTTPRequestHandler):
-    def do_GET(self):
-        if os.path.exists(self.translate_path(self.path) + '.500'):
-            self.send_error(500)
-        else:
-            super().do_GET()
-    def log_message(self, *args): pass
-s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=sys.argv[1]))
-with open(sys.argv[2] + '.new', 'w') as f: f.write(str(s.server_address[1]))
-os.rename(sys.argv[2] + '.new', sys.argv[2])
-s.serve_forever()
-PY
-python3 "$TMP/serve.py" "$TMP/site" "$TMP/port" & SERVER=$!
+# the server: files of the sites; a file <name>.500 is a failure of it
+python3 "$HERE/serve.py" "$TMP/site" "$TMP/port" & SERVER=$!
 disown "$SERVER"
 for _ in $(seq 100); do [ -f "$TMP/port" ] && break; sleep 0.1; done
 [ -f "$TMP/port" ] || { echo "install-checks: FAIL -- the server did not start"; exit 1; }

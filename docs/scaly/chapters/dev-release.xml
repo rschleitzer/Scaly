@@ -616,6 +616,14 @@
       <envar>INSTALL_WINDOWS_ARCHIVES</envar> names a directory with the
       two archives already made, for work on the installer without
       building them each time.</para>
+    <para><indexterm><primary><filename>tests/install/checks-windows.sh</filename></primary></indexterm><indexterm><primary><filename>.github/workflows/windows-check.yml</filename></primary></indexterm>What
+      <filename>tests/install/checks.sh</filename> is for the shell
+      installer, <filename>tests/install/checks-windows.sh</filename> is
+      for the other: archives of a few bytes from a server on the
+      machine, and nothing built. Who has no Windows machine starts
+      <filename>.github/workflows/windows-check.yml</filename> by hand,
+      which runs both suites on GitHub's, for x64 and for arm64, and
+      those of the bar beside them; it publishes nothing.</para>
     <para>Neither suite is in the bar: each builds the programs with
       whole-program optimisation several times over. The suites write
       nothing into the tree and leave the user's own installation
@@ -716,7 +724,9 @@
         <para>The installer's suite,
           <filename>tests/install/run.sh</filename>, and
           <filename>tests/install/run-windows.sh</filename> on a
-          Windows machine.</para>
+          Windows machine, one's own or, by
+          <filename>.github/workflows/windows-check.yml</filename>,
+          GitHub's.</para>
       </listitem>
       <listitem>
         <para>The workflow, started by hand for the pushed commit, and

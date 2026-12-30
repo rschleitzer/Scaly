@@ -310,15 +310,18 @@
     <section xml:id="dev-change-ci">
       <title>Ein Push beweist nichts</title>
       <para><indexterm><primary>Workflows, was sie nicht tun</primary></indexterm>Kein Workflow dieses Repositorys läuft, wenn ein Commit
-        hochgeladen wird. Die beiden, die es in
+        hochgeladen wird. Die drei, die es in
         <filename>.github/workflows/</filename> gibt, werden von Hand
         gestartet: <filename>.github/workflows/release.yml</filename> baut
         die Archive eines Release, nachdem er geprüft hat, dass der als
-        C++ geschriebene Compiler den Seed erzeugt; und
+        C++ geschriebene Compiler den Seed erzeugt;
+        <filename>.github/workflows/windows-check.yml</filename> führt
+        Suiten der Messlatte und die der Installationsskripte auf zwei
+        Windows-Rechnern aus (<xref linkend="dev-change-systems"/>); und
         <filename>.github/workflows/bench-json.yml</filename> misst ein
-        einzelnes Paket auf einem x86_64-Prozessor. Keiner der beiden
-        lässt eine Suite laufen. Steht neben einem Commit ein grüner
-        Haken, so sagt er, dass ein Archiv gebaut wurde.</para>
+        einzelnes Paket auf einem x86_64-Prozessor. Steht neben einem
+        Commit ein grüner Haken, so sagt er, dass einer von diesen dreien
+        gut ausging, und mehr nicht.</para>
       <para>Es gibt also nichts, was eine Änderung abfängt, die ohne die
         Messlatte hochgeladen wurde. Der Nächste findet sie, wenn bei ihm
         die Messlatte rot ist, aus einem Grund, für den er nichts kann. Die Messlatte auf
