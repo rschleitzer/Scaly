@@ -246,7 +246,7 @@ target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:
 %_ZN5lexer5LexerB6scalycB4v0_2E = type { { ptr }, ptr, ptr, i64, i64, %_ZN5lexer5TokenB6scalycB4v0_2E, %_Z5SliceImE, i64, ptr }
 %_ZN5lexer5TokenB6scalycB4v0_2E = type { i8, <{ [1 x i64], [1 x i8] }> }
 %_ZN6parser11ParserErrorB6scalycB4v0_2E = type { i8, <{ [3 x i64], [0 x i8] }> }
-%_Z7PlannerB6scalycB4v0_2 = type { { ptr }, %_Z5ArrayI12KeyValuePairI6String12LocalBindingB6scalycB4v0_2EE, %_Z5ArrayImE, %_Z5ArrayI12KeyValuePairI6String11PlannedTypeB6scalycB4v0_2EE, i64, %_Z5ArrayI14TypeConstraintB6scalycB4v0_2E, %_Z5ArrayI12KeyValuePairIm11PlannedTypeB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String7ConceptB6scalycB4v0_2EE, %_Z12ConceptIndexB6scalycB4v0_2, ptr, %_Z5ArrayI16PlannedStructureB6scalycB4v0_2E, %_Z5ArrayI12PlannedUnionB6scalycB4v0_2E, %_Z5ArrayI6StringE, i1, i1, i64, ptr, i1, i1, ptr, { ptr }, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6LambdaB6scalycB4v0_2E, %_Z5ArrayImE, %_Z5ArrayIN7Planner10BareMethodB6scalycB4v0_2EE, i64, i64, i1, %_Z5ArrayIN7Planner7LazyArgB6scalycB4v0_2EE, i64, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z6VectorImE, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i64, i64, i1, i1, i1, %_Z5ArrayI15PlannedFunctionB6scalycB4v0_2E, %_Z12ConceptIndexB6scalycB4v0_2, %_Z5ArrayI13PlannedGlobalB6scalycB4v0_2E, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI12KeyValuePairI6String8FunctionB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String6LambdaB6scalycB4v0_2EE, %_Z13FunctionIndexB6scalycB4v0_2, %_Z5ArrayI12KeyValuePairI6String8OperatorB6scalycB4v0_2EE, %_Z13FunctionIndexB6scalycB4v0_2, i1, i1, ptr, %_Z6VectorI11PlannedTypeB6scalycB4v0_2E, %_Z5ArrayI12KeyValuePairI6String6ModuleB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String6ModuleB6scalycB4v0_2EE, %_Z5ArrayI6StringE, %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E, %_Z5ArrayI7ProgramB6scalycB4v0_2E, ptr, ptr, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i64, %_Z5ArrayI12EscapeRecordB6scalycB4v0_2E, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i1, i1, i1, i1, i64, i1, i1, ptr, ptr, ptr, %_Z5ArrayI6StringE, ptr, ptr, %_Z5ArrayImE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i1, i1, %_Z5ArrayI6StringE, ptr, %_Z5ArrayImE, ptr, ptr, ptr, ptr, ptr, i1, i1, %_Z5ArrayI6StringE, i64, i1, i1, i64, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i64, i64, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, ptr, ptr, %_Z12ConceptIndexB6scalycB4v0_2, ptr, ptr, ptr, i64, i1, ptr, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayImE, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, { ptr }, { ptr }, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, i64, i64, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayImE, i1, %_Z12ConceptIndexB6scalycB4v0_2, %_Z12ConceptIndexB6scalycB4v0_2, %_Z12ConceptIndexB6scalycB4v0_2, ptr, i1, ptr, i1, i1, { ptr }, i1, i1, %_Z5ArrayI6StringE, i1, i64, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, ptr, { ptr }, { ptr }, ptr, ptr, ptr, ptr, { ptr }, { ptr }, i1, i1, i1, ptr, ptr, ptr, ptr, i64, i64 }
+%_Z7PlannerB6scalycB4v0_2 = type { { ptr }, %_Z5ArrayI12KeyValuePairI6String12LocalBindingB6scalycB4v0_2EE, %_Z5ArrayImE, %_Z5ArrayI12KeyValuePairI6String11PlannedTypeB6scalycB4v0_2EE, i64, %_Z5ArrayI14TypeConstraintB6scalycB4v0_2E, %_Z5ArrayI12KeyValuePairIm11PlannedTypeB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String7ConceptB6scalycB4v0_2EE, %_Z12ConceptIndexB6scalycB4v0_2, ptr, %_Z5ArrayI16PlannedStructureB6scalycB4v0_2E, %_Z5ArrayI12PlannedUnionB6scalycB4v0_2E, %_Z5ArrayI6StringE, i1, i1, i64, ptr, i1, i1, ptr, { ptr }, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6LambdaB6scalycB4v0_2E, %_Z5ArrayImE, %_Z5ArrayIN7Planner10BareMethodB6scalycB4v0_2EE, i64, i64, i1, %_Z5ArrayIN7Planner7LazyArgB6scalycB4v0_2EE, i64, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z6VectorImE, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i64, i64, i1, i1, i1, %_Z5ArrayI15PlannedFunctionB6scalycB4v0_2E, %_Z12ConceptIndexB6scalycB4v0_2, %_Z5ArrayI13PlannedGlobalB6scalycB4v0_2E, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI12KeyValuePairI6String8FunctionB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String6LambdaB6scalycB4v0_2EE, %_Z13FunctionIndexB6scalycB4v0_2, %_Z5ArrayI12KeyValuePairI6String8OperatorB6scalycB4v0_2EE, %_Z13FunctionIndexB6scalycB4v0_2, i1, i1, ptr, %_Z6VectorI11PlannedTypeB6scalycB4v0_2E, %_Z5ArrayI12KeyValuePairI6String6ModuleB6scalycB4v0_2EE, %_Z5ArrayI12KeyValuePairI6String6ModuleB6scalycB4v0_2EE, %_Z5ArrayI6StringE, %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E, %_Z5ArrayI7ProgramB6scalycB4v0_2E, ptr, ptr, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i64, %_Z5ArrayI12EscapeRecordB6scalycB4v0_2E, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i1, i1, i1, i1, i64, i1, i1, ptr, ptr, ptr, %_Z5ArrayI6StringE, ptr, ptr, %_Z5ArrayImE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i1, i1, %_Z5ArrayI6StringE, ptr, %_Z5ArrayImE, ptr, ptr, ptr, ptr, ptr, i1, i1, %_Z5ArrayI6StringE, i64, i1, i1, i64, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i64, i64, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, ptr, ptr, %_Z12ConceptIndexB6scalycB4v0_2, ptr, ptr, ptr, i64, i1, ptr, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayImE, ptr, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, { ptr }, { ptr }, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, i1, i64, i64, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayImE, %_Z5ArrayI6StringE, i1, %_Z5ArrayI6StringE, %_Z5ArrayImE, i1, %_Z12ConceptIndexB6scalycB4v0_2, %_Z12ConceptIndexB6scalycB4v0_2, %_Z12ConceptIndexB6scalycB4v0_2, ptr, i1, ptr, i1, i1, { ptr }, i1, i1, %_Z5ArrayI6StringE, i1, i64, %_Z5ArrayImE, %_Z5ArrayI6StringE, %_Z5ArrayI6StringE, ptr, { ptr }, { ptr }, ptr, ptr, ptr, ptr, { ptr }, { ptr }, i1, i1, i1, ptr, ptr, ptr, ptr, i64, i64 }
 %_Z5ArrayI12KeyValuePairI6String12LocalBindingB6scalycB4v0_2EE = type { i64, i64, ptr }
 %_Z5ArrayI12KeyValuePairI6String11PlannedTypeB6scalycB4v0_2EE = type { i64, i64, ptr }
 %_Z5ArrayI14TypeConstraintB6scalycB4v0_2E = type { i64, i64, ptr }
@@ -2949,7 +2949,7 @@ frame.force:                                      ; preds = %while.body
 
 frame.forced:                                     ; preds = %frame.force, %while.body
   %forced_page1 = phi ptr [ %frame.page, %while.body ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %line, align 1
   store i1 false, ptr %eof, align 1
@@ -3112,7 +3112,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 %2, ptr %value, align 1
@@ -3265,7 +3265,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -4743,7 +4743,7 @@ frame.force:                                      ; preds = %while.body
 
 frame.forced:                                     ; preds = %frame.force, %while.body
   %forced_page1 = phi ptr [ %frame.page, %while.body ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %line, align 1
   store i1 false, ptr %eof, align 1
@@ -4943,7 +4943,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -4986,7 +4986,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -5027,7 +5027,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -34846,7 +34846,7 @@ frame.force:                                      ; preds = %while.exit
 
 frame.forced:                                     ; preds = %frame.force, %while.exit
   %forced_page13 = phi ptr [ %frame.page, %while.exit ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb14 = load ptr, ptr %sb, align 8
@@ -34962,7 +34962,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   call void @_ZN11diagnosticsB7scalylsB4v0_212package_rootEPN4scaly6memory4PageE6String(ptr noalias sret({ ptr }) %sret.result, ptr %frame, ptr %2)
@@ -35064,14 +35064,14 @@ while.cond:                                       ; preds = %if.end39, %frame.fo
   %di34 = load i64, ptr %di, align 8
   %planner35 = load ptr, ptr %planner, align 8
   %load.struct = load %_Z7PlannerB6scalycB4v0_2, ptr %planner35, align 8
-  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 72
+  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 76
   %length = extractvalue %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E %diagnostics, 0
   %lt = icmp ult i64 %di34, %length
   br i1 %lt, label %while.body, label %while.exit
 
 while.body:                                       ; preds = %while.cond
   %base.deref = load ptr, ptr %planner, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 72
+  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 76
   %di36 = load i64, ptr %di, align 8
   %call37 = call ptr @_ZN5ArrayI17PlannerDiagnosticB6scalycB4v0_2E3getEm(ptr %field.inplace, i64 %di36)
   %ne = icmp ne ptr %call37, null
@@ -35238,7 +35238,7 @@ frame.force6:                                     ; preds = %if.end
 
 frame.forced7:                                    ; preds = %frame.force6, %if.end
   %forced_page9 = phi ptr [ %frame.page4, %if.end ], [ %forced_page8, %frame.force6 ]
-  %struct.region10 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region10 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region10)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region10, ptr %sret.result)
   store { ptr } { ptr @.sconst.687 }, ptr %arg.tmp11, align 1
@@ -35299,7 +35299,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -35312,7 +35312,7 @@ frame.force4:                                     ; preds = %frame.forced
 
 frame.forced5:                                    ; preds = %frame.force4, %frame.forced
   %forced_page7 = phi ptr [ %frame.page2, %frame.forced ], [ %forced_page6, %frame.force4 ]
-  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region8)
   store ptr %struct.region8, ptr %extra, align 1
   call void @_ZN4File14read_to_stringEPN4scaly6memory4PageE6String(ptr noalias sret({ ptr }) %sret.result, ptr %frame, ptr %3)
@@ -35411,14 +35411,14 @@ while.cond:                                       ; preds = %if.end43, %frame.fo
   %di38 = load i64, ptr %di, align 8
   %planner39 = load ptr, ptr %planner, align 8
   %load.struct = load %_Z7PlannerB6scalycB4v0_2, ptr %planner39, align 8
-  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 72
+  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 76
   %length = extractvalue %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E %diagnostics, 0
   %lt = icmp ult i64 %di38, %length
   br i1 %lt, label %while.body, label %while.exit
 
 while.body:                                       ; preds = %while.cond
   %base.deref = load ptr, ptr %planner, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 72
+  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 76
   %di40 = load i64, ptr %di, align 8
   %call41 = call ptr @_ZN5ArrayI17PlannerDiagnosticB6scalycB4v0_2E3getEm(ptr %field.inplace, i64 %di40)
   %ne = icmp ne ptr %call41, null
@@ -35472,7 +35472,7 @@ frame.force66:                                    ; preds = %choose.end
 
 frame.forced67:                                   ; preds = %frame.force66, %choose.end
   %forced_page69 = phi ptr [ %frame.page64, %choose.end ], [ %forced_page68, %frame.force66 ]
-  %struct.region70 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page69, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region70 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page69, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region70)
   store ptr %struct.region70, ptr %planner, align 1
   %out = load ptr, ptr %planner, align 8
@@ -119557,7 +119557,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   call void @_ZN11diagnosticsB7scalylsB4v0_214subtree_prefixEPN4scaly6memory4PageE6String(ptr noalias sret({ ptr }) %sret.result, ptr %frame, ptr %3)
@@ -119686,7 +119686,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -119958,14 +119958,14 @@ while.cond:                                       ; preds = %if.end131, %frame.f
   %di126 = load i64, ptr %di, align 8
   %planner127 = load ptr, ptr %planner, align 8
   %load.struct = load %_Z7PlannerB6scalycB4v0_2, ptr %planner127, align 8
-  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 72
+  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 76
   %length = extractvalue %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E %diagnostics, 0
   %lt = icmp ult i64 %di126, %length
   br i1 %lt, label %while.body, label %while.exit
 
 while.body:                                       ; preds = %while.cond
   %base.deref = load ptr, ptr %planner, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 72
+  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %base.deref, i32 0, i32 76
   %di128 = load i64, ptr %di, align 8
   %call129 = call ptr @_ZN5ArrayI17PlannerDiagnosticB6scalycB4v0_2E3getEm(ptr %field.inplace, i64 %di128)
   %ne = icmp ne ptr %call129, null
@@ -120071,7 +120071,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -120268,7 +120268,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page5 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   %cut6 = load i64, ptr %cut, align 8
   call void @_ZN6String9substringEPN4scaly6memory4PageEmm(ptr noalias sret({ ptr }) %sret.result, ptr %frame, ptr %2, i64 0, i64 %cut6)
@@ -120303,7 +120303,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -120421,7 +120421,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %count, align 1
@@ -120431,13 +120431,13 @@ frame.forced:                                     ; preds = %frame.force, %entry
 while.cond:                                       ; preds = %if.end, %frame.forced
   %di2 = load i64, ptr %di, align 8
   %load.struct = load %_Z7PlannerB6scalycB4v0_2, ptr %3, align 8
-  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 72
+  %diagnostics = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct, 76
   %length = extractvalue %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E %diagnostics, 0
   %lt = icmp ult i64 %di2, %length
   br i1 %lt, label %while.body, label %while.exit
 
 while.body:                                       ; preds = %while.cond
-  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %3, i32 0, i32 72
+  %field.inplace = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %3, i32 0, i32 76
   %di3 = load i64, ptr %di, align 8
   %call = call ptr @_ZN5ArrayI17PlannerDiagnosticB6scalycB4v0_2E3getEm(ptr %field.inplace, i64 %di3)
   %ne = icmp ne ptr %call, null
@@ -120471,7 +120471,7 @@ frame.force11:                                    ; preds = %while.exit
 
 frame.forced12:                                   ; preds = %frame.force11, %while.exit
   %forced_page14 = phi ptr [ %frame.page9, %while.exit ], [ %forced_page13, %frame.force11 ]
-  %struct.region15 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page14, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region15 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page14, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region15)
   store ptr %struct.region15, ptr %body, align 1
   %count16 = load i64, ptr %count, align 8
@@ -120516,13 +120516,13 @@ if.end21:                                         ; preds = %if.then17
 while.cond24:                                     ; preds = %if.end37, %if.end21
   %dj27 = load i64, ptr %dj, align 8
   %load.struct28 = load %_Z7PlannerB6scalycB4v0_2, ptr %3, align 8
-  %diagnostics29 = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct28, 72
+  %diagnostics29 = extractvalue %_Z7PlannerB6scalycB4v0_2 %load.struct28, 76
   %length30 = extractvalue %_Z5ArrayI17PlannerDiagnosticB6scalycB4v0_2E %diagnostics29, 0
   %lt31 = icmp ult i64 %dj27, %length30
   br i1 %lt31, label %while.body25, label %while.exit26
 
 while.body25:                                     ; preds = %while.cond24
-  %field.inplace32 = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %3, i32 0, i32 72
+  %field.inplace32 = getelementptr inbounds nuw %_Z7PlannerB6scalycB4v0_2, ptr %3, i32 0, i32 76
   %dj33 = load i64, ptr %dj, align 8
   %call34 = call ptr @_ZN5ArrayI17PlannerDiagnosticB6scalycB4v0_2E3getEm(ptr %field.inplace32, i64 %dj33)
   %ne35 = icmp ne ptr %call34, null
@@ -120604,7 +120604,7 @@ frame.force:                                      ; preds = %if.then
 
 frame.forced:                                     ; preds = %frame.force, %if.then
   %forced_page5 = phi ptr [ %frame.page, %if.then ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.1004 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -120621,7 +120621,7 @@ frame.force8:                                     ; preds = %if.end
 
 frame.forced9:                                    ; preds = %frame.force8, %if.end
   %forced_page11 = phi ptr [ %frame.page6, %if.end ], [ %forced_page10, %frame.force8 ]
-  %struct.region12 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region12 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region12)
   store { ptr } { ptr @.sconst.1005 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region12, ptr %arg.tmp)
@@ -120673,7 +120673,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -120790,7 +120790,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %tag.ptr = getelementptr inbounds nuw %_Z6MemberB6scalycB4v0_2, ptr %2, i32 0, i32 0
@@ -120845,7 +120845,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %tag.ptr = getelementptr inbounds nuw %_Z10DefinitionB6scalycB4v0_2, ptr %2, i32 0, i32 0
@@ -121335,7 +121335,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -121469,7 +121469,7 @@ frame.force:                                      ; preds = %if.then14
 
 frame.forced:                                     ; preds = %frame.force, %if.then14
   %forced_page26 = phi ptr [ %frame.page, %if.then14 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page26, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page26, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN7symbolsB7scalylsB4v0_29substringEPN4scaly6memory4PageE6Stringmm(ptr noalias sret({ ptr }) %sret.result, ptr %frame, ptr %2, i64 8, i64 9)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %sret.result)
@@ -124298,7 +124298,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -124570,7 +124570,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -124819,7 +124819,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -124946,7 +124946,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -125069,7 +125069,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -126729,7 +126729,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -126778,7 +126778,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -127161,7 +127161,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -127690,7 +127690,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -127935,7 +127935,7 @@ frame.force:                                      ; preds = %if.end9
 
 frame.forced:                                     ; preds = %frame.force, %if.end9
   %forced_page22 = phi ptr [ %frame.page, %if.end9 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb23 = load ptr, ptr %sb, align 8
@@ -128187,7 +128187,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -128510,7 +128510,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 %3, ptr %i, align 1
@@ -128669,7 +128669,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -128940,7 +128940,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %title, align 1
   %title2 = load ptr, ptr %title, align 8
@@ -128958,7 +128958,7 @@ frame.force5:                                     ; preds = %frame.forced
 
 frame.forced6:                                    ; preds = %frame.force5, %frame.forced
   %forced_page8 = phi ptr [ %frame.page3, %frame.forced ], [ %forced_page7, %frame.force5 ]
-  %struct.region9 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page8, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region9 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page8, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region9)
   store ptr %struct.region9, ptr %text, align 1
   %text10 = load ptr, ptr %text, align 8
@@ -129084,7 +129084,7 @@ frame.force31:                                    ; preds = %if.end20
 
 frame.forced32:                                   ; preds = %frame.force31, %if.end20
   %forced_page34 = phi ptr [ %frame.page29, %if.end20 ], [ %forced_page33, %frame.force31 ]
-  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region35)
   store ptr %struct.region35, ptr %text, align 1
   %addr.heap = load ptr, ptr %text, align 8
@@ -129107,7 +129107,7 @@ frame.force42:                                    ; preds = %frame.forced32
 
 frame.forced43:                                   ; preds = %frame.force42, %frame.forced32
   %forced_page45 = phi ptr [ %frame.page40, %frame.forced32 ], [ %forced_page44, %frame.force42 ]
-  %struct.region46 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page45, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region46 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page45, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region46)
   store ptr %struct.region46, ptr %title, align 1
   %title47 = load ptr, ptr %title, align 8
@@ -129266,7 +129266,7 @@ frame.force42:                                    ; preds = %if.end31
 
 frame.forced43:                                   ; preds = %frame.force42, %if.end31
   %forced_page45 = phi ptr [ %frame.page40, %if.end31 ], [ %forced_page44, %frame.force42 ]
-  %struct.region46 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page45, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region46 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page45, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region46)
   store ptr %struct.region46, ptr %text, align 1
   %addr.heap = load ptr, ptr %text, align 8
@@ -129290,7 +129290,7 @@ frame.force53:                                    ; preds = %frame.forced43
 
 frame.forced54:                                   ; preds = %frame.force53, %frame.forced43
   %forced_page56 = phi ptr [ %frame.page51, %frame.forced43 ], [ %forced_page55, %frame.force53 ]
-  %struct.region57 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page56, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region57 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page56, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region57)
   store ptr %struct.region57, ptr %title, align 1
   %title58 = load ptr, ptr %title, align 8
@@ -129415,7 +129415,7 @@ frame.force31:                                    ; preds = %if.end19
 
 frame.forced32:                                   ; preds = %frame.force31, %if.end19
   %forced_page34 = phi ptr [ %frame.page29, %if.end19 ], [ %forced_page33, %frame.force31 ]
-  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region35)
   store ptr %struct.region35, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -129487,7 +129487,7 @@ frame.force59:                                    ; preds = %if.then53
 
 frame.forced60:                                   ; preds = %frame.force59, %if.then53
   %forced_page62 = phi ptr [ %frame.page57, %if.then53 ], [ %forced_page61, %frame.force59 ]
-  %struct.region63 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page62, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region63 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page62, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region63)
   store ptr %struct.region63, ptr %title, align 1
   %title64 = load ptr, ptr %title, align 8
@@ -129778,7 +129778,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -130164,7 +130164,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %count, align 1
@@ -130868,7 +130868,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -131056,7 +131056,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -131222,7 +131222,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page3 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page3, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page3, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb4 = load ptr, ptr %sb, align 8
@@ -131442,7 +131442,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -131565,7 +131565,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -131682,7 +131682,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -131828,7 +131828,7 @@ frame.force:                                      ; preds = %if.end4
 
 frame.forced:                                     ; preds = %frame.force, %if.end4
   %forced_page6 = phi ptr [ %frame.page, %if.end4 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %ai, align 1
@@ -132111,7 +132111,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -132270,7 +132270,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -132507,7 +132507,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -132627,7 +132627,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -132799,7 +132799,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -133452,7 +133452,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %addr.heap = load ptr, ptr %sb, align 8
@@ -133500,7 +133500,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call2 = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -133597,7 +133597,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page2 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb3 = load ptr, ptr %sb, align 8
@@ -133701,7 +133701,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -136817,7 +136817,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %ne = icmp ne ptr %2, null
@@ -136982,7 +136982,7 @@ frame.force:                                      ; preds = %if.then
 
 frame.forced:                                     ; preds = %frame.force, %if.then
   %forced_page1 = phi ptr [ %frame.page, %if.then ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -137045,7 +137045,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.878 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -137078,7 +137078,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.879 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -137114,7 +137114,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -137181,7 +137181,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -137573,7 +137573,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z11ClassSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -137691,7 +137691,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z15NamespaceSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -137811,7 +137811,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %ne = icmp ne ptr %3, null
@@ -138184,7 +138184,7 @@ frame.force:                                      ; preds = %if.then76
 
 frame.forced:                                     ; preds = %frame.force, %if.then76
   %forced_page78 = phi ptr [ %frame.page, %if.then76 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page78, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page78, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   %best_start79 = load i64, ptr %best_start, align 8
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %best_start79)
@@ -138429,7 +138429,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -138526,7 +138526,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z22GenericArgumentsSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -138629,7 +138629,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -138793,7 +138793,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z10TypeSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -138967,7 +138967,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -139071,7 +139071,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z10ItemSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -140698,7 +140698,7 @@ frame.force:                                      ; preds = %choose.end
 
 frame.forced:                                     ; preds = %frame.force, %choose.end
   %forced_page23 = phi ptr [ %frame.page, %choose.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %ai, align 1
@@ -140914,7 +140914,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -141037,7 +141037,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -141155,7 +141155,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -141505,7 +141505,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -141630,7 +141630,7 @@ frame.force:                                      ; preds = %if.end6
 
 frame.forced:                                     ; preds = %frame.force, %if.end6
   %forced_page8 = phi ptr [ %frame.page, %if.end6 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page8, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page8, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %addr.heap = load ptr, ptr %sb, align 8
@@ -141802,7 +141802,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -141947,7 +141947,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %depth, align 1
@@ -142262,7 +142262,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %vb, align 1
   %vb2 = load ptr, ptr %vb, align 8
@@ -142287,7 +142287,7 @@ frame.force10:                                    ; preds = %frame.forced
 
 frame.forced11:                                   ; preds = %frame.force10, %frame.forced
   %forced_page13 = phi ptr [ %frame.page8, %frame.forced ], [ %forced_page12, %frame.force10 ]
-  %struct.region14 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region14 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region14)
   store ptr %struct.region14, ptr %sb, align 1
   %sb15 = load ptr, ptr %sb, align 8
@@ -142895,7 +142895,7 @@ frame.force:                                      ; preds = %if.end4
 
 frame.forced:                                     ; preds = %frame.force, %if.end4
   %forced_page7 = phi ptr [ %frame.page, %if.end4 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call8 = call i64 @_ZN6String10get_lengthEv(ptr %sret.result)
@@ -143063,7 +143063,7 @@ frame.force:                                      ; preds = %if.then41
 
 frame.forced:                                     ; preds = %frame.force, %if.then41
   %forced_page43 = phi ptr [ %frame.page, %if.then41 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page43, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page43, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %r44 = load i64, ptr %r, align 8
@@ -144237,7 +144237,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %found, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -144399,7 +144399,7 @@ frame.force:                                      ; preds = %while.exit13
 
 frame.forced:                                     ; preds = %frame.force, %while.exit13
   %forced_page23 = phi ptr [ %frame.page, %while.exit13 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %k, align 1
@@ -145104,7 +145104,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page4 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page4, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page4, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %sret.result)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 10)
@@ -145152,7 +145152,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %from, align 1
@@ -145310,7 +145310,7 @@ frame.force:                                      ; preds = %if.then
 
 frame.forced:                                     ; preds = %frame.force, %if.then
   %forced_page3 = phi ptr [ %frame.page, %if.then ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page3, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page3, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb4 = load ptr, ptr %sb, align 8
@@ -147235,7 +147235,7 @@ frame.force:                                      ; preds = %choose.end
 
 frame.forced:                                     ; preds = %frame.force, %choose.end
   %forced_page15 = phi ptr [ %frame.page, %choose.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb16 = load ptr, ptr %sb, align 8
@@ -147557,7 +147557,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -148231,7 +148231,7 @@ frame.force:                                      ; preds = %choose.end39
 
 frame.forced:                                     ; preds = %frame.force, %choose.end39
   %forced_page61 = phi ptr [ %frame.page, %choose.end39 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page61, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page61, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   %kind62 = load { ptr }, ptr %kind, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp63, ptr align 1 %kind, i64 ptrtoint (ptr getelementptr ({ ptr }, ptr null, i32 1) to i64), i1 false)
@@ -148796,7 +148796,7 @@ frame.force:                                      ; preds = %if.end4
 
 frame.forced:                                     ; preds = %frame.force, %if.end4
   %forced_page6 = phi ptr [ %frame.page, %if.end4 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %4)
   store { ptr } { ptr @.sconst.946 }, ptr %arg.tmp, align 1
@@ -148837,7 +148837,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -149114,7 +149114,7 @@ frame.force:                                      ; preds = %if.end11
 
 frame.forced:                                     ; preds = %frame.force, %if.end11
   %forced_page15 = phi ptr [ %frame.page, %if.end11 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.953 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -149148,7 +149148,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -149261,7 +149261,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -149399,7 +149399,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -149643,7 +149643,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -149767,7 +149767,7 @@ frame.force:                                      ; preds = %if.then14
 
 frame.forced:                                     ; preds = %frame.force, %if.then14
   %forced_page16 = phi ptr [ %frame.page, %if.then14 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page16, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page16, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.964 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -149983,7 +149983,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -151610,7 +151610,7 @@ frame.force:                                      ; preds = %while.exit38
 
 frame.forced:                                     ; preds = %frame.force, %while.exit38
   %forced_page48 = phi ptr [ %frame.page, %while.exit38 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page48, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page48, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %start49 = load i64, ptr %start, align 8
@@ -152046,7 +152046,7 @@ frame.force:                                      ; preds = %if.then
 
 frame.forced:                                     ; preds = %frame.force, %if.then
   %forced_page1 = phi ptr [ %frame.page, %if.then ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 77)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %sret.result)
@@ -152587,7 +152587,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -153679,7 +153679,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %needle, align 1
   %needle2 = load ptr, ptr %needle, align 8
@@ -154159,7 +154159,7 @@ frame.force4:                                     ; preds = %frame.forced
 
 frame.forced5:                                    ; preds = %frame.force4, %frame.forced
   %forced_page7 = phi ptr [ %frame.page2, %frame.forced ], [ %forced_page6, %frame.force4 ]
-  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region8)
   store ptr %struct.region8, ptr %sb, align 1
   call void @_ZN7symbolsB7scalylsB4v0_217line_cursor_beginE6String(ptr %2)
@@ -154560,7 +154560,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -154791,7 +154791,7 @@ frame.force:                                      ; preds = %if.then72
 
 frame.forced:                                     ; preds = %frame.force, %if.then72
   %forced_page74 = phi ptr [ %frame.page, %if.then72 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page74, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page74, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb75 = load ptr, ptr %sb, align 8
@@ -154871,7 +154871,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sig_label, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -154884,7 +154884,7 @@ frame.force4:                                     ; preds = %frame.forced
 
 frame.forced5:                                    ; preds = %frame.force4, %frame.forced
   %forced_page7 = phi ptr [ %frame.page2, %frame.forced ], [ %forced_page6, %frame.force4 ]
-  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region8)
   store ptr %struct.region8, ptr %arr, align 1
   store i64 0, ptr %count, align 1
@@ -154934,7 +154934,7 @@ frame.force18:                                    ; preds = %if.then
 
 frame.forced19:                                   ; preds = %frame.force18, %if.then
   %forced_page21 = phi ptr [ %frame.page16, %if.then ], [ %forced_page20, %frame.force18 ]
-  %struct.region22 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page21, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region22 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page21, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region22)
   store ptr %struct.region22, ptr %work, align 1
   store i64 0, ptr %wi, align 1
@@ -155089,7 +155089,7 @@ frame.force99:                                    ; preds = %if.end94
 
 frame.forced100:                                  ; preds = %frame.force99, %if.end94
   %forced_page102 = phi ptr [ %frame.page97, %if.end94 ], [ %forced_page101, %frame.force99 ]
-  %struct.region103 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page102, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region103 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page102, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region103)
   store ptr %struct.region103, ptr %work, align 1
   %sb = load ptr, ptr %work, align 8
@@ -155802,7 +155802,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %line_start, align 1
@@ -155926,7 +155926,7 @@ frame.force:                                      ; preds = %if.then
 
 frame.forced:                                     ; preds = %frame.force, %if.then
   %forced_page2 = phi ptr [ %frame.page, %if.then ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   call void @_ZN7symbolsB7scalylsB4v0_219tagged_names_in_dirEPN4scaly6memory4PageE6String6String(ptr noalias sret({ ptr }) %sret.result3, ptr %frame, ptr %sret.result1, ptr %sret.result)
@@ -156019,7 +156019,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -156194,7 +156194,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %line_start, align 1
@@ -156474,7 +156474,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -156768,7 +156768,7 @@ frame.force9:                                     ; preds = %if.end6
 
 frame.forced10:                                   ; preds = %frame.force9, %if.end6
   %forced_page12 = phi ptr [ %frame.page7, %if.end6 ], [ %forced_page11, %frame.force9 ]
-  %struct.region13 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region13 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region13)
   store ptr %struct.region13, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -156836,7 +156836,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page2 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %sret.result)
   store { ptr } { ptr @.sconst.988 }, ptr %arg.tmp, align 1
@@ -156873,7 +156873,7 @@ frame.force15:                                    ; preds = %if.end11
 
 frame.forced16:                                   ; preds = %frame.force15, %if.end11
   %forced_page18 = phi ptr [ %frame.page13, %if.end11 ], [ %forced_page17, %frame.force15 ]
-  %struct.region19 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page18, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region19 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page18, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region19)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region19, ptr %sret.result3)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region19, i8 10)
@@ -156974,7 +156974,7 @@ frame.force25:                                    ; preds = %frame.forced18
 
 frame.forced26:                                   ; preds = %frame.force25, %frame.forced18
   %forced_page28 = phi ptr [ %frame.page23, %frame.forced18 ], [ %forced_page27, %frame.force25 ]
-  %struct.region29 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page28, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region29 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page28, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region29)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region29, ptr %struct.region21)
   store { ptr } { ptr @.sconst.987 }, ptr %arg.tmp, align 1
@@ -158475,7 +158475,7 @@ frame.force7:                                     ; preds = %while.body
 
 frame.forced8:                                    ; preds = %frame.force7, %while.body
   %forced_page10 = phi ptr [ %frame.page5, %while.body ], [ %forced_page9, %frame.force7 ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page10, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page10, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %0)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 47)
@@ -158650,7 +158650,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -158834,7 +158834,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -159244,7 +159244,7 @@ frame.force:                                      ; preds = %choose.when
 
 frame.forced:                                     ; preds = %frame.force, %choose.when
   %forced_page1 = phi ptr [ %frame.page, %choose.when ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -159354,7 +159354,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %ni, align 1
@@ -159751,7 +159751,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z15StructureSyntaxB6scalycB4v0_2, ptr %4, align 8
@@ -159847,7 +159847,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %ne = icmp ne ptr %4, null
@@ -159969,7 +159969,7 @@ frame.force:                                      ; preds = %if.end4
 
 frame.forced:                                     ; preds = %frame.force, %if.end4
   %forced_page6 = phi ptr [ %frame.page, %if.end4 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -160042,7 +160042,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z15NamespaceSyntaxB6scalycB4v0_2, ptr %4, align 8
@@ -160143,7 +160143,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z11UnionSyntaxB6scalycB4v0_2, ptr %4, align 8
@@ -160383,7 +160383,7 @@ frame.force:                                      ; preds = %choose.end
 
 frame.forced:                                     ; preds = %frame.force, %choose.end
   %forced_page15 = phi ptr [ %frame.page, %choose.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb16 = load ptr, ptr %sb, align 8
@@ -160442,7 +160442,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z16DefinitionSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -160778,7 +160778,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -161117,7 +161117,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %ni, align 1
@@ -161198,7 +161198,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -161380,7 +161380,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -161451,7 +161451,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -162587,7 +162587,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page2 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %k, align 1
@@ -162797,7 +162797,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %k, align 1
@@ -163452,7 +163452,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -163698,7 +163698,7 @@ frame.force:                                      ; preds = %if.then36
 
 frame.forced:                                     ; preds = %frame.force, %if.then36
   %forced_page38 = phi ptr [ %frame.page, %if.then36 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page38, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page38, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb39 = load ptr, ptr %sb, align 8
@@ -163808,7 +163808,7 @@ frame.force88:                                    ; preds = %if.then84
 
 frame.forced89:                                   ; preds = %frame.force88, %if.then84
   %forced_page91 = phi ptr [ %frame.page86, %if.then84 ], [ %forced_page90, %frame.force88 ]
-  %struct.region92 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page91, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region92 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page91, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region92)
   store ptr %struct.region92, ptr %sb, align 1
   %sb93 = load ptr, ptr %sb, align 8
@@ -163999,7 +163999,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -164284,7 +164284,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -164662,7 +164662,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -164901,7 +164901,7 @@ frame.force105:                                   ; preds = %if.end79
 
 frame.forced106:                                  ; preds = %frame.force105, %if.end79
   %forced_page108 = phi ptr [ %frame.page103, %if.end79 ], [ %forced_page107, %frame.force105 ]
-  %struct.region109 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page108, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region109 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page108, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region109)
   store ptr %struct.region109, ptr %acc, align 1
   %addr.heap110 = load ptr, ptr %acc, align 8
@@ -165170,7 +165170,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -165296,7 +165296,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page22 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %seen_space, align 1
@@ -166134,7 +166134,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -166231,7 +166231,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -166492,7 +166492,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page2 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page2, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %name_sb, align 1
   store i64 0, ptr %i, align 1
@@ -166666,7 +166666,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -166804,7 +166804,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page22 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page22, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %seen_space, align 1
@@ -168070,7 +168070,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -168172,7 +168172,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -168285,7 +168285,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %field.inplace = getelementptr inbounds nuw %_Z16DefinitionSyntaxB6scalycB4v0_2, ptr %3, i32 0, i32 2
@@ -168542,7 +168542,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %ne = icmp ne ptr %3, null
@@ -168644,7 +168644,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z15NamespaceSyntaxB6scalycB4v0_2, ptr %3, align 8
@@ -168802,7 +168802,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -169054,7 +169054,7 @@ frame.force:                                      ; preds = %while.exit43
 
 frame.forced:                                     ; preds = %frame.force, %while.exit43
   %forced_page54 = phi ptr [ %frame.page, %while.exit43 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb55 = load ptr, ptr %sb, align 8
@@ -169324,7 +169324,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -169704,7 +169704,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %lbl, align 1
   %lbl2 = load ptr, ptr %lbl, align 8
@@ -169743,7 +169743,7 @@ frame.force12:                                    ; preds = %while.exit
 
 frame.forced13:                                   ; preds = %frame.force12, %while.exit
   %forced_page15 = phi ptr [ %frame.page10, %while.exit ], [ %forced_page14, %frame.force12 ]
-  %struct.region16 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region16 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region16)
   store ptr %struct.region16, ptr %sb, align 1
   %sb17 = load ptr, ptr %sb, align 8
@@ -169893,7 +169893,7 @@ frame.force:                                      ; preds = %if.end5
 
 frame.forced:                                     ; preds = %frame.force, %if.end5
   %forced_page17 = phi ptr [ %frame.page, %if.end5 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page17, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page17, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -170013,7 +170013,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -170357,7 +170357,7 @@ frame.force:                                      ; preds = %while.exit
 
 frame.forced:                                     ; preds = %frame.force, %while.exit
   %forced_page42 = phi ptr [ %frame.page, %while.exit ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page42, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page42, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb43 = load ptr, ptr %sb, align 8
@@ -170727,7 +170727,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %lbl, align 1
   store i64 0, ptr %i, align 1
@@ -170764,7 +170764,7 @@ frame.force11:                                    ; preds = %while.exit
 
 frame.forced12:                                   ; preds = %frame.force11, %while.exit
   %forced_page14 = phi ptr [ %frame.page9, %while.exit ], [ %forced_page13, %frame.force11 ]
-  %struct.region15 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page14, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region15 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page14, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region15)
   store ptr %struct.region15, ptr %sb, align 1
   %sb16 = load ptr, ptr %sb, align 8
@@ -170871,7 +170871,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -171705,7 +171705,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sig_label, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -171718,7 +171718,7 @@ frame.force4:                                     ; preds = %frame.forced
 
 frame.forced5:                                    ; preds = %frame.force4, %frame.forced
   %forced_page7 = phi ptr [ %frame.page2, %frame.forced ], [ %forced_page6, %frame.force4 ]
-  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region8 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page7, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region8)
   store ptr %struct.region8, ptr %arr, align 1
   store i64 0, ptr %count, align 1
@@ -172013,7 +172013,7 @@ frame.force131:                                   ; preds = %if.end126
 
 frame.forced132:                                  ; preds = %frame.force131, %if.end126
   %forced_page134 = phi ptr [ %frame.page129, %if.end126 ], [ %forced_page133, %frame.force131 ]
-  %struct.region135 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page134, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region135 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page134, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region135)
   store ptr %struct.region135, ptr %sb, align 1
   %sb136 = load ptr, ptr %sb, align 8
@@ -172141,7 +172141,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -172756,7 +172756,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -176604,7 +176604,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -177401,7 +177401,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -177567,7 +177567,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -177783,7 +177783,7 @@ frame.force96:                                    ; preds = %if.end92
 
 frame.forced97:                                   ; preds = %frame.force96, %if.end92
   %forced_page99 = phi ptr [ %frame.page94, %if.end92 ], [ %forced_page98, %frame.force96 ]
-  %struct.region100 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page99, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region100 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page99, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region100)
   store ptr %struct.region100, ptr %ind, align 1
   %fpos101 = load i64, ptr %fpos, align 8
@@ -177928,7 +177928,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -177975,7 +177975,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -178407,7 +178407,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %sret.result)
@@ -186018,7 +186018,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %5)
@@ -186355,7 +186355,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -186836,7 +186836,7 @@ frame.force18:                                    ; preds = %frame.forced9
 
 frame.forced19:                                   ; preds = %frame.force18, %frame.forced9
   %forced_page21 = phi ptr [ %frame.page16, %frame.forced9 ], [ %forced_page20, %frame.force18 ]
-  %struct.region22 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page21, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region22 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page21, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region22)
   store ptr %struct.region22, ptr %shown, align 1
   store i64 0, ptr %end_seen, align 1
@@ -187043,7 +187043,7 @@ frame.force107:                                   ; preds = %if.end104
 
 frame.forced108:                                  ; preds = %frame.force107, %if.end104
   %forced_page110 = phi ptr [ %frame.page105, %if.end104 ], [ %forced_page109, %frame.force107 ]
-  %struct.region111 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page110, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region111 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page110, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region111)
   store ptr %struct.region111, ptr %sb, align 1
   %sb112 = load ptr, ptr %sb, align 8
@@ -187222,7 +187222,7 @@ frame.force30:                                    ; preds = %if.end22
 
 frame.forced31:                                   ; preds = %frame.force30, %if.end22
   %forced_page33 = phi ptr [ %frame.page28, %if.end22 ], [ %forced_page32, %frame.force30 ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page33, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page33, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -187534,7 +187534,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z4PlanB6scalycB4v0_2, ptr %2, align 8
@@ -187641,7 +187641,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %out, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -187745,7 +187745,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -187970,7 +187970,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %load.struct = load %_Z15PlannedFunctionB6scalycB4v0_2, ptr %2, align 8
@@ -188745,7 +188745,7 @@ frame.force:                                      ; preds = %choose.when
 
 frame.forced:                                     ; preds = %frame.force, %choose.when
   %forced_page1 = phi ptr [ %frame.page, %choose.when ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 10)
   %name = extractvalue %_Z15PlannedVariableB6scalycB4v0_2 %variant.val, 1
@@ -189600,7 +189600,7 @@ frame.force:                                      ; preds = %if.end11
 
 frame.forced:                                     ; preds = %frame.force, %if.end11
   %forced_page12 = phi ptr [ %frame.page, %if.end11 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %title, align 1
   %title13 = load ptr, ptr %title, align 8
@@ -190211,7 +190211,7 @@ frame.force51:                                    ; preds = %if.end43
 
 frame.forced52:                                   ; preds = %frame.force51, %if.end43
   %forced_page54 = phi ptr [ %frame.page49, %if.end43 ], [ %forced_page53, %frame.force51 ]
-  %struct.region55 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region55 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region55)
   store ptr %struct.region55, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -190477,7 +190477,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %frame.page2 = load ptr, ptr %frame, align 8
@@ -191071,7 +191071,7 @@ frame.force:                                      ; preds = %if.end8
 
 frame.forced:                                     ; preds = %frame.force, %if.end8
   %forced_page9 = phi ptr [ %frame.page, %if.end8 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.1178 }, ptr %arg.tmp10, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp10)
@@ -191245,7 +191245,7 @@ frame.force:                                      ; preds = %if.end4
 
 frame.forced:                                     ; preds = %frame.force, %if.end4
   %forced_page6 = phi ptr [ %frame.page, %if.end4 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -191563,7 +191563,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %out, align 1
   %call = call i64 @_ZN6String10get_lengthEv(ptr %2)
@@ -192694,7 +192694,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %eq = icmp eq i1 %3, false
@@ -192920,7 +192920,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -193093,7 +193093,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -193426,7 +193426,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i1 true, ptr %first, align 1
@@ -193611,7 +193611,7 @@ frame.force:                                      ; preds = %if.then26
 
 frame.forced:                                     ; preds = %frame.force, %if.then26
   %forced_page29 = phi ptr [ %frame.page, %if.then26 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page29, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page29, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %rel, align 1
   %rel30 = load ptr, ptr %rel, align 8
@@ -193792,7 +193792,7 @@ frame.force:                                      ; preds = %if.end3
 
 frame.forced:                                     ; preds = %frame.force, %if.end3
   %forced_page4 = phi ptr [ %frame.page, %if.end3 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page4, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page4, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store { ptr } { ptr @.sconst.1235 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region, ptr %arg.tmp)
@@ -193829,7 +193829,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %title, align 1
   %title2 = load ptr, ptr %title, align 8
@@ -193962,7 +193962,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -194002,7 +194002,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %eq = icmp eq ptr %6, null
@@ -194369,7 +194369,7 @@ frame.force:                                      ; preds = %if.end5
 
 frame.forced:                                     ; preds = %frame.force, %if.end5
   %forced_page6 = phi ptr [ %frame.page, %if.end5 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page6, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %rel, align 1
   %rel7 = load ptr, ptr %rel, align 8
@@ -194417,7 +194417,7 @@ frame.force29:                                    ; preds = %if.then25
 
 frame.forced30:                                   ; preds = %frame.force29, %if.then25
   %forced_page32 = phi ptr [ %frame.page27, %if.then25 ], [ %forced_page31, %frame.force29 ]
-  %struct.region33 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page32, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region33 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page32, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region33)
   store ptr %struct.region33, ptr %plain, align 1
   %plain34 = load ptr, ptr %plain, align 8
@@ -194457,7 +194457,7 @@ frame.force51:                                    ; preds = %if.end26
 
 frame.forced52:                                   ; preds = %frame.force51, %if.end26
   %forced_page54 = phi ptr [ %frame.page49, %if.end26 ], [ %forced_page53, %frame.force51 ]
-  %struct.region55 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region55 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page54, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region55)
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region55, ptr %sret.result22)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region55, i8 47)
@@ -194493,7 +194493,7 @@ frame.force69:                                    ; preds = %frame.forced59
 
 frame.forced70:                                   ; preds = %frame.force69, %frame.forced59
   %forced_page72 = phi ptr [ %frame.page67, %frame.forced59 ], [ %forced_page71, %frame.force69 ]
-  %struct.region73 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page72, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region73 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page72, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region73)
   store { ptr } { ptr @.sconst.1224 }, ptr %arg.tmp74, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region73, ptr %arg.tmp74)
@@ -194528,7 +194528,7 @@ frame.force85:                                    ; preds = %if.then81
 
 frame.forced86:                                   ; preds = %frame.force85, %if.then81
   %forced_page88 = phi ptr [ %frame.page83, %if.then81 ], [ %forced_page87, %frame.force85 ]
-  %struct.region89 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page88, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region89 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page88, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region89)
   store ptr %struct.region89, ptr %missing, align 1
   %missing90 = load ptr, ptr %missing, align 8
@@ -194568,7 +194568,7 @@ frame.force110:                                   ; preds = %if.end82
 
 frame.forced111:                                  ; preds = %frame.force110, %if.end82
   %forced_page113 = phi ptr [ %frame.page108, %if.end82 ], [ %forced_page112, %frame.force110 ]
-  %struct.region114 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page113, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region114 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page113, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region114)
   store ptr %struct.region114, ptr %missing, align 1
   %title = load ptr, ptr %missing, align 8
@@ -194630,7 +194630,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %t, align 1
   %t2 = load ptr, ptr %t, align 8
@@ -194663,7 +194663,7 @@ frame.force9:                                     ; preds = %if.then
 
 frame.forced10:                                   ; preds = %frame.force9, %if.then
   %forced_page12 = phi ptr [ %frame.page7, %if.then ], [ %forced_page11, %frame.force9 ]
-  %struct.region13 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region13 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page12, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region13)
   store ptr %struct.region13, ptr %missing, align 1
   %missing14 = load ptr, ptr %missing, align 8
@@ -194703,7 +194703,7 @@ frame.force31:                                    ; preds = %if.end
 
 frame.forced32:                                   ; preds = %frame.force31, %if.end
   %forced_page34 = phi ptr [ %frame.page29, %if.end ], [ %forced_page33, %frame.force31 ]
-  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region35 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page34, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region35)
   store ptr %struct.region35, ptr %missing, align 1
   %title = load ptr, ptr %missing, align 8
@@ -194787,7 +194787,7 @@ frame.force6:                                     ; preds = %if.end
 
 frame.forced7:                                    ; preds = %frame.force6, %if.end
   %forced_page9 = phi ptr [ %frame.page4, %if.end ], [ %forced_page8, %frame.force6 ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page9, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb10 = load ptr, ptr %sb, align 8
@@ -198490,7 +198490,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -199191,7 +199191,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -199518,7 +199518,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -199628,7 +199628,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -199712,7 +199712,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page20 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page20, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page20, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   store i64 0, ptr %ri, align 1
@@ -199819,7 +199819,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -199899,7 +199899,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -200053,7 +200053,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -200148,7 +200148,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page24 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page24, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page24, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   store i64 0, ptr %ri, align 1
@@ -200295,7 +200295,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -200521,7 +200521,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page35 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page35, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page35, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   call void @_ZN13StringBuilder6appendEi(ptr %struct.region, i64 %call)
   call void @_ZN13StringBuilder6appendEc(ptr %struct.region, i8 32)
@@ -200692,7 +200692,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page11 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   store i64 0, ptr %i, align 1
@@ -200812,7 +200812,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page19 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page19, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   %pb20 = load ptr, ptr %pb, align 8
@@ -200884,7 +200884,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page11 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page11, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   %pb12 = load ptr, ptr %pb, align 8
@@ -200974,7 +200974,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page13 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page13, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   store i64 0, ptr %ri, align 1
@@ -201090,7 +201090,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page15 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page15, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %pb, align 1
   %pb16 = load ptr, ptr %pb, align 8
@@ -201267,7 +201267,7 @@ frame.force35:                                    ; preds = %if.end
 
 frame.forced36:                                   ; preds = %frame.force35, %if.end
   %forced_page38 = phi ptr [ %frame.page33, %if.end ], [ %forced_page37, %frame.force35 ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page38, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page38, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -201368,7 +201368,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -201475,7 +201475,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
@@ -201712,7 +201712,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -201844,7 +201844,7 @@ frame.force:                                      ; preds = %if.end3
 
 frame.forced:                                     ; preds = %frame.force, %if.end3
   %forced_page5 = phi ptr [ %frame.page, %if.end3 ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page5, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb6 = load ptr, ptr %sb, align 8
@@ -202005,7 +202005,7 @@ frame.force20:                                    ; preds = %if.then16
 
 frame.forced21:                                   ; preds = %frame.force20, %if.then16
   %forced_page23 = phi ptr [ %frame.page18, %if.then16 ], [ %forced_page22, %frame.force20 ]
-  %struct.region24 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region24 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page23, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region24)
   %text25 = load ptr, ptr %text, align 8
   call void @_ZN13StringBuilder6appendE6String(ptr %struct.region24, ptr %text25)
@@ -202024,7 +202024,7 @@ frame.force34:                                    ; preds = %if.end17
 
 frame.forced35:                                   ; preds = %frame.force34, %if.end17
   %forced_page37 = phi ptr [ %frame.page32, %if.end17 ], [ %forced_page36, %frame.force34 ]
-  %struct.region38 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page37, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region38 = call ptr @_ZN4Page8allocateEmm(ptr %forced_page37, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region38)
   store ptr %struct.region38, ptr %sb, align 1
   %sb39 = load ptr, ptr %sb, align 8
@@ -202111,7 +202111,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -202207,7 +202207,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8
@@ -202266,7 +202266,7 @@ frame.force:                                      ; preds = %if.end
 
 frame.forced:                                     ; preds = %frame.force, %if.end
   %forced_page1 = phi ptr [ %frame.page, %if.end ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   store i64 0, ptr %i, align 1
@@ -202494,7 +202494,7 @@ frame.force:                                      ; preds = %entry
 
 frame.forced:                                     ; preds = %frame.force, %entry
   %forced_page1 = phi ptr [ %frame.page, %entry ], [ %forced_page, %frame.force ]
-  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 64, i64 ptrtoint (ptr getelementptr ({ i1, ptr }, ptr null, i64 0, i32 1) to i64))
+  %struct.region = call ptr @_ZN4Page8allocateEmm(ptr %forced_page1, i64 ptrtoint (ptr getelementptr ({ { i64, i64, ptr } }, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, { { i64, i64, ptr } } }, ptr null, i64 0, i32 1) to i64))
   call void @_ZN13StringBuilderC1Ev(ptr %struct.region)
   store ptr %struct.region, ptr %sb, align 1
   %sb2 = load ptr, ptr %sb, align 8

@@ -615,6 +615,11 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </programlisting>
+    <para>The payload is held against the type the variant declares, as a
+      value is against the type of its binding: <code>Shape.Circle("5")</code>
+      is refused, and so are <code>Shape.Circle()</code> and
+      <code>Shape.Empty(5)</code>.</para>
+
     <para>A variant may be written without its union where only one union
       in sight has a variant of that name, or where the type that is
       expected says which union is meant. Otherwise the bare name is

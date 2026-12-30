@@ -1,0 +1,54 @@
+; Control for xfail_view_in_record: a record that a call answers where its view is
+; the caller's or a literal, though the call was handed a view of this frame.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Named (s: Slice[u8], n: int)
+define Texts (s: String, n: int)
+define Two (a: Slice[u8], b: Slice[u8])
+function named(s: Slice[u8]) returns Named
+    Named(s, 1)
+function counted(s: Slice[u8]) returns Named
+    Named("fixed".as_slice(), s.length as int)
+function counted_in(s: Slice[u8], of: Slice[u8]) returns Named
+    Named(of, s.length as int)
+function copied(s: Slice[u8]) returns Texts
+    Texts(String(s), s.length as int)
+function wrap(p: pointer[u8], n: int) returns Slice[u8]
+    Slice[u8](n as size_t, p)
+function first(s: Slice[u8]) returns Named
+{
+    var buf u8[4]
+    buf[0] := 65
+    counted(wrap(&buf[0], 1))
+}
+function second(s: Slice[u8]) returns Named
+{
+    var buf u8[4]
+    buf[0] := 65
+    return counted_in(wrap(&buf[0], 1), s)
+}
+function third() returns Texts
+{
+    var buf u8[4]
+    buf[0] := 65
+    copied(wrap(&buf[0], 1))
+}
+function fourth(s: Slice[u8]) returns Named
+{
+    let r named(s)
+    r
+}
+procedure run()
+{
+    let t "given `5`"
+    let s t.as_slice()
+    let a first(s)
+    let b second(s)
+    let c third()
+    let d fourth(s)
+    if "`a.s` `a.n` `b.s` `b.n` `c.s` `c.n` `d.s`" = "fixed 1 given 5 1 A 1 given 5"
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()

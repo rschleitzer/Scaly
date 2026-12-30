@@ -1771,6 +1771,39 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_null_for_value_init.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-planner-must-payload">
+      <title>A Variant's Payload Is Fitted to Its Arm, Wherever the Variant Is Built</title>
+      <para><indexterm><primary>rules of the Planner for operations</primary><secondary>the payload of a variant</secondary></indexterm>The Emitter copies a payload into the union as it is handed
+        over. Not compared, a text in an <code>int</code> arm is read
+        back as an address, and a <code>u8</code> in one leaves seven of
+        its eight bytes as they were. So every place that builds a
+        variant from a payload calls
+        <function>fit_variant_payload</function>: the construction with
+        the union's name, the one by the bare name, and the change of a
+        bare name to the union its place expects
+        (<function>retarget_bare_variant</function>). It asks everything
+        a payload is asked, in one order: whether there is one where the
+        arm declares it, and none where it does not; whether it is a
+        bare <code>null</code>; then a lambda becomes its closure
+        (<xref linkend="dev-planner-must-closure"/>), reference and value
+        are told apart
+        (<function>report_variant_payload_shape</function>), a number
+        takes its width
+        (<xref linkend="dev-planner-must-narrowing"/>), and what still
+        does not conform is refused. A second routine beside it would
+        convert what the first has judged.</para>
+      <para>The arm of a generic union is read under the arguments of
+        the construction
+        (<function>enter_concept_generic_scope</function>); where they
+        are not bound, nothing is judged. A bare name that several
+        unions declare is fitted when its union is known, not
+        before.</para>
+      <para>Held by
+        <filename>tests/regress/xfail_payload_*.scaly</filename>; what
+        a payload takes, by
+        <filename>tests/regress/payload_type_ok.scaly</filename>.</para>
+    </section>
+
     <section xml:id="dev-planner-must-closure">
       <title>A Lambda Where a Delegate Is Declared Becomes a Closure There</title>
       <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>a lambda at a delegate</secondary></indexterm>A lambda literal has no value of its own: it is made for
@@ -2026,10 +2059,14 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         planned as the bare one; another qualifier is reported
         (<function>report_qualified_global</function>). Without the
         report such a name is planned as a type, which has no value, and
-        the statement around it is left out. That still happens to a
-        name of three parts, <code>module.Box.LIMIT</code>, because both
-        routines look at names of two parts alone: such a name is
-        written with its last qualifier or with none.</para>
+        the statement around it is left out. The
+        qualifier may be as long as the path to the global is:
+        <code>Box.LIMIT</code>, <code>module.Box.LIMIT</code> and the
+        program's name in front of it are one. A name whose last part
+        is no global is judged by
+        <function>qualified_ref_is_dangling</function>, and a longer
+        one, or one behind a module, where it ends as a value, by
+        <function>report_dotted_nothing</function>.</para>
       <para>Where two packages declare one name, the bare name means
         that of the package the text stands in, then that of a package
         it declares; if that does not decide,
@@ -2042,12 +2079,15 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         program would read its own copy while the package counts in the
         other. A new way to reach a global keeps both.</para>
       <para>Held by
-        <filename>tests/regress/qualified_global.scaly</filename> and
-        <filename>tests/regress/xfail_qualified_global.scaly</filename>;
+        <filename>tests/regress/qualified_global.scaly</filename>,
+        <filename>tests/regress/qualified_global_path.scaly</filename>,
+        <filename>tests/regress/xfail_qualified_global.scaly</filename>,
+        <filename>tests/regress/xfail_qualified_global_path.scaly</filename>,
+        <filename>tests/regress/xfail_dangling_path.scaly</filename> and
+        <filename>tests/regress/xfail_dangling_in_module.scaly</filename>;
         for two packages by the part <literal>pkgglobals</literal> of
         <filename>tests/tool/run.sh</filename>, which runs its program
-        from memory, built and built for release. No test holds the
-        name of three parts.</para>
+        from memory, built and built for release.</para>
     </section>
 
     <section xml:id="dev-planner-must-order">

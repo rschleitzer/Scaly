@@ -1,6 +1,6 @@
-; Control for xfail_store_field_of_local, xfail_store_assigned_field,
-; xfail_store_when_binding and xfail_store_value_of_if: the same stores where the
-; container is not this routine's, or no longer in the record that is stored.
+; Control for xfail_store_field_of_local, xfail_store_when_binding and
+; xfail_store_value_of_if: the same stores where the container is not this
+; routine's, or no longer in the record that is stored.
 ; run-env: SCALY_POISON=1
 ; Expected: PASS
 define Holder (var v: Array[int], var n: int)

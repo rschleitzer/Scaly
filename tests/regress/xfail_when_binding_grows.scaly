@@ -1,0 +1,19 @@
+; A container bound by a `when` is a copy of the arm; what `add` put into it
+; was lost with the call, in the union and in the name, rc 0. A store into a
+; field of such a name was refused already.
+; What stays legal: resident_copy (the arm copied out into a `var`),
+; when_binding_procedure_ok.
+; xfail: error: the when binding x is a copy of the union arm, and what 'add' changes in it is lost
+define Choice union (Nums: Array[int]  Nil)
+
+let a Array[int]()
+a.add(1)
+let c Choice.Nums(a)
+choose c
+    when x: Nums
+    {
+        x.add(2)
+        print "`x.length as int`"
+    }
+    else
+        print "nil"

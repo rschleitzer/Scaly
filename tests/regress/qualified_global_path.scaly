@@ -1,0 +1,33 @@
+; Regression: a global named by more than its last qualifier, through the
+; module and the namespace that hold it, through nested namespaces, and
+; through the program's own name in front. Two parts were read; at three the
+; name was planned as a type and the statement around it was dropped at rc 0.
+; Expected: PASS
+
+module globpath_shapes
+
+define Outer
+{
+    define Inner
+    {
+        define DEPTH: int 9
+    }
+}
+
+procedure key() returns int mutable hits
+{
+    var h 100
+    h := h + globpath_shapes.Box.LIMIT
+    h := h + Outer.Inner.DEPTH
+    h := h + qualified_global_path.globpath_shapes.Box.LIMIT
+    h := h + globpath_shapes.TOP
+    globpath_shapes.Box.hits := 40
+    if globpath_shapes.Box.hits = 40 and Box.hits = 40
+        h := h + 1
+    h
+}
+
+if key() = 137
+    print "PASS"
+else
+    print "FAIL"

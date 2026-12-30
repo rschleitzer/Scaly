@@ -1,0 +1,36 @@
+; Regression: a routine that answers a record named with one capital letter. The
+; name was taken for a type parameter, so the routine had no caller's page and
+; the text in the record went back with its frame. A real parameter still needs
+; none (Planner.returns_into_caller_page#).
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define P (s: String, n: int)
+function make(n: int) returns P
+{
+    let t "a text `n`"
+    P(t, n)
+}
+function make2(n: int) returns P
+    P("b text `n`", n)
+define G[T] (v: T)
+{
+    function get(this) returns T
+        v
+    function same(this, x: T) returns T
+        x
+}
+procedure churn() returns int
+{
+    let c "zzzzzzzzzzzzzzzzzzzzzzzz `17`"
+    c.length() as int
+}
+let p make(3)
+let q make2(4)
+let g G[String]("c `5`")
+let h g.get()
+let d "d"
+churn()
+if "`p.s` `q.s` `h` `g.same(d)`" = "a text 3 b text 4 c 5 d"
+    print "PASS"
+else
+    print "FAIL"

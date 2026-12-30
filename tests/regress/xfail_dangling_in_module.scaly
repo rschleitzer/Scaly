@@ -1,0 +1,7 @@
+; A name a module does not have: the binding was dropped at rc 0.
+; xfail: not found: globpath_shapes.NOPE
+
+module globpath_shapes
+
+let h globpath_shapes.NOPE
+print "end"

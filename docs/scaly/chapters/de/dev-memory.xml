@@ -421,7 +421,9 @@
           <function>body_may_allocate</function> (eine Referenz auf einen
           Typparameter, die null sein darf, braucht ohne weitere Prüfung
           keine Seite: Eine solche Routine kann das, worauf die Referenz
-          zeigt, nicht konstruieren).</para></listitem>
+          zeigt, nicht konstruieren). Ob ein Name aus einem einzelnen
+          Großbuchstaben ein Typparameter ist oder ein Record des Programms,
+          fragt <methodname>Planner.returns_into_caller_page</methodname>.</para></listitem>
         <listitem><para><function>proc_needs_caller_page_for_storage</function>:
           Die Routine ruft <literal>add</literal> oder
           <literal>put</literal> an einem anderen Parameter als
@@ -1230,10 +1232,12 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         oder einfachen Records, oder eine Zeichenkette oder einen Container
         aus solchen, deren Puffer zu diesem Frame gehört. Ein lokaler Record,
         der eine Sicht oder eine Referenz enthält, beweist nichts, denn die
-        Routine kann zurückgeben, worauf der Record verweist. Deshalb geht
-        eine Sicht, die ein Aufruf in einem Record zurückgibt, noch durch
+        Routine kann zurückgeben, worauf der Record verweist. Eine
+        Sicht, die ein Aufruf in einem Record zurückgibt, wird ebenso
+        beurteilt, nach dem, was die Felder des Records zeigen können
         (<filename>tests/regress/xfail_view_through_helper.scaly</filename>,
         <filename>tests/regress/xfail_view_of_text_through_helper.scaly</filename>,
+        <filename>tests/regress/xfail_view_in_record.scaly</filename>,
         dagegen
         <filename>tests/regress/view_through_helper_ok.scaly</filename>).</para>
     </section>
@@ -1300,7 +1304,7 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         was ein Zweig eines <literal>choose</literal> bindet, die Zweige
         eines mit <literal>if</literal> gewählten Werts
         (<filename>tests/regress/xfail_store_field_of_local.scaly</filename>
-        und drei weitere daneben, dagegen
+        und zwei weitere daneben, dagegen
         <filename>tests/regress/store_part_of_local_ok.scaly</filename>).</para>
       <para>Ein mit <literal>#</literal> markierter Teil liegt auf der Seite
         des Aufrufers, und das genügt nur, wenn der Aufrufer das Ziel selbst
@@ -1475,6 +1479,33 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         für die Vektoren
         <filename>tests/regress/stack_vector.scaly</filename> und
         <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
+      <para><indexterm><primary><methodname>Emitter.resident_binding_slot</methodname></primary></indexterm>Ein Record eines solchen Typs kommt auch ohne Konstruktion zu einem
+        Namen: als Kopie, <literal>var m l</literal>, oder als Antwort eines
+        Aufrufs. Seinen Platz legt dann
+        <methodname>Emitter.resident_binding_slot</methodname> auf der Seite
+        des Frames an, und die Variable enthält die Adresse, wie bei einem
+        Record, der dort konstruiert wurde. Ein <literal>let</literal> wird
+        als Wert gehalten und hat gar keinen Platz; eine Prozedur, die man
+        darauf aufruft, änderte deshalb jedes Mal eine neue Kopie.
+        <methodname>Planner.binding_grows</methodname> gibt ihm einen, wenn
+        die Routine eine solche Prozedur auf dem Namen aufruft
+        (<filename>tests/regress/resident_copy.scaly</filename>). Ein
+        <literal>let</literal>, das an den Namen eines solchen Containers
+        gebunden wird, ist keine Kopie, sondern ein zweiter Name dafür und
+        bekommt keinen Platz: Nach <literal>let r acc</literal> kommt
+        <literal>r.add(v)</literal> bei <literal>acc</literal> an
+        (<filename>tests/regress/container_second_name.scaly</filename>). Bei der
+        Bindung eines <literal>when</literal> wird ein solcher Aufruf
+        abgelehnt
+        (<filename>tests/regress/xfail_when_binding_grows.scaly</filename>,
+        dagegen
+        <filename>tests/regress/when_binding_procedure_ok.scaly</filename>).
+        Wer einen Record nach seinem Typ kopiert, muss dessen Aufbau sehen:
+        Ein <classname>StringBuilder</classname> war für
+        <methodname>Emitter.map_type</methodname> außerhalb des
+        Standardpakets ein bloßer Zeiger, und seine Adresse wurde dorthin
+        geschrieben, wo der Record hingehört
+        (<filename>tests/regress/string_builder_field.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-copying-add">

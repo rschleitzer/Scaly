@@ -1,0 +1,17 @@
+; Nothing for a reference that must refer to something.
+; xfail: null assigned to a non-optional reference: ref[Point]
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+define Holder union (Far: ref[Point], Gone)
+
+let h Holder.Far(null)
+print "unread"

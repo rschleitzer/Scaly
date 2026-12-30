@@ -1,0 +1,99 @@
+; What a variant's payload takes beside xfail_payload_*: a constant settles to
+; the declared width, a narrower integer widens, a float of the other width is
+; converted, one character is a char, a variant of another union nests, and a
+; generic union takes what its argument says, and a reference a null test has
+; proved goes into an arm that must refer to something.
+; Expected: PASS
+
+define Point(x: int, y: int)
+
+define Inner union (Leaf: int, Empty)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    Half: f32
+    Sign: char
+    Text: String
+    Far: ref[Point]
+    Deep: Inner
+    None
+)
+
+function number(s: Shape) returns int
+{
+    choose s
+        when d: Dot
+            d.x
+        when n: Num
+            n
+        when b: Small
+            b as int
+        when h: Half
+            (h * (2.0 as f32)) as int
+        when c: Sign
+            c as int
+        when t: Text
+            t.length() as int
+        when f: Far
+            f.y
+        when i: Deep
+            choose i
+                when l: Leaf
+                    l
+                else
+                    0 - 1
+        else
+            0
+}
+
+function proved(p: ref[Point]?) returns int
+{
+    if p <> null
+        return number(Shape.Far(p))
+    0
+}
+
+procedure check() returns int
+{
+    var good 0
+    let p Point(3, 4)
+    let narrow: u8 9
+    let wide: f64 2.5
+    if number(Shape.Dot(p)) = 3 and number(Shape.Num(7)) = 7
+        good := good + 1
+    if number(Shape.Num(narrow)) = 9
+        good := good + 1
+    if number(Shape.Small(200)) = 200
+        good := good + 1
+    if number(Shape.Half(1.5)) = 3 and number(Shape.Half(wide)) = 5
+        good := good + 1
+    if number(Shape.Sign("A")) = 65
+        good := good + 1
+    if number(Shape.Text("abcd")) = 4
+        good := good + 1
+    if number(Shape.Far(&p)) = 4
+        good := good + 1
+    if number(Shape.Deep(Inner.Leaf(6))) = 6
+        good := good + 1
+    let bare: Shape Num(8)
+    if number(bare) = 8 and number(Shape.None) = 0
+        good := good + 1
+    if proved(&p) = 4 and proved(null) = 0
+        good := good + 1
+    let o Option[int].Some(narrow)
+    choose o
+        when s: Some
+            if s = 9
+                good := good + 1
+        else
+            0
+    good
+}
+
+if check() = 11
+    print "PASS"
+else
+    print "FAIL `check()`"

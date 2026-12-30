@@ -1,0 +1,15 @@
+; A payload for a variant that carries none was dropped.
+; xfail: Shape.None carries no value, and is given one
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+let s Shape.None(5)
+print "unread"

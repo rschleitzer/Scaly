@@ -1,0 +1,26 @@
+; A reference that may be nothing, in an arm that must refer to something.
+; xfail: the value of Holder.Far may be nothing
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+define Holder union (Far: ref[Point], Gone)
+
+procedure hold(p: ref[Point]?) returns int
+{
+    let h Holder.Far(p)
+    choose h
+        when f: Far
+            f.y
+        else
+            0
+}
+
+print "`hold(null)`"

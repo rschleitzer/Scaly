@@ -89,7 +89,7 @@ exit status 4</screen>
 
     <section xml:id="pitfalls-caret">
       <title><code>^</code> Is No Operator: Exclusive Or Is the Word <code>xor</code></title>
-      <para><indexterm><primary><code>xor</code> (operator)</primary></indexterm><emphasis>Caught, with a message about pages.</emphasis> An operator's name is made of the
+      <para><indexterm><primary><code>xor</code> (operator)</primary></indexterm>An operator's name is made of the
         characters <code>+ - * / = % &amp; | ~ &lt; &gt;</code>, and the
         caret is not among them: with a name behind it, it is the mark
         that says in which region a value is built
@@ -100,7 +100,7 @@ exit status 4</screen>
 let b 3
 print "a ^ b is `a ^ b`"</programlisting>
 <screen>$ scaly run caret.scaly || echo "exit status $?"
-caret.scaly:3:20: error: not a page: b is int -- a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
+caret.scaly:3:20: error: not a page: b is int -- the exclusive or of two values is written xor; behind a type, a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
 exit status 4</screen>
       <para>Before a number, as in <code>a ^ 2</code>, the parser stops with
         <computeroutput>expected identifier</computeroutput>, and a name
@@ -402,11 +402,7 @@ print "`twin.sum()`"</programlisting>
 <screen>$ scaly run twin.scaly || echo "exit status $?"
 twin.scaly:6:9: error: T declares no operator '+'
 exit status 4</screen>
-      <para>What is <emphasis>not caught</emphasis>: a routine that
-        returns a record with such a name builds the texts and containers
-        in it on its own page, which is gone when the caller reads them
-        (<xref linkend="pitfalls-escape"/>). Name the type with a
-        word.</para>
+      <para>Name the type with a word.</para>
       <para>A type parameter may be a word too,
         <code>function pick[Item](a: Item) returns Item</code>.</para>
     </section>
@@ -628,6 +624,9 @@ choose s
     else
         print "empty"</programlisting>
 <screen>the radius is 5</screen>
+      <para>The same is said where the payload is a container that grows
+        and the arm calls <code>add</code> on it: the element would go into
+        a copy.</para>
     </section>
 
     <section xml:id="pitfalls-else">

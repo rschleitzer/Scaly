@@ -386,7 +386,10 @@
           there the body is asked:
           <function>body_may_allocate</function> (a nullable reference
           to a type parameter needs no page without asking: such a
-          routine cannot construct its referent).</para></listitem>
+          routine cannot construct its referent). Whether a name of one
+          capital letter is a type parameter or a record of the program,
+          <methodname>Planner.returns_into_caller_page</methodname>
+          asks.</para></listitem>
         <listitem><para><function>proc_needs_caller_page_for_storage</function>:
           the routine calls <literal>add</literal> or
           <literal>put</literal> on a parameter, other than
@@ -1144,10 +1147,11 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         numbers or of plain records, or a string or a container of those
         whose buffer is this frame's. A local record that holds a view or a
         reference proves nothing, since the routine may hand back what the
-        record refers to. So a view that comes back inside a record, as the
-        result of a call, is still let through
+        record refers to. A view that comes back inside a record is judged in
+        the same way, by what the fields of the record can show
         (<filename>tests/regress/xfail_view_through_helper.scaly</filename>,
         <filename>tests/regress/xfail_view_of_text_through_helper.scaly</filename>,
+        <filename>tests/regress/xfail_view_in_record.scaly</filename>,
         against
         <filename>tests/regress/view_through_helper_ok.scaly</filename>).</para>
     </section>
@@ -1208,7 +1212,7 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         <literal>choose</literal> binds, the arms of a value chosen by
         <literal>if</literal>
         (<filename>tests/regress/xfail_store_field_of_local.scaly</filename>
-        and three more beside it, against
+        and two more beside it, against
         <filename>tests/regress/store_part_of_local_ok.scaly</filename>).</para>
       <para>A part marked with <literal>#</literal> lies on the caller's
         page, and that is enough only where the caller has the target. A
@@ -1370,6 +1374,30 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         for the vectors
         <filename>tests/regress/stack_vector.scaly</filename> and
         <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
+      <para><indexterm><primary><methodname>Emitter.resident_binding_slot</methodname></primary></indexterm>A record of such a type comes to a name also without a construction:
+        as a copy, <literal>var m l</literal>, or as the answer of a call.
+        Its slot is then made on the frame page by
+        <methodname>Emitter.resident_binding_slot</methodname>, and the
+        variable holds the address, as for one constructed there. A
+        <literal>let</literal> is held as a value and has no slot at all, so
+        a procedure called on it would change a new copy each time;
+        <methodname>Planner.binding_grows</methodname> gives it one where
+        the routine calls such a procedure on the name
+        (<filename>tests/regress/resident_copy.scaly</filename>). A
+        <literal>let</literal> bound to another name of such a container is
+        no copy but a second name for it, and gets no slot: with
+        <literal>let r acc</literal>, <literal>r.add(v)</literal> reaches
+        <literal>acc</literal>
+        (<filename>tests/regress/container_second_name.scaly</filename>). For the
+        binding of a <literal>when</literal> such a call is refused
+        (<filename>tests/regress/xfail_when_binding_grows.scaly</filename>,
+        against
+        <filename>tests/regress/when_binding_procedure_ok.scaly</filename>).
+        Whatever copies a record by its type has to see its layout: a
+        <classname>StringBuilder</classname> was a mere pointer to
+        <methodname>Emitter.map_type</methodname> outside the standard
+        package, and its address was written where the record belonged
+        (<filename>tests/regress/string_builder_field.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-copying-add">

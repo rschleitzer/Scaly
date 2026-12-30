@@ -1,0 +1,17 @@
+; Another record than the one declared, in a variant no arm reads.
+; xfail: the value of Shape.Dot does not conform to the declared type: Other where Point is declared
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+define Other(s: String)
+
+let s Shape.Dot(Other("a"))
+print "unread"

@@ -1,0 +1,16 @@
+; A variant that carries a payload, given none: reading it answered what lay in
+; the slot.
+; xfail: Shape.Num carries a value, and is given none
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+let s Shape.Num()
+print "unread"

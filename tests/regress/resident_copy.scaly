@@ -1,0 +1,110 @@
+; Regression: a container that takes its memory from the page of its own
+; address (an Array, a record that holds one), bound to a name by a COPY or by
+; a call's answer. `var m l` lay on the machine stack: the first growth asked
+; the page of a stack address (138/139, or a write into whatever lay there). A
+; `let` held it as a value, and every `add` changed another copy of it, rc 0;
+; so did a procedure of any record. (Emitter.resident_binding_slot#,
+; Planner.binding_grows#)
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Holder (var v: Array[int], var n: int)
+define Choice union (Nums: Array[int]  Nil)
+define Count (var n: int)
+{
+    procedure up(mutable this)
+        n := n + 1
+}
+
+function list(n: int) returns Array[int]
+{
+    var a Array[int]()
+    a.add(n)
+    a
+}
+function held(n: int) returns Holder
+    Holder(list(n), n)
+function count(n: int) returns Count
+    Count(n)
+
+procedure grow(mutable a: ref[Array[int]])
+{
+    for i in 3000
+        a.add(1)
+}
+
+procedure run()
+{
+    var bad 0
+    let l list(4)
+    var m l
+    var i 0
+    while i < 3000
+    {
+        m.add(i)
+        i := i + 1
+    }
+    if m.length <> 3001 or m[0] <> 4 or m[3000] <> 2999 or l.length <> 1
+        bad := bad + 1
+
+    let k list(5)
+    i := 0
+    while i < 3000
+    {
+        k.add(i)
+        i := i + 1
+    }
+    if k.length <> 3001 or k[0] <> 5 or k[3000] <> 2999
+        bad := bad + 2
+
+    var h held(6)
+    var g h
+    grow(&g.v)
+    if g.v.length <> 3001 or g.v[0] <> 6 or h.v.length <> 1
+        bad := bad + 4
+
+    ; an arm copied out, as a when binding asks for it
+    let c Choice.Nums(list(7))
+    choose c
+        when x: Nums
+        {
+            var y x
+            grow(&y)
+            if y.length <> 3001 or y[0] <> 7
+                bad := bad + 8
+        }
+        else
+            bad := bad + 8
+
+    ; a slot of its own in every round
+    var sum 0
+    var round 0
+    while round < 50
+    {
+        let one list(round)
+        var two one
+        i := 0
+        while i < 300
+        {
+            two.add(i)
+            i := i + 1
+        }
+        sum := sum + two[0] + (two.length as int)
+        round := round + 1
+    }
+    if sum <> 50 * 301 + 1225
+        bad := bad + 16
+
+    let o count(1)
+    o.up()
+    o.up()
+    let p Count(5)
+    p.up()
+    if o.n <> 3 or p.n <> 6
+        bad := bad + 32
+
+    if bad = 0
+        print "PASS"
+    else
+        print "FAIL `bad`"
+}
+run()

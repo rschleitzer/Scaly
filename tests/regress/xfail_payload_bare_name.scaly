@@ -1,0 +1,15 @@
+; A variant by its bare name, its union said by the binding.
+; xfail: the value of Shape.Num does not conform to the declared type: String where int is declared
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+let s: Shape Num("abc")
+print "unread"

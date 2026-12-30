@@ -1,0 +1,15 @@
+; Nothing for a value an arm holds.
+; xfail: null for a value: Point is held by value and cannot be nothing
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+let s Shape.Dot(null)
+print "unread"

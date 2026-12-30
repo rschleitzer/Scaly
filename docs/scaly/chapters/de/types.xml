@@ -672,6 +672,11 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </programlisting>
+    <para>Die Nutzdaten müssen zu dem Typ passen, den die Variante
+      deklariert, wie der Wert einer Bindung zu deren Typ:
+      <code>Shape.Circle("5")</code> wird abgelehnt, ebenso
+      <code>Shape.Circle()</code> und <code>Shape.Empty(5)</code>.</para>
+
     <para>Eine Variante darf ohne ihre Union stehen, wenn nur eine
       sichtbare Union eine Variante dieses Namens hat oder wenn der
       erwartete Typ sagt, welche Union gemeint ist. Sonst ist der bloße

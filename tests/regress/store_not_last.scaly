@@ -1,0 +1,69 @@
+; Regression: a local container stored into a field of a parameter or of the
+; receiver by a statement that is not the last one of the body. As the last it
+; was found as the body's tail and built on the caller's page; followed by
+; another statement it stayed on the frame: an Array was refused, and a
+; StringBuilder dangled, rc 0 (Planner.target_is_outer_state#).
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Box (var v: Array[int], var sb: StringBuilder, var n: int)
+{
+    procedure fill(mutable this, k: int)
+    {
+        let a Array[int]()
+        for i in k
+            a.add(i * 3)
+        v := a
+        let s StringBuilder()
+        s.append "own`k`"
+        this.sb := s
+        n := k
+    }
+}
+
+procedure fill_box(mutable b: ref[Box], k: int)
+{
+    let a Array[int]()
+    for i in k
+        a.add(i * 3)
+    b.v := a
+    let s StringBuilder("given")
+    b.sb := s
+    b.n := k
+}
+
+; the field of a local record given a container after its construction, and the
+; record stored: the container goes where the record goes (refused before)
+procedure assigned(mutable b: ref[Box], k: int)
+{
+    let a Array[int]()
+    for i in k
+        a.add(i * 3)
+    var own Box(Array[int](), StringBuilder(), 2)
+    own.v := a
+    b := own
+}
+
+procedure churn() returns int
+{
+    var b Array[int]()
+    for i in 2000
+        b.add(99)
+    b[0]
+}
+
+procedure run()
+{
+    var a Box(Array[int](), StringBuilder(), 0)
+    a.fill(500)
+    var b Box(Array[int](), StringBuilder(), 0)
+    fill_box(&b, 500)
+    var c Box(Array[int](), StringBuilder(), 0)
+    assigned(&c, 500)
+    churn()
+    let said "`a.v[499]` `a.sb.to_string()` `a.n` `b.v[499]` `b.sb.to_string()` `b.n` `c.v[499]` `c.n`"
+    if said = "1497 own500 500 1497 given 500 1497 2"
+        print "PASS"
+    else
+        print "FAIL `said`"
+}
+run()

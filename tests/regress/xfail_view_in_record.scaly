@@ -1,0 +1,17 @@
+; A view over a buffer of this routine that a call hands back inside a record
+; (Planner.view_elements#). The view by itself was refused, in a record it was
+; accepted at rc 0.
+; xfail: error: the view returned here points into a local of this routine
+define Named (s: Slice[u8], n: int)
+function named(s: Slice[u8]) returns Named
+    Named(s, 1)
+function wrap(p: pointer[u8], n: int) returns Slice[u8]
+    Slice[u8](n as size_t, p)
+function view() returns Named
+{
+    var buf u8[4]
+    buf[0] := 65
+    named(wrap(&buf[0], 1))
+}
+let v view()
+print "`v.n`"

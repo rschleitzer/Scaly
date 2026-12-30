@@ -1,0 +1,15 @@
+; The payload of a generic union, read under the arguments written.
+; xfail: the value of Option.Some does not conform to the declared type: String where int is declared
+
+define Point(x: int, y: int)
+
+define Shape union
+(
+    Dot: Point
+    Num: int
+    Small: u8
+    None
+)
+
+let o Option[int].Some("abc")
+print "unread"

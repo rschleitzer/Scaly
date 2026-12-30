@@ -1,0 +1,82 @@
+; Regression: a StringBuilder as a value outside the standard package. Its type
+; was a pointer to the Emitter there (map_type#), so `sb := StringBuilder()` in
+; an init wrote the ADDRESS of the builder over the first word of the field
+; (138 at the next use), an element of an Array was such an address, and a copy
+; was a second name for one builder, rc 0.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Text (var sb: StringBuilder, var n: int)
+{
+    init(k: int)
+    {
+        sb := StringBuilder()
+        n := k
+        sb.append "a`k`"
+    }
+    procedure anew(mutable this)
+        sb := StringBuilder("new")
+}
+define Page2 (var text: Text, var number: int)
+{
+    init()
+    {
+        text := Text(5)
+        number := 9
+    }
+}
+
+procedure put(mutable t: ref[Text])
+{
+    let s StringBuilder()
+    s.append "put"
+    t.sb := s
+    t.n := 2
+}
+
+procedure churn() returns int
+{
+    var b Array[int]()
+    for i in 2000
+        b.add(99)
+    b[0]
+}
+
+procedure run()
+{
+    var t Text(3)
+    t.sb.append "b"
+    let a t.sb.to_string()
+    t.anew()
+    for i in 3000
+        t.sb.append "c"
+    let b t.sb.get_length() as int
+    put(&t)
+    churn()
+    t.sb.append "."
+    let c t.sb.to_string()
+
+    var p Page2()
+    p.text.sb.append "x"
+    let d p.text.sb.to_string()
+
+    var one StringBuilder("one")
+    var two one
+    two.append " two"
+    let e one.to_string()
+    let f two.to_string()
+
+    let all Array[StringBuilder]()
+    all.add(StringBuilder("p"))
+    all.add(StringBuilder("q"))
+    let first all.at(0)
+    first.append "r"
+    let g all[0].to_string()
+    let h all[1].to_string()
+
+    let said "`a` `b` `c` `t.n` `d` `p.number` `e` `f` `g` `h`"
+    if said = "a3b 3003 put. 2 a5x 9 one one two pr q"
+        print "PASS"
+    else
+        print "FAIL `said`"
+}
+run()

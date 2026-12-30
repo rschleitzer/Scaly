@@ -1,0 +1,57 @@
+; `let r a` of a container that finds its page by its own address is a second
+; name for it, no copy: what is added through r is in a. It holds for a
+; parameter, a local and a name bound anew in every round of a loop
+; (Planner.plan_binding#, source_resident). A slot made for the `let` because
+; a procedure is called on it lost every element without a word.
+; Expected: PASS
+procedure into_parameter(mutable acc: List[int])
+{
+    let r acc
+    r.add 1
+}
+
+procedure into_array_parameter(mutable acc: Array[int])
+{
+    let r acc
+    r.add 1
+}
+
+function count(l: List[int]) returns int
+{
+    var n 0
+    for x in l
+        n := n + 1
+    n
+}
+
+function of_local() returns int
+{
+    var a Array[int]()
+    let r a
+    r.add 1
+    (a.length as int) * 10 + (r.length as int)
+}
+
+function in_rounds() returns int
+{
+    var a List[int]()
+    for i in 3
+    {
+        let r a
+        r.add i
+    }
+    count(a)
+}
+
+procedure run()
+{
+    var l List[int]()
+    into_parameter(l)
+    var a Array[int]()
+    into_array_parameter(a)
+    if count(l) = 1 and a.length = 1 and of_local() = 11 and in_rounds() = 3
+        print "PASS"
+    else
+        print "FAIL `count(l)` `a.length` `of_local()` `in_rounds()`"
+}
+run()

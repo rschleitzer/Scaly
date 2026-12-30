@@ -1,0 +1,7 @@
+; A path of three parts whose last one the namespace does not have.
+; xfail: not found: globpath_shapes.Box.NOPE
+
+module globpath_shapes
+
+let h globpath_shapes.Box.NOPE
+print "end"

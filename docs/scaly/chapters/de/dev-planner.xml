@@ -1856,6 +1856,40 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_null_for_value_init.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-planner-must-payload">
+      <title>Die Nutzdaten einer Variante werden ihrem deklarierten Typ angepasst, wo immer die Variante gebaut wird</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>die Nutzdaten einer Variante</secondary></indexterm>Der Emitter kopiert die Nutzdaten so in die Union, wie er sie
+        bekommt. Ohne Vergleich wird ein Text, wo
+        <code>int</code> deklariert ist, als Adresse wieder gelesen, und
+        ein <code>u8</code> an derselben Stelle lässt sieben der acht
+        Bytes, wie sie waren. Deshalb ruft jede Stelle, die eine Variante
+        mit Nutzdaten baut, <function>fit_variant_payload</function> auf:
+        die Konstruktion mit dem Namen der Union, die mit dem bloßen Namen
+        und der Wechsel eines bloßen Namens zu der Union, die an seiner
+        Stelle erwartet wird
+        (<function>retarget_bare_variant</function>). Sie fragt alles, was
+        Nutzdaten gefragt werden, in einer Reihenfolge: ob es welche gibt,
+        wo die Variante sie deklariert, und keine, wo sie es nicht tut; ob
+        es ein bloßes <code>null</code> ist; dann wird ein Lambda zu seiner
+        Closure (<xref linkend="dev-planner-must-closure"/>), Referenz und
+        Wert werden auseinandergehalten
+        (<function>report_variant_payload_shape</function>), eine Zahl
+        nimmt ihre Breite an
+        (<xref linkend="dev-planner-must-narrowing"/>), und was dann noch
+        nicht passt, wird abgelehnt. Eine zweite Routine daneben würde
+        umwandeln, was die erste schon beurteilt hat.</para>
+      <para>Die Variante einer generischen Union wird unter den Argumenten
+        der Konstruktion gelesen
+        (<function>enter_concept_generic_scope</function>); wo sie nicht
+        gebunden sind, wird nichts beurteilt. Ein bloßer Name, den mehrere
+        Unions deklarieren, wird angepasst, wenn seine Union feststeht,
+        nicht vorher.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_payload_*.scaly</filename>; was als
+        Nutzdaten angenommen wird, sichert
+        <filename>tests/regress/payload_type_ok.scaly</filename>.</para>
+    </section>
+
     <section xml:id="dev-planner-must-closure">
       <title>Ein Lambda wird dort zur Closure, wo ein Delegat deklariert ist</title>
       <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>ein Lambda an der Stelle eines Delegaten</secondary></indexterm>Ein Lambda-Literal hat keinen eigenen Wert: Es entsteht für
@@ -2125,11 +2159,14 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         der bloße geplant; ein anderer Qualifizierer wird gemeldet
         (<function>report_qualified_global</function>). Ohne die Meldung
         würde ein solcher Name als Typ geplant, der keinen Wert hat, und
-        die Anweisung um ihn herum fiele weg. Bei einem Namen aus drei
-        Teilen, <code>module.Box.LIMIT</code>, geschieht das noch immer,
-        denn beide Routinen sehen sich nur Namen aus zwei Teilen an: Man
-        schreibt ihn nur mit seinem letzten Qualifizierer oder ohne
-        einen.</para>
+        die Anweisung um ihn herum fiele weg. Der
+        Qualifizierer darf so lang sein wie der Weg zu der globalen
+        Variablen: <code>Box.LIMIT</code>, <code>module.Box.LIMIT</code>
+        und dasselbe mit dem Namen des Programms davor meinen eine
+        einzige. Einen Namen, dessen letzter Teil keine globale Variable
+        ist, beurteilt <function>qualified_ref_is_dangling</function>,
+        einen längeren oder einen hinter einem Modul, wo er als Wert
+        endet, <function>report_dotted_nothing</function>.</para>
       <para>Deklarieren zwei Pakete denselben Namen, meint der bloße Name
         den des Pakets, in dem der Text steht, sonst den eines Pakets, das
         dieses deklariert; entscheidet auch das nicht, lehnt
@@ -2143,13 +2180,16 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         während das Paket in dem anderen zählt. Ein neuer Weg zu einer
         globalen Variablen hält beides ein.</para>
       <para>Das sichern
-        <filename>tests/regress/qualified_global.scaly</filename> und
-        <filename>tests/regress/xfail_qualified_global.scaly</filename>;
+        <filename>tests/regress/qualified_global.scaly</filename>,
+        <filename>tests/regress/qualified_global_path.scaly</filename>,
+        <filename>tests/regress/xfail_qualified_global.scaly</filename>,
+        <filename>tests/regress/xfail_qualified_global_path.scaly</filename>,
+        <filename>tests/regress/xfail_dangling_path.scaly</filename> und
+        <filename>tests/regress/xfail_dangling_in_module.scaly</filename>;
         für zwei Pakete sichert es der Teil <literal>pkgglobals</literal>
         von <filename>tests/tool/run.sh</filename>, der sein Programm aus
         dem Speicher, gebaut und für ein Release gebaut laufen
-        lässt. Für den Namen aus drei Teilen gibt es keinen
-        Test.</para>
+        lässt.</para>
     </section>
 
     <section xml:id="dev-planner-must-order">

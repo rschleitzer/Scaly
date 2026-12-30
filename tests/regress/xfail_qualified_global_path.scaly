@@ -1,0 +1,8 @@
+; A path of three parts that does not lead to the global of its last part.
+; xfail: not found: globpath_shapes.Nope.LIMIT; the global LIMIT is not reached through a namespace or a module
+
+module globpath_shapes
+
+var h 100
+h := h + globpath_shapes.Nope.LIMIT
+print "`h`"

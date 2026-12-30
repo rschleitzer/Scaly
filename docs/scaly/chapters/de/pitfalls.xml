@@ -93,7 +93,7 @@ exit status 4</screen>
 
     <section xml:id="pitfalls-caret">
       <title><code>^</code> ist kein Operator: Das ausschließende Oder ist das Wort <code>xor</code></title>
-      <para><indexterm><primary><code>xor</code> (Operator)</primary></indexterm><emphasis>Erkannt, mit einer Meldung über Speicherseiten.</emphasis> Der Name eines Operators besteht aus den
+      <para><indexterm><primary><code>xor</code> (Operator)</primary></indexterm>Der Name eines Operators besteht aus den
         Zeichen <code>+ - * / = % &amp; | ~ &lt; &gt;</code>, und der
         Zirkumflex gehört nicht dazu: Mit einem Namen dahinter ist er die
         Marke, die angibt, in welcher Region ein Wert angelegt wird
@@ -105,7 +105,7 @@ exit status 4</screen>
 let b 3
 print "a ^ b is `a ^ b`"</programlisting>
 <screen>$ scaly run caret.scaly || echo "exit status $?"
-caret.scaly:3:20: error: not a page: b is int -- a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
+caret.scaly:3:20: error: not a page: b is int -- the exclusive or of two values is written xor; behind a type, a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
 exit status 4</screen>
       <para>Vor einer Zahl, wie in <code>a ^ 2</code>, bricht
         der Parser mit <computeroutput>expected identifier</computeroutput>
@@ -426,11 +426,7 @@ print "`twin.sum()`"</programlisting>
 <screen>$ scaly run twin.scaly || echo "exit status $?"
 twin.scaly:6:9: error: T declares no operator '+'
 exit status 4</screen>
-      <para><emphasis>Nicht erkannt</emphasis> wird dies: Eine Routine,
-        die einen Record mit einem solchen Namen zurückgibt, legt die Texte
-        und Container darin auf ihrer eigenen Page an, und die ist weg, wenn
-        der Aufrufer sie liest (<xref linkend="pitfalls-escape"/>). Geben Sie
-        dem Typ ein Wort als Namen.</para>
+      <para>Geben Sie dem Typ ein Wort als Namen.</para>
       <para>Auch ein Typparameter darf ein Wort sein:
         <code>function pick[Item](a: Item) returns Item</code>.</para>
     </section>
@@ -663,6 +659,9 @@ choose s
     else
         print "empty"</programlisting>
 <screen>the radius is 5</screen>
+      <para>Dasselbe wird gemeldet, wenn die Nutzdaten ein Container sind,
+        der wächst, und der Zweig <code>add</code> darauf aufruft: Das
+        Element käme in eine Kopie.</para>
     </section>
 
     <section xml:id="pitfalls-else">

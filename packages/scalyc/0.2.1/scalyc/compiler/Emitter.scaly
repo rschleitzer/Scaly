@@ -4256,6 +4256,14 @@ define Emitter
                 return LLVMStructTypeInContext(context, si_fields.data, 2, 0)
             }
 
+            ; StringBuilder, on that list too: its layout outside the stdlib is
+            ; the literal one (synthesize_literal_struct#). As a pointer, a
+            ; copy of one was a second name for it, and one put into a field or
+            ; an element was its address written over the first word of what
+            ; stood there.
+            if planned_type.name = "StringBuilder"
+                return this.synthesize_literal_struct(planned_type.name)
+
             ; Fallback: opaque pointer (LLVM 15+ everything-is-ptr) instead
             ; of an opaque named struct. The named-opaque path reaches AOT
             ; codegen as `%0 = type opaque` and IRTranslator SEGVs on any
@@ -16638,6 +16646,27 @@ define Emitter
             let ps find_planned_structure(String(name_c), String())
             if ps = null or ps.inplace = false
                 return null
+            this.frame_page_slot(struct_type)
+        }
+
+        ; resident_binding_slot#: the slot of a local that holds a record of
+        ; its own of such a type -- a copy, or a call's answer that came in
+        ; registers. On the stack the first growth asked Page.get of a stack
+        ; address, and the program died, or wrote into whatever lay there.
+        ; Null for any other type.
+        procedure resident_binding_slot(mutable this, planned: ref[PlannedType]?, mutable struct_type: LLVMTypeRef) returns LLVMValueRef
+        {
+            let slot resident_sret_slot(struct_type)
+            if slot <> null
+                return slot
+            if planned <> null and planned.name = "StringBuilder" and LLVMGetTypeKind(struct_type) = LLVMTypeKind.Struct()
+                return this.frame_page_slot(struct_type)
+            null
+        }
+
+        ; room for one `struct_type` on the routine's frame page
+        procedure frame_page_slot(mutable this, mutable struct_type: LLVMTypeRef) returns LLVMValueRef
+        {
             let page get_or_create_local_page()
             if page = null
                 return null
@@ -26911,6 +26940,20 @@ define Emitter
             stored_value
         }
 
+        ; the type a binding's value has: the annotated one, else the
+        ; initializer's
+        function binding_type_of(binding: PlannedBinding) returns ref[PlannedType]?
+        {
+            if binding.binding_item.item_type <> null
+                return binding.binding_item.item_type
+            if binding.operation = null or binding.operation.length = 0
+                return null
+            let first binding.operation.get 0
+            if first = null
+                return null
+            &first.result_type
+        }
+
         ; fit_binding_value#: the value of an annotated binding at the width its
         ; annotation says. A `try` binds what the call it guards answered, and
         ; asks here as every binding does (emit_try#).
@@ -27165,6 +27208,17 @@ define Emitter
                         ; Mutable binding: allocate on stack. s178: pooled —
                         ; the slot returns to the free pool when the binding
                         ; dies at exit_scope and nothing else references it.
+                        ; A record that takes its memory from the page of its
+                        ; own address has its slot on the frame page.
+                        ; as one constructed here has: the variable holds
+                        ; its address.
+                        let hosted this.resident_binding_slot(Emitter.binding_type_of(binding), store_ty)
+                        if hosted <> null
+                        {
+                            copy_struct_value(hosted, store_val, store_ty)
+                            store_val := hosted
+                            store_ty := LLVMTypeOf(hosted)
+                        }
                         let alloca acquire_temp(store_ty, name.c_data())
                         copy_struct_value(alloca, store_val, store_ty)
                         define_variable(name, alloca)
@@ -27292,7 +27346,9 @@ define Emitter
                             bound := slot_val
                             if binding.binding_type = "slot" and LLVMGetTypeKind(slot_ty) = LLVMTypeKind.Struct() and LLVMCountStructElementTypes(slot_ty) > 0
                             {
-                                let_slot := acquire_temp(slot_ty, name.c_data())
+                                let_slot := this.resident_binding_slot(Emitter.binding_type_of(binding), slot_ty)
+                                if let_slot = null
+                                    let_slot := acquire_temp(slot_ty, name.c_data())
                                 copy_struct_value(let_slot, slot_val, slot_ty)
                                 bound := let_slot
                             }

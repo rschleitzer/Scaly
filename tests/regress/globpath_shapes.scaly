@@ -1,0 +1,13 @@
+; The module of qualified_global_path.scaly and of the refusals beside it. The
+; harness runs it by itself too; loading it as a module ignores the statement.
+; Expected: PASS
+
+define TOP: int 5
+
+define Box
+{
+    define LIMIT: int 11
+    mutable hits: int 2
+}
+
+print "PASS"
