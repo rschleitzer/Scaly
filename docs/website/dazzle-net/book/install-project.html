@@ -55,7 +55,7 @@
 <p class="para">writes this line into the project file, with the newest version
       nuget.org has. It can be written by hand as well:</p>
 <pre class="programlisting">
-<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">Version</span>=<span class="s">"0.15.0"</span> /&#62;</code></pre>
 <p class="para"><span id="install-project-add-indexterm-3" class="indexterm"></span>OpenJade, OpenSP and PDFsharp come along by themselves. The
       namespace is <code class="literal">Dazzle.Pdf</code>, and what a program calls
       is the class <code class="classname">DssslProcessor</code>
@@ -75,17 +75,17 @@ Console.WriteLine($<span class="s">"install-program.pdf: {new FileInfo("</span>i
 install-program.pdf: True</pre>
 <p class="para"><b class="command">dotne<span class="nb">t r</span>un</b> builds it and runs it. The library
       is given the XML document alone: it adds the declaration
-      <code class="filename made">xml.dcl</code> by itself. The program looks
-      at the length of the file for a reason: there are errors that leave
-      an empty file and throw nothing;
-      <a class="xref" href="install-project.html#install-project-sgml">Section 3.4</a> has one of them.</p>
+      <code class="filename made">xml.dcl</code> by itself. An error in the document or the stylesheet throws a
+      <code class="classname">DssslProcessingException</code>, and so does a run
+      that gives no page (<a class="xref" href="library.html">Chapter 8, “From a Program” in <cite>User's Guide</cite></a>); then no file is
+      written.</p>
 </section>
 <section id="install-project-file" class="section">
 <h2 class="title"><span class="label">3.3. </span>A Program of One File</h2>
 <p class="para"><span id="install-project-file-indexterm-1" class="indexterm"></span>The SDK 10 runs a single C# file without a project. The package is
       named in the file:</p>
 <pre class="programlisting">
-<code class="language-csharp">#:<span class="k">package</span> Dazzle.Pdf@<span class="n">0</span>.<span class="n">14</span>.<span class="n">0</span>
+<code class="language-csharp">#:<span class="k">package</span> Dazzle.Pdf@<span class="n">0</span>.<span class="n">15</span>.<span class="n">0</span>
 #:property PublishAot=<span class="n">false</span>
 <span class="k">using</span> Dazzle.Pdf;
 
@@ -100,10 +100,9 @@ install-file.pdf: True</pre>
 <p class="para"><span id="install-project-file-indexterm-2" class="indexterm"></span>The second line switches off the compilation to native code,
       which is on by default for a program of one file. Without the line
       <b class="command">dotne<span class="nb">t r</span>un</b> works too, with the warning NU1903
-      (<a class="xref" href="install-tool.html#install-tool-warnings">Section 2.7</a>); but what
-      <b class="command">dotne<span class="nb">t p</span>ublis<span class="nb">h l</span>etter.cs</b> makes writes an empty
-      PDF, for the reason given in
-      <a class="xref" href="install-project.html#install-project-single">Section 3.6</a>.</p>
+      (<a class="xref" href="install-tool.html#install-tool-warnings">Section 2.7</a>), and
+      <b class="command">dotne<span class="nb">t p</span>ublis<span class="nb">h l</span>etter.cs</b> makes a native program
+      (<a class="xref" href="install-project.html#install-project-single">Section 3.6</a>).</p>
 </section>
 <section id="install-project-sgml" class="section">
 <h2 class="title"><span class="label">3.4. </span>The Directory sgml Goes Along</h2>
@@ -128,19 +127,28 @@ letter.runtimeconfig.json
 runtimes
 sgml</pre>
 <p class="para">Deploy the directory as a whole. Without
-      <code class="filename made">sgml</code> the program runs and throws
-      nothing, and its PDF is empty. This program asks for a catalog that
+      <code class="filename made">sgml</code> no stylesheet can be read, and
+      the library throws. This program asks for a catalog that
       does not exist, which comes to the same:</p>
 <pre class="programlisting">
 <code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
 
 <span class="c">// a program whose directory sgml was left behind asks for a catalog that is not there</span>
-string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"elsewhere"</span>, <span class="s">"catalog"</span>);
-DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-missing.out"</span>, catalog);
-Console.WriteLine($<span class="s">"install-missing.out: {new FileInfo("</span>install-missing.out<span class="s">").Length} bytes"</span>);
+string catalog = Path.Combine(<span class="s">"elsewhere"</span>, <span class="s">"catalog"</span>);
+<span class="k">try</span>
+{
+    DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-missing.out"</span>, catalog);
+}
+<span class="k">catch</span> (DssslProcessingException e)
+{
+    Console.WriteLine(e.Message);
+}
+Console.WriteLine($<span class="s">"the file is there: {File.Exists("</span>install-missing.out<span class="s">")}"</span>);
 Console.WriteLine($<span class="s">"the catalog is there: {File.Exists(DssslProcessor.BundledCatalogPath())}"</span>);</code></pre>
 <pre class="screen">
-install-missing.out: 0 bytes
+there is no page: the stylesheet made no page sequence for the document (the
+    SGML catalog "elsewhere/catalog" is not there)
+the file is there: False
 the catalog is there: True</pre>
 <p class="para"><span id="install-project-sgml-indexterm-3" class="indexterm"></span>The last line of the program is the check that is worth making when
       a program starts:
@@ -156,16 +164,18 @@ the catalog is there: True</pre>
       build and in a publication. If the library is a
       <em class="emphasis">package</em>, the assemblies reach the program and
       the directory does not: NuGet does not pass content files on, unless
-      it is told to. The program then writes an empty file:</p>
+      it is told to. Every run of the program then ends with an
+      exception, whose message names the catalog it looked for:</p>
 <pre class="screen">
 == the package as it is made without a word
-0 bytes
+there is no page: the stylesheet made no page sequence for the document (the
+    SGML catalog "./sgml/catalog" is not there)
 ls: one/sgml: No such file or directory</pre>
 <p class="para"><span id="install-project-transitive-indexterm-2" class="indexterm"></span>Two things mend it. The library says in its project file that
       nothing of the reference is private to it, and is packed
       again:</p>
 <pre class="programlisting">
-<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">PrivateAssets</span>=<span class="s">"none"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">PrivateAssets</span>=<span class="s">"none"</span> <span class="a">Version</span>=<span class="s">"0.15.0"</span> /&#62;</code></pre>
 <pre class="screen">
 written
 two/sgml</pre>
@@ -176,43 +186,38 @@ two/sgml</pre>
 <h2 class="title"><span class="label">3.6. </span>One File, and Native Code</h2>
 <p class="para"><span id="install-project-single-indexterm-1" class="indexterm"></span><span id="install-project-single-indexterm-2" class="indexterm"></span>With <code class="literal">PublishSingleFile</code> or
       <code class="literal">PublishAot</code> the assemblies become part of the
-      program and have no place of their own any more. The library, which
-      looks beside its assembly, then looks for
-      <code class="filename made">sgml<span class="nb">/c</span>atalog</code> in the directory the
-      program is started in, and the build warns of it with IL3000.
-      The directory <code class="filename made">sgml</code> itself is still
-      laid beside the program. Say where it is:</p>
+      program. The directory <code class="filename made">sgml</code> is
+      still laid beside it, and the library looks for it there. The
+      program of <a class="xref" href="install-project.html#install-project-first">Section 3.2</a>, published in both
+      ways and run, with what lies in the directory:</p>
 <pre class="programlisting">
-<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
-
-string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>);
-DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-catalog.pdf"</span>, catalog);
-Console.WriteLine($<span class="s">"install-catalog.pdf: {new FileInfo("</span>install-catalog.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
-<p class="para">The program of <a class="xref" href="install-project.html#install-project-first">Section 3.2</a> and this
-      one, each published in both ways and run:</p>
+<code class="language-sh">dotnet publish -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=<span class="n">true</span>
+dotnet publish -c Release -r osx-arm64 -p:PublishAot=<span class="n">true</span></code></pre>
 <pre class="screen">
-== install-program.cs, PublishSingleFile
-install-program.pdf: False
-== install-program.cs, PublishAot
-install-program.pdf: False
-== install-catalog.cs, PublishSingleFile
-install-catalog.pdf: True
-== install-catalog.cs, PublishAot
-install-catalog.pdf: True</pre>
-<p class="para">The same line does no harm in an ordinary build.</p>
+== PublishSingleFile
+install-program.pdf: True
+sgml
+single
+== PublishAot
+install-program.pdf: True
+sgml
+single</pre>
+<p class="para">Before 0.15.0 such a program had to name the catalog itself, as
+      the last argument of the call. That still works, and is no longer
+      needed.</p>
 </section>
 <section id="install-project-both" class="section">
 <h2 class="title"><span class="label">3.7. </span>Dazzle and Dazzle.Pdf Together</h2>
-<p class="para"><span id="install-project-both-indexterm-1" class="indexterm"></span><span id="install-project-both-indexterm-2" class="indexterm"></span>The package Dazzle is built against OpenJade 1.3.6, Dazzle.Pdf
-      against 1.6.1. A project with Dazzle alone, and the same project
-      after Dazzle.Pdf was added, resolve to:</p>
+<p class="para"><span id="install-project-both-indexterm-1" class="indexterm"></span><span id="install-project-both-indexterm-2" class="indexterm"></span>Both packages are built against the same engine. A project with
+      Dazzle alone, and the same project after Dazzle.Pdf was added,
+      resolve to:</p>
 <pre class="screen">
-   &#62; Dazzle               0.1.1       0.1.1
-   &#62; OpenJade              1.3.6
-   &#62; OpenSP                1.5.4
+   &#62; Dazzle               0.15.0      0.15.0
+   &#62; OpenJade              1.6.1
+   &#62; OpenSP                1.5.5
 == with Dazzle.Pdf
-   &#62; Dazzle               0.1.1       0.1.1
-   &#62; Dazzle.Pdf           0.14.0      0.14.0
+   &#62; Dazzle               0.15.0      0.15.0
+   &#62; Dazzle.Pdf           0.15.0      0.15.0
    &#62; Microsoft.Extensions.DependencyInjection.Abstractions      8.0.2
    &#62; Microsoft.Extensions.Logging.Abstractions                  8.0.3
    &#62; OpenJade                                                   1.6.1
@@ -221,11 +226,9 @@ install-catalog.pdf: True</pre>
    &#62; System.Security.Cryptography.Pkcs                          8.0.2
 both-out/OpenJade.dll
 both-out/OpenSP.dll</pre>
-<p class="para">A program has one OpenJade, and NuGet takes the higher version,
-      without a warning. That is in order: the tool is put together in the
-      same way, with the backend for text running on 1.6.1. A project with
-      Dazzle alone has the older engine, 1.3.6, unless it refers to
-      OpenJade 1.6.1 itself. Its assembly is called
+<p class="para">Take both in the same version: a program has one OpenJade, and
+      of two versions NuGet takes the higher, without a warning. The
+      assembly of Dazzle is called
       <code class="literal">Dazzle.Core</code> and its namespace
       <code class="literal">Dazzle</code>. It brings no directory
       <code class="filename made">sgml</code>.</p>
@@ -239,7 +242,7 @@ both-out/OpenSP.dll</pre>
 <pre class="programlisting">
 <code class="language-xml">&#60;<span class="t">ProjectReference</span> <span class="a">Include</span>=<span class="s">"../dazzle-net/src/pdf/Dazzle.Pdf.csproj"</span> /&#62;</code></pre>
 <p class="para"><span id="install-project-checkout-indexterm-2" class="indexterm"></span>The engine can be taken from sources as well.
-      <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> knows a property,
+      The project files of the libraries know a property,
       <code class="literal">OpenJadeSource</code>, that names a checkout of
       <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>openjade<span class="nb">-n</span>et</code>; its
       projects <code class="literal">src<span class="nb">/O</span>penSP/<wbr>OpenSP<wbr>.csproj</code> and
@@ -248,7 +251,7 @@ both-out/OpenSP.dll</pre>
 <pre class="programlisting">
 <code class="language-sh">dotnet build src/pdf/Dazzle.Pdf.csproj -p:OpenJadeSource=<span class="e">$PWD</span>/../openjade-net</code></pre>
 <p class="para">Give the path in full: a relative one counts from
-      <code class="filename">src<span class="nb">/p</span>df/</code>, not from the directory the command is
+      the directory of the project file, not from the one the command is
       given in. A wrong one shows as the warning MSB9008, <span class="quote">“the
       referenced project ... does not exist”</span>, followed by errors
       about types that are not found.
@@ -256,7 +259,21 @@ both-out/OpenSP.dll</pre>
 </section>
 <section id="install-project-update" class="section">
 <h2 class="title"><span class="label">3.9. </span>Updating and Removing</h2>
-<p class="para"><span id="install-project-update-indexterm-1" class="indexterm"></span><span id="install-project-update-indexterm-2" class="indexterm"></span><span id="install-project-update-indexterm-3" class="indexterm"></span><b class="command">dotne<span class="nb">t a</span>d<span class="nb">d p</span>ackag<span class="nb">e D</span>azzle.Pdf</b> once more raises
+<p class="para"><em class="emphasis">From a version before 0.15.0</em> there is one
+      change a program has to be ready for
+      <span id="install-project-update-indexterm-1" class="indexterm"></span>.
+      Where a run gave no page, because the stylesheet made no page
+      sequence or <code class="filename made">sgml</code> was missing, the
+      older library wrote 0 bytes and threw nothing. Now it throws a
+      <code class="classname">DssslProcessingException</code> and writes no file.
+      Whoever took 0 bytes for <span class="quote">“nothing to print”</span> catches the
+      exception instead.</p>
+<p class="para">Pages come out as before. What could be set better waits until the
+      stylesheet asks for it
+      (<a class="xref" href="pages.html#pages-corrected">Section 4.9, “The Corrected Layout” in <cite>User's Guide</cite></a>). And the library now has a list of
+      warnings for whoever wants it
+      (<a class="xref" href="library.html#library-warnings">Section 8.3, “Warnings for the Log” in <cite>User's Guide</cite></a>).</p>
+<p class="para"><span id="install-project-update-indexterm-2" class="indexterm"></span><span id="install-project-update-indexterm-3" class="indexterm"></span><span id="install-project-update-indexterm-4" class="indexterm"></span><b class="command">dotne<span class="nb">t a</span>d<span class="nb">d p</span>ackag<span class="nb">e D</span>azzle.Pdf</b> once more raises
       the reference to the newest version;
       <b class="command">dotne<span class="nb">t l</span>is<span class="nb">t p</span>ackag<span class="nb">e --o</span>utdated</b> says whether there
       is one. The version decides how pages come out: a new one may break a

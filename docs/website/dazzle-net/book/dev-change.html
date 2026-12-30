@@ -249,7 +249,7 @@ page 1: 220.0 x 300.0
       programs and compares the facts:</p>
 <pre class="programlisting">
 <code class="language-sh">mkdir dev-change-tree
-(<span class="k">cd</span> <span class="s">"$DAZZLE_NET_ROOT"</span> &#38;&#38; tar -c -f - --exclude bin --exclude obj src README.md) |
+(<span class="k">cd</span> <span class="s">"$DAZZLE_NET_ROOT"</span> &#38;&#38; tar -c -f - --exclude bin --exclude obj src Directory.Build.props README.md) |
   tar -x -f - -C dev-change-tree
 patch -s -p1 -d dev-change-tree &#60; dev-change-last-line.diff
 dotnet build dev-change-tree/src/cli -c Release -o dev-change-tool &#62; dev-change-build.log
@@ -284,7 +284,7 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
       <a class="xref" href="ref-characteristics.html">Appendix B, “Every Characteristic” in <cite>User's Guide</cite></a> would move the characteristic
       from those passed over to those that are read, the example would go
       to the chapter about text, the <code class="filename">README.md</code> would
-      have a line, and the version of Dazzle.Pdf its next number. On the
+      have a line, and the version its next number. On the
       day this is done in the sources, the diff no longer applies and the
       example fails: another small change takes its place here.</p>
 </section>
@@ -393,8 +393,10 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
                 <a class="xref" href="tables.html">Chapter 6, “Tables, Rules and Graphics” in <cite>User's Guide</cite></a>,
                 <a class="xref" href="dev-layout.html">Chapter 4</a></td>
 </tr>
-<tr class="row"><td class="entry">an option, a message, an exit status</td>
+<tr class="row"><td class="entry">an option, a message, a warning, an exit
+                status</td>
 <td class="entry"><a class="xref" href="command.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>,
+                <a class="xref" href="library.html">Chapter 8, “From a Program” in <cite>User's Guide</cite></a>,
                 <a class="xref" href="dev-engine.html">Chapter 2</a></td>
 </tr>
 <tr class="row"><td class="entry">the API</td>
@@ -410,7 +412,8 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
 <td class="entry"><a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>,
                 <a class="xref" href="dev-write.html">Chapter 5</a></td>
 </tr>
-<tr class="row"><td class="entry">a project file, the workflow</td>
+<tr class="row"><td class="entry"><code class="filename">Directory<wbr>.Build<wbr>.props</code>, a project
+                file, the workflow</td>
 <td class="entry"><a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>,
                 <a class="xref" href="install-tool.html">Chapter 2, “The Tool” in <cite>Installation</cite></a>,
                 <a class="xref" href="install-project.html">Chapter 3, “The Library in a Project” in <cite>Installation</cite></a>,
@@ -457,7 +460,9 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
         cannot be made so: then the subject of its commit says what is
         set otherwise, and the same goes for a method of
         <code class="classname">DssslProcessor</code> that disappears, or throws
-        where it did not.</p>
+        where it did not. If the documents it moves were right before, the change is not made for everybody: it stands behind the
+        switch <code class="literal">%corrected-<wbr>layout%</code>, which a stylesheet
+        sets (<a class="xref" href="dev-layout.html#dev-layout-switch">Section 4.14.6</a>).</p>
 <p class="para">The number follows the log: something new has a new second
         number, a fault that is mended a new third one. A mended fault
         moves lines as well, so a third number is no promise that every
@@ -467,7 +472,7 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
 <section id="dev-change-commit" class="section">
 <h3 class="title"><span class="label">7.4.8. </span>A Commit Is One Line That Says What Is True Now</h3>
 <p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>A commit has a subject and no body. The subject names the
-        package with its new version, a colon, and says what it does from
+        package that changed with the new version, a colon, and says what it does from
         now on, in the words of the <code class="filename">README.md</code>:
         <span class="quote">“Dazzle.Pdf 0.7.1: a space past the edge hangs”</span>. It
         may be long. The log is the only list of changes there is, and is

@@ -57,10 +57,11 @@
 <p class="para"><span id="ref-characteristics-values-indexterm-1" class="indexterm"></span><span id="ref-characteristics-values-indexterm-2" class="indexterm"></span>A
       length is written with its unit. A whole number without one is a
       length too, in thousandths of a point. With a share of
-      <code class="literal">(display<span class="nb">-s</span>ize)</code> in the length the characteristic is lost (<a class="xref" href="text.html#text-indents">Section 5.3</a>), and where it is not inherited, the whole flow object (<a class="xref" href="tables.html#tables-widths-computed">Section 6.2.1</a>).</p>
+      <code class="literal">(display<span class="nb">-s</span>ize)</code> in the length the characteristic is lost, with a warning (<a class="xref" href="text.html#text-indents">Section 5.3</a>), and where it is not inherited, the whole flow object (<a class="xref" href="tables.html#tables-widths-computed">Section 6.2.1</a>).</p>
 <p class="para"><span id="ref-characteristics-values-indexterm-3" class="indexterm"></span>A value of
-      the wrong kind is reported, the characteristic keeps the value it
-      had, and the PDF is written:</p>
+      the wrong kind is reported and the characteristic keeps the value it
+      had. The command writes the PDF and ends with the status 1; the
+      library throws:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">root</span>
   (<span class="k">make</span> simple-page-sequence
@@ -81,7 +82,9 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: Invalid value for
     characteristic break-before
 dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
     justify-spread? other than its initial value
-[exit 0]</pre>
+dazzle:ref-characteristics-refused.dsl:13:37:W: "start-ident:" is no
+    characteristic of "paragraph", and it is ignored
+[exit 1]</pre>
 <pre class="screen">
   text 50.0-66.7 y 29.9 Arial 10: "one"
   text 50.0-65.5 y 41.9 Arial 10: "two"
@@ -91,7 +94,7 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
   text 60.0-72.2 y 89.9 Arial 10: "six"</pre>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">The place in such a message is not that of the
+<li class="listitem"><p class="para">The place in the message of such an error is not that of the
           characteristic but the end of the stylesheet's text,
           whichever form the mistake is in, and the line is one too
           high. The name
@@ -106,9 +109,10 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
 </li>
 <li class="listitem"><p class="para"><span id="ref-characteristics-values-indexterm-4" class="indexterm"></span>A
           name that is no characteristic, as
-          <code class="literal">start-<wbr>ident</code> above, is passed over without a
-          word, and so is an argument the flow object class does not
-          have.</p>
+          <code class="literal">start-<wbr>ident</code> above, is passed over, and so is
+          an argument the flow object class does not have. A warning names
+          it, with the place where it stands
+          (<a class="xref" href="command.html#command-mistakes">Section 2.12</a>).</p>
 </li>
 </ul>
 </div>
@@ -196,7 +200,7 @@ page 1: 595.3 x 841.9
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame</code></td>
 <td class="entry"><code class="literal">"Helvetica"</code></td>
-<td class="entry">the family of the font; one that is not there is replaced without a message</td>
+<td class="entry">the family of the font; one that is not there is replaced (<a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>)</td>
 <td class="entry"><a class="xref" href="text.html#text-fonts">Section 5.1</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize</code></td>
@@ -367,7 +371,7 @@ page 1: 595.3 x 841.9
 </tr>
 <tr class="row"><td class="entry"><code class="literal">span</code></td>
 <td class="entry"><code class="literal">1</code></td>
-<td class="entry">nothing is set across columns: in a <code class="literal">column-<wbr>set-<wbr>sequence</code> a value other than 1 is refused by the library; the command goes on without a word</td>
+<td class="entry">nothing is set across columns: in a <code class="literal">column-<wbr>set-<wbr>sequence</code> a value other than 1 is an error. The command sets the paragraph in its one column all the same, with the status 1; the library throws</td>
 <td class="entry"><a class="xref" href="pages.html#pages-columns">Section 4.6</a></td>
 </tr>
 </tbody>

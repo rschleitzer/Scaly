@@ -40,7 +40,7 @@
 <li class="section"><a href="generate.html#generate-output"><span class="label">3.7. </span>Die Standardausgabe</a></li>
 <li class="section"><a href="generate.html#generate-encoding"><span class="label">3.8. </span>Die Kodierung der Dateien</a></li>
 <li class="section"><a href="generate.html#generate-typeset"><span class="label">3.9. </span>Absätze und Seiten in der Textausgabe</a></li>
-<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>Was ohne Meldung durchgeht</a></li>
+<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>Was nur eine Warnung ist und was gar nicht gemeldet wird</a></li>
 <li class="section"><a href="generate.html#generate-shop"><span class="label">3.11. </span>Ein Generator: das Modell</a></li>
 <li class="section"><a href="generate.html#generate-step1"><span class="label">3.12. </span>Erster Schritt: eine Datei für jeden Datensatz</a></li>
 <li class="section"><a href="generate.html#generate-step2"><span class="label">3.13. </span>Zweiter Schritt: Typen und Kommentare</a></li>
@@ -161,8 +161,8 @@
             <code class="literal">gi:</code> ist der Name. Eine Vorgabe dafür gibt es
             nicht: Ein Element ohne Namen wird als
             <code class="literal">&#60;&#62;...&#60;<span class="nb">/&#62;</span></code> geschrieben.
-            <code class="literal">attributes:</code> wird angenommen und nicht
-            geschrieben (<a class="xref" href="generate.html#generate-attributes">Abschnitt 3.5</a>).</p>
+            <code class="literal">attributes:</code> sind die Attribute des Start-Tags
+            (<a class="xref" href="generate.html#generate-attributes">Abschnitt 3.5</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -278,8 +278,9 @@ cat notes/note.txt; <span class="k">echo</span></code></pre>
 <h2 class="title"><span class="label">3.3. </span>Zeilenenden</h2>
 <p class="para"><span id="generate-lines-indexterm-1" class="indexterm"></span>Ein Zeilenende in einer Zeichenkette ist das Zeichen
       <code class="literal">\U<span class="nb">-0</span>00D;</code>, der Wagenrücklauf, und eine Datei erhält
-      dafür auf jedem System einen Zeilenvorschub. Ob das Zeilenende dort
-      herauskommt, wo es steht, hängt vom Flow-Objekt ab:</p>
+      dafür auf jedem System einen Zeilenvorschub. Es erscheint dort, wo
+      es steht, im Text ebenso wie in einer
+      <code class="literal">formatting-<wbr>instruction</code>:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> eol <span class="s">"\U-000D;"</span>)
 
@@ -304,7 +305,9 @@ one
 two
 
 == generate-lines-2.txt
-onetwo&#38;#13;three
+one
+two
+three
 == generate-lines-3.txt
 one
 two
@@ -314,25 +317,12 @@ three
 onetwo
 three
 fourfive</pre>
-<p class="para"><span id="generate-lines-indexterm-2" class="indexterm"></span>Die erste und die dritte Datei sind richtig. In der zweiten
-      enthält ein einziges <code class="literal">literal</code> mehr als eine Zeile,
-      und das funktioniert nicht: Ein Zeilenende im Text wird
-      zurückgehalten, bis das nächste Flow-Objekt oder das nächste Stück
-      Text beginnt oder die Datei endet; die Zeichen, die im selben Stück
-      dahinter stehen, kommen zuerst. Folgt ein zweites Zeilenende, während
-      das erste noch zurückgehalten wird, gerät
-      <code class="literal">&#38;#13;</code> in den Text, und beide Zeilenenden sind
-      verloren. Daraus ergeben sich diese Regeln:</p>
-<div class="itemizedlist">
-<ul>
-<li class="listitem"><p class="para">Ein <code class="literal">literal</code> hat höchstens ein Zeilenende,
-          und dieses ist das letzte Zeichen.</p>
-</li>
-<li class="listitem"><p class="para">Eine <code class="literal">formatting-<wbr>instruction</code> schreibt
-          Zeilenenden dort, wo sie stehen, beliebig viele.</p>
-</li>
-</ul>
-</div>
+<p class="para"><span id="generate-lines-indexterm-2" class="indexterm"></span>In der ersten Datei hat jedes <code class="literal">literal</code> sein
+      Zeilenende, in der zweiten hat ein einziges
+      <code class="literal">literal</code> zwei, in der dritten hat eine
+      <code class="literal">formatting-<wbr>instruction</code> drei. Vor Version 0.15.0
+      kam ein Zeilenende im Inneren eines <code class="literal">literal</code> erst
+      dahinter heraus.</p>
 <p class="para"><span id="generate-lines-indexterm-3" class="indexterm"></span>Die vierte Datei probiert aus, wie sich ein Zeilenende in einem
       Stylesheet schreiben lässt. <code class="literal">\U<span class="nb">-0</span>00D;</code>,
       <code class="literal">&#38;#13;</code> und eine Zeichenkette, die einfach in
@@ -382,25 +372,19 @@ Fish &#38; chipsFriday is fish day.
 Come early.
 XML:
 == generate-text-1.txt
-Fish &#38;amp; chipsFriday is fish day.Come 
-&#60;em&#62;early&#60;/em&#62;
+Fish &#38;amp; chipsFriday is fish day.
+Come &#60;em&#62;early&#60;/em&#62;
 .
 == generate-text-2.txt
 Fish &#38; chipsFriday is fish day.
 Come early.</pre>
-<p class="para"><span id="generate-text-indexterm-4" class="indexterm"></span>In SGML kommt jede Zeile des Texts für sich an, und die
-      Zeilenenden stehen an ihrer Stelle. In XML kommt ein
-      zusammenhängendes Stück Text als Ganzes an, und sein Zeilenende wird
-      bis zum Ende des Stücks zurückgehalten: Es steht hinter
-      <code class="literal">Come</code> und nicht mehr hinter
-      <code class="literal">day.</code> Enthält das Stück zwei Zeilenenden, erscheint
-      <code class="literal">&#38;#13;</code>. Kommt es bei XML-Dokumenten auf die
-      Zeilenenden an, holen Sie den Text also mit <code class="literal">data</code>
-      und schreiben Sie ihn mit <code class="literal">formatting-<wbr>instruction</code>,
-      wie es bei der zweiten Datei geschieht. Die Zeichenkette hat für jedes Zeilenende
-      eines XML-Dokuments einen Wagenrücklauf und einen Zeilenvorschub, für
-      das eines SGML-Dokuments nur einen Wagenrücklauf; die Datei erhält in
-      beiden Fällen einen Zeilenvorschub.</p>
+<p class="para"><span id="generate-text-indexterm-4" class="indexterm"></span>Die Zeilenenden des Texts erscheinen an ihrer Stelle, in SGML wie
+      in XML und auf beiden Wegen. Die Zeichenkette von
+      <code class="literal">data</code> hat für jedes Zeilenende eines XML-Dokuments
+      einen Wagenrücklauf und einen Zeilenvorschub, für das eines
+      SGML-Dokuments nur einen Wagenrücklauf; die Datei erhält in beiden
+      Fällen ein Zeilenende. Eine Prozedur, die eine solche Zeichenkette
+      zerlegt, muss das berücksichtigen.</p>
 <p class="para"><span id="generate-text-indexterm-5" class="indexterm"></span>Leerraum im Text wird geschrieben, wie er ist, auch die
       Einrückung. Ob es Leerraum zwischen Elementen gibt, bestimmt der
       Dokumenttyp: Wo nur Elemente zugelassen sind, gibt der Parser ihn
@@ -423,52 +407,37 @@ Come early.</pre>
       <code class="literal">List&#38;lt;Order&#38;gt;</code>. Code schreibt man mit
       <code class="literal">formatting-<wbr>instruction</code>.</p>
 <p class="para"><span id="generate-attributes-indexterm-2" class="indexterm"></span>Das Merkmal <code class="literal">attributes:</code> von
-      <code class="literal">element</code> und <code class="literal">empty-<wbr>element</code> wird
-      angenommen, aber es wird nichts dafür geschrieben. Ein Element mit
-      Attributen schreibt man mit
-      <code class="literal">formatting-<wbr>instruction</code>, und zwar über eine
-      Prozedur, die das Tag zusammensetzt und die Werte maskiert:</p>
+      <code class="literal">element</code> und <code class="literal">empty-<wbr>element</code> nimmt
+      eine Liste, und darin für jedes Attribut eine Liste aus zwei
+      Zeichenketten, dem Namen und dem Wert. In einem Wert wird auch das
+      Anführungszeichen maskiert, und zwar als
+      <code class="literal">&#38;quot;</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(<span class="k">define</span> (escaped text)
-  (apply string-append
-         (map (<span class="k">lambda</span> (c)
-                (<span class="k">case</span> c
-                  ((<span class="n">#\&#38;</span>) <span class="s">"&#38;#38;amp;"</span>)
-                  ((<span class="n">#\&#60;</span>) <span class="s">"&#38;#38;lt;"</span>)
-                  ((<span class="n">#\</span><span class="s">") "</span>&#38;#38<span class="c">;quot;")</span>
-                  (<span class="k">else</span> (string c))))
-              (string-&#62;list text))))
-
-(<span class="k">define</span> (start-tag name <span class="n">#!rest</span> attributes)
-  (<span class="k">let</span> loop ((rest attributes) (tag (string-append <span class="s">"&#60;"</span> name)))
-    (<span class="k">if</span> (null? rest)
-        (<span class="k">make</span> formatting-instruction <span class="a">data:</span> (string-append tag <span class="s">"&#62;"</span>))
-        (loop (cddr rest)
-              (string-append tag <span class="s">" "</span> (car rest)
-                             <span class="s">"=\""</span> (escaped (cadr rest)) <span class="s">"\""</span>)))))
-
-(<span class="k">define</span> (end-tag name)
-  (<span class="k">make</span> formatting-instruction
-    <span class="a">data:</span> (string-append <span class="s">"&#60;/"</span> name <span class="s">"&#62;\U-000D;"</span>)))
-
-(<span class="k">element</span> memo
-  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"generate-attributes.txt"</span>
-    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"memo"</span>
-      <span class="a">attributes:</span> (list (list <span class="s">"date"</span> (attribute-string <span class="s">"date"</span>)))
-      (literal <span class="s">"first way"</span>))
-    (start-tag <span class="s">"memo"</span> <span class="s">"date"</span> (attribute-string <span class="s">"date"</span>)
-                      <span class="s">"title"</span> (data (select-elements
-                                      (children (current-node)) <span class="s">"subject"</span>)))
-    (literal <span class="s">"second way"</span>)
-    (end-tag <span class="s">"memo"</span>)))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">let</span> ((subject (data (select-elements (children (current-node))
+                                        <span class="s">"subject"</span>))))
+    (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"generate-attributes.txt"</span>
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"memo"</span>
+        <span class="a">attributes:</span> (list (list <span class="s">"date"</span> (attribute-string <span class="s">"date"</span>))
+                          (list <span class="s">"title"</span> subject))
+        (literal <span class="s">"Fish &#38; \"chips\" &#60; 5"</span>))
+      (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"sign"</span>
+        <span class="a">attributes:</span> '((<span class="s">"text"</span> <span class="s">"Fish &#38; \"chips\" &#60; 5"</span>) (<span class="s">"side"</span> <span class="s">"left"</span>))))))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t xml -d generate-attributes.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> generate-memo.xml</code></pre>
 <pre class="screen">
-&#60;memo&#62;first way&#60;/memo&#62;
-&#60;memo date="2026-03-01" title="Fish &#38;amp; chips"&#62;second way&#60;/memo&#62;</pre>
-<p class="para"><code class="literal">start<span class="nb">-t</span>ag</code> nimmt den Namen des Elements und
-      danach abwechselnd Namen und Werte. Das End-Tag bringt sein
-      Zeilenende selbst mit, und zwar nur, weil die Prozedur es so
-      bestimmt: In fortlaufendem Text kann es eines ohne Zeilenende
-      geben.</p>
+&#60;memo date="2026-03-01" title="Fish &#38;amp; chips"&#62;Fish &#38;amp; "chips" &#38;lt; 5&#60;/memo&#62;
+&#60;sign text="Fish &#38;amp; &#38;quot;chips&#38;quot; &#38;lt; 5" side="left"/&#62;</pre>
+<p class="para">Eine leere Liste ergibt keine Attribute. Was keine Liste solcher
+      Paare ist, ist ein Fehler, <code class="literal">Invalid value for characteristic
+      attributes</code> (ungültiger Wert für das Merkmal): der Wert
+      <code class="literal">#f</code>, wie ihn <code class="literal">attribute-<wbr>string</code>
+      für ein nicht vorhandenes Attribut liefert, eine Zahl und auch eine
+      leere Zeichenkette. Im Tag fehlen dann dieses Attribut und alle
+      dahinter. Ein Attribut, das fehlen oder leer sein kann, nimmt man
+      deshalb nur in die Liste auf, wenn es einen Wert hat. Vor Version
+      0.15.0 wurde <code class="literal">attributes:</code> angenommen und nicht
+      geschrieben.</p>
 </section>
 <section id="generate-paths" class="section">
 <h2 class="title"><span class="label">3.6. </span>Verzeichnisse und Pfade</h2>
@@ -498,8 +467,9 @@ Come early.</pre>
       (literal <span class="s">"after"</span>))
     (file <span class="s">"readme.txt"</span> <span class="s">"one again"</span>)))</code></pre>
 <pre class="screen">
-ERROR: could not open file 'generate-out/missing/two.txt'
-[exit 0]
+dazzle:E: could not open file 'generate-out/missing/two.txt'
+two
+[exit 1]
 generate-out/inner.txt: inside
 generate-out/outer.txt: before after
 generate-out/readme.txt: one again
@@ -533,10 +503,11 @@ generate-out/source/model/Three.cs: three</pre>
 </div>
 <p class="para"><span id="generate-paths-indexterm-5" class="indexterm"></span>Eine Datei, die sich nicht öffnen lässt, und ein Verzeichnis, das
       sich nicht anlegen lässt, werden auf der Standardfehlerausgabe
-      gemeldet; der Rest wird geschrieben, und der Beendigungsstatus ist 0.
+      gemeldet; der Rest wird geschrieben, und der Beendigungsstatus ist 1.
       Der Inhalt der nicht geöffneten Datei wird nicht weggelassen. Er geht
-      dorthin, wohin die Ausgabe vorher ging, und das kann eine andere
-      Datei sein:</p>
+      dorthin, wohin die Ausgabe vorher ging: Oben ist das Wort
+      <code class="literal">two</code> auf die Standardausgabe gegangen. Es kann aber
+      auch eine andere Datei sein:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">root</span>
   (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"generate-lost.txt"</span>
@@ -546,8 +517,8 @@ generate-out/source/model/Three.cs: three</pre>
         (literal <span class="s">"where does this go?"</span>)))
     (literal <span class="s">"]"</span>)))</code></pre>
 <pre class="screen">
-ERROR: could not create directory 'generate-memo.xml'
-ERROR: could not open file 'generate-memo.xml/one.txt'
+dazzle:E: could not create directory 'generate-memo.xml'
+dazzle:E: could not open file 'generate-memo.xml/one.txt'
 [where does this go?]</pre>
 <p class="para">Hier nennt <code class="literal">path:</code> eine vorhandene Datei. Ein
       Verzeichnis dieses Namens gibt es also nicht, und der Text von
@@ -558,17 +529,35 @@ ERROR: could not open file 'generate-memo.xml/one.txt'
 <section id="generate-output" class="section">
 <h2 class="title"><span class="label">3.7. </span>Die Standardausgabe</h2>
 <p class="para"><span id="generate-output-indexterm-1" class="indexterm"></span>Was in keiner <code class="literal">entity</code> steht, geht auf die
-      Standardausgabe, und deren Ende geht verloren. Die Ausgabe wird in
-      Blöcken von 8192 Byte geschrieben, und der letzte Block, der nicht
-      voll ist, wird nie geschrieben. Das folgende Stylesheet schreibt 2000
-      nummerierte Zeilen:</p>
+      Standardausgabe und von dort in eine Pipe oder in eine Datei, die die
+      Shell nennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal <span class="s">"one line,"</span> <span class="s">"\U-000D;"</span> <span class="s">"and another"</span> <span class="s">"\U-000D;"</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d generate-stdout.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> generate-memo.xml \
+       | tr a-z A-Z
+<span class="k">echo</span> <span class="s">"== xml"</span>
+dazzle -t xml -d generate-stdout.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> generate-memo.xml</code></pre>
+<pre class="screen">
+ONE LINE,
+AND ANOTHER
+== xml
+&#60;?xml version="1.0"?&#62;
+one line,
+and another</pre>
+<p class="para">Mit <code class="option"><span class="nb">-t x</span>ml</code> steht vor dem ersten Zeichen die
+      XML-Deklaration. Geht alles in Dateien, bleibt die Standardausgabe
+      leer; auch die Deklaration steht dann nicht dort.</p>
+<p class="para">Die Ausgabe darf beliebig lang sein. Das folgende Stylesheet
+      schreibt 2000 nummerierte Zeilen:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (lines from to)
   (<span class="k">if</span> (&#62; from to)
       (empty-sosofo)
       (sosofo-append
         (<span class="k">make</span> formatting-instruction
-          <span class="a">data:</span> (string-append <span class="s">"line "</span> (number-&#62;string from) <span class="s">"\U-000A;"</span>))
+          <span class="a">data:</span> (string-append <span class="s">"line "</span> (number-&#62;string from) <span class="s">"\U-000D;"</span>))
         (lines (+ from <span class="n">1</span>) to))))
 
 (<span class="k">root</span> (lines <span class="n">1</span> <span class="n">2000</span>))</code></pre>
@@ -578,34 +567,21 @@ ERROR: could not open file 'generate-memo.xml/one.txt'
 wc -c &#60; generate-output.txt | tr -d <span class="s">' '</span>
 tail -n <span class="n">2</span> generate-output.txt; <span class="k">echo</span></code></pre>
 <pre class="screen">
-16384
-line 1749
-l</pre>
-<p class="para">Zwei Blöcke sind herausgekommen, und die Datei endet mitten in
-      Zeile 1750. Ist eine Ausgabe kürzer als ein Block, erscheint gar
-      nichts. Die Option <code class="option"><span class="nb">-o</span></code> bleibt bei der Textausgabe
-      ohne Wirkung. Ein Stylesheet schreibt deshalb alles in
-      <code class="literal">entity</code>-Flow-Objekte; die Dateien sind
-      vollständig.</p>
-<p class="para">Unter macOS und Linux kann eine <code class="literal">entity</code> auch auf
-      die Standardausgabe schreiben, über deren Namen im
-      Dateisystem:</p>
-<pre class="programlisting">
-<code class="language-dsssl">(<span class="k">root</span>
-  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"/dev/stdout"</span>
-    (literal <span class="s">"all of it"</span> <span class="s">"\U-000D;"</span>)))</code></pre>
-<pre class="programlisting">
-<code class="language-sh">dazzle -d generate-stdout.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> generate-memo.xml | cat</code></pre>
-<pre class="screen">
-all of it</pre>
-<p class="para">Das ist für eine Pipe gedacht. Ist die Standardausgabe eine
-      Datei, so wird diese geleert, wenn die <code class="literal">entity</code> sie
-      öffnet.</p>
-<p class="para"><span id="generate-output-indexterm-2" class="indexterm"></span>Mit den Zeilenenden verhält es sich dort anders: Ohne eine
-      <code class="literal">entity</code> wird nichts umgesetzt.
-      <code class="literal">\U<span class="nb">-0</span>00A;</code> ist ein Zeilenvorschub, wie ihn das
-      Stylesheet mit den 2000 Zeilen verwendet, und
-      <code class="literal">\U<span class="nb">-0</span>00D;</code> ein bloßer Wagenrücklauf.</p>
+18893
+line 1999
+line 2000</pre>
+<p class="para">Die Option <code class="option"><span class="nb">-o</span></code> bleibt bei der Textausgabe ohne
+      Wirkung: Den Namen einer Datei nennt die Shell oder eine
+      <code class="literal">entity</code>. Vor Version 0.15.0 ging das Ende der
+      Standardausgabe verloren und, wenn sie kurz war, die ganze.</p>
+<p class="para"><span id="generate-output-indexterm-2" class="indexterm"></span><code class="literal">\U<span class="nb">-0</span>00D;</code> ist hier wie in einer Datei ein
+      Zeilenende. Auch <code class="literal">\U<span class="nb">-0</span>00A;</code>, das in einer Datei
+      wegfällt, ist hier eines; beide hintereinander ergeben ein einziges.
+      Zwei Klassen schreiben
+      hier eines mehr als in einer Datei: Hinter einem
+      <code class="literal">document<span class="nb">-t</span>ype</code> und am Ende eines
+      <code class="literal">paragraph</code> erhält die Standardausgabe ein
+      Zeilenende, eine Datei keines.</p>
 </section>
 <section id="generate-encoding" class="section">
 <h2 class="title"><span class="label">3.8. </span>Die Kodierung der Dateien</h2>
@@ -657,17 +633,19 @@ e9</pre>
 HEADER HEADER HEADER HEADER onetwocell</pre>
 <p class="para"><span id="generate-typeset-indexterm-2" class="indexterm"></span>Eine Kopf- oder Fußzeile erscheint viermal, einmal für jede Art
       von Seite, für die sie erzeugt werden kann: erste oder andere,
-      Vorder- oder Rückseite. Das Ende eines Absatzes ist ein
-      Zeilenvorschub, der in der Standardausgabe erscheint und in einer
-      Datei weggelassen wird. Die Klasse <code class="literal">character</code> und
+      Vorder- oder Rückseite. Das Ende eines Absatzes ist in der
+      Standardausgabe ein Zeilenende und in einer Datei nichts. Die Klasse <code class="literal">character</code> und
       die Prozeduren für die Seitennummer schreiben nichts. In einem Fall
       bricht das Programm ab: bei einem Kopf oder einem Fuß in einem
       <code class="literal">table<span class="nb">-p</span>art</code>
-      (<a class="xref" href="ref-classes.html#ref-classes-text">Abschnitt A.5</a>).</p>
+      (<a class="xref" href="ref-classes.html#ref-classes-text">Abschnitt A.5</a>). Der Status ist dann 1, und die
+      Datei, die gerade offen war, ist nicht vollständig.</p>
 </section>
 <section id="generate-silent" class="section">
-<h2 class="title"><span class="label">3.10. </span>Was ohne Meldung durchgeht</h2>
-<p class="para"><span id="generate-silent-indexterm-1" class="indexterm"></span>Vieles, was in einem Stylesheet falsch ist, wird nicht gemeldet.
+<h2 class="title"><span class="label">3.10. </span>Was nur eine Warnung ist und was gar nicht gemeldet wird</h2>
+<p class="para"><span id="generate-silent-indexterm-1" class="indexterm"></span>Vieles, was in einem Stylesheet falsch ist, beendet den Lauf nicht.
+      Es ergibt eine Warnung, und der Beendigungsstatus bleibt 0
+      (<a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>); einiges wird gar nicht gemeldet.
       Bei einem Generator schmerzt das am meisten, denn niemand liest jede
       Datei, die er schreibt. Diese Fehler sollte man kennen:</p>
 <pre class="programlisting">
@@ -684,17 +662,23 @@ HEADER HEADER HEADER HEADER onetwocell</pre>
     (literal <span class="s">"&#60;?render draft?&#62;6 "</span>)
     (<span class="k">make</span> entity (literal <span class="s">"7"</span>))))</code></pre>
 <pre class="screen">
+dazzle:generate-silent.dsl:18:10:W: there is no flow object class "elemnt": its content is set as that of a sequence
+dazzle:generate-silent.dsl:19:26:W: "colour:" is no characteristic of "element", and it is ignored
 [exit 0]
 1 2 &#60;a&#62;3&#60;/a&#62;
 &#60;&#62;4&#60;/&#62;
 &#60;br/&#62;
 6 7</pre>
-<p class="para">Eine Klasse, die mit einem öffentlichen Bezeichner deklariert
-      ist, den niemand kennt, und eine Klasse, die überhaupt nicht
+<p class="para">Zwei davon werden gemeldet: eine Klasse, die überhaupt nicht
       deklariert ist, wie das falsch geschriebene
-      <code class="literal">elemnt</code>, schreiben ihren Inhalt und nichts Eigenes.
-      Ein unbekanntes Schlüsselwort wird übergangen; ein falsch
-      geschriebenes Merkmal ist also ein fehlendes.</p>
+      <code class="literal">elemnt</code>, die ihren Inhalt schreibt und nichts
+      Eigenes, und ein Schlüsselwort, das die Klasse nicht hat. Es wird
+      übergangen; ein falsch geschriebenes Merkmal ist also ein fehlendes.
+      Die anderen werden nicht gemeldet. Auch eine Klasse, die mit einem
+      öffentlichen Bezeichner deklariert ist, den niemand kennt,
+      <code class="literal">nobodys</code>, schreibt nur ihren Inhalt, und
+      <code class="literal">element</code> ohne <code class="literal">gi:</code> schreibt Tags
+      ohne Namen.</p>
 <p class="para"><span id="generate-silent-indexterm-2" class="indexterm"></span>Vor der <code class="literal">6</code> ist verschwunden, was wie eine
       Verarbeitungsanweisung des Stylesheets aussieht
       (<a class="xref" href="generate.html#generate-classes">Abschnitt 3.2</a>). Die <code class="literal">7</code> sollte
@@ -716,35 +700,40 @@ HEADER HEADER HEADER HEADER onetwocell</pre>
 (<span class="k">element</span> p
   (literal <span class="s">"("</span> (car '()) <span class="s">")"</span>))</code></pre>
 <pre class="screen">
+dazzle:generate-wrong-name.dsl:13:16:W: "upcase" is not defined: a call of it gives its first argument, and in a condition it is true
+dazzle:W: (car ...) is given an argument it does not take: the expression it stands in is lost (first at an element "p")
 [exit 0]
-[Fish &#38;amp; chips]Friday is fish day.Come 
-early.</pre>
+[Fish &#38;amp; chips]Friday is fish day.
+Come early.</pre>
 <p class="para"><span id="generate-silent-indexterm-3" class="indexterm"></span>Eine Prozedur <code class="literal">upcase</code> gibt es nicht. Der Aufruf
-      einer Prozedur, die nicht definiert ist, ist kein Fehler: Sein Wert
+      einer Prozedur, die nicht definiert ist, ergibt eine Warnung und ist
+      kein Fehler: Sein Wert
       ist das erste Argument oder, wenn es keines gibt,
       <code class="literal">#f</code>. Und wenn der Wert einer Regel ein Fehler
       ist, wie in der Regel für <code class="literal">p</code>, wird das Element
       verarbeitet, als hätte es keine Regel: Die runden Klammern fehlen,
       und der Text erscheint.</p>
-<p class="para"><span id="generate-silent-indexterm-4" class="indexterm"></span><span id="generate-silent-indexterm-5" class="indexterm"></span>Auch eine fehlende schließende Klammer wird nicht gemeldet. Die
+<p class="para"><span id="generate-silent-indexterm-4" class="indexterm"></span><span id="generate-silent-indexterm-5" class="indexterm"></span>Eine fehlende schließende Klammer ist ein Fehler; gemeldet wird die
+      Stelle, an der die Form beginnt, und der Status ist 1. Die
       Regel oder Definition, in der sie fehlt, ist verloren und
       möglicherweise auch die dahinter. Ist das die Regel mit der
       <code class="literal">entity</code>, so wird deren Datei nicht geschrieben, und
       eine aus einem früheren Lauf bleibt liegen und sieht wie ein Ergebnis
-      aus. Eine Klammer zu viel ist harmlos.</p>
-<p class="para"><span id="generate-silent-indexterm-6" class="indexterm"></span>Was gemeldet <em class="emphasis">wird</em>, geht auf die
-      Standardfehlerausgabe, und der Beendigungsstatus ist 0 bei einem
-      Fehler im Stylesheet und 1 bei einem im Dokument. Ein Build-Skript,
-      das bei beiden abbrechen soll, prüft beides:</p>
+      aus. Auch eine Klammer zu viel ist ein Fehler, doch verloren geht
+      dadurch nichts.</p>
+<p class="para"><span id="generate-silent-indexterm-6" class="indexterm"></span>Alle Meldungen gehen auf die Standardfehlerausgabe. Nach einem
+      Fehler ist der Beendigungsstatus 1, bei einem im Stylesheet ebenso wie
+      bei einem im Dokument, und ein Build-Skript bricht dann ab:</p>
 <pre class="programlisting">
-<code class="language-sh"><span class="k">if</span> dazzle -d generate-shop.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> \
-     generate-shop.xml <span class="n">2</span>&#62; messages.txt &#38;&#38; [ ! -s messages.txt ]
+<code class="language-sh"><span class="k">if</span> dazzle -d generate-shop.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> generate-shop.xml
 <span class="k">then</span>
   <span class="k">echo</span> <span class="s">"generated"</span>
 <span class="k">else</span>
-  cat messages.txt; <span class="k">echo</span> <span class="s">"stopped"</span>; <span class="k">exit</span> <span class="n">1</span>
+  <span class="k">echo</span> <span class="s">"stopped"</span>; <span class="k">exit</span> <span class="n">1</span>
 <span class="k">fi</span></code></pre>
-<p class="para">Gegen die Fehler ohne Meldung hilft am besten ein Compiler oder
+<p class="para">Bei einer Warnung läuft es weiter; wie ein Skript sie bemerkt,
+      steht in <a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>. Gegen das, was nicht
+      gemeldet wird, hilft am besten ein Compiler oder
       ein Parser, der das Ergebnis liest, und am zweitbesten ein Blick auf
       die Unterschiede zum vorigen Ergebnis. Ein Skript, das vor dem Lauf
       das Verzeichnis leert, bemerkt außerdem, welche Datei nicht

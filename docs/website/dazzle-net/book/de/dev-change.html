@@ -260,7 +260,7 @@ page 1: 220.0 x 300.0
       beiden Programmen und vergleicht die Kenndaten:</p>
 <pre class="programlisting">
 <code class="language-sh">mkdir dev-change-tree
-(<span class="k">cd</span> <span class="s">"$DAZZLE_NET_ROOT"</span> &#38;&#38; tar -c -f - --exclude bin --exclude obj src README.md) |
+(<span class="k">cd</span> <span class="s">"$DAZZLE_NET_ROOT"</span> &#38;&#38; tar -c -f - --exclude bin --exclude obj src Directory.Build.props README.md) |
   tar -x -f - -C dev-change-tree
 patch -s -p1 -d dev-change-tree &#60; dev-change-last-line.diff
 dotnet build dev-change-tree/src/cli -c Release -o dev-change-tool &#62; dev-change-build.log
@@ -296,7 +296,7 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
       Merkmal in <a class="xref" href="ref-characteristics.html">Anhang B, „Alle Merkmale“ im Buch <cite>Benutzerhandbuch</cite></a> von den übergangenen
       zu den gelesenen wandern, das Beispiel käme in das Kapitel über
       Text, das <code class="filename">README.md</code> bekäme eine Zeile und
-      die Version von Dazzle.Pdf ihre nächste Nummer. An dem Tag, an dem
+      die Version ihre nächste Nummer. An dem Tag, an dem
       dies in den Quellen geschieht, lässt sich der Diff nicht mehr
       anwenden, und das Beispiel schlägt fehl: Dann tritt hier eine andere
       kleine Änderung an seine Stelle.</p>
@@ -411,9 +411,10 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
                 <a class="xref" href="tables.html">Kapitel 6, „Tabellen, Linien und Grafiken“ im Buch <cite>Benutzerhandbuch</cite></a>,
                 <a class="xref" href="dev-layout.html">Kapitel 4</a></td>
 </tr>
-<tr class="row"><td class="entry">eine Option, eine Meldung, ein
+<tr class="row"><td class="entry">eine Option, eine Meldung, eine Warnung, ein
                 Beendigungsstatus</td>
 <td class="entry"><a class="xref" href="command.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="library.html">Kapitel 8, „Aus einem Programm“ im Buch <cite>Benutzerhandbuch</cite></a>,
                 <a class="xref" href="dev-engine.html">Kapitel 2</a></td>
 </tr>
 <tr class="row"><td class="entry">die API</td>
@@ -429,7 +430,8 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
 <td class="entry"><a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>,
                 <a class="xref" href="dev-write.html">Kapitel 5</a></td>
 </tr>
-<tr class="row"><td class="entry">eine Projektdatei, der Workflow</td>
+<tr class="row"><td class="entry"><code class="filename">Directory<wbr>.Build<wbr>.props</code>, eine
+                Projektdatei, der Workflow</td>
 <td class="entry"><a class="xref" href="install-what.html">Kapitel 1, „Was installiert wird“ im Buch <cite>Installation</cite></a>,
                 <a class="xref" href="install-tool.html">Kapitel 2, „Das Werkzeug“ im Buch <cite>Installation</cite></a>,
                 <a class="xref" href="install-project.html">Kapitel 3, „Die Bibliothek in einem Projekt“ im Buch <cite>Installation</cite></a>,
@@ -479,7 +481,11 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
         das nicht: Dann sagt die Betreffzeile ihres Commits, was nun
         anders gesetzt wird, und dasselbe gilt für eine Methode von
         <code class="classname">DssslProcessor</code>, die verschwindet oder eine
-        Ausnahme auslöst, wo sie bisher keine auslöste.</p>
+        Ausnahme auslöst, wo sie bisher keine auslöste. Waren die Dokumente,
+        in denen sie etwas verschiebt, vorher richtig, so gilt die Änderung
+        gar nicht erst für alle: Sie steht hinter dem Schalter
+        <code class="literal">%corrected-<wbr>layout%</code>, den ein Stylesheet setzt
+        (<a class="xref" href="dev-layout.html#dev-layout-switch">Abschnitt 4.14.6</a>).</p>
 <p class="para">Wie die Nummer weiterzählt, zeigt die Geschichte des
         Repositorys: Für etwas Neues gibt es eine neue zweite Zahl, für
         einen behobenen Fehler eine neue dritte. Auch ein behobener Fehler
@@ -490,7 +496,7 @@ diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></
 <section id="dev-change-commit" class="section">
 <h3 class="title"><span class="label">7.4.8. </span>Ein Commit ist eine einzige Zeile, die sagt, was jetzt gilt</h3>
 <p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Ein Commit hat eine Betreffzeile und keinen Rumpf. Die
-        Betreffzeile nennt das Paket mit seiner neuen Version, dann kommt
+        Betreffzeile nennt das geänderte Paket mit der neuen Version, dann kommt
         ein Doppelpunkt, und dahinter steht, was das Paket von nun an tut,
         in den Worten des <code class="filename">README.md</code>:
         <span class="quote">„Dazzle.Pdf 0.7.1: a space past the edge hangs“</span> (ein

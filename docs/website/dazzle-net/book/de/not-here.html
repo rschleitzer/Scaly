@@ -73,7 +73,8 @@
           <code class="literal">sgml<span class="nb">-p</span>arse</code>: Ein Lauf liest ein einziges
           Dokument.</p>
 </li>
-<li class="listitem"><p class="para">Das Übrige: <code class="literal">error</code>,
+<li class="listitem"><p class="para">Das Übrige: <code class="literal">display<span class="nb">-s</span>ize</code>,
+          <code class="literal">error</code>,
           <code class="literal">time</code>,
           <code class="literal">sosofo-<wbr>label</code>,
           <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>, Sprachen und was von
@@ -82,10 +83,10 @@
 </li>
 </ul>
 </div>
-<p class="para">Ein Name ohne Definition wird nicht gemeldet. Er steht für eine
-      Prozedur, die ihr erstes Argument zurückgibt; ein fehlendes
-      <code class="literal">max</code> hält also nichts auf und ergibt eine falsche
-      Zahl:</p>
+<p class="para">Zu einem Namen ohne Definition gibt es eine Warnung, und der Lauf
+      geht weiter: Der Name steht für eine Prozedur, die ihr erstes Argument
+      zurückgibt; ein fehlendes <code class="literal">max</code> ergibt also eine
+      falsche Zahl:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">element</span> any
   (<span class="k">make</span> entity
@@ -95,6 +96,14 @@
     (line <span class="s">"(expt 2 10)"</span> (expt <span class="n">2</span> <span class="n">10</span>))
     (line <span class="s">"(no-such-name 42)"</span> (no-such-name <span class="n">42</span>))))</code></pre>
 <pre class="screen">
+dazzle:not-here-procedures.dsl:14:23:W: "max" is not defined: a call of it
+    gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:15:29:W: "quotient" is not defined: a call of
+    it gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:16:25:W: "expt" is not defined: a call of it
+    gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:17:31:W: "no-such-name" is not defined: a call
+    of it gives its first argument, and in a condition it is true
 [exit 0]
 (max 3 7) 3
 (quotient 17 5) 17
@@ -113,22 +122,14 @@
           verwendet. Geben Sie der eigenen Prozedur einen anderen
           Namen.</p>
 </li>
-<li class="listitem"><p class="para"><span id="not-here-language-indexterm-4" class="indexterm"></span>Mit einem Einzug oder einer anderen Länge lässt sich weiter innen
-          nicht rechnen, wenn sie als bloße Länge geschrieben ist, etwa
-          <code class="literal">start-<wbr>indent: 5pt</code>, oder wenn niemand sie
-          angegeben hat:
-          <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> bleibt dann
-          ohne Wirkung. Ist sie als Ausdruck geschrieben,
-          <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, geht es. Für den
-          Anfangswert hilft
-          <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code>.</p>
-</li>
 <li class="listitem"><p class="para"><code class="literal">(with<span class="nb">-m</span>ode #f ...)</code>, der Weg zurück in den
           Anfangsmodus, wird nicht gelesen, und die ganze Form, in der dieser
-          Ausdruck steht, geht verloren.</p>
+          Ausdruck steht, geht verloren; eine Warnung sagt es.</p>
 </li>
-<li class="listitem"><p class="para">Von der Kommandozeile kommt kein Wert, nur ein Schalter mit
-          <code class="option"><span class="nb">-i</span></code> (<a class="xref" href="command.html#command-values">Abschnitt 2.5</a>).</p>
+<li class="listitem"><p class="para">Die Bibliothek hat kein Argument für einen Wert, den ein
+          Stylesheet bekommen soll, wie ihn beim Befehl
+          <code class="option"><span class="nb">-V</span></code> vorgibt; das erledigt ein kleines Stylesheet
+          (<a class="xref" href="library.html#library-builtins">Abschnitt 8.6</a>).</p>
 </li>
 <li class="listitem"><p class="para">Die Transformationssprache der Norm gibt es nicht.</p>
 </li>
@@ -160,14 +161,14 @@
 <li class="listitem"><p class="para">Vom Seitenmodell nur eine Region je Seite und nur eine Ebene von
           Spalten (<a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>).</p>
 </li>
-<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-4" class="indexterm"></span>Keine Formeln. Bei einem Bruch mit Zähler und Nenner bricht der Lauf ab
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-4" class="indexterm"></span>Keine Formeln. Ein Bruch mit Zähler und Nenner ist ein Fehler und ergibt kein PDF
           (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>).</p>
 </li>
 <li class="listitem"><p class="para">Kein Rahmen um eine <code class="literal">box</code>, keine senkrechten
           Linien (<a class="xref" href="ref-classes.html">Anhang A</a>).</p>
 </li>
 <li class="listitem"><p class="para"><span id="not-here-pages-indexterm-5" class="indexterm"></span>Kein GIF, TIFF oder SVG. Ein Bild, das nicht gelesen werden kann
-          oder fehlt, wird ohne Meldung weggelassen
+          oder fehlt, wird mit einer Warnung weggelassen
           (<a class="xref" href="tables.html#tables-graphics-formats">Abschnitt 6.7.1</a>).</p>
 </li>
 <li class="listitem"><p class="para">Keine Sprache und keine Schreibrichtung: kein Text von rechts
@@ -193,7 +194,7 @@
 <li class="listitem"><p class="para"><span id="not-here-pdf-indexterm-7" class="indexterm"></span>Keine Verschlüsselung und keine Signatur durch ein Stylesheet
           oder ein Argument. Ein Programm kann die fertigen Bytes mit
           PDFsharp öffnen und hinzufügen, was PDFsharp kann
-          (<a class="xref" href="library.html#library-locations">Abschnitt 8.6</a>).</p>
+          (<a class="xref" href="library.html#library-locations">Abschnitt 8.8</a>).</p>
 </li>
 <li class="listitem"><p class="para">Nicht zweimal dieselben Bytes: In der Datei steht ihr
           Datum.</p>
@@ -208,13 +209,13 @@
 <li class="listitem"><p class="para"><span id="not-here-output-indexterm-1" class="indexterm"></span><span id="not-here-output-indexterm-2" class="indexterm"></span>Kein RTF, TeX, MIF, HTML und kein Flow-Objekt-Baum, die anderen
           Ausgaben von OpenJade (<a class="xref" href="command.html#command-type">Abschnitt 2.3</a>).</p>
 </li>
-<li class="listitem"><p class="para">Keine Attribute aus <code class="literal">attributes:</code>; Tags werden
-          mit <code class="literal">formatting-<wbr>instruction</code> geschrieben
-          (<a class="xref" href="generate.html#generate-attributes">Abschnitt 3.5</a>). Was außerhalb einer Datei
-          steht, verliert sein Ende (<a class="xref" href="command.html#command-output">Abschnitt 2.6</a>).</p>
+<li class="listitem"><p class="para">Kein Ausgabetyp für HTML: <code class="literal">sgml<span class="nb">-h</span>tml</code> wird
+          angenommen, aber geschrieben wird wie mit <code class="literal">sgml</code>
+          (<a class="xref" href="docbook.html#docbook-html">Abschnitt 7.3</a>). Keine Klasse, die eine Datei
+          kopiert.</p>
 </li>
 <li class="listitem"><p class="para">Keine Schnittstelle für Text in der Bibliothek
-          (<a class="xref" href="library.html#library-text">Abschnitt 8.10</a>).</p>
+          (<a class="xref" href="library.html#library-text">Abschnitt 8.12</a>).</p>
 </li>
 <li class="listitem"><p class="para">Kein Programm, das ein Dokument oder ein Stylesheet nur prüft,
           keine Unterstützung in einem Editor.</p>
@@ -250,9 +251,7 @@
 <td class="entry">nichts; unter Linux glibc 2.34 oder neuer</td>
 </tr>
 <tr class="row"><td class="entry">Systeme</td>
-<td class="entry">überall, wo .NET 10 läuft; für PDF unter Linux müssen die
-              Schriften bereitgestellt werden
-              (<a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7, „Linux und Container“ im Buch <cite>Installation</cite></a>)</td>
+<td class="entry">überall, wo .NET 10 läuft</td>
 <td class="entry">gebaut für macOS, Linux und Windows, jeweils für zwei
               Prozessoren</td>
 </tr>
@@ -270,7 +269,7 @@
               <code class="literal">canvas</code></td>
 </tr>
 <tr class="row"><td class="entry">Attribute geschriebener Elemente</td>
-<td class="entry">nein</td>
+<td class="entry">ja</td>
 <td class="entry">ja; <code class="literal"><span class="nb">-t</span> sgml<span class="nb">-h</span>tml</code> für
               HTML-Seiten</td>
 </tr>
@@ -291,18 +290,18 @@
               Option <code class="option"><span class="nb">-2</span></code></td>
 </tr>
 <tr class="row"><td class="entry">Ein nicht definierter Name</td>
-<td class="entry">keine Meldung</td>
+<td class="entry">eine Warnung mit Angabe der Stelle, Status 0</td>
 <td class="entry">ein Fehler mit Angabe der Stelle, Status 1</td>
 </tr>
 <tr class="row"><td class="entry">Ein Wert mit <code class="option"><span class="nb">-V</span></code></td>
-<td class="entry">ohne Wirkung; <code class="option"><span class="nb">-i</span></code> als Schalter</td>
+<td class="entry">definiert den Namen; nicht in der Bibliothek</td>
 <td class="entry">definiert den Namen</td>
 </tr>
 <tr class="row"><td class="entry">Schriften</td>
-<td class="entry">eingebettet, nur die verwendeten Zeichen; unter macOS und
-              Linux über den Namen der Datei gefunden, unter Windows sechs
-              Familien; oder das, was ein Font-Resolver in Ihrem Programm
-              liefert</td>
+<td class="entry">eingebettet, nur die verwendeten Zeichen; unter Linux und in
+              eigenen Verzeichnissen über den Familiennamen in der Datei
+              gefunden, unter macOS über den Namen der Datei, unter Windows
+              sechs Familien</td>
 <td class="entry">eingebettet, nur die verwendeten Zeichen; über den
               Familiennamen in der Datei gefunden; Standardschriften, wenn es
               keine gibt</td>

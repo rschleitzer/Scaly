@@ -124,12 +124,13 @@
   text 176.3-236.9 y 93.4 Times New Roman 12: "back-slanted"
   text 72.0-134.8 y 105.9 Arial 10: "another family"</pre>
 <p class="para"><span id="text-fonts-indexterm-8" class="indexterm"></span>Wird
-      eine Familie nicht gefunden, ist das kein Fehler, und es gibt keine
-      Meldung: Der Text wird in der ersten Familie gesetzt, die sich von
-      Arial, Helvetica, Liberation Sans, DejaVu Sans, Noto Sans und Times
-      New Roman finden lässt, wie die letzte Zeile zeigt. Erst wenn auch von
-      diesen keine vorhanden ist, scheitert der Lauf. Woher die Schriften
-      kommen, steht in <a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>.</p>
+      eine Familie nicht gefunden, ist das kein Fehler: Der Text wird in
+      einer anderen gesetzt, unter macOS und Windows in Arial und ohne
+      Meldung, wie die letzte Zeile zeigt, unter Linux in einer derselben
+      Art und mit einer Warnung. Erst wenn es gar keine Schrift gibt, die
+      sich nehmen lässt, scheitert der Lauf. Woher die Schriften kommen und
+      wie Sie dem Programm eigene geben, steht in
+      <a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>.</p>
 <p class="para"><span id="text-fonts-indexterm-9" class="indexterm"></span><span id="text-fonts-indexterm-10" class="indexterm"></span><span id="text-fonts-indexterm-11" class="indexterm"></span>Text
       wird Zeichen für Zeichen mit den Breiten der Schrift gesetzt:
       Unterschneidung und Ligaturen gibt es nicht.
@@ -189,19 +190,48 @@
       Spalte oder des Inhalts einer Tabellenzelle. Sie werden vererbt; soll
       eine Liste weiter eingezogen sein als der Text um sie herum, addiert
       das Stylesheet etwas zu <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>.
-      Diese Summe wirkt nur bei einem Einzug, der selbst als Ausdruck
-      geschrieben ist. Gilt außen <code class="literal">start-<wbr>indent: 5pt</code> oder
-      ist nirgends ein Einzug angegeben, so geht
-      <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> ohne Meldung
-      verloren, und der geerbte Einzug bleibt. Schreiben Sie darum
-      <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, und stellen Sie
-      <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code> an
-      den Anfang des Stylesheets; für <code class="literal">end<span class="nb">-i</span>ndent</code> gilt
-      dasselbe.
+      Damit diese Summe wirkt, steht im Stylesheet
+      <code class="literal">(define %corrected-<wbr>layout% #t)</code>
+      (<a class="xref" href="pages.html#pages-corrected">Abschnitt 4.9</a>).
       <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent</code> wird in der ersten Zeile
       zum Einzug am Anfang addiert; ein Wert unter 0 lässt diese Zeile
       heraushängen.</p>
-<p class="para"><span id="text-indents-indexterm-6" class="indexterm"></span><span id="text-indents-indexterm-7" class="indexterm"></span><span id="text-indents-indexterm-8" class="indexterm"></span>Wo
+<p class="para"><span id="text-indents-indexterm-6" class="indexterm"></span><span id="text-indents-indexterm-7" class="indexterm"></span>Eine Gruppe in einer Gruppe, jede 14 Punkt weiter eingezogen als
+      das, was sie umgibt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span>        <span class="n">10pt</span>
+    <span class="a">start-indent:</span>     <span class="n">5pt</span>
+    (process-children)))
+
+(<span class="k">element</span> block
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">14pt</span>)
+    (process-children)))
+
+(<span class="k">element</span> p</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o text-inherited.pdf -d text-inherited.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> text-inherited.xml
+dazzle -V %corrected-layout% -t pdf -o text-inherited-corrected.pdf \
+  -d text-inherited.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> text-inherited.xml</code></pre>
+<p class="para">Der zweite Befehl hat den Schalter, und die Gruppen stehen, wo sie
+      stehen sollen:</p>
+<pre class="screen">
+  text 77.0-133.1 y 81.9 Arial 10: "at five points"
+  text 91.0-169.9 y 93.9 Arial 10: "fourteen further in"
+  text 105.0-171.7 y 105.9 Arial 10: "and once more"</pre>
+<p class="para">Der erste hat ihn nicht. Der Einzug außen ist als bloße Länge
+      geschrieben, die Summen gehen verloren, und alle Zeilen beginnen bei
+      77. Das Programm sagt es:</p>
+<pre class="screen">
+dazzle:W: (+ ...) is given an inherited length that was specified as a bare
+    length, and the engine cannot compute with it: the characteristic it
+    stands in is lost (first at an element "block"); (define
+    %corrected-layout% #t) mends it</pre>
+<p class="para"><span id="text-indents-indexterm-8" class="indexterm"></span><span id="text-indents-indexterm-9" class="indexterm"></span><span id="text-indents-indexterm-10" class="indexterm"></span>Wo
       die Zeile zwischen den Einzügen steht, bestimmt
       <code class="literal">quadding</code>:</p>
 <div class="variablelist">
@@ -257,16 +287,18 @@
   text 50.0-117.8 y 131.9 Arial 10: "and runs away."
   text 60.0-201.2 y 149.9 Arial 10: "The quick brown fox jumps over"
   text 70.0-194.5 y 161.9 Arial 10: "the lazy dog and runs away."</pre>
-<p class="para"><span id="text-indents-indexterm-9" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>
+<p class="para"><span id="text-indents-indexterm-11" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>
       und <code class="literal">last<span class="nb">-l</span>ine-<wbr>end-<wbr>indent</code> werden übergangen: Die
       letzte Zeile eines Absatzes im Blocksatz steht immer am Anfang, die
       jedes anderen Absatzes so wie die Zeilen davor.</p>
-<p class="para"><span id="text-indents-indexterm-10" class="indexterm"></span><span id="text-indents-indexterm-11" class="indexterm"></span>Eine
+<p class="para"><span id="text-indents-indexterm-12" class="indexterm"></span><span id="text-indents-indexterm-13" class="indexterm"></span>Eine
       Länge, die ein Anteil von <code class="literal">(display<span class="nb">-s</span>ize)</code> ist,
-      funktioniert hier nicht: Mit <code class="literal">(* 0.5 (display<span class="nb">-s</span>ize))</code>
-      geht das Merkmal ohne Meldung verloren, und für das Flow-Objekt gilt
-      der Wert, den es erbt. <code class="literal">(display<span class="nb">-s</span>ize)</code> allein wird
-      als ungültiger Wert gemeldet. Geben Sie einen solchen Einzug als feste
+      funktioniert nicht: Die Engine hat diese Prozedur der Norm nicht, und
+      eine Warnung besagt, dass sie nicht definiert ist. Mit
+      <code class="literal">(* 0.5 (display<span class="nb">-s</span>ize))</code> geht das Merkmal verloren,
+      und für das Flow-Objekt gilt der Wert, den es erbt.
+      <code class="literal">(display<span class="nb">-s</span>ize)</code> allein ist außerdem ein Fehler, ein
+      ungültiger Wert. Geben Sie einen solchen Einzug als feste
       Länge an.</p>
 </section>
 <section id="text-spacing" class="section">
@@ -455,31 +487,23 @@ page 3: 300.0 x 90.0
       beginnt das Backend, die Norm dagegen mit
       <code class="literal">'preserve</code>. <code class="literal">'ignore</code> bewirkt
       dasselbe wie <code class="literal">'collapse</code>.</p>
-<aside class="important" role="note">
-<p class="title">Wichtig</p>
-<p class="para"><span id="text-white-indexterm-3" class="indexterm"></span><span id="text-white-indexterm-4" class="indexterm"></span>Das
-        gilt für ein XML-Dokument. In einem SGML-Dokument fällt ein
-        Zeilenende innerhalb des Texts eines Absatzes weg, statt als
-        Leerzeichen zu gelten, und das letzte Wort einer Zeile und das erste
-        der nächsten werden als ein Wort gesetzt. Ein Leerzeichen vor dem
-        Zeilenende oder am Anfang der nächsten Zeile hält die beiden Wörter
-        auseinander; dasselbe leistet ein XML-Dokument (wie eines gelesen wird, steht in <a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>).</p>
-</aside>
-<p class="para">Dieselbe Regel, <code class="literal">(element p (make paragraph
-      (process-<wbr>children)))</code>, setzt aus einem SGML-Dokument</p>
+<p class="para"><span id="text-white-indexterm-3" class="indexterm"></span><span id="text-white-indexterm-4" class="indexterm"></span>Ein
+      Zeilenende zwischen zwei Wörtern ist in einem SGML-Dokument ebenso ein
+      Leerzeichen wie in einem XML-Dokument. Am Ende eines Absatzes ist es in
+      einem SGML-Dokument nichts. Die Regel <code class="literal">(element p (make
+      paragraph (process-<wbr>children)))</code> setzt aus</p>
 <pre class="programlisting">
 <code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> doc [<span class="d">&#60;!ELEMENT</span> doc - - (p+)&#62;<span class="d">&#60;!ELEMENT</span> p - - (<span class="k">#PCDATA)</span>&#62;]&#62;
 &#60;<span class="t">doc</span>&#62;&#60;<span class="t">p</span>&#62;one
 two&#60;/<span class="t">p</span>&#62;&#60;<span class="t">p</span>&#62;one 
 two&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
 <p class="para">das hinter dem zweiten <span class="quote">„one“</span> ein Leerzeichen hat,
-      dies:</p>
+      zwei gleiche Absätze:</p>
 <pre class="screen">
-  text 72.0-104.2 y 81.9 Arial 10: "onetwo"
+  text 72.0-107.0 y 81.9 Arial 10: "one two"
   text 72.0-107.0 y 93.9 Arial 10: "one two"</pre>
-<p class="para">und aus dem ersten Absatz in einem XML-Dokument</p>
-<pre class="screen">
-  text 72.0-107.0 y 81.9 Arial 10: "one two"</pre>
+<p class="para">Vor Version 0.15.0 stand im ersten
+      <span class="quote">„onetwo“</span>.</p>
 <p class="para"><span id="text-white-indexterm-5" class="indexterm"></span><span id="text-white-indexterm-6" class="indexterm"></span><span id="text-white-indexterm-7" class="indexterm"></span>Text
       behält seine Zeilen mit <code class="literal">'preserve</code>. Hat
       <code class="literal">lines</code> den Wert <code class="literal">'asis</code>,
@@ -569,9 +593,13 @@ two&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</cod
       Zeilenende, wie im Beispiel, oder als <code class="literal">\U<span class="nb">-0</span>00D;</code> oder
       <code class="literal">\U<span class="nb">-0</span>00A;</code>. Die Entität
       <code class="literal">&#38;#RE;</code> hinterlässt in einer Zeichenkette nichts.
-      Das gilt für Text, der seine Zeilen behält: In anderem Text ist
-      <code class="literal">\U<span class="nb">-0</span>00A;</code> ein Leerzeichen, und die beiden anderen
-      fallen weg wie die Zeilenenden eines SGML-Dokuments.</p>
+      Das gilt für Text, der seine Zeilen behält. In anderem Text ist
+      <code class="literal">\U<span class="nb">-0</span>00A;</code> ein Leerzeichen. Die beiden anderen sind
+      nichts: Eine Adresse, die in einem <code class="literal">literal</code> auf zwei
+      Zeilen verteilt ist, bleibt ganz, und aus zwei Wörtern wird eines. Beim
+      korrigierten Umbruch (<a class="xref" href="pages.html#pages-corrected">Abschnitt 4.9</a>) sind sie
+      zwischen zwei Wörtern ein Leerzeichen und nur am Anfang und am Ende der
+      Zeichenkette sowie neben anderem Leerraum nichts.</p>
 </section>
 <section id="text-breaks" class="section">
 <h2 class="title"><span class="label">5.6. </span>Wo eine Zeile endet</h2>

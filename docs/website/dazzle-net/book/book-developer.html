@@ -45,7 +45,7 @@
           <cite class="citetitle">Installation</cite>; using them is in the
           <cite class="citetitle">User's Guide</cite>.</p>
 </div>
-<p class="releaseinfo">For Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 and Dazzle 0.1.1</p>
+<p class="releaseinfo">For dazzle-net 0.15.0</p>
 </div>
 <p class="also"><a href="dazzle-net-developer.pdf">This book as a PDF</a></p>
 <nav class="toc" aria-label="Table of Contents">
@@ -87,7 +87,9 @@
 <li class="section"><a href="dev-engine.html#dev-engine-initial"><span class="label">2.11.6. </span>The Initial Values Are the Backend's to Know</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-first-mark"><span class="label">2.11.7. </span>Only the Initial Mode Marks a Place</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-cannot"><span class="label">2.11.8. </span>What Cannot Be Set Is Said</a></li>
-<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>The API Has No builtins.dsl</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>Tool and API Run a Stylesheet Through One Class</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-check"><span class="label">2.11.10. </span>The Check Only Looks</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-again"><span class="label">2.11.11. </span>The API Refuses No Document It Set Before</a></li>
 </ol>
 </li>
 </ol>
@@ -134,23 +136,24 @@
 <li class="section"><a href="dev-layout.html#dev-layout-room-first"><span class="label">4.14.1. </span>Room Is Made before Anything Is Computed from the Place</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-run"><span class="label">4.14.2. </span>A Kept Run Is the Tail of the Operations</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">4.14.3. </span>A Run as High as Half the Area Is Not Moved</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-column-left"><span class="label">4.14.4. </span>A Column Is as Long as It Was before a Run Left It</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-column-left"><span class="label">4.14.4. </span>A Run That Left a Column Counts There Only without the Switch</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-space-top"><span class="label">4.14.5. </span>Conditional Space Is Dropped at the Top, Fixed Space Never</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-top"><span class="label">4.14.6. </span>What Stands at the Top Is Placed, However High It Is</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-low-set"><span class="label">4.14.7. </span>In a Low Column Set It Is Asked Again</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-thousandth"><span class="label">4.14.8. </span>A Thousandth of a Point Is No Reason to Break</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-past"><span class="label">4.14.9. </span>Only What a Line Shows Has to Fit</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-longest"><span class="label">4.14.10. </span>A Column Set Ends below Its Longest Column</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-no-break"><span class="label">4.14.11. </span>In a Cell, a Header and a Footer No Page Ends</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-put-back"><span class="label">4.14.12. </span>What Is Set Inside Something Puts Back What It Found</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-held"><span class="label">4.14.13. </span>A Line Breaks Only When It Holds Something</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-hanging"><span class="label">4.14.14. </span>Spaces at the End of a Line Take No Room</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-marks-wait"><span class="label">4.14.15. </span>A Mark Goes Where Its Element Shows First</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-first-place"><span class="label">4.14.16. </span>The First Place of an Element Counts</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-backgrounds"><span class="label">4.14.17. </span>Backgrounds Lie under Everything of the Tables on a Page</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-groups"><span class="label">4.14.18. </span>Rows Tied by a Cell Are Placed Together</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-row-cells"><span class="label">4.14.19. </span>The Height of a Row Is Asked of Its Cells</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-same-again"><span class="label">4.14.20. </span>A Trial Is Set as the Last Run Will Be</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-switch"><span class="label">4.14.6. </span>A Mend That Moves What Came Out Right Stands behind the Switch</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-top"><span class="label">4.14.7. </span>What Stands at the Top Is Placed, However High It Is</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-low-set"><span class="label">4.14.8. </span>In a Low Column Set It Is Asked Again</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-thousandth"><span class="label">4.14.9. </span>A Thousandth of a Point Is No Reason to Break</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-past"><span class="label">4.14.10. </span>Only What a Line Shows Has to Fit</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-longest"><span class="label">4.14.11. </span>A Column Set Ends below Its Longest Column</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-no-break"><span class="label">4.14.12. </span>In a Cell, a Header and a Footer No Page Ends</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-put-back"><span class="label">4.14.13. </span>What Is Set Inside Something Puts Back What It Found</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-held"><span class="label">4.14.14. </span>A Line Breaks Only When It Holds Something</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-hanging"><span class="label">4.14.15. </span>Spaces at the End of a Line Take No Room</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-marks-wait"><span class="label">4.14.16. </span>A Mark Goes Where Its Element Shows First</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-first-place"><span class="label">4.14.17. </span>The First Place of an Element Counts</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-backgrounds"><span class="label">4.14.18. </span>Backgrounds Lie under Everything of the Tables on a Page</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-groups"><span class="label">4.14.19. </span>Rows Tied by a Cell Are Placed Together</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-row-cells"><span class="label">4.14.20. </span>The Height of a Row Is Asked of Its Cells</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-same-again"><span class="label">4.14.21. </span>A Trial Is Set as the Last Run Will Be</a></li>
 </ol>
 </li>
 </ol>
@@ -171,13 +174,15 @@
 <li class="section"><a href="dev-write.html#dev-write-must"><span class="label">5.9. </span>What Must Hold</a><ol>
 <li class="section"><a href="dev-write.html#dev-write-as-measured"><span class="label">5.9.1. </span>A Text Is Drawn as Wide as It Was Measured</a></li>
 <li class="section"><a href="dev-write.html#dev-write-resolver-first"><span class="label">5.9.2. </span>The Resolver of the Program Comes First</a></li>
-<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.3. </span>A File That Stands In Says What It Lacks</a></li>
-<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.4. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</a></li>
-<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.5. </span>A Link Is Known by Its Object, Not by Its Address</a></li>
-<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.6. </span>Only Annotations Turn y Over</a></li>
-<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.7. </span>A Label Goes On from the Number That Is Printed</a></li>
-<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.8. </span>The Stream Belongs to the Caller</a></li>
-<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.9. </span>A Document without a Page Is an Error, and Not Ours</a></li>
+<li class="section"><a href="dev-write.html#dev-write-names"><span class="label">5.9.3. </span>A Font Is Known by What Its File Says, Not by the Name of the File</a></li>
+<li class="section"><a href="dev-write.html#dev-write-linux"><span class="label">5.9.4. </span>On Linux There Is Always a Font, or the Run Ends and Says What to Do</a></li>
+<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.5. </span>A File That Stands In Says What It Lacks</a></li>
+<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.6. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</a></li>
+<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.7. </span>A Link Is Known by Its Object, Not by Its Address</a></li>
+<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.8. </span>Only Annotations Turn y Over</a></li>
+<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.9. </span>A Label Goes On from the Number That Is Printed</a></li>
+<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.10. </span>The Stream Belongs to the Caller</a></li>
+<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.11. </span>A Document without a Page Is an Error, and the File Stays</a></li>
 </ol>
 </li>
 </ol>
@@ -189,13 +194,13 @@
 <li class="section"><a href="dev-packages.html#dev-packages-workflow"><span class="label">6.4. </span>The Workflow That Publishes</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-new-version"><span class="label">6.5. </span>A New Version, Step by Step</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-must"><span class="label">6.6. </span>What Must Hold</a><ol>
-<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>A Changed Library Reaches the Tool Only With a New Version of the Tool</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>The Three Packages Have One Number, and It Is Raised for All</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-openjade-first"><span class="label">6.6.2. </span>OpenJade Is on nuget.org Before a Project Names It</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-pinned"><span class="label">6.6.3. </span>Versions Are Named Exactly, and Raised by Hand</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-sgml"><span class="label">6.6.4. </span>The SGML Files Are Kept Once and Travel as Content</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-readme"><span class="label">6.6.5. </span>One README Goes Into Three Packages</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-warnings"><span class="label">6.6.6. </span>A Warning That Is Switched Off Has a Reason</a></li>
-<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>The Tool Finds Its Files Through Its Own Assembly</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>The Files Are Looked For Beside the Assembly, Else Beside the Program</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-ignored"><span class="label">6.6.8. </span>What a Build Leaves Is Not Committed</a></li>
 </ol>
 </li>

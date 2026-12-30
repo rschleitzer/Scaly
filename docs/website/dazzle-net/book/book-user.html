@@ -45,7 +45,7 @@
           <cite class="citetitle">Installation</cite>; how they are made is in
           the <cite class="citetitle">Developer's Guide</cite>.</p>
 </div>
-<p class="releaseinfo">For Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 and Dazzle 0.1.1</p>
+<p class="releaseinfo">For dazzle-net 0.15.0</p>
 </div>
 <p class="also"><a href="dazzle-net-user.pdf">This book as a PDF</a></p>
 <nav class="toc" aria-label="Table of Contents">
@@ -71,9 +71,10 @@
 <li class="section"><a href="command.html#command-search"><span class="label">2.9. </span>Where Files Are Looked For</a></li>
 <li class="section"><a href="command.html#command-encoding"><span class="label">2.10. </span>Character Encoding</a></li>
 <li class="section"><a href="command.html#command-messages"><span class="label">2.11. </span>Messages</a></li>
-<li class="section"><a href="command.html#command-warnings"><span class="label">2.12. </span>Warnings</a></li>
-<li class="section"><a href="command.html#command-status"><span class="label">2.13. </span>The Exit Status</a></li>
-<li class="section"><a href="command.html#command-environment"><span class="label">2.14. </span>The Environment</a></li>
+<li class="section"><a href="command.html#command-mistakes"><span class="label">2.12. </span>What Is Said about a Stylesheet</a></li>
+<li class="section"><a href="command.html#command-warnings"><span class="label">2.13. </span>Warnings</a></li>
+<li class="section"><a href="command.html#command-status"><span class="label">2.14. </span>The Exit Status</a></li>
+<li class="section"><a href="command.html#command-environment"><span class="label">2.15. </span>The Environment</a></li>
 </ol>
 </li>
 <li class="chapter"><a href="generate.html"><span class="label">Chapter 3. </span>Generating Files</a><ol>
@@ -86,7 +87,7 @@
 <li class="section"><a href="generate.html#generate-output"><span class="label">3.7. </span>The Standard Output</a></li>
 <li class="section"><a href="generate.html#generate-encoding"><span class="label">3.8. </span>The Encoding of the Files</a></li>
 <li class="section"><a href="generate.html#generate-typeset"><span class="label">3.9. </span>Paragraphs and Pages in Text Output</a></li>
-<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>What Passes Without a Word</a></li>
+<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>What Is Only a Warning, and What Is Not Told</a></li>
 <li class="section"><a href="generate.html#generate-shop"><span class="label">3.11. </span>A Generator: the Model</a></li>
 <li class="section"><a href="generate.html#generate-step1"><span class="label">3.12. </span>First Step: a File for Each Record</a></li>
 <li class="section"><a href="generate.html#generate-step2"><span class="label">3.13. </span>Second Step: Types and Comments</a></li>
@@ -112,6 +113,7 @@
 <li class="section"><a href="pages.html#pages-columns"><span class="label">4.6. </span>Columns</a></li>
 <li class="section"><a href="pages.html#pages-outside"><span class="label">4.7. </span>What the Models Do Not Have</a></li>
 <li class="section"><a href="pages.html#pages-groups"><span class="label">4.8. </span>Display Group, Box, Scroll and Sequence</a></li>
+<li class="section"><a href="pages.html#pages-corrected"><span class="label">4.9. </span>The Corrected Layout</a></li>
 </ol>
 </li>
 <li class="chapter"><a href="text.html"><span class="label">Chapter 5. </span>Paragraphs and What Is in a Line</a><ol>
@@ -184,20 +186,23 @@
 <li class="chapter"><a href="library.html"><span class="label">Chapter 8. </span>From a Program</a><ol>
 <li class="section"><a href="library.html#library-calls"><span class="label">8.1. </span>The Calls</a></li>
 <li class="section"><a href="library.html#library-errors"><span class="label">8.2. </span>Errors</a><ol>
-<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.1. </span>What Happens to the File</a></li>
+<li class="section"><a href="library.html#library-errors-no-page"><span class="label">8.2.1. </span>A Document Without a Page Is an Exception</a></li>
+<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.2. </span>What Happens to the File</a></li>
 </ol>
 </li>
-<li class="section"><a href="library.html#library-catalog"><span class="label">8.3. </span>The Catalog and the Declaration for XML</a><ol>
-<li class="section"><a href="library.html#library-sgml"><span class="label">8.3.1. </span>A Document in SGML</a></li>
+<li class="section"><a href="library.html#library-warnings"><span class="label">8.3. </span>Warnings for the Log</a></li>
+<li class="section"><a href="library.html#library-catalog"><span class="label">8.4. </span>The Catalog and the Declaration for XML</a><ol>
+<li class="section"><a href="library.html#library-sgml"><span class="label">8.4.1. </span>A Document in SGML</a></li>
 </ol>
 </li>
-<li class="section"><a href="library.html#library-encodings"><span class="label">8.4. </span>Encodings</a></li>
-<li class="section"><a href="library.html#library-builtins"><span class="label">8.5. </span>Procedures and Variables: a Stylesheet Over Another</a></li>
-<li class="section"><a href="library.html#library-locations"><span class="label">8.6. </span>Where an Element Stands on the Page</a></li>
-<li class="section"><a href="library.html#library-many"><span class="label">8.7. </span>Many Documents, and Several at Once</a></li>
-<li class="section"><a href="library.html#library-fonts"><span class="label">8.8. </span>Fonts</a></li>
-<li class="section"><a href="library.html#library-beneath"><span class="label">8.9. </span>The Classes Beneath</a></li>
-<li class="section"><a href="library.html#library-text"><span class="label">8.10. </span>Writing Text From a Program</a></li>
+<li class="section"><a href="library.html#library-encodings"><span class="label">8.5. </span>Encodings</a></li>
+<li class="section"><a href="library.html#library-builtins"><span class="label">8.6. </span>Procedures and Variables: a Stylesheet Over Another</a></li>
+<li class="section"><a href="library.html#library-corrected"><span class="label">8.7. </span>The Corrected Layout and a Program in Production</a></li>
+<li class="section"><a href="library.html#library-locations"><span class="label">8.8. </span>Where an Element Stands on the Page</a></li>
+<li class="section"><a href="library.html#library-many"><span class="label">8.9. </span>Many Documents, and Several at Once</a></li>
+<li class="section"><a href="library.html#library-fonts"><span class="label">8.10. </span>Fonts</a></li>
+<li class="section"><a href="library.html#library-beneath"><span class="label">8.11. </span>The Classes Beneath</a></li>
+<li class="section"><a href="library.html#library-text"><span class="label">8.12. </span>Writing Text From a Program</a></li>
 </ol>
 </li>
 <li class="appendix"><a href="ref-classes.html"><span class="label">Appendix A. </span>Flow Object Classes</a><ol>

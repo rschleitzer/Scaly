@@ -50,7 +50,9 @@
 <li class="section"><a href="dev-engine.html#dev-engine-initial"><span class="label">2.11.6. </span>Die Anfangswerte muss das Backend selbst kennen</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-first-mark"><span class="label">2.11.7. </span>Nur der Anfangsmodus markiert einen Ort</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-cannot"><span class="label">2.11.8. </span>Was nicht gesetzt werden kann, wird gemeldet</a></li>
-<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>Die API hat kein builtins.dsl</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>Werkzeug und API führen ein Stylesheet mit derselben Klasse aus</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-check"><span class="label">2.11.10. </span>Die Prüfung sieht nur nach</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-again"><span class="label">2.11.11. </span>Die API lehnt kein Dokument ab, das sie früher gesetzt hat</a></li>
 </ol>
 </li>
 </ol>
@@ -427,9 +429,19 @@ endNode</pre>
       dass es keinen Knoten zu schließen gibt.</p>
 <p class="para"><span id="dev-engine-tree-indexterm-2" class="indexterm"></span><code class="methodname">characters</code> bereinigt den Leerraum schon
       beim Entgegennehmen des Texts: Wenn die Merkmale nicht verlangen, ihn
-      zu erhalten (<code class="property">Verbatim</code>), wird eine Folge von
-      Leerzeichen, Tabulatoren und Zeilenvorschüben zu einem einzigen
-      Leerzeichen, und ein Wagenrücklauf wird weggelassen. Der Rest,
+      zu erhalten (<code class="property">Verbatim</code>), wird eine
+      Leerraumfolge zu einem einzigen Leerzeichen. Ein Wagenrücklauf ist
+      das Zeilenende eines SGML-Dokuments. Im Text des Dokuments, der über
+      <code class="methodname">charactersFromNode</code> kommt, geht er an den
+      Umbruch weiter; dieser weiß, ob der Absatz dort endet
+      (<a class="xref" href="dev-layout.html#dev-layout-atoms">Abschnitt 4.8</a>). In einer Zeichenkette des
+      Stylesheets ist er nichts, denn dort hat nur der Autor des Stylesheets
+      die Zeile gewechselt, und auch eine lange Adresse darf dort umbrochen
+      sein. Nur mit <code class="property">CorrectedLayout</code> ist er zwischen zwei
+      Wörtern ein Leerzeichen (<a class="xref" href="dev-layout.html#dev-layout-switch">Abschnitt 4.14.6</a>); am
+      Anfang und am Ende der Zeichenkette und neben anderem Leerraum bleibt
+      er nichts.
+      Der Rest,
       nämlich Leerzeichen, die an der Grenze zweier Textstücke
       zusammentreffen, ist Sache des Umbruchs.</p>
 </section>
@@ -536,12 +548,16 @@ endNode</pre>
 </section>
 <section id="dev-engine-ways" class="section">
 <h2 class="title"><span class="label">2.9. </span>Zwei Wege in die Engine</h2>
-<p class="para"><span id="dev-engine-ways-indexterm-1" class="indexterm"></span><span id="dev-engine-ways-indexterm-2" class="indexterm"></span>Das Werkzeug ist von einer Anwendung abgeleitet, die die Engine
+<p class="para"><span id="dev-engine-ways-indexterm-1" class="indexterm"></span><span id="dev-engine-ways-indexterm-2" class="indexterm"></span><span id="dev-engine-ways-indexterm-3" class="indexterm"></span>Das Werkzeug ist von einer Anwendung abgeleitet, die die Engine
       mitbringt: <code class="classname">DazzleApp</code> ist eine
-      <code class="code">DssslApp</code>. Die API erzeugt deren Teile einzeln, in
-      <code class="methodname">DssslProcessor<wbr>.Generate</code>. Dasselbe Dokument
-      und dasselbe Stylesheet können dabei verschiedene Ergebnisse
-      liefern:</p>
+      <code class="code">DssslApp</code> und übernimmt von ihr die Optionen, den Parser
+      für das Dokument und die Ausgabe der Meldungen. Die API erzeugt diese
+      Teile einzeln, in <code class="methodname">DssslProcessor<wbr>.Generate</code>.
+      Das Stylesheet lesen beide mit derselben Klasse,
+      <code class="classname">StylesheetRun</code>, und führen es mit ihr aus
+      (<a class="xref" href="dev-engine.html#dev-engine-builtins">Abschnitt 2.11.9</a>); es bedeutet darum für beide
+      dasselbe. Verschieden ist, was hineingeht und wie ein Fehler
+      herauskommt:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -584,9 +600,14 @@ endNode</pre>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">builtins.dsl</code>,
               <code class="literal">read<span class="nb">-e</span>ntity</code></td>
-<td class="entry">wird gelesen</td>
-<td class="entry">nicht vorhanden
-              (<a class="xref" href="dev-engine.html#dev-engine-builtins">Abschnitt 2.11.9</a>)</td>
+<td class="entry">aus den mitgelieferten Dateien, sonst unter dem
+              angegebenen Namen</td>
+<td class="entry">aus dem Verzeichnis des angegebenen Katalogs, sonst wie
+              beim Werkzeug</td>
+</tr>
+<tr class="row"><td class="entry">Definitionen von außen</td>
+<td class="entry"><code class="option"><span class="nb">-V</span></code></td>
+<td class="entry">keine</td>
 </tr>
 <tr class="row"><td class="entry">Fehler im Dokument</td>
 <td class="entry">werden ausgegeben; das PDF wird trotzdem geschrieben;
@@ -595,38 +616,57 @@ endNode</pre>
 </tr>
 <tr class="row"><td class="entry">Fehler im Stylesheet, die die Engine
               meldet</td>
-<td class="entry">werden ausgegeben; Status 0</td>
+<td class="entry">werden ausgegeben; das PDF wird trotzdem geschrieben;
+              Status 1</td>
 <td class="entry">Ausnahme</td>
+</tr>
+<tr class="row"><td class="entry">Fehler im Stylesheet, die die Engine
+              übergeht</td>
+<td class="entry">werden als Warnungen ausgegeben, Status 0; eine Form, die
+              wegen einer Klammer verloren geht, als Fehler, Status
+              1</td>
+<td class="entry">keine Ausnahme: in <code class="property">Warnings</code> des
+              Ergebnisses oder an die übergebene Funktion</td>
+</tr>
+<tr class="row"><td class="entry">Bilder und unter Linux Schriften, die nicht da sind,
+              <code class="property">Warnings</code> des Builders</td>
+<td class="entry">werden als Warnungen ausgegeben, wenn das PDF geschrieben
+              ist, Status 0</td>
+<td class="entry">ebenso</td>
 </tr>
 <tr class="row"><td class="entry">was das Backend nicht setzen kann,
               <code class="property">Errors</code></td>
-<td class="entry">wird nicht beachtet; Status 0</td>
+<td class="entry">wird am Ende ausgegeben, bevor das PDF geschrieben wird;
+              Status 1</td>
 <td class="entry">Ausnahme</td>
 </tr>
-<tr class="row"><td class="entry">eine Ausnahme aus dem Umbruch</td>
-<td class="entry">niemand fängt sie ab: Das Programm bricht mit einer
-              Aufrufliste ab</td>
-<td class="entry">erreicht den Aufrufer</td>
+<tr class="row"><td class="entry">eine Ausnahme aus der Engine oder dem Umbruch</td>
+<td class="entry">eine Zeile, <code class="literal">dazzle:E:</code>, Status 1, kein
+              PDF</td>
+<td class="entry">erreicht den Aufrufer unverändert</td>
 </tr>
-<tr class="row"><td class="entry">keine Seitenfolge</td>
-<td class="entry">keine Datei, Status 0</td>
-<td class="entry">in den Stream wird nichts geschrieben, keine
-              Ausnahme</td>
+<tr class="row"><td class="entry">keine Seite</td>
+<td class="entry">ebenso: eine Zeile, Status 1, kein PDF</td>
+<td class="entry"><code class="classname">DssslProcessingException</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para"><span id="dev-engine-ways-indexterm-3" class="indexterm"></span>Die Anwendung der Engine nimmt die Option <code class="option"><span class="nb">-V</span></code>
-      zwar an, aber die Option bleibt ohne Wirkung: Die Engine sammelt die
-      Definitionen, wertet sie aber nicht aus. Die API hat nichts
-      dergleichen.</p>
+<p class="para"><span id="dev-engine-ways-indexterm-4" class="indexterm"></span>Die Anwendung der Engine nimmt <code class="option"><span class="nb">-V</span></code> an, sammelt die
+      Definitionen und wertet sie nie aus. Darum liest
+      <code class="classname">DazzleApp</code> die Option selbst und gibt jede
+      Definition an <code class="methodname">StylesheetRun<wbr>.Define</code> weiter;
+      <code class="methodname">Parse</code> liest sie nach dem Stylesheet, und so
+      gehen die Definitionen der Kommandozeile denen des Stylesheets
+      vor.</p>
 <p class="para">Eine eigene Option des Werkzeugs wird im Konstruktor von
       <code class="classname">DazzleApp</code> angemeldet, mit einem Wort für ihr
       Argument, wenn sie eines hat, und in
       <code class="methodname">processOption</code> gelesen. Die Liste der
       Optionen in <code class="methodname">printUsage</code>, in derselben Datei,
-      ruft niemand auf.</p>
+      gibt <code class="option"><span class="nb">-h</span></code> aus; sie ist von Hand geschrieben, eine neue
+      Option wird also auch dort eingetragen.</p>
 <p class="para">Zwei Stylesheets zeigen den Unterschied. Das erste verlangt
       einen Absatz über zwei Spalten, den das Backend nicht setzen kann;
       das zweite verwendet <code class="literal">map</code>, das in
@@ -639,7 +679,8 @@ endNode</pre>
   <span class="k">echo</span> <span class="s">"$sheet: [exit $?]"</span>
 <span class="k">done</span></code></pre>
 <pre class="screen">
-dev-engine-tool: [exit 0]
+dazzle:E: span 2 in a column-set-sequence: an area spans one column only
+dev-engine-tool: [exit 1]
 dev-engine-map: [exit 0]</pre>
 <pre class="programlisting">
 <code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
@@ -648,8 +689,8 @@ foreach (<span class="k">var</span> sheet <span class="k">in</span> <span class=
 {
     <span class="k">try</span>
     {
-        <span class="k">var</span> pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"dev-engine.xml"</span>, sheet + <span class="s">".dsl"</span>);
-        Console.WriteLine($<span class="s">"{sheet}: {pdf.Length} bytes"</span>);
+        DssslProcessor.GeneratePdf(<span class="s">"dev-engine.xml"</span>, sheet + <span class="s">".dsl"</span>, sheet + <span class="s">"-api.pdf"</span>);
+        Console.WriteLine($<span class="s">"{sheet}: {sheet}-api.pdf"</span>);
     }
     <span class="k">catch</span> (DssslProcessingException e)
     {
@@ -659,19 +700,23 @@ foreach (<span class="k">var</span> sheet <span class="k">in</span> <span class=
 <pre class="screen">
 dev-engine-tool: DSSSL processing failed:
 span 2 in a column-set-sequence: an area spans one column only
-dev-engine-map: 0 bytes</pre>
+dev-engine-map: dev-engine-map-api.pdf</pre>
 <p class="para">Das Werkzeug hat zwei PDF-Dateien geschrieben. In der ersten
-      steht der Absatz in einer einzigen Spalte, und niemand hat davon
-      erfahren.</p>
-<p class="para"><span id="dev-engine-ways-indexterm-4" class="indexterm"></span><span id="dev-engine-ways-indexterm-5" class="indexterm"></span>Damit die Engine an andere Dokumente und Dateien gelangt, bekommt
+      steht der Absatz in einer einzigen Spalte, und die Meldung und der
+      Status sagen, dass etwas anderes verlangt war. Die API hat eines
+      geschrieben: Löst sie eine Ausnahme aus, gibt es kein PDF.</p>
+<p class="para"><span id="dev-engine-ways-indexterm-5" class="indexterm"></span><span id="dev-engine-ways-indexterm-6" class="indexterm"></span>Damit die Engine an andere Dokumente und Dateien gelangt, bekommt
       sie einen <code class="classname">SimpleGroveManager</code>; diese Klasse
-      steht am Ende von <code class="filename">src<span class="nb">/p</span>df/<wbr>DssslProcessor.cs</code>.
-      Von ihren drei Methoden ruft die Engine zwei auf:
-      <code class="methodname">readEntity</code>, das antwortet, es sei nichts
-      da, und <code class="methodname">mapSysid</code>, das nichts ändert.
-      <code class="methodname">load</code> würde ein weiteres Dokument in einen
-      eigenen Grove parsen; die Engine hat aber keine Prozedur, die danach
-      verlangt, und ruft die Methode daher nie auf.</p>
+      steht am Ende von <code class="filename">src<span class="nb">/p</span>df/<wbr>DssslProcessor.cs</code>. Das
+      Werkzeug hat dafür eine eigene, <code class="classname">Files</code> in
+      <code class="filename">src<span class="nb">/c</span>li/<wbr>DazzleApp.cs</code>. Von den drei Methoden ruft
+      die Engine zwei auf: <code class="methodname">readEntity</code>, das in
+      beiden Klassen mit <code class="methodname">SgmlFiles.Read</code> antwortet,
+      und <code class="methodname">mapSysid</code>, das nichts ändert.
+      <code class="methodname">load</code> würde ein weiteres Dokument als Grove
+      liefern; die Engine hat aber keine Prozedur, die danach verlangt. Die
+      Methode liefert <code class="literal">false</code> und wird nie
+      aufgerufen.</p>
 </section>
 <section id="dev-engine-messages" class="section">
 <h2 class="title"><span class="label">2.10. </span>Meldungen und Fehler</h2>
@@ -683,33 +728,46 @@ dev-engine-map: 0 bytes</pre>
           einen <code class="code">Messenger</code>. Beim Werkzeug ist das die
           Anwendung; sie schreibt auf die Standardfehlerausgabe, mit einer
           Zeilennummer, die meist um eins zu hoch ist
-          (<a class="xref" href="command.html#command-messages">Abschnitt 2.11, „Meldungen“ im Buch <cite>Benutzerhandbuch</cite></a>). Bei der API ist es einer,
+          (<a class="xref" href="command.html#command-messages">Abschnitt 2.11, „Meldungen“ im Buch <cite>Benutzerhandbuch</cite></a>). Sie zählt nur die Fehler im
+          Dokument; für die im Stylesheet vermerkt ein zwischengeschalteter
+          Messenger, <code class="classname">Counting</code>, dass es einen gab, und
+          der Status wird 1. Bei der API ist es einer,
           der Text sammelt, und <code class="methodname">ThrowOnErrors</code>
           holt diesen Text nach dem Dokument, nach dem Stylesheet und nach
           der Verarbeitung ab. Ist irgendetwas da, so wird eine Ausnahme
-          ausgelöst: Eine Warnung würde ebenso viel zählen wie ein
+          ausgelöst: Eine Warnung der Engine zählt ebenso viel wie ein
           Fehler.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Der Builder vermerkt.</em> Er kann auf
           etwas stoßen, was er nicht setzen kann, während die Engine noch
           läuft. Eine Stelle im Stylesheet, die er nennen könnte, hat er
           nicht; darum fügt er <code class="property">Errors</code> einen Satz
-          hinzu und macht weiter. <code class="methodname">Generate</code> sieht
-          dort nach, wenn die Engine fertig ist.</p>
+          hinzu und macht weiter. <code class="methodname">Generate</code> und
+          <code class="methodname">DazzleApp<wbr>.processGrove</code> sehen dort nach,
+          wenn die Engine fertig ist.</p>
 </li>
 <li class="listitem"><p class="para"><span id="dev-engine-messages-indexterm-4" class="indexterm"></span><em class="emphasis">Der Umbruch löst eine Ausnahme aus.</em> Es
           ist eine <code class="classname">DssslProcessingException</code>, und
           sie kommt, wenn eine Seite kein Modell hat, wenn ein Spaltensatz
-          steht, wo keiner stehen kann, oder wenn keine Schrift gefunden
-          wird.</p>
+          steht, wo keiner stehen kann, wenn keine Schrift gefunden wird
+          oder wenn es gar keine Seite gibt. Beim Werkzeug fängt
+          <code class="methodname">DazzleApp.Run</code> sie ab, ebenso jede andere
+          Ausnahme, und macht eine Zeile daraus.</p>
 </li>
 </ol>
 </div>
-<p class="para">Zu diesen dreien kommt ein vierter Weg: das Schweigen. Einen
-      unbekannten Namen, eine fehlende Klammer und ein unbekanntes
-      Schlüsselwort von <code class="literal">make</code> meldet die Engine nicht;
-      daraus wird eine Regel ohne Wirkung oder ein leeres
-      Ergebnis.</p>
+<p class="para"><span id="dev-engine-messages-indexterm-5" class="indexterm"></span>Zu diesen dreien kommt, was die Engine übergeht: ein unbekannter
+      Name, eine fehlende Klammer, ein unbekanntes Schlüsselwort von
+      <code class="literal">make</code>. Die Engine meldet nichts davon; es wird
+      daraus eine Regel ohne Wirkung oder ein leeres Ergebnis.
+      <code class="classname">StylesheetRun</code> findet das meiste davon neben der
+      Engine her und sammelt es als Textzeilen, nicht als Meldungen, in
+      <code class="property">LostForms</code> und <code class="property">Warnings</code>
+      (<a class="xref" href="dev-engine.html#dev-engine-check">Abschnitt 2.11.10</a>). Durch den
+      <code class="code">Messenger</code> gehen diese Zeilen nicht, denn bei der API wird
+      alles, was dort ankommt, zu einer Ausnahme. Für das, was sich erst im
+      Umbruch zeigt, hat der Builder ein eigenes
+      <code class="property">Warnings</code>.</p>
 </section>
 <section id="dev-engine-must" class="section">
 <h2 class="title"><span class="label">2.11. </span>Was gelten muss</h2>
@@ -920,9 +978,9 @@ page 1: 595.3 x 841.9
 </section>
 <section id="dev-engine-cannot" class="section">
 <h3 class="title"><span class="label">2.11.8. </span>Was nicht gesetzt werden kann, wird gemeldet</h3>
-<p class="para">Das meiste, was das Backend nicht kennt, wird ohne Meldung
-        übergangen, und anders geht es nicht: Die Engine ruft eine Methode
-        auf, die das Backend nicht hat. Hat das Backend die Methode, kann
+<p class="para">Ein Merkmal, das die Engine kennt und das Backend nicht, wird
+        ohne Meldung übergangen, und anders geht es nicht: Die Engine ruft
+        eine Methode auf, die das Backend nicht hat. Hat das Backend die Methode, kann
         aber nicht leisten, was verlangt wird, so rät es nicht: Der
         Builder fügt <code class="property">Errors</code> einen Satz hinzu, der
         Umbruch löst eine Ausnahme aus. Beide Meldungen nennen die Klasse
@@ -931,29 +989,125 @@ page 1: 595.3 x 841.9
         <code class="property">Errors</code> sieht nur ein Aufrufer, der nachsieht; ein
         Programm, das <code class="classname">PdfFOTBuilder</code> selbst
         verwendet, sieht vor <code class="methodname">Finish</code> nach, wie es
-        <code class="methodname">Generate</code> tut und
-        <code class="classname">DazzleApp</code> nicht. Das Beispiel
+        <code class="methodname">Generate</code> und
+        <code class="classname">DazzleApp</code> tun. Beim Werkzeug gehört zweierlei
+        zu einer Meldung: eine Zeile, die mit <code class="literal">dazzle:E:</code>
+        beginnt, und ein Status, der nicht 0 ist. Das Beispiel
         <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>ways<span class="nb">-a</span>pi</code> weiter oben sichert den
         einen Fall, <code class="literal">dev<span class="nb">-e</span>ngine<span class="nb">-w</span>ays</code> den anderen.</p>
 </section>
 <section id="dev-engine-builtins" class="section">
-<h3 class="title"><span class="label">2.11.9. </span>Die API hat kein builtins.dsl</h3>
-<p class="para"><span id="dev-engine-builtins-indexterm-1" class="indexterm"></span>Die Engine verlangt <code class="literal">builtins.dsl</code> von ihrer
-        Grove-Verwaltung, über <code class="methodname">readEntity</code>. Die
-        Anwendung der Engine sucht neben dem Programm, in
-        <code class="filename made">sgml/</code>, und findet die Datei.
-        <code class="methodname">SimpleGroveManager<wbr>.readEntity</code> antwortet
-        immer, dass es so etwas nicht gibt. In einem Stylesheet, das die
-        API bekommt, sind die Prozeduren aus
-        <code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>builtins.dsl</code> daher unbekannte
-        Namen, darunter <code class="literal">map</code> und
-        <code class="literal">cadr</code>, und ein unbekannter Name wird nicht
-        gemeldet: Das Beispiel weiter oben ergibt 0 Byte. Solange diese
-        Methode nicht mit der Datei antwortet, definiert ein Stylesheet
-        für die API selbst, was es braucht, und ein Stylesheet, das mit
-        dem Werkzeug erprobt ist, ist damit noch nicht für die API
-        erprobt. An dem Tag, an dem sich das ändert, gibt
-        <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>ways<span class="nb">-a</span>pi</code> etwas anderes aus.</p>
+<h3 class="title"><span class="label">2.11.9. </span>Werkzeug und API führen ein Stylesheet mit derselben Klasse aus</h3>
+<p class="para"><span id="dev-engine-builtins-indexterm-1" class="indexterm"></span><span id="dev-engine-builtins-indexterm-2" class="indexterm"></span>Was ein Stylesheet bedeutet, entscheidet sich in
+        <code class="classname">StylesheetRun</code>, in
+        <code class="filename">src<span class="nb">/p</span>df/<wbr>StylesheetRun.cs</code>: Die Klasse erzeugt den
+        Interpreter, liest die Teile des Stylesheets und die Definitionen
+        der Kommandozeile und verarbeitet das Dokument. Sie tut, was
+        <code class="code">StyleEngine</code> in der Engine tut, und dazu das, was dort
+        fehlt: Sie wertet die Definitionen aus. Sie ist nur intern
+        sichtbar; das Werkzeug kann sie verwenden, weil
+        <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> es ihm ausdrücklich
+        erlaubt. Alles Neue daran, wie ein Stylesheet gelesen wird, gehört
+        hierher und nicht in <code class="classname">DazzleApp</code> oder
+        <code class="classname">DssslProcessor</code>: Sonst wäre ein Stylesheet,
+        das mit dem Werkzeug erprobt ist, für die API noch nicht
+        erprobt.</p>
+<p class="para">Dazu gehören auch die Prozeduren aus
+        <code class="literal">builtins.dsl</code>. Die Engine verlangt die Datei von
+        ihrer Grove-Verwaltung, über <code class="methodname">readEntity</code>,
+        und wenn diese antwortet, es gebe keine, wird das nicht gemeldet:
+        <code class="literal">map</code> und <code class="literal">cadr</code> sind dann
+        unbekannte Namen, Regeln gehen verloren, und nur die Prüfung aus
+        dem nächsten Abschnitt weist darauf hin. Darum
+        antworten beide Grove-Verwaltungen mit
+        <code class="methodname">SgmlFiles.Read</code>. Diese Methode findet die
+        Datei neben dem Katalog oder unter den mitgelieferten, auch in einem
+        Programm aus einer einzigen Datei oder einem nativ kompilierten, in
+        dem die Assembly keinen eigenen Ort hat. Die Beispiele
+        <code class="literal">dev<span class="nb">-e</span>ngine<span class="nb">-w</span>ays</code> und
+        <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>ways<span class="nb">-a</span>pi</code> sichern die Regel; ihr
+        zweites Stylesheet ergibt ohne <code class="literal">map</code> keine
+        Seite.</p>
+</section>
+<section id="dev-engine-check" class="section">
+<h3 class="title"><span class="label">2.11.10. </span>Die Prüfung sieht nur nach</h3>
+<p class="para"><span id="dev-engine-check-indexterm-1" class="indexterm"></span><span id="dev-engine-check-indexterm-2" class="indexterm"></span><code class="classname">StylesheetCheck</code> sagt, was die Engine in einem
+        Stylesheet übergeht. Die Prüfung darf an den Seiten nichts ändern
+        und nichts behaupten, was nicht stimmt. Dafür sorgt
+        viererlei:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Sie liest denselben Text.</em>
+            <code class="methodname">StylesheetRun<wbr>.Parse</code> übergibt ihr jeden
+            Rumpf des Stylesheets, unmittelbar bevor die Engine ihn liest,
+            mit aufgelösten Entitäten; danach wird die Quelle zurückgespult
+            oder, wenn sie eine eigene Datei ist, noch einmal geöffnet. Wer
+            die Datei selbst öffnete, sähe einen anderen Text als die Engine
+            und nennte andere Zeilen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Sie fragt die Engine, was diese
+            kennt.</em> Ob ein Name definiert ist, ob es eine
+            Flow-Objekt-Klasse gibt und ob diese ein Merkmal hat, fragt sie
+            den Interpreter, wenn alles gelesen ist. Eine eigene Liste wäre
+            mit der nächsten Version der Engine falsch, und die
+            Erweiterungen des Backends stünden nicht darin.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Sie schweigt, wenn sie nicht sicher
+            ist.</em> Ein Name gilt als bekannt, wenn ihn irgendetwas
+            in der Form bindet, wie tief auch immer, und eine Klammer gilt
+            nur dann als fehlend, wenn die Klammern des Texts nicht
+            aufgehen. Eine falsche Warnung
+            kostet das Vertrauen in alle anderen; ein übersehener Fehler
+            ist nicht schlimmer als bisher.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Sie beendet nie einen Lauf.</em> Aufgerufen
+            wird sie über <code class="methodname">Looking</code>; diese Methode
+            fängt jede Ausnahme ab, außer der wegen Speichermangels. Dann
+            fehlen die Warnungen, aber die Seiten sind da.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-engine-check-indexterm-3" class="indexterm"></span>Was sich erst zeigt, während das Stylesheet läuft, bemerkt
+        <code class="classname">Watched</code>: Ein solches Objekt tritt an die
+        Stelle jeder Prozedur der Engine, die das Stylesheet nennt, ruft sie
+        auf und sieht nach, ob das Ergebnis ein Fehler ist, ohne dass eine
+        Meldung dazugekommen ist. Zurück gibt es, was die Engine geliefert
+        hat. Die einzige Ausnahme steht hinter dem Schalter
+        (<a class="xref" href="dev-layout.html#dev-layout-switch">Abschnitt 4.14.6</a>).</p>
+<p class="para">Eine verlorene Form ist <code class="literal">E</code>, und der Status des
+        Werkzeugs wird 1; alles andere ist <code class="literal">W</code>. Die API
+        löst in keinem der beiden Fälle eine Ausnahme aus, denn ein
+        Stylesheet mit einem solchen Fehler kann seit Jahren die richtigen
+        Seiten ergeben. Die Beispiele
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>03-<wbr>command/<wbr>command-<wbr>mistakes.cmd</code>
+        und
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>09-<wbr>library/<wbr>library-<wbr>warnings.cs</code>
+        sichern die Regel; dass eine Ausnahme in der Prüfung abgefangen
+        wird, sichert nichts.</p>
+</section>
+<section id="dev-engine-again" class="section">
+<h3 class="title"><span class="label">2.11.11. </span>Die API lehnt kein Dokument ab, das sie früher gesetzt hat</h3>
+<p class="para">Programme schreiben mit der API Rechnungen, die niemand ansieht.
+        Vor 0.15.0 las sie <code class="literal">builtins.dsl</code> nicht, und für
+        einen Namen, den die Engine nicht kennt, setzt sie eine Prozedur
+        ein, die ihr erstes Argument ergibt. Damit kann ein Stylesheet
+        auch für ein Dokument richtig gewesen sein, in dem etwas fehlt.
+        Endet ein Lauf mit einer Ausnahme, macht
+        <code class="classname">DssslProcessor</code> darum einen zweiten, dessen
+        Grove-Verwaltung kein <code class="literal">builtins.dsl</code> hat, und löst
+        die erste Ausnahme nur aus, wenn auch der zweite Lauf mit einer
+        endet. Gelingt er, so sagt eine Warnung, dass das Dokument wie vor
+        0.15.0 gesetzt wurde und was der Fehler war. Geprüft wird das
+        Stylesheet im zweiten Lauf nicht: Er kennt keine der Prozeduren aus
+        der Datei, und jede würde gemeldet. Einen zweiten Lauf gibt es
+        nicht, wenn der Stream des Aufrufers versagt: Er
+        kann schon einen Teil des PDFs enthalten. Es gibt ihn auch nicht, wenn
+        keine Schrift gefunden wird, denn daran änderte ein zweiter Lauf
+        nichts. Das Werkzeug, dessen
+        Meldungen ein Mensch liest, kennt keinen zweiten Lauf. Wer aus
+        etwas, das bisher ohne Meldung durchging, einen Fehler macht, fragt
+        zuerst, welche Dokumente damit richtig herauskamen. Das Beispiel
+        <code class="literal">library-<wbr>absent</code> sichert die Regel.</p>
 </section>
 </section>
 </section>

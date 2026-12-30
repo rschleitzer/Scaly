@@ -55,7 +55,7 @@
     where to look for what.</p>
 <section id="dev-overview-layout" class="section">
 <h2 class="title"><span class="label">1.1. </span>The Repository</h2>
-<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>The repository holds three projects, some 4700 lines of C#
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>The repository holds three projects, some 6100 lines of C#
       between them, their documentation and these books. It has no
       directory of tests
       (<a class="xref" href="dev-change.html">Chapter 7</a> says what stands in for them).</p>
@@ -63,18 +63,18 @@
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="filename">src<span class="nb">/c</span>li/</code></dt>
-<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>the tool <b class="command">dazzle</b>, 160 lines.
-            <code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> puts the catalog
-            that comes with the tool before the arguments and starts;
-            <code class="filename">src<span class="nb">/c</span>li/<wbr>DazzleApp.cs</code> knows the options
-            <code class="option"><span class="nb">-t</span></code> and <code class="option"><span class="nb">-o</span></code> and chooses the
-            backend.</p>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>the tool <b class="command">dazzle</b>, 360 lines.
+            <code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> only starts;
+            <code class="filename">src<span class="nb">/c</span>li/<wbr>DazzleApp.cs</code> puts the catalog
+            that comes with the tool before the arguments, reads the
+            options, chooses the backend, and says with which status the
+            program ends.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">src<span class="nb">/l</span>ib/</code></dt>
 <dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>the text backend, one file:
-            <code class="filename">src<span class="nb">/l</span>ib/<wbr>TransformFOTBuilder.cs</code>, 770
+            <code class="filename">src<span class="nb">/l</span>ib/<wbr>TransformFOTBuilder.cs</code>, 810
             lines, with the flow object classes
             <code class="literal">entity</code>, <code class="literal">element</code>,
             <code class="literal">directory</code> and their kin
@@ -83,8 +83,8 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">src<span class="nb">/p</span>df/</code></dt>
-<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-4" class="indexterm"></span>the PDF backend and the library's API, 3800 lines in
-            eight files (<a class="xref" href="dev-overview.html#dev-overview-pdf">Section 1.2</a>), and in
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-4" class="indexterm"></span>the PDF backend and the library's API, 4900 lines in
+            eleven files (<a class="xref" href="dev-overview.html#dev-overview-pdf">Section 1.2</a>), and in
             <code class="filename">src<span class="nb">/p</span>df<span class="nb">/s</span>gml/</code> what the engine reads
             besides the user's files
             (<a class="xref" href="dev-overview.html#dev-overview-sgml">Section 1.3</a>).</p>
@@ -115,6 +115,14 @@
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term"><code class="filename">Directory<wbr>.Build<wbr>.props</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-6" class="indexterm"></span>the version of the three packages and those of OpenJade
+            and OpenSP, once for all projects: a build reads the file
+            for every project below it
+            (<a class="xref" href="dev-packages.html#dev-packages-projects">Section 6.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term"><code class="filename">Dazzle.sln</code>, <code class="filename">README.md</code>, <code class="filename">LICENSE</code>, <code class="filename">.gitignore</code></dt>
 <dd class="listitem"><p class="para">the solution with the three projects; the page every
             package carries as its description
@@ -127,7 +135,7 @@
 </section>
 <section id="dev-overview-pdf" class="section">
 <h2 class="title"><span class="label">1.2. </span>The Files of the PDF Backend</h2>
-<p class="para"><span id="dev-overview-pdf-indexterm-1" class="indexterm"></span>The eight files of <code class="filename">src<span class="nb">/p</span>df/</code> follow each
+<p class="para"><span id="dev-overview-pdf-indexterm-1" class="indexterm"></span>The eleven files of <code class="filename">src<span class="nb">/p</span>df/</code> follow each
       other as the work does:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -138,9 +146,22 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>DssslProcessor.cs</code></td>
-<td class="entry">the API: reads document and stylesheet, runs the
-              engine, throws <code class="classname">DssslProcessingException</code>;
+<td class="entry">the API: reads the document, has the stylesheet run, throws
+              <code class="classname">DssslProcessingException</code>;
               also <code class="classname">PdfResult</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>StylesheetRun.cs</code></td>
+<td class="entry"><code class="classname">StylesheetRun</code>: reads a
+              stylesheet and runs it over a document, for the API and for
+              the tool; <code class="classname">SgmlFiles</code>: finds the files
+              of the next section. Both are internal, and the project
+              lets the tool see them
+              (<code class="literal">InternalsVisibleTo</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>StylesheetCheck.cs</code></td>
+<td class="entry">looks through the text of a stylesheet for the
+              mistakes the engine passes over, and says where they
+              are</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfFOTBuilder.cs</code></td>
 <td class="entry">what the engine calls: takes characteristics and flow
@@ -160,7 +181,7 @@
 <tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfLayout.cs</code></td>
 <td class="entry">sets the tree into pages: lines, columns, tables,
               headers and footers; the result is a list of drawing
-              operations a page. The largest file by far, 1560
+              operations a page. The largest file by far, 1590
               lines</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfRenderer.cs</code></td>
@@ -172,8 +193,13 @@
               of a line and of a score</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>MacFontResolver.cs</code></td>
-<td class="entry">finds font files where neither the program nor
-              Windows does</td>
+<td class="entry">finds the font files of macOS, by their
+              names</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>DirectoryFontResolver.cs</code></td>
+<td class="entry">finds font files in directories, by what the files
+              say: those <code class="envar">DAZZLE_<wbr>FONTS</code> names, and those of
+              Linux</td>
 </tr>
 </tbody>
 </table>
@@ -205,9 +231,8 @@
           of the language that are written in the language itself:
           <code class="literal">cadr</code>, <code class="literal">map</code>,
           <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> and some eighty more. The
-          engine reads it before the stylesheet -- for the tool; the API
-          does not find it
-          (<a class="xref" href="dev-engine.html#dev-engine-builtins">Section 2.11.9</a>).</p>
+          engine reads it before the stylesheet, for the tool and for the
+          API (<a class="xref" href="dev-engine.html#dev-engine-builtins">Section 2.11.9</a>).</p>
 </li>
 </ul>
 </div>
@@ -218,7 +243,9 @@
 <section id="dev-overview-depends" class="section">
 <h2 class="title"><span class="label">1.4. </span>What Depends on What</h2>
 <p class="para"><span id="dev-overview-depends-indexterm-1" class="indexterm"></span>The two backends do not know each other. The tool refers to
-      both:</p>
+      both, and drives the engine for both through the
+      <code class="classname">StylesheetRun</code> of
+      <code class="filename">src<span class="nb">/p</span>df/</code>:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -265,30 +292,40 @@
       tide.dsl xml.dcl tide.xml</code>, step by step:</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para"><code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> puts
-          <code class="literal"><span class="nb">-c</span></code> and the path of the catalog beside the
-          program before the arguments and calls <code class="code">run</code> of a
-          <code class="classname">DazzleApp</code>. That method is the
-          engine's, and so is every name below that is set as plain code
-          and not as a file or a class of this repository.</p>
+<li class="listitem"><p class="para"><code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> calls
+          <code class="methodname">DazzleApp.Run</code>, which puts
+          <code class="literal"><span class="nb">-c</span></code> and the path of the catalog that comes
+          with the tool before the arguments and calls
+          <code class="code">run</code>. That method is the engine's, and so is every
+          name below that is set as plain code and not as a file or a
+          class of this repository. What the run throws ends here, as a
+          message and the status 1.</p>
 </li>
 <li class="listitem"><p class="para">The options are read one by one.
-          <code class="methodname">DazzleApp<wbr>.processOption</code> takes
-          <code class="option"><span class="nb">-t</span></code> and <code class="option"><span class="nb">-o</span></code> and hands every
-          other to the engine's own application, <code class="code">DssslApp</code>,
-          from which it is derived.</p>
+          <code class="methodname">DazzleApp<wbr>.processOption</code> takes those for the output, the stylesheet and its definitions
+          (<code class="option"><span class="nb">-t</span></code>, <code class="option"><span class="nb">-o</span></code>,
+          <code class="option"><span class="nb">-d</span></code>, <code class="option"><span class="nb">-V</span></code> and a few more) and
+          hands every other to the engine's own application,
+          <code class="code">DssslApp</code>, from which it is derived.</p>
 </li>
 <li class="listitem"><p class="para">The arguments that are left, <code class="literal">xml.dcl</code>
           and <code class="literal">tide.xml</code>, are read as one document, one
           behind the other, and parsed into a grove. Errors are printed
           and counted.</p>
 </li>
-<li class="listitem"><p class="para"><code class="methodname">DazzleApp<wbr>.processGrove</code> calls the
-          engine's method of that name, which asks
+<li class="listitem"><p class="para"><code class="methodname">DazzleApp<wbr>.processGrove</code> stands in
+          for the engine's method of that name. It asks
           <code class="methodname">DazzleApp<wbr>.makeFOTBuilder</code> for the
-          backend and for the table of its extensions, reads
-          <code class="literal">builtins.dsl</code>, parses the stylesheet and
-          starts at the root of the grove.</p>
+          backend and for the table of its extensions, and makes a
+          <code class="classname">StylesheetRun</code>, which has
+          <code class="literal">builtins.dsl</code> read as soon as it is made.
+          <code class="methodname">StylesheetRun<wbr>.Parse</code> reads the
+          stylesheet and then the definitions of <code class="option"><span class="nb">-V</span></code>, and
+          has a <code class="classname">StylesheetCheck</code> look for what the
+          engine passes over (<a class="xref" href="dev-engine.html#dev-engine-check">Section 2.11.10</a>), which
+          is printed before the document is processed;
+          <code class="methodname">StylesheetRun<wbr>.Process</code> starts at the
+          root of the grove.</p>
 </li>
 <li class="listitem"><p class="para">For every flow object the engine calls the backend, here a
           <code class="classname">PdfFOTBuilder</code>:
@@ -302,17 +339,21 @@
           it.</p>
 </li>
 <li class="listitem"><p class="para">When the engine comes back, <code class="methodname">DazzleApp<wbr>.processGrove</code> calls
-          <code class="methodname">PdfFOTBuilder<wbr>.Finish</code>, which creates the
-          file and hands the page sequences to
-          <code class="methodname">PdfRenderer<wbr>.Render</code>. If there is no
-          page sequence, there is no file.</p>
+          <code class="methodname">PdfFOTBuilder<wbr>.Finish</code>, which hands the
+          page sequences to
+          <code class="methodname">PdfRenderer<wbr>.Render</code> and writes the file
+          when the PDF is complete. Then the tool prints
+          <code class="property">Warnings</code> of the builder, the pictures and
+          fonts that were not there. If there is no page,
+          <code class="methodname">Finish</code> throws, and
+          there is no file.</p>
 </li>
 <li class="listitem"><p class="para"><code class="classname">PdfRenderer</code> lets
           <code class="methodname">PdfLayout.Run</code> set the whole tree
           once, to learn on which page each element begins, and again
           with the page numbers known. It then draws what each
           <code class="classname">Page</code> holds with PDFsharp and saves the
-          file (<a class="xref" href="dev-layout.html">Chapter 4</a>,
+          PDF (<a class="xref" href="dev-layout.html">Chapter 4</a>,
           <a class="xref" href="dev-write.html">Chapter 5</a>).</p>
 </li>
 </ol>
@@ -320,23 +361,34 @@
 <p class="para">With <code class="literal"><span class="nb">-t</span> sgml</code> or <code class="literal"><span class="nb">-t</span> xml</code>
       steps 1 to 4 are the same. The backend is then a
       <code class="classname">TransformFOTBuilder</code>, which writes as it is
-      called, and nothing is done with it at the end.</p>
+      called; at the end
+      <code class="methodname">TransformFOTBuilder<wbr>.Finish</code> writes what it
+      still holds.</p>
 </section>
 <section id="dev-overview-api-way" class="section">
 <h2 class="title"><span class="label">1.6. </span>From the API to the Page</h2>
 <p class="para"><span id="dev-overview-api-way-indexterm-1" class="indexterm"></span>A program that calls
       <code class="methodname">DssslProcessor<wbr>.GeneratePdf</code> meets none of
-      the first four steps. All overloads and
+      the first three steps. All overloads and
       <code class="methodname">GeneratePdfWithLocations</code> end in the
       private method <code class="methodname">Generate</code>, which does by
       itself what the engine's application does for the tool: it makes
       an entity manager with the catalog, joins
-      <code class="literal">xml.dcl</code> and the document, parses, parses the
-      stylesheet, makes a <code class="classname">PdfFOTBuilder</code>, lets the
-      engine run, and calls <code class="methodname">Finish</code>. After each
-      stage it looks whether anything was reported, and throws if so.
-      From the first call of the builder on, the two ways are one. What
-      differs before that is in
+      <code class="literal">xml.dcl</code> and the document, and parses them into a
+      grove. Then it makes a <code class="classname">StylesheetRun</code> and a
+      <code class="classname">PdfFOTBuilder</code>, calls
+      <code class="methodname">StylesheetRun<wbr>.Parse</code> and
+      <code class="methodname">StylesheetRun<wbr>.Process</code> as the tool does, and
+      <code class="methodname">Finish</code> at the end. After each
+      stage it looks whether anything was reported, and throws if so. A
+      stylesheet that ends in an exception is run a second time, without
+      <code class="literal">builtins.dsl</code>, before the caller gets it
+      (<a class="xref" href="dev-engine.html#dev-engine-again">Section 2.11.11</a>). The warnings of the
+      stylesheet and of the builder go to the caller with the PDF.</p>
+<p class="para"><span id="dev-overview-api-way-indexterm-2" class="indexterm"></span>From <code class="classname">StylesheetRun</code> on, the two ways are
+      one: a stylesheet has the same procedures and means the same in
+      both. What is changed in how a stylesheet is read is changed there.
+      What differs before that, and in how an error is told, is in
       <a class="xref" href="dev-engine.html#dev-engine-ways">Section 2.9</a>.</p>
 </section>
 <section id="dev-overview-where" class="section">
@@ -355,6 +407,18 @@
 <td class="entry"><code class="methodname">DazzleApp<wbr>.processOption</code> and
               the constructor, which registers it</td>
 <td class="entry"><a class="xref" href="dev-engine.html#dev-engine-ways">Section 2.9</a></td>
+</tr>
+<tr class="row"><td class="entry">how a stylesheet is read, <code class="literal">builtins.dsl</code>, <code class="option"><span class="nb">-V</span></code></td>
+<td class="entry"><code class="classname">StylesheetRun</code>,
+              <code class="methodname">SgmlFiles.Read</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html#dev-engine-builtins">Section 2.11.9</a></td>
+</tr>
+<tr class="row"><td class="entry">what is told of a mistake the engine passes
+              over</td>
+<td class="entry"><code class="classname">StylesheetCheck</code>, and
+              <code class="classname">Watched</code> in
+              <code class="classname">StylesheetRun</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html#dev-engine-check">Section 2.11.10</a></td>
 </tr>
 <tr class="row"><td class="entry">which files the API reads, and what it throws</td>
 <td class="entry"><code class="methodname">DssslProcessor<wbr>.Generate</code>,
@@ -415,6 +479,7 @@
 </tr>
 <tr class="row"><td class="entry">fonts</td>
 <td class="entry"><code class="classname">PdfFontCache</code>,
+              <code class="classname">DirectoryFontResolver</code>,
               <code class="classname">MacFontResolver</code></td>
 <td class="entry"><a class="xref" href="dev-write.html">Chapter 5</a></td>
 </tr>
@@ -424,8 +489,8 @@
 <td class="entry"><a class="xref" href="dev-transform.html">Chapter 3</a></td>
 </tr>
 <tr class="row"><td class="entry">versions, packing, publishing</td>
-<td class="entry">the project files,
-              <code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code></td>
+<td class="entry"><code class="filename">Directory<wbr>.Build<wbr>.props</code>, the project
+              files, <code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code></td>
 <td class="entry"><a class="xref" href="dev-packages.html">Chapter 6</a></td>
 </tr>
 <tr class="row"><td class="entry">a chapter or an example of these books</td>

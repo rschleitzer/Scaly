@@ -158,7 +158,8 @@ python3 book/tools/build.py --check      <span class="c"># write nothing; say wh
 <code class="language-sh">book/examples/run.sh                       <span class="c"># all</span>
 book/examples/run.sh <span class="n">05</span>-pages <span class="n">07</span>-tables    <span class="c"># two directories</span>
 book/examples/run.sh --record <span class="n">05</span>-pages     <span class="c"># write what they give now</span></code></pre>
-<p class="para">Das Skript kopiert <code class="filename">src/</code> in ein temporäres
+<p class="para">Das Skript kopiert <code class="filename">src/</code> und
+      <code class="filename">Directory<wbr>.Build<wbr>.props</code> in ein temporäres
       Verzeichnis und baut den Befehl dort, in der Konfiguration Release.
       <code class="envar">DOTNET</code> nennt ein anderes <b class="command">dotnet</b>
       als das im <code class="envar system">PATH</code>;
@@ -224,8 +225,8 @@ book/examples/run.sh --record <span class="n">05</span>-pages     <span class="c
       <code class="literal"># facts: brief</code> und wird allein an seinen Seiten,
       Schriften, Seitenbezeichnungen und Links geprüft. Auch ein PDF,
       dessen Kenndaten vorliegen und das nicht mehr geschrieben wird, ist
-      ein Fehlschlag: Einem Stylesheet kann seine Seite ohne Meldung und
-      mit Status 0 verloren gehen.</p>
+      ein Fehlschlag: Ein Beispiel kann auch ohne dieses
+      PDF mit Status 0 enden.</p>
 <p class="para"><code class="option"><span class="nb">--r</span>ecord</code> schreibt
       <code class="filename made">expected/</code> neu. Gedacht ist das
       dafür, nach einer Änderung am Programm mit
@@ -476,10 +477,8 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
 <p class="para">Zwei Programme heißen <b class="command">dazzle</b>: der Befehl,
         den dieses Repository baut, und die Portierung nach Scaly. Die
         Stylesheets der Ausstattung sind für das zweite geschrieben.
-        dazzle-net lehnt in den Stylesheets für den Druck einige Formen
-        ab, schreibt mit denen für HTML nichts und lässt die Option
-        <code class="option"><span class="nb">-V</span></code> ohne Wirkung, mit der
-        <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> angibt, was zu setzen ist.
+        dazzle-net lehnt einige der Formen ab, die sie verwenden, und endet
+        mit einem Fehler.
         Liegt im <code class="envar system">PATH</code> der Befehl dieses
         Repositorys, wird das andere Programm in <code class="envar">DAZZLE</code> genannt.
         <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> fragt die Satzmaschine

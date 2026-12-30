@@ -36,17 +36,14 @@
 <li class="section"><a href="install-tool.html#install-tool-sgml"><span class="label">2.3. </span>Das Verzeichnis sgml und xml.dcl</a></li>
 <li class="section"><a href="install-tool.html#install-tool-check"><span class="label">2.4. </span>Eine erste Prüfung</a></li>
 <li class="section"><a href="install-tool.html#install-tool-source"><span class="label">2.5. </span>Aus den Quellen bauen</a></li>
-<li class="section"><a href="install-tool.html#install-tool-aot"><span class="label">2.6. </span>Nicht als eine einzige native Datei</a></li>
+<li class="section"><a href="install-tool.html#install-tool-aot"><span class="label">2.6. </span>Als eine einzige native Datei</a></li>
 <li class="section"><a href="install-tool.html#install-tool-warnings"><span class="label">2.7. </span>Was der Build meldet</a></li>
 <li class="section"><a href="install-tool.html#install-tool-update"><span class="label">2.8. </span>Aktualisieren und entfernen</a></li>
 </ol>
 </nav>
 <p class="para">Das Paket Dazzle.Cli ist ein .NET-Werkzeug: Das SDK holt es, legt es
-    ab und macht einen Befehl daraus. Die Befehle des ersten Abschnitts
-    installieren die veröffentlichte Version, die bei PDF hinter dem Stand
-    dieser Bücher zurück ist (<a class="xref" href="install-what.html#install-what-published">Abschnitt 1.4</a>); wie
-    die aktuelle gebaut und installiert wird, steht in
-    <a class="xref" href="install-tool.html#install-tool-source">Abschnitt 2.5</a>.</p>
+    ab und macht einen Befehl daraus. Wer die Quellen geändert hat, baut sich
+    ein eigenes Werkzeug (<a class="xref" href="install-tool.html#install-tool-source">Abschnitt 2.5</a>).</p>
 <section id="install-tool-ways" class="section">
 <h2 class="title"><span class="label">2.1. </span>Drei Orte für das Werkzeug</h2>
 <div class="variablelist">
@@ -97,16 +94,16 @@ dotnet dazzle -t pdf -d letter.dsl letter.sgml</code></pre>
 </section>
 <section id="install-tool-runtime" class="section">
 <h2 class="title"><span class="label">2.2. </span>Wenn es nicht startet</h2>
-<p class="para"><span id="install-tool-runtime-indexterm-1" class="indexterm"></span>Das veröffentlichte Werkzeug 0.2.0 verlangt die Laufzeitumgebung
-      10.0.13. Auf einem Rechner mit einer älteren 10.0 lässt es sich
-      installieren; beim Start aber meldet es <samp class="computeroutput">You must
-      install or update .NET to run this application</samp> (für
-      diese Anwendung muss .NET installiert oder aktualisiert werden), dazu
-      die gesuchte Version und die gefundenen.</p>
+<p class="para"><span id="install-tool-runtime-indexterm-1" class="indexterm"></span>Das Werkzeug verlangt die Laufzeitumgebung 10.0.0 oder eine
+      spätere 10.0. Auf einem Rechner, der keine hat, meldet es
+      <samp class="computeroutput">You must install or update .NET to run this
+      application</samp> (für diese Anwendung muss .NET
+      installiert oder aktualisiert werden), dazu die gesuchte Version
+      und die gefundenen.</p>
 <p class="para"><b class="command">dotne<span class="nb">t --l</span>ist<span class="nb">-r</span>untimes</b> zeigt, was der Rechner
-      hat. Aktualisieren Sie .NET 10, oder bauen Sie das Werkzeug aus den
-      Quellen (<a class="xref" href="install-tool.html#install-tool-source">Abschnitt 2.5</a>): Wird es wie dort
-      gezeigt gebaut, startet es mit jeder Laufzeitumgebung 10.</p>
+      hat. Ein Werkzeug, das 10.0.13 verlangt, ist das ältere 0.2.0:
+      Aktualisieren Sie das Werkzeug
+      (<a class="xref" href="install-tool.html#install-tool-update">Abschnitt 2.8</a>) oder .NET.</p>
 </section>
 <section id="install-tool-sgml" class="section">
 <h2 class="title"><span class="label">2.3. </span>Das Verzeichnis sgml und xml.dcl</h2>
@@ -191,57 +188,60 @@ dotnet dazzle -t pdf -d letter.dsl letter.sgml</code></pre>
 [exit 0]
 install-letter.pdf is written</pre>
 <p class="para"><span id="install-tool-check-indexterm-2" class="indexterm"></span>Das Programm schweigt, wenn alles in Ordnung ist. Was in der Datei
-      und im Stylesheet steht, erklärt <a class="xref" href="first.html">Kapitel 1, „Ein erster Lauf“ im Buch <cite>Benutzerhandbuch</cite></a>. Prüfen
-      Sie nicht nur den Status, sondern auch, ob die Datei da ist: Der
-      Status ist auch bei vielen Fehlern in einem Stylesheet 0
-      (<a class="xref" href="command.html#command-status">Abschnitt 2.13, „Der Beendigungsstatus“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
-<p class="para"><span id="install-tool-check-indexterm-3" class="indexterm"></span>Ohne Argumente gestartet, sagt das Programm nicht, wie es
-      aufgerufen wird: Es liest ein Dokument von der Standardeingabe und
-      wartet.</p>
+      und im Stylesheet steht, erklärt <a class="xref" href="first.html">Kapitel 1, „Ein erster Lauf“ im Buch <cite>Benutzerhandbuch</cite></a>. Der Status ist
+      0, wenn kein Fehler gemeldet wurde und die Datei geschrieben ist,
+      sonst 1 (<a class="xref" href="command.html#command-status">Abschnitt 2.14, „Der Beendigungsstatus“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para"><span id="install-tool-check-indexterm-3" class="indexterm"></span><b class="command">dazzl<span class="nb">e -h</span></b> listet die Optionen auf. Ohne
+      Argumente gestartet, liest das Programm ein Dokument von der
+      Standardeingabe und wartet.</p>
 </section>
 <section id="install-tool-source" class="section">
 <h2 class="title"><span class="label">2.5. </span>Aus den Quellen bauen</h2>
-<p class="para"><span id="install-tool-source-indexterm-1" class="indexterm"></span><span id="install-tool-source-indexterm-2" class="indexterm"></span>Das aktuelle Werkzeug wird aus einem Checkout gepackt und aus dem
-      Verzeichnis installiert, in das das Paket geschrieben wurde:</p>
+<p class="para"><span id="install-tool-source-indexterm-1" class="indexterm"></span><span id="install-tool-source-indexterm-2" class="indexterm"></span>Ein Werkzeug mit einer eigenen Änderung wird aus einem Checkout
+      gepackt und aus dem Verzeichnis installiert, in das das Paket
+      geschrieben wurde:</p>
 <pre class="programlisting">
 <code class="language-sh">git clone https://github.com/rschleitzer/dazzle-net
 <span class="k">cd</span> dazzle-net
-dotnet pack src/cli/Dazzle.Cli.csproj -c Release -p:Version=<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>-<span class="k">local</span> -p:PublishAot=<span class="n">false</span> -o nupkg
-dotnet tool install -g Dazzle.Cli --version <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>-<span class="k">local</span> --add-<span class="k">source</span> nupkg</code></pre>
+dotnet pack src/cli/Dazzle.Cli.csproj -c Release -p:Version=<span class="n">0</span>.<span class="n">15</span>.<span class="n">1</span>-<span class="k">local</span> -o nupkg
+dotnet tool install -g Dazzle.Cli --version <span class="n">0</span>.<span class="n">15</span>.<span class="n">1</span>-<span class="k">local</span> --add-<span class="k">source</span> nupkg</code></pre>
 <p class="para">Ist das veröffentlichte Werkzeug schon installiert, ersetzt die
       letzte Zeile es. Mit <code class="option"><span class="nb">--t</span>ool<span class="nb">-p</span>at<span class="nb">h t</span>ools</code> anstelle von
-      <code class="option"><span class="nb">-g</span></code> und danach einer Auflistung, einem Lauf und dem
-      Entfernen ergibt das:</p>
+      <code class="option"><span class="nb">-g</span></code> und danach einer Auflistung, einem Lauf, einem
+      Blick auf die verlangte Laufzeitumgebung und dem Entfernen ergibt
+      das:</p>
 <pre class="screen">
-Dazzle.Cli.0.2.1-local.nupkg
+Dazzle.Cli.0.15.1-local.nupkg
 Skipping NuGet package signature verification.
 You can invoke the tool using the following command: dazzle
-Tool 'dazzle.cli' (version '0.2.1-local') was successfully installed.
-Package Id      Version          Commands
------------------------------------------
-dazzle.cli      0.2.1-local      dazzle
-tools/.store/dazzle.cli/0.2.1-local/dazzle.cli/0.2.1-local/tools/net10.0/any/sgml/xml.dcl
+Tool 'dazzle.cli' (version '0.15.1-local') was successfully installed.
+Package Id      Version           Commands
+------------------------------------------
+dazzle.cli      0.15.1-local      dazzle
+tools/.store/dazzle.cli/0.15.1-local/dazzle.cli/0.15.1-local/tools/net10.0/any/sgml/xml.dcl
 [exit 0]
-Tool 'dazzle.cli' (version '0.2.1-local') was successfully uninstalled.</pre>
-<p class="para"><span id="install-tool-source-indexterm-3" class="indexterm"></span>Auf die eigene Versionsnummer kommt es an. In der Projektdatei steht
-      0.2.0, die Nummer des veröffentlichten Pakets, und bei zwei Paketen
+asks for the runtime 10.0.0
+Tool 'dazzle.cli' (version '0.15.1-local') was successfully uninstalled.</pre>
+<p class="para"><span id="install-tool-source-indexterm-3" class="indexterm"></span>Auf die eigene Versionsnummer kommt es an. In
+      <code class="filename">Directory<wbr>.Build<wbr>.props</code> steht 0.15.0, die Nummer
+      des veröffentlichten Pakets, und bei zwei Paketen
       mit gleichem Namen und gleicher Nummer haben Sie nicht in der Hand,
       welches installiert wird. <code class="option"><span class="nb">--a</span>dd<span class="nb">-s</span>ource</code> nimmt eine
       Quelle zu nuget.org hinzu und ersetzt es nicht. Außerdem wird ein
       Werkzeug aus einem Manifest dem Paket-Cache des Benutzers entnommen,
       <code class="filename made">~<span class="nb">/.</span>nuget/<wbr>packages</code>, bevor irgendeine
-      Quelle gefragt wird: War das veröffentlichte 0.2.0 jemals dort,
+      Quelle gefragt wird: War das veröffentlichte 0.15.0 jemals dort,
       bekommen Sie dieses, und die Meldung ist dieselbe. Eine Nummer, die es
       auf nuget.org nicht gibt, kann nur von Ihnen stammen. Weil sie eine
       Vorabversion bezeichnet – sie enthält einen Bindestrich –, muss sie
-      mit <code class="option"><span class="nb">--v</span>ersion</code> genannt werden; sonst wird das
-      veröffentlichte 0.2.0 installiert. Packen Sie nach einer Änderung an
-      den Quellen mit einer anderen Nummer: Eine Version, die installiert
-      ist, wird nicht noch einmal installiert.</p>
+      mit <code class="option"><span class="nb">--v</span>ersion</code> genannt werden; sonst wird die
+      veröffentlichte Version installiert. Packen Sie nach einer Änderung
+      an den Quellen mit einer anderen Nummer: Eine Version, die
+      installiert ist, wird nicht noch einmal installiert.</p>
 <p class="para">Um das Werkzeug ohne Installation zu verwenden, veröffentlichen Sie
       es in ein Verzeichnis und starten es dort:</p>
 <pre class="programlisting">
-<code class="language-sh">dotnet publish src/cli/Dazzle.Cli.csproj -c Release -p:PublishAot=<span class="n">false</span> -o ~/dazzle
+<code class="language-sh">dotnet publish src/cli/Dazzle.Cli.csproj -c Release -o ~/dazzle
 ~/dazzle/dazzle -t pdf -d letter.dsl ~/dazzle/sgml/xml.dcl letter.xml</code></pre>
 <p class="para">Das Verzeichnis lässt sich als Ganzes verschieben. Mit
       <code class="option"><span class="nb">-r</span></code> und einem Laufzeitbezeichner wie
@@ -250,26 +250,38 @@ Tool 'dazzle.cli' (version '0.2.1-local') was successfully uninstalled.</pre>
       installiert ist; es hat dann rund 80 Megabyte statt vier.</p>
 </section>
 <section id="install-tool-aot" class="section">
-<h2 class="title"><span class="label">2.6. </span>Nicht als eine einzige native Datei</h2>
-<p class="para"><span id="install-tool-aot-indexterm-1" class="indexterm"></span><span id="install-tool-aot-indexterm-2" class="indexterm"></span>Die Projektdatei schaltet <code class="literal">PublishAot</code> ein, die
-      Kompilierung zu nativem Code. Ein einfaches
-      <b class="command">dotne<span class="nb">t p</span>ublish</b> des Werkzeugs gelingt damit und
-      schreibt ein Programm von acht Megabyte mit dem Verzeichnis
-      <code class="filename made">sgml</code> daneben – und dieses Programm
-      bricht sofort nach dem Start ab, gleich mit welchen Argumenten:</p>
+<h2 class="title"><span class="label">2.6. </span>Als eine einzige native Datei</h2>
+<p class="para"><span id="install-tool-aot-indexterm-1" class="indexterm"></span><span id="install-tool-aot-indexterm-2" class="indexterm"></span>Das Werkzeug lässt sich zu nativem Code kompilieren; dann braucht
+      es keine .NET-Laufzeitumgebung und startet schneller:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet publish src/cli/Dazzle.Cli.csproj -c Release -r osx-arm64 -p:PublishAot=<span class="n">true</span> -o native
+native/dazzle -t pdf -d letter.dsl native/sgml/xml.dcl letter.xml</code></pre>
+<p class="para"><code class="option"><span class="nb">-r</span></code> nennt das System, für das es bestimmt ist, und
+      das ist das System, auf dem gebaut wird: Für ein anderes baut der
+      Compiler nicht, und er braucht die C-Werkzeuge des Systems, unter
+      macOS die von Xcode. Das Programm hat acht Megabyte.
+      <span id="install-tool-aot-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-p</span>:PublishSingleFile=true</code> mit
+      <code class="option"><span class="nb">--s</span>elf<span class="nb">-c</span>ontained</code> anstelle von
+      <code class="literal">PublishAot</code> ergibt ebenfalls eine einzige Datei; sie
+      enthält die Laufzeitumgebung und hat 80 Megabyte. Beide, gebaut und
+      auf den Brief angewendet, mit dem Inhalt ihrer Verzeichnisse:</p>
 <pre class="screen">
-Unhandled exception. System.ArgumentNullException: Value cannot be null. (Parameter 'path1')</pre>
-<p class="para"><span id="install-tool-aot-indexterm-3" class="indexterm"></span>Es sucht seinen Katalog neben der eigenen Assembly, und in einem
-      Programm aus einer einzigen Datei hat keine Assembly einen eigenen
-      Ort. Das besagt die Warnung IL3000 des Builds. Dasselbe geschieht mit
-      <code class="literal">PublishSingleFile</code>. Deshalb steht in den Befehlen
-      oben <code class="option"><span class="nb">-p</span>:PublishAot=false</code>. Ein mit
-      <b class="command">dotne<span class="nb">t p</span>ack</b> erzeugtes Paket ist nicht nativ, ob
-      <code class="literal">PublishAot</code> ein- oder ausgeschaltet ist, und
-      läuft.</p>
+== PublishAot
+dazzle
+sgml
+[exit 0]
+== PublishSingleFile
+dazzle
+sgml
+[exit 0]</pre>
+<p class="para">Das Verzeichnis <code class="filename made">sgml</code> bleibt neben
+      dem Programm: Verschieben Sie beide zusammen.</p>
 </section>
 <section id="install-tool-warnings" class="section">
 <h2 class="title"><span class="label">2.7. </span>Was der Build meldet</h2>
+<p class="para">Beim Bauen und Packen erscheint keine Warnung. Eine gibt es bei
+      nativem Code, und sie besagt nicht, dass mit dem Programm etwas nicht
+      stimmt:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -277,21 +289,8 @@ Unhandled exception. System.ArgumentNullException: Value cannot be null. (Parame
           <code class="literal">Microsoft<wbr>.DotNet<wbr>.ILCompiler</code></dt>
 <dd class="listitem"><p class="para"><span id="install-tool-warnings-indexterm-1" class="indexterm"></span><span id="install-tool-warnings-indexterm-2" class="indexterm"></span>Der Compiler für nativen Code hat in der Version, die das SDK
             10.0.101 verlangt, eine bekannte Sicherheitslücke. Er ist ein
-            Werkzeug des Builds und kein Teil dessen, was gebaut wird. Mit
-            <code class="option"><span class="nb">-p</span>:PublishAot=false</code> wird er nicht geholt, und
-            die Warnung entfällt; ein neueres SDK verlangt einen
-            neueren.</p>
-</dd>
-</div>
-<div class="varlistentry">
-<dt class="term">IL3000, zu
-          <code class="code">Assembly<wbr>.Location</code></dt>
-<dd class="listitem"><p class="para"><span id="install-tool-warnings-indexterm-3" class="indexterm"></span>meldet jeder Build des Werkzeugs, bei dem
-            <code class="literal">PublishAot</code> eingeschaltet ist, und jedes
-            Veröffentlichen als einzelne Datei. Ernst zu nehmen ist die
-            Warnung beim nativen Programm und bei der einzelnen Datei, die
-            beide nicht laufen (<a class="xref" href="install-tool.html#install-tool-aot">Abschnitt 2.6</a>); für ein
-            Paket bedeutet sie nichts.</p>
+            Werkzeug des Builds und kein Teil dessen, was gebaut wird; ein
+            neueres SDK verlangt einen neueren.</p>
 </dd>
 </div>
 </dl>
@@ -310,9 +309,9 @@ Unhandled exception. System.ArgumentNullException: Value cannot be null. (Parame
 dotnet tool update -g Dazzle.Cli
 dotnet tool uninstall -g Dazzle.Cli</code></pre>
 <p class="para">Eine Aktualisierung auf eine niedrigere Version wird abgelehnt. Um
-      von Ihrem eigenen 0.2.1-local zum veröffentlichten 0.2.0
+      von Ihrem eigenen 0.15.1-local zum veröffentlichten 0.15.0
       zurückzukehren, brauchen Sie <code class="option"><span class="nb">--a</span>llow-<wbr>downgrade</code>
-      zusammen mit <code class="option"><span class="nb">--v</span>ersio<span class="nb">n 0</span>.2.0</code>. Außerhalb seines
+      zusammen mit <code class="option"><span class="nb">--v</span>ersio<span class="nb">n 0</span>.15.0</code>. Außerhalb seines
       Verzeichnisses legt das Programm nichts ab: keine Einstellungen,
       keinen Cache.</p>
 </section>

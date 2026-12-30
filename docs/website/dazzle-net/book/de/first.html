@@ -72,13 +72,9 @@
       können. Die beiden Bindestriche besagen, dass weder das Start-Tag noch
       das End-Tag fehlen darf. Bei einem größeren Dokument stehen diese
       Zeilen in einer eigenen Datei, der DTD.</p>
-<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span><span id="first-document-indexterm-5" class="indexterm"></span>Das Memo ist SGML. Ein XML-Dokument sieht fast genauso aus und
+<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span>Das Memo ist SGML. Ein XML-Dokument sieht fast genauso aus und
       wird auf dieselbe Weise verarbeitet; auf der Kommandozeile steht dann
-      nur eine Datei mehr: <a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>. In einem
-      SGML-Dokument, aus dem ein PDF werden soll, schreibt man einen Absatz
-      am besten in eine einzige Zeile, wie hier: Das PDF-Backend setzt für
-      das Zeilenende nichts, und die Wörter davor und dahinter laufen
-      zusammen.</p>
+      nur eine Datei mehr: <a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>.</p>
 </section>
 <section id="first-pdf" class="section">
 <h2 class="title"><span class="label">1.2. </span>Das PDF</h2>
@@ -145,9 +141,9 @@ page 1: 419.5 x 297.6
   text 207.0-212.5 y 273.9 Times New Roman 11: "1"</pre>
 <p class="para"><span id="first-pdf-indexterm-3" class="indexterm"></span><span id="first-pdf-indexterm-4" class="indexterm"></span>Die senkrechte Position ist die der Linie, auf der die Buchstaben
       stehen. Ohne <code class="option"><span class="nb">-o</span></code> hieße die Datei
-      <code class="filename made">output.pdf</code>. Unter Linux findet das
-      Programm keine Schriften, solange man ihm keine gibt, und der Lauf
-      bricht mit einer Ausnahme ab:
+      <code class="filename made">output.pdf</code>. Unter Linux wird
+      der Text in der Schrift gesetzt, die dort Arial ersetzt, und auf einem
+      Rechner ganz ohne Schriften endet der Lauf mit einem Fehler:
       <a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7, „Linux und Container“ im Buch <cite>Installation</cite></a>.</p>
 </section>
 <section id="first-stylesheet" class="section">
@@ -291,9 +287,7 @@ Opening Hours
 <p class="para">Ein Stylesheet kann beliebig viele Dateien schreiben, auch in
       Verzeichnisse, die es selbst anlegt: <a class="xref" href="generate.html">Kapitel 3</a>. Text,
       der außerhalb einer <code class="literal">entity</code> erzeugt wird, geht auf
-      die Standardausgabe, und dort geht sein Ende verloren
-      (<a class="xref" href="command.html#command-output">Abschnitt 2.6</a>); ein Stylesheet für Text beginnt
-      deshalb mit einer <code class="literal">entity</code>.</p>
+      die Standardausgabe (<a class="xref" href="generate.html#generate-output">Abschnitt 3.7</a>).</p>
 </section>
 <section id="first-mistakes" class="section">
 <h2 class="title"><span class="label">1.5. </span>Vier Fehler</h2>
@@ -324,43 +318,54 @@ dazzle:first-open.sgml:13:6:W: end tag for 'PARA' omitted, but end tag
     (process-children)
     (literal line-ende)))</code></pre>
 <pre class="screen">
+dazzle:first-name.dsl:26:13:W: "line-ende" is not defined: a call of it gives
+    its first argument, and in a condition it is true
 dazzle:first-name.dsl:34:E: notAString: argument 0:
     OpenJade.Style.NoOpProcedureObj
 dazzle:first-name.dsl:34:E: notAString: argument 0:
     OpenJade.Style.NoOpProcedureObj
-[exit 0]</pre>
-<p class="para">Eine solche Meldung ist schwerer zu lesen.
-      <code class="literal">notAString</code> besagt, dass eine Zeichenkette verlangt
-      war und etwas anderes kam: Ein nicht definierter Name wird nicht als
-      solcher gemeldet, sondern steht für eine Prozedur, und
-      <code class="literal">literal</code> nimmt keine Prozedur an. Die Meldung kommt
-      zweimal, weil es zwei Absätze gibt. Die Zeilennummer 34 gehört
-      zum Ende des Stylesheet-Texts, nicht zum Fehler, der in Zeile 26
-      steht: Wenn ein Ausdruck erst beim Auswerten scheitert, nennt die
-      Meldung zwar die Datei, aber die Zeile hilft nicht weiter. Der
-      Beendigungsstatus ist 0. Die Regel wird übergangen, und die Absätze
-      werden verarbeitet, als hätten sie keine:</p>
+[exit 1]</pre>
+<p class="para">Auf die erste Zeile kommt es an. Sie nennt den Fehler, und die
+      Stelle, Zeile 26, stimmt. Es ist eine Warnung, denn der Lauf geht
+      weiter: Ein nicht definierter Name steht für eine Prozedur. Die beiden
+      Fehlermeldungen sind die Folge davon. <code class="literal">notAString</code>
+      besagt, dass eine Zeichenkette verlangt war und etwas anderes kam,
+      denn <code class="literal">literal</code> nimmt keine Prozedur an; die Meldung
+      kommt zweimal, weil es zwei Absätze gibt. Ihre Zeilennummer 34 gehört
+      zum Ende des Stylesheet-Texts: Wenn ein Ausdruck erst beim Auswerten
+      scheitert, nennt die Meldung zwar die Datei, aber die Zeile hilft
+      nicht weiter. Der Beendigungsstatus ist 1. Die Regel wird übergangen,
+      und die Absätze werden verarbeitet, als hätten sie keine:</p>
 <pre class="screen">
 MEMO OF 1 March
 Opening Hours
 The library is open from *ten* to six.On Sundays it is closed.</pre>
-<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>Zum dritten Fehler sagt das Programm gar nichts. Steht
+<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>Der dritte Fehler ist ein Tippfehler,
       <code class="literal">font<span class="nb">-w</span>ieght:</code> statt
-      <code class="literal">font<span class="nb">-w</span>eight:</code> da, gibt der Lauf keine Meldung aus,
-      der Beendigungsstatus ist 0, und der Titel ist nicht fett. Der Name
-      eines Merkmals, das es nicht gibt, wird übergangen. Ist etwas so
-      gesetzt, als hätten Sie es nicht verlangt, prüfen Sie zuerst die
-      Schreibweise.</p>
+      <code class="literal">font<span class="nb">-w</span>eight:</code>:</p>
+<pre class="screen">
+dazzle:first-weight.dsl:25:4:W: "font-wieght:" is no characteristic of
+    "paragraph", and it is ignored
+[exit 0]</pre>
+<p class="para">Der Titel ist nicht fett: Ein Merkmal, das es nicht gibt, wird
+      übergangen. Eine Warnung ändert den Beendigungsstatus nicht. Lesen Sie
+      also, was ein Lauf ausgibt, auch wenn er für ein Skript gelungen ist.
+      Was sonst noch zu einem Stylesheet gemeldet wird und was nicht, steht
+      in <a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>.</p>
 <p class="para"><span id="first-mistakes-indexterm-7" class="indexterm"></span>Beim vierten Fehler passen zwei Dinge nicht zusammen:
       <code class="option"><span class="nb">-t p</span>df</code> und
       <code class="filename made">first-<wbr>text.dsl</code>, ein Stylesheet, das
-      keine Seitenfolge erzeugt. Es wird kein PDF geschrieben, und keine
-      Meldung weist darauf hin. Alles, was in einem PDF gesetzt wird, steht in einer
+      keine Seitenfolge erzeugt:</p>
+<pre class="screen">
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: first-pages.pdf is not written
+[exit 1]</pre>
+<p class="para">Alles, was in einem PDF gesetzt wird, steht in einer
       <code class="literal">simple-<wbr>page-<wbr>sequence</code> oder einer
       <code class="literal">page<span class="nb">-s</span>equence</code>: <a class="xref" href="pages.html">Kapitel 4</a>.</p>
 <p class="para">Mehr über Meldungen steht in <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>,
       mehr über den Beendigungsstatus in
-      <a class="xref" href="command.html#command-status">Abschnitt 2.13</a>.</p>
+      <a class="xref" href="command.html#command-status">Abschnitt 2.14</a>.</p>
 </section>
 </section>
 </main>

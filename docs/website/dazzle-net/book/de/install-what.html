@@ -34,7 +34,7 @@
 <li class="section"><a href="install-what.html#install-what-packages"><span class="label">1.1. </span>Die drei Pakete</a></li>
 <li class="section"><a href="install-what.html#install-what-needs"><span class="label">1.2. </span>Was ein Rechner braucht</a></li>
 <li class="section"><a href="install-what.html#install-what-versions"><span class="label">1.3. </span>Die Versionen</a></li>
-<li class="section"><a href="install-what.html#install-what-published"><span class="label">1.4. </span>Was das veröffentlichte Werkzeug nicht kann</a></li>
+<li class="section"><a href="install-what.html#install-what-published"><span class="label">1.4. </span>Was eine ältere Version nicht kann</a></li>
 <li class="section"><a href="install-what.html#install-what-sibling"><span class="label">1.5. </span>dazzle-net und dazzle, die Portierung nach Scaly</a></li>
 <li class="section"><a href="install-what.html#install-what-where"><span class="label">1.6. </span>Quellen und Lizenz</a></li>
 </ol>
@@ -104,17 +104,15 @@
 <div class="varlistentry">
 <dt class="term">Um das Werkzeug oder ein mit einer Bibliothek gebautes
           Programm auszuführen</dt>
-<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-2" class="indexterm"></span>Die .NET-Laufzeitumgebung 10, die das SDK mitbringt. Das
-            veröffentlichte Werkzeug 0.2.0 verlangt
-            <em class="emphasis">10.0.13</em> oder eine spätere 10.0; mit einer
-            älteren startet es nicht
-            (<a class="xref" href="install-tool.html#install-tool-runtime">Abschnitt 2.2</a>).</p>
+<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-2" class="indexterm"></span>Die .NET-Laufzeitumgebung 10, die das SDK mitbringt. Jede
+            10.0 genügt (<a class="xref" href="install-tool.html#install-tool-runtime">Abschnitt 2.2</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Für PDF</dt>
 <dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-3" class="indexterm"></span><span id="install-what-needs-indexterm-4" class="indexterm"></span>Schriften als TrueType-Dateien. macOS und Windows haben, was
-            nötig ist; unter Linux müssen sie bereitgestellt werden
+            nötig ist, ein Linux-Desktop ebenso; auf einem Server oder in
+            einem Container muss oft erst ein Paket installiert werden
             (<a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7</a>).</p>
 </dd>
 </div>
@@ -125,23 +123,22 @@
 </section>
 <section id="install-what-versions" class="section">
 <h2 class="title"><span class="label">1.3. </span>Die Versionen</h2>
-<p class="para"><span id="install-what-versions-indexterm-1" class="indexterm"></span>Diese Bücher beschreiben die Quellen, in denen sie liegen:
-      Dazzle.Pdf 0.14.0, Dazzle 0.1.1 und das Werkzeug, wie es aus demselben
-      Quellbaum gebaut wird. Auf nuget.org gibt es:</p>
+<p class="para"><span id="install-what-versions-indexterm-1" class="indexterm"></span>Die drei Pakete tragen dieselbe Nummer und werden zusammen
+      veröffentlicht. Diese Bücher beschreiben 0.15.0. Die Pakete und die
+      Versionen, die es vorher gab:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
 <tr class="row"><th class="entry" scope="col">Paket</th>
-<th class="entry" scope="col">Versionen</th>
-<th class="entry" scope="col">Abhängigkeiten der neuesten</th>
+<th class="entry" scope="col">Frühere Versionen</th>
+<th class="entry" scope="col">Abhängigkeiten von 0.15.0</th>
 </tr>
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry">Dazzle.Cli</td>
 <td class="entry">0.1.0 bis 0.1.3, 0.2.0</td>
-<td class="entry">keine: Ein Werkzeug enthält alles, was es braucht.
-              0.2.0 enthält Dazzle.Pdf <em class="emphasis">0.2.0</em> mit
-              OpenJade 1.3.6</td>
+<td class="entry">keine: Ein Werkzeug enthält alles, was es braucht, auch die
+              beiden Bibliotheken mit derselben Nummer</td>
 </tr>
 <tr class="row"><td class="entry">Dazzle.Pdf</td>
 <td class="entry">0.1.1 bis 0.14.0</td>
@@ -151,7 +148,7 @@
 </tr>
 <tr class="row"><td class="entry">Dazzle</td>
 <td class="entry">0.1.0, 0.1.1</td>
-<td class="entry">OpenJade 1.3.6, OpenSP 1.5.4</td>
+<td class="entry">OpenJade 1.6.1, OpenSP 1.5.5</td>
 </tr>
 </tbody>
 </table>
@@ -159,72 +156,55 @@
 </div>
 <p class="para"><span id="install-what-versions-indexterm-2" class="indexterm"></span><span id="install-what-versions-indexterm-3" class="indexterm"></span><span id="install-what-versions-indexterm-4" class="indexterm"></span>OpenSP ist der Parser und OpenJade die DSSSL-Engine; beide sind
       Portierungen der gleichnamigen Programme nach C#. PDFsharp schreibt
-      die PDF-Datei. Die Nummern der drei Pakete haben nichts miteinander zu
-      tun.</p>
+      die PDF-Datei. Vor 0.15.0 wurde jedes Paket für sich gezählt.</p>
 </section>
 <section id="install-what-published" class="section">
-<h2 class="title"><span class="label">1.4. </span>Was das veröffentlichte Werkzeug nicht kann</h2>
-<p class="para"><span id="install-what-published-indexterm-1" class="indexterm"></span><span id="install-what-published-indexterm-2" class="indexterm"></span>Das Werkzeug auf nuget.org, 0.2.0, wurde mit dem PDF-Backend von
-      Dazzle.Pdf 0.2.0 gepackt. Das Werkzeug in den Quellen hat dieselbe
-      Nummer, 0.2.0, aber das Backend von 0.14.0. Das Backend für Text ist
-      in beiden dasselbe. Bei PDF ist das veröffentlichte Werkzeug hinter
-      dem Stand dieser Bücher zurück. Oft meldet es davon nichts, und wenn
-      es etwas meldet, nennt die Meldung den Grund nicht. Drei Stylesheets,
-      jedes einmal mit dem veröffentlichten und einmal mit dem aus den
-      Quellen gebauten Werkzeug ausgeführt:</p>
+<h2 class="title"><span class="label">1.4. </span>Was eine ältere Version nicht kann</h2>
+<p class="para"><span id="install-what-published-indexterm-1" class="indexterm"></span><span id="install-what-published-indexterm-2" class="indexterm"></span>Wer das Werkzeug 0.2.0 hat, sollte es aktualisieren
+      (<a class="xref" href="install-tool.html#install-tool-update">Abschnitt 2.8</a>). Es wurde mit dem
+      PDF-Backend von Dazzle.Pdf 0.2.0 gepackt; vieles, was das
+      Benutzerhandbuch zeigt, fehlt dort, oft ohne Meldung. Drei
+      Stylesheets, jedes mit beiden Versionen ausgeführt:</p>
 <pre class="screen">
-== install-pages.dsl, published
+== install-pages.dsl, 0.2.0
 error: unknownTopLevelForm
 [exit 0]
 no PDF
-== install-pages.dsl, this tree
+== install-pages.dsl, 0.15.0
 [exit 0]
-== install-columns.dsl, published
+== install-columns.dsl, 0.2.0
 error: unknownTopLevelForm
 [exit 0]
-== install-columns.dsl, this tree
+== install-columns.dsl, 0.15.0
 [exit 0]
-== install-link.dsl, published
+== install-link.dsl, 0.2.0
 error: Invalid value for characteristic destination
 error: Invalid value for characteristic destination
 [exit 0]
-== install-link.dsl, this tree
+== install-link.dsl, 0.15.0
 [exit 0]</pre>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>pages.dsl</code>
           setzt eine <code class="literal">page<span class="nb">-s</span>equence</code> mit einem
-          Seitenmodell. Das veröffentlichte Werkzeug kennt
-          <code class="literal">define-<wbr>page-<wbr>model</code> nicht, schreibt kein PDF und
-          endet mit dem Status 0.</p>
+          Seitenmodell: 0.2.0 schreibt kein PDF;</p>
 </li>
 <li class="listitem"><p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>columns.dsl</code>
           setzt eine <code class="literal">column-<wbr>set-<wbr>sequence</code> aus zwei
-          Spalten. Das veröffentlichte Werkzeug schreibt ein PDF mit einer
-          einzigen.</p>
+          Spalten: 0.2.0 setzt nur eine;</p>
 </li>
 <li class="listitem"><p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>link.dsl</code>
           macht jeden Absatz zu einem <code class="literal">link</code> auf eine
-          Adresse im Web. Das PDF des veröffentlichten Werkzeugs enthält den
-          Text, aber keinen Link.</p>
+          Adresse im Web: Im PDF von 0.2.0 fehlt der Link.</p>
 </li>
 </ul>
 </div>
-<p class="para">Von den Erweiterungsmerkmalen (<a class="xref" href="ref-extensions.html">Anhang C, „Erweiterungen“ im Buch <cite>Benutzerhandbuch</cite></a>)
-      kennt das veröffentlichte Werkzeug <code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code>
-      und <code class="literal">row<span class="nb">-h</span>eight</code>. Ein Stylesheet, das ein anderes
-      deklariert, läuft ohne Meldung, und das Merkmal bleibt ohne Wirkung.
-      Dasselbe gilt für <code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing</code> und
-      <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> und für
-      <code class="literal">break-<wbr>before: 'column</code>. Meldet dieses Werkzeug einen
-      Fehler in den Ausdrücken eines Stylesheets, nennt es weder Datei noch
-      Zeile.</p>
-<p class="para">Das veröffentlichte Werkzeug genügt also, um Text zu erzeugen, und
-      für einfache PDFs: eine <code class="literal">simple-<wbr>page-<wbr>sequence</code> mit
-      Absätzen und Tabellen. Für alles andere im Benutzerhandbuch bauen Sie
-      das Werkzeug aus den Quellen (<a class="xref" href="install-tool.html#install-tool-source">Abschnitt 2.5</a>);
-      dafür genügen zwei Befehle. Die Bibliothek Dazzle.Pdf 0.14.0 auf
-      nuget.org ist auf dem neuesten Stand.</p>
+<p class="para">Wie der erste Lauf zeigt, endet 0.2.0 auch nach einem Fehler mit
+      dem Status 0; und was es auf die Standardausgabe schreibt, kann
+      mitten im Text abbrechen. Ein Skript kann sich erst ab 0.15.0 auf
+      den Status verlassen (<a class="xref" href="command.html#command-status">Abschnitt 2.14, „Der Beendigungsstatus“ im Buch <cite>Benutzerhandbuch</cite></a>). Wer die
+      Bibliothek aus einem Programm aufruft, muss eine Änderung beachten;
+      <a class="xref" href="install-project.html#install-project-update">Abschnitt 3.9</a> nennt sie.</p>
 </section>
 <section id="install-what-sibling" class="section">
 <h2 class="title"><span class="label">1.5. </span>dazzle-net und dazzle, die Portierung nach Scaly</h2>
@@ -243,7 +223,7 @@ error: Invalid value for characteristic destination
 <dd class="listitem"><p class="para">wenn ein .NET-Programm das PDF selbst erzeugen soll, in
             seinem eigenen Prozess und mit einem Paket von nuget.org; wenn
             dieses Programm mit den Orten der Elemente auf der Seite
-            weiterarbeitet (<a class="xref" href="library.html#library-locations">Abschnitt 8.6, „Wo ein Element auf der Seite steht“ im Buch <cite>Benutzerhandbuch</cite></a>); wenn das Projekt das .NET-SDK
+            weiterarbeitet (<a class="xref" href="library.html#library-locations">Abschnitt 8.8, „Wo ein Element auf der Seite steht“ im Buch <cite>Benutzerhandbuch</cite></a>); wenn das Projekt das .NET-SDK
             ohnehin hat und ein Werkzeug in seinem Manifest weniger Mühe
             macht als ein Programm, das zu installieren ist.</p>
 </dd>
@@ -253,8 +233,7 @@ error: Invalid value for characteristic destination
 <dd class="listitem"><p class="para">wenn das Programm ohne Laufzeitumgebung auskommen soll: Es
             wird fertig gebaut ausgeliefert, für macOS, Linux und Windows;
             wenn RTF, TeX, MIF oder HTML geschrieben werden soll, wofür
-            dazzle-net kein Backend hat; unter Linux, wo die Portierung
-            die Schriften des Systems von selbst findet; für Fußnoten am Fuß
+            dazzle-net kein Backend hat; für Fußnoten am Fuß
             der Seite und eine Gliederung; für einen Sprachserver oder die
             Engine in einer Webseite.</p>
 </dd>

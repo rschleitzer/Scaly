@@ -37,19 +37,19 @@
 <li class="section"><a href="dev-packages.html#dev-packages-workflow"><span class="label">6.4. </span>Der Workflow, der veröffentlicht</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-new-version"><span class="label">6.5. </span>Eine neue Version, Schritt für Schritt</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-must"><span class="label">6.6. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>Das Werkzeug bekommt eine geänderte Bibliothek nur mit einer eigenen neuen Version</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>Die drei Pakete haben eine einzige Nummer, und sie wird für alle angehoben</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-openjade-first"><span class="label">6.6.2. </span>OpenJade ist auf nuget.org, bevor ein Projekt es nennt</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-pinned"><span class="label">6.6.3. </span>Versionen werden genau genannt und von Hand angehoben</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-sgml"><span class="label">6.6.4. </span>Die SGML-Dateien gibt es einmal, und sie reisen als Inhalt mit</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-readme"><span class="label">6.6.5. </span>Ein einziges README kommt in drei Pakete</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-warnings"><span class="label">6.6.6. </span>Eine ausgeschaltete Warnung hat einen Grund</a></li>
-<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>Das Werkzeug findet seine Dateien über seine eigene Assembly</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>Die Dateien werden neben der Assembly gesucht, sonst neben dem Programm</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-ignored"><span class="label">6.6.8. </span>Was ein Build hinterlässt, kommt in keinen Commit</a></li>
 </ol>
 </li>
 </ol>
 </nav>
-<p class="para">Aus drei Projektdateien entstehen drei Pakete. Dieses Kapitel
+<p class="para">Aus drei Projektdateien entstehen drei Pakete mit derselben Nummer. Dieses Kapitel
     sagt, was darin ist und warum, welche Versionen sie nennen und was
     geschieht, wenn eine neue Version zu nuget.org kommt.</p>
 <section id="dev-packages-projects" class="section">
@@ -58,7 +58,13 @@
       einziges Zielframework, die MIT-Lizenz, derselbe Autor und dasselbe
       Repository, die ausgeschaltete Prüfung, ob Verweistypen null sein
       dürfen, die Sprachversion <code class="literal">preview</code> und drei ausgeschaltete
-      Warnungen (<a class="xref" href="dev-packages.html#dev-packages-warnings">Abschnitt 6.6.6</a>). Worin sie sich
+      Warnungen (<a class="xref" href="dev-packages.html#dev-packages-warnings">Abschnitt 6.6.6</a>). Auch ihre
+      Version ist dieselbe: <code class="filename">Directory<wbr>.Build<wbr>.props</code> in
+      der Wurzel, das jeder Build darunter liest, definiert
+      <code class="literal">DazzleVersion</code>, in diesem Quellbaum 0.15.0, und
+      daneben <code class="literal">OpenJadeVersion</code> und
+      <code class="literal">OpenSPVersion</code>, 1.6.1 und 1.5.5. Die Projektdateien
+      nennen diese Eigenschaften und keine eigenen Nummern. Worin sie sich
       unterscheiden:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -75,14 +81,9 @@
 <td class="entry">Dazzle.Pdf</td>
 <td class="entry">Dazzle.Cli</td>
 </tr>
-<tr class="row"><td class="entry">Version in diesem Quellbaum</td>
-<td class="entry">0.1.1</td>
-<td class="entry">0.14.0</td>
-<td class="entry">0.2.0</td>
-</tr>
-<tr class="row"><td class="entry">OpenJade, OpenSP</td>
-<td class="entry">1.3.6, 1.5.4</td>
-<td class="entry">1.6.1, 1.5.5</td>
+<tr class="row"><td class="entry">Engine</td>
+<td class="entry">OpenJade, OpenSP</td>
+<td class="entry">OpenJade, OpenSP</td>
 <td class="entry">über die beiden anderen</td>
 </tr>
 <tr class="row"><td class="entry">sonst</td>
@@ -101,7 +102,9 @@
 </table>
 </div>
 </div>
-<p class="para">Um eine Kopie der Quellen zu bauen und zu packen, genügt das
+<p class="para">Um eine Kopie der Quellen – <code class="filename">src/</code>,
+      <code class="filename">Directory<wbr>.Build<wbr>.props</code> und das
+      <code class="filename">README.md</code> – zu bauen und zu packen, genügt das
       .NET-SDK; die benötigten Pakete kommen von nuget.org:</p>
 <pre class="programlisting">
 <code class="language-sh">dotnet build src/cli -c Release -o ../tool
@@ -119,12 +122,12 @@ dotnet pack src/pdf/Dazzle.Pdf.csproj -c Release -o ../nupkg</code></pre>
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>packages-<wbr>pack.cmd</code>
       packt alle drei und listet auf, was sie enthalten:</p>
 <pre class="screen">
-Dazzle.0.1.1.nupkg
-  needs OpenJade 1.3.6
-  needs OpenSP 1.5.4
+Dazzle.0.15.0.nupkg
+  needs OpenJade 1.6.1
+  needs OpenSP 1.5.5
   lib/net10.0/Dazzle.Core.dll
   README.md
-Dazzle.Cli.0.2.0.nupkg
+Dazzle.Cli.0.15.0.nupkg
   README.md
   tools/net10.0/any/Dazzle.Core.dll
   tools/net10.0/any/Dazzle.Core.pdb
@@ -156,7 +159,7 @@ Dazzle.Cli.0.2.0.nupkg
   tools/net10.0/any/sgml/style-sheet.dtd
   tools/net10.0/any/sgml/xml.dcl
   tools/net10.0/any/System.Security.Cryptography.Pkcs.dll
-Dazzle.Pdf.0.14.0.nupkg
+Dazzle.Pdf.0.15.0.nupkg
   content/sgml/builtins.dsl
   content/sgml/catalog
   content/sgml/dsssl.dtd
@@ -186,18 +189,16 @@ Dazzle.Pdf.0.14.0.nupkg
 <section id="dev-packages-engine-source" class="section">
 <h2 class="title"><span class="label">6.3. </span>Mit einem Checkout der Engine bauen</h2>
 <p class="para"><span id="dev-packages-engine-source-indexterm-1" class="indexterm"></span>Eine Änderung braucht vielleicht etwas von der Engine, das es
-      noch in keiner Version von OpenJade gibt. Dafür hat
-      <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> die Eigenschaft
+      noch in keiner Version von OpenJade gibt. Dafür haben
+      die Projekte beider Bibliotheken die Eigenschaft
       <code class="literal">OpenJadeSource</code>. Sie nennt das Verzeichnis eines
       Checkouts von openjade-net; dessen zwei Projekte werden dann gebaut,
       und auf sie wird anstelle der Pakete verwiesen.</p>
 <pre class="programlisting">
-<code class="language-sh">dotnet build src/pdf -p:OpenJadeSource=<var class="replaceable">/path/to/openjade-net</var></code></pre>
-<p class="para">Den Pfad gibt man am besten vollständig an: Ein relativer gilt
-      von <code class="filename">src<span class="nb">/p</span>df/</code> aus, wo die Projektdatei liegt,
-      und nicht von dem Verzeichnis, in dem der Befehl eingegeben wird.
-      <code class="filename">src<span class="nb">/l</span>ib/<wbr>Dazzle<wbr>.Lib<wbr>.csproj</code> kennt die Eigenschaft
-      nicht und nennt weiterhin die Pakete. Die Eigenschaft ist dafür da,
+<code class="language-sh">dotnet build src/cli -p:OpenJadeSource=<var class="replaceable">/path/to/openjade-net</var></code></pre>
+<p class="para">Der Pfad wird vollständig angegeben: Ein relativer gilt vom
+      Verzeichnis der jeweiligen Projektdatei aus und nicht von dem, in
+      dem der Befehl eingegeben wird. Die Eigenschaft ist dafür da,
       vor einem Release eine Änderung an beiden Repositorys zu erproben.
       Was in einen Commit kommt, nennt eine Version des Pakets
       (<a class="xref" href="dev-packages.html#dev-packages-openjade-first">Abschnitt 6.6.2</a>).</p>
@@ -205,21 +206,23 @@ Dazzle.Pdf.0.14.0.nupkg
 <section id="dev-packages-workflow" class="section">
 <h2 class="title"><span class="label">6.4. </span>Der Workflow, der veröffentlicht</h2>
 <p class="para"><span id="dev-packages-workflow-indexterm-1" class="indexterm"></span><span id="dev-packages-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code> ist der einzige
-      Workflow, und er prüft nur, ob sich die drei Projekte bauen
-      lassen. Von oben nach unten gelesen:</p>
+      Workflow. Er prüft, ob sich die drei Projekte bauen lassen und ob das
+      Werkzeug aus seinem Paket läuft; die Beispiele der Bücher führt er
+      nicht aus. Von oben nach unten gelesen:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term">wann er startet</dt>
 <dd class="listitem"><p class="para">wenn Commits auf <code class="literal">main</code> hochgeladen
-            werden, die eine der drei Projektdateien ändern, und von Hand.
-            Ändern sie nur C#, das <code class="filename">README.md</code> oder
+            werden, die
+            <code class="filename">Directory<wbr>.Build<wbr>.props</code> ändern, und von
+            Hand. Ändern sie nur C#, eine Projektdatei, das <code class="filename">README.md</code> oder
             eine SGML-Datei, startet er nicht. Von Hand geht es mit der
             Kommandozeile von GitHub:</p>
 <pre class="programlisting">
 <code class="language-sh">gh workflow run publish
 gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
-<p class="para">Der zweite Befehl packt nur.</p>
+<p class="para">Der zweite Befehl tut alles außer veröffentlichen.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -235,6 +238,16 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
             das SDK von .NET 10 und packt Dazzle, Dazzle.Pdf und
             Dazzle.Cli, in dieser Reihenfolge und jedes Mal alle
             drei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">erproben</dt>
+<dd class="listitem"><p class="para">Er installiert das Werkzeug aus dem eben gepackten Paket
+            und führt damit ein kleines Stylesheet aus, mit einer
+            Definition von <code class="option"><span class="nb">-V</span></code> und einer Prozedur aus
+            <code class="literal">builtins.dsl</code>. Kommt nicht die erwartete
+            Ausgabe, endet der Lauf hier, und nichts wird
+            veröffentlicht.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -265,15 +278,13 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
 <h2 class="title"><span class="label">6.5. </span>Eine neue Version, Schritt für Schritt</h2>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Heben Sie <code class="literal">&#60;Version&#62;</code> in der
-          Projektdatei des Pakets an, das sich geändert hat. Ist das eine
-          Bibliothek und soll auch das Werkzeug die Änderung bekommen,
-          heben Sie die Version in
-          <code class="filename">src<span class="nb">/c</span>li/<wbr>Dazzle<wbr>.Cli<wbr>.csproj</code> ebenfalls
-          an.</p>
+<li class="listitem"><p class="para">Heben Sie <code class="literal">DazzleVersion</code> in
+          <code class="filename">Directory<wbr>.Build<wbr>.props</code> an. Das ist die
+          Version aller drei Pakete.</p>
 </li>
 <li class="listitem"><p class="para">Braucht die Änderung eine neuere Engine, so muss deren
-          Version schon auf nuget.org sein, und das Projekt muss sie
+          Version schon auf nuget.org sein, und
+          <code class="literal">OpenJadeVersion</code> in derselben Datei muss sie
           nennen.</p>
 </li>
 <li class="listitem"><p class="para">Packen Sie eine Kopie und sehen Sie hinein, so wie es
@@ -291,14 +302,19 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
           unter dem Titel der Reihe und jedes Buchs; die Kapitel
           <a class="xref" href="install-what.html">Kapitel 1, „Was installiert wird“ im Buch <cite>Installation</cite></a>,
           <a class="xref" href="install-tool.html">Kapitel 2, „Das Werkzeug“ im Buch <cite>Installation</cite></a> und
-          <a class="xref" href="install-project.html">Kapitel 3, „Die Bibliothek in einem Projekt“ im Buch <cite>Installation</cite></a> und die Tabelle in
+          <a class="xref" href="install-project.html">Kapitel 3, „Die Bibliothek in einem Projekt“ im Buch <cite>Installation</cite></a> und den Abschnitt
           <a class="xref" href="dev-packages.html#dev-packages-projects">Abschnitt 6.1</a>; all das auch auf
           Deutsch; und
           <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>expected/<wbr>dev-<wbr>packages-<wbr>pack.out</code>,
-          das neu aufzuzeichnen ist; danach wird das Kapitel neu gebaut.
-          Die Beispiele in <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/</code>
-          holen die Pakete von nuget.org; sie können die neue Version also
-          erst nennen, wenn sie dort ist.</p>
+          das ebenso neu aufzuzeichnen ist wie die Ausgaben in
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/</code>; danach werden die
+          Kapitel neu gebaut. Die Beispiele zur Installation packen die
+          Pakete selbst
+          (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>feed.sh</code>);
+          sie laufen also mit der neuen Version, bevor nuget.org sie
+          hat. Wer in <code class="filename">book/</code> nach der alten Nummer
+          sucht, findet, was sie sonst noch nennt, etwa
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>file.txt</code>.</p>
 </li>
 <li class="listitem"><p class="para">Legen Sie einen Commit an und laden Sie ihn auf
           <code class="literal">main</code> hoch. Der Workflow startet von selbst.
@@ -312,22 +328,21 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
 <section id="dev-packages-must" class="section">
 <h2 class="title"><span class="label">6.6. </span>Was gelten muss</h2>
 <section id="dev-packages-tool-version" class="section">
-<h3 class="title"><span class="label">6.6.1. </span>Das Werkzeug bekommt eine geänderte Bibliothek nur mit einer eigenen neuen Version</h3>
-<p class="para"><span id="dev-packages-tool-version-indexterm-1" class="indexterm"></span>Das Projekt des Werkzeugs verweist auf die beiden anderen
-        Projekte, und ein Build im Quellbaum hat immer den neuesten Stand
-        von beiden. Beim Paket ist das anders: Es enthält die Bibliotheken
-        als Dateien, und das Paket auf nuget.org wurde gepackt, als seine
-        eigene Version neu war. Wird nur die Version von Dazzle.Pdf
-        angehoben, packt der Workflow zwar auch ein neues Werkzeug mit der
-        neuen Bibliothek darin, übergeht es dann aber, weil es dessen
-        Version schon gibt. Darauf weist nur eine Zeile in der Ausgabe des
-        Laufs hin.</p>
-<p class="para">Die Benutzer stellen dann fest, dass die Bibliothek etwas
-        kann, was das Werkzeug nicht kann, obwohl für beide dieselbe
-        Dokumentation gilt. Für eine Änderung, die auf der Kommandozeile
-        ankommen soll, werden also zwei Versionen angehoben. Nichts
-        sichert das; was dem veröffentlichten Werkzeug zurzeit fehlt,
-        steht in <a class="xref" href="install-what.html">Kapitel 1, „Was installiert wird“ im Buch <cite>Installation</cite></a>.</p>
+<h3 class="title"><span class="label">6.6.1. </span>Die drei Pakete haben eine einzige Nummer, und sie wird für alle angehoben</h3>
+<p class="para"><span id="dev-packages-tool-version-indexterm-1" class="indexterm"></span>Das Paket des Werkzeugs enthält die beiden Bibliotheken als
+        Dateien, auf dem Stand, den sie beim Packen hatten. Mit eigenen
+        Nummern könnte eine geänderte Bibliothek ohne das Werkzeug
+        veröffentlicht werden: Der Workflow würde zwar ein neues Werkzeug
+        mit der neuen Bibliothek darin packen, es dann aber übergehen, weil
+        es dessen Version schon gibt. Die Benutzer würden feststellen, dass
+        die Bibliothek etwas kann, was das Werkzeug nicht kann, obwohl für
+        beide dieselbe Dokumentation gilt.</p>
+<p class="para">Darum ist <code class="literal">DazzleVersion</code> die einzige Nummer,
+        keine Projektdatei hat eine eigene, und ein Werkzeug ist so neu wie
+        die Bibliotheken mit seiner Nummer. Auch ein Paket, in dem sich
+        nichts geändert hat, bekommt die neue Nummer. Das Beispiel in
+        <a class="xref" href="dev-packages.html#dev-packages-inside">Abschnitt 6.2</a> zeigt alle drei
+        Nummern.</p>
 </section>
 <section id="dev-packages-openjade-first" class="section">
 <h3 class="title"><span class="label">6.6.2. </span>OpenJade ist auf nuget.org, bevor ein Projekt es nennt</h3>
@@ -342,25 +357,22 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
 </section>
 <section id="dev-packages-pinned" class="section">
 <h3 class="title"><span class="label">6.6.3. </span>Versionen werden genau genannt und von Hand angehoben</h3>
-<p class="para"><span id="dev-packages-pinned-indexterm-1" class="indexterm"></span>Die Projekte der beiden Bibliotheken nennen jeweils OpenJade
-        und OpenSP, obwohl das erste das zweite mitbringt. So sind die
+<p class="para"><span id="dev-packages-pinned-indexterm-1" class="indexterm"></span><code class="filename">Directory<wbr>.Build<wbr>.props</code> nennt OpenJade und
+        OpenSP, obwohl das erste das zweite mitbringt, und die Projekte
+        beider Bibliotheken verweisen auf beide. So sind die
         beiden, die zusammen verwendet werden, auch die beiden, die
         zusammen erprobt wurden, und sie stehen für alle sichtbar in der
         Datei. Eine Engine, die etwas anders
         auswertet, verschiebt Zeilen auf den Seiten; sie wird übernommen
         wie eine eigene Änderung, und die Beispiele werden davor und
         danach ausgeführt (<a class="xref" href="dev-change.html#dev-change-way">Abschnitt 7.2</a>).</p>
-<p class="para">Die beiden Bibliotheken nennen verschiedene Versionen, weil
-        Dazzle nicht mit veröffentlicht wurde, als Dazzle.Pdf neue
-        Versionen bekam. Das geht gut, solange die ältere Engine tut, was
-        das Text-Backend braucht. Im Werkzeug laufen beide mit einer einzigen Engine, und
-        zwar mit der neueren: Wird ein Paket zweimal verlangt, nimmt ein
-        Build die höhere Version. Das Text-Backend ist dann mit 1.3.6
-        kompiliert und läuft mit 1.6.1. Fällt in der Engine eine Methode
-        weg, die <code class="classname">TransformFOTBuilder</code> verwendet,
-        oder wird sie umbenannt, dann merkt das also nicht der Compiler,
-        sondern erst, wer <code class="literal">dazzle <span class="nb">-t</span> sgml</code>
-        startet.</p>
+<p class="para">Die Nummern stehen an einer einzigen Stelle, weil im Werkzeug
+        beide Backends mit einer einzigen Engine laufen: Wird ein Paket
+        zweimal verlangt, nimmt ein Build die höhere Version. Nennten die
+        Bibliotheken verschiedene, wäre ein Backend mit einer anderen
+        Engine kompiliert als mit der, mit der es läuft. Fehlte dort eine
+        Methode, würde das nicht der Compiler merken, sondern erst, wer
+        das Werkzeug startet.</p>
 <p class="para"><code class="literal">System<wbr>.Security<wbr>.Cryptography.Pkcs</code> wird
         genannt, obwohl keine Quelldatei es verwendet: PDFsharp 6.2.4
         bringt 8.0.1 mit, und diese Version hat zwei bekannte
@@ -373,8 +385,8 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
 <p class="para"><span id="dev-packages-sgml-indexterm-1" class="indexterm"></span>Die Dateien aus <code class="filename">src<span class="nb">/p</span>df<span class="nb">/s</span>gml/</code> müssen zur
         Laufzeit in einem Verzeichnis
         <code class="filename made">sgml/</code> neben der Assembly liegen:
-        Dort suchen das Werkzeug und
-        <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> sie. Im
+        Dort suchen das Werkzeug und die API sie
+        (<a class="xref" href="dev-packages.html#dev-packages-location">Abschnitt 6.6.7</a>). Im
         Projekt des PDF-Backends sind sie als <code class="literal">Content</code>
         eingetragen und werden in die Ausgabe kopiert, und
         <code class="literal">PackageCopyToOutput</code> lässt NuGet dasselbe in
@@ -388,7 +400,8 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
         <code class="literal">xml.dcl</code> oder der Dokumenttyp, zeigt es sich beim
         ersten Lauf, durch die Fehlermeldung, dass eine Datei nicht
         geöffnet werden kann. Fehlt das ganze Verzeichnis oder nur der
-        Katalog, meldet die API nichts und schreibt 0 Bytes
+        Katalog, wird kein Stylesheet als solches erkannt: Die API löst
+        eine Ausnahme aus und nennt den Katalog, den sie gesucht hat
         (<a class="xref" href="install-project.html#install-project-sgml">Abschnitt 3.4, „Das Verzeichnis sgml kommt mit“ im Buch <cite>Installation</cite></a>). Welche Dateien mitreisen, sagt das Listing
         weiter oben.</p>
 </section>
@@ -408,41 +421,44 @@ gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
 <p class="para"><span id="dev-packages-warnings-indexterm-1" class="indexterm"></span>Drei sind in allen Projekten ausgeschaltet. Von ihnen tritt nur
         CS8632 auf: ein Fragezeichen hinter einem Verweistyp, wo nicht
         geprüft wird, ob ein Typ null sein darf. Die Quellen schreiben es
-        absichtlich an rund siebzig Stellen, als Hinweis für den Leser,
+        absichtlich an rund achtzig Stellen, als Hinweis für den Leser,
         dass ein Wert fehlen kann. CS0109 und CS0414, ein
         <code class="literal">new</code>, das nichts verdeckt, und ein Feld, das
         belegt und nie gelesen wird, kommen zurzeit nicht vor.</p>
-<p class="para">Jede andere Warnung erscheint. Ein Build des Quellbaums meldet
-        zwei: IL3000 (<a class="xref" href="dev-packages.html#dev-packages-location">Abschnitt 6.6.7</a>) und NU1903,
-        mit der NuGet vor einem Paket mit einer bekannten Schwachstelle
-        warnt. Hier ist es der Compiler für nativen Code, den
-        <code class="literal">PublishAot</code> mitbringt, in der Version des SDK,
-        mit dem gebaut wird. Kommt eine dritte Warnung dazu, ist sie neu,
-        und ihre Ursache wird behoben.</p>
+<p class="para">Jede andere Warnung erscheint. IL3000 ist an einer einzigen
+        Stelle der Quellen ausgeschaltet, mit dem Grund daneben
+        (<a class="xref" href="dev-packages.html#dev-packages-location">Abschnitt 6.6.7</a>). Ein Build des Quellbaums
+        meldet keine Warnung; erscheint eine, ist sie neu, und ihre Ursache
+        wird behoben.</p>
 </section>
 <section id="dev-packages-location" class="section">
-<h3 class="title"><span class="label">6.6.7. </span>Das Werkzeug findet seine Dateien über seine eigene Assembly</h3>
-<p class="para"><span id="dev-packages-location-indexterm-1" class="indexterm"></span><code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> fragt mit
-        <code class="code">Assembly<wbr>.Location</code>, wo seine Assembly liegt, und nimmt
-        den Katalog <code class="filename made">sgml<span class="nb">/c</span>atalog</code> neben
-        ihr. Das geht bei einem Programm, das aus seiner Assembly gestartet wird: im
-        Paket und in der Ausgabe eines Builds.</p>
-<p class="para"><span id="dev-packages-location-indexterm-2" class="indexterm"></span>Im Projekt steht auch <code class="literal">PublishAot</code>. Damit
-        kompiliert <b class="command">dotne<span class="nb">t p</span>ublish</b> das Werkzeug, wenn es
-        für ein bestimmtes System aufgerufen wird, zu nativem Code. Dort
-        ist die Assembly keine Datei mehr, und ihr Ort ist leer; der
-        Compiler warnt mit IL3000 davor, und das Programm bricht sofort
-        mit einer <code class="code">ArgumentNullException</code> ab. Nichts von dem,
-        was veröffentlicht wird, ist so gebaut. Auf das Paket wirkt sich
-        die Eigenschaft trotzdem aus: Mit ihr verlangt das Werkzeug
-        mindestens den Patchstand der Laufzeitumgebung, den das packende
-        SDK kennt, ohne sie nur 10.0.0. Wer eine ältere Laufzeitumgebung
-        10.0 hat, wird also von einem Werkzeug abgewiesen, das bei ihm
-        laufen würde.
-        <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> fragt
-        auf dieselbe Weise nach dem Ort; ein Programm, das als eine
-        einzige Datei veröffentlicht wird, übergibt der API darum einen
-        eigenen Katalog.</p>
+<h3 class="title"><span class="label">6.6.7. </span>Die Dateien werden neben der Assembly gesucht, sonst neben dem Programm</h3>
+<p class="para"><span id="dev-packages-location-indexterm-1" class="indexterm"></span><span id="dev-packages-location-indexterm-2" class="indexterm"></span><code class="methodname">SgmlFiles<wbr>.Directory</code> sagt, wo die
+        SGML-Dateien liegen, und zwar für das Werkzeug, für
+        <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> und für
+        <code class="literal">builtins.dsl</code>: in
+        <code class="filename made">sgml/</code> neben der Assembly des
+        PDF-Backends. In einem Programm, das aus einer einzigen Datei oder
+        aus nativem Code besteht, hat die Assembly keinen Ort, und
+        <code class="code">Assembly<wbr>.Location</code> ist leer; dann ist es das
+        Verzeichnis neben dem Programm,
+        <code class="code">AppContext<wbr>.BaseDirectory</code>. Vor einem leeren Ort warnt
+        der Compiler mit IL3000. Die Warnung ist an dieser Stelle
+        ausgeschaltet, und nur dort; nennt er eine andere Stelle, ist das
+        ein Fehler.</p>
+<p class="para"><span id="dev-packages-location-indexterm-3" class="indexterm"></span>In keiner Projektdatei steht <code class="literal">PublishAot</code>. In der
+        des Werkzeugs würde es sich auf das Paket auswirken: Das Werkzeug
+        würde den Patchstand der Laufzeitumgebung verlangen, den das
+        packende SDK kennt, und wer eine ältere 10.0 hat, würde von einem
+        Werkzeug abgewiesen, das bei ihm laufen würde. Ohne diese
+        Eigenschaft verlangt es 10.0.0. Wer nativen Code will, verlangt ihn
+        bei <b class="command">dotne<span class="nb">t p</span>ublish</b>
+        (<a class="xref" href="install-tool.html#install-tool-aot">Abschnitt 2.6, „Als eine einzige native Datei“ im Buch <cite>Installation</cite></a>). Dass er läuft, sichern die
+        Beispiele
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>aot.cmd</code> und
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>single.cmd</code>;
+        welche Laufzeitumgebung das Paket verlangt, sichert
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>pack.cmd</code>.</p>
 </section>
 <section id="dev-packages-ignored" class="section">
 <h3 class="title"><span class="label">6.6.8. </span>Was ein Build hinterlässt, kommt in keinen Commit</h3>

@@ -262,12 +262,14 @@ page 1: 300.0 x 200.0
 <h3 class="title"><span class="label">6.2.1. </span>Berechnete Breiten</h3>
 <p class="para"><span id="tables-widths-computed-indexterm-1" class="indexterm"></span><span id="tables-widths-computed-indexterm-2" class="indexterm"></span><code class="literal">(table<span class="nb">-u</span>nit 2)</code> nimmt eine ganze Zahl, und das
         Ergebnis lässt sich nur unverändert angeben. Weder damit noch mit
-        <code class="literal">(display<span class="nb">-s</span>ize)</code> lässt sich rechnen: Hat eines der
+        <code class="literal">(display<span class="nb">-s</span>ize)</code>, einer Prozedur, die die Engine
+        nicht hat, lässt sich rechnen: Hat eines der
         nicht geerbten Merkmale dieses Kapitels
         (<code class="literal">width</code>, <code class="literal">table-<wbr>width</code>,
         <code class="literal">length</code>, <code class="literal">max<span class="nb">-w</span>idth</code>,
         <code class="literal">max<span class="nb">-h</span>eight</code>) einen solchen Wert, so wird das
-        Flow-Objekt ohne Meldung weggelassen. Auch
+        Flow-Objekt weggelassen. Eine Warnung nennt die Prozedur, die nicht
+        rechnen konnte, nicht das Flow-Objekt. Auch
         <code class="literal">(display<span class="nb">-s</span>ize)</code> allein ergibt nichts: Die Länge
         gilt als nicht angegeben, bei den meisten dieser Merkmale mit der
         Meldung <span class="quote">„Invalid value for characteristic“</span> (ungültiger
@@ -279,6 +281,11 @@ page 1: 300.0 x 200.0
         (<span class="k">make</span> table-row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
       (<span class="k">make</span> rule <span class="a">length:</span> (* <span class="n">0.5</span> (display-size)))
       (<span class="k">make</span> rule <span class="a">length:</span> (* <span class="n">0.5</span> <span class="n">80pt</span>)))))</code></pre>
+<pre class="screen">
+dazzle:tables-computed.dsl:19:33:W: "display-size" is not defined: a call of
+    it gives its first argument, and in a condition it is true
+dazzle:W: (* ...) is given an argument it does not take: the expression it
+    stands in is lost</pre>
 <pre class="screen">
 page 1: 300.0 x 400.0
   text 50.0-55.6 y 59.9 Arial 10: "a"
@@ -1147,10 +1154,11 @@ page 1: 300.0 x 400.0
 <section id="tables-graphics-formats" class="section">
 <h3 class="title"><span class="label">6.7.1. </span>Formate</h3>
 <p class="para"><span id="tables-graphics-formats-indexterm-1" class="indexterm"></span><span id="tables-graphics-formats-indexterm-2" class="indexterm"></span><span id="tables-graphics-formats-indexterm-3" class="indexterm"></span>PDFsharp liest die Dateien. Was es nicht lesen kann, wird weggelassen,
-        ebenso eine Datei, die es nicht gibt: <em class="emphasis">Gemeldet wird davon
-        nichts</em>, und der Text rückt zusammen, als wäre kein Bild
-        vorgesehen. Wer ein Dokument mit Bildern setzt, sieht sich das PDF an
-        oder lässt das Programm, das es erzeugt, die Dateien prüfen.</p>
+        ebenso eine Datei, die es nicht gibt, und der Text rückt zusammen,
+        als wäre kein Bild vorgesehen. Eine Warnung nennt jede solche Datei;
+        der Beendigungsstatus bleibt 0. Ein Skript achtet darum auf die
+        Warnungen (<a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>), und ein Programm
+        lässt sie sich geben (<a class="xref" href="library.html#library-warnings">Abschnitt 8.3</a>).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -1207,6 +1215,17 @@ page 1: 300.0 x 400.0
   text 50.0-90.5 y 228.8 Arial 10: "picture.tif"
   text 50.0-98.3 y 240.8 Arial 10: "picture.svg"
   text 50.0-102.2 y 252.8 Arial 10: "nothing.png"</pre>
+<p class="para">Und das sind die Warnungen:</p>
+<pre class="screen">
+dazzle:W: the graphic "./deep.png" cannot be read (what can: PNG, JPEG, BMP):
+    it is left out
+dazzle:W: the graphic "./picture.gif" cannot be read (what can: PNG, JPEG,
+    BMP): it is left out
+dazzle:W: the graphic "./picture.tif" cannot be read (what can: PNG, JPEG,
+    BMP): it is left out
+dazzle:W: the graphic "./picture.svg" cannot be read (what can: PNG, JPEG,
+    BMP): it is left out
+dazzle:W: the graphic "./nothing.png" is not there: it is left out</pre>
 <p class="para"><span id="tables-graphics-formats-indexterm-4" class="indexterm"></span><span id="tables-graphics-formats-indexterm-5" class="indexterm"></span>Das Format der Datei wird an ihrem Inhalt erkannt.
         <code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code> wird nicht gelesen. Eine
         Zeichnung in SVG muss zuerst in ein PDF umgewandelt werden.</p>
@@ -1241,11 +1260,13 @@ page 1: 300.0 x 400.0
 <p class="para">Oft kommt der Name aus einem Attribut, durch
         <code class="literal">(attribute-<wbr>string "file")</code>. Hat das Element das
         Attribut nicht, gibt es keinen Namen, und das wird nicht übergangen:
-        Das Programm bricht ab und schreibt kein PDF.</p>
+        Der Lauf endet mit einem Fehler, und es wird kein PDF geschrieben.
+        Die Meldung nennt weder das Element noch die Stelle im
+        Stylesheet:</p>
 <pre class="screen">
-[exit 134]
-Unhandled exception. System.ArgumentException: The value cannot be an empty
-    string. (Parameter 'path')</pre>
+dazzle:E: the engine stopped at something it does not take: ArgumentException:
+    The value cannot be an empty string. (Parameter 'path')
+[exit 1]</pre>
 <p class="para">Ein Stylesheet fragt deshalb zuerst danach, mit
         <code class="literal">(if (attribute-<wbr>string
         "file") ... (empty-<wbr>sosofo))</code>.</p>

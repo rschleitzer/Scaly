@@ -69,12 +69,9 @@
       text with emphasis in it. The two hyphens say that neither the
       start tag nor the end tag may be left out. A larger document keeps
       these lines in a file of its own, the DTD.</p>
-<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span><span id="first-document-indexterm-5" class="indexterm"></span>The memo is SGML. An XML document looks nearly the same and is
+<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span>The memo is SGML. An XML document looks nearly the same and is
       processed the same way, with one more file named on the command
-      line: <a class="xref" href="command.html#command-xml">Section 2.7</a>. In an SGML document a
-      paragraph for the PDF is best kept on one line, as here: the PDF
-      backend sets nothing for the line end, and the words on both sides
-      of it run together.</p>
+      line: <a class="xref" href="command.html#command-xml">Section 2.7</a>.</p>
 </section>
 <section id="first-pdf" class="section">
 <h2 class="title"><span class="label">1.2. </span>The PDF</h2>
@@ -141,9 +138,10 @@ page 1: 419.5 x 297.6
   text 207.0-212.5 y 273.9 Times New Roman 11: "1"</pre>
 <p class="para"><span id="first-pdf-indexterm-3" class="indexterm"></span><span id="first-pdf-indexterm-4" class="indexterm"></span>The vertical place is that of the line the letters stand on.
       Without <code class="option"><span class="nb">-o</span></code> the file would be called
-      <code class="filename made">output.pdf</code>. On Linux the program
-      finds no fonts until it is given some, and the run ends with an
-      exception: <a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>.</p>
+      <code class="filename made">output.pdf</code>. On Linux the
+      text is set in the font that stands in for Arial there, and a machine
+      without any font ends the run with an error:
+      <a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>.</p>
 </section>
 <section id="first-stylesheet" class="section">
 <h2 class="title"><span class="label">1.3. </span>What a Stylesheet Is Made Of</h2>
@@ -283,9 +281,7 @@ Opening Hours
 <p class="para">A stylesheet can write as many files as it likes, also into
       directories it makes: <a class="xref" href="generate.html">Chapter 3</a>. Text that is
       made outside an <code class="literal">entity</code> goes to the standard
-      output, and its end is lost there
-      (<a class="xref" href="command.html#command-output">Section 2.6</a>); a stylesheet for text begins
-      with an <code class="literal">entity</code>.</p>
+      output (<a class="xref" href="generate.html#generate-output">Section 3.7</a>).</p>
 </section>
 <section id="first-mistakes" class="section">
 <h2 class="title"><span class="label">1.5. </span>Four Mistakes</h2>
@@ -315,40 +311,52 @@ dazzle:first-open.sgml:13:6:W: end tag for 'PARA' omitted, but end tag
     (process-children)
     (literal line-ende)))</code></pre>
 <pre class="screen">
+dazzle:first-name.dsl:26:13:W: "line-ende" is not defined: a call of it gives
+    its first argument, and in a condition it is true
 dazzle:first-name.dsl:34:E: notAString: argument 0:
     OpenJade.Style.NoOpProcedureObj
 dazzle:first-name.dsl:34:E: notAString: argument 0:
     OpenJade.Style.NoOpProcedureObj
-[exit 0]</pre>
-<p class="para">Such a message is harder to read. <code class="literal">notAString</code>
-      says that a string was wanted and something else came:
-      an undefined name is not reported as one, it stands for a
-      procedure, and <code class="literal">literal</code> takes no procedure. The
-      message comes twice because there are two paragraphs. The line
-      number, 34, is that of the end of the stylesheet's text, not of the
-      mistake, which is in line 26: when an expression goes wrong while it
-      is evaluated, the message says the file, and the line does not help.
-      The exit status is 0. The rule is passed over, and the
-      paragraphs are processed as if they had none:</p>
+[exit 1]</pre>
+<p class="para">The first line is the one to read. It names the mistake, and its
+      place, line 26, is right. It is a warning, because the run goes on: an
+      undefined name stands for a procedure. The two errors are what comes
+      of that. <code class="literal">notAString</code> says that a string was wanted
+      and something else came, for <code class="literal">literal</code> takes no
+      procedure; the message comes twice because there are two paragraphs.
+      Its line number, 34, is that of the end of the stylesheet's text:
+      when an expression goes wrong while it is evaluated, the message says
+      the file, and the line does not help. The exit status is 1. The rule
+      is passed over, and the paragraphs are processed as if they had
+      none:</p>
 <pre class="screen">
 MEMO OF 1 March
 Opening Hours
 The library is open from *ten* to six.On Sundays it is closed.</pre>
-<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>The third says nothing at all. With
+<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>The third is a slip of the keyboard,
       <code class="literal">font<span class="nb">-w</span>ieght:</code> for
-      <code class="literal">font<span class="nb">-w</span>eight:</code> the run prints no message, the
-      exit status is 0, and the title is not bold. A name of a
-      characteristic that does not exist is passed over. When something
-      is set as if you had not asked for it, look at the spelling
-      first.</p>
+      <code class="literal">font<span class="nb">-w</span>eight:</code>:</p>
+<pre class="screen">
+dazzle:first-weight.dsl:25:4:W: "font-wieght:" is no characteristic of
+    "paragraph", and it is ignored
+[exit 0]</pre>
+<p class="para">The title is not bold: a characteristic that does not exist is
+      passed over. A warning does not change the exit status, so read what
+      a run prints even when a script calls it good. What else is said
+      about a stylesheet, and what is not, is in
+      <a class="xref" href="command.html#command-mistakes">Section 2.12</a>.</p>
 <p class="para"><span id="first-mistakes-indexterm-7" class="indexterm"></span>The fourth is a wrong pairing: <code class="option"><span class="nb">-t p</span>df</code> with
       <code class="filename made">first-<wbr>text.dsl</code>, a stylesheet that
-      makes no page sequence. No PDF is written, and nothing says so.
-      All that is set in a PDF stands in a
+      makes no page sequence:</p>
+<pre class="screen">
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: first-pages.pdf is not written
+[exit 1]</pre>
+<p class="para">All that is set in a PDF stands in a
       <code class="literal">simple-<wbr>page-<wbr>sequence</code> or a
       <code class="literal">page<span class="nb">-s</span>equence</code>: <a class="xref" href="pages.html">Chapter 4</a>.</p>
 <p class="para">More on messages is in <a class="xref" href="command.html#command-messages">Section 2.11</a>, on
-      the exit status in <a class="xref" href="command.html#command-status">Section 2.13</a>.</p>
+      the exit status in <a class="xref" href="command.html#command-status">Section 2.14</a>.</p>
 </section>
 </section>
 </main>

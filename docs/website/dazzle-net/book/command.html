@@ -42,16 +42,17 @@
 <li class="section"><a href="command.html#command-search"><span class="label">2.9. </span>Where Files Are Looked For</a></li>
 <li class="section"><a href="command.html#command-encoding"><span class="label">2.10. </span>Character Encoding</a></li>
 <li class="section"><a href="command.html#command-messages"><span class="label">2.11. </span>Messages</a></li>
-<li class="section"><a href="command.html#command-warnings"><span class="label">2.12. </span>Warnings</a></li>
-<li class="section"><a href="command.html#command-status"><span class="label">2.13. </span>The Exit Status</a></li>
-<li class="section"><a href="command.html#command-environment"><span class="label">2.14. </span>The Environment</a></li>
+<li class="section"><a href="command.html#command-mistakes"><span class="label">2.12. </span>What Is Said about a Stylesheet</a></li>
+<li class="section"><a href="command.html#command-warnings"><span class="label">2.13. </span>Warnings</a></li>
+<li class="section"><a href="command.html#command-status"><span class="label">2.14. </span>The Exit Status</a></li>
+<li class="section"><a href="command.html#command-environment"><span class="label">2.15. </span>The Environment</a></li>
 </ol>
 </nav>
 <p class="para">This chapter says what the command <b class="command">dazzle</b>
     takes, where it finds its files, what it writes and what it says when
-    something is wrong. It describes the program as it is: some options
-    come from the parser and the style engine underneath and are taken
-    without doing anything here, and that is said where it is so.</p>
+    something is wrong. Some options come from the parser and the style engine
+    underneath and are taken without doing anything here; that is said
+    where it is so.</p>
 <section id="command-synopsis" class="section">
 <h2 class="title"><span class="label">2.1. </span>How It Is Called</h2>
 <p class="para"><span id="command-synopsis-indexterm-1" class="indexterm"></span><span id="command-synopsis-indexterm-2" class="indexterm"></span>Options come first, then the document:</p>
@@ -83,7 +84,7 @@ dazzle -d generate.dsl model.sgml</code></pre>
           (<a class="xref" href="command.html#command-xml">Section 2.7</a>). A hyphen alone stands for the
           standard input, and so does no file at all. The stylesheet
           then has to be named with <code class="option"><span class="nb">-d</span></code>; without it the
-          run ends with <code class="literal">ERROR: initSpecParser failed</code>.
+          run ends with the message <code class="literal">no stylesheet</code>.
           Behind <code class="option"><span class="nb">-d</span></code> a hyphen is the name of a
           file.</p>
 </li>
@@ -92,19 +93,18 @@ dazzle -d generate.dsl model.sgml</code></pre>
 </li>
 </ul>
 </div>
-<p class="para"><span id="command-synopsis-indexterm-5" class="indexterm"></span>An unknown option is not reported. It is passed over and
-      <em class="emphasis">ends the options</em>, so that the ones behind it
-      are taken for files. If the program says that it cannot open a file
-      called <code class="literal"><span class="nb">-d</span></code>, look at the option before it:</p>
+<p class="para"><span id="command-synopsis-indexterm-5" class="indexterm"></span>An unknown option is an error, and the run ends before anything
+      is read or written:</p>
 <pre class="screen">
-$ dazzle -Q -d command-text.dsl command-note.sgml
-dazzle:E: cannot open -d (File not found)
-dazzle:command-note.sgml:1:2:E: DOCTYPE declaration not allowed in document
-    instance
 $ dazzle -d command-text.dsl -Q command-note.sgml
-[exit 0]</pre>
-<p class="para">In the second call nothing but the document stood behind the
-      unknown option, and it was harmless.</p>
+dazzle:E: unknown option "-Q" (dazzle -h lists them)
+[exit 1]
+$ dazzle -d command-text.dsl --stylesheet=other.dsl command-note.sgml
+dazzle:E: unknown option "--stylesheet=other.dsl" (dazzle -h lists them)
+[exit 1]
+$ dazzle -d command-text.dsl -wunclosed-tags command-note.sgml
+dazzle:E: unknown warning type "unclosed-tags"
+[exit 1]</pre>
 </section>
 <section id="command-options" class="section">
 <h2 class="title"><span class="label">2.2. </span>The Options</h2>
@@ -132,8 +132,8 @@ $ dazzle -d command-text.dsl -Q command-note.sgml
 <td class="entry">The stylesheet, or one specification of it: <code class="literal">file#id</code>. <a class="xref" href="command.html#command-stylesheet">Section 2.4</a>.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code></td>
-<td class="entry">name, name=value</td>
-<td class="entry">Nothing: it is taken, and no name is defined. <a class="xref" href="command.html#command-values">Section 2.5</a>.</td>
+<td class="entry">name, name=text, (define ...)</td>
+<td class="entry">Defines a name of the stylesheet, over the stylesheet's own definition. May be given more than once. <a class="xref" href="command.html#command-values">Section 2.5</a>.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">--i</span>nclude</code></td>
 <td class="entry">name</td>
@@ -161,7 +161,7 @@ $ dazzle -d command-text.dsl -Q command-note.sgml
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-w</span></code>, <code class="option"><span class="nb">--w</span>arning</code></td>
 <td class="entry">type</td>
-<td class="entry">Turns on a kind of warning; <code class="literal">no-</code><var class="replaceable">type</var> turns it off. <a class="xref" href="command.html#command-warnings">Section 2.12</a>.</td>
+<td class="entry">Turns on a kind of warning; <code class="literal">no-</code><var class="replaceable">type</var> turns it off. <a class="xref" href="command.html#command-warnings">Section 2.13</a>.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-E</span></code>, <code class="option"><span class="nb">--m</span>ax<span class="nb">-e</span>rrors</code></td>
 <td class="entry">number</td>
@@ -185,15 +185,15 @@ $ dazzle -d command-text.dsl -Q command-note.sgml
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-f</span></code>, <code class="option"><span class="nb">--e</span>rror<span class="nb">-f</span>ile</code></td>
 <td class="entry">file</td>
-<td class="entry">Meant to write the messages to a file, but loses them. Do not use it. <a class="xref" href="command.html#command-messages">Section 2.11</a>.</td>
+<td class="entry">The messages go to this file and not to the standard error. <a class="xref" href="command.html#command-messages">Section 2.11</a>.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-v</span></code>, <code class="option"><span class="nb">--v</span>ersion</code></td>
 <td class="entry"></td>
-<td class="entry">Prints the version of the parser, not of <b class="command">dazzle</b>, and goes on.</td>
+<td class="entry">Prints the version of the parser, not of <b class="command">dazzle</b>, and goes on. That of <b class="command">dazzle</b> is in the first line <code class="option"><span class="nb">-h</span></code> prints.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-h</span></code>, <code class="option"><span class="nb">--h</span>elp</code></td>
 <td class="entry"></td>
-<td class="entry">Prints nothing and ends with status 0.</td>
+<td class="entry">Prints a short list of the options and ends with status 0.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-a</span></code>, <code class="option"><span class="nb">--a</span>ctivate</code></td>
 <td class="entry">name</td>
@@ -233,10 +233,8 @@ $ dazzle -d command-text.dsl -Q command-note.sgml
       small letters.</p>
 <p class="para">Words behind the type, joined by hyphens as in
       <code class="literal"><span class="nb">-t</span> sgml<span class="nb">-h</span>tml</code>, are taken, and nothing looks at
-      them. An unknown type is reported,
-      <code class="literal">Error: Unknown output type</code>, and the run goes on
-      with the type it had before, <code class="literal">sgml</code> if none was
-      given.</p>
+      them. An unknown type is an error, <code class="literal">unknown output
+      type</code>, and ends the run before anything is read.</p>
 </section>
 <section id="command-stylesheet" class="section">
 <h2 class="title"><span class="label">2.4. </span>The Stylesheet</h2>
@@ -282,27 +280,84 @@ dazzle -d command-specs.dsl#none command-note.sgml
 the short one
 the long one
 dazzle:E: no style-specification or external-specification with ID NONE
-[exit 0]</pre>
-<p class="para">In a shell where <code class="literal">#</code> begins a comment only at
+One.Two.[exit 1]</pre>
+<p class="para">No specification has the ID of the third call. The program says
+      so; no rule takes the document then, and its bare text goes to the
+      standard output. In a shell where <code class="literal">#</code> begins a comment only at
       the beginning of a word, as in most, no quotes are needed.</p>
 <p class="para">A definition counts before one of the same name in a specification
       that <code class="literal">use</code> takes in; of two rules with the
-      same pattern the one taken in counts. <a class="xref" href="library.html#library-builtins">Section 8.5</a>
+      same pattern the one taken in counts. <a class="xref" href="library.html#library-builtins">Section 8.6</a>
       and <a class="xref" href="docbook.html#docbook-dazy-recipe">Section 7.2.1</a> have stylesheets that take
       in others from files of their own.</p>
 </section>
 <section id="command-values" class="section">
 <h2 class="title"><span class="label">2.5. </span>Handing a Value to a Stylesheet</h2>
-<p class="para"><span id="command-values-indexterm-1" class="indexterm"></span><span id="command-values-indexterm-2" class="indexterm"></span><span id="command-values-indexterm-3" class="indexterm"></span>The option <code class="option"><span class="nb">-V</span></code> exists to define a name of the
-      stylesheet from outside. Here it has no effect, whether it is
-      given as <code class="literal"><span class="nb">-V</span> name</code>,
-      <code class="literal"><span class="nb">-V</span> name=value</code> or with a whole definition: no
-      name is defined, and no message says so. Beware of a test such as
-      <code class="literal">(if draft ...)</code>: a name nobody defined counts as
-      true, with <code class="option"><span class="nb">-V</span></code> and without it.</p>
-<p class="para"><span id="command-values-indexterm-4" class="indexterm"></span><span id="command-values-indexterm-5" class="indexterm"></span><span id="command-values-indexterm-6" class="indexterm"></span>What works is <code class="option"><span class="nb">-i</span></code>. A stylesheet is an SGML
-      document, and a part of it can stand in a marked section that is
-      read or passed over by a parameter entity:</p>
+<p class="para"><span id="command-values-indexterm-1" class="indexterm"></span><span id="command-values-indexterm-2" class="indexterm"></span><span id="command-values-indexterm-3" class="indexterm"></span>The option <code class="option"><span class="nb">-V</span></code> defines a name of the stylesheet
+      from outside. It has three forms:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">-V</span> name</code></dt>
+<dd class="listitem"><p class="para">defines the name as true, <code class="literal">#t</code>;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">-V</span> name=text</code></dt>
+<dd class="listitem"><p class="para">defines it as a string. Quotation marks and backslashes in
+            the text are characters like any other;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><span class="nb">-V</span> '(define name value)'</code></dt>
+<dd class="listitem"><p class="para">is a definition as it would stand in the stylesheet, for a
+            number, a length, a procedure. Several may stand in one
+            option.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheet gives each name the value it has without the
+      option:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+(<span class="k">define</span> version <span class="s">"0.1"</span>)
+(<span class="k">define</span> draft <span class="n">#f</span>)
+(<span class="k">define</span> columns <span class="n">1</span>)
+
+(<span class="k">root</span>
+  (literal <span class="s">"version "</span> version
+           (<span class="k">if</span> draft <span class="s">", a draft"</span> <span class="s">", final"</span>)
+           <span class="s">", columns: "</span> (number-&#62;string columns)
+           <span class="s">"\U-000D;"</span>))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d command-define.dsl command-note.sgml
+dazzle -V draft -d command-define.dsl command-note.sgml
+dazzle -V draft -V version=<span class="n">1</span>.<span class="n">2</span> -d command-define.dsl command-note.sgml
+dazzle -V <span class="s">'(define columns (+ 1 1))'</span> -d command-define.dsl command-note.sgml</code></pre>
+<pre class="screen">
+version 0.1, final, columns: 1
+version 0.1, a draft, columns: 1
+version 1.2, a draft, columns: 1
+version 0.1, final, columns: 2</pre>
+<p class="para">What <code class="option"><span class="nb">-V</span></code> defines wins over the stylesheet's own
+      definition of the name, and of two options for the same name the
+      last counts. This holds for definitions: a rule handed over this way
+      is used only where the stylesheet has none for the element. A
+      parenthesis that is missing in the third form is an error; nothing is
+      defined then, and the status is 1.</p>
+<p class="para">Define in the stylesheet every name it asks for. In a test such
+      as <code class="literal">(if draft ...)</code> a name nobody defined counts as
+      true, and all that says so is a warning. Before version 0.15.0 the program took
+      <code class="option"><span class="nb">-V</span></code> and defined nothing.</p>
+<p class="para"><span id="command-values-indexterm-4" class="indexterm"></span><span id="command-values-indexterm-5" class="indexterm"></span><span id="command-values-indexterm-6" class="indexterm"></span>Whole parts of a stylesheet, rules included, are switched by
+      <code class="option"><span class="nb">-i</span></code>. A stylesheet is an SGML document, and a part of
+      it can stand in a marked section that is read or passed over by a
+      parameter entity:</p>
 <pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
 &#60;!ENTITY % draft <span class="s">"IGNORE"</span>&#62;
@@ -333,11 +388,8 @@ cat command-draft.txt</code></pre>
 <pre class="screen">
 FINAL
 DRAFT</pre>
-<p class="para">The same option works on marked sections of the document. For a
-      value that is not one of a few, write it into the document, for
-      instance as an attribute of its top element, or let the script that
-      calls <b class="command">dazzle</b> write a small file of definitions
-      that the stylesheet includes as an entity.</p>
+<p class="para">The same option works on marked sections of the
+      document.</p>
 </section>
 <section id="command-output" class="section">
 <h2 class="title"><span class="label">2.6. </span>What Is Written, and Where</h2>
@@ -345,27 +397,26 @@ DRAFT</pre>
       <code class="option"><span class="nb">-o</span></code> names. Without the option it is
       <code class="filename made">output.pdf</code> in the directory the
       command is given in, not beside the document. An empty name is
-      reported, <code class="literal">Error: Empty output filename</code>, and
-      <code class="filename made">output.pdf</code> is written. A file of
-      that name is replaced. The directory must exist.</p>
-<p class="para"><span id="command-output-indexterm-4" class="indexterm"></span>If the stylesheet makes no page sequence, no PDF is written. No
-      message says so and the status is 0; a file of an earlier run stays
-      where it is and may be taken for the new one.</p>
+      an error. A file of that name is replaced, once the new PDF is
+      complete. The directory must exist.</p>
+<p class="para"><span id="command-output-indexterm-4" class="indexterm"></span>If the stylesheet makes no page sequence, or one with nothing in
+      it that can be set, no PDF is written. The message begins with
+      <code class="literal">there is no page</code>, and the status is 1. A file of
+      an earlier run stays as it is and may be taken for the new
+      one.</p>
 <p class="para"><span id="command-output-indexterm-5" class="indexterm"></span>With <code class="literal"><span class="nb">-t</span> sgml</code> and <code class="literal"><span class="nb">-t</span> xml</code>
       the files are those the stylesheet makes with
       <code class="literal">entity</code> and <code class="literal">directory</code>. A
       relative name counts from the directory the command is given in.
       <code class="option"><span class="nb">-o</span></code> has no effect.</p>
 <p class="para"><span id="command-output-indexterm-6" class="indexterm"></span>Text a stylesheet makes outside every
-      <code class="literal">entity</code> goes to the standard output, and the end
-      of it is lost: it is written in pieces of 8192 bytes, and the last
-      piece, which is not full, never comes out. A short text does not
-      appear at all. Write to an <code class="literal">entity</code>; how such text
-      still gets into a pipe is in <a class="xref" href="generate.html#generate-output">Section 3.7</a>.</p>
+      <code class="literal">entity</code> goes to the standard output, where a pipe
+      or the shell can take it:
+      <a class="xref" href="generate.html#generate-output">Section 3.7</a>.</p>
 <p class="para"><span id="command-output-indexterm-7" class="indexterm"></span>The file name of an <code class="literal">external-<wbr>graphic</code> that is
       relative also counts from the directory the command is given in,
       neither from the document nor from the stylesheet. A graphic that is
-      not found is left out without a message.</p>
+      not found is left out, with a warning.</p>
 </section>
 <section id="command-xml" class="section">
 <h2 class="title"><span class="label">2.7. </span>XML Documents</h2>
@@ -539,12 +590,12 @@ dazzle:command-text.dsl:2:72:E: DTD did not contain element declaration for
 dazzle:command-text.dsl:3:12:E: element 'STYLE-SHEET' undefined
 dazzle:command-text.dsl:3:33:E: element 'STYLE-SPECIFICATION' undefined
 dazzle:command-text.dsl:3:59:E: element 'STYLE-SPECIFICATION-BODY' undefined
-[exit 0]
+[exit 1]
 [exit 0]
 Found.
 Two.</pre>
-<p class="para">The first call writes the same text, but with these messages at
-      every run. The directory of a document with a DTD beside it, and
+<p class="para">The first call writes the same text, but with these messages and
+      the status 1 at every run. The directory of a document with a DTD beside it, and
       those of your own catalogs, need a <code class="option"><span class="nb">-D</span></code> in the same
       way. Without need for it, leave the option away.</p>
 <p class="para"><span id="command-search-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-R</span></code> is for a program that processes documents of
@@ -645,12 +696,13 @@ café –
       it. The program calls itself by the name of the
       file that was started; run as
       <code class="literal">dotnet dazzle.dll</code> it says
-      <code class="literal">dotnet</code>. A few messages of
-      <b class="command">dazzle</b> itself begin with
-      <code class="literal">Error:</code> or <code class="literal">ERROR:</code> and have no
-      place.</p>
-<p class="para"><span id="command-messages-indexterm-4" class="indexterm"></span>The line of a message is mostly <em class="emphasis">one too high</em>:
-      12 for something in line 11. This holds for the first or only file
+      <code class="literal">dotnet</code>, but in the messages of
+      <b class="command">dazzle</b> itself, such as that about a missing page,
+      always <code class="literal">dazzle</code>. Of these only the ones about the
+      text of the stylesheet have a place
+      (<a class="xref" href="command.html#command-mistakes">Section 2.12</a>).</p>
+<p class="para"><span id="command-messages-indexterm-4" class="indexterm"></span>The line of a message of the parser or the engine is mostly
+      <em class="emphasis">one too high</em>: 12 for something in line 11. This holds for the first or only file
       of the document, for the stylesheet, and for every DTD and entity
       they take in from a file of its own. In a second or later file on
       the command line, as an XML document behind
@@ -659,12 +711,10 @@ café –
       the line does not help: it is the one where the text of the
       specification ends. The file is right. A long stylesheet is
       easier to search when its parts are files of their own.</p>
-<p class="para"><span id="command-messages-indexterm-5" class="indexterm"></span>Many mistakes in a stylesheet give no message: a misspelled
-      characteristic, a missing parenthesis, a call of a procedure nobody
-      defined. In a document, a reference to an ID that does not exist is
+<p class="para">In a document, a reference to an ID that does not exist is
       reported only with <code class="option"><span class="nb">-w</span>idref</code>
-      (<a class="xref" href="command.html#command-warnings">Section 2.12</a>).</p>
-<p class="para"><span id="command-messages-indexterm-6" class="indexterm"></span><span id="command-messages-indexterm-7" class="indexterm"></span><span id="command-messages-indexterm-8" class="indexterm"></span>Three options make a message say more: <code class="option"><span class="nb">-n</span></code> its
+      (<a class="xref" href="command.html#command-warnings">Section 2.13</a>).</p>
+<p class="para"><span id="command-messages-indexterm-5" class="indexterm"></span><span id="command-messages-indexterm-6" class="indexterm"></span><span id="command-messages-indexterm-7" class="indexterm"></span>Three options make a message say more: <code class="option"><span class="nb">-n</span></code> its
       number, <code class="option"><span class="nb">-g</span></code> the elements that are open at the
       place, <code class="option"><span class="nb">-e</span></code> the entity the place is in, with the
       place in the entity instead of the one where it is
@@ -686,16 +736,140 @@ In entity unit included from command-wrong.sgml:7:19
 dazzle:command-wrong.sgml:5:18:E: element 'B' undefined
 dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
 [exit 1]</pre>
-<p class="para"><span id="command-messages-indexterm-9" class="indexterm"></span><span id="command-messages-indexterm-10" class="indexterm"></span>To keep the messages in a file, let the shell do it:</p>
+<p class="para"><span id="command-messages-indexterm-8" class="indexterm"></span><span id="command-messages-indexterm-9" class="indexterm"></span>The option <code class="option"><span class="nb">-f</span></code> writes the messages to a file, where
+      otherwise the standard error has them. An older file of the name is
+      replaced:</p>
 <pre class="programlisting">
-<code class="language-sh">dazzle -d book.dsl book.sgml <span class="n">2</span>&#62; messages.txt</code></pre>
-<p class="para">The option <code class="option"><span class="nb">-f</span></code> does not serve: the file is
-      made, an older one of the name is emptied, and the last messages,
-      up to 8192 bytes and so mostly all of them, are not written to
-      it.</p>
+<code class="language-sh">dazzle -f command-errors.txt -d command-text.dsl command-wrong.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+cat command-errors.txt</code></pre>
+<pre class="screen">
+[exit 1]
+dazzle:command-wrong.sgml:7:19:E: element 'B' undefined
+dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined</pre>
+</section>
+<section id="command-mistakes" class="section">
+<h2 class="title"><span class="label">2.12. </span>What Is Said about a Stylesheet</h2>
+<p class="para"><span id="command-mistakes-indexterm-1" class="indexterm"></span><span id="command-mistakes-indexterm-2" class="indexterm"></span><span id="command-mistakes-indexterm-3" class="indexterm"></span>The engine passes over much that is wrong in a stylesheet. The
+      program therefore looks through the text of the stylesheet before it
+      runs, and watches while it runs and while the pages are set. This
+      stylesheet has five mistakes:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">define</span> (name nd)
+  (string-upcase (data nd)))
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">left-magin:</span>       <span class="n">50pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraf
+    (literal (name (current-node)))))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    (literal (car '()))))
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    (process-children))</code></pre>
+<pre class="screen">
+dazzle:command-mistakes.dsl:20:0:E: "(element note" is not closed at the end
+    of the text: a parenthesis is missing, and it is lost
+dazzle:command-mistakes.dsl:4:3:W: "string-upcase" is not defined: a call of
+    it gives its first argument, and in a condition it is true
+dazzle:command-mistakes.dsl:9:4:W: "left-magin:" is no characteristic of
+    "simple-page-sequence", and it is ignored
+dazzle:command-mistakes.dsl:13:8:W: there is no flow object class "paragraf":
+    its content is set as that of a sequence
+dazzle:W: (car ...) is given an argument it does not take: the expression it
+    stands in is lost (first at an element "para")
+[exit 1]</pre>
+<p class="para">The line and the column are right here, unlike in the messages of
+      the engine; columns are counted from 0. Each mistake is told once,
+      where it is first made, and with the number of times if there are
+      more. What is noticed only while the stylesheet runs, like the last,
+      has no place: the message names the element that was being
+      processed.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">An error, <code class="literal">E</code></dt>
+<dd class="listitem"><p class="para"><span id="command-mistakes-indexterm-4" class="indexterm"></span>is a parenthesis or a quotation mark that is missing, or a
+            closing parenthesis too many. A form that is not closed is lost,
+            with all it holds. The place is that where the form begins,
+            since nobody can say where its end should have been. Where one
+            is missing and further on there is one too many, parentheses balance, and no message speaks of them. The rest of
+            the stylesheet is used and the output written, but the exit
+            status is 1.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A warning, <code class="literal">W</code>, from the text of the
+          stylesheet</dt>
+<dd class="listitem"><p class="para"><span id="command-mistakes-indexterm-5" class="indexterm"></span><span id="command-mistakes-indexterm-6" class="indexterm"></span><span id="command-mistakes-indexterm-7" class="indexterm"></span>is a name nobody defined; a characteristic the flow object class
+            does not have; a flow object class that does not exist; a
+            definition the engine cannot read; a
+            <code class="literal">with<span class="nb">-m</span>ode</code> without the name of a mode; a
+            <code class="literal">declare-<wbr>characteristic</code> without an initial
+            value.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A warning from the run</dt>
+<dd class="listitem"><p class="para">is a procedure of the engine that is given something it does
+            not take, <code class="literal">car</code> of an empty list for one, where
+            the engine itself is silent. It is told once for each
+            procedure.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A warning from the pages</dt>
+<dd class="listitem"><p class="para"><span id="command-mistakes-indexterm-8" class="indexterm"></span>is a graphic that is not there or cannot be read
+            (<a class="xref" href="tables.html#tables-graphics-formats">Section 6.7.1</a>), and on Linux a font
+            that was replaced
+            (<a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="command-mistakes-indexterm-9" class="indexterm"></span>Warnings leave the exit status as it is, 0 if there is nothing
+      else. A script that is to stop at them has the messages written to a
+      file with <code class="option"><span class="nb">-f</span></code> and looks whether it is empty.</p>
+<p class="para"><span id="command-mistakes-indexterm-10" class="indexterm"></span>Some things are not told:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a procedure called with too many or too few arguments, a
+          <code class="literal">case</code> in which nothing fits, and a value where a
+          flow object is wanted;</p>
+</li>
+<li class="listitem"><p class="para">a public identifier in a declaration that the program does not
+          know: a stylesheet may be written for another program too
+          (<a class="xref" href="ref-extensions.html#ref-extensions-declaring">Section C.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">what the standard has and the PDF does not show
+          (<a class="xref" href="ref-classes.html#ref-classes-content">Section A.2</a>,
+          <a class="xref" href="ref-characteristics.html#ref-characteristics-passed">Section B.8</a>);</p>
+</li>
+<li class="listitem"><p class="para">on macOS and Windows, a font that was replaced
+          (<a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="command-mistakes-indexterm-11" class="indexterm"></span>A <code class="literal">cond</code> in which no clause fits is told by the engine
+      itself, with a bare line on the standard error that begins with
+      <samp class="computeroutput">ERROR: no matching cond clause</samp>. It
+      names no place, is not in the file of <code class="option"><span class="nb">-f</span></code>, and leaves
+      the exit status as it is.</p>
+<p class="para">Versions before 0.15.0 have none of the errors and warnings of the
+      list above.</p>
 </section>
 <section id="command-warnings" class="section">
-<h2 class="title"><span class="label">2.12. </span>Warnings</h2>
+<h2 class="title"><span class="label">2.13. </span>Warnings</h2>
 <p class="para"><span id="command-warnings-indexterm-1" class="indexterm"></span><span id="command-warnings-indexterm-2" class="indexterm"></span>More is looked at when <code class="option"><span class="nb">-w</span></code> asks for it. It holds
       for the document and for the stylesheet, and may be given more than
       once. <code class="literal"><span class="nb">-w</span>no-</code> before a type turns it off.</p>
@@ -743,14 +917,14 @@ dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
 </div>
 </dl>
 </div>
-<p class="para">An unknown type is reported, <code class="literal">unknown warning
-      type</code>, and the run goes on. Warnings do not change the exit
-      status; what is reported as an error does.</p>
+<p class="para">An unknown type is an error, <code class="literal">unknown warning
+      type</code>, and ends the run before anything is read. Warnings
+      do not change the exit status.</p>
 </section>
 <section id="command-status" class="section">
-<h2 class="title"><span class="label">2.13. </span>The Exit Status</h2>
-<p class="para"><span id="command-status-indexterm-1" class="indexterm"></span>The status says whether the <em class="emphasis">document</em> had
-      errors. It does not say that the output is there or right:</p>
+<h2 class="title"><span class="label">2.14. </span>The Exit Status</h2>
+<p class="para"><span id="command-status-indexterm-1" class="indexterm"></span>The status says whether an error was reported, be it in the
+      document, in the stylesheet or in what was to be written:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 15%"><col style="width: 85%"></colgroup>
@@ -761,35 +935,37 @@ dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry">0</td>
-<td class="entry">The document has no errors. Also: with
-            errors in the stylesheet; with a stylesheet that cannot be
-            opened; with <code class="literal"><span class="nb">-t</span> pdf</code> and no page sequence;
-            with an unknown output type or an empty name for
-            <code class="option"><span class="nb">-o</span></code>; with an <code class="literal">entity</code> whose
-            file cannot be made; with <code class="option"><span class="nb">-h</span></code>.</td>
+<td class="entry">No error was reported. Warnings do not
+            count.</td>
 </tr>
 <tr class="row"><td class="entry">1</td>
-<td class="entry">The document has errors, and the output
-            is written all the same. Also: a document that cannot be
-            opened, unless the run is aborted for it; a catalog of <code class="option"><span class="nb">-c</span></code> that
-            cannot, a file of <code class="option"><span class="nb">-f</span></code> that cannot be
-            made.</td>
+<td class="entry">There was an error, and what can be
+            made is written all the same: with errors in the document or in
+            the stylesheet, a missing parenthesis among them; with a stylesheet, a document or a catalog of
+            <code class="option"><span class="nb">-c</span></code> that cannot be opened; with an
+            <code class="literal">entity</code> or a <code class="literal">directory</code>
+            that cannot be made.</td>
 </tr>
-<tr class="row"><td class="entry">134</td>
-<td class="entry">The program was aborted, with the
-            words <code class="literal">Unhandled exception</code> and a list of
-            calls: a PDF that cannot be written; a PDF without any page,
-            to which a document that cannot be opened leads if the
-            stylesheet makes the page sequence in its rule for
-            <code class="literal">root</code>; pages for which there is no page model (<a class="xref" href="pages.html#pages-models">Section 4.5</a>); a text for which no font is found (<a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>); the flow objects of <a class="xref" href="ref-classes.html#ref-classes-stops">Section A.4</a>.
-            The number is that of macOS and Linux; Windows has
-            another.</td>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">There was an error, and the run ends
+            without a result: with an unknown option, warning or output type, an empty name
+            for <code class="option"><span class="nb">-o</span></code>, a value of <code class="option"><span class="nb">-E</span></code> that is
+            no number, or a file of <code class="option"><span class="nb">-f</span></code> that
+            cannot be made; with a PDF that has no page or cannot be
+            written; with something the engine or the PDF backend does not
+            take.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para"><span id="command-status-indexterm-2" class="indexterm"></span><span id="command-status-indexterm-3" class="indexterm"></span>These runs show it; the lists of calls are left out:</p>
+<p class="para"><span id="command-status-indexterm-2" class="indexterm"></span><span id="command-status-indexterm-3" class="indexterm"></span>The last of these are pages for which there is no page model
+      (<a class="xref" href="pages.html#pages-models">Section 4.5</a>), a text for which no font is found
+      (<a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>) and the flow objects of
+      <a class="xref" href="ref-classes.html#ref-classes-stops">Section A.4</a>. An exception of .NET is behind
+      them; the program ends with one line about it that begins with
+      <code class="literal">dazzle:E:</code>, not with a stack trace. These runs
+      show the status:</p>
 <pre class="screen">
 $ dazzle -t pdf -o command-one.pdf -d command-page.dsl command-note.sgml
 [exit 0]
@@ -799,41 +975,39 @@ dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
 [exit 1]
 $ dazzle -t pdf -o command-three.pdf -d command-missing.dsl command-note.sgml
 dazzle:E: cannot open command-missing.dsl (File not found)
-[exit 0]
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: command-three.pdf is not written
+[exit 1]
 $ dazzle -t pdf -o command-four.pdf -d command-text.dsl command-note.sgml
-[exit 0]
-$ dazzle -t text -d command-text.dsl command-note.sgml
-Error: Unknown output type: text
-[exit 0]
-$ dazzle -c command-missing.cat -d command-text.dsl command-note.sgml
-dazzle:E: cannot open command-missing.cat (File not found)
-dazzle:E: cannot open command-missing.cat (File not found)
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: command-four.pdf is not written
 [exit 1]
 $ dazzle -t pdf -o command-five.pdf -d command-page.dsl command-missing.sgml
 dazzle:E: cannot open command-missing.sgml (File not found)
-Unhandled exception. System.InvalidOperationException: Cannot save a PDF
-    document with no pages.
-[exit 134]
-$ dazzle -t pdf -o command-missing/six.pdf -d command-page.dsl
-    command-note.sgml
-Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a
-    part of the path './command-missing/six.pdf'.
-[exit 134]</pre>
-<p class="para"><span id="command-status-indexterm-4" class="indexterm"></span><span id="command-status-indexterm-5" class="indexterm"></span>A script therefore removes the old output before the run and
-      afterwards looks at three things: the status, whether anything came
-      on the standard error, and whether the file is there.</p>
+dazzle:E: there is no page: the page sequence has nothing in it that can be
+    set: command-five.pdf is not written
+[exit 1]
+$ dazzle -t text -d command-text.dsl command-note.sgml
+dazzle:E: unknown output type "text": it is sgml, xml or pdf
+[exit 1]
+command-one.pdf is there
+command-two.pdf is there</pre>
+<p class="para"><span id="command-status-indexterm-4" class="indexterm"></span><span id="command-status-indexterm-5" class="indexterm"></span>A script therefore needs to look at the status alone:</p>
 <pre class="programlisting">
-<code class="language-sh">rm -f command-checked.pdf
-<span class="k">if</span> dazzle -t pdf -o command-checked.pdf -d command-page.dsl command-note.sgml <span class="n">2</span>&#62; command-check.log &#38;&#38;
-   [ ! -s command-check.log ] &#38;&#38; [ -s command-checked.pdf ]
+<code class="language-sh"><span class="k">if</span> dazzle -t pdf -o command-checked.pdf -d command-page.dsl \
+     command-note.sgml <span class="n">2</span>&#62; command-check.log
 <span class="k">then</span> <span class="k">echo</span> <span class="s">"good"</span>
 <span class="k">else</span> <span class="k">echo</span> <span class="s">"failed"</span>; cat command-check.log
 <span class="k">fi</span></code></pre>
-<p class="para"><span id="command-status-indexterm-6" class="indexterm"></span>After an abort for want of pages an empty file is left
-      under the name of the output.</p>
+<p class="para"><span id="command-status-indexterm-6" class="indexterm"></span>After the status 1 it must not go on with the PDF: the file may
+      be there with a part missing, or be that of an earlier run, which
+      stays where no new one is written. Warnings do not
+      change the status (<a class="xref" href="command.html#command-mistakes">Section 2.12</a>). Before version 0.15.0 the status was 0 after an error in the
+      stylesheet and with a PDF without a page, and 134 after an
+      exception.</p>
 </section>
 <section id="command-environment" class="section">
-<h2 class="title"><span class="label">2.14. </span>The Environment</h2>
+<h2 class="title"><span class="label">2.15. </span>The Environment</h2>
 <p class="para"><span id="command-environment-indexterm-1" class="indexterm"></span>The variables the program reads:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -855,6 +1029,9 @@ Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a
 </tr>
 <tr class="row"><td class="entry"><code class="envar engine">SGML_SEARCH_PATH</code></td>
 <td class="entry">directories to look for files in: <a class="xref" href="command.html#command-search">Section 2.9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE_<wbr>FONTS</code></td>
+<td class="entry">directories fonts are looked for in first: <a class="xref" href="install-fonts.html#install-fonts-own">Section 4.3, “Font Files of Your Own” in <cite>Installation</cite></a></td>
 </tr>
 </tbody>
 </table>

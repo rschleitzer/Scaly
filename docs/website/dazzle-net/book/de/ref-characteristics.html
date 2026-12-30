@@ -57,10 +57,11 @@
       Länge wird mit ihrer Maßeinheit geschrieben. Auch eine ganze Zahl ohne
       Einheit ist eine Länge, und zwar in Tausendsteln eines Punkts.
       Enthält die Länge einen Anteil von <code class="literal">(display<span class="nb">-s</span>ize)</code>,
-      geht das Merkmal verloren (<a class="xref" href="text.html#text-indents">Abschnitt 5.3</a>) und, wenn es nicht vererbt wird, das ganze Flow-Objekt (<a class="xref" href="tables.html#tables-widths-computed">Abschnitt 6.2.1</a>).</p>
+      geht das Merkmal mit einer Warnung verloren (<a class="xref" href="text.html#text-indents">Abschnitt 5.3</a>) und, wenn es nicht vererbt wird, das ganze Flow-Objekt (<a class="xref" href="tables.html#tables-widths-computed">Abschnitt 6.2.1</a>).</p>
 <p class="para"><span id="ref-characteristics-values-indexterm-3" class="indexterm"></span>Ein Wert der
-      falschen Art wird gemeldet, das Merkmal behält den Wert, den es hatte,
-      und das PDF wird geschrieben:</p>
+      falschen Art wird gemeldet, und das Merkmal behält den Wert, den es
+      hatte. Der Befehl schreibt das PDF und endet mit dem Status 1; die
+      Bibliothek löst eine Ausnahme aus:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">root</span>
   (<span class="k">make</span> simple-page-sequence
@@ -81,7 +82,9 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: Invalid value for
     characteristic break-before
 dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
     justify-spread? other than its initial value
-[exit 0]</pre>
+dazzle:ref-characteristics-refused.dsl:13:37:W: "start-ident:" is no
+    characteristic of "paragraph", and it is ignored
+[exit 1]</pre>
 <pre class="screen">
   text 50.0-66.7 y 29.9 Arial 10: "one"
   text 50.0-65.5 y 41.9 Arial 10: "two"
@@ -91,7 +94,7 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
   text 60.0-72.2 y 89.9 Arial 10: "six"</pre>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">Als Stelle ist in einer solchen Meldung nicht die des Merkmals
+<li class="listitem"><p class="para">Als Stelle ist in einer solchen Fehlermeldung nicht die des Merkmals
           angegeben, sondern das Ende des Stylesheet-Texts, in
           welcher Form der Fehler auch steckt, und die Zeilennummer ist um
           eins zu hoch. Suchen Sie nach dem Namen in der Meldung.</p>
@@ -105,9 +108,10 @@ dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
 </li>
 <li class="listitem"><p class="para"><span id="ref-characteristics-values-indexterm-4" class="indexterm"></span>Ein
           Name, der kein Merkmal ist, wie oben
-          <code class="literal">start-<wbr>ident</code>, wird ohne Meldung übergangen, ebenso
-          ein nicht geerbtes Merkmal, das die Flow-Objekt-Klasse nicht
-          hat.</p>
+          <code class="literal">start-<wbr>ident</code>, wird übergangen, ebenso
+          ein nicht geerbtes Merkmal, das die Flow-Objekt-Klasse nicht hat.
+          Eine Warnung nennt es, mit der Stelle, an der es steht
+          (<a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>).</p>
 </li>
 </ul>
 </div>
@@ -195,7 +199,7 @@ page 1: 595.3 x 841.9
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame</code></td>
 <td class="entry"><code class="literal">"Helvetica"</code></td>
-<td class="entry">die Familie der Schrift; eine nicht vorhandene wird ohne Meldung ersetzt</td>
+<td class="entry">die Familie der Schrift; eine nicht vorhandene wird ersetzt (<a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>)</td>
 <td class="entry"><a class="xref" href="text.html#text-fonts">Abschnitt 5.1</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize</code></td>
@@ -366,7 +370,7 @@ page 1: 595.3 x 841.9
 </tr>
 <tr class="row"><td class="entry"><code class="literal">span</code></td>
 <td class="entry"><code class="literal">1</code></td>
-<td class="entry">über mehrere Spalten hinweg wird nichts gesetzt: Einen anderen Wert als 1 in einer <code class="literal">column-<wbr>set-<wbr>sequence</code> lehnt die Bibliothek ab; der Befehl läuft ohne Meldung weiter</td>
+<td class="entry">über mehrere Spalten hinweg wird nichts gesetzt: Ein anderer Wert als 1 in einer <code class="literal">column-<wbr>set-<wbr>sequence</code> ist ein Fehler. Der Befehl setzt den Absatz trotzdem, in seine eine Spalte, mit dem Status 1; die Bibliothek löst eine Ausnahme aus</td>
 <td class="entry"><a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a></td>
 </tr>
 </tbody>

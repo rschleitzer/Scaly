@@ -60,12 +60,12 @@
 <tbody class="tbody">
 <tr class="row"><td class="entry">Walsh 1.79</td>
 <td class="entry">as they are</td>
-<td class="entry">no</td>
+<td class="entry">the content of a page, not the page</td>
 <td class="entry">no</td>
 </tr>
 <tr class="row"><td class="entry">dazy, version 17</td>
 <td class="entry">with two changes and a short stylesheet over them</td>
-<td class="entry">no</td>
+<td class="entry">the same way, with flaws</td>
 <td class="entry">no</td>
 </tr>
 </tbody>
@@ -75,9 +75,8 @@
 <p class="para">The library is out because
     <code class="classname">DssslProcessor</code> ends with an exception at the
     first message (<a class="xref" href="library.html#library-errors">Section 8.2</a>), and both sets give
-    messages that do no harm; it also lacks procedures they need
-    (<a class="xref" href="library.html#library-builtins">Section 8.5</a>). A program that sets DocBook
-    starts the command.</p>
+    messages that do no harm. A program that sets DocBook starts the
+    command.</p>
 <section id="docbook-walsh" class="section">
 <h2 class="title"><span class="label">7.1. </span>The Stylesheets of Norman Walsh</h2>
 <p class="para"><span id="docbook-walsh-indexterm-1" class="indexterm"></span>The print stylesheet of version 1.79 works without a change.
@@ -115,16 +114,21 @@ dazzle -t pdf -o book.pdf -d docbook-dsssl/print/docbook.dsl xml.dcl book.xml</c
 <li class="listitem"><p class="para">A few messages <code class="literal">notAString</code> from the
           stylesheets themselves.</p>
 </li>
-<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-3" class="indexterm"></span>The text of a footnote is not on the pages, only its
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-3" class="indexterm"></span>Because of these messages the exit status is 1, although the
+          PDF is written and whole. A script that sets DocBook looks for
+          the PDF, or at the messages, and not at the status
+          alone.</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-4" class="indexterm"></span>The text of a footnote is not on the pages, only its
           number. The port to Scaly, run the same way, leaves it out
           too.</p>
 </li>
-<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-4" class="indexterm"></span>In the contents the page numbers are roman. The contents stand
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-5" class="indexterm"></span>In the contents the page numbers are roman. The contents stand
           on pages counted i, ii, iii, and dazzle-net writes the number of
           another page in the form of the page that is being set
           (<a class="xref" href="pages.html#pages-numbers-node">Section 4.3.1</a>).</p>
 </li>
-<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-5" class="indexterm"></span>A catalog with a line <code class="literal">SGMLDECL</code> for the
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-6" class="indexterm"></span>A catalog with a line <code class="literal">SGMLDECL</code> for the
           declaration for XML must not be named with
           <code class="option"><span class="nb">-c</span></code>: it holds for the stylesheets as well, and
           those are SGML. The run then has errors such as
@@ -194,16 +198,18 @@ dazzle -t pdf -o book.pdf -d docbook-dsssl/print/docbook.dsl xml.dcl book.xml</c
         the engine; one, <code class="literal">preced</code>, answers something
         else than the standard says; the form
         <code class="literal">(with<span class="nb">-m</span>ode #f ...)</code> is not read; and an indent
-        that is written as a bare length cannot be computed with. The
-        first and the last are supplied by a stylesheet:</p>
+        that is written as a bare length can be computed with only in the
+        corrected layout (<a class="xref" href="pages.html#pages-corrected">Section 4.9</a>). The program
+        names each of them in a warning, all but
+        <code class="literal">preced</code>. The first and the last are supplied by a
+        stylesheet:</p>
 <pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 &#60;style-sheet&#62;
 &#60;style-specification id=<span class="s">"supply"</span>&#62;
 &#60;style-specification-body&#62;
-<span class="c">;; Indents that can be computed with.</span>
-(<span class="k">declare-initial-value</span> start-indent (* <span class="n">1</span> <span class="n">0pt</span>))
-(<span class="k">declare-initial-value</span> end-indent (* <span class="n">1</span> <span class="n">0pt</span>))
+<span class="c">;; Indents that can be computed with, and headings that keep their space.</span>
+(<span class="k">define</span> %corrected-layout% <span class="n">#t</span>)
 
 <span class="c">;; The nodes before a node among its siblings, for preced.</span>
 (<span class="k">define</span> (nodes-before nd)
@@ -273,15 +279,33 @@ dazzle -t pdf -o docbook-article.pdf -c docbook/catalog \
   -d docbook-print.dsl docbook/xml.dcl docbook-article.xml
 <span class="k">echo</span> <span class="s">"[exit $?]"</span></code></pre>
 <p class="para">The variable <code class="envar">DAZY_OUTFIT</code> stands for the path of
-        the script. The messages are about the value
+        the script. The errors are about the value
         <code class="literal">#f</code>, which the engine refuses for two
-        characteristics where it is the initial value anyway:</p>
+        characteristics where it is the initial value anyway. The PDF is
+        there all the same; the exit status is 1 because of them. The
+        warnings name what else of the outfit the engine does not have or
+        cannot read:</p>
 <pre class="screen">
+dazzle:docbook/dsssl/text.dsl:25:8:W: the definition of "%capitals%" is lost:
+    the engine cannot read it
+dazzle:docbook/dsssl/text.dsl:33:43:W: "%capitals%" is not defined: a call of
+    it gives its first argument, and in a condition it is true
+dazzle:docbook/dsssl/text.dsl:42:7:W: "string-&#62;symbol" is not defined: a call
+    of it gives its first argument, and in a condition it is true (2 times)
+dazzle:docbook/dsssl/book.dsl:19:10:W: "error" is not defined: a call of it
+    gives its first argument, and in a condition it is true
+dazzle:docbook/dsssl/verbatim.dsl:99:6:W: "asis-wrap-char:" is no
+    characteristic of "paragraph", and it is ignored
+dazzle:docbook/dsssl/math.dsl:186:6:W: "grid-n-columns:" is no characteristic
+    of "grid", and it is ignored
 dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
-dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic break-before
+dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic
+    break-before
 dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
 dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
-[exit 0]</pre>
+dazzle:W: (car ...) is given an argument it does not take: the expression it
+    stands in is lost
+[exit 1]</pre>
 <p class="para">The page now has the numbers, the references, the marks, and
         the footnote below a rule at the end. Its first lines of
         text:</p>
@@ -327,8 +351,7 @@ dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
 </li>
 </ul>
 </div>
-<p class="para"><span id="docbook-dazy-book-indexterm-2" class="indexterm"></span>A formula in MathML with a fraction, tried by itself, ends the run
-        with an exception and without a PDF
+<p class="para"><span id="docbook-dazy-book-indexterm-2" class="indexterm"></span>A formula in MathML with a fraction, tried by itself, ends the run with an error and without a PDF
         (<a class="xref" href="ref-classes.html#ref-classes-stops">Section A.4</a>). On one machine the set took
         between 12 and 24 seconds; the port to Scaly, with the outfit
         unchanged, set it there in less than one, in 141 pages.</p>
@@ -336,35 +359,42 @@ dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
 </section>
 <section id="docbook-html" class="section">
 <h2 class="title"><span class="label">7.3. </span>HTML</h2>
-<p class="para"><span id="docbook-html-indexterm-1" class="indexterm"></span><span id="docbook-html-indexterm-2" class="indexterm"></span>Neither set gives usable HTML. The stylesheets write an element of
-      HTML with the flow object class <code class="literal">element</code> and its
-      attributes with <code class="literal">attributes:</code>, and this
-      characteristic is taken and not written
+<p class="para"><span id="docbook-html-indexterm-1" class="indexterm"></span><span id="docbook-html-indexterm-2" class="indexterm"></span>The stylesheets write an element of HTML with the flow object class
+      <code class="literal">element</code> and its attributes with
+      <code class="literal">attributes:</code>
       (<a class="xref" href="generate.html#generate-attributes">Section 3.5</a>). With the outfit's
-      stylesheet for HTML in place of the one for print, and
-      <code class="option"><span class="nb">-t s</span>gml</code>, a page begins like this:</p>
+      stylesheet for HTML in place of the one for print, the same two
+      changes, and <code class="option"><span class="nb">-t s</span>gml</code>, the article above becomes
+      <code class="filename made">index.html</code>, with its style sheet
+      and its script beside it. It begins like this:</p>
 <pre class="screen">
-&#60;!DOCTYPE html&#62;&#60;html&#62;
+&#60;!DOCTYPE html&#62;&#60;html lang="en"&#62;
 &#60;head&#62;
-&#60;meta&#62;
-&#60;meta&#62;
+&#60;meta charset="utf-8"&#62;
+&#60;meta name="viewport" content="width=device-width, initial-scale=1"&#62;
 &#60;title&#62;Tides at the Harbour&#60;/title&#62;
-&#60;meta&#62;
-&#60;link&#62;
-&#60;script&#62;&#60;/script&#62;
+&#60;meta name="generator" content="dazy stylesheets for DocBook, dazzle"&#62;
+&#60;link rel="stylesheet" href="dazy.css"&#62;
+&#60;script src="dazy-search.js" defer="defer"&#62;&#60;/script&#62;
 &#60;/head&#62;
-&#60;body&#62;
-&#60;header&#62;
-&#60;a&#62;Skip to the text&#60;/a&#62;
-&#60;nav&#62;&#60;ol&#62;&#60;li&#62;&#60;span&#62;Tides at the Harbour&#60;/span&#62;</pre>
-<p class="para">The structure and the text are there; no link has an address,
-      and there is no style sheet and no class. Two more things the outfit
-      asks for are missing. The output type
+&#60;body class="page article"&#62;
+&#60;header class="page-top"&#62;
+&#60;a class="skip" href="#text"&#62;Skip to the text&#60;/a&#62;</pre>
+<p class="para">The structure, the text, the classes and the links are there. Two
+      things the outfit asks for are missing. The output type
       <code class="literal">sgml<span class="nb">-h</span>tml</code>, which writes line ends the way HTML
       takes them, is accepted, but dazzle-net writes as with
-      <code class="literal">sgml</code>. And the flow object class
-      <code class="literal">file<span class="nb">-c</span>opy</code>, which copies the pictures, is not
-      there.</p>
+      <code class="literal">sgml</code>: a line end stands behind every end tag, and
+      a browser shows it as a space, before a comma for instance. And the
+      flow object class <code class="literal">file<span class="nb">-c</span>opy</code>, which copies the
+      pictures, is not there: copy them yourself. Only this article was
+      tried, no book.</p>
+<p class="para">Walsh's stylesheet for HTML, tried with
+      <code class="filename">docs<span class="nb">/d</span>azzle.xml</code>, <code class="option"><span class="nb">-t s</span>gml</code> and
+      <code class="option"><span class="nb">-V n</span>ochunks</code>, writes the chapters with their classes
+      to the standard output, without <code class="literal">html</code> and
+      <code class="literal">head</code> around them, and with many
+      messages.</p>
 </section>
 <section id="docbook-which" class="section">
 <h2 class="title"><span class="label">7.4. </span>Which Way to Take</h2>

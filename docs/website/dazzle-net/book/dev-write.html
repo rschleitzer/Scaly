@@ -46,23 +46,26 @@
 <li class="section"><a href="dev-write.html#dev-write-must"><span class="label">5.9. </span>What Must Hold</a><ol>
 <li class="section"><a href="dev-write.html#dev-write-as-measured"><span class="label">5.9.1. </span>A Text Is Drawn as Wide as It Was Measured</a></li>
 <li class="section"><a href="dev-write.html#dev-write-resolver-first"><span class="label">5.9.2. </span>The Resolver of the Program Comes First</a></li>
-<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.3. </span>A File That Stands In Says What It Lacks</a></li>
-<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.4. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</a></li>
-<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.5. </span>A Link Is Known by Its Object, Not by Its Address</a></li>
-<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.6. </span>Only Annotations Turn y Over</a></li>
-<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.7. </span>A Label Goes On from the Number That Is Printed</a></li>
-<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.8. </span>The Stream Belongs to the Caller</a></li>
-<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.9. </span>A Document without a Page Is an Error, and Not Ours</a></li>
+<li class="section"><a href="dev-write.html#dev-write-names"><span class="label">5.9.3. </span>A Font Is Known by What Its File Says, Not by the Name of the File</a></li>
+<li class="section"><a href="dev-write.html#dev-write-linux"><span class="label">5.9.4. </span>On Linux There Is Always a Font, or the Run Ends and Says What to Do</a></li>
+<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.5. </span>A File That Stands In Says What It Lacks</a></li>
+<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.6. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</a></li>
+<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.7. </span>A Link Is Known by Its Object, Not by Its Address</a></li>
+<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.8. </span>Only Annotations Turn y Over</a></li>
+<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.9. </span>A Label Goes On from the Number That Is Printed</a></li>
+<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.10. </span>The Stream Belongs to the Caller</a></li>
+<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.11. </span>A Document without a Page Is an Error, and the File Stays</a></li>
 </ol>
 </li>
 </ol>
 </nav>
-<p class="para"><span id="dev-write-indexterm-1" class="indexterm"></span><span id="dev-write-indexterm-2" class="indexterm"></span>The layout ends with pages full of operations. Three small files
+<p class="para"><span id="dev-write-indexterm-1" class="indexterm"></span><span id="dev-write-indexterm-2" class="indexterm"></span>The layout ends with pages full of operations. Four small files
     make a PDF of them: <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfRenderer.cs</code> turns
     every operation into a call of PDFsharp,
     <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfFontCache.cs</code> keeps the fonts and
     measures with them, for the layout too, and
-    <code class="filename">src<span class="nb">/p</span>df/<wbr>MacFontResolver.cs</code> finds font files.
+    <code class="filename">src<span class="nb">/p</span>df/<wbr>DirectoryFontResolver.cs</code> and
+    <code class="filename">src<span class="nb">/p</span>df/<wbr>MacFontResolver.cs</code> find font files.
     The structure of the file, the subsets of the fonts and the
     compression are PDFsharp's affair, and this chapter says where the
     one ends and the other begins.</p>
@@ -82,8 +85,12 @@
           balanced column sets, and runs it for the last time
           (<a class="xref" href="dev-layout.html#dev-layout-passes">Section 4.12</a>);</p>
 </li>
+<li class="listitem"><p class="para">throws where the last run has no page
+          (<a class="xref" href="dev-write.html#dev-write-no-page">Section 5.9.11</a>);</p>
+</li>
 <li class="listitem"><p class="para">takes <code class="property">Locations</code> from the last
-          run;</p>
+          run, and has in <code class="property">Warnings</code> the images that
+          could not be had and the families that were replaced;</p>
 </li>
 <li class="listitem"><p class="para">calls <code class="methodname">Write</code> with the pages of the
           last run.</p>
@@ -170,8 +177,9 @@
       tried in their order, <code class="property">Fallbacks</code>. If none is
       there, the first exception becomes a
       <code class="classname">DssslProcessingException</code> with the name of the
-      family. Which family the file has in the end nobody says
-      (<a class="xref" href="install-fonts.html#install-fonts-fallback">Section 4.5, “The Families Tried When One Is Missing” in <cite>Installation</cite></a>). A character the font
+      family. On Windows and macOS nobody says which family the file has
+      in the end (<a class="xref" href="install-fonts.html#install-fonts-fallback">Section 4.5, “The Families Tried When One Is Missing” in <cite>Installation</cite></a>); on Linux a
+      warning does. A character the font
       does not have is not looked for in another one: it is drawn as the
       sign the font has for that, with the width of it.</p>
 <section id="dev-write-resolver" class="section">
@@ -179,10 +187,20 @@
 <p class="para"><span id="dev-write-resolver-indexterm-1" class="indexterm"></span><span id="dev-write-resolver-indexterm-2" class="indexterm"></span><code class="methodname">EnsureFontResolver</code> acts once a process.
         If the program has set a font resolver of its own in PDFsharp, it
         does nothing. On Windows it tells PDFsharp to use the installed
-        fonts. On every other system it sets
-        <code class="classname">MacFontResolver</code>, whatever that system
-        is.</p>
-<p class="para">That resolver knows four directories of macOS and looks in
+        fonts, on macOS it sets
+        <code class="classname">MacFontResolver</code>, and on every other system
+        <code class="classname">DirectoryFontResolver</code> over the directories
+        in which Linux has its fonts.</p>
+<p class="para"><span id="dev-write-resolver-indexterm-3" class="indexterm"></span><span id="dev-write-resolver-indexterm-4" class="indexterm"></span>If <code class="envar">DAZZLE_<wbr>FONTS</code> names directories, separated as
+        those of <code class="envar system">PATH</code> are, a
+        <code class="classname">DirectoryFontResolver</code> looks there first, on
+        Windows and macOS too. A family it does not find there goes on to
+        what the system has: to PDFsharp, to
+        <code class="classname">MacFontResolver</code>, or to the directories of
+        Linux. What this class goes by is said in
+        <a class="xref" href="dev-write.html#dev-write-names">Section 5.9.3</a> and
+        <a class="xref" href="dev-write.html#dev-write-linux">Section 5.9.4</a>.</p>
+<p class="para"><code class="classname">MacFontResolver</code> knows four directories of macOS and looks in
         them for a file <code class="literal">.ttf</code> named after the family
         with <code class="literal">Bold</code>, <code class="literal">Italic</code> or both
         behind it. If there is none, it takes the file named after the
@@ -250,7 +268,8 @@ page 1: 300.0 x 200.0
       The answer may be <code class="literal">null</code>: the file is not there, or
       PDFsharp cannot read it. Then <code class="methodname">GraphicSize</code>
       gives none, and the graphic takes no place and is not in the file.
-      No message says so.</p>
+      The function notes it once a path in <code class="property">Warnings</code>,
+      which the tool prints and the API hands to the caller.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (image file)
   (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> file <span class="a">max-width:</span> <span class="n">60pt</span>))
@@ -265,6 +284,10 @@ page 1: 300.0 x 200.0
     (image <span class="s">"dev-write-nowhere.png"</span>)
     (image <span class="s">"dev-write-fonts.pdf"</span>)
     (<span class="k">make</span> paragraph (literal <span class="s">"below"</span>))))</code></pre>
+<pre class="screen">
+dazzle:W: the graphic "./dev-write-broken.png" cannot be read (what can: PNG,
+    JPEG, BMP): it is left out
+dazzle:W: the graphic "./dev-write-nowhere.png" is not there: it is left out</pre>
 <pre class="screen">
 page 1: 200.0 x 200.0
   image 20.0 20.0 9.6 x 4.8 (40 x 20 pixels)
@@ -343,12 +366,12 @@ without the numbers in the metadata: the same</pre>
       <code class="methodname">EnsureFontResolver</code> has run.</p>
 <p class="para">Several threads can write documents at the same time; 64
       conversions, eight at once, repeated many times, all gave whole
-      files. One gap can be seen in the code:
-      <code class="property">resolverChecked_</code> is set before the resolver is.
-      A second thread that comes in between finds the matter settled and
-      asks PDFsharp for a font with no resolver there. A program that
-      starts with many threads at once sets a resolver itself, or writes
-      one document first.</p>
+      files. <code class="methodname">EnsureFontResolver</code> works under a
+      lock, and <code class="property">resolverChecked_</code> is set last: a
+      second thread that comes in between waits, and does not ask PDFsharp
+      for a font with no resolver there. The table of
+      <code class="classname">DirectoryFontResolver</code> is read once, by the
+      thread that asks for the first font, in the same way.</p>
 </section>
 <section id="dev-write-must" class="section">
 <h2 class="title"><span class="label">5.9. </span>What Must Hold</h2>
@@ -376,22 +399,114 @@ without the numbers in the metadata: the same</pre>
         <code class="methodname">EnsureFontResolver</code> only fills it where it
         is empty, and looks before the first font is made. A library that
         replaced it would take the fonts away from everything else the
-        program does with PDFsharp, and on Linux, where
-        <code class="classname">MacFontResolver</code> finds nothing, would leave
-        it without any. Held by
+        program does with PDFsharp, and with them the font files it brought
+        along for this. <code class="envar">DAZZLE_<wbr>FONTS</code> does not go before it
+        either: it is the wish of whoever starts the program, and the
+        program knows better. Held by
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>fonts-<wbr>resolver.cs</code>.</p>
 </section>
+<section id="dev-write-names" class="section">
+<h3 class="title"><span class="label">5.9.3. </span>A Font Is Known by What Its File Says, Not by the Name of the File</h3>
+<p class="para"><span id="dev-write-names-indexterm-1" class="indexterm"></span><span id="dev-write-names-indexterm-2" class="indexterm"></span><code class="classname">DirectoryFontResolver</code> opens every
+        <code class="literal">.ttf</code> and <code class="literal">.otf</code> file in its
+        directories and what lies under them, and reads two tables of it:
+        the family from <code class="literal">name</code>, in every language it has
+        there, and from <code class="literal">head</code> whether it is bold or
+        italic. The names of the files say little: Linux has
+        <code class="literal">LiberationSans-<wbr>Bold.ttf</code> for the family
+        <code class="literal">Liberation Sans</code>, and a family found by guessing
+        at them would be found on one system and not on the next. Capitals
+        do not count. If two files say the same, the first counts, by the
+        order of the directories and in one directory by that of the
+        paths, so that a page is the same in every run.</p>
+<p class="para">A file PDFsharp cannot use never gets into the table, or the
+        run would end at it although another file would do: a collection
+        (<code class="literal">.ttc</code>), outlines of PostScript, a file that is
+        no font. The table is read when the first font is asked for, and
+        once; a font that is installed later is found by the next
+        process. A directory is read once by its real path, because a link
+        can lead back to where it is.</p>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>directories.cs</code>
+        holds it, on a Mac too: it lays three fonts under names that say
+        nothing beside a file that is none, and asks the class, which is
+        internal, by reflection:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">const</span> string mac = <span class="s">"/System/Library/Fonts/Supplemental/"</span>;
+Directory.CreateDirectory(<span class="s">"dev-fonts/truetype/a"</span>);
+Directory.CreateDirectory(<span class="s">"dev-fonts/opentype"</span>);
+Directory.CreateDirectory(<span class="s">"dev-fonts-none"</span>);
+File.Copy(mac + <span class="s">"Arial.ttf"</span>, <span class="s">"dev-fonts/truetype/a/one.ttf"</span>, <span class="n">true</span>);
+File.Copy(mac + <span class="s">"Arial Bold.ttf"</span>, <span class="s">"dev-fonts/truetype/a/two.ttf"</span>, <span class="n">true</span>);
+File.Copy(mac + <span class="s">"Times New Roman.ttf"</span>, <span class="s">"dev-fonts/opentype/three.TTF"</span>, <span class="n">true</span>);
+File.WriteAllText(<span class="s">"dev-fonts/truetype/a/none.ttf"</span>, <span class="s">"not a font"</span>);
+<span class="k">if</span> (!Directory.Exists(<span class="s">"dev-fonts/back"</span>)) Directory.CreateSymbolicLink(<span class="s">"dev-fonts/back"</span>, <span class="s">"."</span>);
+<span class="k">if</span> (!Directory.Exists(<span class="s">"dev-fonts/again"</span>)) Directory.CreateSymbolicLink(<span class="s">"dev-fonts/again"</span>, <span class="s">"."</span>);
+
+<span class="k">var</span> fonts = Over(<span class="s">"dev-fonts"</span>);
+foreach (<span class="k">var</span> (family, bold, italic) <span class="k">in</span> <span class="k">new</span>[] { (<span class="s">"Arial"</span>, <span class="n">true</span>, <span class="n">false</span>), (<span class="s">"arial"</span>, <span class="n">false</span>, <span class="n">true</span>), (<span class="s">"Garamond"</span>, <span class="n">false</span>, <span class="n">false</span>), (<span class="s">"Courier"</span>, <span class="n">true</span>, <span class="n">false</span>) })
+{
+    <span class="k">var</span> face = fonts.ResolveTypeface(family, bold, italic)!;
+    Console.WriteLine($<span class="s">"{family}{(bold ? "</span> bold<span class="s">" : "</span><span class="s">")}{(italic ? "</span> italic<span class="s">" : "</span><span class="s">")}: {Path.GetFileName(face.FaceName)}"</span>
+        + (face.MustSimulateBold ? <span class="s">", made bold"</span> : <span class="s">""</span>) + (face.MustSimulateItalic ? <span class="s">", made italic"</span> : <span class="s">""</span>));
+}</code></pre>
+<pre class="screen">
+Arial bold: two.ttf
+arial italic: one.ttf, made italic
+Garamond: three.TTF
+Courier bold: two.ttf
+DssslProcessingException: there is no font to set text in. A TrueType font
+    (.ttf) is looked for in dev-fonts-none: install one (on Debian or Ubuntu
+    the package fonts-liberation, on Fedora or AlmaLinux liberation-fonts), or
+    name the directory yours is in with DAZZLE_FONTS</pre>
+</section>
+<section id="dev-write-linux" class="section">
+<h3 class="title"><span class="label">5.9.4. </span>On Linux There Is Always a Font, or the Run Ends and Says What to Do</h3>
+<p class="para"><span id="dev-write-linux-indexterm-1" class="indexterm"></span>The list <code class="property">OfLinux</code> has the directories
+        fontconfig reads on the usual systems, those of the user before
+        those of the machine: <code class="literal">fonts</code> under
+        <code class="envar system">XDG_DATA_HOME</code>,
+        <code class="filename made">~<span class="nb">/.</span>local/<wbr>share/<wbr>fonts</code>,
+        <code class="filename made">~<span class="nb">/.</span>fonts</code>,
+        <code class="literal">fonts</code> under each directory of
+        <code class="envar system">XDG_DATA_DIRS</code>,
+        <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>,
+        <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code> and
+        <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>X11/<wbr>fonts</code>. The
+        configuration of fontconfig itself is not read. Before all of them
+        come those of <code class="envar">DAZZLE_<wbr>FONTS</code>.</p>
+<p class="para">A server seldom has the family a stylesheet names. So there are
+        three lists of families that stand in, <code class="property">Sans</code>,
+        <code class="property">Serif</code> and <code class="property">Mono</code>, and the
+        name that was asked for decides which is gone through first. In
+        each, those come first that are as wide as Arial, Times New Roman
+        and Courier New: a line then breaks where it does with the font
+        itself. A family with other widths does not go before them. If
+        none of the three lists has anything, whatever is there is taken.
+        <code class="methodname">Taken</code> tells
+        <code class="classname">PdfFontCache</code> what it was, for the
+        warning.</p>
+<p class="para">Without a single font <code class="methodname">Require</code> ends the
+        run, before PDFsharp is asked, whose message would name a family
+        and not the cause. The sentence names the directories that were
+        looked in and the packages to install. The last three lines of the
+        output above hold the standing in and this sentence. The list of
+        the directories is held by no example, since the facts of the PDFs
+        are held on a Mac: whoever changes it tries it in a container of a
+        system with fonts and in one without.</p>
+</section>
 <section id="dev-write-simulated" class="section">
-<h3 class="title"><span class="label">5.9.3. </span>A File That Stands In Says What It Lacks</h3>
+<h3 class="title"><span class="label">5.9.5. </span>A File That Stands In Says What It Lacks</h3>
 <p class="para">When <code class="classname">MacFontResolver</code> takes the plain
         file of a family for its bold or italic face, it hands both wishes
         on with it, and PDFsharp draws the difference. Without them the
         bold text of such a family looks like the rest, and no error
-        points to it. Held by
-        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>fonts.cmd</code>.</p>
+        points to it. <code class="classname">DirectoryFontResolver</code> does
+        the same where a face is missing. Held by
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>fonts.cmd</code> and
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>directories.cs</code>.</p>
 </section>
 <section id="dev-write-dashes" class="section">
-<h3 class="title"><span class="label">5.9.4. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</h3>
+<h3 class="title"><span class="label">5.9.6. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</h3>
 <p class="para"><span id="dev-write-dashes-indexterm-1" class="indexterm"></span>The layout says dashes in points. PDFsharp wants them as
         multiples of the width of the pen, so <code class="methodname">Pen</code>
         divides, and the offset too. A pattern of one or three lengths
@@ -408,7 +523,7 @@ without the numbers in the metadata: the same</pre>
   link 36.7 20.0 15.6 x 12.0 opens https://example.org/</pre>
 </section>
 <section id="dev-write-link-object" class="section">
-<h3 class="title"><span class="label">5.9.5. </span>A Link Is Known by Its Object, Not by Its Address</h3>
+<h3 class="title"><span class="label">5.9.7. </span>A Link Is Known by Its Object, Not by Its Address</h3>
 <p class="para"><span id="dev-write-link-object-indexterm-1" class="indexterm"></span>The builder makes one <code class="classname">PdfLink</code> for
         each link flow object, and <code class="methodname">SetAtoms</code>
         compares the objects. Two links side by side to one address, two
@@ -420,7 +535,7 @@ without the numbers in the metadata: the same</pre>
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>links.cmd</code>.</p>
 </section>
 <section id="dev-write-turned-once" class="section">
-<h3 class="title"><span class="label">5.9.6. </span>Only Annotations Turn y Over</h3>
+<h3 class="title"><span class="label">5.9.8. </span>Only Annotations Turn y Over</h3>
 <p class="para">Everything that goes through the drawing surface keeps the y of
         the layout. What is put into the page of the PDF past the surface
         counts from the lower edge, and gives the lower corner of its
@@ -429,7 +544,7 @@ without the numbers in the metadata: the same</pre>
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>06-<wbr>text/<wbr>text-<wbr>link.cmd</code>.</p>
 </section>
 <section id="dev-write-label-number" class="section">
-<h3 class="title"><span class="label">5.9.7. </span>A Label Goes On from the Number That Is Printed</h3>
+<h3 class="title"><span class="label">5.9.9. </span>A Label Goes On from the Number That Is Printed</h3>
 <p class="para">The number in an entry of the page labels is
         <code class="property">Number</code> of the page, not 1. Otherwise the
         viewer calls a page 1 whose footer says 2. Held by
@@ -438,42 +553,56 @@ without the numbers in the metadata: the same</pre>
         together.</p>
 </section>
 <section id="dev-write-stream" class="section">
-<h3 class="title"><span class="label">5.9.8. </span>The Stream Belongs to the Caller</h3>
+<h3 class="title"><span class="label">5.9.10. </span>The Stream Belongs to the Caller</h3>
 <p class="para"><span id="dev-write-stream-indexterm-1" class="indexterm"></span>The stream is written and left open;
         <code class="methodname">GeneratePdfBytes</code> itself reads it
-        afterwards. It has to be one that can tell its position and go
-        back, because PDFsharp asks for it. A stream that only goes
-        forward, a compressed one or the answer of a web server, is a
-        <code class="code">NotSupportedException</code>: a program with such a stream takes the bytes
-        and copies them. Held by
+        afterwards. It need not be one that can go back. PDFsharp asks for
+        the position and goes back, so
+        <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> looks at
+        <code class="code">CanSeek</code>, and for a stream that only goes forward, a
+        compressed one or the answer of a web server, it writes the PDF
+        into memory first and copies it. Whoever calls
+        <code class="methodname">PdfRenderer<wbr>.Render</code> itself has to hand over
+        a stream that can. Held by
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>streams.cs</code>,
-        which tries the one and then the other:</p>
+        which writes into the one and then into the other:</p>
 <pre class="screen">
-not supported
+packed, and still open: True
+it holds %PDF-...
 written, and still open: True</pre>
 </section>
 <section id="dev-write-no-page" class="section">
-<h3 class="title"><span class="label">5.9.9. </span>A Document without a Page Is an Error, and Not Ours</h3>
-<p class="para"><span id="dev-write-no-page-indexterm-1" class="indexterm"></span>A page sequence that shows nothing makes no page, and PDFsharp
-        refuses to save a document without one. Neither
-        <code class="methodname">Render</code> nor its callers look for that. The
-        exception is PDFsharp's, not a
-        <code class="classname">DssslProcessingException</code>; the tool ends
-        with a stack trace and leaves the empty file it had
-        created:</p>
+<h3 class="title"><span class="label">5.9.11. </span>A Document without a Page Is an Error, and the File Stays</h3>
+<p class="para"><span id="dev-write-no-page-indexterm-1" class="indexterm"></span>There are two ways to have no page. The stylesheet makes no page
+        sequence: then <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> throws
+        before it sets anything. Or no page sequence has anything that can
+        be set: then <code class="methodname">Render</code> throws after the
+        layout, before PDFsharp is asked to save a document without pages,
+        which it refuses with an exception of its own. Both are a
+        <code class="classname">DssslProcessingException</code> that says which it
+        was. If either came back in silence, a caller would take an empty
+        file for a PDF.</p>
+<p class="para">A file is opened only when the PDF is there, in
+        <code class="methodname">Finish</code> without an argument as in
+        <code class="methodname">GeneratePdf</code> with a path, so an error
+        destroys nothing:</p>
 <pre class="programlisting">
-<code class="language-sh">{ dazzle -t pdf -o dev-write-empty.pdf -d dev-write-empty.dsl \
-  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-layout.xml <span class="n">2</span>&#62; dev-write-empty.log; } <span class="n">2</span>&#62; /dev/null
+<code class="language-sh"><span class="k">echo</span> <span class="s">"the PDF of yesterday"</span> &#62; dev-write-empty.pdf
+dazzle -t pdf -o dev-write-empty.pdf -d dev-write-empty.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-layout.xml
 <span class="k">echo</span> <span class="s">"[exit $?]"</span>
-head -<span class="n">1</span> dev-write-empty.log
-wc -c &#60; dev-write-empty.pdf | tr -d <span class="s">' '</span></code></pre>
+cat dev-write-empty.pdf
+rm dev-write-empty.pdf</code></pre>
 <pre class="screen">
-[exit 134]
-Unhandled exception. System.InvalidOperationException: Cannot save a PDF document with no pages.
-0</pre>
-<p class="para">A document with no page sequence at all is another case:
-        <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> returns before
-        anything is written.</p>
+dazzle:E: there is no page: the page sequence has nothing in it that can be
+    set: dev-write-empty.pdf is not written
+[exit 1]
+the PDF of yesterday</pre>
+<p class="para">Held by this example, by
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>05-<wbr>pages/<wbr>pages-<wbr>empty.cmd</code>, which
+        has the first way too, and for the API by
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>09-<wbr>library/<wbr>library-<wbr>errors.cs</code> and
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>09-<wbr>library/<wbr>library-<wbr>file.cs</code>.</p>
 </section>
 </section>
 </section>

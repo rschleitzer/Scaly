@@ -85,7 +85,9 @@
 <pre class="screen">
 dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
     letter-spacing
-[exit 0]</pre>
+dazzle:ref-extensions-declare.dsl:20:20:W: "undeclared:" is no characteristic
+    of "paragraph", and it is ignored
+[exit 1]</pre>
 <pre class="screen">
   text 40.0-70.0 y 49.9 Arial 10: "abcdef"
   text 40.0-95.0 y 61.9 Arial 10: "a b c d e f"
@@ -97,13 +99,15 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
       dem anderen Namen. Die übrigen zeigen, was schiefgeht:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><span id="ref-extensions-declaring-indexterm-5" class="indexterm"></span>Ein falsch geschriebener Bezeichner ist kein Fehler. Das Merkmal
+<li class="listitem"><p class="para"><span id="ref-extensions-declaring-indexterm-5" class="indexterm"></span>Ein falsch geschriebener Bezeichner ist kein Fehler und wird nicht
+          gemeldet, denn das Stylesheet kann auch für ein anderes Programm
+          gedacht sein. Das Merkmal
           ist dann eines, das das Programm nicht hat: Es darf angegeben
           werden, nimmt jeden Wert an und bewirkt nichts. Bleibt eine
           Erweiterung ohne Wirkung, ist ihr Bezeichner das Erste, was man
           sich ansieht.</p>
 </li>
-<li class="listitem"><p class="para">Dasselbe gilt für ein Merkmal, das gar nicht deklariert ist, und in Jade für die hier aufgeführten: Ein Stylesheet, das sie deklariert, läuft dort ohne sie.</p>
+<li class="listitem"><p class="para">Dasselbe gilt für ein Merkmal, das gar nicht deklariert ist, doch dann besagt eine Warnung, dass es keines ist, und in Jade für die hier aufgeführten: Ein Stylesheet, das sie deklariert, läuft dort ohne sie.</p>
 </li>
 <li class="listitem"><p class="para">Ein Wert der falschen Art, hier eine Zeichenkette statt einer
           Länge, wird gemeldet, wenn das Merkmal bekannt ist, und nicht
@@ -111,7 +115,8 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
 </li>
 <li class="listitem"><p class="para">Ist eine Flow-Objekt-Klasse nicht bekannt, ihres Bezeichners
           wegen oder weil die Deklaration fehlt, so wird ihr Inhalt gesetzt
-          wie der einer <code class="literal">sequence</code>. Die Merkmale der
+          wie der einer <code class="literal">sequence</code>; eine Warnung gibt es nur
+          bei der fehlenden Deklaration. Die Merkmale der
           Klasse werden übergangen. Ein geerbtes Merkmal, das an ihr
           angegeben ist, etwa <code class="literal">font<span class="nb">-s</span>ize</code>, gilt nur, bis
           das nächste Flow-Objekt endet, ob es darin steht oder
@@ -119,7 +124,7 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
 </li>
 <li class="listitem"><p class="para">Fehlt in einem <code class="literal">declare-<wbr>characteristic</code> der
           Anfangswert, so geht der Engine der Rest des Stylesheets
-          verloren, ohne Meldung.</p>
+          verloren. Eine Warnung nennt die Stelle der Deklaration.</p>
 </li>
 </ul>
 </div>
@@ -148,8 +153,8 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
       haben die öffentlichen Bezeichner, die sie in Jade haben; Stylesheets
       für Jade brauchen also keine Änderung. Wie die Klassen verwendet
       werden, steht in <a class="xref" href="generate.html">Kapitel 3</a>. Die hier genannten
-      Merkmale werden nicht geerbt, und ihre Werte sind
-      Zeichenketten.</p>
+      Merkmale werden nicht geerbt, und ihre Werte sind Zeichenketten,
+      ausgenommen der von <code class="literal">attributes</code>.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">declare-flow-object-class</span> directory
   <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
@@ -194,17 +199,20 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
 <div class="varlistentry">
 <dt class="term"><code class="literal">element</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-5" class="indexterm"></span>schreibt seinen Inhalt zwischen das Start-Tag und das End-Tag
-            eines Elements mit dem Namen <code class="literal">gi</code>. Es nimmt
-            auch <code class="literal">attributes</code> an, eine Liste, schreibt
-            aber keines der Attribute.</p>
+            eines Elements mit dem Namen <code class="literal">gi</code>.
+            <code class="literal">attributes</code> ist die Liste seiner Attribute,
+            jedes eine Liste aus zwei Zeichenketten, dem Namen und dem Wert:
+            <code class="literal">'(("id" "one"))</code>. Im Wert werden
+            <code class="literal">&#38;</code> und das Anführungszeichen als Entitäten
+            geschrieben.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">empty-<wbr>element</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-6" class="indexterm"></span>schreibt das eine Tag eines leeren Elements mit dem Namen
             <code class="literal">gi</code>, für <code class="option"><span class="nb">-t x</span>ml</code> mit einem
-            Schrägstrich am Ende. Auch von seinen
-            <code class="literal">attributes</code> wird nichts geschrieben.</p>
+            Schrägstrich am Ende. <code class="literal">attributes</code> gibt man
+            wie bei <code class="literal">element</code> an.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -239,14 +247,14 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
     (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"page.xml"</span>
       (<span class="k">make</span> document-type <span class="a">name:</span> <span class="s">"page"</span> <span class="a">system-id:</span> <span class="s">"page.dtd"</span>)
       (<span class="k">make</span> processing-instruction <span class="a">data:</span> <span class="s">"page break"</span>)
-      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"page"</span>
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"page"</span> <span class="a">attributes:</span> '((<span class="s">"id"</span> <span class="s">"one"</span>) (<span class="s">"title"</span> <span class="s">"a &#38; b"</span>))
         (literal <span class="s">"a &#60; b "</span>)
         (<span class="k">make</span> entity-ref <span class="a">name:</span> <span class="s">"who"</span>)
-        (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"rule"</span>)
+        (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"rule"</span> <span class="a">attributes:</span> '((<span class="s">"width"</span> <span class="s">"3"</span>)))
         (<span class="k">make</span> formatting-instruction <span class="a">data:</span> <span class="s">"1 &#60; 2 &#38; 3"</span>)))))</code></pre>
 <pre class="screen">
 &#60;!DOCTYPE page SYSTEM "page.dtd"&#62;&#60;?page break?&#62;
-&#60;page&#62;a &#38;lt; b &#38;who;&#60;rule/&#62;
+&#60;page id="one" title="a &#38;amp; b"&#62;a &#38;lt; b &#38;who;&#60;rule width="3"/&#62;
 1 &#60; 2 &#38; 3&#60;/page&#62;</pre>
 </section>
 <section id="ref-extensions-characteristics" class="section">
@@ -523,9 +531,11 @@ page 2: 300.0 x 200.0
 <div class="varlistentry">
 <dt class="term"><code class="literal">read<span class="nb">-e</span>ntity</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-procedures-indexterm-4" class="indexterm"></span>der Text einer Datei, die ihr Argument nennt, als
-            Zeichenkette. Nur der Befehl hat diese Prozedur: Ruft ein
-            Programm sie über die Bibliothek auf, liefert sie
-            nichts.</p>
+            Zeichenkette. Ein Name ohne Verzeichnis wird zuerst neben dem
+            Katalog gesucht, den ein Programm der Bibliothek nennt, dann
+            unter den Dateien, die mit dazzle-net kommen, dann im aktuellen
+            Verzeichnis. Gibt es keine solche Datei, geht die Regel, die
+            danach verlangt, ohne Meldung verloren.</p>
 </dd>
 </div>
 <div class="varlistentry">

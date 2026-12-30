@@ -73,7 +73,8 @@
           and <code class="literal">sgml<span class="nb">-p</span>arse</code>: a run reads one
           document.</p>
 </li>
-<li class="listitem"><p class="para">The rest: <code class="literal">error</code>,
+<li class="listitem"><p class="para">The rest: <code class="literal">display<span class="nb">-s</span>ize</code>,
+          <code class="literal">error</code>,
           <code class="literal">time</code>,
           <code class="literal">sosofo-<wbr>label</code>,
           <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>, languages and what
@@ -82,9 +83,9 @@
 </li>
 </ul>
 </div>
-<p class="para">A name without a definition is not reported. It stands for a
-      procedure that gives back its first argument, so a missing
-      <code class="literal">max</code> does not stop anything and gives a wrong
+<p class="para">A name without a definition is told by a warning, and the run goes
+      on: the name stands for a procedure that gives back its first
+      argument, so a missing <code class="literal">max</code> gives a wrong
       number:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">element</span> any
@@ -95,6 +96,14 @@
     (line <span class="s">"(expt 2 10)"</span> (expt <span class="n">2</span> <span class="n">10</span>))
     (line <span class="s">"(no-such-name 42)"</span> (no-such-name <span class="n">42</span>))))</code></pre>
 <pre class="screen">
+dazzle:not-here-procedures.dsl:14:23:W: "max" is not defined: a call of it
+    gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:15:29:W: "quotient" is not defined: a call of
+    it gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:16:25:W: "expt" is not defined: a call of it
+    gives its first argument, and in a condition it is true
+dazzle:not-here-procedures.dsl:17:31:W: "no-such-name" is not defined: a call
+    of it gives its first argument, and in a condition it is true
 [exit 0]
 (max 3 7) 3
 (quotient 17 5) 17
@@ -112,23 +121,13 @@
           of one of the engine's: the definition is taken without a
           message and not used. Give it another name.</p>
 </li>
-<li class="listitem"><p class="para"><span id="not-here-language-indexterm-4" class="indexterm"></span>An indent or another length that was written as a bare length,
-          <code class="literal">start-<wbr>indent: 5pt</code>, or that nobody has set,
-          cannot be computed with further in:
-          <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> has no
-          effect then. Written as an expression,
-          <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, it can. For the
-          initial value,
-          <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code>
-          helps.</p>
-</li>
 <li class="listitem"><p class="para"><code class="literal">(with<span class="nb">-m</span>ode #f ...)</code>, back to the initial
           mode, is not read, and the whole form it stands in is
-          lost.</p>
+          lost, with a warning.</p>
 </li>
-<li class="listitem"><p class="para">No value from the command line, only a switch with
-          <code class="option"><span class="nb">-i</span></code>
-          (<a class="xref" href="command.html#command-values">Section 2.5</a>).</p>
+<li class="listitem"><p class="para">No argument of the library for a value a stylesheet is to
+          have, as the command has with <code class="option"><span class="nb">-V</span></code>; a small
+          stylesheet does it (<a class="xref" href="library.html#library-builtins">Section 8.6</a>).</p>
 </li>
 <li class="listitem"><p class="para">The transformation language of the standard is not
           there.</p>
@@ -160,14 +159,14 @@
 <li class="listitem"><p class="para">Of the page model, one region a page and one level of
           columns (<a class="xref" href="pages.html#pages-models">Section 4.5</a>).</p>
 </li>
-<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-4" class="indexterm"></span>No formulas. A fraction with its numerator and denominator stops the run
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-4" class="indexterm"></span>No formulas. A fraction with its numerator and denominator is an error and gives no PDF
           (<a class="xref" href="ref-classes.html#ref-classes-stops">Section A.4</a>).</p>
 </li>
 <li class="listitem"><p class="para">No frame around a <code class="literal">box</code>, no vertical
           rules (<a class="xref" href="ref-classes.html">Appendix A</a>).</p>
 </li>
 <li class="listitem"><p class="para"><span id="not-here-pages-indexterm-5" class="indexterm"></span>No GIF, TIFF or SVG. A picture that cannot be read, or is
-          missing, is left out without a message
+          missing, is left out with a warning
           (<a class="xref" href="tables.html#tables-graphics-formats">Section 6.7.1</a>).</p>
 </li>
 <li class="listitem"><p class="para">No language or writing direction: no text from right to
@@ -190,7 +189,7 @@
 <li class="listitem"><p class="para"><span id="not-here-pdf-indexterm-7" class="indexterm"></span>No encryption and no signature by a stylesheet or an
           argument. A program can open the finished bytes with PDFsharp
           and add what PDFsharp can do
-          (<a class="xref" href="library.html#library-locations">Section 8.6</a>).</p>
+          (<a class="xref" href="library.html#library-locations">Section 8.8</a>).</p>
 </li>
 <li class="listitem"><p class="para">Not the same bytes twice: the file has its date in
           it.</p>
@@ -205,13 +204,13 @@
 <li class="listitem"><p class="para"><span id="not-here-output-indexterm-1" class="indexterm"></span><span id="not-here-output-indexterm-2" class="indexterm"></span>No RTF, TeX, MIF, HTML or flow object tree, the other outputs of
           OpenJade (<a class="xref" href="command.html#command-type">Section 2.3</a>).</p>
 </li>
-<li class="listitem"><p class="para">No attributes from <code class="literal">attributes:</code>; tags are
-          written with <code class="literal">formatting-<wbr>instruction</code>
-          (<a class="xref" href="generate.html#generate-attributes">Section 3.5</a>). What stands outside a
-          file loses its end (<a class="xref" href="command.html#command-output">Section 2.6</a>).</p>
+<li class="listitem"><p class="para">No output type for HTML: <code class="literal">sgml<span class="nb">-h</span>tml</code> is
+          accepted and writes as <code class="literal">sgml</code> does
+          (<a class="xref" href="docbook.html#docbook-html">Section 7.3</a>). No class that copies a
+          file.</p>
 </li>
 <li class="listitem"><p class="para">No interface for text in the library
-          (<a class="xref" href="library.html#library-text">Section 8.10</a>).</p>
+          (<a class="xref" href="library.html#library-text">Section 8.12</a>).</p>
 </li>
 <li class="listitem"><p class="para">No program that only checks a document or a stylesheet, no
           support in an editor.</p>
@@ -244,8 +243,7 @@
 <td class="entry">nothing; on Linux glibc 2.34 or newer</td>
 </tr>
 <tr class="row"><td class="entry">Systems</td>
-<td class="entry">wherever .NET 10 runs; for PDF on Linux the fonts have to
-              be provided (<a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>)</td>
+<td class="entry">wherever .NET 10 runs</td>
 <td class="entry">built for macOS, Linux and Windows, each for two
               processors</td>
 </tr>
@@ -263,7 +261,7 @@
               <code class="literal">canvas</code></td>
 </tr>
 <tr class="row"><td class="entry">Attributes of elements written</td>
-<td class="entry">no</td>
+<td class="entry">yes</td>
 <td class="entry">yes; <code class="literal"><span class="nb">-t</span> sgml<span class="nb">-h</span>tml</code> for pages of
               HTML</td>
 </tr>
@@ -284,17 +282,18 @@
               the option <code class="option"><span class="nb">-2</span></code></td>
 </tr>
 <tr class="row"><td class="entry">An undefined name</td>
-<td class="entry">no message</td>
+<td class="entry">a warning with its place, status 0</td>
 <td class="entry">an error with its place, status 1</td>
 </tr>
 <tr class="row"><td class="entry">A value with <code class="option"><span class="nb">-V</span></code></td>
-<td class="entry">no effect; <code class="option"><span class="nb">-i</span></code> as a switch</td>
+<td class="entry">defines the name; not in the library</td>
 <td class="entry">defines the name</td>
 </tr>
 <tr class="row"><td class="entry">Fonts</td>
-<td class="entry">embedded, only the characters used; on macOS and Linux
-              found by the name of the file, on Windows six families; or
-              what a resolver in your program gives</td>
+<td class="entry">embedded, only the characters used; on Linux and in
+              directories of your own found by the family name in the file,
+              on macOS by the name of the file, on Windows six
+              families</td>
 <td class="entry">embedded, only the characters used; found by the
               family name in the file; standard fonts where there is
               none</td>

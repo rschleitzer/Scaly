@@ -120,11 +120,11 @@
   text 176.3-236.9 y 93.4 Times New Roman 12: "back-slanted"
   text 72.0-134.8 y 105.9 Arial 10: "another family"</pre>
 <p class="para"><span id="text-fonts-indexterm-8" class="indexterm"></span>A
-      family that is not found is no error and gives no message: the
-      text is set in the first family that is found of Arial, Helvetica,
-      Liberation Sans, DejaVu Sans, Noto Sans and Times New Roman, as the
-      last line shows. Only where none of them is there either does the
-      run fail. Where the fonts come from is told in
+      family that is not found is no error: the text is set in another, on
+      macOS and Windows in Arial and without a message, as the last line
+      shows, on Linux in one of the same kind and with a warning. Only
+      where there is no font to take does the run fail. Where the fonts
+      come from, and how you give the program your own, is told in
       <a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>.</p>
 <p class="para"><span id="text-fonts-indexterm-9" class="indexterm"></span><span id="text-fonts-indexterm-10" class="indexterm"></span><span id="text-fonts-indexterm-11" class="indexterm"></span>A
       text is set character by character with the widths of the font:
@@ -183,19 +183,48 @@
       the area the paragraph is in: the body of the page, a column, the
       content of a table cell. They are inherited, and a stylesheet that
       wants a list to stand further in than the text around it adds to
-      <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>. That sum works only
-      over an indent that was itself written as an expression: under
-      <code class="literal">start-<wbr>indent: 5pt</code>, or where nobody has set one,
-      <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> is lost
-      without a message, and the inherited indent stays. So write
-      <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, and put
-      <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code>
-      at the head of the stylesheet; <code class="literal">end<span class="nb">-i</span>ndent</code> needs
-      the same.
+      <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>. For that sum to work,
+      the stylesheet says <code class="literal">(define %corrected-<wbr>layout% #t)</code>
+      (<a class="xref" href="pages.html#pages-corrected">Section 4.9</a>).
       <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent</code> is added to the start
       indent in the first line; below 0 it lets that line hang
       out.</p>
-<p class="para"><span id="text-indents-indexterm-6" class="indexterm"></span><span id="text-indents-indexterm-7" class="indexterm"></span><span id="text-indents-indexterm-8" class="indexterm"></span>Between
+<p class="para"><span id="text-indents-indexterm-6" class="indexterm"></span><span id="text-indents-indexterm-7" class="indexterm"></span>A group within a group, each 14pt further in than what is around
+      it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span>        <span class="n">10pt</span>
+    <span class="a">start-indent:</span>     <span class="n">5pt</span>
+    (process-children)))
+
+(<span class="k">element</span> block
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">14pt</span>)
+    (process-children)))
+
+(<span class="k">element</span> p</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o text-inherited.pdf -d text-inherited.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> text-inherited.xml
+dazzle -V %corrected-layout% -t pdf -o text-inherited-corrected.pdf \
+  -d text-inherited.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> text-inherited.xml</code></pre>
+<p class="para">The second command has the switch, and the groups stand where they
+      are meant to:</p>
+<pre class="screen">
+  text 77.0-133.1 y 81.9 Arial 10: "at five points"
+  text 91.0-169.9 y 93.9 Arial 10: "fourteen further in"
+  text 105.0-171.7 y 105.9 Arial 10: "and once more"</pre>
+<p class="para">The first has not. The start indent outside was written as a bare
+      length, the sums are lost, and all lines stand at 77. The program says
+      so:</p>
+<pre class="screen">
+dazzle:W: (+ ...) is given an inherited length that was specified as a bare
+    length, and the engine cannot compute with it: the characteristic it
+    stands in is lost (first at an element "block"); (define
+    %corrected-layout% #t) mends it</pre>
+<p class="para"><span id="text-indents-indexterm-8" class="indexterm"></span><span id="text-indents-indexterm-9" class="indexterm"></span><span id="text-indents-indexterm-10" class="indexterm"></span>Between
       the indents <code class="literal">quadding</code> places the line:</p>
 <div class="variablelist">
 <dl>
@@ -250,17 +279,18 @@
   text 50.0-117.8 y 131.9 Arial 10: "and runs away."
   text 60.0-201.2 y 149.9 Arial 10: "The quick brown fox jumps over"
   text 70.0-194.5 y 161.9 Arial 10: "the lazy dog and runs away."</pre>
-<p class="para"><span id="text-indents-indexterm-9" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>
+<p class="para"><span id="text-indents-indexterm-11" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>
       and <code class="literal">last<span class="nb">-l</span>ine-<wbr>end-<wbr>indent</code> are passed over: the
       last line of a justified paragraph is always at the start, that of
       any other stands as the lines before it.</p>
-<p class="para"><span id="text-indents-indexterm-10" class="indexterm"></span><span id="text-indents-indexterm-11" class="indexterm"></span>A
+<p class="para"><span id="text-indents-indexterm-12" class="indexterm"></span><span id="text-indents-indexterm-13" class="indexterm"></span>A
       length that is a share of <code class="literal">(display<span class="nb">-s</span>ize)</code> does
-      not work here: with <code class="literal">(* 0.5 (display<span class="nb">-s</span>ize))</code> the
-      characteristic is lost without a message, and the flow object has
-      the value it inherits. <code class="literal">(display<span class="nb">-s</span>ize)</code> by itself
-      is reported as an invalid value. Say such an indent as a
-      length.</p>
+      not work: the engine does not have this procedure of the standard, and
+      a warning says that it is not defined. With
+      <code class="literal">(* 0.5 (display<span class="nb">-s</span>ize))</code> the characteristic is lost,
+      and the flow object has the value it inherits.
+      <code class="literal">(display<span class="nb">-s</span>ize)</code> by itself is an error besides, an
+      invalid value. Say such an indent as a length.</p>
 </section>
 <section id="text-spacing" class="section">
 <h2 class="title"><span class="label">5.4. </span>The Height of a Line</h2>
@@ -439,30 +469,23 @@ page 3: 300.0 x 90.0
       the backend begins; the standard begins with
       <code class="literal">'preserve</code>. <code class="literal">'ignore</code> does the
       same as <code class="literal">'collapse</code>.</p>
-<aside class="important" role="note">
-<p class="title">Important</p>
-<p class="para"><span id="text-white-indexterm-3" class="indexterm"></span><span id="text-white-indexterm-4" class="indexterm"></span>That
-        holds for an XML document. In an SGML document a line end
-        within the text of a paragraph is dropped instead of being taken
-        for a space, and the last word of a line and the first of the
-        next are set as one. A space before the line end or at the
-        beginning of the next line keeps them apart, as does an XML
-        document (<a class="xref" href="command.html#command-xml">Section 2.7</a> says how one is read).</p>
-</aside>
-<p class="para">The same rule, <code class="literal">(element p (make paragraph
-      (process-<wbr>children)))</code>, over an SGML document</p>
+<p class="para"><span id="text-white-indexterm-3" class="indexterm"></span><span id="text-white-indexterm-4" class="indexterm"></span>A
+      line end between two words is a space in an SGML document as in an
+      XML document. At the end of a paragraph it is nothing in an SGML
+      document. The rule <code class="literal">(element p (make paragraph
+      (process-<wbr>children)))</code> over</p>
 <pre class="programlisting">
 <code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> doc [<span class="d">&#60;!ELEMENT</span> doc - - (p+)&#62;<span class="d">&#60;!ELEMENT</span> p - - (<span class="k">#PCDATA)</span>&#62;]&#62;
 &#60;<span class="t">doc</span>&#62;&#60;<span class="t">p</span>&#62;one
 two&#60;/<span class="t">p</span>&#62;&#60;<span class="t">p</span>&#62;one 
 two&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
-<p class="para">that has a space behind the second <span class="quote">“one”</span>, sets</p>
+<p class="para">that has a space behind the second <span class="quote">“one”</span>, sets
+      both paragraphs alike:</p>
 <pre class="screen">
-  text 72.0-104.2 y 81.9 Arial 10: "onetwo"
+  text 72.0-107.0 y 81.9 Arial 10: "one two"
   text 72.0-107.0 y 93.9 Arial 10: "one two"</pre>
-<p class="para">and over the first paragraph in an XML document</p>
-<pre class="screen">
-  text 72.0-107.0 y 81.9 Arial 10: "one two"</pre>
+<p class="para">Before version 0.15.0 the first was
+      <span class="quote">“onetwo”</span>.</p>
 <p class="para"><span id="text-white-indexterm-5" class="indexterm"></span><span id="text-white-indexterm-6" class="indexterm"></span><span id="text-white-indexterm-7" class="indexterm"></span>Text
       is verbatim with <code class="literal">'preserve</code>, and with a
       <code class="literal">lines</code> of <code class="literal">'asis</code>,
@@ -549,9 +572,12 @@ two&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</cod
       in the example, or as <code class="literal">\U<span class="nb">-0</span>00D;</code> or
       <code class="literal">\U<span class="nb">-0</span>00A;</code>. The entity
       <code class="literal">&#38;#RE;</code> leaves nothing in a string. This is for
-      verbatim text: elsewhere <code class="literal">\U<span class="nb">-0</span>00A;</code> is a space, and
-      the other two are dropped like the line ends of an SGML
-      document.</p>
+      verbatim text. Elsewhere <code class="literal">\U<span class="nb">-0</span>00A;</code> is a space. The
+      other two are nothing: an address broken over two lines of a
+      <code class="literal">literal</code> stays whole, and two words become one. With
+      the corrected layout (<a class="xref" href="pages.html#pages-corrected">Section 4.9</a>) they are a
+      space between two words, and nothing only at the beginning and at the
+      end of the string and beside white space.</p>
 </section>
 <section id="text-breaks" class="section">
 <h2 class="title"><span class="label">5.6. </span>Where a Line Ends</h2>

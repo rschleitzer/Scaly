@@ -271,7 +271,7 @@
       <code class="literal">multi-<wbr>line-<wbr>inline<span class="nb">-n</span>ote</code>,
       <code class="literal">emphasizing<span class="nb">-m</span>ark</code> und <code class="literal">anchor</code>.
       Auch ein falsch geschriebener Name ist eine solche Klasse und kein
-      Fehler. Das folgende Beispiel erzeugt von jeder ein Flow-Objekt, mit
+      Fehler, aber zu jeder gibt es eine Warnung. Das folgende Beispiel erzeugt von jeder ein Flow-Objekt, mit
       <code class="literal">b</code> als Inhalt zwischen <code class="literal">a</code> und
       <code class="literal">c</code>:</p>
 <pre class="screen">
@@ -359,35 +359,43 @@
       wo er steht. Inhalt für einen Port dagegen, den dieses Backend nicht
       anbietet, und ein <code class="literal">multi<span class="nb">-m</span>ode</code>, das in
       <code class="literal">multi-<wbr>modes</code> einen Modus nennt, beenden den Lauf mit
-      einer .NET-Ausnahme und ohne PDF:</p>
+      einem Fehler und ohne PDF. Der Befehl meldet es in einer Zeile, und
+      der Status ist 1. Die Zeile nennt die .NET-Ausnahme, mit der die Engine
+      endete, nicht die Klasse oder den Port; hier ist sie hinter diesem
+      Namen abgeschnitten:</p>
 <pre class="screen">
-fraction: status 134
-Unhandled exception. System.NullReferenceException
-script: status 134
-Unhandled exception. System.NullReferenceException
-mark: status 134
-Unhandled exception. System.NullReferenceException
-fence: status 134
-Unhandled exception. System.NullReferenceException
-radical: status 134
-Unhandled exception. System.NullReferenceException
-math-operator: status 134
-Unhandled exception. System.NullReferenceException
-multi-mode: status 134
-Unhandled exception. System.ArgumentOutOfRangeException</pre>
+fraction: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+script: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+mark: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+fence: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+radical: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+math-operator: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+multi-mode: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException</pre>
 <p class="para"><span id="ref-classes-stops-indexterm-3" class="indexterm"></span>Dasselbe tun eine Zelle und eine Spalte, die in keiner Tabelle stehen.
       Eine Tabellenzeile außerhalb einer Tabelle wird gemeldet, und was in
       ihr steht, wird gesetzt; ein Tabellenteil außerhalb einer Tabelle ist
       eine Sequenz:</p>
 <pre class="screen">
 table-part: status 0
-table-row: status 0
+table-row: status 1
 dazzle:E: tableRowOutsideTable
-table-cell: status 134
-Unhandled exception. System.ArgumentOutOfRangeException
-table-column: status 134
-Unhandled exception. System.ArgumentOutOfRangeException</pre>
-<p class="para"><span id="ref-classes-stops-indexterm-4" class="indexterm"></span>Auch bei einer <code class="literal">external-<wbr>graphic</code> ohne Dateinamen
+table-cell: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException
+table-column: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException</pre>
+<p class="para"><span id="ref-classes-stops-indexterm-4" class="indexterm"></span>Bei einem Programm, das die Bibliothek verwendet, kommt eine solche
+      Ausnahme unverändert an, als <code class="code">NullReferenceException</code> oder
+      <code class="code">ArgumentOutOfRangeException</code> und nicht als
+      <code class="classname">DssslProcessingException</code>
+      (<a class="xref" href="library.html#library-errors">Abschnitt 8.2</a>).</p>
+<p class="para">Auch bei einer <code class="literal">external-<wbr>graphic</code> ohne Dateinamen
       bricht das Programm ab (<a class="xref" href="tables.html#tables-graphics-names">Abschnitt 6.7.2</a>),
       ebenso bei einer Tabelle, die in einer Zeile eines Tabellenkopfs steht
       und selbst einen Kopf hat (<a class="xref" href="tables.html#tables-nested">Abschnitt 6.4.4</a>), bei einer
@@ -447,11 +455,11 @@ fraction: a</pre>
       <code class="literal">simple-<wbr>page-<wbr>sequence</code> wird viermal ausgegeben, und
       zwar vor dem Inhalt. Ports gibt es hier überhaupt keine: Ein Kopf oder
       ein Fuß in einem <code class="literal">table<span class="nb">-p</span>art</code> ist für ein PDF richtig,
-      hier aber bricht das Programm dabei ab, mit derselben Ausnahme wie bei
+      hier aber bricht das Programm dabei ab, mit derselben Meldung wie bei
       einem Zähler.</p>
 <pre class="screen">
-table, -t sgml: status 134
-Unhandled exception. System.NullReferenceException</pre>
+table, -t sgml: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException</pre>
 </section>
 </section>
 </main>

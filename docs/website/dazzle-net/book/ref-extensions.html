@@ -83,7 +83,9 @@
 <pre class="screen">
 dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
     letter-spacing
-[exit 0]</pre>
+dazzle:ref-extensions-declare.dsl:20:20:W: "undeclared:" is no characteristic
+    of "paragraph", and it is ignored
+[exit 1]</pre>
 <pre class="screen">
   text 40.0-70.0 y 49.9 Arial 10: "abcdef"
   text 40.0-95.0 y 61.9 Arial 10: "a b c d e f"
@@ -95,12 +97,14 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
       name. The rest is what goes wrong:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><span id="ref-extensions-declaring-indexterm-5" class="indexterm"></span>A misspelt identifier is no error. The characteristic is then
+<li class="listitem"><p class="para"><span id="ref-extensions-declaring-indexterm-5" class="indexterm"></span>A misspelt identifier is no error, and no message tells it, since
+          the stylesheet may be meant for another program too. The
+          characteristic is then
           one the program does not have: it may be specified, takes any
           value, and does nothing. If an extension has no effect, its
           identifier is the first thing to look at.</p>
 </li>
-<li class="listitem"><p class="para">The same holds for a characteristic that is not declared at all, and in Jade for those listed here: a stylesheet that declares them runs there without them.</p>
+<li class="listitem"><p class="para">The same holds for a characteristic that is not declared at all, but then a warning says that it is none, and in Jade for those listed here: a stylesheet that declares them runs there without them.</p>
 </li>
 <li class="listitem"><p class="para">A value of the wrong kind, here a string for a length, is
           reported if the characteristic is known, and is not
@@ -108,14 +112,15 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
 </li>
 <li class="listitem"><p class="para">Of a flow object class that is not known, for its identifier
           or for want of a declaration, the content is set as that of a
-          <code class="literal">sequence</code>. The characteristics of the class
+          <code class="literal">sequence</code>; only the missing declaration gives a
+          warning. The characteristics of the class
           are passed over. An inherited one specified on it, a
           <code class="literal">font<span class="nb">-s</span>ize</code> say, holds only until the next
           flow object ends, whether that is in it or behind it.</p>
 </li>
 <li class="listitem"><p class="para">A <code class="literal">declare-<wbr>characteristic</code> without an
-          initial value makes the engine lose the rest of the stylesheet,
-          without a message.</p>
+          initial value makes the engine lose the rest of the stylesheet. A
+          warning names the place of the declaration.</p>
 </li>
 </ul>
 </div>
@@ -143,8 +148,8 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
       x</span>ml</code>. All but <code class="literal">directory</code> have the public
       identifiers they have in Jade, whose stylesheets need no change. How
       they are used is in <a class="xref" href="generate.html">Chapter 3</a>. The characteristics
-      named here are not inherited, and their values are
-      strings.</p>
+      named here are not inherited, and their values are strings, with the
+      exception of <code class="literal">attributes</code>.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">declare-flow-object-class</span> directory
   <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
@@ -188,17 +193,21 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
 <div class="varlistentry">
 <dt class="term"><code class="literal">element</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-5" class="indexterm"></span>writes its content between the start tag and the end tag of
-            an element named <code class="literal">gi</code>. It takes
-            <code class="literal">attributes</code> too, a list, but writes none of
-            them.</p>
+            an element named <code class="literal">gi</code>.
+            <code class="literal">attributes</code> is the list of its attributes,
+            each a list of two strings, the name and the value:
+            <code class="literal">'(("id" "one"))</code>. In the value
+            <code class="literal">&#38;</code> and the quotation mark are written as
+            entities.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">empty-<wbr>element</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-6" class="indexterm"></span>writes the one tag of an empty element named
             <code class="literal">gi</code>, with a slash at its end for
-            <code class="option"><span class="nb">-t x</span>ml</code>. Of its <code class="literal">attributes</code>
-            nothing is written either.</p>
+            <code class="option"><span class="nb">-t x</span>ml</code>. It takes
+            <code class="literal">attributes</code> as <code class="literal">element</code>
+            does.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -233,14 +242,14 @@ dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
     (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"page.xml"</span>
       (<span class="k">make</span> document-type <span class="a">name:</span> <span class="s">"page"</span> <span class="a">system-id:</span> <span class="s">"page.dtd"</span>)
       (<span class="k">make</span> processing-instruction <span class="a">data:</span> <span class="s">"page break"</span>)
-      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"page"</span>
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"page"</span> <span class="a">attributes:</span> '((<span class="s">"id"</span> <span class="s">"one"</span>) (<span class="s">"title"</span> <span class="s">"a &#38; b"</span>))
         (literal <span class="s">"a &#60; b "</span>)
         (<span class="k">make</span> entity-ref <span class="a">name:</span> <span class="s">"who"</span>)
-        (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"rule"</span>)
+        (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"rule"</span> <span class="a">attributes:</span> '((<span class="s">"width"</span> <span class="s">"3"</span>)))
         (<span class="k">make</span> formatting-instruction <span class="a">data:</span> <span class="s">"1 &#60; 2 &#38; 3"</span>)))))</code></pre>
 <pre class="screen">
 &#60;!DOCTYPE page SYSTEM "page.dtd"&#62;&#60;?page break?&#62;
-&#60;page&#62;a &#38;lt; b &#38;who;&#60;rule/&#62;
+&#60;page id="one" title="a &#38;amp; b"&#62;a &#38;lt; b &#38;who;&#60;rule width="3"/&#62;
 1 &#60; 2 &#38; 3&#60;/page&#62;</pre>
 </section>
 <section id="ref-extensions-characteristics" class="section">
@@ -514,8 +523,11 @@ page 2: 300.0 x 200.0
 <div class="varlistentry">
 <dt class="term"><code class="literal">read<span class="nb">-e</span>ntity</code></dt>
 <dd class="listitem"><p class="para"><span id="ref-extensions-procedures-indexterm-4" class="indexterm"></span>the text of a file, named by its argument, as a string.
-            Only the command has it: called from a program with the
-            library, it gives nothing.</p>
+            A name without a directory is looked for beside the catalog a
+            program gives the library, then among the files that come with
+            dazzle-net, then in the current directory. Where there is no
+            such file, the rule that asks for it is lost, without a
+            message.</p>
 </dd>
 </div>
 <div class="varlistentry">

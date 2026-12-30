@@ -48,6 +48,7 @@
 <li class="section"><a href="pages.html#pages-columns"><span class="label">4.6. </span>Columns</a></li>
 <li class="section"><a href="pages.html#pages-outside"><span class="label">4.7. </span>What the Models Do Not Have</a></li>
 <li class="section"><a href="pages.html#pages-groups"><span class="label">4.8. </span>Display Group, Box, Scroll and Sequence</a></li>
+<li class="section"><a href="pages.html#pages-corrected"><span class="label">4.9. </span>The Corrected Layout</a></li>
 </ol>
 </nav>
 <p class="para"><span id="pages-indexterm-1" class="indexterm"></span>This chapter is about the pages of a PDF: how large they are, what
@@ -105,10 +106,19 @@
       sequence is not in the PDF, what stands before the first is lost
       too or, in a group that holds both, comes out at the top of its
       first page, and nothing is said of it. A stylesheet that
-      makes no page sequence at all writes no file, with the exit status
-      0. A sequence with no content makes no page; if no sequence of the
-      document has any, the program stops with <span class="quote">“Cannot save a PDF
-      document with no pages”</span>.</p>
+      makes no page sequence at all, and one whose page sequences have
+      nothing in them, make no page, and that is an error: the exit
+      status is 1, no file is written, and one of that name that was there
+      before stays as it was. Here the file held
+      <span class="quote">“yesterday”</span>:</p>
+<pre class="screen">
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: pages-empty.pdf is not written
+[exit 1]
+dazzle:E: there is no page: the page sequence has nothing in it that can be
+    set: pages-empty.pdf is not written
+[exit 1]
+yesterday</pre>
 <p class="para"><span id="pages-sequence-indexterm-14" class="indexterm"></span>Several sequences are best made within a
       <code class="literal">sequence</code>, as the example in
       <a class="xref" href="pages.html#pages-numbers">Section 4.3</a> does it. Where they stand side by
@@ -425,6 +435,9 @@ page 3: 300.0 x 140.0
   text 40.0-111.2 y 97.9 Arial 10: "a line in a group"
 page 4: 300.0 x 140.0
   text 40.0-101.7 y 49.9 Arial 10: "the next block"</pre>
+<p class="para">The space behind a heading that goes to the next page goes
+        along only with the corrected layout
+        (<a class="xref" href="pages.html#pages-corrected">Section 4.9</a>).</p>
 </section>
 <section id="pages-breaks-space" class="section">
 <h3 class="title"><span class="label">4.4.2. </span>Space between Blocks</h3>
@@ -529,9 +542,12 @@ page 3: 300.0 x 200.0
       does. A document may have page sequences of both classes.</p>
 <p class="para">A model cannot read the document: where it is defined there is no
       current node, and <code class="literal">generate</code> has none either. If the
-      sizes come with the document, the program or script that calls
-      <b class="command">dazzle</b> writes the models into a small stylesheet
-      over the real one (<a class="xref" href="library.html#library-builtins">Section 8.5</a>).</p>
+      sizes come with the document, the script that calls
+      <b class="command">dazzle</b> gives it the model with
+      <code class="option"><span class="nb">-V '</span>(define-<wbr>page-<wbr>mode<span class="nb">l .</span>..)'</code>, which wins over one of
+      the same name in the stylesheet (<a class="xref" href="command.html#command-values">Section 2.5</a>);
+      a program writes it into a small stylesheet over the real one
+      (<a class="xref" href="library.html#library-builtins">Section 8.6</a>).</p>
 <p class="para">A page model has these clauses:</p>
 <div class="variablelist">
 <dl>
@@ -585,11 +601,11 @@ page 3: 300.0 x 200.0
 <p class="para"><span id="pages-models-indexterm-11" class="indexterm"></span>There must be a model for every page. With one initial model, no
       repeat models and a second page, the program stops:</p>
 <pre class="screen">
-Unhandled exception. Dazzle.Pdf.DssslProcessingException: page 2 of a
-    page-sequence has no page model: initial-page-models has 1 and
-    repeat-page-models none</pre>
-<p class="para"><span id="pages-models-indexterm-12" class="indexterm"></span><span id="pages-models-indexterm-13" class="indexterm"></span>A stack trace follows, the exit status is not 0, and the output
-      file is left empty.</p>
+dazzle:E: page 2 of a page-sequence has no page model: initial-page-models has
+    1 and repeat-page-models none: pages-toofew.pdf is not written
+[exit 1]</pre>
+<p class="para"><span id="pages-models-indexterm-12" class="indexterm"></span><span id="pages-models-indexterm-13" class="indexterm"></span>No page is written then, not even the first, and an older file of
+      that name stays as it was.</p>
 </section>
 <section id="pages-columns" class="section">
 <h2 class="title"><span class="label">4.6. </span>Columns</h2>
@@ -639,7 +655,9 @@ page 2: 300.0 x 140.0
       first column down to the end of the body, then the next one, which
       begins as high as the first, and after the last column it goes on in
       the first column of the next page. The set ends below its longest
-      column, and what follows it has the whole width again. Indents are
+      column, and what follows it has the whole width again. (A heading that
+      went on to the next column still counts in the one it left, unless
+      the layout is the corrected one: <a class="xref" href="pages.html#pages-corrected">Section 4.9</a>.) Indents are
       counted from the edges of the column.</p>
 <p class="para"><span id="pages-columns-indexterm-4" class="indexterm"></span><span id="pages-columns-indexterm-5" class="indexterm"></span><span id="pages-columns-indexterm-6" class="indexterm"></span>A column-set model has one <code class="literal">column-<wbr>subset</code>, and
       that has one <code class="literal">column</code> or more, each with its
@@ -660,12 +678,13 @@ page 2: 300.0 x 140.0
       anyway.</p>
 <p class="para"><span id="pages-columns-indexterm-9" class="indexterm"></span><span id="pages-columns-indexterm-10" class="indexterm"></span>A column set cannot stand in another one, in a table cell, in a
       header or in a footer: the program stops, as it does for a missing
-      page model. Nothing spans several columns. Two mistakes are
-      reported only to a program that uses the library (<a class="xref" href="library.html#library-errors">Section 8.2</a>); the command sets something else without
-      a message: for a <code class="literal">column-<wbr>set-<wbr>sequence</code> without a
-      <code class="literal">column-<wbr>set-<wbr>model</code> one column as wide as the body,
-      and for a paragraph with a <code class="literal">span</code> other than 1 in a
-      column set the paragraph in its one column.</p>
+      page model. Nothing spans several columns. With two mistakes the
+      command says what is wrong, writes a PDF all the same, and ends with
+      the status 1: for a <code class="literal">column-<wbr>set-<wbr>sequence</code> without a
+      <code class="literal">column-<wbr>set-<wbr>model</code> it sets one column as wide as
+      the body, and a paragraph with a <code class="literal">span</code> other than
+      1 in a column set it sets in its one column. The library throws for
+      both (<a class="xref" href="library.html#library-errors">Section 8.2</a>).</p>
 </section>
 <section id="pages-outside" class="section">
 <h2 class="title"><span class="label">4.7. </span>What the Models Do Not Have</h2>
@@ -748,6 +767,8 @@ dazzle:pages-outside.dsl:18:13:E: notSupportedInPageModel: justify? in
     column-subset
 dazzle:pages-outside.dsl:36:61:E: notSupportedInPageModel: keep on a
     column-set-sequence
+dazzle:pages-outside.dsl:32:13:W: "justified" is not defined: a call of it
+    gives its first argument, and in a condition it is true
 dazzle:pages-outside.dsl:36:61:E: notSupportedInPageModel: fill-out #t
 dazzle:pages-outside.dsl:36:61:E: invalidPageModel: missing: x-origin of
     column
@@ -757,7 +778,8 @@ dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
     column-set-model
 dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
     column-set-model
-[exit 0]</pre>
+dazzle:E: a column-set-sequence without a column-set-model
+[exit 1]</pre>
 <p class="para"><span id="pages-outside-indexterm-2" class="indexterm"></span><span id="pages-outside-indexterm-3" class="indexterm"></span><span id="pages-outside-indexterm-4" class="indexterm"></span><span class="quote">“notSupportedInPageModel”</span> is something the standard
       has and the program does not, <span class="quote">“invalidPageModel”</span>
       something no model may lack. The line a message names is one too
@@ -767,12 +789,15 @@ dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
       reported when it is used, and its place is not the model but the end of the stylesheet's text, the same for every such
       message: here the end of the rule of the root. The
       model <code class="literal">unused</code> lacks its height, and nothing is
-      said of it.</p>
+      said of it. The warning is of the program itself, and its line is
+      right (<a class="xref" href="command.html#command-mistakes">Section 2.12</a>): the engine refused
+      <code class="literal">justified</code>, so nobody has defined that
+      name.</p>
 <p class="para"><span id="pages-outside-indexterm-5" class="indexterm"></span>A model that was refused is not there, which the message
       <span class="quote">“Invalid value for characteristic”</span> says. For a
-      column-set model the command then goes on and sets one column, with
-      the exit status 0. For a page model there are no pages, and the
-      program stops as in <a class="xref" href="pages.html#pages-models">Section 4.5</a>. The library
+      column-set model the command then goes on, sets one column, and says
+      in the last message that the model is missing; the exit status is 1.
+      For a page model there are no pages, and the program stops as in <a class="xref" href="pages.html#pages-models">Section 4.5</a>. The library
       stops in every one of these cases.</p>
 </section>
 <section id="pages-groups" class="section">
@@ -852,6 +877,69 @@ page 1: 300.0 x 200.0
       it, and each line of a paragraph is painted, from its start indent to
       its end indent. The 4pt between the two paragraphs stay
       white.</p>
+</section>
+<section id="pages-corrected" class="section">
+<h2 class="title"><span class="label">4.9. </span>The Corrected Layout</h2>
+<p class="para"><span id="pages-corrected-indexterm-1" class="indexterm"></span><span id="pages-corrected-indexterm-2" class="indexterm"></span><span id="pages-corrected-indexterm-3" class="indexterm"></span>Four things are set right only if the stylesheet asks for it, with
+      the line <code class="literal">(define %corrected-<wbr>layout% #t)</code>. They are off without it because they can move what is on a page,
+      and documents set before version 0.15.0 are to come out as they did.
+      On the command line <code class="option"><span class="nb">-V %</span>corrected-<wbr>layout%</code> does the
+      same without a change to the stylesheet. The switch holds for the
+      whole document:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-4" class="indexterm"></span>An inherited length can be computed with however it was
+          written: <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> is
+          14pt more also where the start indent outside is a bare
+          <code class="literal">5pt</code>, or where nobody has set one. Without the
+          switch the characteristic is lost, and a warning says so and names
+          the switch. <a class="xref" href="text.html#text-indents">Section 5.3</a> has an example.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-5" class="indexterm"></span><span id="pages-corrected-indexterm-6" class="indexterm"></span>A block kept with the next, a heading as a rule, takes the space
+          behind it along when it goes to the next page or column. Without
+          the switch the text follows it there without that space.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-7" class="indexterm"></span>A kept block that has left a column no longer counts in the
+          height of that column. Without the switch it does, so that what
+          stands below the column set may stand too low, and the columns are
+          balanced after a height none of them has.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-8" class="indexterm"></span>A line end between two words in a string of the stylesheet, a
+          <code class="literal">literal</code> broken over two lines, is a space.
+          Without the switch it is nothing, and the two words are one
+          (<a class="xref" href="text.html#text-white">Section 5.5</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A heading with 10pt behind it, which finds no room for its text
+      on the first page:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">140pt</span>
+    <span class="a">left-margin:</span> <span class="n">40pt</span> <span class="a">right-margin:</span> <span class="n">40pt</span> <span class="a">top-margin:</span> <span class="n">40pt</span> <span class="a">bottom-margin:</span> <span class="n">40pt</span>
+    (line <span class="s">"first"</span>) (line <span class="s">"second"</span>) (line <span class="s">"third"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span> <span class="a">space-after:</span> <span class="n">10pt</span>
+      (literal <span class="s">"A heading"</span>))
+    (line <span class="s">"its text"</span>)))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o pages-as-ever.pdf -d pages-corrected.dsl pages-report.sgml
+dazzle -V %corrected-layout% -t pdf -o pages-corrected.pdf \
+  -d pages-corrected.dsl pages-report.sgml</code></pre>
+<p class="para">The second page, first as the stylesheet sets it, then with the
+      switch:</p>
+<pre class="screen">
+page 2: 300.0 x 140.0
+  text 40.0-85.0 y 49.9 Arial 10: "A heading"
+  text 40.0-68.9 y 61.9 Arial 10: "its text"</pre>
+<pre class="screen">
+page 2: 300.0 x 140.0
+  text 40.0-85.0 y 49.9 Arial 10: "A heading"
+  text 40.0-68.9 y 71.9 Arial 10: "its text"</pre>
+<p class="para">A new stylesheet should have the line from the beginning. Whoever
+      puts it into an old one looks at the documents set with it: a page can
+      break elsewhere.</p>
 </section>
 </section>
 </main>

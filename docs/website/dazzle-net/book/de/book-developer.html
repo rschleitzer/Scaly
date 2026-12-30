@@ -46,7 +46,7 @@
           <cite class="citetitle">Installation</cite>; wie man sie benutzt, steht
           im <cite class="citetitle">Benutzerhandbuch</cite>.</p>
 </div>
-<p class="releaseinfo">Für Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 und Dazzle 0.1.1</p>
+<p class="releaseinfo">Für dazzle-net 0.15.0</p>
 </div>
 <p class="also"><a href="dazzle-net-developer.pdf">Dieses Buch als PDF</a></p>
 <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -88,7 +88,9 @@
 <li class="section"><a href="dev-engine.html#dev-engine-initial"><span class="label">2.11.6. </span>Die Anfangswerte muss das Backend selbst kennen</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-first-mark"><span class="label">2.11.7. </span>Nur der Anfangsmodus markiert einen Ort</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-cannot"><span class="label">2.11.8. </span>Was nicht gesetzt werden kann, wird gemeldet</a></li>
-<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>Die API hat kein builtins.dsl</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>Werkzeug und API führen ein Stylesheet mit derselben Klasse aus</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-check"><span class="label">2.11.10. </span>Die Prüfung sieht nur nach</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-again"><span class="label">2.11.11. </span>Die API lehnt kein Dokument ab, das sie früher gesetzt hat</a></li>
 </ol>
 </li>
 </ol>
@@ -135,23 +137,24 @@
 <li class="section"><a href="dev-layout.html#dev-layout-room-first"><span class="label">4.14.1. </span>Erst wird Platz geschaffen, dann von der Stelle aus gerechnet</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-run"><span class="label">4.14.2. </span>Eine zusammengehaltene Folge steht am Ende der Zeichenoperationen</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">4.14.3. </span>Eine Folge, die so hoch ist wie die halbe Fläche, wird nicht verschoben</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-column-left"><span class="label">4.14.4. </span>Eine Spalte gilt als so lang, wie sie war, bevor eine Folge sie verließ</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-column-left"><span class="label">4.14.4. </span>Eine Folge, die eine Spalte verlassen hat, zählt dort nur ohne den Schalter mit</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-space-top"><span class="label">4.14.5. </span>Bedingter Abstand entfällt am Anfang, fester nie</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-top"><span class="label">4.14.6. </span>Was am Anfang steht, wird gesetzt, wie hoch es auch ist</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-low-set"><span class="label">4.14.7. </span>In einem Spaltensatz, der weiter unten beginnt, wird noch einmal gefragt</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-thousandth"><span class="label">4.14.8. </span>Ein Tausendstelpunkt ist kein Grund für einen Umbruch</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-past"><span class="label">4.14.9. </span>Nur was eine Zeile zeigt, muss passen</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-longest"><span class="label">4.14.10. </span>Ein Spaltensatz endet unter seiner längsten Spalte</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-no-break"><span class="label">4.14.11. </span>In einer Zelle, einer Kopfzeile und einer Fußzeile endet keine Seite</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-put-back"><span class="label">4.14.12. </span>Was innerhalb von etwas anderem gesetzt wird, stellt wieder her, was es vorfand</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-held"><span class="label">4.14.13. </span>Eine Zeile wird erst umbrochen, wenn etwas in ihr steht</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-hanging"><span class="label">4.14.14. </span>Leerzeichen am Ende einer Zeile brauchen keinen Platz</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-marks-wait"><span class="label">4.14.15. </span>Eine Marke kommt dorthin, wo ihr Element zuerst zu sehen ist</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-first-place"><span class="label">4.14.16. </span>Es zählt der erste Ort eines Elements</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-backgrounds"><span class="label">4.14.17. </span>Hintergründe liegen unter allem, was zu den Tabellen einer Seite gehört</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-groups"><span class="label">4.14.18. </span>Durch eine Zelle verbundene Tabellenzeilen kommen zusammen auf die Seite</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-row-cells"><span class="label">4.14.19. </span>Nach der Höhe einer Tabellenzeile werden ihre Zellen gefragt</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-same-again"><span class="label">4.14.20. </span>Ein Versuch setzt so, wie der letzte Durchgang setzen wird</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-switch"><span class="label">4.14.6. </span>Eine Korrektur, die verschiebt, was richtig war, steht hinter dem Schalter</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-top"><span class="label">4.14.7. </span>Was am Anfang steht, wird gesetzt, wie hoch es auch ist</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-low-set"><span class="label">4.14.8. </span>In einem Spaltensatz, der weiter unten beginnt, wird noch einmal gefragt</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-thousandth"><span class="label">4.14.9. </span>Ein Tausendstelpunkt ist kein Grund für einen Umbruch</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-past"><span class="label">4.14.10. </span>Nur was eine Zeile zeigt, muss passen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-longest"><span class="label">4.14.11. </span>Ein Spaltensatz endet unter seiner längsten Spalte</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-no-break"><span class="label">4.14.12. </span>In einer Zelle, einer Kopfzeile und einer Fußzeile endet keine Seite</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-put-back"><span class="label">4.14.13. </span>Was innerhalb von etwas anderem gesetzt wird, stellt wieder her, was es vorfand</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-held"><span class="label">4.14.14. </span>Eine Zeile wird erst umbrochen, wenn etwas in ihr steht</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-hanging"><span class="label">4.14.15. </span>Leerzeichen am Ende einer Zeile brauchen keinen Platz</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-marks-wait"><span class="label">4.14.16. </span>Eine Marke kommt dorthin, wo ihr Element zuerst zu sehen ist</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-first-place"><span class="label">4.14.17. </span>Es zählt der erste Ort eines Elements</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-backgrounds"><span class="label">4.14.18. </span>Hintergründe liegen unter allem, was zu den Tabellen einer Seite gehört</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-groups"><span class="label">4.14.19. </span>Durch eine Zelle verbundene Tabellenzeilen kommen zusammen auf die Seite</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-row-cells"><span class="label">4.14.20. </span>Nach der Höhe einer Tabellenzeile werden ihre Zellen gefragt</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-same-again"><span class="label">4.14.21. </span>Ein Versuch setzt so, wie der letzte Durchgang setzen wird</a></li>
 </ol>
 </li>
 </ol>
@@ -172,13 +175,15 @@
 <li class="section"><a href="dev-write.html#dev-write-must"><span class="label">5.9. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-write.html#dev-write-as-measured"><span class="label">5.9.1. </span>Ein Text wird so breit gezeichnet, wie er gemessen wurde</a></li>
 <li class="section"><a href="dev-write.html#dev-write-resolver-first"><span class="label">5.9.2. </span>Der Font-Resolver des Programms geht vor</a></li>
-<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.3. </span>Eine Datei, die für eine andere einspringt, sagt, was ihr fehlt</a></li>
-<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.4. </span>Ein Strichmuster hat eine gerade Anzahl von Längen und zählt in Stiftbreiten</a></li>
-<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.5. </span>Einen Link erkennt man an seinem Objekt, nicht an seiner Adresse</a></li>
-<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.6. </span>Nur für Annotationen wird y umgerechnet</a></li>
-<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.7. </span>Eine Seitenbezeichnung zählt ab der gedruckten Nummer weiter</a></li>
-<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.8. </span>Der Stream gehört dem Aufrufer</a></li>
-<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.9. </span>Ein Dokument ohne Seite ist ein Fehler, und nicht unserer</a></li>
+<li class="section"><a href="dev-write.html#dev-write-names"><span class="label">5.9.3. </span>Eine Schrift wird an dem erkannt, was in ihrer Datei steht, nicht am Dateinamen</a></li>
+<li class="section"><a href="dev-write.html#dev-write-linux"><span class="label">5.9.4. </span>Unter Linux gibt es immer eine Schrift, oder der Lauf endet und sagt, was zu tun ist</a></li>
+<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.5. </span>Eine Datei, die für eine andere einspringt, sagt, was ihr fehlt</a></li>
+<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.6. </span>Ein Strichmuster hat eine gerade Anzahl von Längen und zählt in Stiftbreiten</a></li>
+<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.7. </span>Einen Link erkennt man an seinem Objekt, nicht an seiner Adresse</a></li>
+<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.8. </span>Nur für Annotationen wird y umgerechnet</a></li>
+<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.9. </span>Eine Seitenbezeichnung zählt ab der gedruckten Nummer weiter</a></li>
+<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.10. </span>Der Stream gehört dem Aufrufer</a></li>
+<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.11. </span>Ein Dokument ohne Seite ist ein Fehler, und die Datei bleibt, wie sie war</a></li>
 </ol>
 </li>
 </ol>
@@ -190,13 +195,13 @@
 <li class="section"><a href="dev-packages.html#dev-packages-workflow"><span class="label">6.4. </span>Der Workflow, der veröffentlicht</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-new-version"><span class="label">6.5. </span>Eine neue Version, Schritt für Schritt</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-must"><span class="label">6.6. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>Das Werkzeug bekommt eine geänderte Bibliothek nur mit einer eigenen neuen Version</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>Die drei Pakete haben eine einzige Nummer, und sie wird für alle angehoben</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-openjade-first"><span class="label">6.6.2. </span>OpenJade ist auf nuget.org, bevor ein Projekt es nennt</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-pinned"><span class="label">6.6.3. </span>Versionen werden genau genannt und von Hand angehoben</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-sgml"><span class="label">6.6.4. </span>Die SGML-Dateien gibt es einmal, und sie reisen als Inhalt mit</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-readme"><span class="label">6.6.5. </span>Ein einziges README kommt in drei Pakete</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-warnings"><span class="label">6.6.6. </span>Eine ausgeschaltete Warnung hat einen Grund</a></li>
-<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>Das Werkzeug findet seine Dateien über seine eigene Assembly</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>Die Dateien werden neben der Assembly gesucht, sonst neben dem Programm</a></li>
 <li class="section"><a href="dev-packages.html#dev-packages-ignored"><span class="label">6.6.8. </span>Was ein Build hinterlässt, kommt in keinen Commit</a></li>
 </ol>
 </li>

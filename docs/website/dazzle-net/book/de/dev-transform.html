@@ -105,8 +105,8 @@
       <code class="methodname">charactersFromNode</code>, das nur die zuerst
       genannte Methode aufruft, maskieren und schreiben;
       <code class="methodname">formattingInstruction</code> schreibt ungeprüft.
-      <code class="methodname">endParagraph</code> schreibt einen
-      Zeilenvorschub. Abgesetzte Gruppen, Scroll-Objekte und Sequenzen tun
+      <code class="methodname">endParagraph</code> schreibt ein Zeilenende,
+      wenn die Ausgabe die Standardausgabe ist. Abgesetzte Gruppen, Scroll-Objekte und Sequenzen tun
       nichts, als <code class="methodname">start</code> und
       <code class="methodname">end</code> paarweise aufzurufen. Für jedes andere
       Flow-Objekt der Norm sind die Methoden der Engine selbst zuständig,
@@ -115,20 +115,26 @@
 <section id="dev-transform-streams" class="section">
 <h2 class="title"><span class="label">3.2. </span>Die Streams</h2>
 <p class="para"><span id="dev-transform-streams-indexterm-1" class="indexterm"></span>Geschrieben wird immer über das Feld <code class="property">os_</code>,
-      einen Zeichen-Stream aus der Bibliothek des Parsers. Davon gibt es
-      zwei Arten:</p>
+      einen Zeichen-Stream aus der Bibliothek des Parsers, und zwar mit der
+      Methode <code class="methodname">put</code>. Der Stream ist stets ein
+      <code class="code">RecordOutputCharStream</code> über einem Encoder über einem
+      Byte-Stream. Er setzt um: Ein Wagenrücklauf wird auf jedem System zum
+      Zeilenvorschub, und ein Zeilenvorschub wird weggelassen. Was darunter
+      liegt, ist verschieden:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Anfangs ist es die Standardausgabe, die
-          <code class="code">makeStdOut</code> im Konstruktor erzeugt: ein Encoder über
-          einem Byte-Stream mit einem Puffer von 8192 Byte. Die Zeichen
-          werden geschrieben, wie sie sind. Mit <code class="option"><span class="nb">-t x</span>ml</code>
-          schreibt der Konstruktor die XML-Deklaration hinein.</p>
+          <code class="code">makeStdOut</code> im Konstruktor erzeugt. Sie bleibt in
+          <code class="property">topOs_</code> festgehalten, damit eine Methode
+          fragen kann, ob sie dorthin schreibt. Mit
+          <code class="option"><span class="nb">-t x</span>ml</code> schreibt <code class="methodname">put</code> vor
+          das erste Zeichen, das dorthin geht, die XML-Deklaration. Vor
+          einen Zeilenvorschub ohne Wagenrücklauf setzt die Methode einen
+          solchen; hier ist also auch ein Zeilenvorschub ein
+          Zeilenende.</p>
 </li>
-<li class="listitem"><p class="para"><span id="dev-transform-streams-indexterm-2" class="indexterm"></span>In einer <code class="literal">entity</code> ist es ein
-          <code class="code">RecordOutputCharStream</code> über einem Encoder über einer
-          Datei. Dieser setzt um: Ein Wagenrücklauf wird zum
-          Zeilenvorschub, und ein Zeilenvorschub wird weggelassen.</p>
+<li class="listitem"><p class="para"><span id="dev-transform-streams-indexterm-2" class="indexterm"></span>In einer <code class="literal">entity</code> ist es die Datei, die
+          <code class="methodname">startEntity</code> geöffnet hat.</p>
 </li>
 </ul>
 </div>
@@ -144,10 +150,20 @@
       beachtet <code class="methodname">startEntity</code> nur den obersten. Ein
       absoluter Pfad setzt sich durch, nach den Regeln von
       <code class="code">Path.Combine</code>.</p>
-<p class="para">Scheitert ein Pfad, so wird das unmittelbar auf der
-      Standardfehlerausgabe gemeldet und nicht über den Messenger der
-      Engine. Die Meldung nennt keine Stelle im Stylesheet, und auf den
-      Beendigungsstatus hat der Fehler keinen Einfluss.</p>
+<p class="para">Scheitert ein Pfad, so wird das nicht über den Messenger der
+      Engine gemeldet; die Meldung nennt also keine Stelle im Stylesheet.
+      Der Builder zählt den Fehler in <code class="property">ErrorCount</code> und
+      übergibt die Meldung an <code class="property">Report</code>. Wenn das Programm
+      nichts anderes festlegt, kommt sie auf die Standardfehlerausgabe; das
+      Werkzeug schreibt sie zu seinen übrigen Meldungen und setzt den
+      Beendigungsstatus auf 1.</p>
+<p class="para"><span id="dev-transform-streams-indexterm-4" class="indexterm"></span>Am Ende des Dokuments ruft ein Programm, das den Builder
+      verwendet, <code class="methodname">Finish</code> auf. Diese Methode schreibt
+      das ausstehende Zeilenende und leert die Puffer der Standardausgabe;
+      ohne sie geht das Ende dieser Ausgabe verloren und, wenn sie kurz ist,
+      die ganze. Das Werkzeug tut das in
+      <code class="methodname">DazzleApp<wbr>.processGrove</code>, auch wenn die Engine
+      eine Ausnahme ausgelöst hat.</p>
 </section>
 <section id="dev-transform-state" class="section">
 <h2 class="title"><span class="label">3.3. </span>Das zurückgehaltene Zeilenende</h2>
@@ -186,14 +202,11 @@
 <p class="para">Welche Methode auch immer als Nächstes schreibt, sie ruft zuerst
       <code class="methodname">flushPendingRe</code> auf, das den ausstehenden
       Wagenrücklauf schreibt. <code class="methodname">characters</code> ruft es
-      einmal auf, vor seiner Schleife, und darin nicht noch einmal. Daher
-      kommt, was dem Benutzer als seltsame Regel erscheint: Ein Zeilenende
-      mitten in einer Zeichenkette kommt hinter der Zeichenkette heraus,
-      und ein zweites wird, solange das erste noch aussteht, zu einer
-      Zeichenreferenz, und zwar durch
-      <code class="methodname">flushPendingReCharRef</code>; sie tritt an die
-      Stelle beider. Sechs Dateien zeigen die Fälle; jeder Zeilenvorschub
-      ist als <code class="literal">$</code> ausgegeben:</p>
+      vor seiner Schleife auf und in der Schleife vor jedem Zeichen: vor
+      einem, das kein Zeilenende ist, damit das Zeilenende davor steht, und
+      vor einem weiteren Zeilenende, damit es zwei werden. Sechs Dateien
+      zeigen die Fälle; jedes Zeilenende ist als <code class="literal">$</code>
+      ausgegeben:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> eol <span class="s">"\U-000D;"</span>)
 
@@ -217,14 +230,13 @@
       (literal <span class="s">"a\U-000A;b"</span>))))</code></pre>
 <pre class="screen">
 1: a$b
-2: ab$
-3: a&#38;#13;b
-4: &#60;e&#62;a&#60;/e&#62;$&#60;e&#62;b$&#60;/e&#62;$
+2: a$b
+3: a$$b
+4: &#60;e&#62;a&#60;/e&#62;$&#60;e&#62;$b&#60;/e&#62;$
 5: &#60;e&#62;a$&#60;/e&#62;$
 6: ab</pre>
-<p class="para">Die erste hat ein Zeilenende am Ende einer Zeichenkette, und das
-      ist richtig. Die zweite und die dritte enthalten Zeichenketten mit
-      Zeilenenden im Inneren. Die vierte hat das Zeilenende, das ein
+<p class="para">Die erste hat ein Zeilenende am Ende einer Zeichenkette, die
+      zweite eines im Inneren, die dritte zwei hintereinander. Die vierte hat das Zeilenende, das ein
       End-Tag mitbringt, und eines hinter einem Start-Tag, das wie jedes
       andere zurückgehalten wird. In der fünften steht es vor einem
       End-Tag; dort wird es auch geschrieben, und SGML übergeht es an
@@ -236,9 +248,11 @@
 <p class="para"><span id="dev-transform-two-indexterm-1" class="indexterm"></span>Auch das Paket OpenJade hat einen
       <code class="classname">TransformFOTBuilder</code>, im Namensraum
       <code class="code">OpenJade.Jade</code>, und der hiesige ist als Kopie davon
-      entstanden. Beide schreiben gleich. Der hiesige hat zusätzlich den
-      Stack der Verzeichnisse und die Klasse <code class="literal">directory</code>,
-      und er liegt in diesem Repository, wo er sich ändern lässt. Das
+      entstanden. Seither wurde er weiterentwickelt: Er hat den Stack der
+      Verzeichnisse und die Klasse <code class="literal">directory</code>, er
+      schreibt Attribute, und ein Zeilenende im Inneren einer Zeichenkette
+      und das Ende der Standardausgabe kommen bei ihm dorthin, wohin sie
+      gehören, bei dem der Engine nicht. Das
       Werkzeug verwendet nur den hiesigen:
       <code class="methodname">DazzleApp<wbr>.makeFOTBuilder</code> erzeugt ihn und
       gibt der Engine seine Tabelle.</p>
@@ -341,7 +355,8 @@
       Bibliothek zu ändern, denn die Methoden des Builders sind öffentlich.
       Das Beispiel tut das. Es ist eine Anwendung der Engine wie
       <code class="classname">DazzleApp</code>, und seine Tabelle ist die der
-      Bibliothek mit zwei weiteren Einträgen:</p>
+      Bibliothek mit einem weiteren Eintrag. Ist das Dokument verarbeitet,
+      ruft es <code class="methodname">Finish</code> auf:</p>
 <pre class="programlisting">
 <code class="language-csharp"><span class="k">var</span> status = <span class="k">new</span> CommentApp().run([
     <span class="s">"-c"</span>, Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>),
@@ -351,6 +366,8 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 
 <span class="k">class</span> CommentApp : DssslApp
 {
+    <span class="k">private</span> Dazzle.TransformFOTBuilder builder_ = <span class="n">null</span>!;
+
     <span class="k">public</span> CommentApp() : base(<span class="n">72000</span>) { }
 
     <span class="k">public</span> <span class="k">override</span> FOTBuilder makeFOTBuilder(
@@ -359,58 +376,25 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         ext = [.. Dazzle.TransformFOTBuilder.GetExtensions(),
             <span class="k">new</span>() {
                 pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>,
-                flowObj = <span class="k">new</span> CommentFlowObj() },
-            <span class="k">new</span>() {
-                pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>,
-                flowObj = <span class="k">new</span> FullElementFlowObj() }];
-        <span class="k">return</span> <span class="k">new</span> Dazzle.TransformFOTBuilder(<span class="k">this</span>, <span class="n">true</span>, []);
+                flowObj = <span class="k">new</span> CommentFlowObj() }];
+        <span class="k">return</span> builder_ = <span class="k">new</span> Dazzle.TransformFOTBuilder(<span class="k">this</span>, <span class="n">true</span>, []);
     }
-}</code></pre>
-<p class="para">Der zweite Eintrag ist ein <code class="literal">element</code>, das seine
-      Attribute auch verwendet. Der Builder kann sie schreiben:
-      <code class="classname">ElementNIC</code> hat eine Liste, in der Namen und
-      Werte abwechseln, und <code class="methodname">startElement</code> schreibt
-      sie, maskiert. Allerdings füllen
-      <code class="classname">ElementFlowObj</code> und
-      <code class="classname">EmptyElementFlowObj</code> diese Liste nie. Die
-      Klasse des Beispiels tut es und ist sonst gleich:</p>
-<pre class="programlisting">
-<code class="language-csharp"><span class="c">// an element whose attributes: are taken, and copied</span>
-<span class="k">class</span> FullElementFlowObj : Dazzle.TransformCompoundExtensionFlowObj
-{
-    <span class="k">private</span> Dazzle.TransformFOTBuilder.ElementNIC nic_ = <span class="k">new</span>();
 
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> start(Dazzle.TransformFOTBuilder fotb, NodePtr nd) =&#62;
-        fotb.startElement(nic_);
-
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> end(Dazzle.TransformFOTBuilder fotb) =&#62;
-        fotb.endElement();
-
-    <span class="k">public</span> <span class="k">override</span> bool hasNIC(StringC name) =&#62;
-        name.ToString() <span class="k">is</span> <span class="s">"gi"</span> or <span class="s">"attributes"</span>;
-
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> setNIC(StringC name, IExtensionFlowObjValue value)
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> processGrove()
     {
-        <span class="k">if</span> (name.ToString() == <span class="s">"gi"</span>)
-            value.convertString(out nic_.gi);
-        <span class="k">else</span> <span class="k">if</span> (value.convertStringPairList(out <span class="k">var</span> pairs))
-            nic_.attributes = pairs;
+        base.processGrove();
+        builder_.Finish();
     }
-
-    <span class="k">public</span> <span class="k">override</span> FOTBuilder.ExtensionFlowObj copy() =&#62;
-        <span class="k">new</span> FullElementFlowObj
-        {
-            nic_ = <span class="k">new</span>() { gi = <span class="k">new</span> StringC(nic_.gi),
-                           attributes = [.. nic_.attributes] }
-        };
 }</code></pre>
+<p class="para">Das Stylesheet verwendet die neue Klasse neben einer aus der
+      Bibliothek:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
   <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
 (<span class="k">declare-flow-object-class</span> comment
   <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>)
 (<span class="k">declare-flow-object-class</span> <span class="k">element</span>
-  <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>)
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::element"</span>)
 
 (<span class="k">element</span> memo
   (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"dev-transform-comment.txt"</span>
@@ -429,13 +413,6 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 <h2 class="title"><span class="label">3.6. </span>Was da ist und nicht verwendet wird</h2>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><span id="dev-transform-unused-indexterm-1" class="indexterm"></span>Niemand leert die Puffer der Standardausgabe. Der Builder
-          hat keine Methode für das Ende des Laufs, und
-          <code class="methodname">DazzleApp<wbr>.processGrove</code> schließt nur den
-          PDF-Builder ab. Was in den beiden Puffern steht, wenn der Prozess
-          endet, ist verloren: der letzte Teil der Ausgabe oder, wenn sie
-          kürzer als ein Puffer ist, die ganze.</p>
-</li>
 <li class="listitem"><p class="para"><code class="property">options_</code> enthält, was
           <code class="classname">DazzleApp</code> hinter einem Bindestrich vom
           Ausgabetyp abschneidet, und nichts liest es.</p>
@@ -478,12 +455,16 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 <p class="para"><span id="dev-transform-names-indexterm-1" class="indexterm"></span><span id="dev-transform-names-indexterm-2" class="indexterm"></span>Zu jedem Namen, den <code class="methodname">setNIC</code> kennt, sagt
         <code class="methodname">hasNIC</code> ja, und umgekehrt. Sagt
         <code class="methodname">hasNIC</code> nein, so wird der Wert nie
-        übergeben, und niemand erfährt davon: Die Engine übergeht ein
-        Schlüsselwort, das sie nicht kennt. Sagt es ja und tut
+        übergeben: Die Engine übergeht ein Schlüsselwort, das sie nicht
+        kennt. Wer das Stylesheet schreibt, erfährt davon, denn auch die
+        Prüfung fragt <code class="methodname">hasNIC</code>
+        (<a class="xref" href="dev-engine.html#dev-engine-check">Abschnitt 2.11.10</a>). Sagt es ja und tut
         <code class="methodname">setNIC</code> nichts, so hat das Stylesheet ein
-        Merkmal, das angenommen wird und ohne Wirkung bleibt;
-        <code class="literal">attributes:</code> ist ein solches
-        (<code class="literal">generate-<wbr>attributes</code>).</p>
+        Merkmal, das angenommen wird und ohne Wirkung bleibt, und niemand
+        erfährt davon. Beides zeigt
+        sich an einem Beispiel, in dem das Merkmal vorkommt, wie
+        <code class="literal">attributes:</code> in
+        <code class="literal">generate-<wbr>attributes</code>.</p>
 </section>
 <section id="dev-transform-base" class="section">
 <h3 class="title"><span class="label">3.7.3. </span>Die Basisklasse bestimmt, ob es Inhalt gibt</h3>
@@ -517,22 +498,26 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         Stream wechselt; <code class="methodname">endEntity</code> schreibt das
         der inneren Datei, bevor es diese schließt. Ohne den Aufruf kommt
         das Zeilenende später heraus, in einer anderen Datei. Die Ausnahme
-        ist <code class="methodname">endParagraph</code>: Es schreibt seinen
-        Zeilenvorschub ohne den Aufruf, was sich nur in der
-        Standardausgabe zeigt.
+        ist <code class="methodname">endParagraph</code>: Es schreibt sein
+        Zeilenende ohne den Aufruf, und das nur in die
+        Standardausgabe.
         <code class="literal">dev<span class="nb">-t</span>ransform-<wbr>line<span class="nb">-e</span>nds</code> und
         <code class="literal">generate-<wbr>paths</code> sichern diese Stellen.</p>
 </section>
 <section id="dev-transform-cr" class="section">
 <h3 class="title"><span class="label">3.7.6. </span>Ein Zeilenende für eine Datei ist ein Wagenrücklauf</h3>
-<p class="para"><span id="dev-transform-cr-indexterm-1" class="indexterm"></span>Der Stream einer Datei lässt Zeilenvorschübe weg. Ein
-        Zeilenende, das in einer Datei erscheinen soll, wird als
-        <code class="literal">\r</code> geschrieben. Der Zeilenvorschub hinter einer
-        Dokumenttypdeklaration und der von
-        <code class="methodname">endParagraph</code> erscheinen nur in der
-        Standardausgabe: In der Ausgabe von
-        <code class="literal">generate-<wbr>classes</code> steht das Element in der Zeile
-        der Deklaration.</p>
+<p class="para"><span id="dev-transform-cr-indexterm-1" class="indexterm"></span>Der Stream lässt Zeilenvorschübe weg; nur in der
+        Standardausgabe macht <code class="methodname">put</code> aus einem
+        Zeilenvorschub ein Zeilenende. Ein Zeilenende, das erscheinen soll, wird als
+        <code class="literal">\r</code> geschrieben. Das hinter einer
+        Dokumenttypdeklaration und das von
+        <code class="methodname">endParagraph</code> sind nur für die
+        Standardausgabe da; dafür sorgt die Methode
+        <code class="methodname">outputLineEnd</code>: In der Ausgabe von
+        <code class="literal">generate-<wbr>classes</code>, einer Datei, steht das Element
+        in der Zeile der Deklaration. Dateien hatten diese beiden nie, und
+        ein Zeilenende mehr würde jede Datei ändern, die Stylesheets
+        schreiben.</p>
 </section>
 <section id="dev-transform-pairs" class="section">
 <h3 class="title"><span class="label">3.7.7. </span>Auch was scheitert, wird abgelegt</h3>
@@ -556,7 +541,10 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         nächsten weitergibt, und schließt dann die Datei, was nur deren
         eigenen Puffer leert. Würde sie bloß geschlossen, ginge verloren,
         was die beiden anderen enthalten. Bei der Standardausgabe tut das
-        niemand (<code class="literal">generate-<wbr>output</code>).</p>
+        <code class="methodname">Finish</code>;
+        <code class="literal">generate-<wbr>stdout</code> sichert es für eine kurze
+        Ausgabe, <code class="literal">generate-<wbr>output</code> für eine
+        lange.</p>
 </section>
 <section id="dev-transform-raw" class="section">
 <h3 class="title"><span class="label">3.7.9. </span>Text wird maskiert, Anweisungen nicht</h3>

@@ -48,6 +48,7 @@
 <li class="section"><a href="pages.html#pages-columns"><span class="label">4.6. </span>Spalten</a></li>
 <li class="section"><a href="pages.html#pages-outside"><span class="label">4.7. </span>Was die Modelle nicht haben</a></li>
 <li class="section"><a href="pages.html#pages-groups"><span class="label">4.8. </span>Abgesetzte Gruppe, Kasten, Scroll-Objekt und Sequenz</a></li>
+<li class="section"><a href="pages.html#pages-corrected"><span class="label">4.9. </span>Der korrigierte Umbruch</a></li>
 </ol>
 </nav>
 <p class="para"><span id="pages-indexterm-1" class="indexterm"></span>Dieses Kapitel handelt von den Seiten eines PDF: wie groß sie sind, was
@@ -109,12 +110,20 @@
       Seitenfolge steht, kommt nicht in das PDF. Was vor der ersten steht,
       geht ebenfalls verloren oder erscheint, wenn eine Gruppe beides
       enthält, oben auf der ersten Seite der Seitenfolge. Gemeldet wird davon
-      nichts. Ein Stylesheet, das überhaupt keine Seitenfolge erzeugt,
-      schreibt keine Datei, und der Beendigungsstatus ist 0. Eine
-      Seitenfolge ohne Inhalt ergibt keine Seite; hat keine Seitenfolge des
-      Dokuments einen Inhalt, bricht das Programm mit der Meldung
-      <span class="quote">„Cannot save a PDF document with no pages“</span> ab (ein
-      PDF-Dokument ohne Seiten lässt sich nicht speichern).</p>
+      nichts. Ein Stylesheet, das überhaupt keine Seitenfolge erzeugt, ergibt
+      keine Seite, ebenso eines, dessen Seitenfolgen keinen Inhalt haben, und
+      das ist ein Fehler: Der Beendigungsstatus ist 1, es wird keine Datei
+      geschrieben, und eine gleichnamige, die schon da war, bleibt, wie sie
+      ist. In diesem Beispiel stand in der Datei das Wort
+      <span class="quote">„yesterday“</span>:</p>
+<pre class="screen">
+dazzle:E: there is no page: the stylesheet made no page sequence for the
+    document: pages-empty.pdf is not written
+[exit 1]
+dazzle:E: there is no page: the page sequence has nothing in it that can be
+    set: pages-empty.pdf is not written
+[exit 1]
+yesterday</pre>
 <p class="para"><span id="pages-sequence-indexterm-14" class="indexterm"></span>Mehrere Seitenfolgen werden am besten innerhalb einer
       <code class="literal">sequence</code> erzeugt, wie es das Beispiel in
       <a class="xref" href="pages.html#pages-numbers">Abschnitt 4.3</a> tut. Stehen sie nebeneinander, ohne
@@ -441,6 +450,9 @@ page 3: 300.0 x 140.0
   text 40.0-111.2 y 97.9 Arial 10: "a line in a group"
 page 4: 300.0 x 140.0
   text 40.0-101.7 y 49.9 Arial 10: "the next block"</pre>
+<p class="para">Der Abstand hinter einer Überschrift, die auf die nächste Seite
+        geht, geht nur beim korrigierten Umbruch mit
+        (<a class="xref" href="pages.html#pages-corrected">Abschnitt 4.9</a>).</p>
 </section>
 <section id="pages-breaks-space" class="section">
 <h3 class="title"><span class="label">4.4.2. </span>Abstand zwischen Blöcken</h3>
@@ -546,10 +558,12 @@ page 3: 300.0 x 200.0
       wirkt. Ein Dokument darf Seitenfolgen beider Klassen haben.</p>
 <p class="para">Ein Modell kann das Dokument nicht lesen: Wo es definiert wird,
       gibt es keinen aktuellen Knoten, und auch <code class="literal">generate</code>
-      hat keinen. Kommen die Maße mit dem Dokument, schreibt das Programm
-      oder Skript, das <b class="command">dazzle</b> aufruft, die Modelle in ein
-      kleines Stylesheet über dem eigentlichen
-      (<a class="xref" href="library.html#library-builtins">Abschnitt 8.5</a>).</p>
+      hat keinen. Kommen die Maße mit dem Dokument, gibt das Skript, das
+      <b class="command">dazzle</b> aufruft, dem Befehl das Modell mit
+      <code class="option"><span class="nb">-V '</span>(define-<wbr>page-<wbr>mode<span class="nb">l .</span>..)'</code> mit; es geht einem
+      gleichnamigen im Stylesheet vor (<a class="xref" href="command.html#command-values">Abschnitt 2.5</a>).
+      Ein Programm schreibt es in ein kleines Stylesheet über dem
+      eigentlichen (<a class="xref" href="library.html#library-builtins">Abschnitt 8.6</a>).</p>
 <p class="para">Ein Seitenmodell hat diese Klauseln:</p>
 <div class="variablelist">
 <dl>
@@ -605,11 +619,11 @@ page 3: 300.0 x 200.0
       Anfangsmodell, keine Wiederholungsmodelle und eine zweite Seite, so
       bricht das Programm ab:</p>
 <pre class="screen">
-Unhandled exception. Dazzle.Pdf.DssslProcessingException: page 2 of a
-    page-sequence has no page model: initial-page-models has 1 and
-    repeat-page-models none</pre>
-<p class="para"><span id="pages-models-indexterm-12" class="indexterm"></span><span id="pages-models-indexterm-13" class="indexterm"></span>Es folgt eine Aufrufliste, der Beendigungsstatus ist nicht 0, und
-      die Ausgabedatei bleibt leer zurück.</p>
+dazzle:E: page 2 of a page-sequence has no page model: initial-page-models has
+    1 and repeat-page-models none: pages-toofew.pdf is not written
+[exit 1]</pre>
+<p class="para"><span id="pages-models-indexterm-12" class="indexterm"></span><span id="pages-models-indexterm-13" class="indexterm"></span>Dann wird keine Seite geschrieben, auch die erste nicht, und eine
+      ältere Datei dieses Namens bleibt, wie sie ist.</p>
 </section>
 <section id="pages-columns" class="section">
 <h2 class="title"><span class="label">4.6. </span>Spalten</h2>
@@ -660,7 +674,9 @@ page 2: 300.0 x 140.0
       auf derselben Höhe beginnt wie die erste; nach der letzten Spalte
       geht es in der ersten Spalte der nächsten Seite weiter. Der
       Spaltensatz endet unter seiner längsten Spalte, und was ihm folgt,
-      hat wieder die ganze Breite. Einzüge werden von den Kanten der Spalte
+      hat wieder die ganze Breite. (Eine Überschrift, die in die nächste
+      Spalte gegangen ist, zählt noch zu der, die sie verlassen hat, außer
+      beim korrigierten Umbruch: <a class="xref" href="pages.html#pages-corrected">Abschnitt 4.9</a>.) Einzüge werden von den Kanten der Spalte
       aus gezählt.</p>
 <p class="para"><span id="pages-columns-indexterm-4" class="indexterm"></span><span id="pages-columns-indexterm-5" class="indexterm"></span><span id="pages-columns-indexterm-6" class="indexterm"></span>Ein Spaltensatzmodell hat eine einzige Spaltengruppe,
       <code class="literal">column-<wbr>subset</code>, und diese hat eine oder mehrere
@@ -684,14 +700,14 @@ page 2: 300.0 x 140.0
 <p class="para"><span id="pages-columns-indexterm-9" class="indexterm"></span><span id="pages-columns-indexterm-10" class="indexterm"></span>Ein Spaltensatz darf nicht in einem anderen stehen, nicht in einer
       Tabellenzelle, einer Kopfzeile oder einer Fußzeile: Das Programm
       bricht ab wie bei einem fehlenden Seitenmodell. Nichts erstreckt sich
-      über mehrere Spalten. Zwei Fehler werden nur einem Programm gemeldet,
-      das die Bibliothek verwendet (<a class="xref" href="library.html#library-errors">Abschnitt 8.2</a>); der Befehl
-      setzt ohne Meldung etwas anderes: bei einer
+      über mehrere Spalten. Bei zwei Fehlern sagt der Befehl, was nicht
+      stimmt, schreibt trotzdem ein PDF und endet mit dem Status 1: Für eine
       <code class="literal">column-<wbr>set-<wbr>sequence</code> ohne
-      <code class="literal">column-<wbr>set-<wbr>model</code> eine einzige Spalte, so breit wie
-      der Satzspiegel, und bei einem Absatz in einem Spaltensatz, dessen
-      <code class="literal">span</code> nicht 1 ist, den Absatz in seiner einen
-      Spalte.</p>
+      <code class="literal">column-<wbr>set-<wbr>model</code> setzt er eine einzige Spalte, so
+      breit wie der Satzspiegel, und einen Absatz in einem Spaltensatz,
+      dessen <code class="literal">span</code> nicht 1 ist, setzt er in seine eine
+      Spalte. Die Bibliothek löst in beiden Fällen eine Ausnahme aus
+      (<a class="xref" href="library.html#library-errors">Abschnitt 8.2</a>).</p>
 </section>
 <section id="pages-outside" class="section">
 <h2 class="title"><span class="label">4.7. </span>Was die Modelle nicht haben</h2>
@@ -775,6 +791,8 @@ dazzle:pages-outside.dsl:18:13:E: notSupportedInPageModel: justify? in
     column-subset
 dazzle:pages-outside.dsl:36:61:E: notSupportedInPageModel: keep on a
     column-set-sequence
+dazzle:pages-outside.dsl:32:13:W: "justified" is not defined: a call of it
+    gives its first argument, and in a condition it is true
 dazzle:pages-outside.dsl:36:61:E: notSupportedInPageModel: fill-out #t
 dazzle:pages-outside.dsl:36:61:E: invalidPageModel: missing: x-origin of
     column
@@ -784,7 +802,8 @@ dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
     column-set-model
 dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
     column-set-model
-[exit 0]</pre>
+dazzle:E: a column-set-sequence without a column-set-model
+[exit 1]</pre>
 <p class="para"><span id="pages-outside-indexterm-2" class="indexterm"></span><span id="pages-outside-indexterm-3" class="indexterm"></span><span id="pages-outside-indexterm-4" class="indexterm"></span><span class="quote">„notSupportedInPageModel“</span> steht für etwas, das die Norm
       hat und das Programm nicht, <span class="quote">„invalidPageModel“</span> für etwas,
       das in keinem Modell fehlen darf. Die Zeile, die eine Meldung nennt,
@@ -795,12 +814,15 @@ dazzle:pages-outside.dsl:36:61:E: Invalid value for characteristic
       gemeldet. Als Stelle ist dann nicht das Modell angegeben, sondern das Ende des Stylesheet-Texts, für alle solchen Meldungen
       dasselbe: hier das Ende der Wurzelregel. Dem Modell
       <code class="literal">unused</code> fehlt die Höhe, und davon wird nichts
-      gemeldet.</p>
+      gemeldet. Die Warnung stammt vom Programm selbst, und ihre Zeile stimmt
+      (<a class="xref" href="command.html#command-mistakes">Abschnitt 2.12</a>): Die Engine hat
+      <code class="literal">justified</code> abgelehnt, also hat niemand diesen Namen
+      definiert.</p>
 <p class="para"><span id="pages-outside-indexterm-5" class="indexterm"></span>Ein Modell, das abgelehnt wurde, gibt es nicht; das besagt die
       Meldung <span class="quote">„Invalid value for characteristic“</span> (ungültiger
       Wert für ein Merkmal). Bei einem Spaltensatzmodell läuft der Befehl
-      danach weiter und setzt eine einzige Spalte, mit dem
-      Beendigungsstatus 0. Bei einem Seitenmodell gibt es keine Seiten, und
+      danach weiter, setzt eine einzige Spalte und sagt in der letzten
+      Meldung, dass das Modell fehlt; der Beendigungsstatus ist 1. Bei einem Seitenmodell gibt es keine Seiten, und
       das Programm bricht ab wie in <a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>. Die
       Bibliothek bricht in jedem dieser Fälle ab.</p>
 </section>
@@ -884,6 +906,74 @@ page 1: 300.0 x 200.0
       geerbt, und jede Zeile eines Absatzes wird eingefärbt, von ihrem
       Einzug am Anfang bis zu ihrem Einzug am Ende. Die 4 Punkt zwischen
       den beiden Absätzen bleiben weiß.</p>
+</section>
+<section id="pages-corrected" class="section">
+<h2 class="title"><span class="label">4.9. </span>Der korrigierte Umbruch</h2>
+<p class="para"><span id="pages-corrected-indexterm-1" class="indexterm"></span><span id="pages-corrected-indexterm-2" class="indexterm"></span><span id="pages-corrected-indexterm-3" class="indexterm"></span>Vier Dinge werden nur dann richtig gesetzt, wenn das Stylesheet es
+      mit der Zeile <code class="literal">(define %corrected-<wbr>layout% #t)</code>
+      verlangt. Ohne sie bleiben sie ausgeschaltet, denn sie können verschieben,
+      was auf einer Seite steht, und Dokumente aus der Zeit vor Version
+      0.15.0 sollen so herauskommen wie bisher. Auf der Kommandozeile bewirkt
+      <code class="option"><span class="nb">-V %</span>corrected-<wbr>layout%</code> dasselbe, ohne dass das
+      Stylesheet geändert wird. Der Schalter gilt für das ganze
+      Dokument:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-4" class="indexterm"></span>Mit einer geerbten Länge lässt sich rechnen, wie auch immer sie
+          geschrieben ist: <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code>
+          ergibt auch dann 14 Punkt mehr, wenn der Einzug außen eine bloße
+          Länge wie <code class="literal">5pt</code> ist oder niemand einen angegeben
+          hat. Ohne den Schalter geht das Merkmal verloren; eine Warnung sagt
+          das und nennt den Schalter. Ein Beispiel steht in
+          <a class="xref" href="text.html#text-indents">Abschnitt 5.3</a>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-5" class="indexterm"></span><span id="pages-corrected-indexterm-6" class="indexterm"></span>Ein Block, der mit dem nächsten zusammengehalten wird, meist eine
+          Überschrift, nimmt den Abstand hinter sich mit, wenn er auf die
+          nächste Seite oder in die nächste Spalte geht. Ohne den Schalter
+          folgt ihm der Text dort ohne diesen Abstand.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-7" class="indexterm"></span>Ein solcher Block, der eine Spalte verlassen hat, zählt nicht mehr
+          zu ihrer Höhe. Ohne den Schalter zählt er mit; was unter dem
+          Spaltensatz steht, kann dann zu tief stehen, und die Spalten werden
+          nach einer Höhe ausgeglichen, die keine von ihnen hat.</p>
+</li>
+<li class="listitem"><p class="para"><span id="pages-corrected-indexterm-8" class="indexterm"></span>Ein Zeilenende zwischen zwei Wörtern in einer Zeichenkette des
+          Stylesheets, etwa in einem <code class="literal">literal</code>, das sich
+          über zwei Zeilen erstreckt, ist ein Leerzeichen. Ohne den Schalter
+          ist es nichts, und aus den zwei Wörtern wird eines
+          (<a class="xref" href="text.html#text-white">Abschnitt 5.5</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Überschrift mit 10 Punkt Abstand dahinter, deren Text auf der
+      ersten Seite keinen Platz mehr findet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">140pt</span>
+    <span class="a">left-margin:</span> <span class="n">40pt</span> <span class="a">right-margin:</span> <span class="n">40pt</span> <span class="a">top-margin:</span> <span class="n">40pt</span> <span class="a">bottom-margin:</span> <span class="n">40pt</span>
+    (line <span class="s">"first"</span>) (line <span class="s">"second"</span>) (line <span class="s">"third"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span> <span class="a">space-after:</span> <span class="n">10pt</span>
+      (literal <span class="s">"A heading"</span>))
+    (line <span class="s">"its text"</span>)))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o pages-as-ever.pdf -d pages-corrected.dsl pages-report.sgml
+dazzle -V %corrected-layout% -t pdf -o pages-corrected.pdf \
+  -d pages-corrected.dsl pages-report.sgml</code></pre>
+<p class="para">Die zweite Seite, zuerst so, wie das Stylesheet sie setzt, dann mit
+      dem Schalter:</p>
+<pre class="screen">
+page 2: 300.0 x 140.0
+  text 40.0-85.0 y 49.9 Arial 10: "A heading"
+  text 40.0-68.9 y 61.9 Arial 10: "its text"</pre>
+<pre class="screen">
+page 2: 300.0 x 140.0
+  text 40.0-85.0 y 49.9 Arial 10: "A heading"
+  text 40.0-68.9 y 71.9 Arial 10: "its text"</pre>
+<p class="para">Ein neues Stylesheet sollte die Zeile von Anfang an haben. Wer sie
+      in ein altes schreibt, sieht sich die Dokumente an, die damit gesetzt
+      werden: Eine Seite kann anderswo enden.</p>
 </section>
 </section>
 </main>

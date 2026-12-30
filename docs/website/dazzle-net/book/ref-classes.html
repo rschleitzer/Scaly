@@ -269,7 +269,8 @@
       <code class="literal">glyph-<wbr>annotation</code>,
       <code class="literal">multi-<wbr>line-<wbr>inline<span class="nb">-n</span>ote</code>,
       <code class="literal">emphasizing<span class="nb">-m</span>ark</code> and <code class="literal">anchor</code>. A
-      misspelt name is such a class too, and no error. This example makes one
+      misspelt name is such a class too, and no error, but a warning names
+      each of them. This example makes one
       of each, with <code class="literal">b</code> as its content between
       <code class="literal">a</code> and <code class="literal">c</code>:</p>
 <pre class="screen">
@@ -352,35 +353,42 @@
       around it has a port for, a misspelt one for instance, is no error:
       its content is set where it stands. But content for a port that this
       backend does not offer, and a <code class="literal">multi<span class="nb">-m</span>ode</code> that names a mode
-      in <code class="literal">multi-<wbr>modes</code>, end the run with an exception of
-      .NET and without a PDF:</p>
+      in <code class="literal">multi-<wbr>modes</code>, end the run without a PDF. The
+      command says so in one line and has the status 1. The line names the
+      exception of .NET the engine ended with, not the class or the port;
+      it is cut off behind that name here:</p>
 <pre class="screen">
-fraction: status 134
-Unhandled exception. System.NullReferenceException
-script: status 134
-Unhandled exception. System.NullReferenceException
-mark: status 134
-Unhandled exception. System.NullReferenceException
-fence: status 134
-Unhandled exception. System.NullReferenceException
-radical: status 134
-Unhandled exception. System.NullReferenceException
-math-operator: status 134
-Unhandled exception. System.NullReferenceException
-multi-mode: status 134
-Unhandled exception. System.ArgumentOutOfRangeException</pre>
+fraction: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+script: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+mark: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+fence: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+radical: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+math-operator: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException
+multi-mode: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException</pre>
 <p class="para"><span id="ref-classes-stops-indexterm-3" class="indexterm"></span>So do a cell and a column that stand in no table. A row outside a
       table is a message, and what is in it is set; a part outside a table is
       a sequence:</p>
 <pre class="screen">
 table-part: status 0
-table-row: status 0
+table-row: status 1
 dazzle:E: tableRowOutsideTable
-table-cell: status 134
-Unhandled exception. System.ArgumentOutOfRangeException
-table-column: status 134
-Unhandled exception. System.ArgumentOutOfRangeException</pre>
-<p class="para"><span id="ref-classes-stops-indexterm-4" class="indexterm"></span>An <code class="literal">external-<wbr>graphic</code> without a file name stops
+table-cell: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException
+table-column: status 1
+dazzle:E: the engine stopped at something it does not take: ArgumentOutOfRangeException</pre>
+<p class="para"><span id="ref-classes-stops-indexterm-4" class="indexterm"></span>To a program that uses the library such an exception comes through as
+      it is, a <code class="code">NullReferenceException</code> or an
+      <code class="code">ArgumentOutOfRangeException</code>, not as a
+      <code class="classname">DssslProcessingException</code>
+      (<a class="xref" href="library.html#library-errors">Section 8.2</a>).</p>
+<p class="para">An <code class="literal">external-<wbr>graphic</code> without a file name stops
       the program as well (<a class="xref" href="tables.html#tables-graphics-names">Section 6.7.2</a>),
       and so do a table with a header in a header row (<a class="xref" href="tables.html#tables-nested">Section 6.4.4</a>), a
       <code class="literal">column-<wbr>set-<wbr>sequence</code> where none can be
@@ -439,10 +447,10 @@ fraction: a</pre>
       <code class="literal">simple-<wbr>page-<wbr>sequence</code> comes four times, before the
       content. Ports there are none at all: a header or a footer in a
       <code class="literal">table<span class="nb">-p</span>art</code>, which is right for a PDF, stops the
-      program here, with the same exception as a numerator.</p>
+      program here, with the same message as a numerator.</p>
 <pre class="screen">
-table, -t sgml: status 134
-Unhandled exception. System.NullReferenceException</pre>
+table, -t sgml: status 1
+dazzle:E: the engine stopped at something it does not take: NullReferenceException</pre>
 </section>
 </section>
 </main>

@@ -149,7 +149,8 @@ python3 book/tools/build.py --check      <span class="c"># write nothing; say wh
 <code class="language-sh">book/examples/run.sh                       <span class="c"># all</span>
 book/examples/run.sh <span class="n">05</span>-pages <span class="n">07</span>-tables    <span class="c"># two directories</span>
 book/examples/run.sh --record <span class="n">05</span>-pages     <span class="c"># write what they give now</span></code></pre>
-<p class="para">The script copies <code class="filename">src/</code> to a scratch
+<p class="para">The script copies <code class="filename">src/</code> and
+      <code class="filename">Directory<wbr>.Build<wbr>.props</code> to a scratch
       directory and builds the command there, in the configuration
       Release. <code class="envar">DOTNET</code> names another
       <b class="command">dotnet</b> than the one on the
@@ -211,8 +212,8 @@ book/examples/run.sh --record <span class="n">05</span>-pages     <span class="c
       to the layout that moves a line by a tenth of a point is seen. A
       long document says <code class="literal"># facts: brief</code> and is held
       by its pages, fonts, labels and links alone. A PDF that has its
-      facts there and is written no more is a failure too: a stylesheet
-      can lose its page without a message and with status 0.</p>
+      facts there and is written no more is a failure too: an example
+      can end well without writing it.</p>
 <p class="para"><code class="option"><span class="nb">--r</span>ecord</code> writes
       <code class="filename made">expected/</code> anew. It is for reading
       with <b class="command">gi<span class="nb">t d</span>iff</b> after the program changed, not
@@ -446,10 +447,7 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
 <p class="para">Two programs are called <b class="command">dazzle</b>: the
         command this repository makes, and the port to Scaly. The
         stylesheets of the outfit are written for the second. dazzle-net
-        refuses some forms of those for print, writes nothing with those
-        for HTML, and gives no effect to <code class="option"><span class="nb">-V</span></code>, by which
-        <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> says what is to be set.
-        Where the
+        refuses some of the forms they use and ends with an error. Where the
         command of this repository is the one on the
         <code class="envar system">PATH</code>, the other is named in
         <code class="envar">DAZZLE</code>. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>

@@ -103,7 +103,7 @@
       <code class="methodname">charactersFromNode</code>, which only calls it,
       escape and write; <code class="methodname">formattingInstruction</code>
       writes without a look. <code class="methodname">endParagraph</code>
-      writes a line feed. Display groups, scrolls and sequences do
+      writes a line end if the output is the standard output. Display groups, scrolls and sequences do
       nothing but keep their pair of
       <code class="methodname">start</code> and <code class="methodname">end</code>.
       Every other flow object of the standard falls to the engine's own
@@ -114,19 +114,24 @@
 <h2 class="title"><span class="label">3.2. </span>The Streams</h2>
 <p class="para"><span id="dev-transform-streams-indexterm-1" class="indexterm"></span>All writing goes through the field
       <code class="property">os_</code>, a character stream of the parser's
-      library. There are two kinds of it:</p>
+      library, and to it through the method
+      <code class="methodname">put</code>. The stream is always a
+      <code class="code">RecordOutputCharStream</code> over an encoder over a stream of
+      bytes. It translates: a carriage return becomes a line feed, on
+      every system, and a line feed is dropped. What lies below differs:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">At first it is the standard output, made by
-          <code class="code">makeStdOut</code> in the constructor: an encoder over a
-          byte stream with a buffer of 8192 bytes. Characters are written
-          as they are. With <code class="option"><span class="nb">-t x</span>ml</code> the constructor
-          writes the XML declaration into it.</p>
+          <code class="code">makeStdOut</code> in the constructor, and kept in
+          <code class="property">topOs_</code>, so that a method can ask whether it
+          writes there. With <code class="option"><span class="nb">-t x</span>ml</code>
+          <code class="methodname">put</code> writes the XML declaration before
+          the first character that goes to it. It also puts a carriage
+          return before a line feed that has none, so that a line feed is
+          a line end here.</p>
 </li>
-<li class="listitem"><p class="para"><span id="dev-transform-streams-indexterm-2" class="indexterm"></span>In an <code class="literal">entity</code> it is a
-          <code class="code">RecordOutputCharStream</code> over an encoder over a
-          file. This one translates: a carriage return becomes a line
-          feed, and a line feed is dropped.</p>
+<li class="listitem"><p class="para"><span id="dev-transform-streams-indexterm-2" class="indexterm"></span>In an <code class="literal">entity</code> it is the file, opened by
+          <code class="methodname">startEntity</code>.</p>
 </li>
 </ul>
 </div>
@@ -140,9 +145,18 @@
       directories, each already joined to the one below it, so
       <code class="methodname">startEntity</code> looks at the top one only. An
       absolute path wins by the rules of <code class="code">Path.Combine</code>.</p>
-<p class="para">A path that fails is written to the standard error directly and
-      not through the messenger of the engine. It has no place in the
-      stylesheet, and the exit status does not know of it.</p>
+<p class="para">A path that fails does not go through the messenger of the
+      engine, so the message has no place in the stylesheet. The builder
+      counts it in <code class="property">ErrorCount</code> and hands it to
+      <code class="property">Report</code>, which writes it to the standard error
+      unless the program sets another: the tool's writes it among its other
+      messages and makes the exit status 1.</p>
+<p class="para"><span id="dev-transform-streams-indexterm-4" class="indexterm"></span>At the end of the document a program that uses the builder calls
+      <code class="methodname">Finish</code>. It writes the line end that is due
+      and flushes the standard output; without it the end of that output is
+      lost, and all of it where it is short. The tool does it in
+      <code class="methodname">DazzleApp<wbr>.processGrove</code>, also when the engine
+      has thrown an exception.</p>
 </section>
 <section id="dev-transform-state" class="section">
 <h2 class="title"><span class="label">3.3. </span>The Line End That Is Held Back</h2>
@@ -178,13 +192,11 @@
 <p class="para">Whatever is written next calls
       <code class="methodname">flushPendingRe</code> first, which writes the
       carriage return that is due.
-      <code class="methodname">characters</code> calls it once, before its loop,
-      and not again inside. Hence what a user sees as an odd rule: a line
-      end in the middle of a string comes out behind the string, and a
-      second one while the first is due becomes a character reference
-      through <code class="methodname">flushPendingReCharRef</code>, which takes
-      the place of both. Six files show the cases, each line feed printed
-      as <code class="literal">$</code>:</p>
+      <code class="methodname">characters</code> calls it before its loop, and in
+      the loop before every character: before one that is no line end, so
+      that the line end stands in front of it, and before another line end,
+      so that there are two. Six files show the cases, each line end
+      printed as <code class="literal">$</code>:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> eol <span class="s">"\U-000D;"</span>)
 
@@ -208,13 +220,13 @@
       (literal <span class="s">"a\U-000A;b"</span>))))</code></pre>
 <pre class="screen">
 1: a$b
-2: ab$
-3: a&#38;#13;b
-4: &#60;e&#62;a&#60;/e&#62;$&#60;e&#62;b$&#60;/e&#62;$
+2: a$b
+3: a$$b
+4: &#60;e&#62;a&#60;/e&#62;$&#60;e&#62;$b&#60;/e&#62;$
 5: &#60;e&#62;a$&#60;/e&#62;$
 6: ab</pre>
-<p class="para">The first is a line end at the end of one string: right. The
-      second and third are strings with line ends inside. The fourth has
+<p class="para">The first has a line end at the end of one string, the second one
+      inside a string, the third two in a row. The fourth has
       the line end an end tag brings, and one behind a start tag, which
       is held back like any other. The fifth has it before an end tag;
       it is written there, where SGML ignores it. The sixth is the line
@@ -225,9 +237,10 @@
 <p class="para"><span id="dev-transform-two-indexterm-1" class="indexterm"></span>The package OpenJade has a
       <code class="classname">TransformFOTBuilder</code> too, in the namespace
       <code class="code">OpenJade.Jade</code>, and the one here began as a copy of it.
-      The two write alike. This one has the stack of directories and the
-      class <code class="literal">directory</code>, and it is in this repository,
-      where it can be changed. The tool uses this one only:
+      This one has gone on since: it has the stack of directories and the
+      class <code class="literal">directory</code>, it writes attributes, and it
+      puts a line end inside a string and the end of the standard output
+      where they belong, which the engine's does not. The tool uses this one only:
       <code class="methodname">DazzleApp<wbr>.makeFOTBuilder</code> makes it, and
       gives the engine its table.</p>
 <p class="para">The classes of the flow objects have the same names in both as
@@ -328,7 +341,8 @@
       the library, because the methods of the builder are public. The
       example does that. It is an application of the engine like
       <code class="classname">DazzleApp</code>, and its table is that of the
-      library with two entries more:</p>
+      library with one entry more. When the document has been processed, it
+      calls <code class="methodname">Finish</code>:</p>
 <pre class="programlisting">
 <code class="language-csharp"><span class="k">var</span> status = <span class="k">new</span> CommentApp().run([
     <span class="s">"-c"</span>, Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>),
@@ -338,6 +352,8 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 
 <span class="k">class</span> CommentApp : DssslApp
 {
+    <span class="k">private</span> Dazzle.TransformFOTBuilder builder_ = <span class="n">null</span>!;
+
     <span class="k">public</span> CommentApp() : base(<span class="n">72000</span>) { }
 
     <span class="k">public</span> <span class="k">override</span> FOTBuilder makeFOTBuilder(
@@ -346,57 +362,25 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         ext = [.. Dazzle.TransformFOTBuilder.GetExtensions(),
             <span class="k">new</span>() {
                 pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>,
-                flowObj = <span class="k">new</span> CommentFlowObj() },
-            <span class="k">new</span>() {
-                pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>,
-                flowObj = <span class="k">new</span> FullElementFlowObj() }];
-        <span class="k">return</span> <span class="k">new</span> Dazzle.TransformFOTBuilder(<span class="k">this</span>, <span class="n">true</span>, []);
+                flowObj = <span class="k">new</span> CommentFlowObj() }];
+        <span class="k">return</span> builder_ = <span class="k">new</span> Dazzle.TransformFOTBuilder(<span class="k">this</span>, <span class="n">true</span>, []);
     }
-}</code></pre>
-<p class="para">The second entry is an <code class="literal">element</code> that takes its
-      attributes. The builder can write them:
-      <code class="classname">ElementNIC</code> has a list for names and values in
-      turn, and <code class="methodname">startElement</code> writes it, escaped.
-      Only <code class="classname">ElementFlowObj</code> and
-      <code class="classname">EmptyElementFlowObj</code> never fill it. This
-      class does, and is otherwise the same:</p>
-<pre class="programlisting">
-<code class="language-csharp"><span class="c">// an element whose attributes: are taken, and copied</span>
-<span class="k">class</span> FullElementFlowObj : Dazzle.TransformCompoundExtensionFlowObj
-{
-    <span class="k">private</span> Dazzle.TransformFOTBuilder.ElementNIC nic_ = <span class="k">new</span>();
 
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> start(Dazzle.TransformFOTBuilder fotb, NodePtr nd) =&#62;
-        fotb.startElement(nic_);
-
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> end(Dazzle.TransformFOTBuilder fotb) =&#62;
-        fotb.endElement();
-
-    <span class="k">public</span> <span class="k">override</span> bool hasNIC(StringC name) =&#62;
-        name.ToString() <span class="k">is</span> <span class="s">"gi"</span> or <span class="s">"attributes"</span>;
-
-    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> setNIC(StringC name, IExtensionFlowObjValue value)
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> processGrove()
     {
-        <span class="k">if</span> (name.ToString() == <span class="s">"gi"</span>)
-            value.convertString(out nic_.gi);
-        <span class="k">else</span> <span class="k">if</span> (value.convertStringPairList(out <span class="k">var</span> pairs))
-            nic_.attributes = pairs;
+        base.processGrove();
+        builder_.Finish();
     }
-
-    <span class="k">public</span> <span class="k">override</span> FOTBuilder.ExtensionFlowObj copy() =&#62;
-        <span class="k">new</span> FullElementFlowObj
-        {
-            nic_ = <span class="k">new</span>() { gi = <span class="k">new</span> StringC(nic_.gi),
-                           attributes = [.. nic_.attributes] }
-        };
 }</code></pre>
+<p class="para">The stylesheet uses the new class beside one of the
+      library's:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
   <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
 (<span class="k">declare-flow-object-class</span> comment
   <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>)
 (<span class="k">declare-flow-object-class</span> <span class="k">element</span>
-  <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>)
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::element"</span>)
 
 (<span class="k">element</span> memo
   (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"dev-transform-comment.txt"</span>
@@ -415,13 +399,6 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 <h2 class="title"><span class="label">3.6. </span>What Is There and Not Used</h2>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><span id="dev-transform-unused-indexterm-1" class="indexterm"></span>Nobody flushes the standard output. The builder has no
-          method for the end of the run, and
-          <code class="methodname">DazzleApp<wbr>.processGrove</code> finishes the
-          PDF builder only. What is left in the two buffers when the
-          process ends is lost: the last part of the output, or all of
-          it if it is shorter than a buffer.</p>
-</li>
 <li class="listitem"><p class="para"><code class="property">options_</code> holds what
           <code class="classname">DazzleApp</code> cuts from the output type
           behind a hyphen, and nothing reads it.</p>
@@ -461,12 +438,17 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
 <p class="para"><span id="dev-transform-names-indexterm-1" class="indexterm"></span><span id="dev-transform-names-indexterm-2" class="indexterm"></span>A name <code class="methodname">setNIC</code> knows is one
         <code class="methodname">hasNIC</code> says yes to, and the other way
         round. Where <code class="methodname">hasNIC</code> says no, the value
-        is never handed over, and nobody is told: the engine passes over
-        a keyword it does not know. Where it says yes and
+        is never handed over: the engine passes over a keyword it does not
+        know. Of that the author of the stylesheet is told, because the
+        check asks <code class="methodname">hasNIC</code> as well
+        (<a class="xref" href="dev-engine.html#dev-engine-check">Section 2.11.10</a>). Where it says yes and
         <code class="methodname">setNIC</code> does nothing, the stylesheet has
-        a characteristic that is accepted and has no effect;
-        <code class="literal">attributes:</code> is one
-        (<code class="literal">generate-<wbr>attributes</code>).</p>
+        a characteristic that is accepted and has no effect, and nobody is
+        told. An example
+        with the characteristic in it, as
+        <code class="literal">generate-<wbr>attributes</code> is for
+        <code class="literal">attributes:</code>, shows the one and the
+        other.</p>
 </section>
 <section id="dev-transform-base" class="section">
 <h3 class="title"><span class="label">3.7.3. </span>The Base Class Says Whether There Is Content</h3>
@@ -501,20 +483,22 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         inner file before it closes it. Without the call the line end
         comes out later, in another file.
         <code class="methodname">endParagraph</code> is the exception: it
-        writes its line feed without the call, which shows on the
-        standard output only.
+        writes its line end without the call, on the standard output
+        only.
         <code class="literal">dev<span class="nb">-t</span>ransform-<wbr>line<span class="nb">-e</span>nds</code> and
         <code class="literal">generate-<wbr>paths</code> hold the places.</p>
 </section>
 <section id="dev-transform-cr" class="section">
 <h3 class="title"><span class="label">3.7.6. </span>A Line End for a File Is a Carriage Return</h3>
-<p class="para"><span id="dev-transform-cr-indexterm-1" class="indexterm"></span>The stream of a file drops line feeds. A line end that is to
-        be seen in a file is written as <code class="literal">\r</code>. The line
-        feed behind a document type declaration and that of
-        <code class="methodname">endParagraph</code> are seen on the standard
-        output only: in the output of
-        <code class="literal">generate-<wbr>classes</code> the element stands on the
-        line of the declaration.</p>
+<p class="para"><span id="dev-transform-cr-indexterm-1" class="indexterm"></span>The stream drops line feeds; only on the standard output
+        does <code class="methodname">put</code> make a line end of one. A line end
+        that is to be seen is written as <code class="literal">\r</code>. The one behind a document type declaration
+        and that of <code class="methodname">endParagraph</code> are for the
+        standard output only, by the method
+        <code class="methodname">outputLineEnd</code>: in the output of
+        <code class="literal">generate-<wbr>classes</code>, a file, the element stands on
+        the line of the declaration. Files never had these two, and a line
+        end more would change every file that stylesheets write.</p>
 </section>
 <section id="dev-transform-pairs" class="section">
 <h3 class="title"><span class="label">3.7.7. </span>What Fails Is Pushed All the Same</h3>
@@ -536,8 +520,10 @@ Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span
         <code class="methodname">endEntity</code> flushes the outermost, which
         hands on to the next, and then closes the file, which empties its
         own buffer only. Closing alone would lose what the two others
-        hold. The standard output is where nobody does this
-        (<code class="literal">generate-<wbr>output</code>).</p>
+        hold. For the standard output <code class="methodname">Finish</code>
+        does this; <code class="literal">generate-<wbr>stdout</code> holds it for a short
+        output, <code class="literal">generate-<wbr>output</code> for a long
+        one.</p>
 </section>
 <section id="dev-transform-raw" class="section">
 <h3 class="title"><span class="label">3.7.9. </span>Text Is Escaped, Instructions Are Not</h3>

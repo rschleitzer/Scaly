@@ -46,7 +46,7 @@
           <cite class="citetitle">Installation</cite>; wie sie gebaut sind, steht
           im <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
 </div>
-<p class="releaseinfo">Für Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 und Dazzle 0.1.1</p>
+<p class="releaseinfo">Für dazzle-net 0.15.0</p>
 </div>
 <p class="also"><a href="dazzle-net-user.pdf">Dieses Buch als PDF</a></p>
 <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -72,9 +72,10 @@
 <li class="section"><a href="command.html#command-search"><span class="label">2.9. </span>Wo Dateien gesucht werden</a></li>
 <li class="section"><a href="command.html#command-encoding"><span class="label">2.10. </span>Zeichenkodierung</a></li>
 <li class="section"><a href="command.html#command-messages"><span class="label">2.11. </span>Meldungen</a></li>
-<li class="section"><a href="command.html#command-warnings"><span class="label">2.12. </span>Warnungen</a></li>
-<li class="section"><a href="command.html#command-status"><span class="label">2.13. </span>Der Beendigungsstatus</a></li>
-<li class="section"><a href="command.html#command-environment"><span class="label">2.14. </span>Die Umgebung</a></li>
+<li class="section"><a href="command.html#command-mistakes"><span class="label">2.12. </span>Was zu einem Stylesheet gemeldet wird</a></li>
+<li class="section"><a href="command.html#command-warnings"><span class="label">2.13. </span>Warnungen</a></li>
+<li class="section"><a href="command.html#command-status"><span class="label">2.14. </span>Der Beendigungsstatus</a></li>
+<li class="section"><a href="command.html#command-environment"><span class="label">2.15. </span>Die Umgebung</a></li>
 </ol>
 </li>
 <li class="chapter"><a href="generate.html"><span class="label">Kapitel 3. </span>Dateien erzeugen</a><ol>
@@ -87,7 +88,7 @@
 <li class="section"><a href="generate.html#generate-output"><span class="label">3.7. </span>Die Standardausgabe</a></li>
 <li class="section"><a href="generate.html#generate-encoding"><span class="label">3.8. </span>Die Kodierung der Dateien</a></li>
 <li class="section"><a href="generate.html#generate-typeset"><span class="label">3.9. </span>Absätze und Seiten in der Textausgabe</a></li>
-<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>Was ohne Meldung durchgeht</a></li>
+<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>Was nur eine Warnung ist und was gar nicht gemeldet wird</a></li>
 <li class="section"><a href="generate.html#generate-shop"><span class="label">3.11. </span>Ein Generator: das Modell</a></li>
 <li class="section"><a href="generate.html#generate-step1"><span class="label">3.12. </span>Erster Schritt: eine Datei für jeden Datensatz</a></li>
 <li class="section"><a href="generate.html#generate-step2"><span class="label">3.13. </span>Zweiter Schritt: Typen und Kommentare</a></li>
@@ -113,6 +114,7 @@
 <li class="section"><a href="pages.html#pages-columns"><span class="label">4.6. </span>Spalten</a></li>
 <li class="section"><a href="pages.html#pages-outside"><span class="label">4.7. </span>Was die Modelle nicht haben</a></li>
 <li class="section"><a href="pages.html#pages-groups"><span class="label">4.8. </span>Abgesetzte Gruppe, Kasten, Scroll-Objekt und Sequenz</a></li>
+<li class="section"><a href="pages.html#pages-corrected"><span class="label">4.9. </span>Der korrigierte Umbruch</a></li>
 </ol>
 </li>
 <li class="chapter"><a href="text.html"><span class="label">Kapitel 5. </span>Absätze und was in einer Zeile steht</a><ol>
@@ -185,20 +187,23 @@
 <li class="chapter"><a href="library.html"><span class="label">Kapitel 8. </span>Aus einem Programm</a><ol>
 <li class="section"><a href="library.html#library-calls"><span class="label">8.1. </span>Die Aufrufe</a></li>
 <li class="section"><a href="library.html#library-errors"><span class="label">8.2. </span>Fehler</a><ol>
-<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.1. </span>Was mit der Datei geschieht</a></li>
+<li class="section"><a href="library.html#library-errors-no-page"><span class="label">8.2.1. </span>Ein Dokument ohne Seite führt zu einer Ausnahme</a></li>
+<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.2. </span>Was mit der Datei geschieht</a></li>
 </ol>
 </li>
-<li class="section"><a href="library.html#library-catalog"><span class="label">8.3. </span>Der Katalog und die Deklaration für XML</a><ol>
-<li class="section"><a href="library.html#library-sgml"><span class="label">8.3.1. </span>Ein Dokument in SGML</a></li>
+<li class="section"><a href="library.html#library-warnings"><span class="label">8.3. </span>Warnungen für das Protokoll</a></li>
+<li class="section"><a href="library.html#library-catalog"><span class="label">8.4. </span>Der Katalog und die Deklaration für XML</a><ol>
+<li class="section"><a href="library.html#library-sgml"><span class="label">8.4.1. </span>Ein Dokument in SGML</a></li>
 </ol>
 </li>
-<li class="section"><a href="library.html#library-encodings"><span class="label">8.4. </span>Kodierungen</a></li>
-<li class="section"><a href="library.html#library-builtins"><span class="label">8.5. </span>Prozeduren und Variablen: ein Stylesheet über einem anderen</a></li>
-<li class="section"><a href="library.html#library-locations"><span class="label">8.6. </span>Wo ein Element auf der Seite steht</a></li>
-<li class="section"><a href="library.html#library-many"><span class="label">8.7. </span>Viele Dokumente, auch mehrere gleichzeitig</a></li>
-<li class="section"><a href="library.html#library-fonts"><span class="label">8.8. </span>Schriften</a></li>
-<li class="section"><a href="library.html#library-beneath"><span class="label">8.9. </span>Die Klassen darunter</a></li>
-<li class="section"><a href="library.html#library-text"><span class="label">8.10. </span>Text aus einem Programm schreiben</a></li>
+<li class="section"><a href="library.html#library-encodings"><span class="label">8.5. </span>Kodierungen</a></li>
+<li class="section"><a href="library.html#library-builtins"><span class="label">8.6. </span>Prozeduren und Variablen: ein Stylesheet über einem anderen</a></li>
+<li class="section"><a href="library.html#library-corrected"><span class="label">8.7. </span>Der korrigierte Umbruch und ein Programm im Betrieb</a></li>
+<li class="section"><a href="library.html#library-locations"><span class="label">8.8. </span>Wo ein Element auf der Seite steht</a></li>
+<li class="section"><a href="library.html#library-many"><span class="label">8.9. </span>Viele Dokumente, auch mehrere gleichzeitig</a></li>
+<li class="section"><a href="library.html#library-fonts"><span class="label">8.10. </span>Schriften</a></li>
+<li class="section"><a href="library.html#library-beneath"><span class="label">8.11. </span>Die Klassen darunter</a></li>
+<li class="section"><a href="library.html#library-text"><span class="label">8.12. </span>Text aus einem Programm schreiben</a></li>
 </ol>
 </li>
 <li class="appendix"><a href="ref-classes.html"><span class="label">Anhang A. </span>Flow-Objekt-Klassen</a><ol>
