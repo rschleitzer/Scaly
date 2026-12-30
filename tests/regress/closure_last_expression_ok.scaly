@@ -1,0 +1,36 @@
+; Control for xfail_closure_last_expression: a closure the caller handed in is
+; the caller's, also as the last expression, and a local one may be called.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define IntFn delegate(int) returns int
+
+function same(f: IntFn) returns IntFn
+    f
+
+function chosen(f: IntFn, g: IntFn, first: bool) returns IntFn
+{
+    if first
+        f
+    else
+        g
+}
+
+function used(n: int) returns int
+{
+    let add: IntFn \x: x + n
+    add(1)
+}
+
+procedure run()
+{
+    let k 5
+    let f: IntFn \x: x + k
+    let g: IntFn \x: x * k
+    let a same(f)
+    let b chosen(f, g, false)
+    if a(1) = 6 and b(3) = 15 and used(7) = 8
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()

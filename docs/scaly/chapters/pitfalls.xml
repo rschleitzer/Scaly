@@ -1324,7 +1324,9 @@ exit status 4</screen>
         same message: <code>h.view := s.as_slice()</code> for a string
         <code>s</code> the procedure built would leave the holder a view
         of memory that is gone. A view owns nothing; what is to stay is
-        the string.</para>
+        the string. It does not help to have the view made by another
+        routine: where a call only hands back the address it was given,
+        its result is refused as well.</para>
       <para>The message names the two marks that say where a value is
         built (<xref linkend="types-lifetime-explicit"/>).
         <code>#</code> builds it where the caller's values live:</para>

@@ -1105,16 +1105,18 @@ the program goes on
         nimmt den <classname>Slice</classname> aus, und dieselbe Routine mit
         einem <classname>Slice</classname> braucht keine. Außerdem schreibt
         <methodname>Emitter.emit_region_vector_body</methodname> in einer
-        Region, die von einem anderen Prozess kommt, den Zeiger eines
-        <classname>Vector</classname> um und durchläuft alle seine Elemente,
-        wie es für einen Puffer richtig ist, der mitgekommen ist.</para>
-      <para>Ein <classname>Slice</classname> kommt aus einer solchen Nachricht nur
-        dann richtig heraus, wenn seine Elemente keine Zeiger enthalten. Der Compiler lehnt ihn dort nicht ab, aber die
-        Routine, die er zum Durchlaufen erzeugt, kennt den Zeiger nur als
-        einen auf ein einziges Element: Bei einem
-        <literal>Slice[String]</literal> behalten die Elemente hinter dem
-        ersten die Adressen des Senders. Ist der Puffer gar nicht
-        mitgereist, so endet der Empfang bei beiden Typen mit Status 18. Ob
+        Region, die von einem anderen Prozess kommt, bei beiden den Zeiger um
+        und durchläuft alle Elemente, wie es für einen Puffer richtig ist,
+        der mitgekommen ist.</para>
+      <para>Eine Nachricht mit einem <classname>Slice</classname> kommt
+        vollständig an, wenn auf seine Elemente nur diese eine Sicht geht
+        (<filename>tests/regress/walker_slice.scaly</filename>). Zwei
+        Sichten auf dieselben Elemente, oder eine Sicht neben dem Container,
+        in den sie zeigt, werden zweimal durchlaufen, wenn die Elemente
+        Zeiger enthalten, und eine Adresse, die schon umgeschrieben ist,
+        liegt beim zweiten Mal außerhalb der Region: Status 18. Ist der
+        Puffer gar nicht mitgereist, so endet der Empfang bei beiden Typen
+        mit demselben Status. Ob
         ein <classname>Slice</classname> leer ist, fragt man mit
         <literal>length = 0</literal>; eine Prüfung auf null wird abgelehnt
         (<filename>tests/regress/xfail_slice_null_test.scaly</filename>).

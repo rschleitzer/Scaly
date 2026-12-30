@@ -1057,15 +1057,16 @@ the program goes on
         a <classname>Slice</classname> takes none. And in a region received
         from another process
         <methodname>Emitter.emit_region_vector_body</methodname> rewrites
-        the pointer of a <classname>Vector</classname> and walks all its
-        elements, as is right for a buffer that came along.</para>
-      <para>A <classname>Slice</classname> comes out of such a message right only
-        where its elements hold no pointers.
-        The compiler does not refuse it, but its walker knows the pointer
-        only as one to a single element: in a
-        <literal>Slice[String]</literal> the elements behind the first keep
-        the sender's addresses. Where the buffer did not travel at all, both
-        types end the receipt with status 18. Whether a
+        the pointer of either and walks all its elements, as is right for a
+        buffer that came along.</para>
+      <para>A message with a <classname>Slice</classname> arrives whole
+        where the view is the only one on its elements
+        (<filename>tests/regress/walker_slice.scaly</filename>). Two views on
+        the same elements, or a view beside the container it looks into, are
+        walked twice when the elements hold pointers, and an address that
+        was rewritten once is outside the region the second time: status 18.
+        Where the buffer did not travel at all, both types end the receipt
+        with the same status. Whether a
         <classname>Slice</classname> is empty is asked with
         <literal>length = 0</literal>; a test against null is refused
         (<filename>tests/regress/xfail_slice_null_test.scaly</filename>).

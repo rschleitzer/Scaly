@@ -5,9 +5,11 @@
 ; 2026-09-13). The escape checker judges only reference TYPES and a Slice is a
 ; value with a pointer inside, so the fix is page inference instead: the local
 ; behind a returned view is built on the caller page
-; (Planner.collect_view_sources#, collect_view_receiver#). Five spellings: the
-; implicit tail, an explicit return, a returned alias, a chain, and a Slice
-; constructed from the String's parts.
+; (Planner.collect_view_sources#, collect_view_receiver#). Six spellings: the
+; implicit tail, an explicit return, a returned alias, a chain, a Slice
+; constructed from the String's parts, and a text put together in backticks,
+; which is a block to the planner and was left on the frame.
+; run-env: SCALY_POISON=1
 ; Expected: PASS
 function tail_view(n: int) returns Slice[u8]
 {
@@ -15,6 +17,12 @@ function tail_view(n: int) returns Slice[u8]
     sb.append "abc-"
     sb.append n
     let s sb.to_string()
+    s.as_slice()
+}
+
+function backtick_view(n: int) returns Slice[u8]
+{
+    let s "abc-`n`"
     s.as_slice()
 }
 
@@ -84,6 +92,7 @@ procedure run()
     let c alias_view(5)
     let d chain_view(5)
     let e parts_view(5)
+    let f backtick_view(5)
     churn()
     var ok: bool true
     if ok_bytes(a) = false
@@ -93,6 +102,8 @@ procedure run()
     if ok_bytes(c) = false
         ok := false
     if ok_bytes(d) = false
+        ok := false
+    if ok_bytes(f) = false
         ok := false
     if e.length <> 5
         ok := false

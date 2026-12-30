@@ -98,12 +98,14 @@ define CppEmitter
     var f_key: Array[String]        ; the templates: the routine of the source ...
     var f_name: Array[String]       ; ... their name
     var f_params: Array[String]     ; ... their parameters, tab-separated
+    var slots: Array[String]        ; the slots of the routine being written: a copy whose address is taken (spilled#)
     var calls_mul_add: bool         ; a relaxed product and sum is written: the build's FMA decides its last bit
 )
 {
     init()
     {
         skip_tests := false
+        slots := Array[String]()
         calls_mul_add := false
         fn_mangled := Array[String]()
         fn_names := Array[String]()
@@ -466,12 +468,15 @@ define CppEmitter
                 this.has_page := false
                 this.reset_locals()
                 this.returns_value := false
+                this.slots.length := 0
                 var b StringBuilder()
                 for s in plan.statements
                     this.statement(&b, s, 1, false)
                 let text b.to_string()
                 if text.contains("scaly_local")
                     bodies.append "    scaly_frame_guard scaly_local{{nullptr, nullptr}};\n"
+                for slot in this.slots
+                    bodies.append slot
                 bodies.append text
                 bodies.append "    return 0;\n}\n"
             }
@@ -2840,6 +2845,7 @@ define CppEmitter
                 ; it, as the LLVM emitter makes it on demand -- the runtime's
                 ; own routines must have none (scaly_release_frame would
                 ; release itself)
+                this.slots.length := 0
                 var b StringBuilder()
                 this.body(&b, a, 1, this.returns_value)
                 let text b.to_string()
@@ -2851,6 +2857,8 @@ define CppEmitter
                         out.append "    scaly_frame_guard scaly_local{{nullptr, nullptr}};\n"
                 }
                 out.append named_page
+                for slot in this.slots
+                    out.append slot
                 out.append text
                 ; a throwing routine that ends without a value succeeds
                 if this.wrapper.get_length() > 0
@@ -5045,10 +5053,55 @@ define CppEmitter
                         else
                             0
                 }
+                if CppEmitter.has_place(a) = false
+                    return this.spilled(a, v)
                 return "(&(`v`))"
             }
         this.errors := this.errors + 1
         "SCALY_UNTRANSLATED /* prefix `name` */"
+    }
+
+    ; has_place#: may C++ take the address of what this operand is written as?
+    ; Not of a number, nor of what a call, a cast or parentheses answer by
+    ; value (Planner.number_without_place#, and a record the same way).
+    function has_place(a: PlannedOperand) returns bool
+    {
+        choose a.expr
+            when k: Constant
+                return false
+            when c: PlannedCall
+            {
+                if c.is_operator and c.name = "*"
+                    return true
+                if CppEmitter.is_region_life(c.life)
+                    return true
+                return a.member_access <> null and CppEmitter.is_pointer_type(c.result_type)
+            }
+            when s: As
+                return a.member_access <> null
+            when t: PlannedTuple
+            {
+                if a.member_access <> null or t.components = null or t.components.length <> 1
+                    return true
+                let inner t.components[0].value
+                if inner = null or inner.length <> 1
+                    return true
+                return CppEmitter.has_place(inner[0])
+            }
+            else
+                return true
+        true
+    }
+
+    ; The address of a copy, in a slot of the routine as the LLVM emitter's
+    ; (Emitter.entry_alloca#): it is good until the routine returns, and
+    ; the rounds of a loop share it.
+    procedure spilled(mutable this, a: PlannedOperand, v: String) returns String
+    {
+        let slot this.temp()
+        let t CppEmitter.ctype(this.cpp_type(a))
+        this.slots.add("    `t` `slot`{};\n")
+        "(`slot` = `v`, &`slot`)"
     }
 
     ; A binary operator on scalars, by the LLVM emitter's rules

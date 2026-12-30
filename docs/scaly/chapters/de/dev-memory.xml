@@ -1211,13 +1211,31 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         länger; eine, die übersehen wird, hinterlässt eine Sicht auf eine
         zurückgegebene Seite, bei Status 0.
         <filename>tests/regress/returned_view_of_local.scaly</filename>
-        sichert fünf Schreibweisen. Nur für die Rückgabe wird so gesorgt:
+        sichert sechs Schreibweisen. Nur für die Rückgabe wird so gesorgt:
         Eine Sicht auf einen lokalen Wert, die im Speicher des Aufrufers
         abgelegt wird, lehnt die Escape-Prüfung ab, und ihre Quelle ist von
         Hand auf einer Seite zu bauen
         (<filename>tests/escape/negp_view_of_frame_array.scaly</filename>
         und sein Nachbar
         <filename>tests/escape/posp_view_of_host_array.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Planner.view_points_here</methodname></primary></indexterm>Hinter einem Aufruf wird nichts verlegt:
+        <literal>wrap(&amp;buf[0], 1)</literal> gibt die Adresse zurück, die
+        es bekommen hat, und was dort liegt, liegt auf diesem Frame.
+        <methodname>Planner.view_points_here</methodname> weist ein solches
+        Ergebnis ab, wenn alle Rümpfe geplant sind: wo es zurückgegeben wird,
+        auch wenn es vorher an einen Namen gebunden wurde, und wo es durch
+        einen Parameter gespeichert wird. Die Methode erkennt die gerufene
+        Routine an ihrer Residenzklasse, 3 oder 5, und beurteilt nur ein
+        Argument, das nirgendwo anders hinführen kann: die Adresse von Zahlen
+        oder einfachen Records, oder eine Zeichenkette oder einen Container
+        aus solchen, deren Puffer zu diesem Frame gehört. Ein lokaler Record,
+        der eine Sicht oder eine Referenz enthält, beweist nichts, denn die
+        Routine kann zurückgeben, worauf der Record verweist. Deshalb geht
+        eine Sicht, die ein Aufruf in einem Record zurückgibt, noch durch
+        (<filename>tests/regress/xfail_view_through_helper.scaly</filename>,
+        <filename>tests/regress/xfail_view_of_text_through_helper.scaly</filename>,
+        dagegen
+        <filename>tests/regress/view_through_helper_ok.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-parts">
@@ -1277,16 +1295,22 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         (<filename>tests/regress/xfail_store_local_variant.scaly</filename>,
         dagegen
         <filename>tests/regress/store_variant_on_page_ok.scaly</filename>).
-        Einige Wege sieht keines von beiden, und der Aufrufer liest
-        freigegebenen Speicher: ein Feld eines lokalen Records
-        (<literal>out := h.v</literal>), die Bindung eines
-        <literal>when</literal>, der Wert eines <literal>if</literal>,
-        ein Record, dessen Feld nach der Konstruktion zugewiesen wurde, eine
-        Konstruktion, die dem Parameter selbst zugewiesen wird
-        (<literal>out := String(b)</literal>), und ein Teil, der mit
-        <literal>#</literal> gebaut ist, wenn der Aufrufer nur seinen
-        eigenen Parameter weiterreicht. Dort wird der Wert mit <literal>^name</literal> auf der Seite des
-        Ziels gebaut.</para>
+        Sie verfolgt den Puffer durch die Teile eines lokalen Werts: ein
+        Feld, auch eines, das erst nach der Konstruktion zugewiesen wurde,
+        was ein Zweig eines <literal>choose</literal> bindet, die Zweige
+        eines mit <literal>if</literal> gewählten Werts
+        (<filename>tests/regress/xfail_store_field_of_local.scaly</filename>
+        und drei weitere daneben, dagegen
+        <filename>tests/regress/store_part_of_local_ok.scaly</filename>).</para>
+      <para>Ein mit <literal>#</literal> markierter Teil liegt auf der Seite
+        des Aufrufers, und das genügt nur, wenn der Aufrufer das Ziel selbst
+        hat. Ein Aufrufer, der bloß seinen eigenen Parameter weiterreicht,
+        muss eine Seite seines Aufrufers weitergeben können. Deshalb zählt
+        Regel 8 eine markierte Konstruktion wie eine unmarkierte und eine
+        generische, <literal>h.v := Vector[int](n)</literal>, wie
+        <literal>String(s)</literal>; sie folgt auch einer Adresse,
+        <literal>inner(&amp;h.s, n)</literal>
+        (<filename>tests/regress/store_mark_across_routines.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-construct">

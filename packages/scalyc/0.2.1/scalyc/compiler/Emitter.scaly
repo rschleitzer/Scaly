@@ -13297,7 +13297,10 @@ define Emitter
                 let sv emit_region_fix_slot(rr, obj)
                 return
             }
-            if t.name = "Vector"
+            ; a Slice is a length and a buffer as a Vector is: walked field by
+            ; field, its pointer was one to a single element, and the elements
+            ; behind the first kept the sender's addresses
+            if t.name = "Vector" or t.name = "Slice"
             {
                 emit_region_vector_body(fn, rr, obj, t)
                 return

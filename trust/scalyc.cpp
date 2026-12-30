@@ -11701,6 +11701,11 @@ struct Planner_ResidenceState
     Array<String> rr_local_page_names;
     Array<int64_t> rr_local_page_of;
     ConceptIndex rr_class_index;
+    ConceptIndex handed_index;
+    uint64_t handed_capacity;
+    Array<String> handed_names;
+    Array<uint64_t> handed_class;
+    Array<uint64_t> handed_arg;
     Array<uint64_t> rr_class_vals;
     Array<uint64_t> rr_class_args;
     Array<String> value_names;
@@ -13054,6 +13059,9 @@ struct Planner
     Array<String>* current_fn_local_filled;
     Array<uint64_t> current_fn_bind_local;
     Array<int64_t>* current_fn_bind_refv;
+    Array<String>* current_fn_view_names;
+    Array<String>* current_fn_held_names;
+    Array<String>* current_fn_held_fields;
     Array<String>* current_fn_frame_objects;
     bool escape_census;
     bool host_report;
@@ -15124,6 +15132,7 @@ struct CppEmitter
     Array<String> f_key;
     Array<String> f_name;
     Array<String> f_params;
+    Array<String> slots;
     bool calls_mul_add;
 };
 #endif
@@ -16464,6 +16473,7 @@ bool Planner_template_dependent_call(Planner&, Vector<PlannedType>&) asm("_ZN7Pl
 bool Planner_result_owns_page_guts(PlannedType&) asm("_ZN7PlannerB6scalycB4v0_221result_owns_page_gutsE11PlannedTypeB6scalycB4v0_2");
 bool Planner_callee_stores(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_213callee_storesE6String");
 bool Planner_rr_result_not_local(Planner&, MethodMatch&, Vector<PlannedOperand>&, String&) asm("_ZN7PlannerB6scalycB4v0_219rr_result_not_localE11MethodMatchB6scalycB4v0_26VectorI14PlannedOperandB6scalycB4v0_2E6String");
+void Planner_note_handed_back(Planner&, MethodMatch&) asm("_ZN7PlannerB6scalycB4v0_216note_handed_backE11MethodMatchB6scalycB4v0_2");
 Vector<PlannedOperand>* Planner_restamp_putadd_constructions(scaly_frame*, Planner&, Vector<PlannedOperand>&, Lifetime&) asm("_ZN7PlannerB6scalycB4v0_228restamp_putadd_constructionsEPN4scaly6memory4PageE6VectorI14PlannedOperandB6scalycB4v0_2E8LifetimeB6scalycB4v0_2");
 PlannedOperand Planner_apply_call_result_hops(scaly_frame*, Planner&, PlannedOperand&, Vector<PlannedMemberAccess>&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_222apply_call_result_hopsEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26VectorI19PlannedMemberAccessB6scalycB4v0_2Em");
 PlannedOperand Planner_plan_chained_method_call(scaly_frame*, Planner&, PlannedOperand&, String&, PlannedOperand&, bool*) asm("_ZN7PlannerB6scalycB4v0_224plan_chained_method_callEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String14PlannedOperandB6scalycB4v0_2Rb");
@@ -16824,6 +16834,7 @@ bool Planner_gate_char_like(PlannedType&) asm("_ZN7PlannerB6scalycB4v0_214gate_c
 PlannedType Planner_gate_strip_indirection(scaly_frame*, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_222gate_strip_indirectionEPN4scaly6memory4PageE11PlannedTypeB6scalycB4v0_2");
 void Planner_report_string_into_slice(Planner&, Function&, String&, Vector<PlannedOperand>&, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_224report_string_into_sliceE8FunctionB6scalycB4v0_26String6VectorI14PlannedOperandB6scalycB4v0_2E11PlannedTypeB6scalycB4v0_2");
 Vector<uint64_t> Planner_free_type_vars_with_dups(scaly_frame*, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_224free_type_vars_with_dupsEPN4scaly6memory4PageE11PlannedTypeB6scalycB4v0_2");
+PlannedOperand* Planner_answered_closure(scaly_frame*, Planner&, Vector<Operand>&, Span&) asm("_ZN7PlannerB6scalycB4v0_216answered_closureEPN4scaly6memory4PageE6VectorI7OperandB6scalycB4v0_2E4SpanB6scalycB4v0_2");
 PlannedOperand* Planner_convert_tail_literal(scaly_frame*, Planner&, PlannedOperand&, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_220convert_tail_literalEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_211PlannedTypeB6scalycB4v0_2");
 bool Planner_operand_carries_local_guts(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_226operand_carries_local_gutsE14PlannedOperandB6scalycB4v0_2");
 bool Planner_operand_is_pageless_caller_construction(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_239operand_is_pageless_caller_constructionE14PlannedOperandB6scalycB4v0_2");
@@ -16854,6 +16865,8 @@ bool Planner_is_reference_like(PlannedType&) asm("_ZN7PlannerB6scalycB4v0_217is_
 bool Planner_escape_fn_has_page(Planner&) asm("_ZN7PlannerB6scalycB4v0_218escape_fn_has_pageEv");
 bool Planner_holder_on_frame(Planner&, PlannedCall&) asm("_ZN7PlannerB6scalycB4v0_215holder_on_frameE11PlannedCallB6scalycB4v0_2");
 bool Planner_built_on_frame(Planner&, PlannedCall&) asm("_ZN7PlannerB6scalycB4v0_214built_on_frameE11PlannedCallB6scalycB4v0_2");
+bool Planner_by_value_call_local(Planner&, PlannedCall&, Lifetime&) asm("_ZN7PlannerB6scalycB4v0_219by_value_call_localE11PlannedCallB6scalycB4v0_28LifetimeB6scalycB4v0_2");
+bool Planner_block_built_here(Planner&, PlannedBlock&) asm("_ZN7PlannerB6scalycB4v0_216block_built_hereE12PlannedBlockB6scalycB4v0_2");
 bool Planner_deep_by_value_local(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_219deep_by_value_localE14PlannedOperandB6scalycB4v0_2");
 bool Planner_escape_name_is_current_param(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_228escape_name_is_current_paramE6String");
 int64_t Planner_bind_index_of(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_213bind_index_ofE6String");
@@ -16882,7 +16895,6 @@ void Planner_escape_handle_store(Planner&, PlannedAction&) asm("_ZN7PlannerB6sca
 bool Planner_lifetime_is_reference(Lifetime&) asm("_ZN7PlannerB6scalycB4v0_221lifetime_is_referenceE8LifetimeB6scalycB4v0_2");
 bool Planner_type_init_allocates_buffer(PlannedType&) asm("_ZN7PlannerB6scalycB4v0_226type_init_allocates_bufferE11PlannedTypeB6scalycB4v0_2");
 bool Planner_dep_arg_local(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_213dep_arg_localE14PlannedOperandB6scalycB4v0_2");
-bool Planner_by_value_call_local(Planner&, PlannedCall&, Lifetime&) asm("_ZN7PlannerB6scalycB4v0_219by_value_call_localE11PlannedCallB6scalycB4v0_28LifetimeB6scalycB4v0_2");
 bool Planner_ref_arg_lifted(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_214ref_arg_liftedE14PlannedOperandB6scalycB4v0_2");
 bool Planner_payload_promoted_without_page(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_229payload_promoted_without_pageE14PlannedOperandB6scalycB4v0_2");
 bool Planner_variant_payload_local(Planner&, PlannedVariantConstruction&) asm("_ZN7PlannerB6scalycB4v0_221variant_payload_localE26PlannedVariantConstructionB6scalycB4v0_2");
@@ -16922,14 +16934,25 @@ void Planner_escape_walk_statement(scaly_frame*, Planner&, PlannedStatement&) as
 void Planner_escape_walk_statement_ref(scaly_frame*, Planner&, PlannedStatement*) asm("_ZN7PlannerB6scalycB4v0_225escape_walk_statement_refEPN4scaly6memory4PageE6OptionIR16PlannedStatementB6scalycB4v0_2E");
 void Planner_report_lost_store_page(Planner&, PlannedCall&) asm("_ZN7PlannerB6scalycB4v0_222report_lost_store_pageE11PlannedCallB6scalycB4v0_2");
 PlannedStatement* Option_unwrap5(PlannedStatement*) asm("_ZN6OptionIR16PlannedStatementB6scalycB4v0_2E6unwrapEv");
+bool Planner_value_holds_frame_buffer(Planner&, PlannedOperand&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_224value_holds_frame_bufferE14PlannedOperandB6scalycB4v0_2m");
+void Planner_release_part(Planner&, String&, String&) asm("_ZN7PlannerB6scalycB4v0_212release_partE6String6String");
+void Planner_hold_part(Planner&, String&, String&) asm("_ZN7PlannerB6scalycB4v0_29hold_partE6String6String");
 void Planner_escape_walk_action(scaly_frame*, Planner&, PlannedAction&) asm("_ZN7PlannerB6scalycB4v0_218escape_walk_actionEPN4scaly6memory4PageE13PlannedActionB6scalycB4v0_2");
 bool Planner_box_holds_frame_buffer(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_222box_holds_frame_bufferE14PlannedOperandB6scalycB4v0_2");
 bool Planner_store_target_outlives(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_221store_target_outlivesE14PlannedOperandB6scalycB4v0_2");
-bool Planner_value_holds_frame_buffer(Planner&, PlannedOperand&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_224value_holds_frame_bufferE14PlannedOperandB6scalycB4v0_2m");
+bool Planner_view_points_here(Planner&, PlannedOperand&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_216view_points_hereE14PlannedOperandB6scalycB4v0_2m");
 void Planner_escape_check_value_store(Planner&, PlannedAction&) asm("_ZN7PlannerB6scalycB4v0_224escape_check_value_storeE13PlannedActionB6scalycB4v0_2");
+void Planner_rr_names_remove(Array<String>*, String&) asm("_ZN7PlannerB6scalycB4v0_215rr_names_removeER5ArrayI6StringE6String");
+void Planner_escape_note_view_store(Planner&, PlannedAction&) asm("_ZN7PlannerB6scalycB4v0_222escape_note_view_storeE13PlannedActionB6scalycB4v0_2");
+bool Planner_held_part(Planner&, String&, String&) asm("_ZN7PlannerB6scalycB4v0_29held_partE6String6String");
+bool Planner_arm_holds_frame_buffer(Planner&, PlannedStatement*, uint64_t) asm("_ZN7PlannerB6scalycB4v0_222arm_holds_frame_bufferE6OptionIR16PlannedStatementB6scalycB4v0_2Em");
+Array<String> Planner_record_field_names(scaly_frame*, Planner&, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_218record_field_namesEPN4scaly6memory4PageE11PlannedTypeB6scalycB4v0_2");
+void Planner_note_held_parts(Planner&, String&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_215note_held_partsE6String14PlannedOperandB6scalycB4v0_2");
+void Planner_note_part_store(Planner&, PlannedAction&) asm("_ZN7PlannerB6scalycB4v0_215note_part_storeE13PlannedActionB6scalycB4v0_2");
 bool Planner_frame_buffer_local(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_218frame_buffer_localE14PlannedOperandB6scalycB4v0_2");
 bool Planner_binding_init_has_call_life(Planner&, PlannedBinding&) asm("_ZN7PlannerB6scalycB4v0_226binding_init_has_call_lifeE14PlannedBindingB6scalycB4v0_2");
 int64_t Planner_ref_call_verdict(Planner&, PlannedCall&) asm("_ZN7PlannerB6scalycB4v0_216ref_call_verdictE11PlannedCallB6scalycB4v0_2");
+void Planner_escape_check_answers(Planner&, Vector<PlannedOperand>&) asm("_ZN7PlannerB6scalycB4v0_220escape_check_answersE6VectorI14PlannedOperandB6scalycB4v0_2E");
 void Planner_deep_persist_fixpoint(scaly_frame*, Planner&) asm("_ZN7PlannerB6scalycB4v0_221deep_persist_fixpointEPN4scaly6memory4PageE");
 void Planner_census_collect_action(scaly_frame*, Planner&, PlannedAction&) asm("_ZN7PlannerB6scalycB4v0_221census_collect_actionEPN4scaly6memory4PageE13PlannedActionB6scalycB4v0_2");
 void Planner_host_census(scaly_frame*, Planner&) asm("_ZN7PlannerB6scalycB4v0_211host_censusEPN4scaly6memory4PageE");
@@ -17086,7 +17109,6 @@ void Planner_rr_walk_ops(scaly_frame*, Planner&, Vector<Operand>&, bool) asm("_Z
 void Planner_rr_owner_keeps(Planner&, Vector<Operand>&) asm("_ZN7PlannerB6scalycB4v0_214rr_owner_keepsE6VectorI7OperandB6scalycB4v0_2E");
 void Planner_rr_join_store_into_local(Planner&, Action&) asm("_ZN7PlannerB6scalycB4v0_224rr_join_store_into_localE6ActionB6scalycB4v0_2");
 uint64_t Planner_rr_this_index(Planner&) asm("_ZN7PlannerB6scalycB4v0_213rr_this_indexEv");
-void Planner_rr_names_remove(Array<String>*, String&) asm("_ZN7PlannerB6scalycB4v0_215rr_names_removeER5ArrayI6StringE6String");
 uint64_t Planner_rr_join_class(uint64_t, uint64_t, uint64_t, uint64_t) asm("_ZN7PlannerB6scalycB4v0_213rr_join_classEmmmm");
 uint64_t Planner_rr_join_arg(uint64_t, uint64_t, uint64_t, uint64_t) asm("_ZN7PlannerB6scalycB4v0_211rr_join_argEmmmm");
 String Planner_rr_variant_concept(scaly_frame*, Planner&, Vector<String>&) asm("_ZN7PlannerB6scalycB4v0_218rr_variant_conceptEPN4scaly6memory4PageE6VectorI6StringE");
@@ -17096,6 +17118,11 @@ uint64_t Planner_rr_plain_construction_class(Planner&, String&, uint64_t, Vector
 bool Planner_rr_concept_has_init(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_219rr_concept_has_initE6String");
 bool Planner_rr_call_arg_local(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_217rr_call_arg_localE14PlannedOperandB6scalycB4v0_2");
 bool Planner_operand_root_is_own_state(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_225operand_root_is_own_stateE14PlannedOperandB6scalycB4v0_2");
+void Planner_escape_check_answer_of(Planner&, PlannedStatement&) asm("_ZN7PlannerB6scalycB4v0_222escape_check_answer_ofE16PlannedStatementB6scalycB4v0_2");
+String Planner_view_element(scaly_frame*, Planner&, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_212view_elementEPN4scaly6memory4PageE11PlannedTypeB6scalycB4v0_2");
+bool Planner_address_shows_here(Planner&, PlannedOperand&, String&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_218address_shows_hereE14PlannedOperandB6scalycB4v0_26Stringm");
+bool Planner_operand_is_frame_address(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_224operand_is_frame_addressE14PlannedOperandB6scalycB4v0_2");
+bool Planner_holder_shows_here(Planner&, PlannedOperand&, String&) asm("_ZN7PlannerB6scalycB4v0_217holder_shows_hereE14PlannedOperandB6scalycB4v0_26String");
 void Planner_check_interprocedural_escapes(scaly_frame*, Planner&) asm("_ZN7PlannerB6scalycB4v0_229check_interprocedural_escapesEPN4scaly6memory4PageE");
 int64_t Planner_move_alias_index(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_216move_alias_indexE6String");
 void Planner_move_unmark(Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_211move_unmarkE6String");
@@ -17283,6 +17310,7 @@ bool Planner_local_referent_builds(Planner&, Function&, String*, String&, uint64
 bool Planner_tuple_stores_build(Planner&, Function&, String*, Operand&) asm("_ZN7PlannerB6scalycB4v0_218tuple_stores_buildE8FunctionB6scalycB4v0_26OptionIR6StringE7OperandB6scalycB4v0_2");
 String Planner_called_name(scaly_frame*, Operand&) asm("_ZN7PlannerB6scalycB4v0_211called_nameEPN4scaly6memory4PageE7OperandB6scalycB4v0_2");
 uint64_t Planner_store_callee_mask(Planner&, Function&, String*, Operand&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_217store_callee_maskE8FunctionB6scalycB4v0_26OptionIR6StringE7OperandB6scalycB4v0_2m");
+String Planner_handed_root_name(scaly_frame*, Vector<Operand>&) asm("_ZN7PlannerB6scalycB4v0_216handed_root_nameEPN4scaly6memory4PageE6VectorI7OperandB6scalycB4v0_2E");
 uint64_t Planner_members_store_mask(Planner&, Concept&, String&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_218members_store_maskE7ConceptB6scalycB4v0_26Stringm");
 int64_t Planner_namespace_store_mask(Planner&, Function&, String*, Vector<String>&, String&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_220namespace_store_maskE8FunctionB6scalycB4v0_26OptionIR6StringE6VectorI6StringE6Stringm");
 bool Planner_store_key_names(String&, String&) asm("_ZN7PlannerB6scalycB4v0_215store_key_namesE6String6String");
@@ -19054,6 +19082,8 @@ String CppEmitter_float_builtin(scaly_frame*, String&) asm("_ZN10CppEmitterB6sca
 String CppEmitter_init_call(scaly_frame*, CppEmitter&, PlannedCall&, String&) asm("_ZN10CppEmitterB6scalycB4v0_29init_callEPN4scaly6memory4PageE11PlannedCallB6scalycB4v0_26String");
 String CppEmitter_prefix_operation(scaly_frame*, CppEmitter&, String&, PlannedOperand&, PlannedType&) asm("_ZN10CppEmitterB6scalycB4v0_216prefix_operationEPN4scaly6memory4PageE6String14PlannedOperandB6scalycB4v0_211PlannedTypeB6scalycB4v0_2");
 String CppEmitter_binary_operation(scaly_frame*, CppEmitter&, String&, PlannedOperand&, PlannedOperand&, PlannedType&) asm("_ZN10CppEmitterB6scalycB4v0_216binary_operationEPN4scaly6memory4PageE6String14PlannedOperandB6scalycB4v0_214PlannedOperandB6scalycB4v0_211PlannedTypeB6scalycB4v0_2");
+bool CppEmitter_has_place(PlannedOperand&) asm("_ZN10CppEmitterB6scalycB4v0_29has_placeE14PlannedOperandB6scalycB4v0_2");
+String CppEmitter_spilled(scaly_frame*, CppEmitter&, PlannedOperand&, String&) asm("_ZN10CppEmitterB6scalycB4v0_27spilledEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String");
 String CppEmitter_binary_text(scaly_frame*, CppEmitter&, String&, String&, String&, PlannedType&, PlannedType&) asm("_ZN10CppEmitterB6scalycB4v0_211binary_textEPN4scaly6memory4PageE6String6String6String11PlannedTypeB6scalycB4v0_211PlannedTypeB6scalycB4v0_2");
 String CppEmitter_cpp_operator(scaly_frame*, String&) asm("_ZN10CppEmitterB6scalycB4v0_212cpp_operatorEPN4scaly6memory4PageE6String");
 bool CppEmitter_is_comparison(String&) asm("_ZN10CppEmitterB6scalycB4v0_213is_comparisonE6String");
@@ -19401,7 +19431,7 @@ template <class T1> static T1 Array6(Array<T1>&, uint64_t);
 int64_t Array20(Array<int64_t>&, uint64_t) asm("_ZN5ArrayIiEixEm");
 PlannedAction Array22(Array<PlannedAction>&, uint64_t) asm("_ZN5ArrayI13PlannedActionB6scalycB4v0_2EixEm");
 template <class T1> static T1 Array23(Array<T1>&, uint64_t);
-template <class T1> static T1 Vector29(Vector<T1>&, uint64_t);
+template <class T1> static T1 Vector30(Vector<T1>&, uint64_t);
 template <class T> static T Vector33(Vector<T>&, uint64_t);
 
 // routines of other files the plan names only at their calls
@@ -39024,9 +39054,14 @@ __attribute__((weak)) void Planner_ResidenceState_init(Planner_ResidenceState& s
     this_->rr_local_page_names = (*({ Array<String>* scaly_t22 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t22 = Array<String>{}; (void)0; scaly_t22; }));
     this_->rr_local_page_of = (*({ Array<int64_t>* scaly_t23 = (Array<int64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<int64_t>), alignof(Array<int64_t>)); *scaly_t23 = Array<int64_t>{}; (void)0; scaly_t23; }));
     this_->rr_class_index = ConceptIndex_create(&scaly_local.f, 16ULL);
-    this_->rr_class_vals = (*({ Array<uint64_t>* scaly_t24 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t24 = Array<uint64_t>{}; (void)0; scaly_t24; }));
-    this_->rr_class_args = (*({ Array<uint64_t>* scaly_t25 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t25 = Array<uint64_t>{}; (void)0; scaly_t25; }));
-    this_->value_names = (*({ Array<String>* scaly_t26 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t26 = Array<String>{}; (void)0; scaly_t26; }));
+    this_->handed_index = ConceptIndex_create(&scaly_local.f, 256ULL);
+    this_->handed_capacity = 256ULL;
+    this_->handed_names = (*({ Array<String>* scaly_t24 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t24 = Array<String>{}; (void)0; scaly_t24; }));
+    this_->handed_class = (*({ Array<uint64_t>* scaly_t25 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t25 = Array<uint64_t>{}; (void)0; scaly_t25; }));
+    this_->handed_arg = (*({ Array<uint64_t>* scaly_t26 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t26 = Array<uint64_t>{}; (void)0; scaly_t26; }));
+    this_->rr_class_vals = (*({ Array<uint64_t>* scaly_t27 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t27 = Array<uint64_t>{}; (void)0; scaly_t27; }));
+    this_->rr_class_args = (*({ Array<uint64_t>* scaly_t28 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t28 = Array<uint64_t>{}; (void)0; scaly_t28; }));
+    this_->value_names = (*({ Array<String>* scaly_t29 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t29 = Array<String>{}; (void)0; scaly_t29; }));
     this_->value_names_from = 0ULL;
 }
 
@@ -54790,6 +54825,10 @@ __attribute__((weak)) PlannedOperand Planner_collapse_application(scaly_frame* s
                             }
                         }
                     }
+                }
+                if ((((match_ref) != (nullptr)) ? ((((((*(match_ref)))).return_class == 3ULL) ? true : ((((*(match_ref)))).return_class == 5ULL))) : false))
+                {
+                    Planner_note_handed_back(*(this_), scaly_lvalue(((*(match_ref)))));
                 }
                 if ((((this_->residence->rr_armed ? ((call_requires_page) == (false)) : false) ? ((match_ref) != (nullptr)) : false) ? String_equals((rt).name, scaly_lvalue(String{(uint8_t*)"\005Slice"})) : false))
                 {
@@ -74534,8 +74573,22 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
     {
         this_->in_tail_value = true;
     }
-    Vector<PlannedOperand> planned_source_flat = Planner_plan_operands(scaly_rp, *(this_), (a).source);
+    PlannedOperand* answer = (PlannedOperand*)(nullptr);
+    if ((((((a).target).length == 0ULL) ? this_->in_tail_value : false) ? (((a).source).length == 1ULL) : false))
+    {
+        answer = Planner_answered_closure(scaly_rp, *(this_), (a).source, scaly_lvalue((Vector4<Operand>((a).source, 0ULL)).span));
+    }
+    Vector<Operand> source_ops = (a).source;
+    if (((answer) != (nullptr)))
+    {
+        source_ops = (*({ Vector<Operand>* scaly_t1 = (Vector<Operand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<Operand>), alignof(Vector<Operand>)); *scaly_t1 = Vector<Operand>{}; Vector_init3<Operand>((*scaly_t1), 0ULL); scaly_t1; }));
+    }
+    Vector<PlannedOperand> planned_source_flat = Planner_plan_operands(scaly_rp, *(this_), source_ops);
     PlannedOperand planned_source_collapsed = Planner_collapse_operand_sequence(scaly_rp, *(this_), planned_source_flat);
+    if (((answer) != (nullptr)))
+    {
+        planned_source_collapsed = (*({ PlannedOperand* scaly_t2 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t2 = ((*(answer))); scaly_t2; }));
+    }
     this_->in_tail_value = saved_itv2;
     Vector<PlannedOperand> planned_target_flat = Planner_plan_operands(scaly_rp, *(this_), (a).target);
     PlannedOperand planned_target_grouped = Planner_collapse_operand_sequence(scaly_rp, *(this_), planned_target_flat);
@@ -74543,11 +74596,11 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
     if ((((a).target).length > 0ULL))
     {
         {
-            auto&& scaly_t1 = (planned_target_collapsed).expr;
-            if (scaly_t1.tag == 1)
+            auto&& scaly_t3 = (planned_target_collapsed).expr;
+            if (scaly_t3.tag == 1)
             {
-                PlannedType unresolved_target = scaly_payload<PlannedType>(scaly_t1);
-                StringBuilder* tsb = ({ StringBuilder* scaly_t2 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t2 = StringBuilder{}; StringBuilder_init((*scaly_t2)); scaly_t2; });
+                PlannedType unresolved_target = scaly_payload<PlannedType>(scaly_t3);
+                StringBuilder* tsb = ({ StringBuilder* scaly_t4 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t4 = StringBuilder{}; StringBuilder_init((*scaly_t4)); scaly_t4; });
                 StringBuilder_append2((*tsb), scaly_lvalue(String{(uint8_t*)"\033unknown assignment target: "}));
                 StringBuilder_append2((*tsb), (unresolved_target).name);
                 Planner_add_diagnostic(*(this_), (planned_target_collapsed).loc, scaly_lvalue(StringBuilder_to_string(scaly_rp, (*tsb))));
@@ -74635,7 +74688,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
         String src_unknown = Planner_unknown_identifier_name(&scaly_local.f, *(this_), planned_source_collapsed);
         if ((String_get_length(src_unknown) > 0ULL))
         {
-            StringBuilder* ssb = ({ StringBuilder* scaly_t3 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t3 = StringBuilder{}; StringBuilder_init((*scaly_t3)); scaly_t3; });
+            StringBuilder* ssb = ({ StringBuilder* scaly_t5 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t5 = StringBuilder{}; StringBuilder_init((*scaly_t5)); scaly_t5; });
             StringBuilder_append2((*ssb), scaly_lvalue(String{(uint8_t*)"\024unknown identifier: "}));
             StringBuilder_append2((*ssb), src_unknown);
             String svis = Planner_use_vis_hint(&scaly_local.f, *(this_), src_unknown);
@@ -74652,7 +74705,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
     }
     if (((((do_tail_check ? true : inside_tail_value)) ? (((a).target).length == 0ULL) : false) ? ((this_->current_return_type) != (nullptr)) : false))
     {
-        planned_source_collapsed = Planner_retarget_bare_variant(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t4 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t4 = ((*(this_->current_return_type))); scaly_t4; }))), planned_source_collapsed);
+        planned_source_collapsed = Planner_retarget_bare_variant(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t6 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t6 = ((*(this_->current_return_type))); scaly_t6; }))), planned_source_collapsed);
     }
     if ((((a).target).length == 0ULL))
     {
@@ -74665,7 +74718,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
         {
             if (((this_->current_return_type) != (nullptr)))
             {
-                PlannedType* trt = ({ PlannedType* scaly_t5 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t5 = ((*(this_->current_return_type))); scaly_t5; });
+                PlannedType* trt = ({ PlannedType* scaly_t7 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t7 = ((*(this_->current_return_type))); scaly_t7; });
                 planned_source_collapsed = Planner_settle_value_arms(scaly_rp, *(this_), planned_source_collapsed, (*trt), true);
                 bool trt_is_charlike = false;
                 if (String_equals(((*trt)).name, scaly_lvalue(String{(uint8_t*)"\004char"})))
@@ -74684,8 +74737,8 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                 {
                     if (Planner_operand_is_string_constant(*(this_), planned_source_collapsed))
                     {
-                        PlannedAs* tcast = ({ PlannedAs* scaly_t6 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t6 = PlannedAs{(planned_source_collapsed).loc, (*trt), ({ PlannedOperand* scaly_t7 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t7 = planned_source_collapsed; scaly_t7; })}; scaly_t6; });
-                        planned_source_collapsed = (*({ PlannedOperand* scaly_t8 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t8 = PlannedOperand{(planned_source_collapsed).loc, scaly_variant<PlannedExpression>(19, (*tcast)), (Vector<PlannedMemberAccess>*)(nullptr), (*trt)}; scaly_t8; }));
+                        PlannedAs* tcast = ({ PlannedAs* scaly_t8 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t8 = PlannedAs{(planned_source_collapsed).loc, (*trt), ({ PlannedOperand* scaly_t9 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t9 = planned_source_collapsed; scaly_t9; })}; scaly_t8; });
+                        planned_source_collapsed = (*({ PlannedOperand* scaly_t10 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t10 = PlannedOperand{(planned_source_collapsed).loc, scaly_variant<PlannedExpression>(19, (*tcast)), (Vector<PlannedMemberAccess>*)(nullptr), (*trt)}; scaly_t10; }));
                     }
                 }
                 if ((Planner_type_is_float_like((*trt)) ? Planner_operand_is_float_constant(*(this_), planned_source_collapsed) : false))
@@ -74695,7 +74748,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                 PlannedOperand* tail_conv = Planner_convert_tail_literal(scaly_rp, *(this_), planned_source_collapsed, (*trt));
                 if (((tail_conv) != (nullptr)))
                 {
-                    planned_source_collapsed = (*({ PlannedOperand* scaly_t9 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t9 = ((*(tail_conv))); scaly_t9; }));
+                    planned_source_collapsed = (*({ PlannedOperand* scaly_t11 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t11 = ((*(tail_conv))); scaly_t11; }));
                     tail_leaves_converted = true;
                 }
             }
@@ -74703,11 +74756,11 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
     }
     if (((do_tail_check ? (((a).target).length == 0ULL) : false) ? ((this_->current_return_type) != (nullptr)) : false))
     {
-        planned_source_collapsed = Planner_deref_ref_into_pointee(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t10 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t10 = ((*(this_->current_return_type))); scaly_t10; }))), planned_source_collapsed);
+        planned_source_collapsed = Planner_deref_ref_into_pointee(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t12 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t12 = ((*(this_->current_return_type))); scaly_t12; }))), planned_source_collapsed);
     }
     if (((do_tail_check ? (((a).target).length == 0ULL) : false) ? ((this_->current_return_type) != (nullptr)) : false))
     {
-        planned_source_collapsed = Planner_widen_integer_operand(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t11 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t11 = ((*(this_->current_return_type))); scaly_t11; }))), planned_source_collapsed);
+        planned_source_collapsed = Planner_widen_integer_operand(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t13 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t13 = ((*(this_->current_return_type))); scaly_t13; }))), planned_source_collapsed);
     }
     if (((do_tail_check ? (((a).target).length == 0ULL) : false) ? ((this_->current_return_type) != (nullptr)) : false))
     {
@@ -74744,8 +74797,8 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
         {
             if (Planner_operand_is_string_constant(*(this_), planned_source_collapsed))
             {
-                PlannedAs* scast = ({ PlannedAs* scaly_t12 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t12 = PlannedAs{(planned_source_collapsed).loc, (planned_target_collapsed).result_type, ({ PlannedOperand* scaly_t13 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t13 = planned_source_collapsed; scaly_t13; })}; scaly_t12; });
-                planned_source_collapsed = (*({ PlannedOperand* scaly_t14 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t14 = PlannedOperand{(planned_source_collapsed).loc, scaly_variant<PlannedExpression>(19, (*scast)), (Vector<PlannedMemberAccess>*)(nullptr), (planned_target_collapsed).result_type}; scaly_t14; }));
+                PlannedAs* scast = ({ PlannedAs* scaly_t14 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t14 = PlannedAs{(planned_source_collapsed).loc, (planned_target_collapsed).result_type, ({ PlannedOperand* scaly_t15 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t15 = planned_source_collapsed; scaly_t15; })}; scaly_t14; });
+                planned_source_collapsed = (*({ PlannedOperand* scaly_t16 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t16 = PlannedOperand{(planned_source_collapsed).loc, scaly_variant<PlannedExpression>(19, (*scast)), (Vector<PlannedMemberAccess>*)(nullptr), (planned_target_collapsed).result_type}; scaly_t16; }));
             }
         }
     }
@@ -74755,11 +74808,11 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
         PlannedOperand* first_op_ptr = Vector_get<PlannedOperand>(planned_source_flat, 0ULL);
         if (((first_op_ptr) != (nullptr)))
         {
-            action_loc = ((*({ PlannedOperand* scaly_t15 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t15 = ((*(first_op_ptr))); scaly_t15; }))).loc;
+            action_loc = ((*({ PlannedOperand* scaly_t17 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t17 = ((*(first_op_ptr))); scaly_t17; }))).loc;
         }
     }
     bool store_src_escapes = false;
-    if (({ auto scaly_t16 = Planner_region_of_operand(*(this_), planned_source_collapsed); (scaly_t16 < Planner_required_region_for_escape()); }))
+    if (({ auto scaly_t18 = Planner_region_of_operand(*(this_), planned_source_collapsed); (scaly_t18 < Planner_required_region_for_escape()); }))
     {
         store_src_escapes = true;
     }
@@ -74807,10 +74860,10 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
             bool external = false;
             bool base_is_this = false;
             {
-                auto&& scaly_t17 = (planned_target_collapsed).expr;
-                if (scaly_t17.tag == 2)
+                auto&& scaly_t19 = (planned_target_collapsed).expr;
+                if (scaly_t19.tag == 2)
                 {
-                    PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t17);
+                    PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t19);
                     if (has_member)
                     {
                         LocalBinding* lb = Planner_lookup_local_binding(*(this_), (v).name);
@@ -74827,14 +74880,14 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                         }
                     }
                 }
-                else if (scaly_t17.tag == 3)
+                else if (scaly_t19.tag == 3)
                 {
-                    PlannedGlobalRef g = scaly_payload<PlannedGlobalRef>(scaly_t17);
+                    PlannedGlobalRef g = scaly_payload<PlannedGlobalRef>(scaly_t19);
                     external = true;
                 }
-                else if (scaly_t17.tag == 4)
+                else if (scaly_t19.tag == 4)
                 {
-                    PlannedCall c = scaly_payload<PlannedCall>(scaly_t17);
+                    PlannedCall c = scaly_payload<PlannedCall>(scaly_t19);
                     external = true;
                 }
                 else
@@ -74851,7 +74904,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                     PlannedOperand* promoted = Planner_restamp_operand_life(scaly_rp, *(this_), planned_source_collapsed, ref_life);
                     if (((promoted) != (nullptr)))
                     {
-                        planned_source_collapsed = (*({ PlannedOperand* scaly_t18 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t18 = ((*(promoted))); scaly_t18; }));
+                        planned_source_collapsed = (*({ PlannedOperand* scaly_t20 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t20 = ((*(promoted))); scaly_t20; }));
                         promoted_done = true;
                     }
                 }
@@ -74859,10 +74912,10 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                 if (base_is_this)
                 {
                     {
-                        auto&& scaly_t19 = (planned_source_collapsed).expr;
-                        if (scaly_t19.tag == 4)
+                        auto&& scaly_t21 = (planned_source_collapsed).expr;
+                        if (scaly_t21.tag == 4)
                         {
-                            PlannedCall sgc = scaly_payload<PlannedCall>(scaly_t19);
+                            PlannedCall sgc = scaly_payload<PlannedCall>(scaly_t21);
                             if ((((sgc).is_operator) == (false)))
                             {
                                 if (String_equals((sgc).name, scaly_lvalue(String{(uint8_t*)"\003get"})))
@@ -74905,7 +74958,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
             PlannedOperand* rsp = Planner_resident_store_promotion(scaly_rp, *(this_), planned_target_collapsed, planned_source_collapsed, action_loc);
             if (((rsp) != (nullptr)))
             {
-                planned_source_collapsed = (*({ PlannedOperand* scaly_t20 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t20 = ((*(rsp))); scaly_t20; }));
+                planned_source_collapsed = (*({ PlannedOperand* scaly_t22 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t22 = ((*(rsp))); scaly_t22; }));
             }
         }
     }
@@ -74922,10 +74975,10 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
     if (((((a).target).length > 0ULL) ? Planner_result_owns_page_guts((planned_source_collapsed).result_type) : false))
     {
         {
-            auto&& scaly_t21 = (planned_target_collapsed).expr;
-            if (scaly_t21.tag == 2)
+            auto&& scaly_t23 = (planned_target_collapsed).expr;
+            if (scaly_t23.tag == 2)
             {
-                PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t21);
+                PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t23);
                 bool vesc = false;
                 if (Planner_array_contains_name(*(this_), this_->escaping_return_locals, (v).name))
                 {
@@ -74941,12 +74994,12 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                     PlannedOperand* pr = Planner_restamp_operand_life(scaly_rp, *(this_), planned_source_collapsed, cl);
                     if (((pr) != (nullptr)))
                     {
-                        planned_source_collapsed = (*({ PlannedOperand* scaly_t22 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t22 = ((*(pr))); scaly_t22; }));
+                        planned_source_collapsed = (*({ PlannedOperand* scaly_t24 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t24 = ((*(pr))); scaly_t24; }));
                     }
                     PlannedOperand* pg = Planner_promote_escaping_guts(scaly_rp, *(this_), planned_source_collapsed, cl);
                     if (((pg) != (nullptr)))
                     {
-                        planned_source_collapsed = (*({ PlannedOperand* scaly_t23 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t23 = ((*(pg))); scaly_t23; }));
+                        planned_source_collapsed = (*({ PlannedOperand* scaly_t25 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t25 = ((*(pg))); scaly_t25; }));
                     }
                 }
             }
@@ -74972,7 +75025,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                         PlannedOperand* ptrp = Planner_restamp_operand_life(scaly_rp, *(this_), planned_source_collapsed, tail_life);
                         if (((ptrp) != (nullptr)))
                         {
-                            planned_source_collapsed = (*({ PlannedOperand* scaly_t24 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t24 = ((*(ptrp))); scaly_t24; }));
+                            planned_source_collapsed = (*({ PlannedOperand* scaly_t26 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t26 = ((*(ptrp))); scaly_t26; }));
                             wp7_promoted = true;
                         }
                     }
@@ -74983,7 +75036,7 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
                 PlannedOperand* tp = Planner_promote_tail_operand(scaly_rp, *(this_), planned_source_collapsed, tail_life);
                 if (((tp) != (nullptr)))
                 {
-                    planned_source_collapsed = (*({ PlannedOperand* scaly_t25 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t25 = ((*(tp))); scaly_t25; }));
+                    planned_source_collapsed = (*({ PlannedOperand* scaly_t27 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t27 = ((*(tp))); scaly_t27; }));
                 }
             }
         }
@@ -74993,12 +75046,12 @@ __attribute__((weak)) PlannedAction Planner_plan_action(scaly_frame* scaly_rp, P
         Planner_check_tail_ref_escape(*(this_), planned_source_collapsed, action_loc);
     }
     PlannedType result_type = (planned_source_collapsed).result_type;
-    Vector<PlannedOperand>* source_holder = ({ Vector<PlannedOperand>* scaly_t26 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t26 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t26), 1ULL); scaly_t26; });
+    Vector<PlannedOperand>* source_holder = ({ Vector<PlannedOperand>* scaly_t28 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t28 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t28), 1ULL); scaly_t28; });
     Vector_put<PlannedOperand>((*source_holder), 0ULL, planned_source_collapsed);
     Vector<PlannedOperand>* target_holder = (Vector<PlannedOperand>*)(nullptr);
     if ((((a).target).length > 0ULL))
     {
-        Vector<PlannedOperand>* target_vec = ({ Vector<PlannedOperand>* scaly_t27 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t27 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t27), 1ULL); scaly_t27; });
+        Vector<PlannedOperand>* target_vec = ({ Vector<PlannedOperand>* scaly_t29 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t29 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t29), 1ULL); scaly_t29; });
         Vector_put<PlannedOperand>((*target_vec), 0ULL, planned_target_collapsed);
         target_holder = (&((*target_vec)));
     }
@@ -76004,34 +76057,91 @@ __attribute__((weak)) bool Planner_operand_is_pageless_caller_construction(Plann
 __attribute__((weak)) PlannedOperand* Planner_resident_store_promotion(scaly_frame* scaly_rp, Planner& scaly_self, PlannedOperand& target, PlannedOperand& source, Span& loc)
 {
     Planner* this_ = &scaly_self;
-    if ((((target).member_access) == (nullptr)))
-    {
-        return (PlannedOperand*)(nullptr);
-    }
-    if ((((*((target).member_access))).length == 0ULL))
-    {
-        return (PlannedOperand*)(nullptr);
-    }
     bool base_is_this = false;
     bool base_is_param = false;
+    bool has_hop = ((((target).member_access) != (nullptr)) ? ((((*((target).member_access)))).length > 0ULL) : false);
+    if (((has_hop) == (false)))
     {
-        auto&& scaly_t1 = (target).expr;
-        if (scaly_t1.tag == 2)
+        if (((!(String_equals(((source).result_type).name, scaly_lvalue(String{(uint8_t*)"\006String"})))) ? (!(String_equals(((source).result_type).name, scaly_lvalue(String{(uint8_t*)"\007StringC"})))) : false))
         {
-            PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t1);
-            LocalBinding* lb = Planner_lookup_local_binding(*(this_), (v).name);
-            if ((((lb) != (nullptr)) ? lb->is_parameter : false))
+            return (PlannedOperand*)(nullptr);
+        }
+        {
+            auto&& scaly_t1 = (source).expr;
+            if (scaly_t1.tag == 4)
             {
-                base_is_param = true;
-                if (String_equals((v).name, scaly_lvalue(String{(uint8_t*)"\004this"})))
+                PlannedCall sc = scaly_payload<PlannedCall>(scaly_t1);
+                if (((((sc).args) == (nullptr)) ? true : ((sc).args->length == 0ULL)))
                 {
-                    base_is_this = true;
+                    return (PlannedOperand*)(nullptr);
                 }
             }
+            else if (scaly_t1.tag == 5)
+            {
+                PlannedTuple st = scaly_payload<PlannedTuple>(scaly_t1);
+                if (((((st).components) == (nullptr)) ? true : ((st).components->length == 0ULL)))
+                {
+                    return (PlannedOperand*)(nullptr);
+                }
+            }
+            else
+            {
+                0LL;
+            }
         }
-        else
         {
-            0LL;
+            auto&& scaly_t2 = (target).expr;
+            if (scaly_t2.tag == 4)
+            {
+                PlannedCall c = scaly_payload<PlannedCall>(scaly_t2);
+                if (((((((c).is_operator) == (false)) ? true : (!(String_equals((c).name, scaly_lvalue(String{(uint8_t*)"\001*"}))))) ? true : (((c).args) == (nullptr))) ? true : ((c).args->length != 1ULL)))
+                {
+                    return (PlannedOperand*)(nullptr);
+                }
+                {
+                    auto&& scaly_t3 = (Vector11<PlannedOperand>(*((c).args), 0ULL)).expr;
+                    if (scaly_t3.tag == 2)
+                    {
+                        PlannedVariable pv = scaly_payload<PlannedVariable>(scaly_t3);
+                        LocalBinding* pb = Planner_lookup_local_binding(*(this_), (pv).name);
+                        if ((((pb) != (nullptr)) ? pb->is_parameter : false))
+                        {
+                            base_is_param = true;
+                        }
+                    }
+                    else
+                    {
+                        return (PlannedOperand*)(nullptr);
+                    }
+                }
+            }
+            else
+            {
+                return (PlannedOperand*)(nullptr);
+            }
+        }
+    }
+    if (has_hop)
+    {
+        {
+            auto&& scaly_t4 = (target).expr;
+            if (scaly_t4.tag == 2)
+            {
+                PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t4);
+                LocalBinding* lb = Planner_lookup_local_binding(*(this_), (v).name);
+                if ((((lb) != (nullptr)) ? lb->is_parameter : false))
+                {
+                    base_is_param = true;
+                    if (String_equals((v).name, scaly_lvalue(String{(uint8_t*)"\004this"})))
+                    {
+                        base_is_this = true;
+                    }
+                }
+            }
+            else
+            {
+                0LL;
+            }
         }
     }
     if (((base_is_param) == (false)))
@@ -76678,6 +76788,48 @@ __attribute__((weak)) bool Planner_built_on_frame(Planner& scaly_self, PlannedCa
     else
     {
         return false;
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_block_built_here(Planner& scaly_self, PlannedBlock& b)
+{
+    Planner* this_ = &scaly_self;
+    if (((((b).statements) == (nullptr)) ? true : ((b).statements->length == 0ULL)))
+    {
+        return false;
+    }
+    {
+        auto&& scaly_t1 = Vector11<PlannedStatement>(*((b).statements), ((b).statements->length - 1ULL));
+        if (scaly_t1.tag == 0)
+        {
+            PlannedAction a = scaly_payload<PlannedAction>(scaly_t1);
+            if ((((((a).target) != (nullptr)) ? true : (((a).source) == (nullptr))) ? true : ((a).source->length == 0ULL)))
+            {
+                return false;
+            }
+            PlannedOperand last = Vector11<PlannedOperand>(*((a).source), ((a).source->length - 1ULL));
+            {
+                auto&& scaly_t2 = (last).expr;
+                if (scaly_t2.tag == 4)
+                {
+                    PlannedCall c = scaly_payload<PlannedCall>(scaly_t2);
+                    if ((Planner_escape_fn_has_page(*(this_)) ? ((Planner_lifetime_is_local((c).life)) == (false)) : false))
+                    {
+                        return false;
+                    }
+                    return (Planner_built_on_frame(*(this_), c) ? true : Planner_by_value_call_local(*(this_), c, ((last).result_type).life));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+        else
+        {
+            return false;
+        }
     }
 }
 
@@ -80379,6 +80531,7 @@ __attribute__((weak)) void Planner_escape_walk_operand(scaly_frame* scaly_rp, Pl
         {
             PlannedChoose ch = scaly_payload<PlannedChoose>(scaly_t1);
             Planner_escape_walk_operands(scaly_rp, *(this_), (ch).condition);
+            bool part_held = (((this_->escape_checking ? (((ch).condition) != (nullptr)) : false) ? ((ch).condition->length == 1ULL) : false) ? Planner_value_holds_frame_buffer(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((ch).condition), 0ULL)), 0ULL) : false);
             if ((((ch).cases) != (nullptr)))
             {
                 uint64_t i = 0ULL;
@@ -80388,7 +80541,19 @@ __attribute__((weak)) void Planner_escape_walk_operand(scaly_frame* scaly_rp, Pl
                     if (((w_ptr) != (nullptr)))
                     {
                         PlannedWhen* w = ({ PlannedWhen* scaly_t4 = (PlannedWhen*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedWhen), alignof(PlannedWhen)); *scaly_t4 = ((*(w_ptr))); scaly_t4; });
+                        if ((this_->escape_checking ? (String_get_length(((*w)).name) > 0ULL) : false))
+                        {
+                            Planner_release_part(*(this_), ((*w)).name, scaly_lvalue(String{nullptr}));
+                        }
+                        if ((part_held ? (String_get_length(((*w)).name) > 0ULL) : false))
+                        {
+                            Planner_hold_part(*(this_), ((*w)).name, scaly_lvalue(String{nullptr}));
+                        }
                         Planner_escape_walk_statement_ref(scaly_rp, *(this_), ((*w)).consequent);
+                        if ((part_held ? (String_get_length(((*w)).name) > 0ULL) : false))
+                        {
+                            Planner_release_part(*(this_), ((*w)).name, scaly_lvalue(String{nullptr}));
+                        }
                     }
                     i = (i + 1ULL);
                 }
@@ -80519,21 +80684,60 @@ __attribute__((weak)) void Planner_escape_check_value_store(Planner& scaly_self,
         return;
     }
     PlannedOperand src = Vector11<PlannedOperand>(*((act).source), 0ULL);
+    if (({ auto scaly_t1 = Planner_region_of_operand(*(this_), src); (scaly_t1 < Planner_required_region_for_escape()); }))
+    {
+        return;
+    }
     if (((Planner_store_target_outlives(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((act).target), 0ULL)))) == (false)))
     {
         return;
     }
-    if (((Planner_value_holds_frame_buffer(*(this_), src, 0ULL)) == (false)))
+    if ((((Planner_value_holds_frame_buffer(*(this_), src, 0ULL)) == (false)) ? ((Planner_view_points_here(*(this_), src, 0ULL)) == (false)) : false))
     {
         return;
     }
     PlannedFunction* cur_fn = Array_get<PlannedFunction>(this_->instantiated_functions, this_->escape_fn_index);
     if (((cur_fn) != (nullptr)))
     {
-        this_->file = (*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init2((*scaly_t1), cur_fn->file); scaly_t1; }));
+        this_->file = (*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), cur_fn->file); scaly_t2; }));
     }
     Planner_add_diagnostic(*(this_), (src).loc, scaly_lvalue(String{(uint8_t*)"\331\001the value stored here holds a buffer built on this routine\047s page, which dies when it returns - the store copies only the value\047s header: build it on a page the target outlives (\047^name\047), or on the caller\047s page (\047#\047)"}));
     Planner_escape_note_found(*(this_));
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_escape_note_view_store(Planner& scaly_self, PlannedAction& act)
+{
+    Planner* this_ = &scaly_self;
+    if (((((this_->escape_checking) == (false)) ? true : (((act).source) == (nullptr))) ? true : (((act).target) == (nullptr))))
+    {
+        return;
+    }
+    if (((((act).source->length != 1ULL) ? true : ((act).target->length != 1ULL)) ? true : (((Vector11<PlannedOperand>(*((act).target), 0ULL)).member_access) != (nullptr))))
+    {
+        return;
+    }
+    {
+        auto&& scaly_t1 = (Vector11<PlannedOperand>(*((act).target), 0ULL)).expr;
+        if (scaly_t1.tag == 2)
+        {
+            PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t1);
+            bool here = Planner_view_points_here(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((act).source), 0ULL)), 0ULL);
+            bool known = Planner_array_contains_name(*(this_), scaly_lvalue((*(this_->current_fn_view_names))), (v).name);
+            if ((here ? ((known) == (false)) : false))
+            {
+                ({ auto scaly_t2 = this_->current_fn_view_names; Array_add<String>(*(scaly_t2), scaly_lvalue((*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init2((*scaly_t3), (v).name); scaly_t3; })))); });
+            }
+            if ((known ? ((here) == (false)) : false))
+            {
+                Planner_rr_names_remove(this_->current_fn_view_names, (v).name);
+            }
+        }
+        else
+        {
+            0LL;
+        }
+    }
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
@@ -80597,7 +80801,7 @@ __attribute__((weak)) bool Planner_value_holds_frame_buffer(Planner& scaly_self,
             PlannedVariable lv = scaly_payload<PlannedVariable>(scaly_t1);
             if ((((v).member_access) == (nullptr)))
             {
-                return Planner_holder_buffer_local(*(this_), v);
+                return (Planner_held_part(*(this_), (lv).name, scaly_lvalue(String{nullptr})) ? true : Planner_holder_buffer_local(*(this_), v));
             }
             if (Planner_census_type_is_ref_like(*(this_), (lv).variable_type))
             {
@@ -80613,6 +80817,10 @@ __attribute__((weak)) bool Planner_value_holds_frame_buffer(Planner& scaly_self,
                 {
                     return false;
                 }
+            }
+            if ((((v).member_access->length == 0ULL) ? true : Planner_held_part(*(this_), (lv).name, scaly_lvalue((Vector11<PlannedMemberAccess>(*((v).member_access), 0ULL)).name))))
+            {
+                return true;
             }
             PlannedOperand* base = ({ PlannedOperand* scaly_t3 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t3 = PlannedOperand{(v).loc, (v).expr, (Vector<PlannedMemberAccess>*)(nullptr), (lv).variable_type}; scaly_t3; });
             return Planner_holder_buffer_local(*(this_), (*base));
@@ -80645,9 +80853,281 @@ __attribute__((weak)) bool Planner_value_holds_frame_buffer(Planner& scaly_self,
             PlannedVariantConstruction vc = scaly_payload<PlannedVariantConstruction>(scaly_t1);
             return ((((vc).value) != (nullptr)) ? Planner_value_holds_frame_buffer(*(this_), scaly_lvalue(((*((vc).value)))), (depth + 1ULL)) : false);
         }
+        else if (scaly_t1.tag == 7)
+        {
+            PlannedBlock blk = scaly_payload<PlannedBlock>(scaly_t1);
+            return Planner_block_built_here(*(this_), blk);
+        }
+        else if (scaly_t1.tag == 8)
+        {
+            PlannedIf iff = scaly_payload<PlannedIf>(scaly_t1);
+            return (Planner_arm_holds_frame_buffer(*(this_), (iff).consequent, depth) ? true : Planner_arm_holds_frame_buffer(*(this_), (iff).alternative, depth));
+        }
+        else if (scaly_t1.tag == 10)
+        {
+            PlannedChoose ch = scaly_payload<PlannedChoose>(scaly_t1);
+            if ((((ch).cases) != (nullptr)))
+            {
+                for (auto scaly_t5 = Vector_get_iterator<PlannedWhen>(&scaly_local.f, scaly_lvalue(((*((ch).cases)))));;)
+                {
+                    PlannedWhen* scaly_t5_at = (PlannedWhen*)VectorIterator_next<PlannedWhen>(scaly_t5);
+                    if (scaly_t5_at == nullptr)
+                        break;
+                    PlannedWhen* w = scaly_t5_at;
+                    if (Planner_arm_holds_frame_buffer(*(this_), w->consequent, depth))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return Planner_arm_holds_frame_buffer(*(this_), (ch).alternative, depth);
+        }
+        else if (scaly_t1.tag == 9)
+        {
+            PlannedMatch mt = scaly_payload<PlannedMatch>(scaly_t1);
+            if ((((mt).branches) != (nullptr)))
+            {
+                for (auto scaly_t6 = Vector_get_iterator<PlannedBranch>(&scaly_local.f, scaly_lvalue(((*((mt).branches)))));;)
+                {
+                    PlannedBranch* scaly_t6_at = (PlannedBranch*)VectorIterator_next<PlannedBranch>(scaly_t6);
+                    if (scaly_t6_at == nullptr)
+                        break;
+                    PlannedBranch* b = scaly_t6_at;
+                    if (Planner_arm_holds_frame_buffer(*(this_), b->consequent, depth))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return Planner_arm_holds_frame_buffer(*(this_), (mt).alternative, depth);
+        }
         else
         {
             return false;
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_arm_holds_frame_buffer(Planner& scaly_self, PlannedStatement* arm, uint64_t depth)
+{
+    Planner* this_ = &scaly_self;
+    PlannedStatement scaly_t3{};
+    if (((arm) == (nullptr)))
+    {
+        return false;
+    }
+    {
+        auto&& scaly_t1 = ((*(arm)));
+        if (scaly_t1.tag == 0)
+        {
+            PlannedAction a = scaly_payload<PlannedAction>(scaly_t1);
+            if ((((((a).target) != (nullptr)) ? true : (((a).source) == (nullptr))) ? true : ((a).source->length != 1ULL)))
+            {
+                return false;
+            }
+            PlannedOperand last = Vector11<PlannedOperand>(*((a).source), 0ULL);
+            {
+                auto&& scaly_t2 = (last).expr;
+                if (scaly_t2.tag == 7)
+                {
+                    PlannedBlock b = scaly_payload<PlannedBlock>(scaly_t2);
+                    if (((((b).statements) == (nullptr)) ? true : ((b).statements->length == 0ULL)))
+                    {
+                        return false;
+                    }
+                    return Planner_arm_holds_frame_buffer(*(this_), (scaly_t3 = Vector11<PlannedStatement>(*((b).statements), ((b).statements->length - 1ULL)), &scaly_t3), (depth + 1ULL));
+                }
+                else
+                {
+                    return Planner_value_holds_frame_buffer(*(this_), last, (depth + 1ULL));
+                }
+            }
+        }
+        else
+        {
+            return false;
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_held_part(Planner& scaly_self, String& name, String& field)
+{
+    Planner* this_ = &scaly_self;
+    if ((Planner_array_contains_name(*(this_), this_->promoted_binding_names, name) ? Planner_escape_fn_has_page(*(this_)) : false))
+    {
+        return false;
+    }
+    uint64_t i = 0ULL;
+    while ((i < this_->current_fn_held_names->length))
+    {
+        if (String_equals(scaly_lvalue(Array5(*(this_->current_fn_held_names), i)), name))
+        {
+            String known = Array5(*(this_->current_fn_held_fields), i);
+            if (((String_equals(field, scaly_lvalue(String{nullptr})) ? true : String_equals(known, scaly_lvalue(String{nullptr}))) ? true : String_equals(known, field)))
+            {
+                return true;
+            }
+        }
+        i = (i + 1ULL);
+    }
+    return false;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_hold_part(Planner& scaly_self, String& name, String& field)
+{
+    Planner* this_ = &scaly_self;
+    ({ auto scaly_t1 = this_->current_fn_held_names; Array_add<String>(*(scaly_t1), scaly_lvalue((*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), name); scaly_t2; })))); });
+    ({ auto scaly_t3 = this_->current_fn_held_fields; Array_add<String>(*(scaly_t3), scaly_lvalue((*({ String* scaly_t4 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t4 = String{}; String_init2((*scaly_t4), field); scaly_t4; })))); });
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_note_held_parts(Planner& scaly_self, String& name, PlannedOperand& op)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    Planner_release_part(*(this_), name, scaly_lvalue(String{nullptr}));
+    if ((((op).member_access) != (nullptr)))
+    {
+        if (Planner_value_holds_frame_buffer(*(this_), op, 0ULL))
+        {
+            Planner_hold_part(*(this_), name, scaly_lvalue(String{nullptr}));
+        }
+        return;
+    }
+    {
+        auto&& scaly_t1 = (op).expr;
+        if (scaly_t1.tag == 5)
+        {
+            PlannedTuple t = scaly_payload<PlannedTuple>(scaly_t1);
+            if (((((t).components) == (nullptr)) ? true : Planner_lifetime_is_reference((t).life)))
+            {
+                return;
+            }
+            Array<String> fields = Planner_record_field_names(&scaly_local.f, *(this_), (op).result_type);
+            uint64_t i = 0ULL;
+            while ((i < (t).components->length))
+            {
+                PlannedComponent c = Vector11<PlannedComponent>(*((t).components), i);
+                if ((((((c).value) != (nullptr)) ? ((c).value->length == 1ULL) : false) ? Planner_value_holds_frame_buffer(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((c).value), 0ULL)), 0ULL) : false))
+                {
+                    if (((i < (fields).length) ? ((fields).length == (t).components->length) : false))
+                    {
+                        Planner_hold_part(*(this_), name, scaly_lvalue(Array5(fields, i)));
+                    }
+                    else
+                    {
+                        Planner_hold_part(*(this_), name, scaly_lvalue(String{nullptr}));
+                    }
+                }
+                i = (i + 1ULL);
+            }
+        }
+        else
+        {
+            if (Planner_value_holds_frame_buffer(*(this_), op, 0ULL))
+            {
+                Planner_hold_part(*(this_), name, scaly_lvalue(String{nullptr}));
+            }
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_release_part(Planner& scaly_self, String& name, String& field)
+{
+    Planner* this_ = &scaly_self;
+    uint64_t i = 0ULL;
+    while ((i < this_->current_fn_held_names->length))
+    {
+        if ((String_equals(scaly_lvalue(Array5(*(this_->current_fn_held_names), i)), name) ? ((String_equals(field, scaly_lvalue(String{nullptr})) ? true : String_equals(scaly_lvalue(Array5(*(this_->current_fn_held_fields), i)), field))) : false))
+        {
+            Array_put<String>(*(this_->current_fn_held_names), i, scaly_lvalue(String{nullptr}));
+        }
+        i = (i + 1ULL);
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) Array<String> Planner_record_field_names(scaly_frame* scaly_rp, Planner& scaly_self, PlannedType& t)
+{
+    Planner* this_ = &scaly_self;
+    Array<String>* names = ({ Array<String>* scaly_t1 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Array<String>), alignof(Array<String>)); *scaly_t1 = Array<String>{}; (void)0; scaly_t1; });
+    int64_t idx = ConceptIndex_lookup(this_->concept_index, (t).name);
+    if ((idx < 0LL))
+    {
+        return (*names);
+    }
+    KeyValuePair<String, Concept>* kvp = Array_get<KeyValuePair<String, Concept>>(this_->concepts, ((uint64_t)(idx)));
+    if (((kvp) == (nullptr)))
+    {
+        return (*names);
+    }
+    {
+        auto&& scaly_t2 = (kvp->value).definition;
+        if (scaly_t2.tag == 3)
+        {
+            Structure st = scaly_payload<Structure>(scaly_t2);
+            for (auto scaly_t3 = Vector_get_iterator<Property>(scaly_rp, (st).properties);;)
+            {
+                Property* scaly_t3_at = (Property*)VectorIterator_next<Property>(scaly_t3);
+                if (scaly_t3_at == nullptr)
+                    break;
+                Property* p = scaly_t3_at;
+                Array_add<String>((*names), p->name);
+            }
+        }
+        else
+        {
+            0LL;
+        }
+    }
+    return (*names);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_note_part_store(Planner& scaly_self, PlannedAction& act)
+{
+    Planner* this_ = &scaly_self;
+    if (((((this_->escape_checking) == (false)) ? true : (((act).source) == (nullptr))) ? true : (((act).target) == (nullptr))))
+    {
+        return;
+    }
+    if ((((act).source->length != 1ULL) ? true : ((act).target->length != 1ULL)))
+    {
+        return;
+    }
+    PlannedOperand target = Vector11<PlannedOperand>(*((act).target), 0ULL);
+    {
+        auto&& scaly_t1 = (target).expr;
+        if (scaly_t1.tag == 2)
+        {
+            PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t1);
+            if ((Planner_escape_name_is_current_param(*(this_), (v).name) ? true : Planner_census_type_is_ref_like(*(this_), (v).variable_type)))
+            {
+                return;
+            }
+            String field = String{nullptr};
+            if (((((target).member_access) != (nullptr)) ? ((target).member_access->length > 0ULL) : false))
+            {
+                if (((target).member_access->length > 1ULL))
+                {
+                    return;
+                }
+                field = (Vector11<PlannedMemberAccess>(*((target).member_access), 0ULL)).name;
+            }
+            bool holds = Planner_value_holds_frame_buffer(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((act).source), 0ULL)), 0ULL);
+            Planner_release_part(*(this_), (v).name, field);
+            if (holds)
+            {
+                Planner_hold_part(*(this_), (v).name, field);
+            }
+        }
+        else
+        {
+            0LL;
         }
     }
 }
@@ -80860,6 +81340,16 @@ __attribute__((weak)) void Planner_escape_walk_statement(scaly_frame* scaly_rp, 
                                         Array_add88<uint64_t>(this_->current_fn_bind_local, vbv);
                                         Array_add88<int64_t>(*(this_->current_fn_bind_refv), (0LL - 1LL));
                                     }
+                                    else if (scaly_t7.tag == 7)
+                                    {
+                                        PlannedBlock bblk = scaly_payload<PlannedBlock>(scaly_t7);
+                                        if (Planner_block_built_here(*(this_), bblk))
+                                        {
+                                            Array_add<String>(this_->current_fn_bind_names, scaly_lvalue((*({ String* scaly_t15 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t15 = String{}; String_init2((*scaly_t15), scaly_lvalue((*({ String* scaly_t16 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t16 = ((*(((binding).binding_item).name))); scaly_t16; })))); scaly_t15; }))));
+                                            Array_add88<uint64_t>(this_->current_fn_bind_local, 2ULL);
+                                            Array_add88<int64_t>(*(this_->current_fn_bind_refv), (0LL - 1LL));
+                                        }
+                                    }
                                     else
                                     {
                                         0LL;
@@ -80880,7 +81370,7 @@ __attribute__((weak)) void Planner_escape_walk_statement(scaly_frame* scaly_rp, 
                                 int64_t broot = Planner_escape_value_param_root(*(this_), scaly_lvalue((*(bo))));
                                 if ((broot >= 0LL))
                                 {
-                                    Array_add<String>(this_->current_fn_alias_names, scaly_lvalue((*({ String* scaly_t15 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t15 = String{}; String_init2((*scaly_t15), scaly_lvalue((*({ String* scaly_t16 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t16 = ((*(((binding).binding_item).name))); scaly_t16; })))); scaly_t15; }))));
+                                    Array_add<String>(this_->current_fn_alias_names, scaly_lvalue((*({ String* scaly_t17 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t17 = String{}; String_init2((*scaly_t17), scaly_lvalue((*({ String* scaly_t18 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t18 = ((*(((binding).binding_item).name))); scaly_t18; })))); scaly_t17; }))));
                                     Array_add88<uint64_t>(this_->current_fn_alias_params, ((uint64_t)(broot)));
                                 }
                             }
@@ -80888,6 +81378,17 @@ __attribute__((weak)) void Planner_escape_walk_statement(scaly_frame* scaly_rp, 
                     }
                 }
                 Planner_escape_record_field_points_to(*(this_), binding);
+                if (((this_->escape_checking ? (((binding).operation) != (nullptr)) : false) ? ((binding).operation->length > 0ULL) : false))
+                {
+                    ({ auto&& scaly_t19 = ((*(((binding).binding_item).name))); Planner_note_held_parts(*(this_), scaly_lvalue(scaly_t19), scaly_lvalue(Vector11<PlannedOperand>(*((binding).operation), ((binding).operation->length - 1ULL)))); });
+                }
+                if (((this_->escape_checking ? (((binding).operation) != (nullptr)) : false) ? ((binding).operation->length > 0ULL) : false))
+                {
+                    if (Planner_view_points_here(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((binding).operation), ((binding).operation->length - 1ULL))), 0ULL))
+                    {
+                        ({ auto scaly_t20 = this_->current_fn_view_names; Array_add<String>(*(scaly_t20), scaly_lvalue((*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init2((*scaly_t21), scaly_lvalue((*({ String* scaly_t22 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t22 = ((*(((binding).binding_item).name))); scaly_t22; })))); scaly_t21; })))); });
+                    }
+                }
             }
             Planner_escape_walk_operands(scaly_rp, *(this_), (binding).operation);
         }
@@ -80895,6 +81396,10 @@ __attribute__((weak)) void Planner_escape_walk_statement(scaly_frame* scaly_rp, 
         {
             PlannedReturn ret = scaly_payload<PlannedReturn>(scaly_t1);
             Planner_escape_walk_operands(scaly_rp, *(this_), (ret).result);
+            if (((this_->escape_checking ? ((this_->escape_census) == (false)) : false) ? (((ret).result) != (nullptr)) : false))
+            {
+                Planner_escape_check_answers(*(this_), scaly_lvalue((*({ Vector<PlannedOperand>* scaly_t23 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t23 = ((*((ret).result))); scaly_t23; }))));
+            }
         }
         else if (scaly_t1.tag == 5)
         {
@@ -80924,6 +81429,8 @@ __attribute__((weak)) void Planner_escape_walk_action(scaly_frame* scaly_rp, Pla
     }
     Planner_escape_handle_store(*(this_), act);
     Planner_escape_check_value_store(*(this_), act);
+    Planner_escape_note_view_store(*(this_), act);
+    Planner_note_part_store(*(this_), act);
     if (((((act).target) != (nullptr)) ? (((act).source) != (nullptr)) : false))
     {
         Vector<PlannedOperand> tg = ((*((act).target)));
@@ -91584,6 +92091,9 @@ __attribute__((weak)) void Planner_escape_walk_function_body(scaly_frame* scaly_
     (this_->promoted_binding_names).length = 0ULL;
     (this_->current_fn_bind_local).length = 0ULL;
     this_->current_fn_bind_refv->length = 0ULL;
+    this_->current_fn_view_names->length = 0ULL;
+    this_->current_fn_held_names->length = 0ULL;
+    this_->current_fn_held_fields->length = 0ULL;
     this_->current_fn_frame_objects->length = 0ULL;
     (this_->current_fn_fpt_fields).length = 0ULL;
     (this_->current_fn_fpt_regions).length = 0ULL;
@@ -91593,12 +92103,362 @@ __attribute__((weak)) void Planner_escape_walk_function_body(scaly_frame* scaly_
         {
             PlannedAction action = scaly_payload<PlannedAction>(scaly_t1);
             Planner_escape_walk_action(scaly_rp, *(this_), action);
+            if (((((this_->escape_checking ? ((this_->escape_census) == (false)) : false) ? (((func).return_type) != (nullptr)) : false) ? (((action).target) == (nullptr)) : false) ? (((action).source) != (nullptr)) : false))
+            {
+                Planner_escape_check_answers(*(this_), scaly_lvalue((*({ Vector<PlannedOperand>* scaly_t2 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t2 = ((*((action).source))); scaly_t2; }))));
+            }
         }
         else
         {
             0LL;
         }
     }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_escape_check_answers(Planner& scaly_self, Vector<PlannedOperand>& ops)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if ((((ops).length != 1ULL) ? true : this_->escape_found))
+    {
+        return;
+    }
+    PlannedOperand op = Vector11<PlannedOperand>(ops, 0ULL);
+    {
+        auto&& scaly_t1 = (op).expr;
+        if (scaly_t1.tag == 7)
+        {
+            PlannedBlock blk = scaly_payload<PlannedBlock>(scaly_t1);
+            if (((((blk).statements) != (nullptr)) ? ((blk).statements->length > 0ULL) : false))
+            {
+                Planner_escape_check_answer_of(*(this_), scaly_lvalue(Vector11<PlannedStatement>(*((blk).statements), ((blk).statements->length - 1ULL))));
+            }
+        }
+        else if (scaly_t1.tag == 8)
+        {
+            PlannedIf iff = scaly_payload<PlannedIf>(scaly_t1);
+            if ((((iff).consequent) != (nullptr)))
+            {
+                Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*((iff).consequent)))));
+            }
+            if ((((iff).alternative) != (nullptr)))
+            {
+                Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*((iff).alternative)))));
+            }
+        }
+        else if (scaly_t1.tag == 10)
+        {
+            PlannedChoose ch = scaly_payload<PlannedChoose>(scaly_t1);
+            if ((((ch).cases) != (nullptr)))
+            {
+                for (auto scaly_t2 = Vector_get_iterator<PlannedWhen>(&scaly_local.f, scaly_lvalue(((*((ch).cases)))));;)
+                {
+                    PlannedWhen* scaly_t2_at = (PlannedWhen*)VectorIterator_next<PlannedWhen>(scaly_t2);
+                    if (scaly_t2_at == nullptr)
+                        break;
+                    PlannedWhen* w = scaly_t2_at;
+                    if (((w->consequent) != (nullptr)))
+                    {
+                        Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*(w->consequent)))));
+                    }
+                }
+            }
+            if ((((ch).alternative) != (nullptr)))
+            {
+                Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*((ch).alternative)))));
+            }
+        }
+        else if (scaly_t1.tag == 9)
+        {
+            PlannedMatch mt = scaly_payload<PlannedMatch>(scaly_t1);
+            if ((((mt).branches) != (nullptr)))
+            {
+                for (auto scaly_t3 = Vector_get_iterator<PlannedBranch>(&scaly_local.f, scaly_lvalue(((*((mt).branches)))));;)
+                {
+                    PlannedBranch* scaly_t3_at = (PlannedBranch*)VectorIterator_next<PlannedBranch>(scaly_t3);
+                    if (scaly_t3_at == nullptr)
+                        break;
+                    PlannedBranch* b = scaly_t3_at;
+                    if (((b->consequent) != (nullptr)))
+                    {
+                        Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*(b->consequent)))));
+                    }
+                }
+            }
+            if ((((mt).alternative) != (nullptr)))
+            {
+                Planner_escape_check_answer_of(*(this_), scaly_lvalue(((*((mt).alternative)))));
+            }
+        }
+        else
+        {
+            if (((Planner_view_points_here(*(this_), op, 0ULL)) == (false)))
+            {
+                return;
+            }
+            PlannedFunction* cur_fn = Array_get<PlannedFunction>(this_->instantiated_functions, this_->escape_fn_index);
+            if (((cur_fn) != (nullptr)))
+            {
+                this_->file = (*({ String* scaly_t4 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t4 = String{}; String_init2((*scaly_t4), cur_fn->file); scaly_t4; }));
+            }
+            Planner_add_diagnostic(*(this_), (op).loc, scaly_lvalue(String{(uint8_t*)"\215\002the view returned here points into a local of this routine, which dies when it returns - the call it comes from hands back the address it was given: copy what it shows (a String), or build that on a page that outlives the routine (\047^name\047, or \047#\047 for the caller\047s page)"}));
+            Planner_escape_note_found(*(this_));
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_escape_check_answer_of(Planner& scaly_self, PlannedStatement& stmt)
+{
+    Planner* this_ = &scaly_self;
+    {
+        auto&& scaly_t1 = stmt;
+        if (scaly_t1.tag == 0)
+        {
+            PlannedAction a = scaly_payload<PlannedAction>(scaly_t1);
+            if (((((a).target) == (nullptr)) ? (((a).source) != (nullptr)) : false))
+            {
+                Planner_escape_check_answers(*(this_), scaly_lvalue(((*((a).source)))));
+            }
+            else
+            {
+                0LL;
+            }
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_view_points_here(Planner& scaly_self, PlannedOperand& op, uint64_t depth)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if ((depth > 4ULL))
+    {
+        return false;
+    }
+    {
+        auto&& scaly_t1 = (op).expr;
+        if (scaly_t1.tag == 2)
+        {
+            PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t1);
+            return ((((op).member_access) == (nullptr)) ? Planner_array_contains_name(*(this_), scaly_lvalue((*(this_->current_fn_view_names))), (v).name) : false);
+        }
+        else if (scaly_t1.tag == 5)
+        {
+            PlannedTuple t = scaly_payload<PlannedTuple>(scaly_t1);
+            if ((((t).components) == (nullptr)))
+            {
+                return false;
+            }
+            for (auto scaly_t2 = Vector_get_iterator<PlannedComponent>(&scaly_local.f, scaly_lvalue(((*((t).components)))));;)
+            {
+                PlannedComponent* scaly_t2_at = (PlannedComponent*)VectorIterator_next<PlannedComponent>(scaly_t2);
+                if (scaly_t2_at == nullptr)
+                    break;
+                PlannedComponent* c = scaly_t2_at;
+                if ((((c->value) != (nullptr)) ? (c->value->length == 1ULL) : false))
+                {
+                    if (Planner_view_points_here(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*(c->value), 0ULL)), (depth + 1ULL)))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        else if (scaly_t1.tag == 4)
+        {
+            PlannedCall c = scaly_payload<PlannedCall>(scaly_t1);
+            if ((((((op).member_access) != (nullptr)) ? true : (c).is_operator) ? true : (((c).args) == (nullptr))))
+            {
+                return false;
+            }
+            String seen = Planner_view_element(&scaly_local.f, *(this_), (op).result_type);
+            if ((String_get_length(seen) == 0ULL))
+            {
+                return false;
+            }
+            uint64_t cls = 0ULL;
+            uint64_t arg = 0ULL;
+            int64_t ci = ConceptIndex_lookup(this_->residence->rr_class_index, (c).mangled_name);
+            if ((ci >= 0LL))
+            {
+                cls = Array3(this_->residence->rr_class_vals, ((uint64_t)(ci)));
+                arg = Array3(this_->residence->rr_class_args, ((uint64_t)(ci)));
+            }
+            else
+            {
+                int64_t hi = ConceptIndex_lookup(this_->residence->handed_index, (c).mangled_name);
+                if ((hi < 0LL))
+                {
+                    return false;
+                }
+                cls = Array3(this_->residence->handed_class, ((uint64_t)(hi)));
+                arg = Array3(this_->residence->handed_arg, ((uint64_t)(hi)));
+            }
+            uint64_t k = 0ULL;
+            while (((k < (c).args->length) ? (k < 63ULL) : false))
+            {
+                bool handed = false;
+                if ((cls == 3ULL))
+                {
+                    handed = (k == arg);
+                }
+                if ((cls == 5ULL))
+                {
+                    handed = ({ auto scaly_t5 = (({ auto scaly_t4 = (((uint64_t)(arg))); (scaly_t4 & (({ auto scaly_t3 = (((uint64_t)(1LL))); ((uint64_t)((uint64_t)(scaly_t3) << (uint64_t)(k))); }))); })); (scaly_t5 != (((uint64_t)(0LL)))); });
+                }
+                if ((handed ? Planner_address_shows_here(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((c).args), k)), seen, (depth + 1ULL)) : false))
+                {
+                    return true;
+                }
+                k = (k + 1ULL);
+            }
+            return false;
+        }
+        else
+        {
+            return false;
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) void Planner_note_handed_back(Planner& scaly_self, MethodMatch& mm)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if ((ConceptIndex_lookup(this_->residence->handed_index, (mm).mangled_name) >= 0LL))
+    {
+        return;
+    }
+    ({ auto&& scaly_t1 = this_->residence->handed_names; Array_add<String>(scaly_t1, scaly_lvalue((*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), (mm).mangled_name); scaly_t2; })))); });
+    if ((((this_->residence->handed_names).length * 2ULL) > this_->residence->handed_capacity))
+    {
+        this_->residence->handed_capacity = (this_->residence->handed_capacity * 4ULL);
+        this_->residence->handed_index = ConceptIndex_create(&scaly_local.f, this_->residence->handed_capacity);
+        uint64_t i = 0ULL;
+        while ((i < (this_->residence->handed_class).length))
+        {
+            ({ auto&& scaly_t3 = this_->residence->handed_index; auto&& scaly_t4 = Array5(this_->residence->handed_names, i); ConceptIndex_insert(scaly_t3, scaly_lvalue(scaly_t4), i); });
+            i = (i + 1ULL);
+        }
+    }
+    ({ auto&& scaly_t5 = this_->residence->handed_index; auto&& scaly_t6 = Array5(this_->residence->handed_names, (this_->residence->handed_class).length); ConceptIndex_insert(scaly_t5, scaly_lvalue(scaly_t6), (this_->residence->handed_class).length); });
+    Array_add88<uint64_t>(this_->residence->handed_class, (mm).return_class);
+    Array_add88<uint64_t>(this_->residence->handed_arg, (mm).return_arg);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_address_shows_here(Planner& scaly_self, PlannedOperand& a, String& seen, uint64_t depth)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (Planner_view_points_here(*(this_), a, depth))
+    {
+        return true;
+    }
+    if (Planner_census_type_is_ref_like(*(this_), (a).result_type))
+    {
+        String at = Planner_view_element(&scaly_local.f, *(this_), (a).result_type);
+        if (String_equals(at, seen))
+        {
+            return ((Planner_name_is_plain(*(this_), at, 0ULL) ? ({ auto scaly_t1 = Planner_region_of_operand(*(this_), a); (scaly_t1 < Planner_required_region_for_escape()); }) : false) ? Planner_operand_is_frame_address(*(this_), a) : false);
+        }
+        {
+            auto&& scaly_t2 = (a).expr;
+            if (scaly_t2.tag == 4)
+            {
+                PlannedCall c = scaly_payload<PlannedCall>(scaly_t2);
+                if (((((((c).is_operator) == (false)) ? true : (!(String_equals((c).name, scaly_lvalue(String{(uint8_t*)"\001&"}))))) ? true : (((c).args) == (nullptr))) ? true : ((c).args->length != 1ULL)))
+                {
+                    return false;
+                }
+                return Planner_holder_shows_here(*(this_), scaly_lvalue(Vector11<PlannedOperand>(*((c).args), 0ULL)), seen);
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+    return Planner_holder_shows_here(*(this_), a, seen);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_holder_shows_here(Planner& scaly_self, PlannedOperand& a, String& seen)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    String element = String{nullptr};
+    String holder = ((a).result_type).name;
+    {
+        auto&& scaly_t1 = true;
+        if (scaly_t1 == String_equals(holder, scaly_lvalue(String{(uint8_t*)"\006String"})))
+        {
+            if ((String_equals(seen, scaly_lvalue(String{(uint8_t*)"\004char"})) ? true : String_equals(seen, scaly_lvalue(String{(uint8_t*)"\002u8"}))))
+            {
+                element = seen;
+            }
+        }
+        else if (scaly_t1 == String_equals(holder, scaly_lvalue(String{(uint8_t*)"\005Array"})) || scaly_t1 == String_equals(holder, scaly_lvalue(String{(uint8_t*)"\006Vector"})))
+        {
+            element = Planner_view_element(&scaly_local.f, *(this_), (a).result_type);
+        }
+    }
+    if ((((String_get_length(element) == 0ULL) ? true : (!(String_equals(element, seen)))) ? true : ((Planner_name_is_plain(*(this_), element, 0ULL)) == (false))))
+    {
+        return false;
+    }
+    if ((((a).member_access) == (nullptr)))
+    {
+        return Planner_holder_buffer_local(*(this_), a);
+    }
+    else
+    {
+        return false;
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_operand_is_frame_address(Planner& scaly_self, PlannedOperand& a)
+{
+    Planner* this_ = &scaly_self;
+    {
+        auto&& scaly_t1 = (a).expr;
+        if (scaly_t1.tag == 4)
+        {
+            PlannedCall c = scaly_payload<PlannedCall>(scaly_t1);
+            return ((c).is_operator ? String_equals((c).name, scaly_lvalue(String{(uint8_t*)"\001&"})) : false);
+        }
+        else if (scaly_t1.tag == 19)
+        {
+            PlannedAs az = scaly_payload<PlannedAs>(scaly_t1);
+            return ((((az).value) != (nullptr)) ? Planner_operand_is_frame_address(*(this_), scaly_lvalue(((*((az).value))))) : false);
+        }
+        else
+        {
+            return false;
+        }
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) String Planner_view_element(scaly_frame* scaly_rp, Planner& scaly_self, PlannedType& t)
+{
+    Planner* this_ = &scaly_self;
+    if (((((t).generics) == (nullptr)) ? true : ((t).generics->length != 1ULL)))
+    {
+        return (*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init2((*scaly_t1), scaly_lvalue(String{nullptr})); scaly_t1; }));
+    }
+    PlannedType g = Vector11<PlannedType>(*((t).generics), 0ULL);
+    if (String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\006Option"})))
+    {
+        return Planner_view_element(scaly_rp, *(this_), g);
+    }
+    return (*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init2((*scaly_t3), (g).name); scaly_t3; }));
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
@@ -94198,6 +95058,11 @@ __attribute__((weak)) void Planner_check_tail_ref_escape(Planner& scaly_self, Pl
 {
     Planner* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (Planner_operand_is_stack_closure(*(this_), op))
+    {
+        Planner_add_diagnostic(*(this_), loc, scaly_lvalue(String{(uint8_t*)"\242\001a closure bound to a local lives on the stack frame and cannot be returned - return the lambda directly (return \134x: ...) so it is allocated on the caller\047s region"}));
+        return;
+    }
     bool recursed = false;
     {
         auto&& scaly_t1 = (op).expr;
@@ -94418,52 +95283,62 @@ __attribute__((weak)) void Planner_check_tail_ref_escape_statement(Planner& scal
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
-__attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, Planner& scaly_self, Return& r)
+__attribute__((weak)) PlannedOperand* Planner_answered_closure(scaly_frame* scaly_rp, Planner& scaly_self, Vector<Operand>& ops, Span& at)
 {
     Planner* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
+    if ((((this_->current_return_type) == (nullptr)) ? true : ((ops).length != 1ULL)))
+    {
+        return (PlannedOperand*)(nullptr);
+    }
+    PlannedType* crt = ({ PlannedType* scaly_t1 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t1 = ((*(this_->current_return_type))); scaly_t1; });
+    if (((Planner_is_delegate_type(*(this_), ((*crt)).name)) == (false)))
+    {
+        return (PlannedOperand*)(nullptr);
+    }
+    {
+        auto&& scaly_t2 = (Vector4<Operand>(ops, 0ULL)).expression;
+        if (scaly_t2.tag == 16)
+        {
+            Lambda rl = scaly_payload<Lambda>(scaly_t2);
+            Vector<PlannedType> dparams = Planner_delegate_param_types(scaly_rp, *(this_), ((*crt)).name);
+            PlannedType dret = Planner_delegate_return_type(scaly_rp, *(this_), ((*crt)).name);
+            uint64_t rlam_id = this_->next_lambda_id;
+            this_->next_lambda_id = (rlam_id + 1ULL);
+            PlannedClosure rclo = ({ auto&& scaly_t5 = ({
+        String scaly_t3{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t4 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t4 = StringBuilder{}; StringBuilder_init((*scaly_t4)); scaly_t4; });
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\003ret"}));
+            StringBuilder_append5((*isb$), (((int64_t)(rlam_id))));
+            scaly_t3 = StringBuilder_to_string(scaly_rp, (*isb$));
+        }
+        scaly_t3;
+    }); Planner_make_closure(scaly_rp, *(this_), scaly_lvalue(scaly_t5), rl, dparams, dret, (*crt), scaly_lvalue(scaly_variant<Lifetime>(1, Call{at}))); });
+            return (PlannedOperand*)&((*({ PlannedOperand* scaly_t7 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t7 = PlannedOperand{at, scaly_variant<PlannedExpression>(22, rclo), (Vector<PlannedMemberAccess>*)(nullptr), (*crt)}; scaly_t7; })));
+        }
+        else
+        {
+            return (PlannedOperand*)(nullptr);
+        }
+    }
+    return (PlannedOperand*)(nullptr);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, Planner& scaly_self, Return& r)
+{
+    Planner* this_ = &scaly_self;
     if ((((this_->lazy_putins).length > 0ULL) ? (String_get_length(scaly_lvalue(Array5(this_->lazy_putins, ((this_->lazy_putins).length - 1ULL)))) > 0ULL) : false))
     {
         Planner_add_diagnostic(*(this_), (r).span, scaly_lvalue((*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init2((*scaly_t1), scaly_lvalue(String{(uint8_t*)"\155a function with a lazy parameter answers its body\047s last value: a return would leave the routine it is put in"})); scaly_t1; }))));
     }
-    if (((this_->current_return_type) != (nullptr)))
+    PlannedOperand* closure = Planner_answered_closure(scaly_rp, *(this_), (r).result, (r).span);
+    if (((closure) != (nullptr)))
     {
-        PlannedType* crt = ({ PlannedType* scaly_t2 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t2 = ((*(this_->current_return_type))); scaly_t2; });
-        if (Planner_is_delegate_type(*(this_), ((*crt)).name))
-        {
-            if ((((r).result).length == 1ULL))
-            {
-                Operand* r0_ptr = Vector_get<Operand>((r).result, 0ULL);
-                if (((r0_ptr) != (nullptr)))
-                {
-                    {
-                        auto&& scaly_t3 = ((*({ Operand* scaly_t4 = (Operand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Operand), alignof(Operand)); *scaly_t4 = ((*(r0_ptr))); scaly_t4; }))).expression;
-                        if (scaly_t3.tag == 16)
-                        {
-                            Lambda rl = scaly_payload<Lambda>(scaly_t3);
-                            Vector<PlannedType> dparams = Planner_delegate_param_types(scaly_rp, *(this_), ((*crt)).name);
-                            PlannedType dret = Planner_delegate_return_type(scaly_rp, *(this_), ((*crt)).name);
-                            uint64_t rlam_id = this_->next_lambda_id;
-                            this_->next_lambda_id = (rlam_id + 1ULL);
-                            StringBuilder* rb_sb = ({ StringBuilder* scaly_t5 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t5 = StringBuilder{}; StringBuilder_init((*scaly_t5)); scaly_t5; });
-                            StringBuilder_append2((*rb_sb), scaly_lvalue(String{(uint8_t*)"\003ret"}));
-                            String rlam_str = Planner_size_to_string(&scaly_local.f, rlam_id);
-                            StringBuilder_append2((*rb_sb), rlam_str);
-                            String rbase = StringBuilder_to_string(scaly_rp, (*rb_sb));
-                            PlannedClosure rclo = Planner_make_closure(scaly_rp, *(this_), rbase, rl, dparams, dret, (*crt), scaly_lvalue(scaly_variant<Lifetime>(1, Call{(r).span})));
-                            PlannedOperand* rclo_op = ({ PlannedOperand* scaly_t6 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t6 = PlannedOperand{(r).span, scaly_variant<PlannedExpression>(22, rclo), (Vector<PlannedMemberAccess>*)(nullptr), (*crt)}; scaly_t6; });
-                            Vector<PlannedOperand>* rh = ({ Vector<PlannedOperand>* scaly_t7 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t7 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t7), 1ULL); scaly_t7; });
-                            Vector_put<PlannedOperand>((*rh), 0ULL, (*rclo_op));
-                            return PlannedReturn{(r).span, (&((*rh)))};
-                        }
-                        else
-                        {
-                            0LL;
-                        }
-                    }
-                }
-            }
-        }
+        Vector<PlannedOperand>* rh = ({ Vector<PlannedOperand>* scaly_t2 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t2 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t2), 1ULL); scaly_t2; });
+        Vector_put<PlannedOperand>((*rh), 0ULL, scaly_lvalue((*({ PlannedOperand* scaly_t3 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t3 = ((*(closure))); scaly_t3; }))));
+        return PlannedReturn{(r).span, (&((*rh)))};
     }
     if ((((r).result).length == 1ULL))
     {
@@ -94471,10 +95346,10 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         if (((er0_ptr) != (nullptr)))
         {
             {
-                auto&& scaly_t8 = (((*(er0_ptr)))).expression;
-                if (scaly_t8.tag == 1)
+                auto&& scaly_t4 = (((*(er0_ptr)))).expression;
+                if (scaly_t4.tag == 1)
                 {
-                    Type ev = scaly_payload<Type>(scaly_t8);
+                    Type ev = scaly_payload<Type>(scaly_t4);
                     if ((((ev).name).length == 1ULL))
                     {
                         String* evn_ptr = Vector_get<String>((ev).name, 0ULL);
@@ -94485,7 +95360,7 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
                             while ((lci < (this_->local_closure_names).length))
                             {
                                 String* lcn_ptr = Array_get<String>(this_->local_closure_names, lci);
-                                if ((((lcn_ptr) != (nullptr)) ? ({ auto&& scaly_t9 = ((*(lcn_ptr))); String_equals(scaly_lvalue(scaly_t9), scaly_lvalue(((*(evn_ptr))))); }) : false))
+                                if ((((lcn_ptr) != (nullptr)) ? ({ auto&& scaly_t5 = ((*(lcn_ptr))); String_equals(scaly_lvalue(scaly_t5), scaly_lvalue(((*(evn_ptr))))); }) : false))
                                 {
                                     is_stack_closure = true;
                                 }
@@ -94509,7 +95384,7 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
     PlannedOperand planned_collapsed = Planner_collapse_operand_sequence(scaly_rp, *(this_), planned_flat);
     if (((this_->current_return_type) != (nullptr)))
     {
-        planned_collapsed = Planner_retarget_bare_variant(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t10 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t10 = ((*(this_->current_return_type))); scaly_t10; }))), planned_collapsed);
+        planned_collapsed = Planner_retarget_bare_variant(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t6 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t6 = ((*(this_->current_return_type))); scaly_t6; }))), planned_collapsed);
     }
     Planner_report_unknown_identifier(*(this_), planned_collapsed);
     if (((this_->current_return_type) != (nullptr)))
@@ -94519,7 +95394,7 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
     bool ret_leaves_converted = false;
     if (((this_->current_return_type) != (nullptr)))
     {
-        PlannedType* rrt = ({ PlannedType* scaly_t11 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t11 = ((*(this_->current_return_type))); scaly_t11; });
+        PlannedType* rrt = ({ PlannedType* scaly_t7 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t7 = ((*(this_->current_return_type))); scaly_t7; });
         planned_collapsed = Planner_settle_value_arms(scaly_rp, *(this_), planned_collapsed, (*rrt), true);
         bool rt_is_charlike = false;
         if (String_equals(((*rrt)).name, scaly_lvalue(String{(uint8_t*)"\004char"})))
@@ -94538,8 +95413,8 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         {
             if (Planner_operand_is_string_constant(*(this_), planned_collapsed))
             {
-                PlannedAs* rcast = ({ PlannedAs* scaly_t12 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t12 = PlannedAs{(planned_collapsed).loc, (*rrt), ({ PlannedOperand* scaly_t13 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t13 = planned_collapsed; scaly_t13; })}; scaly_t12; });
-                planned_collapsed = (*({ PlannedOperand* scaly_t14 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t14 = PlannedOperand{(planned_collapsed).loc, scaly_variant<PlannedExpression>(19, (*rcast)), (Vector<PlannedMemberAccess>*)(nullptr), (*rrt)}; scaly_t14; }));
+                PlannedAs* rcast = ({ PlannedAs* scaly_t8 = (PlannedAs*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedAs), alignof(PlannedAs)); *scaly_t8 = PlannedAs{(planned_collapsed).loc, (*rrt), ({ PlannedOperand* scaly_t9 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t9 = planned_collapsed; scaly_t9; })}; scaly_t8; });
+                planned_collapsed = (*({ PlannedOperand* scaly_t10 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t10 = PlannedOperand{(planned_collapsed).loc, scaly_variant<PlannedExpression>(19, (*rcast)), (Vector<PlannedMemberAccess>*)(nullptr), (*rrt)}; scaly_t10; }));
             }
         }
         if ((Planner_type_is_float_like((*rrt)) ? Planner_operand_is_float_constant(*(this_), planned_collapsed) : false))
@@ -94549,17 +95424,17 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         PlannedOperand* ret_conv = Planner_convert_tail_literal(scaly_rp, *(this_), planned_collapsed, (*rrt));
         if (((ret_conv) != (nullptr)))
         {
-            planned_collapsed = (*({ PlannedOperand* scaly_t15 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t15 = ((*(ret_conv))); scaly_t15; }));
+            planned_collapsed = (*({ PlannedOperand* scaly_t11 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t11 = ((*(ret_conv))); scaly_t11; }));
             ret_leaves_converted = true;
         }
     }
     if (((this_->current_return_type) != (nullptr)))
     {
-        planned_collapsed = Planner_deref_ref_into_pointee(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t16 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t16 = ((*(this_->current_return_type))); scaly_t16; }))), planned_collapsed);
+        planned_collapsed = Planner_deref_ref_into_pointee(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t12 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t12 = ((*(this_->current_return_type))); scaly_t12; }))), planned_collapsed);
     }
     if (((this_->current_return_type) != (nullptr)))
     {
-        planned_collapsed = Planner_widen_integer_operand(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t17 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t17 = ((*(this_->current_return_type))); scaly_t17; }))), planned_collapsed);
+        planned_collapsed = Planner_widen_integer_operand(scaly_rp, *(this_), scaly_lvalue((*({ PlannedType* scaly_t13 = (PlannedType*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedType), alignof(PlannedType)); *scaly_t13 = ((*(this_->current_return_type))); scaly_t13; }))), planned_collapsed);
     }
     if (((this_->current_return_type) != (nullptr)))
     {
@@ -94570,10 +95445,10 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         Planner_report_type_mismatch(*(this_), scaly_lvalue(((*(this_->current_return_type)))), planned_collapsed, (planned_collapsed).loc, scaly_lvalue(String{(uint8_t*)"\022the returned value"}));
     }
     {
-        auto&& scaly_t18 = (planned_collapsed).expr;
-        if (scaly_t18.tag == 5)
+        auto&& scaly_t14 = (planned_collapsed).expr;
+        if (scaly_t14.tag == 5)
         {
-            PlannedTuple rtup = scaly_payload<PlannedTuple>(scaly_t18);
+            PlannedTuple rtup = scaly_payload<PlannedTuple>(scaly_t14);
             Planner_check_tail_ref_escape(*(this_), planned_collapsed, (r).span);
         }
         else
@@ -94586,7 +95461,7 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         Planner_add_diagnostic(*(this_), (r).span, scaly_lvalue(String{(uint8_t*)"\206\001reference into a local page escapes via return - allocate the target with \047#\047 (caller page) or \047^name\047 (region) so it outlives the use"}));
     }
     bool return_needs_promotion = false;
-    if (({ auto scaly_t19 = Planner_region_of_operand(*(this_), planned_collapsed); (scaly_t19 < Planner_required_region_for_escape()); }))
+    if (({ auto scaly_t15 = Planner_region_of_operand(*(this_), planned_collapsed); (scaly_t15 < Planner_required_region_for_escape()); }))
     {
         return_needs_promotion = true;
     }
@@ -94617,10 +95492,10 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         {
             bool already_promoted = false;
             {
-                auto&& scaly_t20 = (planned_collapsed).expr;
-                if (scaly_t20.tag == 2)
+                auto&& scaly_t16 = (planned_collapsed).expr;
+                if (scaly_t16.tag == 2)
                 {
-                    PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t20);
+                    PlannedVariable v = scaly_payload<PlannedVariable>(scaly_t16);
                     if (Planner_array_contains_name(*(this_), this_->promoted_binding_names, (v).name))
                     {
                         already_promoted = true;
@@ -94642,10 +95517,10 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
                 if (((promoted) == (nullptr)))
                 {
                     {
-                        auto&& scaly_t21 = (planned_collapsed).expr;
-                        if (scaly_t21.tag == 7)
+                        auto&& scaly_t17 = (planned_collapsed).expr;
+                        if (scaly_t17.tag == 7)
                         {
-                            PlannedBlock rb = scaly_payload<PlannedBlock>(scaly_t21);
+                            PlannedBlock rb = scaly_payload<PlannedBlock>(scaly_t17);
                             promoted = Planner_promote_tail_operand(scaly_rp, *(this_), planned_collapsed, call_life);
                         }
                         else
@@ -94656,7 +95531,7 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
                 }
                 if (((promoted) != (nullptr)))
                 {
-                    planned_collapsed = (*({ PlannedOperand* scaly_t22 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t22 = ((*(promoted))); scaly_t22; }));
+                    planned_collapsed = (*({ PlannedOperand* scaly_t18 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t18 = ((*(promoted))); scaly_t18; }));
                 }
                 else
                 {
@@ -94671,10 +95546,10 @@ __attribute__((weak)) PlannedReturn Planner_plan_return(scaly_frame* scaly_rp, P
         PlannedOperand* nested_promoted = Planner_promote_escaping_guts(scaly_rp, *(this_), planned_collapsed, nested_call_life);
         if (((nested_promoted) != (nullptr)))
         {
-            planned_collapsed = (*({ PlannedOperand* scaly_t23 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t23 = ((*(nested_promoted))); scaly_t23; }));
+            planned_collapsed = (*({ PlannedOperand* scaly_t19 = (PlannedOperand*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(PlannedOperand), alignof(PlannedOperand)); *scaly_t19 = ((*(nested_promoted))); scaly_t19; }));
         }
     }
-    Vector<PlannedOperand>* holder = ({ Vector<PlannedOperand>* scaly_t24 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t24 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t24), 1ULL); scaly_t24; });
+    Vector<PlannedOperand>* holder = ({ Vector<PlannedOperand>* scaly_t20 = (Vector<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<PlannedOperand>), alignof(Vector<PlannedOperand>)); *scaly_t20 = Vector<PlannedOperand>{}; Vector_init3<PlannedOperand>((*scaly_t20), 1ULL); scaly_t20; });
     if (((planned_flat).length > 0ULL))
     {
         Vector_put<PlannedOperand>((*holder), 0ULL, planned_collapsed);
@@ -96547,6 +97422,26 @@ __attribute__((weak)) bool Planner_operand_life_is_defaulted_construction(Planne
                 {
                     Unspecified u = scaly_payload<Unspecified>(scaly_t3);
                     return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+        else if (scaly_t1.tag == 7)
+        {
+            PlannedBlock b = scaly_payload<PlannedBlock>(scaly_t1);
+            if (((((b).statements) == (nullptr)) ? true : ((b).statements->length == 0ULL)))
+            {
+                return false;
+            }
+            {
+                auto&& scaly_t4 = Vector11<PlannedStatement>(*((b).statements), ((b).statements->length - 1ULL));
+                if (scaly_t4.tag == 0)
+                {
+                    PlannedAction a = scaly_payload<PlannedAction>(scaly_t4);
+                    return ((((((a).target) == (nullptr)) ? (((a).source) != (nullptr)) : false) ? ((a).source->length == 1ULL) : false) ? Planner_operand_life_is_defaulted_construction(scaly_lvalue(Vector11<PlannedOperand>(*((a).source), 0ULL))) : false);
                 }
                 else
                 {
@@ -103129,19 +104024,89 @@ __attribute__((weak)) bool Planner_ops_build_page_value(Planner& scaly_self, Vec
             {
                 return false;
             }
+            uint64_t args_at = 1ULL;
+            bool marked = Planner_lifetime_is_call((t).lifetime);
             {
                 auto&& scaly_t2 = (t).lifetime;
-                if (scaly_t2.tag == 0)
+                if (scaly_t2.tag == 3)
                 {
-                    Unspecified u = scaly_payload<Unspecified>(scaly_t2);
-                    0LL;
+                    Reference rf = scaly_payload<Reference>(scaly_t2);
+                    return false;
                 }
                 else
                 {
-                    return false;
+                    0LL;
                 }
             }
-            Operand* ap = Vector_get<Operand>(ops, 1ULL);
+            Operand* gp = Vector_get<Operand>(ops, 1ULL);
+            if (((gp) != (nullptr)))
+            {
+                {
+                    auto&& scaly_t3 = (((*(gp)))).expression;
+                    if (scaly_t3.tag == 3)
+                    {
+                        Matrix mx = scaly_payload<Matrix>(scaly_t3);
+                        args_at = 2ULL;
+                        if (Planner_lifetime_is_call((mx).life))
+                        {
+                            marked = true;
+                        }
+                        {
+                            auto&& scaly_t4 = (mx).life;
+                            if (scaly_t4.tag == 3)
+                            {
+                                Reference rf = scaly_payload<Reference>(scaly_t4);
+                                return false;
+                            }
+                            else
+                            {
+                                0LL;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        0LL;
+                    }
+                }
+            }
+            Operand* sp = Vector_get<Operand>(ops, args_at);
+            if (((sp) != (nullptr)))
+            {
+                {
+                    auto&& scaly_t5 = (((*(sp)))).expression;
+                    if (scaly_t5.tag == 1)
+                    {
+                        Type st = scaly_payload<Type>(scaly_t5);
+                        if ((((st).name).length == 0ULL))
+                        {
+                            args_at = (args_at + 1ULL);
+                            {
+                                auto&& scaly_t6 = (st).lifetime;
+                                if (scaly_t6.tag == 1)
+                                {
+                                    Call cl = scaly_payload<Call>(scaly_t6);
+                                    marked = true;
+                                }
+                                else if (scaly_t6.tag == 3)
+                                {
+                                    Reference rf = scaly_payload<Reference>(scaly_t6);
+                                    return false;
+                                }
+                                else
+                                {
+                                    0LL;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        0LL;
+                    }
+                }
+            }
+            Operand* ap = Vector_get<Operand>(ops, args_at);
             if (((ap) == (nullptr)))
             {
                 return false;
@@ -103149,16 +104114,35 @@ __attribute__((weak)) bool Planner_ops_build_page_value(Planner& scaly_self, Vec
             uint64_t argc = 0ULL;
             bool is_tuple = false;
             {
-                auto&& scaly_t3 = ((*({ Operand* scaly_t4 = (Operand*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Operand), alignof(Operand)); *scaly_t4 = ((*(ap))); scaly_t4; }))).expression;
-                if (scaly_t3.tag == 2)
+                auto&& scaly_t7 = ((*({ Operand* scaly_t8 = (Operand*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Operand), alignof(Operand)); *scaly_t8 = ((*(ap))); scaly_t8; }))).expression;
+                if (scaly_t7.tag == 2)
                 {
-                    Tuple tup = scaly_payload<Tuple>(scaly_t3);
+                    Tuple tup = scaly_payload<Tuple>(scaly_t7);
                     is_tuple = true;
                     argc = ((tup).components).length;
                 }
                 else
                 {
                     0LL;
+                }
+            }
+            if ((is_tuple ? marked : false))
+            {
+                return true;
+            }
+            if ((args_at > 1ULL))
+            {
+                String cn = Vector3((t).name, (((t).name).length - 1ULL));
+                {
+                    auto&& scaly_t9 = true;
+                    if (scaly_t9 == String_equals(cn, scaly_lvalue(String{(uint8_t*)"\005Array"})) || scaly_t9 == String_equals(cn, scaly_lvalue(String{(uint8_t*)"\006Vector"})) || scaly_t9 == String_equals(cn, scaly_lvalue(String{(uint8_t*)"\004List"})) || scaly_t9 == String_equals(cn, scaly_lvalue(String{(uint8_t*)"\007HashMap"})))
+                    {
+                        0LL;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
             }
             if ((((is_tuple) == (false)) ? true : (argc == 0ULL)))
@@ -103176,25 +104160,25 @@ __attribute__((weak)) bool Planner_ops_build_page_value(Planner& scaly_self, Vec
                 return false;
             }
             {
-                auto&& scaly_t5 = (((*(cref)))).definition;
-                if (scaly_t5.tag == 3)
+                auto&& scaly_t10 = (((*(cref)))).definition;
+                if (scaly_t10.tag == 3)
                 {
-                    Structure st = scaly_payload<Structure>(scaly_t5);
+                    Structure st = scaly_payload<Structure>(scaly_t10);
                     uint64_t ii = 0ULL;
                     while ((ii < ((st).initializers).length))
                     {
                         Initializer* ip = Vector_get<Initializer>((st).initializers, ii);
-                        if ((((ip) != (nullptr)) ? ({ auto scaly_t6 = ((((*(ip)))).input).length; (scaly_t6 == argc); }) : false))
+                        if ((((ip) != (nullptr)) ? ({ auto scaly_t11 = ((((*(ip)))).input).length; (scaly_t11 == argc); }) : false))
                         {
                             return true;
                         }
                         ii = (ii + 1ULL);
                     }
                     {
-                        auto&& scaly_t7 = ((*({ Operand* scaly_t8 = (Operand*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Operand), alignof(Operand)); *scaly_t8 = ((*(ap))); scaly_t8; }))).expression;
-                        if (scaly_t7.tag == 2)
+                        auto&& scaly_t12 = ((*({ Operand* scaly_t13 = (Operand*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Operand), alignof(Operand)); *scaly_t13 = ((*(ap))); scaly_t13; }))).expression;
+                        if (scaly_t12.tag == 2)
                         {
-                            Tuple tup = scaly_payload<Tuple>(scaly_t7);
+                            Tuple tup = scaly_payload<Tuple>(scaly_t12);
                             uint64_t ci = 0ULL;
                             while ((ci < ((tup).components).length))
                             {
@@ -104066,9 +105050,9 @@ __attribute__((weak)) bool Planner_seq_hands_page(Planner& scaly_self, Function&
                 if ((((cm & (({ auto scaly_t9 = (((uint64_t)(1LL))); ((uint64_t)((uint64_t)(scaly_t9) << (uint64_t)((((uint64_t)(((k + 1ULL)))))))); })))) != 0ULL))
                 {
                     Component* cp = Vector_get<Component>((tup).components, k);
-                    if ((((cp) != (nullptr)) ? (((((*(cp)))).value).length == 1ULL) : false))
+                    if (((cp) != (nullptr)))
                     {
-                        this_->store_acc = ({ auto scaly_t10 = this_->store_acc; (scaly_t10 | Planner_root_bit(scaly_lvalue(Planner_ops_root_name(&scaly_local.f, scaly_lvalue((((*(cp)))).value), false)), fields, params)); });
+                        this_->store_acc = ({ auto scaly_t10 = this_->store_acc; (scaly_t10 | Planner_root_bit(scaly_lvalue(Planner_handed_root_name(&scaly_local.f, scaly_lvalue((((*(cp)))).value))), fields, params)); });
                     }
                 }
                 k = (k + 1ULL);
@@ -104888,99 +105872,102 @@ __attribute__((weak)) void Planner_init(Planner& scaly_self, String& filename)
     this_->current_fn_local_filled = (&((*({ Array<String>* scaly_t131 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t131 = Array<String>{}; (void)0; scaly_t131; }))));
     this_->current_fn_bind_local = (*({ Array<uint64_t>* scaly_t132 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t132 = Array<uint64_t>{}; (void)0; scaly_t132; }));
     this_->current_fn_bind_refv = (&((*({ Array<int64_t>* scaly_t133 = (Array<int64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<int64_t>), alignof(Array<int64_t>)); *scaly_t133 = Array<int64_t>{}; (void)0; scaly_t133; }))));
-    this_->current_fn_frame_objects = (&((*({ Array<String>* scaly_t134 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t134 = Array<String>{}; (void)0; scaly_t134; }))));
+    this_->current_fn_view_names = (&((*({ Array<String>* scaly_t134 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t134 = Array<String>{}; (void)0; scaly_t134; }))));
+    this_->current_fn_held_names = (&((*({ Array<String>* scaly_t135 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t135 = Array<String>{}; (void)0; scaly_t135; }))));
+    this_->current_fn_held_fields = (&((*({ Array<String>* scaly_t136 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t136 = Array<String>{}; (void)0; scaly_t136; }))));
+    this_->current_fn_frame_objects = (&((*({ Array<String>* scaly_t137 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t137 = Array<String>{}; (void)0; scaly_t137; }))));
     this_->escape_census = false;
     this_->host_report = false;
-    this_->census_names = (*({ Array<String>* scaly_t135 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t135 = Array<String>{}; (void)0; scaly_t135; }));
+    this_->census_names = (*({ Array<String>* scaly_t138 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t138 = Array<String>{}; (void)0; scaly_t138; }));
     this_->census_box_start = 0ULL;
     this_->census_escaped = false;
-    this_->census_files = (*({ Array<String>* scaly_t136 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t136 = Array<String>{}; (void)0; scaly_t136; }));
-    this_->census_offsets = (*({ Array<uint64_t>* scaly_t137 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t137 = Array<uint64_t>{}; (void)0; scaly_t137; }));
-    this_->census_texts = (*({ Array<String>* scaly_t138 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t138 = Array<String>{}; (void)0; scaly_t138; }));
+    this_->census_files = (*({ Array<String>* scaly_t139 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t139 = Array<String>{}; (void)0; scaly_t139; }));
+    this_->census_offsets = (*({ Array<uint64_t>* scaly_t140 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t140 = Array<uint64_t>{}; (void)0; scaly_t140; }));
+    this_->census_texts = (*({ Array<String>* scaly_t141 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t141 = Array<String>{}; (void)0; scaly_t141; }));
     this_->census_total = 0ULL;
     this_->census_local = 0ULL;
     this_->census_pinned = false;
     this_->census_pinned_count = 0ULL;
     this_->bv_trace = false;
-    this_->current_fn_closure_names = (*({ Array<String>* scaly_t139 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t139 = Array<String>{}; (void)0; scaly_t139; }));
-    this_->current_fn_alias_names = (*({ Array<String>* scaly_t140 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t140 = Array<String>{}; (void)0; scaly_t140; }));
-    this_->current_fn_alias_params = (*({ Array<uint64_t>* scaly_t141 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t141 = Array<uint64_t>{}; (void)0; scaly_t141; }));
-    this_->current_fn_fpt_names = (*({ Array<String>* scaly_t142 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t142 = Array<String>{}; (void)0; scaly_t142; }));
-    this_->current_fn_fpt_fields = (*({ Array<uint64_t>* scaly_t143 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t143 = Array<uint64_t>{}; (void)0; scaly_t143; }));
-    this_->current_fn_fpt_regions = (*({ Array<uint64_t>* scaly_t144 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t144 = Array<uint64_t>{}; (void)0; scaly_t144; }));
-    this_->current_fn_ctor_locals = (*({ Array<String>* scaly_t145 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t145 = Array<String>{}; (void)0; scaly_t145; }));
-    this_->move_moved_names = (*({ Array<String>* scaly_t146 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t146 = Array<String>{}; (void)0; scaly_t146; }));
-    this_->move_alias_names = (*({ Array<String>* scaly_t147 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t147 = Array<String>{}; (void)0; scaly_t147; }));
-    this_->move_alias_roots = (*({ Array<String>* scaly_t148 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t148 = Array<String>{}; (void)0; scaly_t148; }));
+    this_->current_fn_closure_names = (*({ Array<String>* scaly_t142 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t142 = Array<String>{}; (void)0; scaly_t142; }));
+    this_->current_fn_alias_names = (*({ Array<String>* scaly_t143 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t143 = Array<String>{}; (void)0; scaly_t143; }));
+    this_->current_fn_alias_params = (*({ Array<uint64_t>* scaly_t144 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t144 = Array<uint64_t>{}; (void)0; scaly_t144; }));
+    this_->current_fn_fpt_names = (*({ Array<String>* scaly_t145 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t145 = Array<String>{}; (void)0; scaly_t145; }));
+    this_->current_fn_fpt_fields = (*({ Array<uint64_t>* scaly_t146 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t146 = Array<uint64_t>{}; (void)0; scaly_t146; }));
+    this_->current_fn_fpt_regions = (*({ Array<uint64_t>* scaly_t147 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t147 = Array<uint64_t>{}; (void)0; scaly_t147; }));
+    this_->current_fn_ctor_locals = (*({ Array<String>* scaly_t148 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t148 = Array<String>{}; (void)0; scaly_t148; }));
+    this_->move_moved_names = (*({ Array<String>* scaly_t149 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t149 = Array<String>{}; (void)0; scaly_t149; }));
+    this_->move_alias_names = (*({ Array<String>* scaly_t150 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t150 = Array<String>{}; (void)0; scaly_t150; }));
+    this_->move_alias_roots = (*({ Array<String>* scaly_t151 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t151 = Array<String>{}; (void)0; scaly_t151; }));
     this_->move_found = false;
-    this_->transitive_page_names = (*({ Array<String>* scaly_t149 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t149 = Array<String>{}; (void)0; scaly_t149; }));
-    this_->store_page_names = (&((*({ Array<String>* scaly_t150 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t150 = Array<String>{}; (void)0; scaly_t150; }))));
-    this_->store_page_masks = (&((*({ Array<uint64_t>* scaly_t151 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t151 = Array<uint64_t>{}; (void)0; scaly_t151; }))));
+    this_->transitive_page_names = (*({ Array<String>* scaly_t152 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t152 = Array<String>{}; (void)0; scaly_t152; }));
+    this_->store_page_names = (&((*({ Array<String>* scaly_t153 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t153 = Array<String>{}; (void)0; scaly_t153; }))));
+    this_->store_page_masks = (&((*({ Array<uint64_t>* scaly_t154 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t154 = Array<uint64_t>{}; (void)0; scaly_t154; }))));
     this_->store_name_index = ConceptIndex_create(&scaly_local.f, 4096ULL);
-    this_->store_mangled_recv = (&((*({ Array<String>* scaly_t152 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t152 = Array<String>{}; (void)0; scaly_t152; }))));
-    this_->store_mangled_masks = (&((*({ Array<uint64_t>* scaly_t153 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t153 = Array<uint64_t>{}; (void)0; scaly_t153; }))));
-    this_->store_mangled_this = (&((*({ Array<bool>* scaly_t154 = (Array<bool>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<bool>), alignof(Array<bool>)); *scaly_t154 = Array<bool>{}; (void)0; scaly_t154; }))));
-    this_->store_scope = (&((*({ Array<Statement>* scaly_t155 = (Array<Statement>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<Statement>), alignof(Array<Statement>)); *scaly_t155 = Array<Statement>{}; (void)0; scaly_t155; }))));
+    this_->store_mangled_recv = (&((*({ Array<String>* scaly_t155 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t155 = Array<String>{}; (void)0; scaly_t155; }))));
+    this_->store_mangled_masks = (&((*({ Array<uint64_t>* scaly_t156 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t156 = Array<uint64_t>{}; (void)0; scaly_t156; }))));
+    this_->store_mangled_this = (&((*({ Array<bool>* scaly_t157 = (Array<bool>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<bool>), alignof(Array<bool>)); *scaly_t157 = Array<bool>{}; (void)0; scaly_t157; }))));
+    this_->store_scope = (&((*({ Array<Statement>* scaly_t158 = (Array<Statement>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<Statement>), alignof(Array<Statement>)); *scaly_t158 = Array<Statement>{}; (void)0; scaly_t158; }))));
     this_->store_acc = 0ULL;
     this_->store_referent = false;
-    this_->return_page_names = (*({ Array<String>* scaly_t156 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t156 = Array<String>{}; (void)0; scaly_t156; }));
-    this_->return_page_starts = (*({ Array<uint64_t>* scaly_t157 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t157 = Array<uint64_t>{}; (void)0; scaly_t157; }));
-    this_->return_page_ends = (*({ Array<uint64_t>* scaly_t158 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t158 = Array<uint64_t>{}; (void)0; scaly_t158; }));
-    this_->return_page_index = (&((*({ ChainIndex* scaly_t159 = (ChainIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ChainIndex), alignof(ChainIndex)); *scaly_t159 = ChainIndex{(*({ ConceptIndex* scaly_t160 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t160 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t160; })), (*({ Array<String>* scaly_t161 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t161 = Array<String>{}; (void)0; scaly_t161; })), (*({ Array<uint64_t>* scaly_t162 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t162 = Array<uint64_t>{}; (void)0; scaly_t162; })), (*({ Array<uint64_t>* scaly_t163 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t163 = Array<uint64_t>{}; (void)0; scaly_t163; })), (*({ Array<uint64_t>* scaly_t164 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t164 = Array<uint64_t>{}; (void)0; scaly_t164; }))}; scaly_t159; }))));
-    this_->prepass_direct_names = (*({ Array<String>* scaly_t165 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t165 = Array<String>{}; (void)0; scaly_t165; }));
-    this_->prepass_veto_names = (*({ Array<String>* scaly_t166 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t166 = Array<String>{}; (void)0; scaly_t166; }));
+    this_->return_page_names = (*({ Array<String>* scaly_t159 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t159 = Array<String>{}; (void)0; scaly_t159; }));
+    this_->return_page_starts = (*({ Array<uint64_t>* scaly_t160 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t160 = Array<uint64_t>{}; (void)0; scaly_t160; }));
+    this_->return_page_ends = (*({ Array<uint64_t>* scaly_t161 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t161 = Array<uint64_t>{}; (void)0; scaly_t161; }));
+    this_->return_page_index = (&((*({ ChainIndex* scaly_t162 = (ChainIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ChainIndex), alignof(ChainIndex)); *scaly_t162 = ChainIndex{(*({ ConceptIndex* scaly_t163 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t163 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t163; })), (*({ Array<String>* scaly_t164 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t164 = Array<String>{}; (void)0; scaly_t164; })), (*({ Array<uint64_t>* scaly_t165 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t165 = Array<uint64_t>{}; (void)0; scaly_t165; })), (*({ Array<uint64_t>* scaly_t166 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t166 = Array<uint64_t>{}; (void)0; scaly_t166; })), (*({ Array<uint64_t>* scaly_t167 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t167 = Array<uint64_t>{}; (void)0; scaly_t167; }))}; scaly_t162; }))));
+    this_->prepass_direct_names = (*({ Array<String>* scaly_t168 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t168 = Array<String>{}; (void)0; scaly_t168; }));
+    this_->prepass_veto_names = (*({ Array<String>* scaly_t169 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t169 = Array<String>{}; (void)0; scaly_t169; }));
     this_->transitive_page_built = false;
-    this_->concept_origin_files = (*({ Array<String>* scaly_t167 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t167 = Array<String>{}; (void)0; scaly_t167; }));
-    this_->concept_origin_paths = (*({ Array<String>* scaly_t168 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t168 = Array<String>{}; (void)0; scaly_t168; }));
+    this_->concept_origin_files = (*({ Array<String>* scaly_t170 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t170 = Array<String>{}; (void)0; scaly_t170; }));
+    this_->concept_origin_paths = (*({ Array<String>* scaly_t171 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t171 = Array<String>{}; (void)0; scaly_t171; }));
     this_->ambiguous_index = ConceptIndex_create(&scaly_local.f, 4096ULL);
     this_->cross_package_index = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL};
     this_->member_checked = ConceptIndex_create(&scaly_local.f, 65536ULL);
-    this_->declared_lines = (&((*({ Array<String>* scaly_t169 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t169 = Array<String>{}; (void)0; scaly_t169; }))));
+    this_->declared_lines = (&((*({ Array<String>* scaly_t172 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t172 = Array<String>{}; (void)0; scaly_t172; }))));
     this_->lines_doubled = false;
-    this_->global_packages = (&((*({ Array<String>* scaly_t170 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t170 = Array<String>{}; (void)0; scaly_t170; }))));
+    this_->global_packages = (&((*({ Array<String>* scaly_t173 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t173 = Array<String>{}; (void)0; scaly_t173; }))));
     this_->global_dups = false;
     this_->planning_foreign_global = false;
-    this_->lookup_package = (*({ String* scaly_t171 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t171 = String{}; String_init2((*scaly_t171), scaly_lvalue(String{nullptr})); scaly_t171; }));
+    this_->lookup_package = (*({ String* scaly_t174 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t174 = String{}; String_init2((*scaly_t174), scaly_lvalue(String{nullptr})); scaly_t174; }));
     this_->lookup_directed = false;
     this_->value_access = false;
-    this_->file_explicit_names = (*({ Array<String>* scaly_t172 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t172 = Array<String>{}; (void)0; scaly_t172; }));
+    this_->file_explicit_names = (*({ Array<String>* scaly_t175 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t175 = Array<String>{}; (void)0; scaly_t175; }));
     this_->disambiguation_active = false;
     this_->scope_isolation_base = 0ULL;
-    this_->use_vis_starts = (*({ Array<uint64_t>* scaly_t173 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t173 = Array<uint64_t>{}; (void)0; scaly_t173; }));
-    this_->module_paths = (*({ Array<String>* scaly_t174 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t174 = Array<String>{}; (void)0; scaly_t174; }));
-    this_->function_origin_paths = (*({ Array<String>* scaly_t175 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t175 = Array<String>{}; (void)0; scaly_t175; }));
-    this_->function_namespaces = (&((*({ Array<String>* scaly_t176 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t176 = Array<String>{}; (void)0; scaly_t176; }))));
-    this_->function_origin_files = (&((*({ Array<String>* scaly_t177 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t177 = Array<String>{}; (void)0; scaly_t177; }))));
-    this_->function_ns_paths = (&((*({ Array<String>* scaly_t178 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t178 = Array<String>{}; (void)0; scaly_t178; }))));
-    this_->bare_variant_starts = (&((*({ Array<uint64_t>* scaly_t179 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t179 = Array<uint64_t>{}; (void)0; scaly_t179; }))));
-    this_->registering_namespace = (*({ String* scaly_t180 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t180 = String{}; String_init2((*scaly_t180), scaly_lvalue(String{nullptr})); scaly_t180; }));
-    this_->registering_ns_path = (*({ String* scaly_t181 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t181 = String{}; String_init2((*scaly_t181), scaly_lvalue(String{nullptr})); scaly_t181; }));
-    this_->ns_probe_lines = (&((*({ Array<String>* scaly_t182 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t182 = Array<String>{}; (void)0; scaly_t182; }))));
-    this_->concept_ns_paths = (&((*({ Array<String>* scaly_t183 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t183 = Array<String>{}; (void)0; scaly_t183; }))));
-    this_->ns_path_index = (&((*({ NameIndex* scaly_t184 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t184 = NameIndex{(*({ ConceptIndex* scaly_t185 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t185 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t185; })), (*({ Array<String>* scaly_t186 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t186 = Array<String>{}; (void)0; scaly_t186; })), (*({ Array<uint64_t>* scaly_t187 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t187 = Array<uint64_t>{}; (void)0; scaly_t187; }))}; scaly_t184; }))));
-    this_->ns_first_path = (&((*({ NameIndex* scaly_t188 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t188 = NameIndex{(*({ ConceptIndex* scaly_t189 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t189 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t189; })), (*({ Array<String>* scaly_t190 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t190 = Array<String>{}; (void)0; scaly_t190; })), (*({ Array<uint64_t>* scaly_t191 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t191 = Array<uint64_t>{}; (void)0; scaly_t191; }))}; scaly_t188; }))));
-    this_->ns_multi_names = (&((*({ NameIndex* scaly_t192 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t192 = NameIndex{(*({ ConceptIndex* scaly_t193 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t193 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t193; })), (*({ Array<String>* scaly_t194 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t194 = Array<String>{}; (void)0; scaly_t194; })), (*({ Array<uint64_t>* scaly_t195 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t195 = Array<uint64_t>{}; (void)0; scaly_t195; }))}; scaly_t192; }))));
-    this_->planning_ns_path = (*({ String* scaly_t196 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t196 = String{}; String_init2((*scaly_t196), scaly_lvalue(String{nullptr})); scaly_t196; }));
-    this_->body_ns_path = (*({ String* scaly_t197 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t197 = String{}; String_init2((*scaly_t197), scaly_lvalue(String{nullptr})); scaly_t197; }));
+    this_->use_vis_starts = (*({ Array<uint64_t>* scaly_t176 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t176 = Array<uint64_t>{}; (void)0; scaly_t176; }));
+    this_->module_paths = (*({ Array<String>* scaly_t177 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t177 = Array<String>{}; (void)0; scaly_t177; }));
+    this_->function_origin_paths = (*({ Array<String>* scaly_t178 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t178 = Array<String>{}; (void)0; scaly_t178; }));
+    this_->function_namespaces = (&((*({ Array<String>* scaly_t179 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t179 = Array<String>{}; (void)0; scaly_t179; }))));
+    this_->function_origin_files = (&((*({ Array<String>* scaly_t180 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t180 = Array<String>{}; (void)0; scaly_t180; }))));
+    this_->function_ns_paths = (&((*({ Array<String>* scaly_t181 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t181 = Array<String>{}; (void)0; scaly_t181; }))));
+    this_->bare_variant_starts = (&((*({ Array<uint64_t>* scaly_t182 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t182 = Array<uint64_t>{}; (void)0; scaly_t182; }))));
+    this_->registering_namespace = (*({ String* scaly_t183 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t183 = String{}; String_init2((*scaly_t183), scaly_lvalue(String{nullptr})); scaly_t183; }));
+    this_->registering_ns_path = (*({ String* scaly_t184 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t184 = String{}; String_init2((*scaly_t184), scaly_lvalue(String{nullptr})); scaly_t184; }));
+    this_->ns_probe_lines = (&((*({ Array<String>* scaly_t185 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t185 = Array<String>{}; (void)0; scaly_t185; }))));
+    this_->concept_ns_paths = (&((*({ Array<String>* scaly_t186 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t186 = Array<String>{}; (void)0; scaly_t186; }))));
+    this_->ns_path_index = (&((*({ NameIndex* scaly_t187 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t187 = NameIndex{(*({ ConceptIndex* scaly_t188 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t188 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t188; })), (*({ Array<String>* scaly_t189 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t189 = Array<String>{}; (void)0; scaly_t189; })), (*({ Array<uint64_t>* scaly_t190 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t190 = Array<uint64_t>{}; (void)0; scaly_t190; }))}; scaly_t187; }))));
+    this_->ns_first_path = (&((*({ NameIndex* scaly_t191 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t191 = NameIndex{(*({ ConceptIndex* scaly_t192 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t192 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t192; })), (*({ Array<String>* scaly_t193 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t193 = Array<String>{}; (void)0; scaly_t193; })), (*({ Array<uint64_t>* scaly_t194 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t194 = Array<uint64_t>{}; (void)0; scaly_t194; }))}; scaly_t191; }))));
+    this_->ns_multi_names = (&((*({ NameIndex* scaly_t195 = (NameIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(NameIndex), alignof(NameIndex)); *scaly_t195 = NameIndex{(*({ ConceptIndex* scaly_t196 = (ConceptIndex*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(ConceptIndex), alignof(ConceptIndex)); *scaly_t196 = ConceptIndex{(ConceptSlot*)(nullptr), 0ULL}; scaly_t196; })), (*({ Array<String>* scaly_t197 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t197 = Array<String>{}; (void)0; scaly_t197; })), (*({ Array<uint64_t>* scaly_t198 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t198 = Array<uint64_t>{}; (void)0; scaly_t198; }))}; scaly_t195; }))));
+    this_->planning_ns_path = (*({ String* scaly_t199 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t199 = String{}; String_init2((*scaly_t199), scaly_lvalue(String{nullptr})); scaly_t199; }));
+    this_->body_ns_path = (*({ String* scaly_t200 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t200 = String{}; String_init2((*scaly_t200), scaly_lvalue(String{nullptr})); scaly_t200; }));
     this_->ns_multi_any = false;
     this_->outer_generics_any = false;
     this_->ns_probe_on = false;
-    this_->registering_file = (*({ String* scaly_t198 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t198 = String{}; String_init2((*scaly_t198), scaly_lvalue(String{nullptr})); scaly_t198; }));
-    this_->registering_path = (*({ String* scaly_t199 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t199 = String{}; String_init2((*scaly_t199), scaly_lvalue(String{nullptr})); scaly_t199; }));
-    this_->use_vis_files = (*({ Array<String>* scaly_t200 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t200 = Array<String>{}; (void)0; scaly_t200; }));
-    this_->use_vis_names = (*({ Array<String>* scaly_t201 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t201 = Array<String>{}; (void)0; scaly_t201; }));
-    this_->use_vis_paths = (*({ Array<String>* scaly_t202 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t202 = Array<String>{}; (void)0; scaly_t202; }));
-    this_->use_vis_recorded_files = (*({ Array<String>* scaly_t203 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t203 = Array<String>{}; (void)0; scaly_t203; }));
+    this_->registering_file = (*({ String* scaly_t201 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t201 = String{}; String_init2((*scaly_t201), scaly_lvalue(String{nullptr})); scaly_t201; }));
+    this_->registering_path = (*({ String* scaly_t202 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t202 = String{}; String_init2((*scaly_t202), scaly_lvalue(String{nullptr})); scaly_t202; }));
+    this_->use_vis_files = (*({ Array<String>* scaly_t203 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t203 = Array<String>{}; (void)0; scaly_t203; }));
+    this_->use_vis_names = (*({ Array<String>* scaly_t204 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t204 = Array<String>{}; (void)0; scaly_t204; }));
+    this_->use_vis_paths = (*({ Array<String>* scaly_t205 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t205 = Array<String>{}; (void)0; scaly_t205; }));
+    this_->use_vis_recorded_files = (*({ Array<String>* scaly_t206 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t206 = Array<String>{}; (void)0; scaly_t206; }));
     this_->use_vis_measure = false;
     this_->use_vis_hits = 0ULL;
     this_->use_vis_misses = 0ULL;
-    this_->use_vis_miss_idx = (*({ Array<uint64_t>* scaly_t204 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t204 = Array<uint64_t>{}; (void)0; scaly_t204; }));
-    this_->use_vis_miss_files = (*({ Array<String>* scaly_t205 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t205 = Array<String>{}; (void)0; scaly_t205; }));
-    this_->use_vis_miss_lazy = (*({ Array<uint64_t>* scaly_t206 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t206 = Array<uint64_t>{}; (void)0; scaly_t206; }));
-    this_->use_vis_recorded_paths = (*({ Array<String>* scaly_t207 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t207 = Array<String>{}; (void)0; scaly_t207; }));
+    this_->use_vis_miss_idx = (*({ Array<uint64_t>* scaly_t207 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t207 = Array<uint64_t>{}; (void)0; scaly_t207; }));
+    this_->use_vis_miss_files = (*({ Array<String>* scaly_t208 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t208 = Array<String>{}; (void)0; scaly_t208; }));
+    this_->use_vis_miss_lazy = (*({ Array<uint64_t>* scaly_t209 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t209 = Array<uint64_t>{}; (void)0; scaly_t209; }));
+    this_->use_vis_recorded_paths = (*({ Array<String>* scaly_t210 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t210 = Array<String>{}; (void)0; scaly_t210; }));
     this_->use_vis_enforce = true;
-    this_->use_vis_verdict_file = (*({ Array<String>* scaly_t208 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t208 = Array<String>{}; (void)0; scaly_t208; }));
-    this_->use_vis_verdict_ok = (*({ Array<uint64_t>* scaly_t209 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t209 = Array<uint64_t>{}; (void)0; scaly_t209; }));
+    this_->use_vis_verdict_file = (*({ Array<String>* scaly_t211 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t211 = Array<String>{}; (void)0; scaly_t211; }));
+    this_->use_vis_verdict_ok = (*({ Array<uint64_t>* scaly_t212 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t212 = Array<uint64_t>{}; (void)0; scaly_t212; }));
     this_->jit_dep_bodies = false;
     Planner_register_runtime_functions(*(this_));
 }
@@ -112117,6 +113104,38 @@ __attribute__((weak)) String Planner_ops_root_name(scaly_frame* scaly_rp, Vector
         }
     }
     return (*({ String* scaly_t10 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t10 = String{}; String_init3((*scaly_t10)); scaly_t10; }));
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) String Planner_handed_root_name(scaly_frame* scaly_rp, Vector<Operand>& ops)
+{
+    uint64_t len = Planner_ops_length_without_trailing_cast(ops);
+    if ((len == 1ULL))
+    {
+        return Planner_ops_root_name(scaly_rp, ops, false);
+    }
+    if ((len != 2ULL))
+    {
+        return (*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init3((*scaly_t1)); scaly_t1; }));
+    }
+    {
+        auto&& scaly_t2 = (Vector4<Operand>(ops, 0ULL)).expression;
+        if (scaly_t2.tag == 1)
+        {
+            Type t = scaly_payload<Type>(scaly_t2);
+            if (((((t).name).length != 1ULL) ? true : (!(String_equals(scaly_lvalue(Vector3((t).name, 0ULL)), scaly_lvalue(String{(uint8_t*)"\001&"}))))))
+            {
+                return (*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init3((*scaly_t3)); scaly_t3; }));
+            }
+        }
+        else
+        {
+            return (*({ String* scaly_t4 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t4 = String{}; String_init3((*scaly_t4)); scaly_t4; }));
+        }
+    }
+    Vector<Operand>* rest = ({ Vector<Operand>* scaly_t5 = (Vector<Operand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<Operand>), alignof(Vector<Operand>)); *scaly_t5 = Vector<Operand>{}; Vector_init3<Operand>((*scaly_t5), 1ULL); scaly_t5; });
+    Vector_put<Operand>((*rest), 0ULL, scaly_lvalue(Vector4<Operand>(ops, 1ULL)));
+    return Planner_ops_root_name(scaly_rp, (*rest), false);
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
@@ -145992,7 +147011,7 @@ __attribute__((weak)) LLVMOpaqueType* Emitter_frame_struct_type(Emitter& scaly_s
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
-template <class T1> static T1 Vector29(Vector<T1>& scaly_self, uint64_t i)
+template <class T1> static T1 Vector30(Vector<T1>& scaly_self, uint64_t i)
 {
     Vector<T1>* this_ = &scaly_self;
     if ((i >= this_->length))
@@ -146023,7 +147042,7 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_force_frame(Emitter& scaly_self, 
         return LLVMBuildCall2(this_->builder, fty, fn, ((*args)).data, (uint32_t)1ULL, ((const char*)"forced_page"));
     }
     LLVMOpaqueBasicBlock* here = LLVMGetInsertBlock(this_->builder);
-    LLVMOpaqueValue* fv = Vector29<LLVMOpaqueValue*>((*args), 0ULL);
+    LLVMOpaqueValue* fv = Vector30<LLVMOpaqueValue*>((*args), 0ULL);
     LLVMOpaqueValue* known = LLVMBuildLoad2(this_->builder, ptr_ty, fv, ((const char*)"frame.page"));
     LLVMOpaqueValue* has = ({ auto scaly_t3 = this_->builder; auto scaly_t4 = LLVMIntPredicate_NE(); LLVMBuildICmp(scaly_t3, scaly_t4, known, LLVMConstNull(ptr_ty), ((const char*)"frame.has_page")); });
     LLVMOpaqueBasicBlock* slow_bb = LLVMAppendBasicBlockInContext(this_->context, this_->current_function, ((const char*)"frame.force"));
@@ -148089,7 +149108,7 @@ __attribute__((weak)) void Emitter_mark_noalias_params(Emitter& scaly_self, Plan
         if ((((idx < n) ? ((item_ptr) != (nullptr)) : false) ? (((((*(item_ptr)))).item_type) != (nullptr)) : false))
         {
             PlannedType it = (*(((PlannedType*)(((*(item_ptr))).item_type))));
-            if ((({ auto scaly_t3 = LLVMGetTypeKind(Vector29<LLVMOpaqueType*>((*ptys), idx)); ((int64_t)scaly_t3 == LLVMTypeKind_Pointer()); }) ? StoreEffects_param_noalias(this_->store_effects, (func).mangled_name, it) : false))
+            if ((({ auto scaly_t3 = LLVMGetTypeKind(Vector30<LLVMOpaqueType*>((*ptys), idx)); ((int64_t)scaly_t3 == LLVMTypeKind_Pointer()); }) ? StoreEffects_param_noalias(this_->store_effects, (func).mangled_name, it) : false))
             {
                 ({ auto scaly_t4 = ((uint32_t)(((idx + 1ULL)))); LLVMAddAttributeAtIndex(llvm_func, scaly_t4, ({ auto scaly_t5 = this_->context; LLVMCreateEnumAttribute(scaly_t5, Emitter_noalias_kind_id(*(this_)), 0ULL); })); });
             }
@@ -150639,7 +151658,7 @@ __attribute__((weak)) bool Emitter_fork_join_eligible(Emitter& scaly_self, Plann
     uint64_t i = 0ULL;
     while ((i < n))
     {
-        int32_t k = LLVMGetTypeKind(Vector29<LLVMOpaqueType*>((*ptys), i));
+        int32_t k = LLVMGetTypeKind(Vector30<LLVMOpaqueType*>((*ptys), i));
         if ((((((int64_t)k != LLVMTypeKind_Integer()) ? ((int64_t)k != LLVMTypeKind_Float()) : false) ? ((int64_t)k != LLVMTypeKind_Double()) : false) ? ((int64_t)k != LLVMTypeKind_Pointer()) : false))
         {
             return false;
@@ -150749,7 +151768,7 @@ __attribute__((weak)) Vector<LLVMOpaqueValue*> Emitter_fj_args(scaly_frame* scal
             if (((ap) != (nullptr)))
             {
                 LLVMOpaqueValue* v = Emitter_emit_operand(*(this_), scaly_lvalue((*(ap))));
-                LLVMOpaqueType* want = Vector29<LLVMOpaqueType*>((*ptys), i);
+                LLVMOpaqueType* want = Vector30<LLVMOpaqueType*>((*ptys), i);
                 if ((({ auto scaly_t4 = LLVMGetTypeKind(want); ((int64_t)scaly_t4 == LLVMTypeKind_Integer()); }) ? ({ auto scaly_t5 = LLVMGetTypeKind(LLVMTypeOf(v)); ((int64_t)scaly_t5 == LLVMTypeKind_Integer()); }) : false))
                 {
                     if (({ auto scaly_t6 = LLVMGetIntTypeWidth(want); (scaly_t6 != LLVMGetIntTypeWidth(LLVMTypeOf(v))); }))
@@ -151073,7 +152092,7 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_emit_fj_fork(Emitter& scaly_self,
     uint64_t i = 0ULL;
     while ((i < n))
     {
-        ({ auto scaly_t2 = this_->builder; auto scaly_t3 = Vector29<LLVMOpaqueValue*>(args, i); LLVMBuildStore(scaly_t2, scaly_t3, LLVMBuildStructGEP2(this_->builder, cell_ty, cell, ((uint32_t)(i)), ((const char*)"fj.arg.slot"))); });
+        ({ auto scaly_t2 = this_->builder; auto scaly_t3 = Vector30<LLVMOpaqueValue*>(args, i); LLVMBuildStore(scaly_t2, scaly_t3, LLVMBuildStructGEP2(this_->builder, cell_ty, cell, ((uint32_t)(i)), ((const char*)"fj.arg.slot"))); });
         i = (i + 1ULL);
     }
     LLVMOpaqueType* ptr_ty = Emitter_fj_ptr(*(this_));
@@ -151256,7 +152275,7 @@ __attribute__((weak)) void Emitter_emit_fj_task(Emitter& scaly_self, LLVMOpaqueT
     uint64_t i = 0ULL;
     while ((i < n))
     {
-        ({ auto scaly_t13 = i; Vector_put62<LLVMOpaqueValue*>((*args), scaly_t13, ({ auto scaly_t14 = this_->builder; auto scaly_t15 = Vector29<LLVMOpaqueType*>((*ptys), i); LLVMBuildLoad2(scaly_t14, scaly_t15, LLVMBuildStructGEP2(this_->builder, cell_ty, cell, ((uint32_t)(i)), ((const char*)"fj.arg.slot")), ((const char*)"fj.arg")); })); });
+        ({ auto scaly_t13 = i; Vector_put62<LLVMOpaqueValue*>((*args), scaly_t13, ({ auto scaly_t14 = this_->builder; auto scaly_t15 = Vector30<LLVMOpaqueType*>((*ptys), i); LLVMBuildLoad2(scaly_t14, scaly_t15, LLVMBuildStructGEP2(this_->builder, cell_ty, cell, ((uint32_t)(i)), ((const char*)"fj.arg.slot")), ((const char*)"fj.arg")); })); });
         i = (i + 1ULL);
     }
     Vector_put62<LLVMOpaqueValue*>((*args), n, depth);
@@ -152336,7 +153355,7 @@ __attribute__((weak)) void Emitter_name_wasm_entry(Emitter& scaly_self)
     while (((k < n) ? (k < (uint32_t)2ULL) : false))
     {
         LLVMOpaqueValue* a = LLVMGetParam(entry, k);
-        LLVMOpaqueType* want = Vector29<LLVMOpaqueType*>((*main_ptys), ((uint64_t)(k)));
+        LLVMOpaqueType* want = Vector30<LLVMOpaqueType*>((*main_ptys), ((uint64_t)(k)));
         if ((((k == (uint32_t)0ULL) ? ({ auto scaly_t6 = LLVMGetTypeKind(want); ((int64_t)scaly_t6 == LLVMTypeKind_Integer()); }) : false) ? (LLVMGetIntTypeWidth(want) > (uint32_t)32ULL) : false))
         {
             a = LLVMBuildSExt(this_->builder, a, want, ((const char*)"argc"));
@@ -156454,7 +157473,7 @@ __attribute__((weak)) void Emitter_emit_region_walk_body(Emitter& scaly_self, LL
         LLVMOpaqueValue* sv = Emitter_emit_region_fix_slot(*(this_), rr, obj);
         return;
     }
-    if (String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\006Vector"})))
+    if ((String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\006Vector"})) ? true : String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\005Slice"}))))
     {
         Emitter_emit_region_vector_body(*(this_), fn, rr, obj, t);
         return;
@@ -158901,8 +159920,8 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_simd_join(Emitter& scaly_self, Ar
         Vector_put62<LLVMOpaqueType*>((*ps), 0ULL, v16);
         Vector_put62<LLVMOpaqueType*>((*ps), 1ULL, v16);
         LLVMOpaqueValue* f = Emitter_simd_intrinsic_n(*(this_), scaly_lvalue((*({ String* scaly_t19 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t19 = String{}; String_init2((*scaly_t19), scaly_lvalue(String{(uint8_t*)"\034llvm.aarch64.neon.addp.v16i8"})); scaly_t19; }))), v16, (*ps));
-        LLVMOpaqueValue* p01 = ({ auto scaly_t20 = Vector29<LLVMOpaqueValue*>((*w), 0ULL); Emitter_simd_call2(*(this_), f, scaly_t20, Vector29<LLVMOpaqueValue*>((*w), 1ULL)); });
-        LLVMOpaqueValue* p23 = ({ auto scaly_t21 = Vector29<LLVMOpaqueValue*>((*w), 2ULL); Emitter_simd_call2(*(this_), f, scaly_t21, Vector29<LLVMOpaqueValue*>((*w), 3ULL)); });
+        LLVMOpaqueValue* p01 = ({ auto scaly_t20 = Vector30<LLVMOpaqueValue*>((*w), 0ULL); Emitter_simd_call2(*(this_), f, scaly_t20, Vector30<LLVMOpaqueValue*>((*w), 1ULL)); });
+        LLVMOpaqueValue* p23 = ({ auto scaly_t21 = Vector30<LLVMOpaqueValue*>((*w), 2ULL); Emitter_simd_call2(*(this_), f, scaly_t21, Vector30<LLVMOpaqueValue*>((*w), 3ULL)); });
         LLVMOpaqueValue* p = Emitter_simd_call2(*(this_), f, p01, p23);
         LLVMOpaqueValue* q = Emitter_simd_call2(*(this_), f, p, p);
         LLVMOpaqueValue* as64 = ({ auto scaly_t22 = this_->builder; LLVMBuildBitCast(scaly_t22, q, LLVMVectorType(i64_ty, (uint32_t)2ULL), ((const char*)"simd.join.words")); });
@@ -159031,7 +160050,7 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_simd_call(Emitter& scaly_self, St
     uint64_t i = 0ULL;
     while ((i < (args).length))
     {
-        ({ auto scaly_t2 = i; Vector_put62<LLVMOpaqueType*>((*ps), scaly_t2, LLVMTypeOf(Vector29<LLVMOpaqueValue*>(args, i))); });
+        ({ auto scaly_t2 = i; Vector_put62<LLVMOpaqueType*>((*ps), scaly_t2, LLVMTypeOf(Vector30<LLVMOpaqueValue*>(args, i))); });
         i = (i + 1ULL);
     }
     LLVMOpaqueValue* f = Emitter_simd_intrinsic_n(*(this_), fname, ret, (*ps));
@@ -160749,20 +161768,20 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_emit_block_statements(Emitter& sc
         uint64_t si = 0ULL;
         while ((si < (stmts).length))
         {
-            PlannedStatement stmt = Vector29<PlannedStatement>(stmts, si);
+            PlannedStatement stmt = Vector11<PlannedStatement>(stmts, si);
             si = (si + 1ULL);
             if (((String_get_length(this_->fj_self) > 0ULL) ? (si < (stmts).length) : false))
             {
-                if (Emitter_fj_let_pair(*(this_), stmt, scaly_lvalue(Vector29<PlannedStatement>(stmts, si))))
+                if (Emitter_fj_let_pair(*(this_), stmt, scaly_lvalue(Vector11<PlannedStatement>(stmts, si))))
                 {
                     if ((this_->fj_mode == 0LL))
                     {
                         this_->fj_seen = true;
-                        Emitter_note_fork_lets(*(this_), stmt, scaly_lvalue(Vector29<PlannedStatement>(stmts, si)));
+                        Emitter_note_fork_lets(*(this_), stmt, scaly_lvalue(Vector11<PlannedStatement>(stmts, si)));
                     }
                     if ((this_->fj_mode == 2LL))
                     {
-                        Emitter_emit_fj_let_pair(*(this_), stmt, scaly_lvalue(Vector29<PlannedStatement>(stmts, si)));
+                        Emitter_emit_fj_let_pair(*(this_), stmt, scaly_lvalue(Vector11<PlannedStatement>(stmts, si)));
                         si = (si + 1ULL);
                         continue;
                     }
@@ -166609,7 +167628,7 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_cluster_descriptor(Emitter& scaly
     while ((c < ncap))
     {
         String nm = Array5(cap_names, c);
-        LLVMOpaqueType* slot_ty = Vector29<LLVMOpaqueType*>(cap_slot_tys, c);
+        LLVMOpaqueType* slot_ty = Vector30<LLVMOpaqueType*>(cap_slot_tys, c);
         bool is_addr = ({ auto scaly_t6 = LLVMGetTypeKind(slot_ty); ((int64_t)scaly_t6 == LLVMTypeKind_Pointer()); });
         PlannedType t = Array6<PlannedType>(cap_types, c);
         if (((((String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\003ref"})) ? true : String_equals((t).name, scaly_lvalue(String{(uint8_t*)"\007pointer"})))) ? (((t).generics) != (nullptr)) : false) ? ((t).generics->length == 1ULL) : false))
@@ -166827,7 +167846,7 @@ __attribute__((weak)) uint64_t Emitter_cluster_row_bits(Emitter& scaly_self, Str
     {
         if (String_equals(scaly_lvalue(Array5(cap_names, c)), rest))
         {
-            LLVMOpaqueType* ty = Vector29<LLVMOpaqueType*>(cap_slot_tys, c);
+            LLVMOpaqueType* ty = Vector30<LLVMOpaqueType*>(cap_slot_tys, c);
             if (({ auto scaly_t3 = LLVMGetTypeKind(ty); ((int64_t)scaly_t3 != LLVMTypeKind_Integer()); }))
             {
                 return 0ULL;
@@ -166898,7 +167917,7 @@ __attribute__((weak)) void Emitter_mark_cluster_loops(Emitter& scaly_self)
                 ({ auto scaly_t2 = w; Vector_put62<LLVMOpaqueValue*>((*vals), scaly_t2, LLVMGetAggregateElement(words, ((uint32_t)(w)))); });
                 w = (w + 1ULL);
             }
-            uint64_t marked = (LLVMConstIntGetZExtValue(Vector29<LLVMOpaqueValue*>((*vals), 5ULL)) | 8589934592ULL);
+            uint64_t marked = (LLVMConstIntGetZExtValue(Vector30<LLVMOpaqueValue*>((*vals), 5ULL)) | 8589934592ULL);
             Vector_put62<LLVMOpaqueValue*>((*vals), 5ULL, LLVMConstInt(i64_ty, ((uint64_t)(marked)), (int32_t)0ULL));
             Vector<LLVMOpaqueValue*>* parts = ({ Vector<LLVMOpaqueValue*>* scaly_t3 = (Vector<LLVMOpaqueValue*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<LLVMOpaqueValue*>), alignof(Vector<LLVMOpaqueValue*>)); *scaly_t3 = Vector<LLVMOpaqueValue*>{}; Vector_init3<LLVMOpaqueValue*>((*scaly_t3), 2ULL); scaly_t3; });
             Vector_put62<LLVMOpaqueValue*>((*parts), 0ULL, task);
@@ -170794,6 +171813,7 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
             this_->has_page = false;
             CppEmitter_reset_locals(*(this_));
             this_->returns_value = false;
+            (this_->slots).length = 0ULL;
             StringBuilder* b = ({ StringBuilder* scaly_t44 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t44 = StringBuilder{}; StringBuilder_init((*scaly_t44)); scaly_t44; });
             for (auto scaly_t45 = Vector_get_iterator<PlannedStatement>(scaly_rp, *((plan).statements));;)
             {
@@ -170808,6 +171828,14 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
             {
                 StringBuilder_append2((*bodies), scaly_lvalue(String{(uint8_t*)"\067    scaly_frame_guard scaly_local{{nullptr, nullptr}};\012"}));
             }
+            for (auto scaly_t46 = Array_get_iterator<String>(scaly_rp, this_->slots);;)
+            {
+                String* scaly_t46_at = (String*)ArrayIterator_next<String>(scaly_t46);
+                if (scaly_t46_at == nullptr)
+                    break;
+                String* slot = scaly_t46_at;
+                StringBuilder_append2((*bodies), *(slot));
+            }
             StringBuilder_append2((*bodies), text);
             StringBuilder_append2((*bodies), scaly_lvalue(String{(uint8_t*)"\020    return 0;\012}\012"}));
         }
@@ -170815,12 +171843,12 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
     if (((this_->late).length > 0ULL))
     {
         StringBuilder_append2((*out), scaly_lvalue(String{(uint8_t*)"\076// routines of other files the plan names only at their calls\012"}));
-        for (auto scaly_t46 = Array_get_iterator<String>(scaly_rp, this_->late);;)
+        for (auto scaly_t47 = Array_get_iterator<String>(scaly_rp, this_->late);;)
         {
-            String* scaly_t46_at = (String*)ArrayIterator_next<String>(scaly_t46);
-            if (scaly_t46_at == nullptr)
+            String* scaly_t47_at = (String*)ArrayIterator_next<String>(scaly_t47);
+            if (scaly_t47_at == nullptr)
                 break;
-            String* d = scaly_t46_at;
+            String* d = scaly_t47_at;
             StringBuilder_append2((*out), *(d));
         }
         StringBuilder_append((*out), ((uint8_t)'\012'));
@@ -170832,9 +171860,9 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
     {
         String rt = CppEmitter_first_return_ctype(&scaly_local.f, plan, scaly_lvalue(String{(uint8_t*)"\010_Z3getPv"}));
         StringBuilder_append2((*out), scaly_lvalue(({
-        String scaly_t47{};
+        String scaly_t48{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t48 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t48 = StringBuilder{}; StringBuilder_init((*scaly_t48)); scaly_t48; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t49 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t49 = StringBuilder{}; StringBuilder_init((*scaly_t49)); scaly_t49; });
             StringBuilder_append((*isb$), ((uint8_t)'\012'));
             StringBuilder_append2((*isb$), scaly_lvalue((rt)));
             StringBuilder_append((*isb$), ((uint8_t)' '));
@@ -170844,9 +171872,9 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
             StringBuilder_append((*isb$), ((uint8_t)')'));
             StringBuilder_append2((*isb$), scaly_lvalue((page_get)));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\015(address);\012}\012"}));
-            scaly_t47 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t48 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t47;
+        scaly_t48;
     })));
     }
     String text = StringBuilder_to_string(&scaly_local.f, (*out));
@@ -170855,20 +171883,20 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
     {
         text = CppEmitter_renamed(&scaly_local.f, text, (&(clashes)));
     }
-    StringBuilder* whole = ({ StringBuilder* scaly_t49 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t49 = StringBuilder{}; StringBuilder_init((*scaly_t49)); scaly_t49; });
+    StringBuilder* whole = ({ StringBuilder* scaly_t50 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t50 = StringBuilder{}; StringBuilder_init((*scaly_t50)); scaly_t50; });
     StringBuilder_append2((*whole), text);
     if (CppEmitter_has_main(text))
     {
         StringBuilder_append2((*whole), scaly_lvalue(({
-        String scaly_t50{};
+        String scaly_t51{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t51 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t51 = StringBuilder{}; StringBuilder_init((*scaly_t51)); scaly_t51; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t52 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t52 = StringBuilder{}; StringBuilder_init((*scaly_t52)); scaly_t52; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\076\012extern \042C\042 int64_t scaly_build_stamp()\012{\012    return (int64_t)"}));
             StringBuilder_append4((*isb$), (CppEmitter_text_hash(text)));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\007ULL;\012}\012"}));
-            scaly_t50 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t51 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t50;
+        scaly_t51;
     })));
         StringBuilder_append2((*whole), scaly_lvalue(String{(uint8_t*)"\054\012extern \042C\042 uint64_t scaly_build_traits()\012{\012"}));
         if (this_->calls_mul_add)
@@ -170883,31 +171911,31 @@ __attribute__((weak)) bool CppEmitter_emit(scaly_frame* scaly_rp, CppEmitter& sc
     if (((File_write_from_string(path, scaly_lvalue(StringBuilder_to_string(&scaly_local.f, (*whole))))) == (false)))
     {
         Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
-        String scaly_t52{};
+        String scaly_t53{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t53 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t53 = StringBuilder{}; StringBuilder_init((*scaly_t53)); scaly_t53; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t54 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t54 = StringBuilder{}; StringBuilder_init((*scaly_t54)); scaly_t54; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\024error: cannot write "}));
             StringBuilder_append2((*isb$), scaly_lvalue((path)));
-            scaly_t52 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t53 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t52;
+        scaly_t53;
     })))));
         return false;
     }
     if ((this_->errors > 0ULL))
     {
         Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
-        String scaly_t54{};
+        String scaly_t55{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t55 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t55 = StringBuilder{}; StringBuilder_init((*scaly_t55)); scaly_t55; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t56 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t56 = StringBuilder{}; StringBuilder_init((*scaly_t56)); scaly_t56; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\023scalyc --emit-cpp: "}));
             StringBuilder_append4((*isb$), (this_->errors));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\064 constructs are not translated yet (#error lines in "}));
             StringBuilder_append2((*isb$), scaly_lvalue((path)));
             StringBuilder_append((*isb$), ((uint8_t)')'));
-            scaly_t54 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t55 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t54;
+        scaly_t55;
     })))));
     }
     return true;
@@ -174461,6 +175489,7 @@ __attribute__((weak)) void CppEmitter_define_function(scaly_frame* scaly_rp, Cpp
             {
                 this_->wrapper = CppEmitter_return_ctype(&scaly_lvalue(scaly_frame{scaly_rt_page_get((void*)this_), nullptr}), f);
             }
+            (this_->slots).length = 0ULL;
             StringBuilder* b = ({ StringBuilder* scaly_t17 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t17 = StringBuilder{}; StringBuilder_init((*scaly_t17)); scaly_t17; });
             CppEmitter_body(scaly_rp, *(this_), (&((*b))), a, 1ULL, this_->returns_value);
             String text = StringBuilder_to_string(&scaly_local.f, (*b));
@@ -174476,22 +175505,30 @@ __attribute__((weak)) void CppEmitter_define_function(scaly_frame* scaly_rp, Cpp
                 }
             }
             StringBuilder_append2(*(out), (*named_page));
+            for (auto scaly_t18 = Array_get_iterator<String>(scaly_rp, this_->slots);;)
+            {
+                String* scaly_t18_at = (String*)ArrayIterator_next<String>(scaly_t18);
+                if (scaly_t18_at == nullptr)
+                    break;
+                String* slot = scaly_t18_at;
+                StringBuilder_append2(*(out), *(slot));
+            }
             StringBuilder_append2(*(out), text);
             if ((String_get_length(this_->wrapper) > 0ULL))
             {
                 StringBuilder_append2(*(out), scaly_lvalue(({
-        String scaly_t18{};
+        String scaly_t19{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t19 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t19 = StringBuilder{}; StringBuilder_init((*scaly_t19)); scaly_t19; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t20 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t20 = StringBuilder{}; StringBuilder_init((*scaly_t20)); scaly_t20; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\013    return "}));
             StringBuilder_append2((*isb$), scaly_lvalue((this_->wrapper)));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004{};\012"}));
-            scaly_t18 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t19 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t18;
+        scaly_t19;
     })));
             }
-            this_->wrapper = (*({ String* scaly_t20 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t20 = String{}; String_init3((*scaly_t20)); scaly_t20; }));
+            this_->wrapper = (*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init3((*scaly_t21)); scaly_t21; }));
             StringBuilder_append2(*(out), scaly_lvalue(String{(uint8_t*)"\002}\012"}));
         }
         else
@@ -174505,15 +175542,15 @@ __attribute__((weak)) void CppEmitter_define_function(scaly_frame* scaly_rp, Cpp
         if ((CppEmitter_param_count(f) == 2ULL))
         {
             StringBuilder_append2(*(out), scaly_lvalue(({
-        String scaly_t21{};
+        String scaly_t22{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t22 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t22 = StringBuilder{}; StringBuilder_init((*scaly_t22)); scaly_t22; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t23 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t23 = StringBuilder{}; StringBuilder_init((*scaly_t23)); scaly_t23; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\042    return (int)scaly_main(argc, ("}));
             StringBuilder_append2((*isb$), scaly_lvalue((CppEmitter_parameter_ctype(&scaly_local.f, f, 1ULL))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\010)argv);\012"}));
-            scaly_t21 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t22 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t21;
+        scaly_t22;
     })));
         }
         else
@@ -180016,6 +181053,10 @@ __attribute__((weak)) String CppEmitter_prefix_operation(scaly_frame* scaly_rp, 
                     }
                 }
             }
+            if (((CppEmitter_has_place(a)) == (false)))
+            {
+                return CppEmitter_spilled(scaly_rp, *(this_), a, v);
+            }
             return ({
         String scaly_t13{};
         {
@@ -180035,6 +181076,89 @@ __attribute__((weak)) String CppEmitter_prefix_operation(scaly_frame* scaly_rp, 
         StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\035SCALY_UNTRANSLATED /* prefix "}));
         StringBuilder_append2((*isb$), scaly_lvalue((name)));
         StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\003 */"}));
+        return StringBuilder_to_string(scaly_rp, (*isb$));
+    }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/CppEmitter.scaly
+__attribute__((weak)) bool CppEmitter_has_place(PlannedOperand& a)
+{
+    {
+        auto&& scaly_t1 = (a).expr;
+        if (scaly_t1.tag == 0)
+        {
+            PlannedConstant k = scaly_payload<PlannedConstant>(scaly_t1);
+            return false;
+        }
+        else if (scaly_t1.tag == 4)
+        {
+            PlannedCall c = scaly_payload<PlannedCall>(scaly_t1);
+            if (((c).is_operator ? String_equals((c).name, scaly_lvalue(String{(uint8_t*)"\001*"})) : false))
+            {
+                return true;
+            }
+            if (CppEmitter_is_region_life((c).life))
+            {
+                return true;
+            }
+            return ((((a).member_access) != (nullptr)) ? CppEmitter_is_pointer_type((c).result_type) : false);
+        }
+        else if (scaly_t1.tag == 19)
+        {
+            PlannedAs s = scaly_payload<PlannedAs>(scaly_t1);
+            return (((a).member_access) != (nullptr));
+        }
+        else if (scaly_t1.tag == 5)
+        {
+            PlannedTuple t = scaly_payload<PlannedTuple>(scaly_t1);
+            if ((((((a).member_access) != (nullptr)) ? true : (((t).components) == (nullptr))) ? true : ((t).components->length != 1ULL)))
+            {
+                return true;
+            }
+            Vector<PlannedOperand>* inner = (Vector11<PlannedComponent>(*((t).components), 0ULL)).value;
+            if ((((inner) == (nullptr)) ? true : (inner->length != 1ULL)))
+            {
+                return true;
+            }
+            return CppEmitter_has_place(scaly_lvalue(Vector11<PlannedOperand>(*(inner), 0ULL)));
+        }
+        else
+        {
+            return true;
+        }
+    }
+    return true;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/CppEmitter.scaly
+__attribute__((weak)) String CppEmitter_spilled(scaly_frame* scaly_rp, CppEmitter& scaly_self, PlannedOperand& a, String& v)
+{
+    CppEmitter* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
+    String slot = CppEmitter_temp(&scaly_local.f, *(this_));
+    String t = CppEmitter_ctype(&scaly_local.f, scaly_lvalue(CppEmitter_cpp_type(&scaly_local.f, *(this_), a)));
+    Array_add<String>(this_->slots, scaly_lvalue(({
+        String scaly_t1{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t2 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t2 = StringBuilder{}; StringBuilder_init((*scaly_t2)); scaly_t2; });
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004    "}));
+            StringBuilder_append2((*isb$), scaly_lvalue((t)));
+            StringBuilder_append((*isb$), ((uint8_t)' '));
+            StringBuilder_append2((*isb$), scaly_lvalue((slot)));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004{};\012"}));
+            scaly_t1 = StringBuilder_to_string(scaly_rp, (*isb$));
+        }
+        scaly_t1;
+    })));
+    {
+        StringBuilder* isb$ = ({ StringBuilder* scaly_t3 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t3 = StringBuilder{}; StringBuilder_init((*scaly_t3)); scaly_t3; });
+        StringBuilder_append((*isb$), ((uint8_t)'('));
+        StringBuilder_append2((*isb$), scaly_lvalue((slot)));
+        StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\003 = "}));
+        StringBuilder_append2((*isb$), scaly_lvalue((v)));
+        StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\003, &"}));
+        StringBuilder_append2((*isb$), scaly_lvalue((slot)));
+        StringBuilder_append((*isb$), ((uint8_t)')'));
         return StringBuilder_to_string(scaly_rp, (*isb$));
     }
 }
@@ -180468,51 +181592,52 @@ __attribute__((weak)) void CppEmitter_init(CppEmitter& scaly_self)
 {
     CppEmitter* this_ = &scaly_self;
     this_->skip_tests = false;
+    this_->slots = (*({ Array<String>* scaly_t1 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t1 = Array<String>{}; (void)0; scaly_t1; }));
     this_->calls_mul_add = false;
-    this_->fn_mangled = (*({ Array<String>* scaly_t1 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t1 = Array<String>{}; (void)0; scaly_t1; }));
-    this_->fn_names = (*({ Array<String>* scaly_t2 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t2 = Array<String>{}; (void)0; scaly_t2; }));
-    this_->fn_slots = (*({ Array<uint64_t>* scaly_t3 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t3 = Array<uint64_t>{}; (void)0; scaly_t3; }));
-    this_->name_slots = (*({ Array<uint64_t>* scaly_t4 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t4 = Array<uint64_t>{}; (void)0; scaly_t4; }));
+    this_->fn_mangled = (*({ Array<String>* scaly_t2 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t2 = Array<String>{}; (void)0; scaly_t2; }));
+    this_->fn_names = (*({ Array<String>* scaly_t3 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t3 = Array<String>{}; (void)0; scaly_t3; }));
+    this_->fn_slots = (*({ Array<uint64_t>* scaly_t4 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t4 = Array<uint64_t>{}; (void)0; scaly_t4; }));
+    this_->name_slots = (*({ Array<uint64_t>* scaly_t5 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t5 = Array<uint64_t>{}; (void)0; scaly_t5; }));
     this_->temp_count = 0ULL;
     this_->errors = 0ULL;
     this_->returns_value = false;
-    this_->sink = (*({ String* scaly_t5 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t5 = String{}; String_init3((*scaly_t5)); scaly_t5; }));
-    this_->fn_kinds = (*({ Array<String>* scaly_t6 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t6 = Array<String>{}; (void)0; scaly_t6; }));
-    this_->defined = (*({ Array<String>* scaly_t7 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t7 = Array<String>{}; (void)0; scaly_t7; }));
-    this_->template_names = (*({ Array<String>* scaly_t8 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t8 = Array<String>{}; (void)0; scaly_t8; }));
+    this_->sink = (*({ String* scaly_t6 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t6 = String{}; String_init3((*scaly_t6)); scaly_t6; }));
+    this_->fn_kinds = (*({ Array<String>* scaly_t7 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t7 = Array<String>{}; (void)0; scaly_t7; }));
+    this_->defined = (*({ Array<String>* scaly_t8 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t8 = Array<String>{}; (void)0; scaly_t8; }));
+    this_->template_names = (*({ Array<String>* scaly_t9 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t9 = Array<String>{}; (void)0; scaly_t9; }));
     this_->no_prelude = false;
     this_->has_page = false;
-    this_->held = (*({ Array<String>* scaly_t9 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t9 = Array<String>{}; (void)0; scaly_t9; }));
-    this_->locals = (*({ Array<String>* scaly_t10 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t10 = Array<String>{}; (void)0; scaly_t10; }));
-    this_->local_kinds = (*({ Array<String>* scaly_t11 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t11 = Array<String>{}; (void)0; scaly_t11; }));
-    this_->local_cnames = (*({ Array<String>* scaly_t12 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t12 = Array<String>{}; (void)0; scaly_t12; }));
+    this_->held = (*({ Array<String>* scaly_t10 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t10 = Array<String>{}; (void)0; scaly_t10; }));
+    this_->locals = (*({ Array<String>* scaly_t11 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t11 = Array<String>{}; (void)0; scaly_t11; }));
+    this_->local_kinds = (*({ Array<String>* scaly_t12 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t12 = Array<String>{}; (void)0; scaly_t12; }));
+    this_->local_cnames = (*({ Array<String>* scaly_t13 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t13 = Array<String>{}; (void)0; scaly_t13; }));
     this_->scope_start = 0ULL;
-    this_->struct_names = (*({ Array<String>* scaly_t13 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t13 = Array<String>{}; (void)0; scaly_t13; }));
-    this_->struct_fields = (*({ Array<String>* scaly_t14 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t14 = Array<String>{}; (void)0; scaly_t14; }));
-    this_->fn_ptypes = (*({ Array<String>* scaly_t15 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t15 = Array<String>{}; (void)0; scaly_t15; }));
+    this_->struct_names = (*({ Array<String>* scaly_t14 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t14 = Array<String>{}; (void)0; scaly_t14; }));
+    this_->struct_fields = (*({ Array<String>* scaly_t15 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t15 = Array<String>{}; (void)0; scaly_t15; }));
+    this_->fn_ptypes = (*({ Array<String>* scaly_t16 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t16 = Array<String>{}; (void)0; scaly_t16; }));
     this_->ret_type = Planner_make_void_type(&scaly_lvalue(scaly_frame{scaly_rt_page_get((void*)this_), nullptr}));
-    this_->types_header = (*({ String* scaly_t16 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t16 = String{}; String_init3((*scaly_t16)); scaly_t16; }));
-    this_->late = (*({ Array<String>* scaly_t17 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t17 = Array<String>{}; (void)0; scaly_t17; }));
-    this_->break_sink = (*({ String* scaly_t18 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t18 = String{}; String_init3((*scaly_t18)); scaly_t18; }));
-    this_->wrapper = (*({ String* scaly_t19 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t19 = String{}; String_init3((*scaly_t19)); scaly_t19; }));
-    this_->caught = (*({ String* scaly_t20 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t20 = String{}; String_init3((*scaly_t20)); scaly_t20; }));
-    this_->caught_type = (*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init3((*scaly_t21)); scaly_t21; }));
-    this_->def_name = (*({ String* scaly_t22 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t22 = String{}; String_init3((*scaly_t22)); scaly_t22; }));
-    this_->folded = (*({ Array<String>* scaly_t23 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t23 = Array<String>{}; (void)0; scaly_t23; }));
-    this_->folded_family = (*({ Array<String>* scaly_t24 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t24 = Array<String>{}; (void)0; scaly_t24; }));
-    this_->family_names = (*({ Array<String>* scaly_t25 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t25 = Array<String>{}; (void)0; scaly_t25; }));
-    this_->family_defs = (*({ Array<String>* scaly_t26 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t26 = Array<String>{}; (void)0; scaly_t26; }));
-    this_->written = (*({ Array<String>* scaly_t27 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t27 = Array<String>{}; (void)0; scaly_t27; }));
-    this_->source_paths = (*({ Array<String>* scaly_t28 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t28 = Array<String>{}; (void)0; scaly_t28; }));
-    this_->source_texts = (*({ Array<String>* scaly_t29 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t29 = Array<String>{}; (void)0; scaly_t29; }));
-    this_->c_at = (*({ Array<uint64_t>* scaly_t30 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t30 = Array<uint64_t>{}; (void)0; scaly_t30; }));
-    this_->c_args = (*({ Array<String>* scaly_t31 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t31 = Array<String>{}; (void)0; scaly_t31; }));
-    this_->c_family = (*({ Array<uint64_t>* scaly_t32 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t32 = Array<uint64_t>{}; (void)0; scaly_t32; }));
-    this_->c_alone = (*({ Array<String>* scaly_t33 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t33 = Array<String>{}; (void)0; scaly_t33; }));
-    this_->c_folded = (*({ Array<bool>* scaly_t34 = (Array<bool>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<bool>), alignof(Array<bool>)); *scaly_t34 = Array<bool>{}; (void)0; scaly_t34; }));
-    this_->f_key = (*({ Array<String>* scaly_t35 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t35 = Array<String>{}; (void)0; scaly_t35; }));
-    this_->f_name = (*({ Array<String>* scaly_t36 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t36 = Array<String>{}; (void)0; scaly_t36; }));
-    this_->f_params = (*({ Array<String>* scaly_t37 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t37 = Array<String>{}; (void)0; scaly_t37; }));
+    this_->types_header = (*({ String* scaly_t17 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t17 = String{}; String_init3((*scaly_t17)); scaly_t17; }));
+    this_->late = (*({ Array<String>* scaly_t18 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t18 = Array<String>{}; (void)0; scaly_t18; }));
+    this_->break_sink = (*({ String* scaly_t19 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t19 = String{}; String_init3((*scaly_t19)); scaly_t19; }));
+    this_->wrapper = (*({ String* scaly_t20 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t20 = String{}; String_init3((*scaly_t20)); scaly_t20; }));
+    this_->caught = (*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init3((*scaly_t21)); scaly_t21; }));
+    this_->caught_type = (*({ String* scaly_t22 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t22 = String{}; String_init3((*scaly_t22)); scaly_t22; }));
+    this_->def_name = (*({ String* scaly_t23 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t23 = String{}; String_init3((*scaly_t23)); scaly_t23; }));
+    this_->folded = (*({ Array<String>* scaly_t24 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t24 = Array<String>{}; (void)0; scaly_t24; }));
+    this_->folded_family = (*({ Array<String>* scaly_t25 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t25 = Array<String>{}; (void)0; scaly_t25; }));
+    this_->family_names = (*({ Array<String>* scaly_t26 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t26 = Array<String>{}; (void)0; scaly_t26; }));
+    this_->family_defs = (*({ Array<String>* scaly_t27 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t27 = Array<String>{}; (void)0; scaly_t27; }));
+    this_->written = (*({ Array<String>* scaly_t28 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t28 = Array<String>{}; (void)0; scaly_t28; }));
+    this_->source_paths = (*({ Array<String>* scaly_t29 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t29 = Array<String>{}; (void)0; scaly_t29; }));
+    this_->source_texts = (*({ Array<String>* scaly_t30 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t30 = Array<String>{}; (void)0; scaly_t30; }));
+    this_->c_at = (*({ Array<uint64_t>* scaly_t31 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t31 = Array<uint64_t>{}; (void)0; scaly_t31; }));
+    this_->c_args = (*({ Array<String>* scaly_t32 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t32 = Array<String>{}; (void)0; scaly_t32; }));
+    this_->c_family = (*({ Array<uint64_t>* scaly_t33 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t33 = Array<uint64_t>{}; (void)0; scaly_t33; }));
+    this_->c_alone = (*({ Array<String>* scaly_t34 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t34 = Array<String>{}; (void)0; scaly_t34; }));
+    this_->c_folded = (*({ Array<bool>* scaly_t35 = (Array<bool>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<bool>), alignof(Array<bool>)); *scaly_t35 = Array<bool>{}; (void)0; scaly_t35; }));
+    this_->f_key = (*({ Array<String>* scaly_t36 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t36 = Array<String>{}; (void)0; scaly_t36; }));
+    this_->f_name = (*({ Array<String>* scaly_t37 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t37 = Array<String>{}; (void)0; scaly_t37; }));
+    this_->f_params = (*({ Array<String>* scaly_t38 = (Array<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<String>), alignof(Array<String>)); *scaly_t38 = Array<String>{}; (void)0; scaly_t38; }));
 }
 
 // packages/scalyc/0.2.1/scalyc/tool.scaly
@@ -187698,7 +188823,6 @@ __attribute__((weak)) bool lineedit_read_line(scaly_frame* scaly_rp, String& pro
 // packages/scalyc/0.2.1/scalyc/lineedit.scaly
 __attribute__((weak)) String lineedit_history_step(scaly_frame* scaly_rp, Array<String>* history, uint64_t* hi, String* draft, String& line, bool older)
 {
-    scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
     if (older)
     {
         if (((*(hi)) == 0ULL))
@@ -187707,7 +188831,7 @@ __attribute__((weak)) String lineedit_history_step(scaly_frame* scaly_rp, Array<
         }
         if (((*(hi)) == history->length))
         {
-            (*(draft)) = (*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), line); scaly_t2; }));
+            (*(draft)) = (*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), line); scaly_t2; }));
         }
         (*(hi)) = ((*(hi)) - 1ULL);
         String* h = Array_at<String>(*(history), (*(hi)));

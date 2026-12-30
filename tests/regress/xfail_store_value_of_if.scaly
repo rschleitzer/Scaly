@@ -1,0 +1,16 @@
+; The value of an `if`, one of whose arms is a container of this routine.
+; Accepted at rc 0 before, and the caller read freed memory.
+; Planner.value_holds_frame_buffer#; what stays legal: store_part_of_local_ok.
+; xfail: error: the value stored here holds a buffer built on this routine's page
+procedure fill(mutable out: ref[Array[int]], n: int)
+{
+    let a Array[int]()
+    for i in n
+        a.add(i * 3)
+    let b Array[int]()
+    out := if n > 5: a else b
+}
+
+var r Array[int]()
+fill(&r, 500)
+print "`r[499]`"

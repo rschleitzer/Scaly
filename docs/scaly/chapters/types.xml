@@ -457,7 +457,8 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
       <para><indexterm><primary>closures</primary></indexterm><indexterm><primary>escape checking</primary></indexterm>A closure bound to a local variable lives on the stack frame and
         dies with it. A closure <emphasis>returned</emphasis> from a function
         must outlive the frame, so the compiler allocates it on the caller's
-        region automatically — factory functions work:</para>
+        region automatically, behind <literal>return</literal> and as the
+        last expression of the body alike — factory functions work:</para>
       <programlisting>
 define IntFn delegate(int) returns int
 

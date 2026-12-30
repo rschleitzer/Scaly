@@ -1381,7 +1381,10 @@ exit status 4</screen>
         mit derselben Meldung: <code>h.view := s.as_slice()</code> für eine
         Zeichenkette <code>s</code>, die die Prozedur angelegt hat, ließe
         dem Behälter eine Sicht auf Speicher, den es nicht mehr gibt. Einer
-        Sicht gehört nichts; was bleiben soll, ist die Zeichenkette.</para>
+        Sicht gehört nichts; was bleiben soll, ist die Zeichenkette. Es hilft
+        nicht, die Sicht von einer anderen Routine anlegen zu lassen: Wo ein
+        Aufruf nur die Adresse zurückgibt, die er bekommen hat, wird auch
+        sein Ergebnis abgelehnt.</para>
       <para>Die Meldung nennt die beiden Marken, die angeben, wo ein Wert
         angelegt wird (<xref linkend="types-lifetime-explicit"/>).
         <code>#</code> legt ihn dort an, wo die Werte des Aufrufers

@@ -1,0 +1,55 @@
+; A message with a Slice whose elements hold addresses: the walker of the
+; received region (fix_graph) goes through all of them. It took the view's
+; pointer for one to a single element, and every text behind the first kept the
+; sender's address, rc 0 (Emitter.emit_region_walk_body#).
+; The sender's region stays here: freed, its pages could come back under the
+; same addresses, and an address nobody rewrote would lead to the right text.
+; Expected: PASS
+
+define Named (text: String, at: int)
+define Letter
+(
+    lines: Slice[String]
+    names: Slice[Named]
+    bytes: Slice[u8]
+    none: Slice[String]
+)
+
+let mp Page.allocate_page()
+let lines Vector[String]^mp(3)
+lines.put(0, String^mp("one"))
+lines.put(1, String^mp("two"))
+lines.put(2, String^mp("three"))
+let names Vector[Named]^mp(2)
+names.put(0, Named(String^mp("first"), 1))
+names.put(1, Named(String^mp("second"), 2))
+let body String^mp("body")
+let letter mp.allocate(sizeof Letter, alignof Letter) as pointer[Letter]
+*letter := Letter(lines.as_slice(), names.as_slice(), body.as_slice(), Slice[String](0, null))
+
+let host Page.allocate_page()
+let frame Region.serialize(mp, letter as pointer[void], host)
+
+let rr Region.deserialize(frame, host)
+if rr = null
+    exit 4
+let got rr.root as pointer[Letter]
+rr.fix_graph(got)
+
+; no text may still be the sender's
+var own true
+for i in 3
+    if (got.lines[i as size_t].get_buffer() as size_t) = (lines[i as size_t].get_buffer() as size_t)
+        own := false
+for i in 2
+    if (got.names[i as size_t].text.get_buffer() as size_t) = (names[i as size_t].text.get_buffer() as size_t)
+        own := false
+
+let all "`got.lines[0]` `got.lines[1]` `got.lines[2]` `got.names[0].text` `got.names[1].text` `got.names[1].at` `got.bytes` `got.none.length as int`"
+rr.release()
+mp.deallocate_extensions()
+Page.release_page(mp)
+if all = "one two three first second 2 body 0" and own
+    print "PASS"
+else
+    print "FAIL `all` `own`"

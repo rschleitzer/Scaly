@@ -1,0 +1,20 @@
+; A local record whose field was given a container of this routine after its
+; construction, stored as a whole.
+; Accepted at rc 0 before, and the caller read freed memory.
+; Planner.value_holds_frame_buffer#; what stays legal: store_part_of_local_ok.
+; xfail: error: the value stored here holds a buffer built on this routine's page
+define Holder (var v: Array[int], n: int)
+
+procedure fill(mutable h: ref[Holder], n: int)
+{
+    let a Array[int]()
+    for i in n
+        a.add(i * 3)
+    var k Holder(Array[int](), 2)
+    k.v := a
+    h := k
+}
+
+var h Holder(Array[int](), 0)
+fill(&h, 500)
+print "`h.v[499]`"

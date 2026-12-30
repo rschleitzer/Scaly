@@ -1,0 +1,92 @@
+; Control for xfail_view_through_helper: what a helper hands back may leave the
+; routine where it leads to memory that outlives it -- the caller's own, a
+; page's, a literal, or what a local only refers to.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Reader (var text: Slice[u8], var at: size_t)
+{
+    function rest(this) returns Slice[u8]
+        text.subslice(at, text.length)
+}
+define Link (value: int, next: ref[Link]?)
+
+function same(s: Slice[u8]) returns Slice[u8]
+    s
+function wrap(p: pointer[u8], n: size_t) returns Slice[u8]
+    Slice[u8](n, p)
+function after(l: ref[Link]) returns ref[Link]?
+    l.next
+function text_of(r: ref[Reader]) returns Slice[u8]
+    r.text
+
+function given(s: Slice[u8]) returns Slice[u8]
+    same(wrap(s.data, s.length))
+
+; the record is this routine's, what it reads is not
+function read(s: Slice[u8]) returns Slice[u8]
+{
+    let r Reader(s, 1)
+    r.rest()
+}
+function read_whole(s: Slice[u8]) returns Slice[u8]
+{
+    let r Reader(s, 1)
+    return text_of(&r)
+}
+function second(l: ref[Link]) returns ref[Link]?
+{
+    let here Link(0, l)
+    after(&here)
+}
+
+function on_page(host: ref[Page], n: int) returns Slice[u8]
+{
+    let a String^host("text `n`")
+    same(a.as_slice())
+}
+
+; the elements of a local container are views themselves
+function first_of(s: Slice[u8]) returns Slice[u8]
+{
+    let all Array[Slice[u8]]()
+    all.add(s)
+    same(all[0])
+}
+
+; bound to a view of this frame first, returned as another
+function rebound(s: Slice[u8]) returns Slice[u8]
+{
+    var buffer u8[4]
+    buffer[0] := 65
+    var v wrap(&buffer[0], 1)
+    if v.length = 1
+        v := s
+    v
+}
+
+procedure churn() returns int
+{
+    let c "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz `17`"
+    c.length() as int
+}
+
+procedure run()
+{
+    let t "a text `3`"
+    let s t.as_slice()
+    let a given(s)
+    let b read(s)
+    let c read_whole(s)
+    let d on_page(Page.allocate_page(), 7)
+    let e first_of(s)
+    let f rebound(s)
+    let tail Link(9, null)
+    let g second(&tail)
+    churn()
+    let all "`a`|`b`|`c`|`d`|`e`|`f`"
+    if all = "a text 3| text 3|a text 3|text 7|a text 3|a text 3" and g <> null and g.value = 9
+        print "PASS"
+    else
+        print "FAIL `all`"
+}
+run()

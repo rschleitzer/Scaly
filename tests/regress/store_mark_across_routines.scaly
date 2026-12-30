@@ -1,0 +1,81 @@
+; Regression: a value built with `#` and stored through a parameter, where the
+; caller only hands its own parameter on. `#` is the caller's page; the caller
+; had none of its own to give, so the value lay on the caller's frame and was
+; read after that went back (rc 11 under poison). Rule 8 counts a marked and a
+; generic construction (Planner.ops_build_page_value#) and follows the address
+; of a field (handed_root_name#). `out := String(b)` was built in the place of
+; the target, which may lie on no page (Planner.resident_store_promotion#).
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Holder (var s: String, var v: Vector[int])
+
+procedure inner(mutable out: ref[String], n: int)
+    out := String#("marked `n`")
+procedure mid(mutable out: ref[String], n: int)
+    inner(out, n)
+procedure outer(mutable out: ref[String], n: int)
+    mid(out, n)
+
+procedure of_field(mutable h: ref[Holder], n: int)
+    inner(&h.s, n)
+procedure of_field_on(mutable h: ref[Holder], n: int)
+    of_field(h, n)
+
+procedure numbers(mutable h: ref[Holder], n: int)
+    h.v := Vector[int](n)
+procedure numbers_marked(mutable h: ref[Holder], n: int)
+    h.v := Vector[int]#(n)
+procedure numbers_on(mutable h: ref[Holder], n: int, marked: bool)
+{
+    if marked
+        numbers_marked(h, n)
+    else
+        numbers(h, n)
+    var i: int 0
+    while i < n
+    {
+        h.v.put(i as size_t, i * 3)
+        i := i + 1
+    }
+}
+
+procedure in_record(mutable h: ref[Holder], n: int)
+    h := Holder(String#("part `n`"), Vector[int](1))
+procedure in_record_on(mutable h: ref[Holder], n: int)
+    in_record(h, n)
+
+procedure whole(mutable out: ref[String], n: int)
+{
+    let b "copied `n`"
+    out := String(b)
+}
+
+procedure churn() returns int
+{
+    var b Array[int]()
+    for i in 2000
+        b.add(99)
+    let c "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz `b.length as int`"
+    c.length() as int
+}
+
+procedure run()
+{
+    var a: String ""
+    outer(&a, 7)
+    var h Holder("", Vector[int](1))
+    of_field_on(&h, 8)
+    numbers_on(&h, 500, false)
+    var k Holder("", Vector[int](1))
+    in_record_on(&k, 9)
+    numbers_on(&k, 500, true)
+    var w: String ""
+    whole(&w, 5)
+    churn()
+    let all "`a`|`h.s`|`h.v[499]`|`k.s`|`k.v[499]`|`w`"
+    if all = "marked 7|marked 8|1497|part 9|1497|copied 5"
+        print "PASS"
+    else
+        print "FAIL `all`"
+}
+run()

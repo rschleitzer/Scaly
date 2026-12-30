@@ -1,0 +1,90 @@
+; Control for xfail_store_field_of_local, xfail_store_assigned_field,
+; xfail_store_when_binding and xfail_store_value_of_if: the same stores where the
+; container is not this routine's, or no longer in the record that is stored.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Holder (var v: Array[int], var n: int)
+define Choice union (Nums: Array[int]  Nil)
+
+procedure filled(host: ref[Page], n: int) returns Array[int]
+{
+    let a Array[int]^host()
+    for i in n
+        a.add(i * 3)
+    a
+}
+
+procedure field_of(mutable out: ref[Array[int]], from: ref[Holder])
+{
+    let h: Holder from
+    out := h.v
+}
+
+procedure assigned(mutable out: ref[Holder], from: ref[Holder])
+{
+    let a Array[int]()
+    a.add(1)
+    var k Holder(Array[int](), 2)
+    k.v := a
+    let first k.v[0]
+    k.v := from.v
+    k.n := first
+    out := k
+}
+
+; one name in two arms: the first holds this frame's and stays
+procedure arms(mutable out: ref[Array[int]], given: ref[Choice], n: int)
+{
+    if n > 0
+    {
+        let a Array[int]()
+        a.add(n)
+        let c Choice.Nums(a)
+        choose c
+            when x: Nums
+            {
+                if x[0] = 0
+                    return
+            }
+            else
+                return
+    }
+    choose given
+        when x: Nums
+            out := x
+        else
+            return
+}
+
+procedure of_if(mutable out: ref[Array[int]], a: ref[Holder], b: ref[Holder], n: int)
+    out := if n > 5: a.v else b.v
+
+procedure churn() returns int
+{
+    var b Array[int]()
+    for i in 2000
+        b.add(99)
+    b[0]
+}
+
+procedure run()
+{
+    let host Page.allocate_page()
+    var h Holder(Array[int](), 0)
+    h.v := filled(host, 500)
+    var a Array[int]()
+    field_of(&a, &h)
+    var k Holder(Array[int](), 0)
+    assigned(&k, &h)
+    var b Array[int]()
+    let c: Choice Choice.Nums(h.v)
+    arms(&b, &c, 1)
+    var d Array[int]()
+    of_if(&d, &h, &k, 7)
+    churn()
+    if a[499] = 1497 and k.v[499] = 1497 and k.n = 1 and b[499] = 1497 and d[499] = 1497
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()

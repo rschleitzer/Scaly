@@ -654,6 +654,13 @@ define Planner
         ; every planned body's return class and argument, by mangled name,
         ; for the post-pass by-value judge (rr_class_of_call#)
         var rr_class_index: ConceptIndex
+        ; the called routines that hand back an argument (class 3 or 5), by
+        ; mangled name: for a LINKED one the table above has nothing
+        var handed_index: ConceptIndex
+        var handed_capacity: size_t
+        handed_names: Array[String]
+        handed_class: Array[size_t]
+        handed_arg: Array[size_t]
         rr_class_vals: Array[size_t]
         rr_class_args: Array[size_t]
         ; The capitalized names the routine being planned binds -- its
@@ -700,6 +707,11 @@ define Planner
                 rr_local_page_names := Array[String]^this()
                 rr_local_page_of := Array[int]^this()
                 rr_class_index := ConceptIndex.create(16)
+                handed_index := ConceptIndex.create(256)
+                handed_capacity := 256
+                handed_names := Array[String]^this()
+                handed_class := Array[size_t]^this()
+                handed_arg := Array[size_t]^this()
                 rr_class_vals := Array[size_t]^this()
                 rr_class_args := Array[size_t]^this()
                 value_names := Array[String]^this()
@@ -1291,6 +1303,13 @@ define Planner
         ; buffer of a local holder, holder_ref_verdict#, local as 1 is) — behind a
         ; reference for the Planner's page budget (see current_fn_local_filled)
         current_fn_bind_refv: ref[Array[int]]
+        ; the locals bound to a view a callee handed back over something of
+        ; this frame (view_points_here#)
+        current_fn_view_names: ref[Array[String]]
+        ; the locals that hold a buffer of this frame in a part: the name and
+        ; the field, "" for the whole (value_holds_frame_buffer#)
+        current_fn_held_names: ref[Array[String]]
+        current_fn_held_fields: ref[Array[String]]
         ; names bound from a call whose LIFE is Local: an object built on this
         ; frame (`var planner Planner.Planner(...)`), for reference_names_frame_local#
         current_fn_frame_objects: ref[Array[String]]
@@ -1793,6 +1812,9 @@ define Planner
             current_fn_local_filled := &Array[String]^this()
             current_fn_bind_local := Array[size_t]^this()
             current_fn_bind_refv := &Array[int]^this()
+            current_fn_view_names := &Array[String]^this()
+            current_fn_held_names := &Array[String]^this()
+            current_fn_held_fields := &Array[String]^this()
             current_fn_frame_objects := &Array[String]^this()
             escape_census := false
             host_report := false
@@ -17564,6 +17586,8 @@ define Planner
                         ; judgement they had with it; any other page-free call keeps
                         ; its unstamped result as before (a Vector.get on a copy of
                         ; a parameter's vector is not frame-local).
+                        if match_ref <> null and ((*match_ref).return_class = 3 or (*match_ref).return_class = 5)
+                            this.note_handed_back((*match_ref))
                         if residence.rr_armed and call_requires_page = false and match_ref <> null and rt.name = "Slice"
                             if (*match_ref).return_class = 3 or (*match_ref).return_class = 5
                                 if this.rr_result_not_local((*match_ref), call_args, fn_name) = false
@@ -38813,8 +38837,17 @@ define Planner
             let saved_itv2 this.in_tail_value
             if do_tail_check and a.target.length = 0
                 this.in_tail_value := true
-            let planned_source_flat this.plan_operands(a.source)
+            ; a lambda that is the answer is planned as one behind `return` is
+            var answer: ref[PlannedOperand]? null
+            if a.target.length = 0 and this.in_tail_value and a.source.length = 1
+                answer := this.answered_closure(a.source, a.source[0].span)
+            var source_ops a.source
+            if answer <> null
+                source_ops := Vector[Operand](0)
+            let planned_source_flat this.plan_operands(source_ops)
             var planned_source_collapsed this.collapse_operand_sequence(planned_source_flat)
+            if answer <> null
+                planned_source_collapsed := (*answer)
             this.in_tail_value := saved_itv2
 
             let planned_target_flat this.plan_operands(a.target)
@@ -40255,25 +40288,63 @@ define Planner
         ; must be a field of `this` or of a parameter (Variable + member hop).
         procedure resident_store_promotion(mutable this: Planner, target: PlannedOperand, source: PlannedOperand, loc: Span) returns ref[PlannedOperand]?
         {
-            if target.member_access = null
-                return null
-            if (*target.member_access).length = 0
-                return null
             var base_is_this false
             var base_is_param false
-            choose target.expr
-                when v: Variable
-                {
-                    let lb this.lookup_local_binding(v.name)
-                    if lb <> null and lb.is_parameter
+            let has_hop target.member_access <> null and (*target.member_access).length > 0
+            if has_hop = false
+            {
+                ; what a parameter refers to, as a whole: a container is built
+                ; in its place and grows there, but a text has its buffer from
+                ; the page of the String it is built in, and the caller's may
+                ; lie on no page at all
+                if source.result_type.name <> "String" and source.result_type.name <> "StringC"
+                    return null
+                ; an empty text has none
+                choose source.expr
+                    when sc: PlannedCall
                     {
-                        base_is_param := true
-                        if v.name = "this"
-                            base_is_this := true
+                        if sc.args = null or sc.args.length = 0
+                            return null
                     }
-                }
-                else
-                    0
+                    when st: PlannedTuple
+                    {
+                        if st.components = null or st.components.length = 0
+                            return null
+                    }
+                    else
+                        0
+                choose target.expr
+                    when c: PlannedCall
+                    {
+                        if c.is_operator = false or c.name <> "*" or c.args = null or c.args.length <> 1
+                            return null
+                        choose c.args[0].expr
+                            when pv: Variable
+                            {
+                                let pb this.lookup_local_binding(pv.name)
+                                if pb <> null and pb.is_parameter
+                                    base_is_param := true
+                            }
+                            else
+                                return null
+                    }
+                    else
+                        return null
+            }
+            if has_hop
+                choose target.expr
+                    when v: Variable
+                    {
+                        let lb this.lookup_local_binding(v.name)
+                        if lb <> null and lb.is_parameter
+                        {
+                            base_is_param := true
+                            if v.name = "this"
+                                base_is_this := true
+                        }
+                    }
+                    else
+                        0
             if base_is_param = false
                 return null
             var receiver_resident false
@@ -40815,6 +40886,33 @@ define Planner
                 return false
             let cvp residence.rr_class_vals.get(ci as size_t)
             cvp <> null and (*cvp) = 1
+        }
+
+        ; built_on_frame# of the call a block ends in
+        function block_built_here(this: Planner, b: PlannedBlock) returns bool
+        {
+            if b.statements = null or b.statements.length = 0
+                return false
+            choose b.statements[b.statements.length - 1]
+                when a: PlannedAction
+                {
+                    if a.target <> null or a.source = null or a.source.length = 0
+                        return false
+                    let last a.source[a.source.length - 1]
+                    choose last.expr
+                        when c: PlannedCall
+                        {
+                            ; moved to the caller's page, whatever the type
+                            ; still says
+                            if this.escape_fn_has_page() and Planner.lifetime_is_local(c.life) = false
+                                return false
+                            return this.built_on_frame(c) or this.by_value_call_local(c, last.result_type.life)
+                        }
+                        else
+                            return false
+                }
+                else
+                    return false
         }
 
         ; a by-value argument whose BUFFER is this frame's, for a reference
@@ -43891,6 +43989,9 @@ define Planner
                 when ch: Choose
                 {
                     this.escape_walk_operands(ch.condition)
+                    ; what an arm binds is a copy of the payload: it holds what
+                    ; the union chosen over holds
+                    let part_held escape_checking and ch.condition <> null and ch.condition.length = 1 and this.value_holds_frame_buffer(ch.condition[0], 0)
                     if ch.cases <> null
                     {
                         var i: size_t 0
@@ -43900,7 +44001,13 @@ define Planner
                             if w_ptr <> null
                             {
                                 let w (*w_ptr)
+                                if escape_checking and w.name.get_length() > 0
+                                    this.release_part(w.name, "")
+                                if part_held and w.name.get_length() > 0
+                                    this.hold_part(w.name, "")
                                 this.escape_walk_statement_ref(w.consequent)
+                                if part_held and w.name.get_length() > 0
+                                    this.release_part(w.name, "")
                             }
                             i := i + 1
                         }
@@ -44018,15 +44125,39 @@ define Planner
             if act.source.length <> 1 or act.target.length <> 1
                 return
             let src act.source[0]
+            ; what its type shows was judged where the store was planned
+            if this.region_of_operand(src) < Planner.required_region_for_escape()
+                return
             if this.store_target_outlives(act.target[0]) = false
                 return
-            if this.value_holds_frame_buffer(src, 0) = false
+            if this.value_holds_frame_buffer(src, 0) = false and this.view_points_here(src, 0) = false
                 return
             let cur_fn instantiated_functions.get escape_fn_index
             if cur_fn <> null
                 this.file := String^this(cur_fn.file)
             this.add_diagnostic(src.loc, "the value stored here holds a buffer built on this routine's page, which dies when it returns - the store copies only the value's header: build it on a page the target outlives ('^name'), or on the caller's page ('#')")
             this.escape_note_found()
+        }
+
+        ; `s := wrap(&buf[0])` makes s such a view, `s := other` ends it
+        procedure escape_note_view_store(mutable this: Planner, act: PlannedAction)
+        {
+            if escape_checking = false or act.source = null or act.target = null
+                return
+            if act.source.length <> 1 or act.target.length <> 1 or act.target[0].member_access <> null
+                return
+            choose act.target[0].expr
+                when v: Variable
+                {
+                    let here this.view_points_here(act.source[0], 0)
+                    let known this.array_contains_name(current_fn_view_names, v.name)
+                    if here and known = false
+                        current_fn_view_names.add(String^this(v.name))
+                    if known and here = false
+                        Planner.rr_names_remove(current_fn_view_names, v.name)
+                }
+                else
+                    0
         }
 
         ; a field of a parameter, what a parameter refers to, or a global --
@@ -44064,7 +44195,7 @@ define Planner
                 when lv: Variable
                 {
                     if v.member_access = null
-                        return this.holder_buffer_local(v)
+                        return this.held_part(lv.name, "") or this.holder_buffer_local(v)
                     ; a field of the local: its own part, unless a reference
                     ; on the way leads elsewhere
                     if this.census_type_is_ref_like(lv.variable_type)
@@ -44072,6 +44203,8 @@ define Planner
                     for hop in (*v.member_access)
                         if hop.is_method or this.census_type_is_ref_like(hop.result_type)
                             return false
+                    if v.member_access.length = 0 or this.held_part(lv.name, v.member_access[0].name)
+                        return true
                     let base PlannedOperand(v.loc, v.expr, null, lv.variable_type)
                     return this.holder_buffer_local(base)
                 }
@@ -44087,8 +44220,174 @@ define Planner
                 }
                 when vc: VariantConstruction
                     return vc.value <> null and this.value_holds_frame_buffer((*vc.value), depth + 1)
+                when blk: PlannedBlock
+                    return this.block_built_here(blk)
+                ; a value chosen between arms is one of theirs
+                when iff: PlannedIf
+                    return this.arm_holds_frame_buffer(iff.consequent, depth) or this.arm_holds_frame_buffer(iff.alternative, depth)
+                when ch: PlannedChoose
+                {
+                    if ch.cases <> null
+                        for w in (*ch.cases)
+                            if this.arm_holds_frame_buffer(w.consequent, depth)
+                                return true
+                    return this.arm_holds_frame_buffer(ch.alternative, depth)
+                }
+                when mt: PlannedMatch
+                {
+                    if mt.branches <> null
+                        for b in (*mt.branches)
+                            if this.arm_holds_frame_buffer(b.consequent, depth)
+                                return true
+                    return this.arm_holds_frame_buffer(mt.alternative, depth)
+                }
                 else
                     return false
+        }
+
+        function arm_holds_frame_buffer(this: Planner, arm: ref[PlannedStatement]?, depth: size_t) returns bool
+        {
+            if arm = null
+                return false
+            choose (*arm)
+                when a: PlannedAction
+                {
+                    if a.target <> null or a.source = null or a.source.length <> 1
+                        return false
+                    let last a.source[0]
+                    choose last.expr
+                        when b: PlannedBlock
+                        {
+                            if b.statements = null or b.statements.length = 0
+                                return false
+                            return this.arm_holds_frame_buffer(&b.statements[b.statements.length - 1], depth + 1)
+                        }
+                        else
+                            return this.value_holds_frame_buffer(last, depth + 1)
+                }
+                else
+                    return false
+        }
+
+        ; is `name`, or its field, known to hold a buffer of this frame?
+        function held_part(this: Planner, name: String, field: String) returns bool
+        {
+            if this.array_contains_name(promoted_binding_names, name) and this.escape_fn_has_page()
+                return false
+            var i: size_t 0
+            while i < current_fn_held_names.length
+            {
+                if current_fn_held_names[i] = name
+                {
+                    let known current_fn_held_fields[i]
+                    if field = "" or known = "" or known = field
+                        return true
+                }
+                i := i + 1
+            }
+            false
+        }
+
+        procedure hold_part(mutable this: Planner, name: String, field: String)
+        {
+            current_fn_held_names.add(String^this(name))
+            current_fn_held_fields.add(String^this(field))
+        }
+
+        ; note_held_parts#: a local bound to a construction holds what the
+        ; construction was given
+        procedure note_held_parts(mutable this: Planner, name: String, op: PlannedOperand)
+        {
+            ; a name bound again is another one
+            this.release_part(name, "")
+            if op.member_access <> null
+            {
+                if this.value_holds_frame_buffer(op, 0)
+                    this.hold_part(name, "")
+                return
+            }
+            choose op.expr
+                when t: PlannedTuple
+                {
+                    if t.components = null or Planner.lifetime_is_reference(t.life)
+                        return
+                    let fields this.record_field_names(op.result_type)
+                    var i: size_t 0
+                    while i < t.components.length
+                    {
+                        let c t.components[i]
+                        if c.value <> null and c.value.length = 1 and this.value_holds_frame_buffer(c.value[0], 0)
+                        {
+                            if i < fields.length and fields.length = t.components.length
+                                this.hold_part(name, fields[i])
+                            else
+                                this.hold_part(name, "")
+                        }
+                        i := i + 1
+                    }
+                }
+                else
+                    if this.value_holds_frame_buffer(op, 0)
+                        this.hold_part(name, "")
+        }
+
+        procedure release_part(mutable this: Planner, name: String, field: String)
+        {
+            var i: size_t 0
+            while i < current_fn_held_names.length
+            {
+                if current_fn_held_names[i] = name and (field = "" or current_fn_held_fields[i] = field)
+                    current_fn_held_names.put(i, "")
+                i := i + 1
+            }
+        }
+
+        ; the fields of a record in their order, none for any other type
+        function record_field_names(this: Planner, t: PlannedType) returns Array[String]
+        {
+            var names Array[String]()
+            let idx concept_index.lookup(t.name)
+            if idx < 0
+                return names
+            let kvp concepts.get(idx as size_t)
+            if kvp = null
+                return names
+            choose kvp.value.definition
+                when st: Structure
+                    for p in st.properties
+                        names.add(p.name)
+                else
+                    0
+            names
+        }
+
+        ; `k.v := a` puts a's buffer into k, `k.v := other` takes it out again
+        procedure note_part_store(mutable this: Planner, act: PlannedAction)
+        {
+            if escape_checking = false or act.source = null or act.target = null
+                return
+            if act.source.length <> 1 or act.target.length <> 1
+                return
+            let target act.target[0]
+            choose target.expr
+                when v: Variable
+                {
+                    if this.escape_name_is_current_param(v.name) or this.census_type_is_ref_like(v.variable_type)
+                        return
+                    var field: String ""
+                    if target.member_access <> null and target.member_access.length > 0
+                    {
+                        if target.member_access.length > 1
+                            return
+                        field := target.member_access[0].name
+                    }
+                    let holds this.value_holds_frame_buffer(act.source[0], 0)
+                    this.release_part(v.name, field)
+                    if holds
+                        this.hold_part(v.name, field)
+                }
+                else
+                    0
         }
 
         ; box_holds_frame_buffer#: a boxed value that is, or whose positional
@@ -44265,6 +44564,19 @@ define Planner
                                                 current_fn_bind_local.add vbv
                                                 current_fn_bind_refv.add(0 - 1)
                                             }
+                                            ; a text put together in backticks: a
+                                            ; block that ends in the call which builds
+                                            ; it. As 2 above -- read where a box, a
+                                            ; view or a copy would take its header
+                                            when bblk: PlannedBlock
+                                            {
+                                                if this.block_built_here(bblk)
+                                                {
+                                                    current_fn_bind_names.add(String^this((*binding.binding_item.name)))
+                                                    current_fn_bind_local.add 2
+                                                    current_fn_bind_refv.add(0 - 1)
+                                                }
+                                            }
                                             else
                                                 0
                                     }
@@ -44288,11 +44600,20 @@ define Planner
                         ; Field-points-to seeding (Design-B 3e): a local built by
                         ; a visible struct construction with a local-ref field.
                         this.escape_record_field_points_to(binding)
+                        if escape_checking and binding.operation <> null and binding.operation.length > 0
+                            this.note_held_parts((*binding.binding_item.name), binding.operation[binding.operation.length - 1])
+                        if escape_checking and binding.operation <> null and binding.operation.length > 0
+                            if this.view_points_here(binding.operation[binding.operation.length - 1], 0)
+                                current_fn_view_names.add(String^this((*binding.binding_item.name)))
                     }
                     this.escape_walk_operands(binding.operation)
                 }
                 when ret: Return
+                {
                     this.escape_walk_operands(ret.result)
+                    if escape_checking and escape_census = false and ret.result <> null
+                        this.escape_check_answers((*ret.result))
+                }
                 when throw_stmt: Throw
                     this.escape_walk_operands(throw_stmt.result)
                 when brk: Break
@@ -44310,6 +44631,8 @@ define Planner
                 return
             this.escape_handle_store(act)
             this.escape_check_value_store(act)
+            this.escape_note_view_store(act)
+            this.note_part_store(act)
             ; `x := Ctor(..., &local, ...)` gives x a frame address in a field,
             ; as `let x Ctor(...)` does
             if act.target <> null and act.source <> null
@@ -52220,14 +52543,239 @@ define Planner
             promoted_binding_names.length := 0
             current_fn_bind_local.length := 0
             current_fn_bind_refv.length := 0
+            current_fn_view_names.length := 0
+            current_fn_held_names.length := 0
+            current_fn_held_fields.length := 0
             current_fn_frame_objects.length := 0
             current_fn_fpt_fields.length := 0
             current_fn_fpt_regions.length := 0
             choose func.impl
                 when action: Action
+                {
                     this.escape_walk_action(action)
+                    ; what the body answers without a `return`
+                    if escape_checking and escape_census = false and func.return_type <> null and action.target = null and action.source <> null
+                        this.escape_check_answers((*action.source))
+                }
                 else
                     0
+        }
+
+        ; escape_check_answers#: a value on its way out -- a return, or the
+        ; last expression of a body, through its blocks and arms -- must not be
+        ; a view a callee made over something of this frame: `wrap(&buf[0])`
+        ; hands the address back that it was given. The construction written
+        ; here is judged where it is planned; what a CALL answers is known by
+        ; its residence class alone.
+        procedure escape_check_answers(mutable this: Planner, ops: Vector[PlannedOperand])
+        {
+            if ops.length <> 1 or escape_found
+                return
+            let op ops[0]
+            choose op.expr
+                when blk: PlannedBlock
+                    if blk.statements <> null and blk.statements.length > 0
+                        this.escape_check_answer_of(blk.statements[blk.statements.length - 1])
+                when iff: PlannedIf
+                {
+                    if iff.consequent <> null
+                        this.escape_check_answer_of((*iff.consequent))
+                    if iff.alternative <> null
+                        this.escape_check_answer_of((*iff.alternative))
+                }
+                when ch: PlannedChoose
+                {
+                    if ch.cases <> null
+                        for w in (*ch.cases)
+                            if w.consequent <> null
+                                this.escape_check_answer_of((*w.consequent))
+                    if ch.alternative <> null
+                        this.escape_check_answer_of((*ch.alternative))
+                }
+                when mt: PlannedMatch
+                {
+                    if mt.branches <> null
+                        for b in (*mt.branches)
+                            if b.consequent <> null
+                                this.escape_check_answer_of((*b.consequent))
+                    if mt.alternative <> null
+                        this.escape_check_answer_of((*mt.alternative))
+                }
+                else
+                {
+                    if this.view_points_here(op, 0) = false
+                        return
+                    let cur_fn instantiated_functions.get escape_fn_index
+                    if cur_fn <> null
+                        this.file := String^this(cur_fn.file)
+                    this.add_diagnostic(op.loc, "the view returned here points into a local of this routine, which dies when it returns - the call it comes from hands back the address it was given: copy what it shows (a String), or build that on a page that outlives the routine ('^name', or '#' for the caller's page)")
+                    this.escape_note_found()
+                }
+        }
+
+        procedure escape_check_answer_of(mutable this: Planner, stmt: PlannedStatement)
+        {
+            choose stmt
+                when a: PlannedAction
+                    if a.target = null and a.source <> null
+                        this.escape_check_answers((*a.source))
+                else
+                    0
+        }
+
+        ; view_points_here#: is this a view -- or a record holding one -- that a
+        ; callee handed back from an address of this frame (residence class 3
+        ; or 5)? Only where the address can lead nowhere else: what is shown is
+        ; what lies there, a number or a plain record, or the elements of a
+        ; container whose buffer is this frame's. A reference to a local that
+        ; itself holds references proves nothing: `next(&node)` answers what
+        ; the node refers to.
+        function view_points_here(this: Planner, op: PlannedOperand, depth: size_t) returns bool
+        {
+            if depth > 4
+                return false
+            choose op.expr
+                when v: Variable
+                    return op.member_access = null and this.array_contains_name(current_fn_view_names, v.name)
+                when t: PlannedTuple
+                {
+                    if t.components = null
+                        return false
+                    for c in (*t.components)
+                        if c.value <> null and c.value.length = 1
+                            if this.view_points_here(c.value[0], depth + 1)
+                                return true
+                    return false
+                }
+                when c: PlannedCall
+                {
+                    if op.member_access <> null or c.is_operator or c.args = null
+                        return false
+                    let seen this.view_element(op.result_type)
+                    if seen.get_length() = 0
+                        return false
+                    var cls: size_t 0
+                    var arg: size_t 0
+                    let ci residence.rr_class_index.lookup(c.mangled_name)
+                    if ci >= 0
+                    {
+                        cls := residence.rr_class_vals[ci as size_t]
+                        arg := residence.rr_class_args[ci as size_t]
+                    }
+                    else
+                    {
+                        let hi residence.handed_index.lookup(c.mangled_name)
+                        if hi < 0
+                            return false
+                        cls := residence.handed_class[hi as size_t]
+                        arg := residence.handed_arg[hi as size_t]
+                    }
+                    var k: size_t 0
+                    while k < c.args.length and k < 63
+                    {
+                        var handed false
+                        if cls = 3
+                            handed := k = arg
+                        if cls = 5
+                            handed := ((arg as u64) & ((1 as u64) << k)) <> (0 as u64)
+                        if handed and this.address_shows_here(c.args[k], seen, depth + 1)
+                            return true
+                        k := k + 1
+                    }
+                    return false
+                }
+                else
+                    return false
+        }
+
+        ; note_handed_back#: a call planned to a routine that hands back an
+        ; argument, for view_points_here#
+        procedure note_handed_back(mutable this: Planner, mm: MethodMatch)
+        {
+            if residence.handed_index.lookup(mm.mangled_name) >= 0
+                return
+            residence.handed_names.add(String^this(mm.mangled_name))
+            if residence.handed_names.length * 2 > residence.handed_capacity
+            {
+                ; the table is of one size: a larger one takes its place
+                residence.handed_capacity := residence.handed_capacity * 4
+                residence.handed_index := ConceptIndex.create(residence.handed_capacity)
+                var i: size_t 0
+                while i < residence.handed_class.length
+                {
+                    residence.handed_index.insert(residence.handed_names[i], i)
+                    i := i + 1
+                }
+            }
+            residence.handed_index.insert(residence.handed_names[residence.handed_class.length], residence.handed_class.length)
+            residence.handed_class.add(mm.return_class)
+            residence.handed_arg.add(mm.return_arg)
+        }
+
+        ; does the argument lead to a `seen` that lies on this frame?
+        function address_shows_here(this: Planner, a: PlannedOperand, seen: String, depth: size_t) returns bool
+        {
+            if this.view_points_here(a, depth)
+                return true
+            if this.census_type_is_ref_like(a.result_type)
+            {
+                let at this.view_element(a.result_type)
+                if at = seen
+                    return this.name_is_plain(at, 0) and this.region_of_operand(a) < Planner.required_region_for_escape() and this.operand_is_frame_address(a)
+                ; `&a` of a container: its elements
+                choose a.expr
+                    when c: PlannedCall
+                    {
+                        if c.is_operator = false or c.name <> "&" or c.args = null or c.args.length <> 1
+                            return false
+                        return this.holder_shows_here(c.args[0], seen)
+                    }
+                    else
+                        return false
+            }
+            this.holder_shows_here(a, seen)
+        }
+
+        function holder_shows_here(this: Planner, a: PlannedOperand, seen: String) returns bool
+        {
+            var element: String ""
+            let holder a.result_type.name
+            match holder
+                case "String"
+                {
+                    ; its text is read as `char` and as `u8`
+                    if seen = "char" or seen = "u8"
+                        element := seen
+                }
+                case "Array" case "Vector"
+                    element := this.view_element(a.result_type)
+            if element.get_length() = 0 or element <> seen or this.name_is_plain(element, 0) = false
+                return false
+            a.member_access = null and this.holder_buffer_local(a)
+        }
+
+        ; `&x`, `&x[i]`, through a cast: the address of a local written here
+        function operand_is_frame_address(this: Planner, a: PlannedOperand) returns bool
+        {
+            choose a.expr
+                when c: PlannedCall
+                    return c.is_operator and c.name = "&"
+                when az: PlannedAs
+                    return az.value <> null and this.operand_is_frame_address((*az.value))
+                else
+                    return false
+        }
+
+        ; what a view or a reference shows: the name of its element, "" where
+        ; the type is none
+        function view_element(this: Planner, t: PlannedType) returns String
+        {
+            if t.generics = null or t.generics.length <> 1
+                return String("")
+            let g t.generics[0]
+            if t.name = "Option"
+                return this.view_element(g)
+            String(g.name)
         }
 
         ; Post-pass entry: two passes over instantiated_functions.
@@ -54517,6 +55065,14 @@ define Planner
         ; read) that gap-1 does not cover. READ-ONLY: no restamp, no rebuild.
         procedure check_tail_ref_escape(mutable this: Planner, op: PlannedOperand, loc: Span)
         {
+            ; a closure bound to a local, answered as the body's last expression
+            ; or in a record: behind `return` it was refused, here it left the
+            ; routine with its frame
+            if this.operand_is_stack_closure(op)
+            {
+                this.add_diagnostic(loc, "a closure bound to a local lives on the stack frame and cannot be returned - return the lambda directly (return \\x: ...) so it is allocated on the caller's region")
+                return
+            }
             var recursed false
             choose op.expr
                 when vc: PlannedVariantConstruction
@@ -54717,6 +55273,31 @@ define Planner
                     0
         }
 
+        ; answered_closure#: the closure a lambda becomes where it is the
+        ; routine's answer -- behind `return`, or as the last expression of the
+        ; body: its record goes to the caller's page. Null for anything else.
+        procedure answered_closure(mutable this: Planner, ops: Vector[Operand], at: Span) returns ref[PlannedOperand]?
+        {
+            if this.current_return_type = null or ops.length <> 1
+                return null
+            let crt (*this.current_return_type)
+            if this.is_delegate_type(crt.name) = false
+                return null
+            choose ops[0].expression
+                when rl: Lambda
+                {
+                    let dparams this.delegate_param_types(crt.name)
+                    let dret this.delegate_return_type(crt.name)
+                    let rlam_id next_lambda_id
+                    next_lambda_id := rlam_id + 1
+                    let rclo this.make_closure("ret`rlam_id as int`", rl, dparams, dret, crt, Lifetime.Call(scalyc.compiler.Model.Call(at)))
+                    return PlannedOperand^this(at, PlannedExpression.Closure rclo, null, crt)
+                }
+                else
+                    return null
+            null
+        }
+
         procedure plan_return(mutable this: Planner, mutable r: Return) returns PlannedReturn
         {
             if lazy_putins.length > 0 and lazy_putins[lazy_putins.length - 1].get_length() > 0
@@ -54725,35 +55306,12 @@ define Planner
             ; yields an ESCAPING closure — env on the caller page (`#`) so it
             ; outlives this frame. Mirrors the typed-binding closure path, but
             ; with Lifetime.Call instead of Local.
-            if this.current_return_type <> null
+            let closure this.answered_closure(r.result, r.span)
+            if closure <> null
             {
-                let crt (*this.current_return_type)
-                if this.is_delegate_type(crt.name)
-                    if r.result.length = 1
-                    {
-                        let r0_ptr r.result.get 0
-                        if r0_ptr <> null
-                            choose (*r0_ptr).expression
-                                when rl: Lambda
-                                {
-                                    let dparams this.delegate_param_types(crt.name)
-                                    let dret this.delegate_return_type(crt.name)
-                                    let rlam_id next_lambda_id
-                                    next_lambda_id := rlam_id + 1
-                                    var rb_sb StringBuilder()
-                                    rb_sb.append "ret"
-                                    let rlam_str size_to_string(rlam_id)
-                                    rb_sb.append rlam_str
-                                    let rbase rb_sb.to_string()
-                                    let rclo this.make_closure(rbase, rl, dparams, dret, crt, Lifetime.Call(scalyc.compiler.Model.Call(r.span)))
-                                    let rclo_op PlannedOperand(r.span, PlannedExpression.Closure rclo, null, crt)
-                                    var rh Vector[PlannedOperand](1)
-                                    rh.put(0, rclo_op)
-                                    return PlannedReturn(r.span, &rh)
-                                }
-                                else
-                                    0
-                    }
+                var rh Vector[PlannedOperand](1)
+                rh.put(0, (*closure))
+                return PlannedReturn(r.span, &rh)
             }
 
             ; GAP B escape check: returning a local (stack) closure dangles —
@@ -56568,6 +57126,18 @@ define Planner
                             return true
                         when u: Unspecified
                             return true
+                        else
+                            return false
+                }
+                ; a text put together in backticks is built by the call its
+                ; block ends in
+                when b: PlannedBlock
+                {
+                    if b.statements = null or b.statements.length = 0
+                        return false
+                    choose b.statements[b.statements.length - 1]
+                        when a: PlannedAction
+                            return a.target = null and a.source <> null and a.source.length = 1 and Planner.operand_life_is_defaulted_construction(a.source[0])
                         else
                             return false
                 }
@@ -63213,14 +63783,56 @@ define Planner
                     if ops.length < 2 or head.member_access <> null or t.name.length = 0
                         return false
                     ; a construction with a lifetime sigil is PLACED: `^name`
-                    ; on a page that outlives the store, `#` on the caller page
-                    ; (R4 gives the routine that page already)
+                    ; on a page that outlives the store, `#` on the caller
+                    ; page. R4 gives the routine that page, but not the one
+                    ; that hands it the state to store into: a `#` in the
+                    ; inner of two routines was the frame of the outer
+                    var args_at: size_t 1
+                    var marked Planner.lifetime_is_call(t.lifetime)
                     choose t.lifetime
-                        when u: Unspecified
-                            0
-                        else
+                        when rf: Reference
                             return false
-                    let ap ops.get 1
+                        else
+                            0
+                    ; `Vector[int](n)`: the generic arguments stand between
+                    let gp ops.get 1
+                    if gp <> null
+                        choose (*gp).expression
+                            when mx: Matrix
+                            {
+                                args_at := 2
+                                if Planner.lifetime_is_call(mx.life)
+                                    marked := true
+                                choose mx.life
+                                    when rf: Reference
+                                        return false
+                                    else
+                                        0
+                            }
+                            else
+                                0
+                    ; and the mark of `String#(s)` is an operand of its own, a
+                    ; type without a name
+                    let sp ops.get args_at
+                    if sp <> null
+                        choose (*sp).expression
+                            when st: scalyc.compiler.Model.Type
+                            {
+                                if st.name.length = 0
+                                {
+                                    args_at := args_at + 1
+                                    choose st.lifetime
+                                        when cl: Call
+                                            marked := true
+                                        when rf: Reference
+                                            return false
+                                        else
+                                            0
+                                }
+                            }
+                            else
+                                0
+                    let ap ops.get args_at
                     if ap = null
                         return false
                     var argc: size_t 0
@@ -63233,6 +63845,18 @@ define Planner
                         }
                         else
                             0
+                    if is_tuple and marked
+                        return true
+                    ; of the generic ones the containers alone take a buffer
+                    ; (an iterator over somebody's vector takes none)
+                    if args_at > 1
+                    {
+                        let cn t.name[t.name.length - 1]
+                        match cn
+                            case "Array" case "Vector" case "List" case "HashMap": 0
+                            else
+                                return false
+                    }
                     ; `Location()`, `StringC()`: an empty value, nothing of
                     ; its own on a page (opensp's parser state stores them by
                     ; the dozen -- counted, they took 94 pages for nothing)
@@ -63885,8 +64509,8 @@ define Planner
                         if (cm & ((1 as u64) << ((k + 1) as u64))) <> 0
                         {
                             let cp tup.components.get k
-                            if cp <> null and (*cp).value.length = 1
-                                store_acc := store_acc | Planner.root_bit(Planner.ops_root_name((*cp).value, false), fields, params)
+                            if cp <> null
+                                store_acc := store_acc | Planner.root_bit(Planner.handed_root_name((*cp).value), fields, params)
                         }
                         k := k + 1
                     }
@@ -70650,6 +71274,28 @@ define Planner
             else
                 0
         String()
+    }
+
+    ; the root name of an argument that hands state on: a path, or the address
+    ; of one (`inner(&h.text)`)
+    function handed_root_name(ops: Vector[Operand]) returns String
+    {
+        let len Planner.ops_length_without_trailing_cast(ops)
+        if len = 1
+            return Planner.ops_root_name(ops, false)
+        if len <> 2
+            return String()
+        choose ops[0].expression
+            when t: scalyc.compiler.Model.Type
+            {
+                if t.name.length <> 1 or t.name[0] <> "&"
+                    return String()
+            }
+            else
+                return String()
+        var rest Vector[Operand](1)
+        rest.put(0, ops[1])
+        Planner.ops_root_name(rest, false)
     }
 
     ; the mask bit of a root: the receiver (`this`, a field of it) is bit 0,

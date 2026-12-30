@@ -496,7 +496,9 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
       <para><indexterm><primary>Closures</primary></indexterm><indexterm><primary>Escape-Prüfung</primary></indexterm>Eine an eine lokale Variable gebundene Closure lebt im Stackframe
         und vergeht mit ihm. Eine Closure, die von einer Funktion
         <emphasis>zurückgegeben</emphasis> wird, muss den Stackframe überleben; der
-        Compiler legt sie deshalb von selbst in der Region des Aufrufers an –
+        Compiler legt sie deshalb von selbst in der Region des Aufrufers an,
+        hinter <literal>return</literal> ebenso wie als letzter Ausdruck des
+        Rumpfs –
         eine Funktion kann also Funktionen herstellen:</para>
       <programlisting>
 define IntFn delegate(int) returns int

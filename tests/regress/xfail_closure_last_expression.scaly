@@ -1,0 +1,15 @@
+; A closure bound to a local and answered as the last expression of the body:
+; its record lies on the routine's stack frame. Behind `return` it was refused,
+; this way it was accepted at rc 0 and ran over a dead frame.
+; Planner.check_tail_ref_escape#; what stays legal: closure_last_expression_ok.
+; xfail: error: a closure bound to a local lives on the stack frame and cannot be returned
+define IntFn delegate(int) returns int
+
+function make_adder(n: int) returns IntFn
+{
+    let add: IntFn \x: x + n
+    add
+}
+
+let add5 make_adder(5)
+print "`add5(10)`"

@@ -1,0 +1,14 @@
+; The same over a text this routine puts together: `a.as_slice()` returned alone
+; has the text built on the caller's page, but behind a helper nothing moved it.
+; xfail: error: the view returned here points into a local of this routine
+function same(s: Slice[u8]) returns Slice[u8]
+    s
+
+procedure view(n: int) returns Slice[u8]
+{
+    let a "text `n`"
+    return same(a.as_slice())
+}
+
+let v view(5)
+print "`v`"

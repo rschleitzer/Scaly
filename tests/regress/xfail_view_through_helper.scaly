@@ -1,0 +1,18 @@
+; A view over a buffer of this routine, made by a helper that hands back the
+; address it was given. `Slice[char](1, &buf[0])` written here was refused, the
+; same through `wrap` compiled at rc 0 and the caller read a dead stack slot.
+; Planner.view_points_here#; what stays legal: view_through_helper_ok.
+; xfail: error: the view returned here points into a local of this routine
+function wrap(p: pointer[char], n: int) returns Slice[char]
+    Slice[char](n as size_t, p)
+
+procedure view() returns Slice[char]
+{
+    var buf char[8]
+    buf[0] := 65
+    let s wrap(&buf[0], 1)
+    s
+}
+
+let v view()
+print "`v.length`"

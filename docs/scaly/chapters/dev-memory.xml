@@ -1128,12 +1128,28 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         collected without need only lives longer; one that is missed leaves
         a view of a page that went back, with status 0.
         <filename>tests/regress/returned_view_of_local.scaly</filename>
-        holds five ways of writing it. Only the return is mended so: a view
+        holds six ways of writing it. Only the return is mended so: a view
         of a local that is stored into the caller's memory is refused by the
         escape check, and its source is built on a page by hand
         (<filename>tests/escape/negp_view_of_frame_array.scaly</filename>
         and its neighbour
         <filename>tests/escape/posp_view_of_host_array.scaly</filename>).</para>
+      <para><indexterm><primary><methodname>Planner.view_points_here</methodname></primary></indexterm>Behind a call nothing is moved: <literal>wrap(&amp;buf[0], 1)</literal>
+        hands back the address it was given, and what it was given lies on
+        this frame. <methodname>Planner.view_points_here</methodname> refuses
+        such a result after all bodies are planned, where it is returned,
+        also bound to a name first, and where it is stored through a
+        parameter. It knows the routine by its residence class, 3 or 5, and
+        judges only an argument that can lead nowhere else: the address of
+        numbers or of plain records, or a string or a container of those
+        whose buffer is this frame's. A local record that holds a view or a
+        reference proves nothing, since the routine may hand back what the
+        record refers to. So a view that comes back inside a record, as the
+        result of a call, is still let through
+        (<filename>tests/regress/xfail_view_through_helper.scaly</filename>,
+        <filename>tests/regress/xfail_view_of_text_through_helper.scaly</filename>,
+        against
+        <filename>tests/regress/view_through_helper_ok.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-parts">
@@ -1187,15 +1203,22 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         (<filename>tests/regress/xfail_store_local_variant.scaly</filename>,
         against
         <filename>tests/regress/store_variant_on_page_ok.scaly</filename>).
-        Some ways are seen by neither, and the caller reads freed memory: a
-        field of a local record (<literal>out := h.v</literal>), the binding
-        of a <literal>when</literal>, the value of an
-        <literal>if</literal>, a record whose field was assigned after its
-        construction, a construction assigned to the parameter itself
-        (<literal>out := String(b)</literal>), and a part built with
-        <literal>#</literal> where the caller only hands its own parameter
-        on. There the value is built on the target's page
-        with <literal>^name</literal>.</para>
+        It follows the buffer through the parts of a local: a field, also
+        one assigned after the construction, what an arm of a
+        <literal>choose</literal> binds, the arms of a value chosen by
+        <literal>if</literal>
+        (<filename>tests/regress/xfail_store_field_of_local.scaly</filename>
+        and three more beside it, against
+        <filename>tests/regress/store_part_of_local_ok.scaly</filename>).</para>
+      <para>A part marked with <literal>#</literal> lies on the caller's
+        page, and that is enough only where the caller has the target. A
+        caller that merely hands its own parameter on needs a page of its
+        own caller to give, so rule 8 counts a marked construction like an
+        unmarked one, and a generic one,
+        <literal>h.v := Vector[int](n)</literal>, like
+        <literal>String(s)</literal>; it follows an address too,
+        <literal>inner(&amp;h.s, n)</literal>
+        (<filename>tests/regress/store_mark_across_routines.scaly</filename>).</para>
     </section>
 
     <section xml:id="dev-memory-must-construct">

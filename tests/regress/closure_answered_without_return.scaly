@@ -1,0 +1,44 @@
+; Regression: a lambda as the last expression of a body, also of an arm of it.
+; Behind `return` its record went to the caller's page; without the word nothing
+; gave it a type or a page, and the first call ended with status 139.
+; Planner.answered_closure#.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define IntFn delegate(int) returns int
+
+function adder(n: int) returns IntFn
+    \x: x + n
+
+function in_block(n: int) returns IntFn
+{
+    let m n * 2
+    \x: x + m
+}
+
+function of_arms(n: int, plus: bool) returns IntFn
+{
+    if plus
+        \x: x + n
+    else
+        \x: x * n
+}
+
+procedure churn() returns int
+{
+    let c "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz `17`"
+    c.length() as int
+}
+
+procedure run()
+{
+    let a adder(5)
+    let b in_block(5)
+    let c of_arms(5, true)
+    let d of_arms(5, false)
+    churn()
+    if a(1) = 6 and b(1) = 11 and c(1) = 6 and d(3) = 15
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()
