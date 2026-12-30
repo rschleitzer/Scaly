@@ -2,7 +2,7 @@
 
 This file teaches an AI coding assistant to write correct Scaly. Put it in
 your project as `AGENTS.md` or `.github/copilot-instructions.md`, or point
-the assistant at https://scaly.io/AGENTS.md. It describes toolchain 0.2.38.
+the assistant at https://scaly.io/AGENTS.md. It describes toolchain 0.2.39.
 
 Scaly is a compiled language with LLVM as its backend. Memory is managed in
 regions that the compiler infers, so there is no garbage collector and no
@@ -341,7 +341,8 @@ empty
 
 - A variant carries at most one value; use a tuple or a record for more.
 - `choose` names a binding, then the variant: `when r: Circle`. An `else`
-  covers the remaining variants.
+  covers the remaining variants. Where its value is used, every variant has
+  an arm or there is an `else`.
 - `T?` is `Option[T]`. A plain value is never wrapped automatically: write
   `Some(v)` and `None`. `is_some()`, `is_none()`, `unwrap()` and
   `unwrap_or(d)` are available.
@@ -404,12 +405,14 @@ bad byte 120
 - There are no exceptions. `throws E` is a typed error result, and a routine
   throws one type, usually a union.
 - `try let name call()` binds on success and runs a `when` arm or the
-  `else` on failure. `throw` without a value in an arm or the `else` passes
+  `else` on failure. The arms name every variant the routine throws, or
+  there is an `else`. `throw` without a value in an arm or the `else` passes
   the error on. After an arm that does not leave (`return`, `throw`,
-  `break`), the binding holds nothing meaningful: let every arm leave when
+  `break`), the binding is zero or empty: let every arm leave when
   the binding is used afterwards.
-- Bounds violations, a null unwrap and running out of memory trap with an
-  exit code (15, 21, 23).
+- An index out of bounds (of a container or a fixed-size array), a null
+  unwrap or `unwrap()` on nothing, running out of memory and an integer
+  division by zero trap with an exit code (15, 21, 23, 26).
 
 ## Tuples, lambdas and function values
 

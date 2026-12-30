@@ -34,7 +34,7 @@ sh install.sh</programlisting>
       gesetzt, die das Skript ausführt: Sie steht hinter dem senkrechten
       Strich, vor <command>sh</command>, nicht vor
       <command>curl</command>:</para>
-    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.39 sh</programlisting>
     <para>In der PowerShell wird eine Variable vor der Zeile gesetzt, und
       sie bleibt in diesem Fenster gesetzt:</para>
     <programlisting language="sh">$env:SCALY_BUILD_TOOLS = 'skip'; irm https://scaly.io/install.ps1 | iex</programlisting>

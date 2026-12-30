@@ -75,10 +75,10 @@
     <title>Checking a Download by Hand</title>
     <para><indexterm><primary>checksums</primary><secondary>checked by hand</secondary></indexterm><indexterm><primary>downloads</primary></indexterm>Nothing has to be run to look at what an installer would
       fetch. The archives and their checksums are plain files:</para>
-    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.38
-curl -fsSLO https://scaly.io/downloads/scaly-0.2.38.tar.gz
-curl -fsSLO https://scaly.io/downloads/scaly-0.2.38-darwin-arm64.tar.gz
-shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
+    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.39
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.39.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.39-darwin-arm64.tar.gz
+shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.39</programlisting>
     <para>The last command holds each of the two archives against its
       line in the list and prints its name with
       <computeroutput>OK</computeroutput>, or with
@@ -106,7 +106,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
       address may be a directory of the machine. With the three files
       in a directory <filename role="made">downloads</filename> and the
       installer beside that directory:</para>
-    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.38 sh install.sh</programlisting>
+    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.39 sh install.sh</programlisting>
     <para>This is how the installer's own test installs, with
       <command>curl</command>: from archives in a directory, checksums
       included. Without
@@ -233,8 +233,8 @@ json.ll: OK</screen>
       </varlistentry>
     </variablelist>
     <para>In a checkout, one script does the whole comparison:</para>
-    <programlisting language="sh">tools/verify-archive.sh 0.2.38
-tools/verify-archive.sh 0.2.38 linux-x86_64</programlisting>
+    <programlisting language="sh">tools/verify-archive.sh 0.2.39
+tools/verify-archive.sh 0.2.39 linux-x86_64</programlisting>
     <para>The first line takes the archive of this machine's system,
       the second names one. The script fetches the archive, its
       <filename role="made">.buildinfo</filename> and the profile from

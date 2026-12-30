@@ -273,7 +273,7 @@
       <uri>https://scaly.io/download/</uri> shows the command for the
       system it is opened on.</para>
     <para><indexterm><primary>versions of Scaly</primary></indexterm>The toolchain has a version of its own, a number like
-      <literal>0.2.38</literal>. A version that is out does not change:
+      <literal>0.2.39</literal>. A version that is out does not change:
       its archives stay the bytes they were. An installer that is asked
       for no version reads <filename role="made">latest</filename> and
       takes what that names. The packages have versions of their own,

@@ -282,7 +282,7 @@
       <uri>https://scaly.io/download/</uri> zeigt den Befehl für das
       System, auf dem sie geöffnet wird.</para>
     <para><indexterm><primary>Versionen von Scaly</primary></indexterm>Die Toolchain hat eine eigene Version, eine Nummer wie
-      <literal>0.2.38</literal>. Eine Version, die erschienen ist, ändert
+      <literal>0.2.39</literal>. Eine Version, die erschienen ist, ändert
       sich nicht mehr: Ihre Archive bleiben Byte für Byte, wie sie waren.
       Wird von einem Installationsskript keine bestimmte Version verlangt,
       liest es <filename role="made">latest</filename> und nimmt die

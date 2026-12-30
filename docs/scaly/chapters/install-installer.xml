@@ -28,7 +28,7 @@ sh install.sh</programlisting>
       (<xref linkend="install-installer-variables"/>) is set for the
       shell that runs the script: it is written behind the bar, before
       <command>sh</command>, not before <command>curl</command>:</para>
-    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.39 sh</programlisting>
     <para>In PowerShell a variable is set before the line, and it stays
       set in that window:</para>
     <programlisting language="sh">$env:SCALY_BUILD_TOOLS = 'skip'; irm https://scaly.io/install.ps1 | iex</programlisting>

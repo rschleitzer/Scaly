@@ -13,7 +13,7 @@
     <para><indexterm><primary>versions of Scaly</primary></indexterm><indexterm><primary><filename>VERSION</filename></primary></indexterm>The version of an installed toolchain is the one line of the
       file <filename role="made">VERSION</filename> in it:</para>
     <screen>$ cat ~/.scaly/toolchain/VERSION
-0.2.38</screen>
+0.2.39</screen>
     <para>On Windows the file is
       <filename role="made">%USERPROFILE%\.scaly\toolchain\VERSION</filename>.
       The programs have no option that prints it:
@@ -81,8 +81,8 @@
     <title>A Particular Version</title>
     <para><indexterm><primary><envar>SCALY_VERSION</envar></primary></indexterm><envar>SCALY_VERSION</envar> names the version to install,
       newer or older than the one in place:</para>
-    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
-    <programlisting language="sh">$env:SCALY_VERSION = '0.2.38'; irm https://scaly.io/install.ps1 | iex</programlisting>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.39 sh</programlisting>
+    <programlisting language="sh">$env:SCALY_VERSION = '0.2.39'; irm https://scaly.io/install.ps1 | iex</programlisting>
     <para>A version that is out does not change, so the same number is
       the same toolchain every time, and its archives are checked
       against the checksums of that version
@@ -101,7 +101,7 @@
     <title>Another Place, and Two Versions Side by Side</title>
     <para><indexterm><primary>prefix</primary></indexterm><indexterm><primary><envar>SCALY_PREFIX</envar></primary></indexterm><envar>SCALY_PREFIX</envar> names the directory Scaly is
       installed into:</para>
-    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX="$HOME/scaly-0.2.38" SCALY_VERSION=0.2.38 SCALY_NO_MODIFY_PATH=1 sh</programlisting>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX="$HOME/scaly-0.2.39" SCALY_VERSION=0.2.39 SCALY_NO_MODIFY_PATH=1 sh</programlisting>
     <para>The directory must be one you may write: the installer writes
       the prefix with your own rights and uses no
       <command>sudo</command> for it. A toolchain in a prefix of its

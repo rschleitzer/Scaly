@@ -27,7 +27,7 @@ scalyls
 (status 0)
 == version
 $ cat ~/.scaly/toolchain/VERSION
-0.2.38
+0.2.39
 (status 0)
 == packages
 $ ls ~/.scaly/toolchain/packages

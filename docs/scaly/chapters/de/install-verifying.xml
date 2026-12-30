@@ -84,10 +84,10 @@
     <para><indexterm><primary>Prüfsummen</primary><secondary>von Hand geprüft</secondary></indexterm><indexterm><primary>Downloads</primary></indexterm>Um sich anzusehen, was ein Installationsskript holen würde, muss man
       nichts ausführen. Die Archive und ihre Prüfsummen sind
       gewöhnliche Dateien:</para>
-    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.38
-curl -fsSLO https://scaly.io/downloads/scaly-0.2.38.tar.gz
-curl -fsSLO https://scaly.io/downloads/scaly-0.2.38-darwin-arm64.tar.gz
-shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
+    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.39
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.39.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.39-darwin-arm64.tar.gz
+shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.39</programlisting>
     <para>Der letzte Befehl prüft jedes der beiden Archive an seiner Zeile in
       der Liste und gibt den Namen des Archivs mit
       <computeroutput>OK</computeroutput> aus, oder mit
@@ -113,7 +113,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
       Verzeichnis des Rechners sein. Liegen die drei Dateien in einem
       Verzeichnis <filename role="made">downloads</filename> und das
       Installationsskript neben diesem Verzeichnis:</para>
-    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.38 sh install.sh</programlisting>
+    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.39 sh install.sh</programlisting>
     <para>So installiert auch der eigene Test des Installationsskripts, mit
       <command>curl</command>: aus Archiven in einem Verzeichnis, samt
       Prüfsummen. Ohne <envar>SCALY_VERSION</envar> sucht das
@@ -243,8 +243,8 @@ json.ll: OK</screen>
     </variablelist>
     <para>In einer Arbeitskopie erledigt ein einziges Skript den ganzen
       Vergleich:</para>
-    <programlisting language="sh">tools/verify-archive.sh 0.2.38
-tools/verify-archive.sh 0.2.38 linux-x86_64</programlisting>
+    <programlisting language="sh">tools/verify-archive.sh 0.2.39
+tools/verify-archive.sh 0.2.39 linux-x86_64</programlisting>
     <para>Die erste Zeile nimmt das Archiv für das System dieses Rechners, die
       zweite nennt eines. Das Skript holt das Archiv, dessen
       <filename role="made">.buildinfo</filename> und das Profil von scaly.io

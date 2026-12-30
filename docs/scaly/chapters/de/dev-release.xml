@@ -127,9 +127,9 @@
     <para><indexterm significance="preferred"><primary><filename>tools/make-dist.sh</filename></primary></indexterm><indexterm><primary>Quellarchiv</primary></indexterm><filename>tools/make-dist.sh</filename> packt, was für jedes
       System gleich ist:</para>
     <programlisting language="sh">tools/make-dist.sh [version] [outdir]     # default: the VERSION file, dist</programlisting>
-    <screen>make-dist: OK -> dist/scaly-0.2.38.tar.gz (6.1M)
+    <screen>make-dist: OK -> dist/scaly-0.2.39.tar.gz (5.8M)
   packages: scaly http https tls json compress pg redis h3 sqlite tds
-  publish with: tools/publish-install.sh 0.2.38</screen>
+  publish with: tools/publish-install.sh 0.2.39</screen>
     <para>Im Archiv sind</para>
     <itemizedlist>
       <listitem>
