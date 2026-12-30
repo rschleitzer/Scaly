@@ -1,0 +1,13 @@
+; tests/math/fused.scaly 3 -- prints "fused" where this build multiplies and adds
+; with one rounding (arm64, x86_64 for -mcpu=x86-64-v3) and "apart" where it
+; rounds twice (the generic x86_64, WebAssembly): what scaly/math.scaly calls
+; exact and relaxed. The number comes from outside, so nothing is computed
+; when the program is compiled.
+let args os.arguments()
+let text String(args[0])
+let x 1.0 + ((text.get(0) as f64) - 48.0) / 3000000000.0
+let square x * x
+if x.mul_add(x, 0.0 - square) = 0.0
+    print "apart"
+else
+    print "fused"

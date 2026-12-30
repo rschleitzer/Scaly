@@ -146,12 +146,21 @@ fi
 # that moves owes a look at the chapter. Against the other program every
 # loss agrees within a few last places (the sums are rounded in another
 # order), and the last line is the same.
+# The numbers of the book are those of a machine that multiplies and adds with
+# one rounding (every arm64). A program for the generic x86_64 rounds twice and
+# its last places are others, always the same ones: <program>.apart.expected.
+FUSED="$("$SCALY" run tests/math/fused.scaly 3 2>&1 | tr -d '\r')"
+case "$FUSED" in
+  fused) EXPECTED=expected ;;
+  apart) EXPECTED=apart.expected; echo "prog: this machine multiplies and adds with two roundings: tape and relu against their .apart.expected" ;;
+  *) echo "mlbook: tests/math/fused.scaly does not say how this machine rounds: $FUSED"; EXPECTED=expected; rc=1 ;;
+esac
 "$SCALY" run web/field/field.scaly relu 0 3000 > "$FIG.relu.field" 2>&1
 for pair in "tape:$FIG.circle" "relu:$FIG.relu.field"; do
   p=${pair%%:*}; other=${pair#*:}
   SCALY_POISON=1 "$SCALY" run docs/ml/prog/$p.scaly > "$FIG.$p" 2>&1
-  if ! cmp -s "$FIG.$p" tests/mlbook/$p.expected; then
-    echo "mlbook: $p.scaly's numbers moved (tests/mlbook/$p.expected):"; diff tests/mlbook/$p.expected "$FIG.$p" | head -8; rc=1
+  if ! cmp -s "$FIG.$p" tests/mlbook/$p.$EXPECTED; then
+    echo "mlbook: $p.scaly's numbers moved (tests/mlbook/$p.$EXPECTED):"; diff tests/mlbook/$p.$EXPECTED "$FIG.$p" | head -8; rc=1
   elif python3 - "$other" "$FIG.$p" <<'NEAR'
 import re, sys
 a, b = (open(f).read().split('\n') for f in sys.argv[1:3])
@@ -181,7 +190,9 @@ rm -f "$FIG.circle" "$FIG.field"
 # draws are the ones the book shows (docs/ml/shot/digits-*.png), byte for
 # byte
 MNIST="${MNIST:-$HOME/.scaly/data/mnist}"
-if [ -f "$MNIST/train-images-idx3-ubyte" ] && [ -f "$MNIST/t10k-labels-idx1-ubyte" ]; then
+if [ "$FUSED" = apart ]; then
+  echo "prog: digits.scaly SKIPPED (chapter 5's numbers are those of one rounding, this machine has two)"
+elif [ -f "$MNIST/train-images-idx3-ubyte" ] && [ -f "$MNIST/t10k-labels-idx1-ubyte" ]; then
   DIG="$(mktemp -d)"
   if ! "$SCALY" build --release docs/ml/prog/digits.scaly -o "$DIG/digits" > "$DIG/build.log" 2>&1; then
     echo "mlbook: digits.scaly does not build"; head -5 "$DIG/build.log"; rc=1

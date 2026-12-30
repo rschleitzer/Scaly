@@ -176,6 +176,11 @@ if [ "$echoed" = $'Content-Length: 5\r\n\r\nhello' ]; then ok "echo transport"; 
 # ---- LSP server: lifecycle + diagnostics ----------------------------------
 lsp_build_server /tmp/scalyls$X
 
+# From here on a block that fails is counted (`rc=$?` behind each) and the next
+# one runs: under `set -e` the first failure ended the suite without its sum,
+# and what stood behind it was not looked at.
+set +e
+
 # Driven INTERACTIVELY (one message, then read its answer) because that is what
 # an editor does — and since server.process_one# defers an owed analysis while
 # more client input is pending, a batch of all six messages would legitimately

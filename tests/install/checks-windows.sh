@@ -18,6 +18,10 @@
 #              on and says "not checked"
 #   wrong      a wrong sum, of the packages or of the programs: stops, and
 #              with SCALY_UNCHECKED=1 just the same
+#   held       a program still has a file of toolchain.new open after it was
+#              proved: installed all the same, by a copy
+#   in use     a program has a file of the installed toolchain open: stops, says so, and
+#              the installation is the one from before
 # tests/install/run-windows.sh asks some of the same of archives in a
 # directory, which install.ps1 takes too. The user's PATH, %USERPROFILE%\.scaly
 # and SCALY_HOME are not touched.
@@ -67,6 +71,21 @@ int main(int argc, char **argv)
     if (home && *home) { printf("SCALY_HOME is %s\n", home); return 1; }
     if (argc == 5 && strcmp(argv[1], "build") == 0)
         return GetModuleFileNameA(NULL, self, sizeof self) && CopyFileA(self, argv[4], FALSE) ? 0 : 1;
+    if (argc == 3 && strcmp(argv[1], "hold") == 0) {   /* its own file open, until the named one is there */
+        GetModuleFileNameA(NULL, self, sizeof self);
+        CreateFileA(self, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+        for (int i = 0; i < 1200 && GetFileAttributesA(argv[2]) == INVALID_FILE_ATTRIBUTES; i++) Sleep(100);
+        return 0;
+    }
+    const char *hold = getenv("SCALY_TEST_HOLD");
+    if (hold && *hold && argc > 1 && strcmp(argv[1], "run") == 0) {
+        char line[2 * MAX_PATH + 32];
+        STARTUPINFOA si = { sizeof si };
+        PROCESS_INFORMATION pi;
+        GetModuleFileNameA(NULL, self, sizeof self);
+        snprintf(line, sizeof line, "\"%s\" hold \"%s\"", self, hold);
+        if (!CreateProcessA(self, line, NULL, NULL, FALSE, DETACHED_PROCESS, NULL, NULL, &si, &pi)) return 1;
+    }
     printf("Hello from Scaly!\n");
     return 0;
 }
@@ -187,6 +206,32 @@ for u in 0 1; do
   stops "badpackages, SCALY_UNCHECKED=$u" "checksum mismatch for $PACKAGES" badpackages SCALY_UNCHECKED=$u
   stops "badprograms, SCALY_UNCHECKED=$u" "checksum mismatch for $PROGRAMS" badprograms SCALY_UNCHECKED=$u
 done
+
+# held: toolchain.new cannot be renamed while a program has a file in it open
+before
+if install good SCALY_TEST_HOLD="$(cygpath -w "$W/let-go")"; then
+  says "copying it into place" && [ -f "$P/toolchain/libexec/scaly.exe" ] && [ ! -e "$P/toolchain/before" ] && [ ! -e "$P/toolchain.old" ] \
+    && ok || bad "held: $(last)"
+else
+  bad "held: $(last)"
+fi
+: > "$W/let-go"
+sleep 1
+# what was left of it goes with the next installation
+before
+if install good; then
+  [ ! -e "$P/toolchain/before" ] && [ ! -e "$P/toolchain.new" ] && ok || bad "after held: $(last)"
+else
+  bad "after held: $(last)"
+fi
+
+# in use: a program has a file of the installed toolchain open
+"$P/toolchain/libexec/scaly.exe" hold "$(cygpath -w "$W/let-go-too")" & USER_OF_IT=$!
+sleep 1
+stops "in use" "the installed toolchain is in use" good
+[ -f "$P/toolchain/libexec/scaly.exe" ] && ok || bad "in use: the programs are gone"
+: > "$W/let-go-too"
+wait "$USER_OF_IT"
 
 echo "install-checks-windows: $pass PASS, $fail FAIL"
 if [ "$fail" -gt 0 ]; then

@@ -584,7 +584,14 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       <listitem>
         <para>Erst jetzt wird die installierte
           <filename role="made">toolchain</filename> beiseitegeschoben, die
-          neue bekommt ihren Namen, und die alte wird entfernt.</para>
+          neue bekommt ihren Namen, und die alte wird entfernt. Windows
+          benennt kein Verzeichnis um, solange ein Programm eine Datei darin
+          offen hält. Trifft das auf die installierte Toolchain zu – durch
+          einen Editor mit dem Sprachserver von Scaly oder eine REPL –, sagt
+          das Installationsskript das und endet, und die Toolchain bleibt,
+          wie sie war. Hält ein anderes
+          Programm noch das neue Verzeichnis offen, kopiert das Skript es an
+          seinen Platz.</para>
       </listitem>
       <listitem>
         <para><indexterm><primary><envar>PATH</envar></primary><secondary>unter Windows</secondary></indexterm>Es legt im Präfix ein <filename role="made">bin</filename> an,

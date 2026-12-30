@@ -132,16 +132,29 @@ fi
 SUMS="$TMP/downloads/SHA256SUMS-$VER"
 ( cd "$TMP/downloads" && sha256sum "scaly-$VER.tar.gz" "scaly-$VER-windows-$ARCH.zip" | sed 's/ \*/  /' ) > "$SUMS"
 
+# leftover <log>: no toolchain.new, or the installer said that somebody holds it
+# (a helper the linker leaves behind); what it said of that is shown
+leftover() {
+  tr -d '\r' < "$1" | grep 'held open' | sed 's/^/install-windows: /' >&2
+  [ ! -e "$PREFIX/toolchain.new" ] || grep -q 'is still held open' "$1"
+}
+# said <log>: a failed installation, whole, and who may hold its files
+said() {
+  { echo "install-windows: what install.ps1 said:"; tr -d '\r' < "$1"
+    "$PS" -NoProfile -Command "Get-Process | Where-Object { \$_.Path -like '*Visual Studio*' -or \$_.Path -like '*toolchain*' } | Format-Table Id, ProcessName, StartTime, Path -AutoSize | Out-String -Width 250"; } >&2
+}
+
 # install
 before=$(user_env)
 if install "$TMP/install.log"; then
   after=$(user_env)
   grep -q 'scaly run: ok' "$TMP/install.log" && ! grep -q 'not checked' "$TMP/install.log" \
     && [ -f "$B/scaly.exe" ] && [ -f "$B/scalyc.exe" ] && [ -f "$B/scalyls.exe" ] && [ -d "$T/packages/scaly" ] \
-    && [ -f "$T/lib/libscaly.lib" ] && [ ! -e "$PREFIX/toolchain.new" ] && [ "$before" = "$after" ] \
+    && [ -f "$T/lib/libscaly.lib" ] && leftover "$TMP/install.log" && [ "$before" = "$after" ] \
     && ok || bad "install: rc 0 but the prefix is incomplete or the user's environment changed"
 else
-  bad "install: rc=$? $(tail -4 "$TMP/install.log" | tr '\n' ' ')"
+  rc=$?; said "$TMP/install.log"
+  bad "install: rc=$rc $(tail -4 "$TMP/install.log" | tr '\n' ' ')"
   finish
 fi
 
@@ -239,11 +252,12 @@ cd "$ROOT"
 if ( SCALY_PREFIX="$(cygpath -w "$PREFIX")" SCALY_INSTALL_BASE="$(cygpath -w "$TMP/downloads")" \
      SCALY_NO_MODIFY_PATH=1 SCALY_ACCEPT_LICENSE=1 "$PS" -NoProfile -ExecutionPolicy Bypass \
        -File "$(cygpath -w "$ROOT/docs/website/install.ps1")" < /dev/null > "$TMP/again.log" 2>&1 ); then
-  grep -q 'scaly build: ok' "$TMP/again.log" && [ ! -e "$PREFIX/toolchain.new" ] && [ ! -e "$PREFIX/toolchain.old" ] \
+  grep -q 'scaly build: ok' "$TMP/again.log" && leftover "$TMP/again.log" && [ ! -e "$PREFIX/toolchain.old" ] \
     && [ "$("$B/scaly.exe" run "$TMP/work/hello.scaly" 2>/dev/null)" = "Hello, World!" ] \
     && ok || bad "again: the second installation is incomplete: $(tail -3 "$TMP/again.log" | tr '\n' ' ')"
 else
-  bad "again: rc=$? $(tail -4 "$TMP/again.log" | tr '\n' ' ')"
+  rc=$?; said "$TMP/again.log"
+  bad "again: rc=$rc $(tail -4 "$TMP/again.log" | tr '\n' ' ')"
 fi
 
 # moved

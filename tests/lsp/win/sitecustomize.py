@@ -20,11 +20,15 @@
 #                   this Python and to the server's CRT alike (isabs says so too);
 #                   /tmp is C:\tmp to both, which run.sh makes the directory Git
 #                   Bash calls /tmp.
+#   tempfile        makes its files in that /tmp. The system's own directory may
+#                   lie on another drive than the tree (a hosted runner: D: and
+#                   C:), its drive then stays in the path, and "file://C:/..." is
+#                   no uri: the server answers "file:///C:/..." for the same file.
 #   os.symlink      falls back to a junction for a directory (no privilege).
 import os
 
 if os.name == "nt":
-    import builtins, ctypes, io, msvcrt, ntpath, select, time
+    import builtins, ctypes, io, msvcrt, ntpath, select, tempfile, time
     from ctypes import wintypes
 
     _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -65,7 +69,13 @@ if os.name == "nt":
 
     _drive = os.path.splitdrive(os.getcwd())[0].lower()
 
+    tempfile.tempdir = "/tmp"
+    # what the junction /tmp leads to, where that is another drive
+    _tmp_real = os.path.realpath(_drive + "\\tmp")
+
     def _posixish(p):
+        if p.lower() == _tmp_real.lower() or p.lower().startswith(_tmp_real.lower() + "\\"):
+            return "/tmp" + p[len(_tmp_real):].replace("\\", "/")
         d, rest = ntpath.splitdrive(p)
         if d.lower() == _drive:
             p = rest

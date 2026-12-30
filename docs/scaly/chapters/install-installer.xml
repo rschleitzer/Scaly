@@ -570,7 +570,12 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       <listitem>
         <para>Only now the installed
           <filename role="made">toolchain</filename> is moved aside,
-          the new one takes its name, and the old one is removed.</para>
+          the new one takes its name, and the old one is removed.
+          Windows renames no directory while a program has a file in it
+          open. If that is so with the installed toolchain — an editor
+          with Scaly's language server, a REPL —, the installer says so
+          and ends, and the toolchain stays as it was. If another program still holds
+          the new directory, the installer copies it into place.</para>
       </listitem>
       <listitem>
         <para><indexterm><primary><envar>PATH</envar></primary><secondary>on Windows</secondary></indexterm>It makes a <filename role="made">bin</filename> in the

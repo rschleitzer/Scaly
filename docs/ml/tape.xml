@@ -229,6 +229,12 @@ procedure backward(mutable loss: Value)
       every operation rounds to them. In another order the rounding falls
       in other places. The outcome does not change: both programs get 188
       of the 200 test points right.</para>
+    <para>The digits in the table are those of a processor that multiplies
+      and adds in one operation, with one rounding, as every arm64
+      processor does. A program for x86_64 rounds twice there, unless it is
+      built for a newer processor with
+      <command>-mcpu=x86-64-v3</command>, and so the losses this book
+      prints may differ in their last digits on such a machine.</para>
     <para><indexterm><primary>tape</primary><secondary>what it costs</secondary></indexterm><indexterm><primary>measurements</primary><secondary>the tape</secondary></indexterm><indexterm><primary>measurements</primary><secondary>memory</secondary></indexterm><indexterm><primary><command>scaly build --release</command></primary></indexterm>The tape is not free. It makes a second matrix for every value,
       and it also forms derivatives nobody needs, the ones by the points.
       For 50,000 learning steps it takes 1.65 seconds instead of 1.02, both

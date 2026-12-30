@@ -55,6 +55,27 @@
 function Install-Scaly {
     $ErrorActionPreference = 'Stop'
     function Say([string]$m) { Write-Host "scaly-install: $m" }
+    # *Windows renames no directory while a program has a file below it open,
+    # and what was just proved may still be held: a linker can leave a helper
+    # running behind it, a scanner reads what is new. So a
+    # rename and a removal are tried for ten seconds before they count as failed.
+    # Take-Name says why it failed, or nothing; Gone whether the directory is away.
+    function Take-Name([string]$from, [string]$name) {
+        for ($i = 0; ; $i++) {
+            try { Rename-Item $from $name -ErrorAction Stop; return '' }
+            catch {
+                if ($i -ge 19) { return $_.Exception.Message }
+                Start-Sleep -Milliseconds 500
+            }
+        }
+    }
+    function Gone([string]$d) {
+        for ($i = 0; $i -lt 20; $i++) {
+            if (-not (Test-Path $d)) { return $true }
+            try { Remove-Item -Recurse -Force $d -ErrorAction Stop } catch { Start-Sleep -Milliseconds 500 }
+        }
+        return (-not (Test-Path $d))
+    }
 
     # ---- the license, before anything is fetched or changed: it is shown,
     # and nothing is installed unless it is accepted -- at the prompt, or,
@@ -156,6 +177,8 @@ SOFTWARE.
     $work = Join-Path ([System.IO.Path]::GetTempPath()) ("scaly-install-" + [System.Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force $work | Out-Null
     $new = Join-Path $prefix 'toolchain.new'
+    $toolchain = Join-Path $prefix 'toolchain'
+    $old = Join-Path $prefix 'toolchain.old'
     $ok = $false
     $savedHome = $env:SCALY_HOME
     $savedCache = $env:SCALY_CACHE
@@ -234,7 +257,7 @@ SOFTWARE.
         }
 
         New-Item -ItemType Directory -Force $prefix | Out-Null
-        if (Test-Path $new) { Remove-Item -Recurse -Force $new }
+        if (-not (Gone $new)) { Say "error: $new, left by an earlier run, is held open by another program; run this again when that has ended"; return }
         New-Item -ItemType Directory -Force $new | Out-Null
         foreach ($a in $archives) {
             & $tar -x -f (Join-Path $work $a) -C $new | Out-Host
@@ -374,12 +397,29 @@ SOFTWARE.
         }
 
         # ---- into place: only now is the installed toolchain touched
-        $toolchain = Join-Path $prefix 'toolchain'
-        $old = Join-Path $prefix 'toolchain.old'
-        if (Test-Path $old) { Remove-Item -Recurse -Force $old }
-        if (Test-Path $toolchain) { Rename-Item $toolchain 'toolchain.old' }
-        Rename-Item $new 'toolchain'
-        if (Test-Path $old) { Remove-Item -Recurse -Force $old }
+        if (Test-Path $toolchain) {
+            if (-not (Gone $old)) { Say "error: $old, left by an earlier run, is held open by another program; run this again when that has ended"; return }
+            $why = Take-Name $toolchain 'toolchain.old'
+            if ($why) {
+                Say "error: the installed toolchain is in use ($why)"
+                Say "It is as it was. Close what runs from it -- an editor with Scaly's language server, a REPL -- and run this again."
+                return
+            }
+        }
+        $why = Take-Name $new 'toolchain'
+        if ($why) {
+            # held longer than that: what is open can still be read
+            Say "toolchain.new is held open by another program ($why); copying it into place"
+            try { Copy-Item -Recurse $new $toolchain -ErrorAction Stop }
+            catch {
+                Say "error: the new toolchain could not be put into place: $($_.Exception.Message)"
+                Gone $toolchain | Out-Null
+                return
+            }
+        }
+        foreach ($d in @($old, $new)) {
+            if (-not (Gone $d)) { Say "$d is still held open by another program; the next installation removes it, or you do" }
+        }
         $bin = Join-Path $toolchain 'libexec'
         # where `scaly install` puts the programs it builds (tool.install_bin):
         # beside the toolchain, not in it -- the toolchain is replaced by the
@@ -420,6 +460,8 @@ SOFTWARE.
     } finally {
         $env:SCALY_HOME = $savedHome
         $env:SCALY_CACHE = $savedCache
+        # a run that ended between the two renames gives the old one its name back
+        if (-not (Test-Path $toolchain) -and (Test-Path $old)) { Take-Name $old 'toolchain' | Out-Null }
         if (-not $ok -and (Test-Path $new)) { Remove-Item -Recurse -Force $new -ErrorAction SilentlyContinue }
         Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
     }

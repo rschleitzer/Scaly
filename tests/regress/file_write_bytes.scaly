@@ -2,6 +2,9 @@
 ; `values.as_bytes()` is the elements' memory seen as Slice[u8] (four bytes
 ; per u32, in the machine's order), `File.write_bytes` writes a Slice[u8]
 ; whatever it holds -- zero bytes among them, which a text would end at.
+;
+; The file lies in the current directory: Windows reads "/tmp/x" as a path on
+; the current drive, where no such directory need be.
 
 procedure main() returns int
 {
@@ -18,10 +21,11 @@ procedure main() returns int
     if values.as_slice().subslice(1, 3).as_bytes().length <> 8
         return 3
 
-    let path "/tmp/scaly_regress_write_bytes.bin"
+    let path "scaly_regress_write_bytes.tmp"
     if File.write_bytes(path, bytes) = false
         return 4
     let back File.read_to_string(path)
+    unlink(path.to_c_string())
     if back.get_length() <> 16
         return 5
     let read back.as_slice()

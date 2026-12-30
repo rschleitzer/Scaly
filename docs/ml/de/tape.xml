@@ -235,6 +235,12 @@ procedure backward(mutable loss: Value)
       und jede Rechnung rundet auf sie. In anderer Reihenfolge wird an
       anderen Stellen gerundet. Am Ergebnis ändert das nichts: Beide
       Programme raten 188 der 200 Testpunkte richtig.</para>
+    <para>Die Ziffern in der Tabelle sind die eines Prozessors, der in einer
+      Operation multipliziert und addiert und dabei einmal rundet, wie jeder
+      arm64-Prozessor. Ein Programm für x86_64 rundet dort zweimal, wenn es
+      nicht mit <command>-mcpu=x86-64-v3</command> für einen neueren
+      Prozessor gebaut ist. Auf einem solchen Rechner können die Fehler, die
+      dieses Buch zeigt, deshalb in den letzten Ziffern anders aussehen.</para>
     <para><indexterm><primary>Band</primary><secondary>was es kostet</secondary></indexterm><indexterm><primary>Messungen</primary><secondary>Band</secondary></indexterm><indexterm><primary>Messungen</primary><secondary>Speicher</secondary></indexterm><indexterm><primary><command>scaly build --release</command></primary></indexterm>Ganz umsonst ist das Band nicht. Es legt für jeden Wert eine
       zweite Matrix an, und es bildet auch Ableitungen, die niemand braucht,
       die nach den Punkten. Für 50 000 Lernschritte braucht es 1,65 Sekunden
