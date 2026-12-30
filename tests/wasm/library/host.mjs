@@ -36,7 +36,7 @@ const value = async (routine, ...args) => {
   return r.value;
 };
 
-check('routines', lib.routines().join(' '), 'add_seven bump begin note joined joined_length say save churn leave divide');
+check('routines', lib.routines().join(' '), 'add_seven bump begin note joined joined_length say save churn leave divide stray');
 check('add_seven(35)', await value('add_seven', 35), 42);
 
 // a global keeps its value from call to call
@@ -87,11 +87,17 @@ check('leave: value', left.value, undefined);
 check('after leave: bump(1)', await value('bump', 1), 1);
 check('after leave: instances', lib.instances, 2);
 
-// ... and a trap
-const trapped = await lib.call('divide', 1, 0);
-if (typeof trapped.status !== 'string' || !trapped.status.startsWith('trap: ')) failures.push(`divide by zero: status ${trapped.status}`);
+// ... or a failure Scaly notices, with its own code
+const failed = await lib.call('divide', 1, 0);
+check('divide by zero: status', failed.status, 26);
+check('after a failure: divide', await value('divide', 84, 2), 42);
+check('after a failure: instances', lib.instances, 3);
+
+// ... and a trap of the machine
+const trapped = await lib.call('stray', 0xfffffff0);
+if (typeof trapped.status !== 'string' || !trapped.status.startsWith('trap: ')) failures.push(`a stray read: status ${trapped.status}`);
 check('after a trap: divide', await value('divide', 84, 2), 42);
-check('after a trap: instances', lib.instances, 3);
+check('after a trap: instances', lib.instances, 4);
 
 // a routine the library does not have
 let refused = false;

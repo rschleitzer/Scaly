@@ -1,0 +1,17 @@
+; A division by zero in a round: the card's run stops, and the processor's loop
+; ends the program where it always did, with the status of a division by zero.
+; expect-rc: 26
+; declines: 1
+
+let n: size_t 8
+var a Vector[i32](n)
+var o Vector[i32](n)
+var k: size_t 0
+while k < n
+{
+    a.put(k, (k as i32) - 5)
+    k := k + 1
+}
+for i in n
+    o.put(i, (100 as i32) % a[i])
+print "not reached"

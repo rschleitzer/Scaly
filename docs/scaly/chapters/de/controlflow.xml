@@ -32,12 +32,13 @@
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
 
-let b other.unwrap()   ; the option's: the Box, without a test</programlisting>
-    <para>Das <literal>unwrap</literal> der Option testet nichts. Auch bei
-      einem Wert, der fehlt, liefert es etwas, und was das Programm daraus
-      liest, ist ohne Bedeutung oder beendet das Programm ohne eine Meldung
-      (<xref linkend="failures-unnoticed"/>,
-      <xref linkend="failures-not-caught"/>).</para>
+let b other.unwrap()   ; the option's: the Box, or a failure</programlisting>
+    <para>Das <literal>unwrap</literal> der Option prüft. Bei einem Wert, der
+      fehlt, beendet es das Programm wie <literal>as ref[T]</literal> bei null,
+      mit Status 21, und ein <literal>try</literal> fängt es als
+      <literal>NullReference</literal> ab (<xref linkend="failures-catch"/>).
+      <literal>unwrap_or</literal> bekommt den Wert mit, den es stattdessen
+      liefern soll.</para>
   </section>
 
   &generated-controlflow;

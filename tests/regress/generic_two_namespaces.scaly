@@ -1,0 +1,55 @@
+; Regression: generic routines of one name in two namespaces are two, also
+; called by their bare names -- behind a `use`, from inside their namespace,
+; and beside one at file level. Each instance was named as a free function, so
+; the two had one symbol; and the first of the name was taken, not the one of
+; the namespace the call stands in: `Second.through(3)` ran First's body.
+;
+; Expected: PASS
+
+use generic_two_namespaces.First.kind
+
+define First
+{
+    function kind[T](x: T) returns int
+        base() + 1
+    function base() returns int
+        10
+    define Inner
+    {
+        function kind[T](x: T) returns int
+            5
+        function through[T](x: T) returns int
+            kind(x)
+    }
+}
+
+define Second
+{
+    function kind[T](x: T) returns int
+        base() + 2
+    function base() returns int
+        20
+    function through[T](x: T) returns int
+        kind(x)
+    function plain(x: int) returns int
+        kind(x)
+    function listed(x: int) returns int
+        kind[int](x)
+}
+
+function check() returns int
+{
+    if kind(3) <> 11 or First.kind(3) <> 11: return 1
+    if Second.kind(3) <> 22: return 2
+    if Second.through(3) <> 22: return 3
+    if Second.plain(3) <> 22: return 4
+    if Second.listed(3) <> 22: return 5
+    if First.Inner.kind(3) <> 5 or First.Inner.through(3) <> 5: return 6
+    0
+}
+
+let n check()
+if n = 0
+    print "PASS"
+else
+    print "FAIL `n`"

@@ -1,0 +1,8 @@
+; A written type argument converts no integer: the literal takes a point.
+; (what stays legal: generic_one_type.scaly)
+; xfail: argument type mismatch for second: argument 1 is int, expected f64
+
+function second[T](a: T, b: T) returns T
+    b
+
+print "`second[f64](1, 2.5)`"

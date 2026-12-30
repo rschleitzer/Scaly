@@ -529,20 +529,25 @@ exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-generic-mixed">
-      <title>The Arguments of a Generic Function Are of One Type, and Nobody Checks</title>
-      <para><indexterm><primary>generics</primary></indexterm><emphasis>Not caught.</emphasis> A function
-        <code>larger[T](a: T, b: T)</code> is made for the type of its
-        first argument. <code>larger(1, 2.5)</code> is therefore the one
-        for <code>int</code>; it is handed a floating-point number all the
-        same and answers a number without meaning. Give both arguments
-        one type, with a point in the literal or with a cast:</para>
+      <title>The First Argument Decides the Type of a Generic Function</title>
+      <para><indexterm><primary>generics</primary></indexterm>A function <code>larger[T](a: T, b: T)</code> is made for
+        the type of its first argument, and the others have to fit
+        it:</para>
       <programlisting>function larger[T](a: T, b: T) returns T
     if a &gt; b: a else b
 
-print "`larger(1.0, 2.5)`"</programlisting>
-<screen>2.5</screen>
-      <para>Naming the type, <code>larger[f64](1, 2.5)</code>, does not
-        convert the arguments either.</para>
+print "`larger(1, 2.5)`"</programlisting>
+<screen>$ scaly run larger.scaly || echo "exit status $?"
+larger.scaly:4:15: error: argument type mismatch for larger: argument 2 is f64, expected int
+exit status 4</screen>
+      <para>Give both arguments one type, with a point in the literal
+        or with a cast: <code>larger(1.0, 2.5)</code> is 2.5. Naming the
+        type, <code>larger[f64](1, 2.5)</code>, converts no integer
+        either (<xref linkend="pitfalls-mixed"/>). The order counts among
+        integers of different widths too: beside a <code>u8</code> named
+        <code>small</code>, <code>larger(1, small)</code> is an
+        <code>int</code> and <code>larger(small, 1)</code> a
+        <code>u8</code>.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -584,6 +589,21 @@ print "p.x is `p.x`, q.x is `q.x`"</programlisting>
         that marks the parameter <code>mutable</code>
         (<xref linkend="types-params-mutation"/>);
         <xref linkend="pitfalls-spellings"/> has the choices.</para>
+      <para>One <code>let</code> is no copy: that of a container that
+        grows by itself, an <classname>Array</classname>, a
+        <classname>List</classname> or a
+        <classname>StringBuilder</classname>. Bound to the name of such a
+        container it is a second name for it, and what is added through
+        one is seen through the other. A <code>var</code> is a container
+        of its own, which begins with the same elements:</para>
+      <programlisting>var a Array[int]()
+a.add 1
+let b a
+b.add 2
+var c a
+c.add 3
+print "a has `a.length`, b has `b.length`, c has `c.length`"</programlisting>
+<screen>a has 2, b has 2, c has 3</screen>
     </section>
 
     <section xml:id="pitfalls-when-copy">

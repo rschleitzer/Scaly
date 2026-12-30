@@ -1,0 +1,9 @@
+; The first argument makes the instance for int; the 2.5 was handed to it as its
+; bits, and any number came back.
+; (what stays legal: generic_one_type.scaly)
+; xfail: argument type mismatch for second: argument 2 is f64, expected int
+
+function second[T](a: T, b: T) returns T
+    b
+
+print "`second(1, 2.5)`"

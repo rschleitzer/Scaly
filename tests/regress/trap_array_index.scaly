@@ -1,0 +1,13 @@
+; Gate: the index of a fixed-size array; it read whatever lay behind the array.
+; array_index_ok.scaly is the control.
+; expect-rc: 15
+; expect-out: array[]: index out of bounds (index 5, length 2)
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    var b int[2]
+    b[0] := 7
+    b[1] := 9
+    print "`b[argc + 4]`"
+    0
+}

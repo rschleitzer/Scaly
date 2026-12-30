@@ -100,7 +100,7 @@
       <function>scaly_aligned_alloc</function> and
       <function>scaly_aligned_free</function> — and it defines the
       types a caught failure is handed over in,
-      <classname>RuntimeFault</classname> and its seven records
+      <classname>RuntimeFault</classname> and its eight records
       (<xref linkend="dev-runtime-failure-kinds"/>). A size of the C
       side is <code>c_size</code> there and a C <code>int</code> is
       <code>i32</code>; why is
@@ -513,7 +513,7 @@
         received from another machine, the allocator finding no memory,
         the scheduler finding nothing that can run. Each calls a helper
         and does nothing else.</para>
-      <para><indexterm><primary><methodname>Emitter.emit_null_unwrap_trap</methodname></primary></indexterm>The compiler puts in three itself.
+      <para><indexterm><primary><methodname>Emitter.emit_null_unwrap_trap</methodname></primary></indexterm>The compiler puts in six itself.
         <methodname>Emitter.emit_null_unwrap_trap</methodname> stands
         at every <code>x as ref[T]</code> over a value that may be null:
         a comparison, a branch into a block that calls
@@ -526,6 +526,28 @@
         emitter writes,
         which calls the same <function>scaly_panic_oob</function> the
         containers call.</para>
+      <para><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>The other three stand where the operation itself has no
+        answer. <methodname>Emitter.emit_divisor_check</methodname> asks a
+        divisor whether it is zero, the lanes of a vector all at once:
+        arm64 answers 0
+        there, x86_64 ends the process, WebAssembly the module, and to LLVM
+        the result is undefined. (The smallest number divided by
+        <code>-1</code> is as undefined to it;
+        <methodname>Emitter.emit_signed_division</methodname> makes it wrap,
+        without a stop.) A divisor LLVM knows not to be zero folds the
+        question away, so <code>n / 10</code> has none in the module, and a
+        zero written as the divisor is refused by the planner
+        (<methodname>Planner.report_zero_divisor</methodname>).
+        <code>unwrap()</code> of an option asks as the cast
+        does, by the null or by the tag of the union
+        (<methodname>Emitter.emit_none_trap</methodname>). And
+        <methodname>Emitter.emit_array_address</methodname> asks the index of
+        an array of fixed size, known by its own name: a pointer taken from
+        the array has no length and is not asked. A kernel for a graphics
+        card asks the same of a divisor and raises its flag
+        (<xref linkend="scaling-gpu"/>). The C++ emitter writes these last three, with
+        templates that call the same helpers, and not the first
+        three.</para>
       <para>That a check costs little rests on two attributes the
         emitter puts on a helper wherever a module declares it
         (<methodname>Emitter.mark_noreturn_callee</methodname>):
@@ -544,7 +566,7 @@
       <title>The One Place a Failure Goes Through</title>
       <para><indexterm significance="preferred"><primary><function>scaly_panic_oob</function></primary></indexterm><indexterm><primary>failures at run time</primary><secondary>the helpers</secondary></indexterm>Every kind of failure that can be caught has one helper in
         <filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>,
-        and the seven have the same four steps, in this order (the
+        and the eight have the same four steps, in this order (the
         writing of the message is shortened here):</para>
       <programlisting language="scaly">procedure scaly_panic_oob(mutable what: pointer[const_char], index: size_t, length: size_t)
 {
@@ -649,11 +671,17 @@
               <entry><function>scaly_panic_deadlock</function></entry>
               <entry>the scheduler: nothing can make progress</entry>
             </row>
+            <row>
+              <entry><code>DivisionByZero</code>: <property>where</property></entry>
+              <entry>26</entry>
+              <entry><function>scaly_panic_division</function></entry>
+              <entry>an integer division or remainder whose divisor is zero; <property>where</property> is the mangled name of the routine</entry>
+            </row>
           </tbody>
         </tgroup>
       </table>
-      <para>The first five each have one status, written in the helper.
-        The last two take the status as a parameter. The sites of a
+      <para>Six of them each have one status, written in the helper.
+        Those of a refused resource and of a deadlock take the status as a parameter. The sites of a
         refused resource are different conditions, and the status is
         the only thing that says which; the three sites of a deadlock
         all hand in 106.</para>
@@ -1127,7 +1155,7 @@ the program goes on
         <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename>
         writes the same numbers out as constants
         (<constant>SCALY_FAULT_OUT_OF_BOUNDS</constant> 0 to
-        <constant>SCALY_FAULT_DEADLOCK</constant> 6). A new kind is
+        <constant>SCALY_FAULT_DIVISION</constant> 7). A new kind is
         appended in both files, in the same order, with a case in
         <function>scaly_panic_fill</function> for its record. The
         planner and the emitter read the union and know no kind; all
@@ -1155,8 +1183,10 @@ the program goes on
         <function>scaly_panic_mark</function> and
         <function>scaly_panic_unwind_to</function> by theirs, as it
         does <methodname>TaskGroup.cancel_word</methodname>,
-        <function>scaly_panic_oob</function> for the checks it writes
-        itself, and <function>scaly_eputs</function> for the line of
+        <function>scaly_panic_oob</function> and
+        <function>scaly_panic_division</function> for the checks it writes
+        itself (the C++ emitter names these two and
+        <function>scaly_panic_null</function> as well), and <function>scaly_eputs</function> for the line of
         <methodname>Emitter.emit_jit_missing</methodname>. A mangled
         name holds the types of the parameters. Whoever changes a
         parameter of one of these routines changes the name, and the
@@ -1590,7 +1620,7 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <listitem>
           <para>The fixtures named <filename role="made">trap_…</filename>: each
             check ending the process with its status and message. Those
-            named <filename role="made">try_…</filename>: five of the seven kinds
+            named <filename role="made">try_…</filename>: six of the eight kinds
             caught (a refused resource and a deadlock are with the
             fibers), by an arm and by an <code>else</code>, with the
             record's fields, the catcher's locals and the regions

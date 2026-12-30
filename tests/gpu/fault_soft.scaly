@@ -1,7 +1,8 @@
-; What has no result on the processor has none on the card: a division by
-; zero, a shift by the width or more, a floating-point number no integer
-; holds. A round that meets one stops the card's run; the results are thrown
-; away and the processor's loop computes what it always did.
+; What the card leaves to the processor: the smallest number divided by -1,
+; which wraps there, a shift by the width or more, a floating-point number no
+; integer holds. A round that meets one stops the card's run; the results are
+; thrown away and the processor's loop computes what it always did. (What
+; stops the processor too: fault_oob.scaly, fault_division.scaly.)
 ; cards: 1
 ; declines: 3
 
@@ -22,8 +23,9 @@ var q Vector[i32](n)
 var s Vector[i32](n)
 var t Vector[i32](n)
 var fine Vector[i32](n)
+let low: i32 (0 - 2147483648) as i32
 for i in n
-    q.put(i, a[i] / d[i])
+    q.put(i, low / (d[i] | 1))
 for i in n
     s.put(i, a[i] << (d[i] + 30))
 for i in n
@@ -34,6 +36,6 @@ for i in n
 k := 0
 while k < n
 {
-    print "`fine[k]`"
+    print "`fine[k]` `q[k]`"
     k := k + 1
 }

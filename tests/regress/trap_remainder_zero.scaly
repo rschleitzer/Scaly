@@ -1,0 +1,12 @@
+; Gate: the remainder of a division by zero (trap_division_zero.scaly).
+; expect-rc: 26
+; expect-out: integer division by zero in _Z4partii
+
+function part(a: int, b: int) returns int
+    a % b
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    print "`part(7, argc - 1)`"
+    0
+}

@@ -127,63 +127,80 @@ target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:
 @.str.32 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
 @.str.33 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
 @.str.34 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
-@.str.35 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
-@.str.36 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
-@.str.37 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
-@.str.38 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
-@.str.39 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
-@.str.40 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
-@.str.41 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
-@.str.42 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
-@.str.43 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
-@.str.44 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
-@.str.45 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
-@.str.46 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
-@.str.47 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
-@.str.48 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
-@.str.49 = private unnamed_addr constant [9 x i8] c"Slice.at\00", align 1
-@.str.50 = private unnamed_addr constant [10 x i8] c"Slice.put\00", align 1
-@.str.51 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
-@.str.52 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
-@.str.53 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
-@.str.54 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
-@.str.55 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
-@.str.56 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
-@.str.57 = private unnamed_addr constant [5 x i8] c"true\00", align 1
-@.str.58 = private unnamed_addr constant [6 x i8] c"false\00", align 1
-@.str.59 = private unnamed_addr constant [5 x i8] c"null\00", align 1
-@.str.60 = private unnamed_addr constant [5 x i8] c"true\00", align 1
-@.str.61 = private unnamed_addr constant [6 x i8] c"false\00", align 1
-@.str.62 = private unnamed_addr constant [5 x i8] c"null\00", align 1
-@.str.63 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
-@.str.64 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
-@.str.65 = private unnamed_addr constant [9 x i8] c"Slice.at\00", align 1
-@.str.66 = private unnamed_addr constant [10 x i8] c"Slice.put\00", align 1
-@.str.67 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
-@.str.68 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
-@.str.69 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
-@.str.70 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
-@.str.71 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
-@.simd.mem.72 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
-@.simd.mem.73 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
-@.simd.mem.74 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
-@.simd.mem.75 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
-@.simd.mem.76 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
-@.simd.mem.77 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
-@.str.78 = private unnamed_addr constant [3 x i8] c"\\\\\00", align 1
-@.str.79 = private unnamed_addr constant [3 x i8] c"\\b\00", align 1
-@.str.80 = private unnamed_addr constant [3 x i8] c"\\t\00", align 1
-@.str.81 = private unnamed_addr constant [3 x i8] c"\\n\00", align 1
-@.str.82 = private unnamed_addr constant [3 x i8] c"\\f\00", align 1
-@.str.83 = private unnamed_addr constant [3 x i8] c"\\r\00", align 1
-@.str.84 = private unnamed_addr constant [3 x i8] c"\\u\00", align 1
-@.simd.mem.85 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
-@.simd.mem.86 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
-@.str.87 = private unnamed_addr constant [4 x i8] c"u00\00", align 1
+@.div.at = private unnamed_addr constant [29 x i8] c"_ZN5ArrayI2u8E10reallocateEv\00", align 1
+@.div.at.35 = private unnamed_addr constant [29 x i8] c"_ZN5ArrayI2u8E10reallocateEv\00", align 1
+@.div.at.36 = private unnamed_addr constant [29 x i8] c"_ZN5ArrayI2u8E10reallocateEv\00", align 1
+@.str.37 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
+@.str.38 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
+@.str.39 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
+@.str.40 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
+@.str.41 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
+@.str.42 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
+@.div.at.43 = private unnamed_addr constant [50 x i8] c"_ZN5ArrayI10JsonMemberB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.44 = private unnamed_addr constant [50 x i8] c"_ZN5ArrayI10JsonMemberB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.45 = private unnamed_addr constant [50 x i8] c"_ZN5ArrayI10JsonMemberB4jsonB4v0_2E10reallocateEv\00", align 1
+@.str.46 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
+@.str.47 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
+@.str.48 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
+@.str.49 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
+@.str.50 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
+@.str.51 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
+@.div.at.52 = private unnamed_addr constant [48 x i8] c"_ZN5ArrayI9JsonValueB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.53 = private unnamed_addr constant [48 x i8] c"_ZN5ArrayI9JsonValueB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.54 = private unnamed_addr constant [48 x i8] c"_ZN5ArrayI9JsonValueB4jsonB4v0_2E10reallocateEv\00", align 1
+@.str.55 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
+@.str.56 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
+@.str.57 = private unnamed_addr constant [9 x i8] c"Slice.at\00", align 1
+@.str.58 = private unnamed_addr constant [10 x i8] c"Slice.put\00", align 1
+@.str.59 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
+@.str.60 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
+@.str.61 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
+@.str.62 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
+@.div.at.63 = private unnamed_addr constant [27 x i8] c"_ZN5ArrayImE10reallocateEv\00", align 1
+@.div.at.64 = private unnamed_addr constant [27 x i8] c"_ZN5ArrayImE10reallocateEv\00", align 1
+@.div.at.65 = private unnamed_addr constant [27 x i8] c"_ZN5ArrayImE10reallocateEv\00", align 1
+@.str.66 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
+@.str.67 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
+@.str.68 = private unnamed_addr constant [5 x i8] c"true\00", align 1
+@.str.69 = private unnamed_addr constant [6 x i8] c"false\00", align 1
+@.str.70 = private unnamed_addr constant [5 x i8] c"null\00", align 1
+@.array.at = private unnamed_addr constant [8 x i8] c"array[]\00", align 1
+@.array.at.71 = private unnamed_addr constant [8 x i8] c"array[]\00", align 1
+@.str.72 = private unnamed_addr constant [5 x i8] c"true\00", align 1
+@.str.73 = private unnamed_addr constant [6 x i8] c"false\00", align 1
+@.str.74 = private unnamed_addr constant [5 x i8] c"null\00", align 1
+@.str.75 = private unnamed_addr constant [10 x i8] c"Vector.at\00", align 1
+@.str.76 = private unnamed_addr constant [11 x i8] c"Vector.put\00", align 1
+@.str.77 = private unnamed_addr constant [9 x i8] c"Slice.at\00", align 1
+@.str.78 = private unnamed_addr constant [10 x i8] c"Slice.put\00", align 1
+@.str.79 = private unnamed_addr constant [10 x i8] c"Array.add\00", align 1
+@.str.80 = private unnamed_addr constant [13 x i8] c"Array.extend\00", align 1
+@.str.81 = private unnamed_addr constant [9 x i8] c"Array.at\00", align 1
+@.str.82 = private unnamed_addr constant [10 x i8] c"Array.put\00", align 1
+@.div.at.83 = private unnamed_addr constant [54 x i8] c"_ZN5ArrayI14JsonWriteFrameB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.84 = private unnamed_addr constant [54 x i8] c"_ZN5ArrayI14JsonWriteFrameB4jsonB4v0_2E10reallocateEv\00", align 1
+@.div.at.85 = private unnamed_addr constant [54 x i8] c"_ZN5ArrayI14JsonWriteFrameB4jsonB4v0_2E10reallocateEv\00", align 1
+@.str.86 = private unnamed_addr constant [8 x i8] c"Array[]\00", align 1
+@.simd.mem.87 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
+@.simd.mem.88 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
+@.simd.mem.89 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
+@.simd.mem.90 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
+@.simd.mem.91 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
+@.simd.mem.92 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
+@.str.93 = private unnamed_addr constant [3 x i8] c"\\\\\00", align 1
+@.str.94 = private unnamed_addr constant [3 x i8] c"\\b\00", align 1
+@.str.95 = private unnamed_addr constant [3 x i8] c"\\t\00", align 1
+@.str.96 = private unnamed_addr constant [3 x i8] c"\\n\00", align 1
+@.str.97 = private unnamed_addr constant [3 x i8] c"\\f\00", align 1
+@.str.98 = private unnamed_addr constant [3 x i8] c"\\r\00", align 1
+@.str.99 = private unnamed_addr constant [3 x i8] c"\\u\00", align 1
+@.simd.mem.100 = private unnamed_addr constant [10 x i8] c"SIMD load\00", align 1
+@.simd.mem.101 = private unnamed_addr constant [11 x i8] c"SIMD store\00", align 1
+@.str.102 = private unnamed_addr constant [4 x i8] c"u00\00", align 1
 @.sconst = private constant [5 x i8] c"\03u00\00"
-@.sconst.88 = private constant [6 x i8] c"\04null\00"
-@.sconst.89 = private constant [6 x i8] c"\04true\00"
-@.sconst.90 = private constant [7 x i8] c"\05false\00"
+@.sconst.103 = private constant [6 x i8] c"\04null\00"
+@.sconst.104 = private constant [6 x i8] c"\04true\00"
+@.sconst.105 = private constant [7 x i8] c"\05false\00"
 
 declare ptr @memcpy(...)
 
@@ -5810,14 +5827,22 @@ if.end:                                           ; preds = %entry
   br i1 %le32, label %if.then33, label %if.end34
 
 if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
+  %div.nonzero = icmp ne i64 ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero, label %check.ok, label %div.trap
 
-if.end2:                                          ; preds = %if.then1, %if.then
+if.end2:                                          ; preds = %check.ok, %if.then
   %first_cap3 = load i64, ptr %first_cap, align 8
   %lt = icmp ult i64 %first_cap3, 1
   br i1 %lt, label %if.then4, label %if.end5
+
+div.trap:                                         ; preds = %if.then1
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at)
+  unreachable
+
+check.ok:                                         ; preds = %if.then1
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
 
 if.then4:                                         ; preds = %if.end2
   store i64 1, ptr %first_cap, align 1
@@ -5871,37 +5896,53 @@ if.end34:                                         ; preds = %if.end
   %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 1)
   call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
   %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
+  %div.nonzero46 = icmp ne i64 ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero46, label %check.ok48, label %div.trap47
 
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
+div.trap47:                                       ; preds = %if.end34
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.35)
+  unreachable
 
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 1)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
+check.ok48:                                       ; preds = %if.end34
+  %udiv49 = udiv i64 %call44, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
+  %lt50 = icmp ult i64 %new_capacity45, %udiv49
+  br i1 %lt50, label %if.then51, label %if.end52
 
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
+if.then51:                                        ; preds = %check.ok48
+  %div.nonzero53 = icmp ne i64 ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero53, label %check.ok55, label %div.trap54
 
-if.end63:                                         ; preds = %if.then62, %if.end49
+if.end52:                                         ; preds = %check.ok55, %check.ok48
+  %new_capacity57 = load i64, ptr %first_cap, align 8
+  %mul58 = mul i64 %new_capacity57, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
+  %call59 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul58, i64 1)
+  %buffer60 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 2
+  store ptr %call59, ptr %buffer60, align 8
+  %new_capacity61 = load i64, ptr %first_cap, align 8
+  %capacity62 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 1
+  store i64 %new_capacity61, ptr %capacity62, align 8
+  %field.inplace63 = getelementptr inbounds nuw %_Z5ArrayI2u8E, ptr %0, i32 0, i32 2
+  %deref.recv64 = load ptr, ptr %field.inplace63, align 8
+  %mul65 = mul i64 %capacity27, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
+  %call66 = call ptr @memcpy(ptr %deref.recv64, ptr %buffer25, i64 %mul65)
+  %eq67 = icmp eq i1 %le23, false
+  br i1 %eq67, label %if.then68, label %if.end69
+
+div.trap54:                                       ; preds = %if.then51
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.36)
+  unreachable
+
+check.ok55:                                       ; preds = %if.then51
+  %udiv56 = udiv i64 %call44, ptrtoint (ptr getelementptr (i8, ptr null, i32 1) to i64)
+  store i64 %udiv56, ptr %first_cap, align 1
+  br label %if.end52
+
+if.then68:                                        ; preds = %if.end52
+  %call70 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call70)
+  br label %if.end69
+
+if.end69:                                         ; preds = %if.then68, %if.end52
   ret void
 }
 
@@ -6886,14 +6927,22 @@ if.end:                                           ; preds = %entry
   br i1 %le32, label %if.then33, label %if.end34
 
 if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
+  %div.nonzero = icmp ne i64 ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero, label %check.ok, label %div.trap
 
-if.end2:                                          ; preds = %if.then1, %if.then
+if.end2:                                          ; preds = %check.ok, %if.then
   %first_cap3 = load i64, ptr %first_cap, align 8
   %lt = icmp ult i64 %first_cap3, 1
   br i1 %lt, label %if.then4, label %if.end5
+
+div.trap:                                         ; preds = %if.then1
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.43)
+  unreachable
+
+check.ok:                                         ; preds = %if.then1
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
 
 if.then4:                                         ; preds = %if.end2
   store i64 1, ptr %first_cap, align 1
@@ -6947,37 +6996,53 @@ if.end34:                                         ; preds = %if.end
   %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
   call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
   %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
+  %div.nonzero46 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero46, label %check.ok48, label %div.trap47
 
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
+div.trap47:                                       ; preds = %if.end34
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.44)
+  unreachable
 
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
+check.ok48:                                       ; preds = %if.end34
+  %udiv49 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %lt50 = icmp ult i64 %new_capacity45, %udiv49
+  br i1 %lt50, label %if.then51, label %if.end52
 
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
+if.then51:                                        ; preds = %check.ok48
+  %div.nonzero53 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero53, label %check.ok55, label %div.trap54
 
-if.end63:                                         ; preds = %if.then62, %if.end49
+if.end52:                                         ; preds = %check.ok55, %check.ok48
+  %new_capacity57 = load i64, ptr %first_cap, align 8
+  %mul58 = mul i64 %new_capacity57, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call59 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul58, i64 8)
+  %buffer60 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  store ptr %call59, ptr %buffer60, align 8
+  %new_capacity61 = load i64, ptr %first_cap, align 8
+  %capacity62 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 1
+  store i64 %new_capacity61, ptr %capacity62, align 8
+  %field.inplace63 = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  %deref.recv64 = load ptr, ptr %field.inplace63, align 8
+  %mul65 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call66 = call ptr @memcpy(ptr %deref.recv64, ptr %buffer25, i64 %mul65)
+  %eq67 = icmp eq i1 %le23, false
+  br i1 %eq67, label %if.then68, label %if.end69
+
+div.trap54:                                       ; preds = %if.then51
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.45)
+  unreachable
+
+check.ok55:                                       ; preds = %if.then51
+  %udiv56 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z10JsonMemberB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv56, ptr %first_cap, align 1
+  br label %if.end52
+
+if.then68:                                        ; preds = %if.end52
+  %call70 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call70)
+  br label %if.end69
+
+if.end69:                                         ; preds = %if.then68, %if.end52
   ret void
 }
 
@@ -7043,7 +7108,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.35, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.37, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -7080,7 +7145,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.36, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.38, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -7508,7 +7573,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.37, i64 %1, i64 %field.val)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.39, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -7650,7 +7715,7 @@ entry:
   br i1 %lt, label %if.then, label %if.end
 
 if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.38, i64 %2, i64 %length)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.40, i64 %2, i64 %length)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -7711,7 +7776,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.39, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.41, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -7738,7 +7803,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.40, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.42, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -8400,14 +8465,22 @@ if.end:                                           ; preds = %entry
   br i1 %le32, label %if.then33, label %if.end34
 
 if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
+  %div.nonzero = icmp ne i64 ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero, label %check.ok, label %div.trap
 
-if.end2:                                          ; preds = %if.then1, %if.then
+if.end2:                                          ; preds = %check.ok, %if.then
   %first_cap3 = load i64, ptr %first_cap, align 8
   %lt = icmp ult i64 %first_cap3, 1
   br i1 %lt, label %if.then4, label %if.end5
+
+div.trap:                                         ; preds = %if.then1
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.52)
+  unreachable
+
+check.ok:                                         ; preds = %if.then1
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
 
 if.then4:                                         ; preds = %if.end2
   store i64 1, ptr %first_cap, align 1
@@ -8461,37 +8534,53 @@ if.end34:                                         ; preds = %if.end
   %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
   call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
   %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
+  %div.nonzero46 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero46, label %check.ok48, label %div.trap47
 
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
+div.trap47:                                       ; preds = %if.end34
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.53)
+  unreachable
 
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
+check.ok48:                                       ; preds = %if.end34
+  %udiv49 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %lt50 = icmp ult i64 %new_capacity45, %udiv49
+  br i1 %lt50, label %if.then51, label %if.end52
 
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
+if.then51:                                        ; preds = %check.ok48
+  %div.nonzero53 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero53, label %check.ok55, label %div.trap54
 
-if.end63:                                         ; preds = %if.then62, %if.end49
+if.end52:                                         ; preds = %check.ok55, %check.ok48
+  %new_capacity57 = load i64, ptr %first_cap, align 8
+  %mul58 = mul i64 %new_capacity57, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call59 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul58, i64 8)
+  %buffer60 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  store ptr %call59, ptr %buffer60, align 8
+  %new_capacity61 = load i64, ptr %first_cap, align 8
+  %capacity62 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 1
+  store i64 %new_capacity61, ptr %capacity62, align 8
+  %field.inplace63 = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  %deref.recv64 = load ptr, ptr %field.inplace63, align 8
+  %mul65 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call66 = call ptr @memcpy(ptr %deref.recv64, ptr %buffer25, i64 %mul65)
+  %eq67 = icmp eq i1 %le23, false
+  br i1 %eq67, label %if.then68, label %if.end69
+
+div.trap54:                                       ; preds = %if.then51
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.54)
+  unreachable
+
+check.ok55:                                       ; preds = %if.then51
+  %udiv56 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z9JsonValueB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv56, ptr %first_cap, align 1
+  br label %if.end52
+
+if.then68:                                        ; preds = %if.end52
+  %call70 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call70)
+  br label %if.end69
+
+if.end69:                                         ; preds = %if.then68, %if.end52
   ret void
 }
 
@@ -8557,7 +8646,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.41, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.46, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -8594,7 +8683,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.42, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.47, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9022,7 +9111,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.43, i64 %1, i64 %field.val)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.48, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9164,7 +9253,7 @@ entry:
   br i1 %lt, label %if.then, label %if.end
 
 if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.44, i64 %2, i64 %length)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.49, i64 %2, i64 %length)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9225,7 +9314,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.45, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.50, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9252,7 +9341,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI9JsonValueB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.46, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.51, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9452,14 +9541,22 @@ if.end:                                           ; preds = %entry
   br i1 %le32, label %if.then33, label %if.end34
 
 if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
+  %div.nonzero = icmp ne i64 ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero, label %check.ok, label %div.trap
 
-if.end2:                                          ; preds = %if.then1, %if.then
+if.end2:                                          ; preds = %check.ok, %if.then
   %first_cap3 = load i64, ptr %first_cap, align 8
   %lt = icmp ult i64 %first_cap3, 1
   br i1 %lt, label %if.then4, label %if.end5
+
+div.trap:                                         ; preds = %if.then1
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.63)
+  unreachable
+
+check.ok:                                         ; preds = %if.then1
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
 
 if.then4:                                         ; preds = %if.end2
   store i64 1, ptr %first_cap, align 1
@@ -9513,37 +9610,53 @@ if.end34:                                         ; preds = %if.end
   %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
   call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
   %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
+  %div.nonzero46 = icmp ne i64 ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero46, label %check.ok48, label %div.trap47
 
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
+div.trap47:                                       ; preds = %if.end34
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.64)
+  unreachable
 
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
+check.ok48:                                       ; preds = %if.end34
+  %udiv49 = udiv i64 %call44, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
+  %lt50 = icmp ult i64 %new_capacity45, %udiv49
+  br i1 %lt50, label %if.then51, label %if.end52
 
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
+if.then51:                                        ; preds = %check.ok48
+  %div.nonzero53 = icmp ne i64 ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero53, label %check.ok55, label %div.trap54
 
-if.end63:                                         ; preds = %if.then62, %if.end49
+if.end52:                                         ; preds = %check.ok55, %check.ok48
+  %new_capacity57 = load i64, ptr %first_cap, align 8
+  %mul58 = mul i64 %new_capacity57, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
+  %call59 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul58, i64 8)
+  %buffer60 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 2
+  store ptr %call59, ptr %buffer60, align 8
+  %new_capacity61 = load i64, ptr %first_cap, align 8
+  %capacity62 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 1
+  store i64 %new_capacity61, ptr %capacity62, align 8
+  %field.inplace63 = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 2
+  %deref.recv64 = load ptr, ptr %field.inplace63, align 8
+  %mul65 = mul i64 %capacity27, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
+  %call66 = call ptr @memcpy(ptr %deref.recv64, ptr %buffer25, i64 %mul65)
+  %eq67 = icmp eq i1 %le23, false
+  br i1 %eq67, label %if.then68, label %if.end69
+
+div.trap54:                                       ; preds = %if.then51
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.65)
+  unreachable
+
+check.ok55:                                       ; preds = %if.then51
+  %udiv56 = udiv i64 %call44, ptrtoint (ptr getelementptr (i64, ptr null, i32 1) to i64)
+  store i64 %udiv56, ptr %first_cap, align 1
+  br label %if.end52
+
+if.then68:                                        ; preds = %if.end52
+  %call70 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call70)
+  br label %if.end69
+
+if.end69:                                         ; preds = %if.then68, %if.end52
   ret void
 }
 
@@ -9608,7 +9721,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.47, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.55, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9645,7 +9758,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.48, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.56, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9741,7 +9854,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.49, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.57, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -9761,7 +9874,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.50, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.58, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10370,7 +10483,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.51, i64 %1, i64 %field.val)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.59, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10512,7 +10625,7 @@ entry:
   br i1 %lt, label %if.then, label %if.end
 
 if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.52, i64 %2, i64 %length)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.60, i64 %2, i64 %length)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10573,7 +10686,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.53, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.61, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10600,7 +10713,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.54, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.62, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10864,7 +10977,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayImE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.55, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.66, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -10886,7 +10999,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI10JsonMemberB4jsonB4v0_2E, ptr %1, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.56, i64 %2, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.67, i64 %2, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -11393,7 +11506,7 @@ if.else207:                                       ; preds = %lor.end
   %tuple.field241 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple240, i32 0, i32 0
   store i64 4, ptr %tuple.field241, align 1
   %tuple.field242 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple240, i32 0, i32 1
-  store ptr @.str.57, ptr %tuple.field242, align 1
+  store ptr @.str.68, ptr %tuple.field242, align 1
   %tuple.val243 = load %_Z5SliceI2u8E, ptr %tuple240, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp244, ptr align 1 %tuple240, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   %call245 = call i1 @_ZN9JsonValueB4jsonB4v0_210literal_atE5SliceI2u8Em5SliceI2u8E(ptr %doc238, i64 %t239, ptr %arg.tmp244)
@@ -11469,7 +11582,7 @@ if.else247:                                       ; preds = %if.else207
   %tuple.field258 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple257, i32 0, i32 0
   store i64 5, ptr %tuple.field258, align 1
   %tuple.field259 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple257, i32 0, i32 1
-  store ptr @.str.58, ptr %tuple.field259, align 1
+  store ptr @.str.69, ptr %tuple.field259, align 1
   %tuple.val260 = load %_Z5SliceI2u8E, ptr %tuple257, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp261, ptr align 1 %tuple257, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   %call262 = call i1 @_ZN9JsonValueB4jsonB4v0_210literal_atE5SliceI2u8Em5SliceI2u8E(ptr %doc255, i64 %t256, ptr %arg.tmp261)
@@ -11496,7 +11609,7 @@ if.else264:                                       ; preds = %if.else247
   %tuple.field275 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple274, i32 0, i32 0
   store i64 4, ptr %tuple.field275, align 1
   %tuple.field276 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple274, i32 0, i32 1
-  store ptr @.str.59, ptr %tuple.field276, align 1
+  store ptr @.str.70, ptr %tuple.field276, align 1
   %tuple.val277 = load %_Z5SliceI2u8E, ptr %tuple274, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp278, ptr align 1 %tuple274, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   %call279 = call i1 @_ZN9JsonValueB4jsonB4v0_210literal_atE5SliceI2u8Em5SliceI2u8E(ptr %doc272, i64 %t273, ptr %arg.tmp278)
@@ -11930,7 +12043,7 @@ while.exit:                                       ; preds = %if.then, %while.con
   br label %while.cond28
 
 simd.mem.oob:                                     ; preds = %while.body
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.85, i64 %i5, i64 %simd.len)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.100, i64 %i5, i64 %simd.len)
   unreachable
 
 simd.mem.ok:                                      ; preds = %while.body
@@ -11949,7 +12062,7 @@ simd.mem.ok:                                      ; preds = %while.body
   br i1 %simd.inrange16, label %simd.mem.ok18, label %simd.mem.oob17
 
 simd.mem.oob17:                                   ; preds = %simd.mem.ok
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.86, i64 %add8, i64 %simd.len10)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.101, i64 %add8, i64 %simd.len10)
   unreachable
 
 simd.mem.ok18:                                    ; preds = %simd.mem.ok
@@ -12173,6 +12286,17 @@ repeat.body:                                      ; preds = %if.end11, %if.end
   %add = add i8 %as.trunc, 48
   %digits6 = load ptr, ptr %digits1, align 8
   %at7 = load i64, ptr %at, align 8
+  %array.inrange = icmp ult i64 %at7, 20
+  br i1 %array.inrange, label %check.ok, label %array.trap
+
+repeat.exit:                                      ; preds = %if.then10
+  br label %while.cond
+
+array.trap:                                       ; preds = %repeat.body
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.array.at, i64 %at7, i64 20)
+  unreachable
+
+check.ok:                                         ; preds = %repeat.body
   %ptr.add = getelementptr inbounds i8, ptr %digits6, i64 %at7
   store i8 %add, ptr %ptr.add, align 1
   %v8 = load i64, ptr %v, align 8
@@ -12182,16 +12306,13 @@ repeat.body:                                      ; preds = %if.end11, %if.end
   %eq = icmp eq i64 %v9, 0
   br i1 %eq, label %if.then10, label %if.end11
 
-repeat.exit:                                      ; preds = %if.then10
-  br label %while.cond
-
-if.then10:                                        ; preds = %repeat.body
+if.then10:                                        ; preds = %check.ok
   br label %repeat.exit
 
-if.end11:                                         ; preds = %repeat.body
+if.end11:                                         ; preds = %check.ok
   br label %repeat.body
 
-while.cond:                                       ; preds = %while.body, %repeat.exit
+while.cond:                                       ; preds = %check.ok18, %repeat.exit
   %at12 = load i64, ptr %at, align 8
   %lt13 = icmp ult i64 %at12, 20
   br i1 %lt13, label %while.body, label %while.exit
@@ -12200,16 +12321,24 @@ while.body:                                       ; preds = %while.cond
   %field.inplace = getelementptr inbounds nuw %_Z10JsonWriterB4jsonB4v0_2, ptr %0, i32 0, i32 0
   %digits14 = load ptr, ptr %digits1, align 8
   %at15 = load i64, ptr %at, align 8
-  %ptr.add16 = getelementptr inbounds i8, ptr %digits14, i64 %at15
-  %deref = load i8, ptr %ptr.add16, align 1
-  call void @_ZN5ArrayI2u8E3addE2u8(ptr %field.inplace, i8 %deref)
-  %at17 = load i64, ptr %at, align 8
-  %add18 = add i64 %at17, 1
-  store i64 %add18, ptr %at, align 1
-  br label %while.cond
+  %array.inrange16 = icmp ult i64 %at15, 20
+  br i1 %array.inrange16, label %check.ok18, label %array.trap17
 
 while.exit:                                       ; preds = %while.cond
   ret void
+
+array.trap17:                                     ; preds = %while.body
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.array.at.71, i64 %at15, i64 20)
+  unreachable
+
+check.ok18:                                       ; preds = %while.body
+  %ptr.add19 = getelementptr inbounds i8, ptr %digits14, i64 %at15
+  %deref = load i8, ptr %ptr.add19, align 1
+  call void @_ZN5ArrayI2u8E3addE2u8(ptr %field.inplace, i8 %deref)
+  %at20 = load i64, ptr %at, align 8
+  %add21 = add i64 %at20, 1
+  store i64 %add21, ptr %at, align 1
+  br label %while.cond
 }
 
 define linkonce_odr void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %1) {
@@ -12248,7 +12377,7 @@ if.then:                                          ; preds = %entry
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 4, ptr %tuple.field, align 1
   %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.60, ptr %tuple.field1, align 1
+  store ptr @.str.72, ptr %tuple.field1, align 1
   %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -12258,7 +12387,7 @@ if.else:                                          ; preds = %entry
   %tuple.field3 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple2, i32 0, i32 0
   store i64 5, ptr %tuple.field3, align 1
   %tuple.field4 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple2, i32 0, i32 1
-  store ptr @.str.61, ptr %tuple.field4, align 1
+  store ptr @.str.73, ptr %tuple.field4, align 1
   %tuple.val5 = load %_Z5SliceI2u8E, ptr %tuple2, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp6, ptr align 1 %tuple2, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp6)
@@ -12275,7 +12404,7 @@ entry:
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 4, ptr %tuple.field, align 1
   %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.62, ptr %tuple.field1, align 1
+  store ptr @.str.74, ptr %tuple.field1, align 1
   %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
   %arg.tmp = alloca %_Z5SliceI2u8E, align 8
   store %_Z5SliceI2u8E %tuple.val, ptr %arg.tmp, align 1
@@ -12337,14 +12466,22 @@ if.end:                                           ; preds = %entry
   br i1 %le32, label %if.then33, label %if.end34
 
 if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
+  %div.nonzero = icmp ne i64 ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero, label %check.ok, label %div.trap
 
-if.end2:                                          ; preds = %if.then1, %if.then
+if.end2:                                          ; preds = %check.ok, %if.then
   %first_cap3 = load i64, ptr %first_cap, align 8
   %lt = icmp ult i64 %first_cap3, 1
   br i1 %lt, label %if.then4, label %if.end5
+
+div.trap:                                         ; preds = %if.then1
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.83)
+  unreachable
+
+check.ok:                                         ; preds = %if.then1
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
 
 if.then4:                                         ; preds = %if.end2
   store i64 1, ptr %first_cap, align 1
@@ -12398,37 +12535,53 @@ if.end34:                                         ; preds = %if.end
   %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
   call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
   %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
+  %div.nonzero46 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero46, label %check.ok48, label %div.trap47
 
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
+div.trap47:                                       ; preds = %if.end34
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.84)
+  unreachable
 
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
+check.ok48:                                       ; preds = %if.end34
+  %udiv49 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %lt50 = icmp ult i64 %new_capacity45, %udiv49
+  br i1 %lt50, label %if.then51, label %if.end52
 
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
+if.then51:                                        ; preds = %check.ok48
+  %div.nonzero53 = icmp ne i64 ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64), 0
+  br i1 %div.nonzero53, label %check.ok55, label %div.trap54
 
-if.end63:                                         ; preds = %if.then62, %if.end49
+if.end52:                                         ; preds = %check.ok55, %check.ok48
+  %new_capacity57 = load i64, ptr %first_cap, align 8
+  %mul58 = mul i64 %new_capacity57, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call59 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul58, i64 8)
+  %buffer60 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  store ptr %call59, ptr %buffer60, align 8
+  %new_capacity61 = load i64, ptr %first_cap, align 8
+  %capacity62 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 1
+  store i64 %new_capacity61, ptr %capacity62, align 8
+  %field.inplace63 = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 2
+  %deref.recv64 = load ptr, ptr %field.inplace63, align 8
+  %mul65 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
+  %call66 = call ptr @memcpy(ptr %deref.recv64, ptr %buffer25, i64 %mul65)
+  %eq67 = icmp eq i1 %le23, false
+  br i1 %eq67, label %if.then68, label %if.end69
+
+div.trap54:                                       ; preds = %if.then51
+  call void @_Z20scaly_panic_divisionP10const_char(ptr @.div.at.85)
+  unreachable
+
+check.ok55:                                       ; preds = %if.then51
+  %udiv56 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z14JsonWriteFrameB4jsonB4v0_2, ptr null, i32 1) to i64)
+  store i64 %udiv56, ptr %first_cap, align 1
+  br label %if.end52
+
+if.then68:                                        ; preds = %if.end52
+  %call70 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call70)
+  br label %if.end69
+
+if.end69:                                         ; preds = %if.then68, %if.end52
   ret void
 }
 
@@ -12494,7 +12647,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.63, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.75, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -12531,7 +12684,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.64, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.76, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -12628,7 +12781,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.65, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.77, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -12648,7 +12801,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.66, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.78, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13262,7 +13415,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.67, i64 %1, i64 %field.val)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.79, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13404,7 +13557,7 @@ entry:
   br i1 %lt, label %if.then, label %if.end
 
 if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.68, i64 %2, i64 %length)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.80, i64 %2, i64 %length)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13465,7 +13618,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.69, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.81, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13492,7 +13645,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.70, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.82, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13649,7 +13802,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI14JsonWriteFrameB4jsonB4v0_2E, ptr %1, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.71, i64 %2, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.86, i64 %2, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -13904,7 +14057,7 @@ while.exit:                                       ; preds = %while.cond
   br label %if.end42
 
 simd.mem.oob:                                     ; preds = %while.body
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.72, i64 %i53, i64 %simd.cont)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.87, i64 %i53, i64 %simd.cont)
   unreachable
 
 simd.mem.ok:                                      ; preds = %while.body
@@ -13926,7 +14079,7 @@ simd.mem.ok:                                      ; preds = %while.body
   br i1 %simd.inrange65, label %simd.mem.ok67, label %simd.mem.oob66
 
 simd.mem.oob66:                                   ; preds = %simd.mem.ok
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.73, i64 %add59, i64 %simd.len)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.88, i64 %add59, i64 %simd.len)
   unreachable
 
 simd.mem.ok67:                                    ; preds = %simd.mem.ok
@@ -14134,7 +14287,7 @@ while.exit202:                                    ; preds = %while.cond200
   br label %if.end192
 
 simd.mem.oob212:                                  ; preds = %while.body201
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.74, i64 %i205, i64 %simd.cont206)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.89, i64 %i205, i64 %simd.cont206)
   unreachable
 
 simd.mem.ok213:                                   ; preds = %while.body201
@@ -14155,7 +14308,7 @@ simd.mem.ok213:                                   ; preds = %while.body201
   br i1 %simd.inrange227, label %simd.mem.ok229, label %simd.mem.oob228
 
 simd.mem.oob228:                                  ; preds = %simd.mem.ok213
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.75, i64 %add219, i64 %simd.len221)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.90, i64 %add219, i64 %simd.len221)
   unreachable
 
 simd.mem.ok229:                                   ; preds = %simd.mem.ok213
@@ -14296,7 +14449,7 @@ while.exit290:                                    ; preds = %while.cond288
   br label %if.end255
 
 simd.mem.oob300:                                  ; preds = %while.body289
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.76, i64 %i293, i64 %simd.cont294)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.91, i64 %i293, i64 %simd.cont294)
   unreachable
 
 simd.mem.ok301:                                   ; preds = %while.body289
@@ -14318,7 +14471,7 @@ simd.mem.ok301:                                   ; preds = %while.body289
   br i1 %simd.inrange316, label %simd.mem.ok318, label %simd.mem.oob317
 
 simd.mem.oob317:                                  ; preds = %simd.mem.ok301
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.77, i64 %add308, i64 %simd.len310)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.simd.mem.92, i64 %add308, i64 %simd.len310)
   unreachable
 
 simd.mem.ok318:                                   ; preds = %simd.mem.ok301
@@ -14963,7 +15116,7 @@ match.case:                                       ; preds = %entry
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field, align 1
   %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.78, ptr %tuple.field1, align 1
+  store ptr @.str.93, ptr %tuple.field1, align 1
   %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -14977,7 +15130,7 @@ match.case2:                                      ; preds = %match.next
   %tuple.field5 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field5, align 1
   %tuple.field6 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.79, ptr %tuple.field6, align 1
+  store ptr @.str.94, ptr %tuple.field6, align 1
   %tuple.val7 = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -14991,7 +15144,7 @@ match.case8:                                      ; preds = %match.next3
   %tuple.field11 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field11, align 1
   %tuple.field12 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.80, ptr %tuple.field12, align 1
+  store ptr @.str.95, ptr %tuple.field12, align 1
   %tuple.val13 = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -15005,7 +15158,7 @@ match.case14:                                     ; preds = %match.next9
   %tuple.field17 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field17, align 1
   %tuple.field18 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.81, ptr %tuple.field18, align 1
+  store ptr @.str.96, ptr %tuple.field18, align 1
   %tuple.val19 = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -15019,7 +15172,7 @@ match.case20:                                     ; preds = %match.next15
   %tuple.field23 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field23, align 1
   %tuple.field24 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.82, ptr %tuple.field24, align 1
+  store ptr @.str.97, ptr %tuple.field24, align 1
   %tuple.val25 = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -15033,7 +15186,7 @@ match.case26:                                     ; preds = %match.next21
   %tuple.field28 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field28, align 1
   %tuple.field29 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.83, ptr %tuple.field29, align 1
+  store ptr @.str.98, ptr %tuple.field29, align 1
   %tuple.val30 = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -15087,7 +15240,7 @@ entry:
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 2, ptr %tuple.field, align 1
   %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.84, ptr %tuple.field1, align 1
+  store ptr @.str.99, ptr %tuple.field1, align 1
   %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
   %arg.tmp = alloca %_Z5SliceI2u8E, align 8
   store %_Z5SliceI2u8E %tuple.val, ptr %arg.tmp, align 1
@@ -15241,7 +15394,7 @@ if.else:                                          ; preds = %entry
   %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
   store i64 3, ptr %tuple.field, align 1
   %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr @.str.87, ptr %tuple.field1, align 1
+  store ptr @.str.102, ptr %tuple.field1, align 1
   %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %arg.tmp, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
   call void @_ZN10JsonWriterB4jsonB4v0_26appendE5SliceI2u8E(ptr %0, ptr %arg.tmp)
@@ -15464,7 +15617,7 @@ choose.else:                                      ; preds = %entry
 
 choose.when:                                      ; preds = %entry
   %"variant.c_data().ptr" = getelementptr inbounds nuw %_Z9JsonValueB4jsonB4v0_2, ptr %1, i32 0, i32 1
-  store { ptr } { ptr @.sconst.88 }, ptr %arg.tmp, align 1
+  store { ptr } { ptr @.sconst.103 }, ptr %arg.tmp, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %0, ptr %arg.tmp)
   br label %choose.end
 
@@ -15474,12 +15627,12 @@ choose.when1:                                     ; preds = %entry
   br i1 %variant.val, label %if.then, label %if.else
 
 if.then:                                          ; preds = %choose.when1
-  store { ptr } { ptr @.sconst.89 }, ptr %arg.tmp3, align 1
+  store { ptr } { ptr @.sconst.104 }, ptr %arg.tmp3, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %0, ptr %arg.tmp3)
   br label %if.end
 
 if.else:                                          ; preds = %choose.when1
-  store { ptr } { ptr @.sconst.90 }, ptr %arg.tmp4, align 1
+  store { ptr } { ptr @.sconst.105 }, ptr %arg.tmp4, align 1
   call void @_ZN13StringBuilder6appendE6String(ptr %0, ptr %arg.tmp4)
   br label %if.end
 
@@ -15654,6 +15807,9 @@ declare void @_ZN6StringC1Ev(ptr)
 
 ; Function Attrs: cold noinline noreturn
 declare void @_Z16scaly_panic_sizeP10const_charmm(...) #0
+
+; Function Attrs: cold noinline noreturn
+declare void @_Z20scaly_panic_divisionP10const_char(ptr) #0
 
 declare ptr @_Z3getPv(ptr)
 

@@ -1,0 +1,11 @@
+; Gate: a store below a fixed-size array; it wrote over what lay there.
+; expect-rc: 15
+; expect-out: array[]: index out of bounds
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    var b int[2]
+    b[argc - 2] := 7
+    print "`b[0]`"
+    0
+}

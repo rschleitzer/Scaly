@@ -92,6 +92,7 @@ define SizeOverflowFault (added: size_t, length: size_t)
 define OutOfMemoryFault (what: pointer[const_char], bytes: size_t)
 define ResourceExhaustedFault (what: pointer[const_char], requested: size_t)
 define DeadlockFault (what: pointer[const_char])
+define DivisionByZeroFault (where: pointer[const_char])
 
 define RuntimeFault union
 (
@@ -101,7 +102,8 @@ define RuntimeFault union
     SizeOverflow: SizeOverflowFault,
     OutOfMemory: OutOfMemoryFault,
     ResourceExhausted: ResourceExhaustedFault,
-    Deadlock: DeadlockFault
+    Deadlock: DeadlockFault,
+    DivisionByZero: DivisionByZeroFault
 )
 
 define OpaqueFile()

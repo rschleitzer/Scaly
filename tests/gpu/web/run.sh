@@ -92,10 +92,9 @@ NODE=$(tools/node.sh) || { echo "gpu-web: SKIP (no node that starts)"; exit 0; }
 
 # the programs whose loops the card must run where it is forced
 ON="nested reductions shapes integers32 relaxed gate canvas"
-# the programs that do not end under wasm as they end natively: fault_soft
-# divides by zero, which has no result -- this machine's processor answers
-# 0, wasm stops the program. With and without the card it must end alike.
-UNLIKE="fault_soft"
+# the programs that do not end under wasm as they end natively: none is known
+# since an integer division asks its divisor on every target
+UNLIKE=""
 
 T=$(mktemp -d "${TMPDIR:-/tmp}/scaly_gpu_web.XXXXXX") || exit 1
 trap 'rm -rf "${T:?}"' EXIT

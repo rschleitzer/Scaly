@@ -447,9 +447,11 @@
         <code>Vector[int]</code> bindet also <code>T</code>, und gegen
         <code>Array[int]</code> bindet es nichts. Der Durchgang nimmt den
         Kandidaten, wenn jeder Typparameter der Funktion gebunden ist
-        (<function>parameters_named_in</function>); er fragt nicht, ob zwei
-        Positionen, die denselben Parameter binden, ihn gleich binden: Es
-        gilt die erste. Dann lässt
+        (<function>parameters_named_in</function>); binden
+        zwei Positionen denselben Parameter, gilt die erste, und
+        <function>report_instance_arg_types</function> vergleicht alle
+        Argumente mit den Parametern der Instanz
+        (<xref linkend="dev-planner-must-arguments"/>). Dann lässt
         <function>generic_instance_match</function> die Routine
         <function>instantiate_generic_function</function> die Bindungen an
         die Stelle der geltenden setzen und
@@ -1771,18 +1773,26 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         (<function>refine_static_overload</function>,
         <function>report_static_arg_types</function>) und gemeldet, wenn die
         Anzahl falsch ist; und ein Aufruf an einem Empfänger zählt den
-        Empfänger zu seinen Argumenten. Eine neue Art, einen Aufruf
+        Empfänger zu seinen Argumenten. Die Argumente einer generischen
+        Funktion werden mit den Parametern ihrer Instanz verglichen
+        (<function>report_instance_arg_types</function>), weil die Inferenz
+        nur auf die Positionen sieht, die einen Typparameter nennen, und
+        dort auf die erste. Eine neue Art, einen Aufruf
         aufzulösen, die nicht durch die Durchgänge geht, muss denselben
         Vergleich anstellen.</para>
       <para>Das sichern
         <filename>tests/regress/xfail_method_arg_type.scaly</filename>,
         <filename>tests/regress/xfail_static_arg_type.scaly</filename>,
-        <filename>tests/regress/xfail_static_call_arity.scaly</filename>
+        <filename>tests/regress/xfail_static_call_arity.scaly</filename>,
+        <filename>tests/regress/xfail_receiver_arity.scaly</filename>,
+        <filename>tests/regress/xfail_generic_two_types.scaly</filename>,
+        <filename>tests/regress/xfail_generic_two_types_written.scaly</filename>
         und
-        <filename>tests/regress/xfail_receiver_arity.scaly</filename>; was
+        <filename>tests/regress/xfail_generic_plain_argument.scaly</filename>; was
         eine solche Prüfung nicht ablehnen darf – sie lehnt leicht auch
-        richtige Aufrufe ab –, sichert
-        <filename>tests/regress/method_arg_type_ok.scaly</filename>.</para>
+        richtige Aufrufe ab –, sichern
+        <filename>tests/regress/method_arg_type_ok.scaly</filename> und
+        <filename>tests/regress/generic_one_type.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-construction">
@@ -2019,6 +2029,30 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/generic_member_call.scaly</filename>
         und
         <filename>tests/regress/xfail_generic_endless.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-owner">
+      <title>Eine Instanz gehört in den Namensraum ihrer Deklaration, gleich wie sie aufgerufen wird</title>
+      <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>der Eigentümer einer Instanz</secondary></indexterm>Eine generische Routine eines Namensraums wird über ihn
+        aufgerufen, mit ihrem bloßen Namen hinter einem <code>use</code>
+        oder von innen. <function>generic_free_match</function> gibt der
+        Instanz eines Aufrufs mit bloßem Namen ihren Namensraum als
+        Eigentümer; so findet ihr Rumpf seine Nachbarn, und ihr Symbol sagt,
+        woher sie ist. Als freie Funktion benannt, wären zwei Routinen
+        desselben Namens in zwei Namensräumen ein einziges Symbol, und jeder
+        Aufruf käme bei dem Rumpf an, der übrig bleibt.
+        <function>siblings_first</function> stellt die Routinen des
+        Namensraums, in dem der Aufruf steht, vor die, die ein
+        <code>use</code> nennt.</para>
+      <para>Jedes Package, das eine solche Routine aufruft, definiert die
+        Instanz. <function>tool.is_instance_symbol</function> muss sie als
+        solche erkennen, an den Namen, die
+        <function>generic_function_names</function> aufzählt; sonst wird ein
+        Programm mit zwei solchen Packages abgelehnt.</para>
+      <para>Das sichern
+        <filename>tests/regress/generic_two_namespaces.scaly</filename> und
+        der Teil <literal>instances</literal> von
+        <filename>tests/tool/run.sh</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-parameter">

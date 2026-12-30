@@ -1,0 +1,15 @@
+; Gate: a vector divided by one with a lane that is zero: asked for all lanes
+; at once (trap_division_zero.scaly, division_lanes_ok.scaly).
+; expect-rc: 26
+; expect-out: integer division by zero in _Z4part
+
+function part(a: i32x4, b: i32x4) returns i32x4
+    a / b
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    let b i32x4(1 as i32, 2 as i32, (argc - 1) as i32, 4 as i32)
+    let q part(i32x4.splat(8 as i32), b)
+    print "`q[0]`"
+    0
+}

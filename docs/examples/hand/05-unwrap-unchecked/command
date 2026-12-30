@@ -1,1 +1,1 @@
-scaly run unwrap.scaly > /dev/null
+scaly run unwrap.scaly

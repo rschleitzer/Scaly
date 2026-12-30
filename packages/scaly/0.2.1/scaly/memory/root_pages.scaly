@@ -213,6 +213,7 @@ procedure scaly_panic_size_jump(what: pointer[const_char], added: size_t, length
 procedure scaly_panic_oom_jump(what: pointer[const_char], bytes: size_t, code: i32) returns i32 extern
 procedure scaly_panic_resource_jump(what: pointer[const_char], requested: size_t, code: i32) returns i32 extern
 procedure scaly_panic_deadlock_jump(what: pointer[const_char], code: i32) returns i32 extern
+procedure scaly_panic_division_jump(where: pointer[const_char], code: i32) returns i32 extern
 function scaly_panic_last_code() returns i32 extern
 
 ; Raise a fault again on THIS thread, with the kind and words a worker
@@ -1289,6 +1290,27 @@ procedure scaly_region_adopt_drain(mutable host: ref[Page], mutable head: pointe
 ; the scaly_release_frame calls of the skipped frames never run. That is
 ; exactly what this replaces -- and it is safe because those frames are gone
 ; with the stack they lived on, so nothing can release the same page twice.
+
+; An integer division or remainder whose divisor is zero. The processors do not
+; agree on it -- one answers 0, one kills the process, one stops the machine --,
+; and to LLVM it is undefined, so the compiler asks before it divides
+; (Emitter.emit_divisor_check#). Its own condition, its own status.
+mutable panic_division_count: i64 0
+
+function scaly_panic_division_count() returns i64
+    panic_division_count
+
+procedure scaly_panic_division(mutable where: pointer[const_char])
+{
+    panic_division_count := panic_division_count + 1
+
+    scaly_panic_division_jump(where, 26 as i32)
+
+    scaly_eputs("Scaly: integer division by zero in ")
+    scaly_eputs(where)
+    scaly_eputnl()
+    exit 26
+}
 
 ; A failure whose kind no `when` arm of the `try` that caught it names, where
 ; the `try` has no `else`: it was not meant for this catcher, and goes on as if

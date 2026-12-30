@@ -96,8 +96,8 @@ exit status 3</screen>
           </row>
           <row>
             <entry>15</entry>
-            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, and likewise <code>Vector[]</code> and <code>Slice[]</code>, and <code>at</code> and <code>put</code> of the three, as in <computeroutput>Vector.put:</computeroutput></entry>
-            <entry>an index outside its container</entry>
+            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, <code>array[]</code> for an array of fixed size, and likewise <code>Vector[]</code> and <code>Slice[]</code>, and <code>at</code> and <code>put</code> of the three, as in <computeroutput>Vector.put:</computeroutput></entry>
+            <entry>an index outside its container or its array</entry>
             <entry><code>OutOfBounds</code></entry>
           </row>
           <row>
@@ -115,7 +115,7 @@ exit status 3</screen>
           <row>
             <entry>21</entry>
             <entry><computeroutput>Scaly: null unwrapped as ref in</computeroutput></entry>
-            <entry><code>as ref[T]</code> met a null</entry>
+            <entry><code>as ref[T]</code> met a null, or <code>unwrap()</code> an option that is nothing</entry>
             <entry><code>NullReference</code></entry>
           </row>
           <row>
@@ -129,6 +129,12 @@ exit status 3</screen>
             <entry><computeroutput>Page.allocate_oversized: out of memory asking for</computeroutput>; <code>Page.create_stack_bucket</code>, <code>Page.create_heap_bucket</code> or <code>Region.deserialize</code> may stand in the place of the first name</entry>
             <entry>the system gave no more memory</entry>
             <entry><code>OutOfMemory</code></entry>
+          </row>
+          <row>
+            <entry>26</entry>
+            <entry><computeroutput>Scaly: integer division by zero in</computeroutput></entry>
+            <entry>an integer division, or the remainder of one, by zero</entry>
+            <entry><code>DivisionByZero</code></entry>
           </row>
           <row>
             <entry>103</entry>
@@ -274,6 +280,10 @@ print "`third_or_zero(a)`"</programlisting>
           <row>
             <entry><code>Deadlock</code></entry>
             <entry><code>what</code></entry>
+          </row>
+          <row>
+            <entry><code>DivisionByZero</code></entry>
+            <entry><code>where</code>: the routine, as a C string</entry>
           </row>
         </tbody>
       </tgroup>
@@ -591,7 +601,7 @@ exit status 15</screen>
 
   <section xml:id="failures-not-caught">
     <title>What Cannot Be Caught</title>
-    <para><indexterm><primary>segmentation fault</primary></indexterm>A <code>try</code> catches the seven kinds of
+    <para><indexterm><primary>segmentation fault</primary></indexterm>A <code>try</code> catches the eight kinds of
       <xref linkend="failures-catch"/>. The other failures Scaly notices
       — those the table of statuses calls not caught — end the program
       whatever <code>try</code> stands around them. And where the system
@@ -631,23 +641,35 @@ let more big + 1
 let zero 0.0
 print "`more` and `1.0 / zero`"</programlisting>
 <screen>-9223372036854775808 and inf</screen>
-    <para>An integer that grows beyond its type wraps around; a
-      floating-point division by zero answers infinity. Two more have
-      no result worth the name. An <emphasis>integer</emphasis> division
-      by zero is not checked: on the machine this book's programs ran
-      on, a program that divided 7 by a zero went on and printed a
-      different number at each run. And <code>unwrap()</code> on an
-      option that is nothing is not checked either: on an
-      <code>Option[int]</code> that was <code>None</code> it answered a
-      number without meaning, and the program ran on. Test a divisor
-      that can be zero, and ask an option with <code>is_none()</code>,
-      or give <code>unwrap_or</code> the value to answer in its
-      place.</para>
-    <para>Nor is every index checked. The check of
-      <xref linkend="failures-stops"/> is that of the three containers;
-      the index of a fixed-size array, <code>var buf int[2]</code>, is
-      not checked: a program that read <code>buf[5]</code> went on with
-      whatever lay behind the array, a number without meaning.</para>
+    <para>An integer that grows beyond its type wraps around, and so does
+      the smallest number of a type divided by <code>-1</code>; a
+      floating-point division by zero answers infinity.</para>
+    <para><indexterm><primary>division by zero</primary></indexterm>An <emphasis>integer</emphasis> division by zero has no
+      result to run on with, and is a failure like those of
+      <xref linkend="failures-stops"/>. So are <code>unwrap()</code> on an
+      option that is nothing and the index of a fixed-size array that lies
+      outside it:</para>
+    <programlisting>function share(total: int, heads: int) returns int
+    total / heads
+
+function share_or_nothing(total: int, heads: int) returns int
+{
+    try let s share(total, heads)
+        when d: DivisionByZero
+            return 0
+    s
+}
+
+print "`share_or_nothing(7, 0)`"
+print "`share(7, 0)`"</programlisting>
+<screen>$ scaly run share.scaly || echo "exit status $?"
+Scaly: integer division by zero in _Z5shareii
+0
+exit status 26</screen>
+    <para>What stays unnoticed is an access through a pointer: a
+      <code>pointer[T]</code>, one taken from an array too, does not know
+      how many elements lie behind it, and <code>p[i]</code> reads what is
+      there. A <code>Slice</code> knows, and is checked.</para>
   </section>
 
 </chapter>

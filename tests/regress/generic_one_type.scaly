@@ -1,0 +1,41 @@
+; Control for xfail_generic_two_types.scaly and its kin: the first argument
+; that names a type parameter decides its type, and what an instance of that
+; type takes is what any function takes -- a constant fits it, a narrower
+; integer widens, a value of the referred type fills a reference.
+;
+; Expected: PASS
+
+define Rec(a: int)
+
+function second[T](a: T, b: T) returns T
+    b
+function size_of_both[T](v: Vector[T], x: T) returns int
+    (v.length as int) * 10 + (sizeof T as int)
+function read[T](x: T, r: ref[Rec]) returns int
+    r.a
+function text[T](x: T, s: Slice[u8]) returns int
+    s.length as int
+
+function check() returns int
+{
+    let u 200 as u8
+    let f 1.5 as f32
+    if second(1, u) <> 200: return 1
+    if (second(u, 1) as int) <> 1: return 2
+    if second(2.5, f) <> 1.5: return 3
+    if second(f, 2.5) <> (2.5 as f32): return 4
+    if second[f64](1.5, 2.5) <> 2.5: return 5
+    if (second[u8](1, 2) as int) <> 2: return 6
+    if size_of_both(Vector[u8](2), 1) <> 21: return 7
+    let rec Rec(4)
+    if read(1, rec) <> 4 or read(1, &rec) <> 4: return 8
+    if text(1, "abcd") <> 4: return 9
+    if second("x", "abc").length() <> (3 as size_t): return 10
+    0
+}
+
+let n check()
+if n = 0
+    print "PASS"
+else
+    print "FAIL `n`"

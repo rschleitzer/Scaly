@@ -72,6 +72,8 @@
 #              of a package carries its package (Emitter.tag_packages#) --
 #              before, they were refused (and before that the three routes
 #              gave three different answers at rc 0)
+#   instances  two packages use one generic member of a third: each defines
+#              the instance, and that is no clash
 #   twobox     two packages hand out a record of one name with other fields:
 #              a program holds both, with and without a `use` of one, on
 #              all three routes; one package's handed to the other is refused
@@ -634,6 +636,27 @@ for route in "run main.scaly" "build main.scaly -o $TMP/col_a$SCALY_EXE" "build 
     *col_b*) [ "$rc" = 0 ] && out=$("$TMP/col_b$SCALY_EXE") ;;
   esac
   [ "$out" = "2 101 2 101 1 10 2 32 96" ] && ok || bad "collide, names apart (${route%% *}): rc=$rc got '$(echo "$out" | head -1)'"
+done
+
+# instances: two packages that each use a generic routine a third declares in a
+# namespace and in a record define its instance each, from one source -- that is
+# no symbol two packages both define
+ins="$TMP/instances"
+mkdir -p "$ins/packages/core/0.1.0"
+printf 'define Kit\n{\n    function kind[T](x: T) returns int\n        base() + (sizeof T as int)\n    function base() returns int\n        10\n}\n\ndefine Tally(n: int)\n{\n    function plus[T](this, x: T) returns int\n        n + (sizeof T as int)\n}\n' > "$ins/packages/core/0.1.0/core.scaly"
+for p in alpha beta; do
+  mkdir -p "$ins/packages/$p/0.1.0"
+  printf 'package core 0.1.0\n\nuse core.Kit.kind\nuse core.Kit\nuse core.Tally\n\nfunction %s_bare(n: int) returns int\n    kind(n)\n\nfunction %s_named(n: int) returns int\n    Kit.kind(n)\n\nfunction %s_method(n: int) returns int\n    Tally(1).plus(n)\n' $p $p $p > "$ins/packages/$p/0.1.0/$p.scaly"
+done
+printf 'package alpha 0.1.0\npackage beta 0.1.0\n\nuse alpha.alpha_bare\nuse alpha.alpha_named\nuse alpha.alpha_method\nuse beta.beta_bare\nuse beta.beta_named\nuse beta.beta_method\n\nprint "`alpha_bare(1)` `beta_bare(1)` `alpha_named(1)` `beta_named(1)` `alpha_method(1)` `beta_method(1)`"\n' > "$ins/main.scaly"
+for route in "run main.scaly" "build main.scaly -o $TMP/ins_a$SCALY_EXE" "build main.scaly --release -o $TMP/ins_b$SCALY_EXE"; do
+  # shellcheck disable=SC2086
+  out=$(cd "$ins" && SCALY_HOME="$here" "$scaly_abs" $route 2>&1); rc=$?
+  case "$route" in
+    *ins_a*) [ "$rc" = 0 ] && out=$("$TMP/ins_a$SCALY_EXE") ;;
+    *ins_b*) [ "$rc" = 0 ] && out=$("$TMP/ins_b$SCALY_EXE") ;;
+  esac
+  [ "$out" = "18 18 18 18 9 9" ] && ok || bad "instances (${route%% *}): rc=$rc got '$(echo "$out" | head -1)'"
 done
 
 # twobox: two packages each HAND OUT a record of one name with other fields.

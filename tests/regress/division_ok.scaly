@@ -1,0 +1,80 @@
+; The control of trap_division_zero and its siblings: divisions that are right
+; stay as they are, in every width and sign; the smallest number divided by -1
+; wraps, as every sum does (x86_64 ended the process there); and a division by
+; zero is a failure like the others: caught by its arm, by no other, counted.
+; Expected: PASS
+
+define PER_LINE: int 0
+
+function lines(n: int) returns int
+{
+    if PER_LINE = 0
+        return n
+    n / PER_LINE
+}
+
+function part(a: int, b: int) returns int
+    a / b
+
+function rest(a: int, b: int) returns int
+    a % b
+
+function narrow(a: i32, b: i32) returns i32
+    a / b
+
+function caught(a: int, b: int) returns int
+{
+    try let q part(a, b)
+        when n: NullReference: return 0 - 1
+        when d: DivisionByZero
+        {
+            if String(d.where).starts_with("_Z4part") = false
+                return 0 - 2
+            return 100
+        }
+    q
+}
+
+function outside(a: int, b: int) returns int
+{
+    try let q caught_wrongly(a, b)
+        when d: DivisionByZero: return 200
+    q
+}
+
+function caught_wrongly(a: int, b: int) returns int
+{
+    try let q rest(a, b)
+        when o: OutOfBounds: return 0 - 3
+    q
+}
+
+procedure run(minus: int) returns int
+{
+    let low: int (0 - 9223372036854775807) + minus
+    if part(low, minus) <> low or rest(low, minus) <> 0
+        return 1
+    if part(7, minus) <> 0 - 7 or rest(7, minus) <> 0
+        return 2
+    if part(0 - 7, 2) <> 0 - 3 or rest(0 - 7, 2) <> 0 - 1
+        return 3
+    let low32: i32 (0 - 2147483647 + minus) as i32
+    if narrow(low32, minus as i32) <> low32
+        return 4
+    if lines(6) <> 6 or 7 / 2 <> 3 or part(20, 3) / 4 <> 1
+        return 8
+    let before Region.panic_division_count()
+    if caught(7, 0) <> 100 or caught(8, 2) <> 4
+        return 5
+    if outside(7, 0) <> 200
+        return 6
+    if Region.panic_division_count() - before <> 2
+        return 7
+    0
+}
+
+let answer run(0 - 1)
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

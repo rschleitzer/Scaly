@@ -1,0 +1,60 @@
+; The control of trap_array_index: the last element, a narrow and an unsigned
+; index, an index that is itself read from an array, a constant array; a
+; pointer taken from an array has no length and is not asked; and the address
+; one behind an array may be taken.
+; Expected: PASS
+
+define TABLE: int[] [5, 6, 7]
+
+function sum_of(p: pointer[int], n: int) returns int
+{
+    var s 0
+    var i 0
+    while i < n
+    {
+        s := s + p[i]
+        i := i + 1
+    }
+    s
+}
+
+procedure run(three: int) returns int
+{
+    var b int[4]
+    var i 0
+    while i < 4
+    {
+        b[i] := i
+        i := i + 1
+    }
+    if b[three] <> 3 or b[three as u8] <> 3 or b[three as size_t] <> 3
+        return 1
+    if b[b[three]] <> 3
+        return 2
+    if TABLE[three - 1] <> 7
+        return 3
+    if sum_of(&b[0], 4) <> 6
+        return 4
+    let p &b[2]
+    let q p as pointer[int]
+    if q[0 - 1] <> 1 or q[1] <> 3
+        return 5
+    let first &b[0]
+    let behind &b[4]
+    if (behind as int) - (first as int) <> 32
+        return 6
+    try let x b[three + 1]
+        when o: OutOfBounds
+        {
+            if o.index <> 4 or o.length <> 4
+                return 7
+            return 0
+        }
+    8
+}
+
+let answer run(3)
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

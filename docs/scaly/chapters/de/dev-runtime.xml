@@ -105,7 +105,7 @@
       <function>scaly_aligned_alloc</function> und
       <function>scaly_aligned_free</function> –, und sie definiert die
       Typen, in denen ein abgefangener Laufzeitfehler übergeben wird:
-      <classname>RuntimeFault</classname> und dessen sieben Records
+      <classname>RuntimeFault</classname> und dessen acht Records
       (<xref linkend="dev-runtime-failure-kinds"/>). Eine Größe der C-Seite
       ist dort <code>c_size</code>, und ein <code>int</code> von C ist
       <code>i32</code>; den Grund nennt
@@ -541,7 +541,7 @@
         Region, die von einem anderen Rechner empfangen wurde, der Allokator,
         der keinen Speicher findet, der Scheduler, der nichts findet, was
         laufen kann. Jede ruft einen Helfer auf und tut sonst nichts.</para>
-      <para><indexterm><primary><methodname>Emitter.emit_null_unwrap_trap</methodname></primary></indexterm>Drei Prüfungen setzt der Compiler selbst ein.
+      <para><indexterm><primary><methodname>Emitter.emit_null_unwrap_trap</methodname></primary></indexterm>Sechs Prüfungen setzt der Compiler selbst ein.
         <methodname>Emitter.emit_null_unwrap_trap</methodname> steht an jedem
         <code>x as ref[T]</code> über einem Wert, der null sein darf: ein
         Vergleich, ein Sprung in einen Block, der
@@ -549,11 +549,33 @@
         Routine als konstanter Zeichenkette aufruft, und
         <code>unreachable</code>. Die Prüfung steht dort und nicht in einer
         Zugriffsroutine, weil die Typumwandlung die einzige Stelle ist, an der
-        behauptet wird: „Das ist nicht null.“ Die beiden anderen gelten einem
+        behauptet wird: „Das ist nicht null.“ Zwei weitere gelten einem
         Index in die Spuren (Lanes) eines SIMD-Werts und dem Laden oder
         Speichern eines SIMD-Werts in einem Container: Sie stehen in Code, den
         der Emitter schreibt und der dasselbe
         <function>scaly_panic_oob</function> aufruft wie die Container.</para>
+      <para><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>Die übrigen drei stehen dort, wo die Operation selbst keine Antwort
+        hat. <methodname>Emitter.emit_divisor_check</methodname> fragt einen
+        Divisor, ob er null ist, die Spuren eines Vektors alle auf einmal:
+        arm64 antwortet dort 0, x86_64 beendet den Prozess, WebAssembly das Modul, und für LLVM
+        ist das Ergebnis undefiniert. (Ebenso undefiniert ist für LLVM die
+        kleinste Zahl, geteilt durch <code>-1</code>;
+        <methodname>Emitter.emit_signed_division</methodname> lässt sie ans
+        andere Ende des Wertebereichs springen, ohne anzuhalten.) Weiß LLVM,
+        dass ein Divisor nicht null ist, fällt die Frage weg, sodass
+        <code>n / 10</code> im Modul keine hat; eine Null, die als Divisor
+        dasteht, lehnt der Planner ab
+        (<methodname>Planner.report_zero_divisor</methodname>).
+        <code>unwrap()</code> einer Option fragt wie die Typumwandlung, nach
+        null oder nach der Kennung der Union
+        (<methodname>Emitter.emit_none_trap</methodname>). Und
+        <methodname>Emitter.emit_array_address</methodname> fragt nach dem
+        Index eines Arrays fester Größe, das es an seinem eigenen Namen
+        erkennt: Ein Pointer, der von dem Array genommen ist, hat keine Länge
+        und wird nicht gefragt. Ein Kernel für eine Grafikkarte fragt seinen
+        Divisor dasselbe und setzt sein Flag (<xref linkend="scaling-gpu"/>).
+        Der C++-Emitter schreibt diese letzten drei, mit Templates, die
+        dieselben Helfer aufrufen, und die ersten drei nicht.</para>
       <para>Dass eine Prüfung wenig kostet, beruht auf zwei Attributen, die
         der Emitter einem Helfer überall gibt, wo ein Modul ihn deklariert
         (<methodname>Emitter.mark_noreturn_callee</methodname>). Das eine ist
@@ -574,7 +596,7 @@
       <para><indexterm significance="preferred"><primary><function>scaly_panic_oob</function></primary></indexterm><indexterm><primary>Laufzeitfehler</primary><secondary>die Helfer</secondary></indexterm>Jede Art von Laufzeitfehler, die sich abfangen lässt, hat einen
         Helfer in
         <filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>,
-        und alle sieben haben dieselben vier Schritte in dieser Reihenfolge
+        und alle acht haben dieselben vier Schritte in dieser Reihenfolge
         (das Schreiben der Meldung ist hier gekürzt):</para>
       <programlisting language="scaly">procedure scaly_panic_oob(mutable what: pointer[const_char], index: size_t, length: size_t)
 {
@@ -682,11 +704,17 @@
               <entry><function>scaly_panic_deadlock</function></entry>
               <entry>dem Scheduler: Nichts kann weiterlaufen</entry>
             </row>
+            <row>
+              <entry><code>DivisionByZero</code>: <property>where</property></entry>
+              <entry>26</entry>
+              <entry><function>scaly_panic_division</function></entry>
+              <entry>eine ganzzahlige Division oder deren Rest, wenn der Divisor null ist; <property>where</property> ist der Symbolname der Routine</entry>
+            </row>
           </tbody>
         </tgroup>
       </table>
-      <para>Die ersten fünf haben je einen Status, der im Helfer steht. Die
-        letzten beiden Helfer nehmen den Status als Parameter. Hinter den
+      <para>Sechs haben je einen Status, der im Helfer steht. Die Helfer
+        einer verweigerten Ressource und eines Deadlocks nehmen den Status als Parameter. Hinter den
         Stellen, an denen eine Ressource verweigert wird, stehen verschiedene
         Bedingungen, und nur der Status sagt, welche es war; die drei Stellen
         eines Deadlocks übergeben alle 106.</para>
@@ -1183,7 +1211,7 @@ the program goes on
         <filename>packages/scaly/0.2.1/scaly/memory/panic.c</filename>
         schreibt dieselben Zahlen als Konstanten aus
         (<constant>SCALY_FAULT_OUT_OF_BOUNDS</constant> 0 bis
-        <constant>SCALY_FAULT_DEADLOCK</constant> 6). Eine neue Art wird in
+        <constant>SCALY_FAULT_DIVISION</constant> 7). Eine neue Art wird in
         beiden Dateien angehängt, in derselben Reihenfolge, mit einem Fall in
         <function>scaly_panic_fill</function> für ihren Record. Der Planner
         und der Emitter lesen die Union und kennen keine Art; der Compiler
@@ -1212,8 +1240,10 @@ the program goes on
         <function>scaly_panic_mark</function> und
         <function>scaly_panic_unwind_to</function> unter ihrem Namen. Ebenso
         deklariert der Emitter <methodname>TaskGroup.cancel_word</methodname>,
-        <function>scaly_panic_oob</function> für die Prüfungen, die er selbst
-        schreibt, und <function>scaly_eputs</function> für die Zeile von
+        <function>scaly_panic_oob</function> und
+        <function>scaly_panic_division</function> für die Prüfungen, die er
+        selbst schreibt (der C++-Emitter nennt diese beiden und
+        <function>scaly_panic_null</function> ebenso), und <function>scaly_eputs</function> für die Zeile von
         <methodname>Emitter.emit_jit_missing</methodname>. Ein kodierter Name
         enthält die Typen der Parameter. Wer einen Parameter einer dieser
         Routinen ändert, ändert den Namen, und das Literal passt nicht
@@ -1674,8 +1704,8 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <listitem>
           <para>Die Testprogramme mit Namen <filename role="made">trap_…</filename>:
             Jede Prüfung beendet den Prozess mit ihrem Status und ihrer
-            Meldung. Die mit Namen <filename role="made">try_…</filename>: Fünf der
-            sieben Arten werden abgefangen (eine verweigerte Ressource und ein
+            Meldung. Die mit Namen <filename role="made">try_…</filename>: Sechs der
+            acht Arten werden abgefangen (eine verweigerte Ressource und ein
             Deadlock stehen bei den Fibers), von einem Zweig und von einem
             <code>else</code>, mit den Feldern des Records, den lokalen
             Variablen der abfangenden Routine und den Regionen danach.

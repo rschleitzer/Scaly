@@ -1,0 +1,8 @@
+; A parameter that is no type parameter is held against its argument as well.
+; (what stays legal: generic_one_type.scaly)
+; xfail: argument type mismatch for count: argument 2 is f64, expected int
+
+function count[T](x: T, n: int) returns int
+    n
+
+print "`count(1, 2.5)`"

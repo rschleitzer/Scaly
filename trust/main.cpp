@@ -64,6 +64,14 @@ void* scaly_rt_page_get(void* a) asm("_Z3getPv");
 uint8_t* scaly_rt_string_buffer(void* s) asm("_ZN6String10get_bufferEv");
 static inline const char* scaly_rt_cstr(void* s) { const char* b = (const char*)scaly_rt_string_buffer(s); return b ? b : ""; }
 void* scaly_rt_allocate(void* page, uint64_t size, uint64_t align) asm("_ZN4Page8allocateEmm");
+void scaly_rt_no_divisor(const char* w) asm("_Z20scaly_panic_divisionP10const_char");
+void scaly_rt_nothing(const char* w) asm("_Z16scaly_panic_nullP10const_char");
+void scaly_rt_outside(const char* w, uint64_t i, uint64_t n) asm("_Z15scaly_panic_oobP10const_charmm");
+template <class T> static inline T scaly_quotient(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)(0 - (uint64_t)l); return (T)(l / r); }
+template <class T> static inline T scaly_remainder(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)0; return (T)(l % r); }
+template <class P> static inline P scaly_there(P p, const char* w) { if (p == nullptr) scaly_rt_nothing(w); return p; }
+template <class U> static inline const U& scaly_some(const U& u, const char* w) { if (u.tag != 0) scaly_rt_nothing(w); return u; }
+template <class T> static inline T* scaly_element(T* a, int64_t i, uint64_t n) { if ((uint64_t)i >= n) scaly_rt_outside("array[]", (uint64_t)i, n); return a + i; }
 struct scaly_frame_guard { scaly_frame f; ~scaly_frame_guard() { scaly_rt_release_frame(&f); } };
 
 
@@ -93,7 +101,7 @@ int main(int argc, char** argv)
 
 extern "C" int64_t scaly_build_stamp()
 {
-    return (int64_t)327867837847170082ULL;
+    return (int64_t)8234649605052354841ULL;
 }
 
 extern "C" uint64_t scaly_build_traits()

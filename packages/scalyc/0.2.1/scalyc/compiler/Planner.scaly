@@ -7918,8 +7918,28 @@ define Planner
                 this.ns_probe_note("function", f.name)
         }
 
-        ; The names of the generic free functions this compilation knows, one
-        ; per line as `g <name>`. An instance of one is a symbol of its own,
+        ; name_generic_members#: the generic ones among `members`, for
+        ; generic_function_names#
+        procedure name_generic_members(this: Planner, members: Vector[Member], mutable sb: StringBuilder)
+        {
+            for m in members
+                choose m
+                    when f: Function
+                    {
+                        if f.parameters.length > 0
+                        {
+                            sb.append "g "
+                            sb.append f.name
+                            sb.append "\n"
+                        }
+                    }
+                    else
+                        0
+        }
+
+        ; The names of the generic functions this compilation knows -- free
+        ; ones, a namespace's, a record's and a union's --, one per line as
+        ; `g <name>`. An instance of one is a symbol of its own,
         ; named <name><encoded types>, and every package that uses it defines
         ; it -- which is how tool.check_definitions# tells such a symbol from a
         ; function two packages each wrote.
@@ -7937,6 +7957,16 @@ define Planner
                     sb.append "\n"
                 }
                 i := i + 1
+            }
+            for entry in concepts
+            {
+                choose entry.value.definition
+                    when st: Structure
+                        this.name_generic_members(st.members, sb)
+                    when un: Union
+                        this.name_generic_members(un.members, sb)
+                    else
+                        0
             }
             sb.to_string()
         }
@@ -10836,7 +10866,7 @@ define Planner
                 bind_arr.add(KeyValuePair[String, PlannedType](gp.name, st))
             }
             let bindings Vector[KeyValuePair[String, PlannedType]](bind_arr)
-            let made this.generic_instance_match(f, null, null, bindings)
+            let made this.generic_free_match(f, bindings)
             if made = null
                 return m
             ; the instance's symbol carries its type arguments in its name
@@ -11069,6 +11099,32 @@ define Planner
                 }
             var held Vector[PlannedType](params)
             MethodMatch^this(null, inst.mangled_name, inst_return, &held, inst.page_parameter <> null, inst.can_throw, inst.throws_type, false, takes_this, false, 0, 0)
+        }
+
+        ; generic_free_match#: generic_instance_match# for a routine called by
+        ; its bare name. One that a namespace declares, reached by a `use` or
+        ; from inside it, is planned as the namespace's, and its symbol says
+        ; so: named as a free function, `same` of `N` and `same` of `M` were
+        ; one symbol, and the second call ran the first one's body
+        ; (generic_two_namespaces.scaly).
+        procedure generic_free_match(mutable this: Planner, mutable f: Function, bindings: Vector[KeyValuePair[String, PlannedType]]) returns ref[MethodMatch]?
+        {
+            let path this.function_ns_path(f)
+            if path.get_length() = 0
+                return this.generic_instance_match(f, null, null, bindings)
+            let at this.search_ns_path(path)
+            if at < 0
+                return this.generic_instance_match(f, null, null, bindings)
+            let c concepts[at as size_t].value
+            choose c.definition
+                when ns: Namespace
+                {
+                    let owner &^this PlannedType(f.span, String^this(c.name), this.ns_path_symbol(path, c.name), null, Lifetime.Unspecified(Unspecified()), null, "", null)
+                    return this.generic_instance_match(f, owner, &^this ns, bindings)
+                }
+                else
+                    return this.generic_instance_match(f, null, null, bindings)
+            null
         }
 
         ; generic_member_match#: the call of a routine a record, a union or a
@@ -13033,7 +13089,8 @@ define Planner
             mutable this: Planner,
             mutable f: Function,
             generics: Vector[PlannedType],
-            arg_types: Vector[PlannedType]
+            arg_types: Vector[PlannedType],
+            arg_ops: Vector[PlannedOperand]
         ) returns ref[MethodMatch]?
         {
             var param_start: size_t 0
@@ -13065,7 +13122,32 @@ define Planner
                 return null
             var bindings Vector[KeyValuePair[String, PlannedType]](bind_arr)
 
-            this.generic_instance_match(f, null, null, bindings)
+            this.report_instance_arg_types(f, bindings, arg_types, arg_ops)
+            this.generic_free_match(f, bindings)
+        }
+
+        ; report_instance_arg_types#: the arguments of a generic function are
+        ; held against the parameters of its instance, as a method's are
+        ; (report_arg_types_from#). The first argument that names a type
+        ; parameter decides its type, a written list where there is one; the
+        ; others were taken as they came, and `pick(1, 2.5)` handed the bits
+        ; of the 2.5 to the instance for int (generic_one_type.scaly). Not in
+        ; a template, whose instances ask again.
+        procedure report_instance_arg_types(mutable this: Planner, mutable f: Function, bindings: Vector[KeyValuePair[String, PlannedType]], arg_types: Vector[PlannedType], arg_ops: Vector[PlannedOperand])
+        {
+            if arg_ops.length = 0 or arg_ops.length <> arg_types.length or this.planning_template
+                return
+            for b in bindings
+            {
+                if this.type_hangs_on_parameter(b.value)
+                    return
+            }
+            var start: size_t 0
+            if f.input.length > 0 and f.input[0].name <> null and (*f.input[0].name) = "this"
+                start := 1
+            let saved this.own_type_bindings(bindings, null)
+            this.report_arg_types_from(f, "", f.name, arg_types, arg_ops, arg_ops[0].loc, start)
+            this.restore_type_bindings(saved)
         }
 
         procedure resolve_function_call(
@@ -13107,6 +13189,37 @@ define Planner
             this.resolve_function_call_generic(name, arg_types, arg_ops, explicit_generics)
         }
 
+        ; siblings_first#: where a generic routine is among the candidates of a
+        ; bare name, those of the namespace the call stands in come before
+        ; those a `use` names: the first that fits is meant, and its body and
+        ; symbol are its own (generic_free_match#)
+        procedure siblings_first(mutable this: Planner, found: Vector[Function]) returns Vector[Function]
+        {
+            if current_namespace_name = null or found.length < 2
+                return found
+            var any false
+            for c in found
+            {
+                if c.parameters.length > 0
+                    any := true
+            }
+            if any = false
+                return found
+            let here (*current_namespace_name)
+            var ordered Array[Function]()
+            for c in found
+            {
+                if Planner.last_name_segment(this.function_ns_path(c)).equals(here)
+                    ordered.add c
+            }
+            for c in found
+            {
+                if Planner.last_name_segment(this.function_ns_path(c)).equals(here) = false
+                    ordered.add c
+            }
+            Vector[Function](ordered)
+        }
+
         procedure resolve_function_call_generic(
             mutable this: Planner,
             mutable name: String,
@@ -13115,7 +13228,7 @@ define Planner
             explicit_generics: ref[Vector[PlannedType]]?
         ) returns ref[MethodMatch]?
         {
-            let candidates this.functions_in_reach(this.lookup_functions_preferring(name))
+            let candidates this.siblings_first(this.functions_in_reach(this.lookup_functions_preferring(name)))
             if candidates.length = 0
             {
                 var sb StringBuilder()
@@ -13149,7 +13262,7 @@ define Planner
                         {
                             if gf.parameters.length = eg.length
                             {
-                                let inst_match this.instantiate_explicit_generic_call(gf, eg, arg_types)
+                                let inst_match this.instantiate_explicit_generic_call(gf, eg, arg_types, arg_ops)
                                 if inst_match <> null
                                     return inst_match
                             }
@@ -13329,7 +13442,8 @@ define Planner
                             )
                             if Planner.parameters_named_in(f, bindings)
                             {
-                                return this.generic_instance_match(f, null, null, bindings)
+                                this.report_instance_arg_types(f, bindings, arg_types, arg_ops)
+                                return this.generic_free_match(f, bindings)
                             }
                         }
                     }
@@ -21116,6 +21230,8 @@ define Planner
                 ; ... and an integer beside a floating-point number has none
                 ; either: report_mixed_number_operator#
                 this.report_mixed_number_operator(result.result_type, rhs.result_type, op_name, result.loc)
+                ; ... and a divisor written as zero: report_zero_divisor#
+                this.report_zero_divisor(result.result_type, rhs, op_name)
 
                 ; s90: built-in comparison operators on primitive
                 ; types return bool. Without this, the fresh type
@@ -39484,13 +39600,17 @@ define Planner
                                                 ok := true
                                 if ok = false and this.arg_is_string_into_byte_slice(planned_p, arg, arg_ops, j)
                                     ok := true
+                                ; a function's name where a delegate is taken
+                                if ok = false and this.lambda_arg_fits(planned_p, arg_ops, j)
+                                    ok := true
                                 if ok = false
                                 {
                                     reported := true
                                     var tsb StringBuilder()
                                     tsb.append "argument type mismatch for "
                                     tsb.append owner_name
-                                    tsb.append "."
+                                    if owner_name.get_length() > 0
+                                        tsb.append "."
                                     tsb.append method_name
                                     tsb.append ": argument "
                                     ; Bound first: a parenless call swallows the
@@ -41451,6 +41571,32 @@ define Planner
                 sb.append " - an assignment is written x := x + 1"
             let msg sb.to_string()
             this.add_diagnostic(at, String^this(msg))
+        }
+
+        ; report_zero_divisor#: an integer divided by a zero that is written
+        ; there (`n / 0`). It would end the program at the first round it runs.
+        ; A `define` that is zero is not asked: what stands behind a test of it
+        ; never runs. Its value keeps the place of the define, a literal its own.
+        procedure report_zero_divisor(mutable this: Planner, left: PlannedType, divisor: PlannedOperand, op_name: String)
+        {
+            if op_name <> "/" and op_name <> "%" and op_name <> "div" and op_name <> "mod"
+                return
+            if Planner.type_is_integer_like(left) = false or divisor.member_access <> null
+                return
+            var zero false
+            choose divisor.expr
+                when c: scalyc.compiler.Plan.PlannedConstant
+                    choose c.value
+                        when i: IntegerConstant
+                            zero := i.value = 0 and i.span.start = divisor.loc.start
+                        when h: HexConstant
+                            zero := h.value = 0 and h.span.start = divisor.loc.start
+                        else
+                            0
+                else
+                    0
+            if zero
+                this.add_diagnostic(divisor.loc, String^this("an integer divided by zero has no result: this divisor is the constant 0"))
         }
 
         ; An integer and a floating-point number in one operator: neither
@@ -57749,7 +57895,7 @@ define Planner
                             return true
                         case "scaly_panic_size" case "scaly_panic_string" case "scaly_panic_oom"
                             return true
-                        case "scaly_panic_resource" case "scaly_panic_deadlock" case "scaly_panic_again"
+                        case "scaly_panic_resource" case "scaly_panic_deadlock" case "scaly_panic_again" case "scaly_panic_division"
                             return true
                     return false
                 }

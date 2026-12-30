@@ -422,6 +422,10 @@ define Emitter
         intrinsic_types: ref[Array[IntrinsicTypeInfo]]?
         ; Current function state
         var current_function: LLVMValueRef
+        ; the slots of this function's fixed-size arrays and their lengths
+        ; (emit_array_address#)
+        var array_slots: ref[Array[LLVMValueRef]]?
+        var array_lengths: ref[Array[size_t]]?
         current_block: LLVMBasicBlockRef
         var current_function_can_throw: bool
         ; ... and what it answers when it does not throw (success_value#)
@@ -685,6 +689,8 @@ define Emitter
             intrinsic_type_names := Array[String]^this()
             intrinsic_types := Array[IntrinsicTypeInfo]^this()
             current_function := null
+            array_slots := Array[LLVMValueRef]^this()
+            array_lengths := Array[size_t]^this()
             current_block := null
             current_function_can_throw := false
             current_success_type := null
@@ -3222,6 +3228,8 @@ define Emitter
             temp_pool_start := temp_pool_slots.length
             temp_stmt_log_start := temp_stmt_log.length
             temp_stmt_log.length := temp_stmt_log_start
+            array_slots.length := 0
+            array_lengths.length := 0
         }
 
         ; s178: acquire a temp slot of LLVM type `ty`. Reuses a free
@@ -4820,6 +4828,10 @@ define Emitter
             if name = "_Z20scaly_panic_deadlockP10const_char3i32"
                 known := true
             ; And the one that hands a failure no arm names further out.
+            ; An integer division by zero (exit 26), declared where it is asked
+            ; (emit_divisor_check#).
+            if name = "_Z20scaly_panic_divisionP10const_char"
+                known := true
             if name = "_Z17scaly_panic_againv"
                 known := true
             if known = false
@@ -5197,6 +5209,168 @@ define Emitter
                 return "<unknown>" as pointer[char]
             var len: c_size 0
             LLVMGetValueName2(current_function, &len)
+        }
+
+        ; The cold arm every emitted check has: a call of a helper that never
+        ; returns; the builder stands in the good arm behind it.
+        procedure emit_trap_unless(mutable this, mutable good: LLVMValueRef, mutable helper: String, mutable args: Vector[LLVMValueRef], mutable tag: String)
+        {
+            let trap_bb create_block(tag)
+            let ok_bb create_block("check.ok")
+            LLVMBuildCondBr(builder, good, ok_bb, trap_bb)
+            LLVMPositionBuilderAtEnd(builder, trap_bb)
+            var types Vector[LLVMTypeRef](args.length)
+            var i: size_t 0
+            while i < args.length
+            {
+                types.put(i, LLVMTypeOf(args[i]))
+                i := i + 1
+            }
+            let ty LLVMFunctionType(LLVMVoidTypeInContext(context), types.data, args.length as u32, 0)
+            let fn this.get_parfor_runtime_fn(helper, ty)
+            mark_noreturn_callee(fn, helper)
+            LLVMBuildCall2(builder, ty, fn, args.data, args.length as u32, "")
+            LLVMBuildUnreachable builder
+            LLVMPositionBuilderAtEnd(builder, ok_bb)
+        }
+
+        ; emit_none_trap#: unwrap() of an option held as a tagged union: the tag
+        ; of Some is 0.
+        procedure emit_none_trap(mutable this, mutable union_ty: LLVMTypeRef, mutable option: LLVMValueRef)
+        {
+            let i8_ty LLVMInt8TypeInContext(context)
+            let tag_ptr LLVMBuildStructGEP2(builder, union_ty, option, 0, "unwrap.tag.ptr")
+            let tag LLVMBuildLoad2(builder, i8_ty, tag_ptr, "unwrap.tag")
+            let good LLVMBuildICmp(builder, LLVMIntPredicate.EQ(), tag, LLVMConstInt(i8_ty, 0, 0), "unwrap.some")
+            var args Vector[LLVMValueRef](1)
+            args.put(0, LLVMBuildGlobalStringPtr(builder, current_function_label() as pointer[const_char], ".unwrap.at"))
+            this.emit_trap_unless(good, "_Z16scaly_panic_nullP10const_char", args, "unwrap.none")
+        }
+
+        ; emit_divisor_check#: a divisor is asked for zero before it divides, a
+        ; vector's lanes all at once. What is known here to be no zero folds to
+        ; a constant and costs nothing: `n / 10` has no check in the module.
+        procedure emit_divisor_check(mutable this, mutable divisor: LLVMValueRef)
+        {
+            if current_function = null
+                return
+            let ty LLVMTypeOf divisor
+            var good LLVMBuildICmp(builder, LLVMIntPredicate.NE(), divisor, LLVMConstNull(ty), "div.nonzero")
+            if LLVMGetTypeKind(ty) = LLVMTypeKind.VectorKind()
+            {
+                let bits LLVMIntTypeInContext(context, LLVMGetVectorSize(ty))
+                let lanes LLVMBuildBitCast(builder, good, bits, "div.lanes")
+                good := LLVMBuildICmp(builder, LLVMIntPredicate.EQ(), lanes, LLVMConstAllOnes(bits), "div.nonzero")
+            }
+            if LLVMIsAConstantInt(good) <> null and LLVMConstIntGetZExtValue(good) = 1
+                return
+            var args Vector[LLVMValueRef](1)
+            args.put(0, LLVMBuildGlobalStringPtr(builder, current_function_label() as pointer[const_char], ".div.at"))
+            this.emit_trap_unless(good, "_Z20scaly_panic_divisionP10const_char", args, "div.trap")
+        }
+
+        ; emit_signed_division#: the smallest number divided by -1 is one more
+        ; than the type holds. It wraps, as every sum and product does, and the
+        ; remainder is 0: x86_64 ended the process there and wasm the module.
+        ; A divisor of -1 is taken out of the way first, lane by lane in a
+        ; vector; one known not to be -1 is divided by as it is.
+        procedure emit_signed_division(mutable this, mutable l: LLVMValueRef, mutable r: LLVMValueRef, remainder: bool) returns LLVMValueRef
+        {
+            let ones LLVMConstAllOnes(LLVMTypeOf r)
+            let minus LLVMBuildICmp(builder, LLVMIntPredicate.EQ(), r, ones, "div.minusone")
+            let plain LLVMConstNull(LLVMTypeOf minus)
+            if minus = plain
+            {
+                if remainder
+                    return LLVMBuildSRem(builder, l, r, "srem")
+                return LLVMBuildSDiv(builder, l, r, "sdiv")
+            }
+            let one LLVMBuildNeg(builder, ones, "div.one")
+            let divisor LLVMBuildSelect(builder, minus, one, r, "div.by")
+            if remainder
+                return LLVMBuildSRem(builder, l, divisor, "srem")
+            let quotient LLVMBuildSDiv(builder, l, divisor, "sdiv")
+            let negated LLVMBuildNeg(builder, l, "div.neg")
+            LLVMBuildSelect(builder, minus, negated, quotient, "div.wrapped")
+        }
+
+        ; array_length_of#: how long the fixed-size array is that an operand
+        ; names -- a local's own slot or a constant array --, 0 for anything
+        ; else: a pointer taken from one has no length.
+        procedure array_length_of(mutable this, op: PlannedOperand) returns size_t
+        {
+            if op.member_access <> null
+                return 0
+            choose op.expr
+                when v: Variable
+                {
+                    let slot lookup_variable v.name
+                    if slot = null
+                        return 0
+                    var i array_slots.length
+                    while i > 0
+                    {
+                        i := i - 1
+                        if array_slots[i] = slot
+                            return array_lengths[i]
+                    }
+                    return 0
+                }
+                when g: GlobalRef
+                    return Emitter.parse_array_size(g.global_type.array_size)
+                else
+                    return 0
+            0
+        }
+
+        ; emit_array_address#: `a + i` under a dereference, where `a` is a
+        ; fixed-size array: the address, its index checked; null for any other
+        ; operand. `&a[i]` does not come here: an address may stand one behind.
+        procedure emit_array_address(mutable this, mutable op: PlannedOperand) returns LLVMValueRef
+        {
+            if op.member_access <> null
+                return null
+            choose op.expr
+                when sum: Call
+                {
+                    if sum.is_intrinsic = false or sum.name <> "+" or sum.args = null or sum.args.length <> 2
+                        return null
+                    let base (*sum.args)[0]
+                    let index (*sum.args)[1]
+                    let length this.array_length_of(base)
+                    if length = 0
+                        return null
+                    let at emit_operand base
+                    var ix emit_operand index
+                    if at = null or ix = null
+                        return null
+                    let i64_ty LLVMInt64TypeInContext(context)
+                    var known false
+                    if LLVMIsAConstantInt(ix) <> null
+                        known := (LLVMConstIntGetZExtValue(ix) as size_t) < length
+                    if known = false
+                    {
+                        var wide ix
+                        if LLVMGetIntTypeWidth(LLVMTypeOf ix) <> 64
+                        {
+                            var sgn: i32 0
+                            if this.is_signed_type(index.result_type)
+                                sgn := 1
+                            wide := LLVMBuildIntCast2(builder, ix, i64_ty, sgn, "array.index")
+                        }
+                        let n LLVMConstInt(i64_ty, length, 0)
+                        let good LLVMBuildICmp(builder, LLVMIntPredicate.ULT(), wide, n, "array.inrange")
+                        var args Vector[LLVMValueRef](3)
+                        args.put(0, LLVMBuildGlobalStringPtr(builder, "array[]", ".array.at"))
+                        args.put(1, wide)
+                        args.put(2, n)
+                        this.emit_trap_unless(good, "_Z15scaly_panic_oobP10const_charmm", args, "array.trap")
+                    }
+                    return emit_intrinsic_binary_op(sum.name, at, ix, sum.result_type, base.result_type, index.result_type)
+                }
+                else
+                    return null
+            null
         }
 
         procedure emit_null_unwrap_trap(mutable this, mutable value: LLVMValueRef, mutable site: pointer[char])
@@ -14763,6 +14937,12 @@ define Emitter
                     }
                 }
 
+                if call.name = "*"
+                {
+                    let element this.emit_array_address(arg_op)
+                    if element <> null
+                        return emit_intrinsic_unary_op(call.name, element, call.result_type)
+                }
                 let operand emit_operand arg_op
                 return emit_intrinsic_unary_op(call.name, operand, call.result_type)
             }
@@ -15260,8 +15440,9 @@ define Emitter
                 if is_float
                     return this.relax(LLVMBuildFDiv(builder, l, r, "fdiv"))
 
+                this.emit_divisor_check(r)
                 if is_signed
-                    return LLVMBuildSDiv(builder, l, r, "sdiv")
+                    return this.emit_signed_division(l, r, false)
 
                 return LLVMBuildUDiv(builder, l, r, "udiv")
             }
@@ -15272,8 +15453,9 @@ define Emitter
                 if is_float
                     return LLVMBuildFRem(builder, l, r, "frem")
 
+                this.emit_divisor_check(r)
                 if is_signed
-                    return LLVMBuildSRem(builder, l, r, "srem")
+                    return this.emit_signed_division(l, r, true)
 
                 return LLVMBuildURem(builder, l, r, "urem")
             }
@@ -15287,8 +15469,9 @@ define Emitter
                 if is_float
                     return this.relax(LLVMBuildFDiv(builder, l, r, "fdiv"))
 
+                this.emit_divisor_check(r)
                 if is_signed
-                    return LLVMBuildSDiv(builder, l, r, "sdiv")
+                    return this.emit_signed_division(l, r, false)
 
                 return LLVMBuildUDiv(builder, l, r, "udiv")
             }
@@ -15298,8 +15481,9 @@ define Emitter
                 if is_float
                     return LLVMBuildFRem(builder, l, r, "frem")
 
+                this.emit_divisor_check(r)
                 if is_signed
-                    return LLVMBuildSRem(builder, l, r, "srem")
+                    return this.emit_signed_division(l, r, true)
 
                 return LLVMBuildURem(builder, l, r, "urem")
             }
@@ -15623,17 +15807,19 @@ define Emitter
                 {
                     if is_float
                         return this.relax(LLVMBuildFDiv(builder, l, r, "simd.div"))
+                    this.emit_divisor_check(r)
                     if unsigned
                         return LLVMBuildUDiv(builder, l, r, "simd.div")
-                    return LLVMBuildSDiv(builder, l, r, "simd.div")
+                    return this.emit_signed_division(l, r, false)
                 }
                 case "%" case "mod":
                 {
                     if is_float
                         return LLVMBuildFRem(builder, l, r, "simd.rem")
+                    this.emit_divisor_check(r)
                     if unsigned
                         return LLVMBuildURem(builder, l, r, "simd.rem")
-                    return LLVMBuildSRem(builder, l, r, "simd.rem")
+                    return this.emit_signed_division(l, r, true)
                 }
                 case "&" case "and": return LLVMBuildAnd(builder, l, r, "simd.and")
                 case "|" case "or": return LLVMBuildOr(builder, l, r, "simd.or")
@@ -16489,7 +16675,10 @@ define Emitter
                                 ; loc.start) as the pointer. Mirrors stage-0's
                                 ; `return OptionValue` for the NPO branch (Emitter.cpp:3608).
                                 if LLVMGetTypeKind(result_ty) = LLVMTypeKind.Pointer()
+                                {
+                                    this.emit_null_unwrap_trap(option_value, current_function_label())
                                     return option_value
+                                }
 
                                 ; A POINTER TO A NON-NPO UNION `{ i8 tag, [N x i8] payload }`:
                                 ; the payload is FIELD 1. ★This arm used to load `result_ty`
@@ -16503,6 +16692,7 @@ define Emitter
                                 let union_ty map_type(arg.unwrap().result_type)
                                 if union_ty = null
                                     return null
+                                this.emit_none_trap(union_ty, option_value)
                                 let payload_ptr LLVMBuildStructGEP2(builder, union_ty, option_value, 1, "unwrap.payload")
                                 return LLVMBuildLoad2(builder, result_ty, payload_ptr, "unwrap.value")
                             }
@@ -16511,6 +16701,7 @@ define Emitter
                             let option_type LLVMTypeOf(option_value)
                             let spill acquire_temp(option_type, "unwrap.spill")
                             LLVMBuildStore(builder, option_value, spill)
+                            this.emit_none_trap(option_type, spill)
                             let payload_ptr2 LLVMBuildStructGEP2(builder, option_type, spill, 1, "unwrap.payload")
                             return LLVMBuildLoad2(builder, result_ty, payload_ptr2, "unwrap.value")
                         }
@@ -26217,7 +26408,9 @@ define Emitter
                                         let arg_opt call.args.get 0
                                         if arg_opt <> null
                                         {
-                                            let ptr emit_operand(arg_opt.unwrap())
+                                            var ptr this.emit_array_address(arg_opt.unwrap())
+                                            if ptr = null
+                                                ptr := emit_operand(arg_opt.unwrap())
                                             if ptr <> null
                                             {
                                                 ; s136: when storing a struct value passed
@@ -27432,6 +27625,8 @@ define Emitter
                                 let ptr_slot entry_alloca(ptr_ty, name.c_data())
                                 LLVMBuildStore(builder, first_elem, ptr_slot)
                                 define_variable(name, ptr_slot)
+                                array_slots.add ptr_slot
+                                array_lengths.add arr_count
                                 return true
                             }
                         }

@@ -432,9 +432,11 @@
         <code>T</code> and against <code>Array[int]</code> binds
         nothing. The pass takes the candidate when
         each of the function's type parameters is bound
-        (<function>parameters_named_in</function>); it does not ask
-        whether two positions that bind one parameter bind it alike:
-        the first one counts. Then
+        (<function>parameters_named_in</function>); of two positions that
+        bind one parameter the first one counts, and
+        <function>report_instance_arg_types</function> holds all the
+        arguments against the parameters of the instance
+        (<xref linkend="dev-planner-must-arguments"/>). Then
         <function>generic_instance_match</function> has
         <function>instantiate_generic_function</function> put the
         bindings in the place of those in force and call
@@ -1691,18 +1693,27 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         by type (<function>refine_static_overload</function>,
         <function>report_static_arg_types</function>) and reported
         where the count is wrong, and a call on a receiver counts the
-        receiver among its arguments. A new way of resolving a call
+        receiver among its arguments. The arguments of a generic
+        function are compared with the parameters of its instance
+        (<function>report_instance_arg_types</function>), because
+        inference looks only at the positions that name a type
+        parameter, and there at the first. A new way of resolving a call
         that does not go through the passes owes the same
         comparison.</para>
       <para>Held by
         <filename>tests/regress/xfail_method_arg_type.scaly</filename>,
         <filename>tests/regress/xfail_static_arg_type.scaly</filename>,
-        <filename>tests/regress/xfail_static_call_arity.scaly</filename>
+        <filename>tests/regress/xfail_static_call_arity.scaly</filename>,
+        <filename>tests/regress/xfail_receiver_arity.scaly</filename>,
+        <filename>tests/regress/xfail_generic_two_types.scaly</filename>,
+        <filename>tests/regress/xfail_generic_two_types_written.scaly</filename>
         and
-        <filename>tests/regress/xfail_receiver_arity.scaly</filename>;
+        <filename>tests/regress/xfail_generic_plain_argument.scaly</filename>;
         what such a check must not refuse — it is easy to make it
         refuse correct calls — by
-        <filename>tests/regress/method_arg_type_ok.scaly</filename>.</para>
+        <filename>tests/regress/method_arg_type_ok.scaly</filename>
+        and
+        <filename>tests/regress/generic_one_type.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-construction">
@@ -1927,6 +1938,29 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/generic_member_call.scaly</filename>
         and
         <filename>tests/regress/xfail_generic_endless.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-owner">
+      <title>An Instance Belongs to the Namespace of Its Declaration, However It Is Called</title>
+      <para><indexterm><primary>rules of the Planner for generics</primary><secondary>the owner of an instance</secondary></indexterm>A generic routine of a namespace is called through it,
+        by its bare name behind a <code>use</code>, or from inside.
+        <function>generic_free_match</function> gives the instance of
+        a bare call its namespace as owner, so that its body finds its
+        siblings and its symbol says where it is from. Named as a free
+        function, two routines of one name in two namespaces would be
+        one symbol, and every call would reach the body that is kept.
+        <function>siblings_first</function> puts the routines of the
+        namespace the call stands in before those a <code>use</code>
+        names.</para>
+      <para>Every package that calls such a routine defines the
+        instance. <function>tool.is_instance_symbol</function> has to
+        know it for one, by the names
+        <function>generic_function_names</function> lists, or a program
+        with two such packages is refused.</para>
+      <para>Held by
+        <filename>tests/regress/generic_two_namespaces.scaly</filename>
+        and by the part <literal>instances</literal> of
+        <filename>tests/tool/run.sh</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-parameter">

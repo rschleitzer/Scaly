@@ -198,12 +198,14 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
       bit for bit, not merely close to it.</para>
     <para>The other half of the promise is what happens when a round goes
       wrong. <indexterm><primary>index out of bounds</primary></indexterm>On the processor an index outside its vector stops the
-      program with exit code 15, and a division by zero stops it too. A
+      program with exit code 15, and an integer division by zero with 26. A
       card cannot stop a program. Its round raises a flag instead and
       computes nothing; when the card is done and the flag is up, all of
       its results are thrown away, and the loop runs on the processor
       — which stops in the round it always stopped in, with the exit
-      code it always had. Nothing a card computed is ever kept from a loop
+      code it always had. The flag also goes up where a round meets
+      something only the processor computes, such as the smallest number
+      divided by -1; then the loop on the processor simply finishes. Nothing a card computed is ever kept from a loop
       the processor would not have finished.</para>
     <para><indexterm><primary>reductions</primary><secondary>on a graphics card</secondary></indexterm>A sum is where a card would most naturally break the promise.
       Thousands of small cores add up thousands of numbers as a tree, in

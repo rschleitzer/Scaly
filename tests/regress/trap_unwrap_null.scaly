@@ -1,0 +1,20 @@
+; Gate: unwrap() of an optional reference that is null: it handed the null on.
+; expect-rc: 21
+; expect-out: null unwrapped as ref in _Z5taken
+
+define P (n: int)
+
+function taken(o: ref[P]?) returns int
+{
+    let p o.unwrap()
+    p.n
+}
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    var p P(3)
+    if argc > 1
+        print "`taken(&p)`"
+    print "`taken(null)`"
+    0
+}

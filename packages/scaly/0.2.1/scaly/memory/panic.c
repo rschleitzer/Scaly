@@ -81,6 +81,7 @@ typedef jmp_buf scaly_jmp_buf;
 #define SCALY_FAULT_OUT_OF_MEMORY   4
 #define SCALY_FAULT_RESOURCE        5
 #define SCALY_FAULT_DEADLOCK        6
+#define SCALY_FAULT_DIVISION        7
 
 /* The region-stack watermark and the unwind live in Scaly
  * (scaly/memory/root_pages.scaly). They are reached through function POINTERS
@@ -297,6 +298,20 @@ int scaly_panic_deadlock_jump(const char *what, int code)
     return 0;                      /* unreachable; longjmp is noreturn */
 }
 
+/* An integer division or remainder by zero: `where` is the routine, as for the
+ * null. */
+int scaly_panic_division_jump(const char *what, int code)
+{
+    scaly_catch_frame *t = scaly_catch_top;
+    if (!t)
+        return 0;
+    t->what = what; t->index = 0; t->length = 0;
+    t->kind = SCALY_FAULT_DIVISION;
+    t->code = code;
+    SCALY_LONGJMP(t->buf);
+    return 0;                      /* unreachable; longjmp is noreturn */
+}
+
 /* --- the three halves a `try` needs, for the EMITTER ---------------------
  *
  * scaly_catch_run above is the library form: it owns the catcher, so the frame
@@ -443,6 +458,7 @@ void scaly_panic_fill(void *dst)
     if (!dst)
         return;
     switch (scaly_last_kind_v) {
+    case SCALY_FAULT_DIVISION:
     case SCALY_FAULT_DEADLOCK:
     case SCALY_FAULT_NULL_REFERENCE: {
         const char **out = (const char **)dst;

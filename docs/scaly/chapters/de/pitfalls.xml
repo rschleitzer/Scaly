@@ -559,21 +559,26 @@ exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-generic-mixed">
-      <title>Die Argumente einer generischen Funktion haben denselben Typ, und niemand prüft es</title>
-      <para><indexterm><primary>Generics</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Funktion
-        <code>larger[T](a: T, b: T)</code> entsteht für den Typ ihres
-        ersten Arguments. <code>larger(1, 2.5)</code> ist also die Funktion
-        für <code>int</code>; sie bekommt trotzdem eine Gleitkommazahl und
-        liefert eine Zahl ohne Bedeutung. Geben Sie beiden Argumenten
-        denselben Typ, mit einem Punkt im Literal oder mit einer
-        Typumwandlung:</para>
+      <title>Das erste Argument entscheidet über den Typ einer generischen Funktion</title>
+      <para><indexterm><primary>Generics</primary></indexterm>Eine Funktion <code>larger[T](a: T, b: T)</code> entsteht für
+        den Typ ihres ersten Arguments, und die übrigen müssen dazu
+        passen:</para>
       <programlisting>function larger[T](a: T, b: T) returns T
     if a &gt; b: a else b
 
-print "`larger(1.0, 2.5)`"</programlisting>
-<screen>2.5</screen>
-      <para>Auch wer den Typ nennt, <code>larger[f64](1, 2.5)</code>,
-        wandelt die Argumente damit nicht um.</para>
+print "`larger(1, 2.5)`"</programlisting>
+<screen>$ scaly run larger.scaly || echo "exit status $?"
+larger.scaly:4:15: error: argument type mismatch for larger: argument 2 is f64, expected int
+exit status 4</screen>
+      <para>Geben Sie beiden Argumenten denselben Typ, mit einem Punkt im
+        Literal oder mit einer Typumwandlung:
+        <code>larger(1.0, 2.5)</code> ist 2.5. Auch wer den Typ nennt,
+        <code>larger[f64](1, 2.5)</code>, wandelt damit keine ganze Zahl um
+        (<xref linkend="pitfalls-mixed"/>). Die Reihenfolge zählt auch bei
+        ganzen Zahlen verschiedener Breite: Neben einem <code>u8</code>
+        namens <code>small</code> ist <code>larger(1, small)</code> ein
+        <code>int</code> und <code>larger(small, 1)</code> ein
+        <code>u8</code>.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -617,6 +622,22 @@ print "p.x is `p.x`, q.x is `q.x`"</programlisting>
         kennzeichnet (<xref linkend="types-params-mutation"/>); welche
         Möglichkeiten es gibt, steht in
         <xref linkend="pitfalls-spellings"/>.</para>
+      <para>Ein <code>let</code> ist keine Kopie: das eines Containers, der
+        von selbst wächst, also eines <classname>Array</classname>, einer
+        <classname>List</classname> oder eines
+        <classname>StringBuilder</classname>. An den Namen eines solchen
+        Containers gebunden, ist es ein zweiter Name dafür, und was über
+        den einen hinzukommt, ist über den anderen zu sehen. Ein
+        <code>var</code> ist ein eigener Container, der mit denselben
+        Elementen beginnt:</para>
+      <programlisting>var a Array[int]()
+a.add 1
+let b a
+b.add 2
+var c a
+c.add 3
+print "a has `a.length`, b has `b.length`, c has `c.length`"</programlisting>
+<screen>a has 2, b has 2, c has 3</screen>
     </section>
 
     <section xml:id="pitfalls-when-copy">

@@ -117,5 +117,8 @@ procedure leave(code: i32) extern {
     exit code
 }
 
-; ... and a trap: a division by the zero the host hands in
+; ... or by a failure: a division by the zero the host hands in
 function divide(a: i32, b: i32) returns i32 extern a / b
+
+; ... and a trap, which is the machine's: a read behind the end of the memory
+function stray(at: size_t) returns i32 extern *(at as pointer[i32])

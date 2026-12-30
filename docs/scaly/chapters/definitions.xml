@@ -127,9 +127,10 @@ function before(month: int) returns int
 print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</programlisting>
     <para>An element of such an array is read by its index, and where a
       <literal>pointer[int]</literal> is asked, the name stands for the
-      address of the first element. It is no container: it has no length,
-      its index is not checked, and a <literal>for</literal> counts over a
-      number, as above. The compiler of today refuses
+      address of the first element. It is no container: it has no length
+      to ask for, and a <literal>for</literal> counts over a
+      number, as above. An index outside it ends the program, as one
+      outside a container does (<xref linkend="failures-stops"/>). The compiler of today refuses
       neither a <literal>for</literal> over the array itself nor an
       assignment to an element, and the program then breaks off or computes
       nonsense.</para>

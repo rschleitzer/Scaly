@@ -55,6 +55,7 @@ struct SizeOverflowFault;
 struct OutOfMemoryFault;
 struct ResourceExhaustedFault;
 struct DeadlockFault;
+struct DivisionByZeroFault;
 struct OpaqueFile;
 struct OpaqueDir;
 struct PageNode;
@@ -200,6 +201,14 @@ struct ResourceExhaustedFault
 struct DeadlockFault
 {
     const char* what;
+};
+#endif
+
+#ifndef SCALY_TYPE__Z19DivisionByZeroFault
+#define SCALY_TYPE__Z19DivisionByZeroFault
+struct DivisionByZeroFault
+{
+    const char* where;
 };
 #endif
 
@@ -2767,7 +2776,7 @@ struct OpTop
 struct RuntimeFault
 {
     uint8_t tag;
-    uint8_t data[scaly_max_size<OutOfBoundsFault, NullReferenceFault, InvalidRegionFault, SizeOverflowFault, OutOfMemoryFault, ResourceExhaustedFault, DeadlockFault>()];
+    uint8_t data[scaly_max_size<OutOfBoundsFault, NullReferenceFault, InvalidRegionFault, SizeOverflowFault, OutOfMemoryFault, ResourceExhaustedFault, DeadlockFault, DivisionByZeroFault>()];
 };
 #endif
 
@@ -2869,6 +2878,7 @@ extern "C" int32_t scaly_panic_size_jump(const char*, uint64_t, uint64_t, int32_
 extern "C" int32_t scaly_panic_oom_jump(const char*, uint64_t, int32_t);
 extern "C" int32_t scaly_panic_resource_jump(const char*, uint64_t, int32_t);
 extern "C" int32_t scaly_panic_deadlock_jump(const char*, int32_t);
+extern "C" int32_t scaly_panic_division_jump(const char*, int32_t);
 extern "C" int32_t scaly_panic_last_code();
 extern "C" void scaly_panic_reraise(int32_t, const char*, uint64_t, uint64_t, int32_t);
 extern "C" int64_t scaly_catch_run(void*, void*, void*, void*, int32_t*);
@@ -2920,6 +2930,8 @@ Page* scaly_force_frame(Frame*) asm("_Z17scaly_force_frameP5Frame");
 void scaly_release_frame(Frame*) asm("_Z19scaly_release_frameP5Frame");
 void scaly_region_adopt_push(uint64_t*, Page*) asm("_Z23scaly_region_adopt_pushP3u64R4Page");
 void scaly_region_adopt_drain(Page*, uint64_t*) asm("_Z24scaly_region_adopt_drainR4PageP3u64");
+int64_t scaly_panic_division_count() asm("_Z26scaly_panic_division_countv");
+void scaly_panic_division(const char*) asm("_Z20scaly_panic_divisionP10const_char");
 void scaly_panic_again() asm("_Z17scaly_panic_againv");
 Page* scaly_panic_mark() asm("_Z16scaly_panic_markv");
 int64_t scaly_panic_pages_unwound() asm("_Z25scaly_panic_pages_unwoundv");
@@ -2962,6 +2974,7 @@ int64_t Region_panic_string_count() asm("_ZN6Region18panic_string_countEv");
 int64_t Region_panic_oom_count() asm("_ZN6Region15panic_oom_countEv");
 int64_t Region_panic_resource_count() asm("_ZN6Region20panic_resource_countEv");
 int64_t Region_panic_deadlock_count() asm("_ZN6Region20panic_deadlock_countEv");
+int64_t Region_panic_division_count() asm("_ZN6Region20panic_division_countEv");
 bool Region_catch_active() asm("_ZN6Region12catch_activeEv");
 extern "C" uint64_t scaly_bits_trailing_zeros(uint64_t);
 extern "C" uint64_t scaly_bits_leading_zeros(uint64_t);
@@ -3543,6 +3556,14 @@ void* scaly_rt_page_get(void* a) asm("_Z3getPv");
 void* scaly_rt_page_get(void* a) { return (void*)Page_get(a); }
 static inline const char* scaly_rt_cstr(void* s) { const char* b = (const char*)String_get_buffer(*(String*)s); return b ? b : ""; }
 static inline void* scaly_rt_allocate(void* page, uint64_t size, uint64_t align) { return (void*)Page_allocate(*(Page*)page, size, align); }
+static inline void scaly_rt_no_divisor(const char* w) { scaly_panic_division((const char*)w); }
+static inline void scaly_rt_nothing(const char* w) { scaly_panic_null((const char*)w); }
+static inline void scaly_rt_outside(const char* w, uint64_t i, uint64_t n) { scaly_panic_oob((const char*)w, i, n); }
+template <class T> static inline T scaly_quotient(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)(0 - (uint64_t)l); return (T)(l / r); }
+template <class T> static inline T scaly_remainder(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)0; return (T)(l % r); }
+template <class P> static inline P scaly_there(P p, const char* w) { if (p == nullptr) scaly_rt_nothing(w); return p; }
+template <class U> static inline const U& scaly_some(const U& u, const char* w) { if (u.tag != 0) scaly_rt_nothing(w); return u; }
+template <class T> static inline T* scaly_element(T* a, int64_t i, uint64_t n) { if ((uint64_t)i >= n) scaly_rt_outside("array[]", (uint64_t)i, n); return a + i; }
 struct scaly_frame_guard { scaly_frame f; ~scaly_frame_guard() { scaly_rt_release_frame(&f); } };
 
 static const uint64_t PAGE_SIZE = 4096ULL;
@@ -3581,6 +3602,7 @@ thread_local int64_t panic_oom_count asm("panic_oom_count") = 0LL;
 thread_local int64_t panic_resource_count asm("panic_resource_count") = 0LL;
 thread_local int64_t panic_deadlock_count asm("panic_deadlock_count") = 0LL;
 bool poison_env_read asm("poison_env_read") = false;
+thread_local int64_t panic_division_count asm("panic_division_count") = 0LL;
 thread_local int64_t panic_pages_unwound asm("panic_pages_unwound") = 0LL;
 uint64_t heap_trace_state asm("heap_trace_state") = (uint64_t)(0LL);
 HeapTraceHeader* heap_trace asm("heap_trace") = (HeapTraceHeader*)(nullptr);
@@ -3741,12 +3763,12 @@ template <class T> static void Vector_init5(Vector<T>&, Vector<T>&);
 template <class T> static T* Array_get_buffer(Array<T>&);
 template <class T> static uint64_t Array_get_length(Array<T>&);
 template <class T> static uint64_t Array_get_capacity(Array<T>&);
-template <class T> static void Array_add(Array<T>&, T);
-template <class T> static void Array_add3(Array<T>&, Vector<T>&);
-template <class T> static void Array_add5(Array<T>&, Slice<T>&);
-template <class T> static void Array_add_run(Array<T>&, uint64_t, T*);
-template <class T> static Slice<T> Array_extend(Array<T>&, uint64_t);
-template <class T> static void Array_grow_to(Array<T>&, uint64_t);
+void Array_add2(Array<int64_t>&, int64_t) asm("_ZN5ArrayIiE3addEi");
+void Array_add4(Array<int64_t>&, Vector<int64_t>&) asm("_ZN5ArrayIiE3addE6VectorIiE");
+void Array_add6(Array<int64_t>&, Slice<int64_t>&) asm("_ZN5ArrayIiE3addE5SliceIiE");
+void Array_add_run2(Array<int64_t>&, uint64_t, int64_t*) asm("_ZN5ArrayIiE7add_runEmPi");
+Slice<int64_t> Array_extend2(Array<int64_t>&, uint64_t) asm("_ZN5ArrayIiE6extendEm");
+void Array_grow_to2(Array<int64_t>&, uint64_t) asm("_ZN5ArrayIiE7grow_toEm");
 template <class T> static T* Array_get(Array<T>&, uint64_t);
 template <class T> static T* Array_at(Array<T>&, uint64_t);
 template <class T> static void Array_clear(Array<T>&);
@@ -3755,8 +3777,8 @@ template <class T> static T* ArrayIterator_next(ArrayIterator<T>&);
 template <class T> static void ArrayIterator_init(ArrayIterator<T>&, Array<T>*);
 template <class T> static ArrayIterator<T> Array_get_iterator(scaly_frame*, Array<T>&);
 template <class T> static Slice<T> Array_as_slice(Array<T>&);
-template <class T> static void Array_reallocate(Array<T>&);
-template <class T> static void Array_append(Array<T>&, Slice<T>&);
+void Array_reallocate2(Array<int64_t>&) asm("_ZN5ArrayIiE10reallocateEv");
+void Array_append2(Array<int64_t>&, Slice<int64_t>&) asm("_ZN5ArrayIiE6appendE5SliceIiE");
 template <class T> static void Array_init(Array<T>&);
 template <class T> static void Array_init3(Array<T>&, uint64_t);
 template <class T> static void Vector_init7(Vector<T>&, Array<T>&);
@@ -3769,31 +3791,101 @@ template <class T> static void List_add_on(List<T>&, Page*, T);
 template <class T> static void List_link(List<T>&, Node<T>*);
 template <class T> static void Vector_init9(Vector<T>&, List<T>&);
 int64_t Vector3(Vector<int64_t>&, uint64_t) asm("_ZN6VectorIiEixEm");
-template <class T> static void Array_add7(Array<T>&, T&);
+void Array_add8(Array<String>&, String&) asm("_ZN5ArrayI6StringE3addE6String");
 template <class T> static void Vector_put3(Vector<T>&, uint64_t, T&);
 template <class T> static void Slice_put4(Slice<T>&, uint64_t, T&);
 template <class T> static void List_add3(List<T>&, T&);
 template <class T> static void List_add_on3(List<T>&, Page*, T&);
+void Array_add9(Array<String>&, Vector<String>&) asm("_ZN5ArrayI6StringE3addE6VectorI6StringE");
+void Array_add10(Array<String>&, Slice<String>&) asm("_ZN5ArrayI6StringE3addE5SliceI6StringE");
+void Array_add_run3(Array<String>&, uint64_t, String*) asm("_ZN5ArrayI6StringE7add_runEmP6String");
+Slice<String> Array_extend3(Array<String>&, uint64_t) asm("_ZN5ArrayI6StringE6extendEm");
+void Array_grow_to3(Array<String>&, uint64_t) asm("_ZN5ArrayI6StringE7grow_toEm");
 template <class T> static void Array_put3(Array<T>&, uint64_t, T&);
+void Array_reallocate3(Array<String>&) asm("_ZN5ArrayI6StringE10reallocateEv");
+void Array_append3(Array<String>&, Slice<String>&) asm("_ZN5ArrayI6StringE6appendE5SliceI6StringE");
+void Array_add11(Array<List<Slot<String>>>&, List<Slot<String>>&) asm("_ZN5ArrayI4ListI4SlotI6StringEEE3addE4ListI4SlotI6StringEE");
+void Array_add12(Array<List<Slot<String>>>&, Vector<List<Slot<String>>>&) asm("_ZN5ArrayI4ListI4SlotI6StringEEE3addE6VectorI4ListI4SlotI6StringEEE");
+void Array_add13(Array<List<Slot<String>>>&, Slice<List<Slot<String>>>&) asm("_ZN5ArrayI4ListI4SlotI6StringEEE3addE5SliceI4ListI4SlotI6StringEEE");
+void Array_add_run4(Array<List<Slot<String>>>&, uint64_t, List<Slot<String>>*) asm("_ZN5ArrayI4ListI4SlotI6StringEEE7add_runEmP4ListI4SlotI6StringEE");
+Slice<List<Slot<String>>> Array_extend4(Array<List<Slot<String>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI6StringEEE6extendEm");
+void Array_grow_to4(Array<List<Slot<String>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI6StringEEE7grow_toEm");
+void Array_reallocate4(Array<List<Slot<String>>>&) asm("_ZN5ArrayI4ListI4SlotI6StringEEE10reallocateEv");
+void Array_append4(Array<List<Slot<String>>>&, Slice<List<Slot<String>>>&) asm("_ZN5ArrayI4ListI4SlotI6StringEEE6appendE5SliceI4ListI4SlotI6StringEEE");
 void HashSetBuilder_reallocate2(HashSetBuilder<String>&, uint64_t) asm("_ZN14HashSetBuilderI6StringE10reallocateEm");
 bool HashSetBuilder_add2(HashSetBuilder<String>&, String&) asm("_ZN14HashSetBuilderI6StringE3addE6String");
 bool HashSetBuilder_add_internal2(HashSetBuilder<String>&, String&) asm("_ZN14HashSetBuilderI6StringE12add_internalE6String");
 bool HashSetBuilder_contains2(HashSetBuilder<String>&, String&) asm("_ZN14HashSetBuilderI6StringE8containsE6String");
 void HashSetBuilder_init2(HashSetBuilder<String>&, Vector<String>&) asm("_ZN14HashSetBuilderI6StringEC1E6VectorI6StringE");
+void Array_add14(Array<Vector<String>>&, Vector<String>&) asm("_ZN5ArrayI6VectorI6StringEE3addE6VectorI6StringE");
+void Array_add15(Array<Vector<String>>&, Vector<Vector<String>>&) asm("_ZN5ArrayI6VectorI6StringEE3addE6VectorI6VectorI6StringEE");
+void Array_add16(Array<Vector<String>>&, Slice<Vector<String>>&) asm("_ZN5ArrayI6VectorI6StringEE3addE5SliceI6VectorI6StringEE");
+void Array_add_run5(Array<Vector<String>>&, uint64_t, Vector<String>*) asm("_ZN5ArrayI6VectorI6StringEE7add_runEmP6VectorI6StringE");
+Slice<Vector<String>> Array_extend5(Array<Vector<String>>&, uint64_t) asm("_ZN5ArrayI6VectorI6StringEE6extendEm");
+void Array_grow_to5(Array<Vector<String>>&, uint64_t) asm("_ZN5ArrayI6VectorI6StringEE7grow_toEm");
+void Array_reallocate5(Array<Vector<String>>&) asm("_ZN5ArrayI6VectorI6StringEE10reallocateEv");
+void Array_append5(Array<Vector<String>>&, Slice<Vector<String>>&) asm("_ZN5ArrayI6VectorI6StringEE6appendE5SliceI6VectorI6StringEE");
 String Vector5(Vector<String>&, uint64_t) asm("_ZN6VectorI6StringEixEm");
 bool HashSet_contains2(HashSet<String>&, String&) asm("_ZN7HashSetI6StringE8containsE6String");
 void HashSet_init2(HashSet<String>&, HashSetBuilder<String>&) asm("_ZN7HashSetI6StringEC1E14HashSetBuilderI6StringE");
-template <class K, class V> static void HashMapBuilder_reallocate(HashMapBuilder<K, V>&, uint64_t);
-template <class K, class V> static bool HashMapBuilder_add(HashMapBuilder<K, V>&, K&, V);
-template <class K, class V> static bool HashMapBuilder_add_internal(HashMapBuilder<K, V>&, K&, V);
-template <class K, class V> static bool HashMapBuilder_contains(HashMapBuilder<K, V>&, K&);
-template <class K, class V> static V* HashMapBuilder_get(HashMapBuilder<K, V>&, K&);
-template <class K, class V> static void HashMapBuilder_init(HashMapBuilder<K, V>&, Vector<KeyValuePair<K, V>>&);
-template <class T1, class T2> static T2* HashMapBuilder2(HashMapBuilder<T1, T2>&, T1&);
+void Array_add17(Array<KeyValuePair<String, int64_t>>&, KeyValuePair<String, int64_t>&) asm("_ZN5ArrayI12KeyValuePairI6StringiEE3addE12KeyValuePairI6StringiE");
+void Array_add18(Array<KeyValuePair<String, int64_t>>&, Vector<KeyValuePair<String, int64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringiEE3addE6VectorI12KeyValuePairI6StringiEE");
+void Array_add19(Array<KeyValuePair<String, int64_t>>&, Slice<KeyValuePair<String, int64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringiEE3addE5SliceI12KeyValuePairI6StringiEE");
+void Array_add_run6(Array<KeyValuePair<String, int64_t>>&, uint64_t, KeyValuePair<String, int64_t>*) asm("_ZN5ArrayI12KeyValuePairI6StringiEE7add_runEmP12KeyValuePairI6StringiE");
+Slice<KeyValuePair<String, int64_t>> Array_extend6(Array<KeyValuePair<String, int64_t>>&, uint64_t) asm("_ZN5ArrayI12KeyValuePairI6StringiEE6extendEm");
+void Array_grow_to6(Array<KeyValuePair<String, int64_t>>&, uint64_t) asm("_ZN5ArrayI12KeyValuePairI6StringiEE7grow_toEm");
+void Array_reallocate6(Array<KeyValuePair<String, int64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringiEE10reallocateEv");
+void Array_append6(Array<KeyValuePair<String, int64_t>>&, Slice<KeyValuePair<String, int64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringiEE6appendE5SliceI12KeyValuePairI6StringiEE");
+void Array_add20(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, List<Slot<KeyValuePair<String, int64_t>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE3addE4ListI4SlotI12KeyValuePairI6StringiEEE");
+void Array_add21(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, Vector<List<Slot<KeyValuePair<String, int64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE3addE6VectorI4ListI4SlotI12KeyValuePairI6StringiEEEE");
+void Array_add22(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, Slice<List<Slot<KeyValuePair<String, int64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE3addE5SliceI4ListI4SlotI12KeyValuePairI6StringiEEEE");
+void Array_add_run7(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, uint64_t, List<Slot<KeyValuePair<String, int64_t>>>*) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE7add_runEmP4ListI4SlotI12KeyValuePairI6StringiEEE");
+Slice<List<Slot<KeyValuePair<String, int64_t>>>> Array_extend7(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE6extendEm");
+void Array_grow_to7(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE7grow_toEm");
+void Array_reallocate7(Array<List<Slot<KeyValuePair<String, int64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE10reallocateEv");
+void Array_append7(Array<List<Slot<KeyValuePair<String, int64_t>>>>&, Slice<List<Slot<KeyValuePair<String, int64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE6appendE5SliceI4ListI4SlotI12KeyValuePairI6StringiEEEE");
+void HashMapBuilder_reallocate2(HashMapBuilder<String, int64_t>&, uint64_t) asm("_ZN14HashMapBuilderI6StringiE10reallocateEm");
+bool HashMapBuilder_add2(HashMapBuilder<String, int64_t>&, String&, int64_t) asm("_ZN14HashMapBuilderI6StringiE3addE6Stringi");
+bool HashMapBuilder_add_internal2(HashMapBuilder<String, int64_t>&, String&, int64_t) asm("_ZN14HashMapBuilderI6StringiE12add_internalE6Stringi");
+bool HashMapBuilder_contains2(HashMapBuilder<String, int64_t>&, String&) asm("_ZN14HashMapBuilderI6StringiE8containsE6String");
+int64_t* HashMapBuilder_get2(HashMapBuilder<String, int64_t>&, String&) asm("_ZN14HashMapBuilderI6StringiE3getE6String");
+void HashMapBuilder_init2(HashMapBuilder<String, int64_t>&, Vector<KeyValuePair<String, int64_t>>&) asm("_ZN14HashMapBuilderI6StringiEC1E6VectorI12KeyValuePairI6StringiEE");
+int64_t* HashMapBuilder3(HashMapBuilder<String, int64_t>&, String&) asm("_ZN14HashMapBuilderI6StringiEixE6String");
+void Array_add23(Array<Vector<KeyValuePair<String, int64_t>>>&, Vector<KeyValuePair<String, int64_t>>&) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE3addE6VectorI12KeyValuePairI6StringiEE");
+void Array_add24(Array<Vector<KeyValuePair<String, int64_t>>>&, Vector<Vector<KeyValuePair<String, int64_t>>>&) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE3addE6VectorI6VectorI12KeyValuePairI6StringiEEE");
+void Array_add25(Array<Vector<KeyValuePair<String, int64_t>>>&, Slice<Vector<KeyValuePair<String, int64_t>>>&) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE3addE5SliceI6VectorI12KeyValuePairI6StringiEEE");
+void Array_add_run8(Array<Vector<KeyValuePair<String, int64_t>>>&, uint64_t, Vector<KeyValuePair<String, int64_t>>*) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE7add_runEmP6VectorI12KeyValuePairI6StringiEE");
+Slice<Vector<KeyValuePair<String, int64_t>>> Array_extend8(Array<Vector<KeyValuePair<String, int64_t>>>&, uint64_t) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE6extendEm");
+void Array_grow_to8(Array<Vector<KeyValuePair<String, int64_t>>>&, uint64_t) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE7grow_toEm");
+void Array_reallocate8(Array<Vector<KeyValuePair<String, int64_t>>>&) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE10reallocateEv");
+void Array_append8(Array<Vector<KeyValuePair<String, int64_t>>>&, Slice<Vector<KeyValuePair<String, int64_t>>>&) asm("_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE6appendE5SliceI6VectorI12KeyValuePairI6StringiEEE");
 bool HashMap_contains2(HashMap<String, int64_t>&, String&) asm("_ZN7HashMapI6StringiE8containsE6String");
 int64_t* HashMap_get2(HashMap<String, int64_t>&, String&) asm("_ZN7HashMapI6StringiE3getE6String");
 void HashMap_init2(HashMap<String, int64_t>&, HashMapBuilder<String, int64_t>&) asm("_ZN7HashMapI6StringiEC1E14HashMapBuilderI6StringiE");
 int64_t* HashMap3(HashMap<String, int64_t>&, String&) asm("_ZN7HashMapI6StringiEixE6String");
+void Array_add26(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, List<Slot<KeyValuePair<String, uint64_t>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE3addE4ListI4SlotI12KeyValuePairI6StringmEEE");
+void Array_add27(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, Vector<List<Slot<KeyValuePair<String, uint64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE3addE6VectorI4ListI4SlotI12KeyValuePairI6StringmEEEE");
+void Array_add28(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, Slice<List<Slot<KeyValuePair<String, uint64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE3addE5SliceI4ListI4SlotI12KeyValuePairI6StringmEEEE");
+void Array_add_run9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, uint64_t, List<Slot<KeyValuePair<String, uint64_t>>>*) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE7add_runEmP4ListI4SlotI12KeyValuePairI6StringmEEE");
+Slice<List<Slot<KeyValuePair<String, uint64_t>>>> Array_extend9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE6extendEm");
+void Array_grow_to9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, uint64_t) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE7grow_toEm");
+void Array_reallocate9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE10reallocateEv");
+void Array_append9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>&, Slice<List<Slot<KeyValuePair<String, uint64_t>>>>&) asm("_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE6appendE5SliceI4ListI4SlotI12KeyValuePairI6StringmEEEE");
+void HashMapBuilder_reallocate3(HashMapBuilder<String, uint64_t>&, uint64_t) asm("_ZN14HashMapBuilderI6StringmE10reallocateEm");
+bool HashMapBuilder_add3(HashMapBuilder<String, uint64_t>&, String&, uint64_t) asm("_ZN14HashMapBuilderI6StringmE3addE6Stringm");
+bool HashMapBuilder_add_internal3(HashMapBuilder<String, uint64_t>&, String&, uint64_t) asm("_ZN14HashMapBuilderI6StringmE12add_internalE6Stringm");
+bool HashMapBuilder_contains3(HashMapBuilder<String, uint64_t>&, String&) asm("_ZN14HashMapBuilderI6StringmE8containsE6String");
+uint64_t* HashMapBuilder_get3(HashMapBuilder<String, uint64_t>&, String&) asm("_ZN14HashMapBuilderI6StringmE3getE6String");
+void Array_add29(Array<KeyValuePair<String, uint64_t>>&, KeyValuePair<String, uint64_t>&) asm("_ZN5ArrayI12KeyValuePairI6StringmEE3addE12KeyValuePairI6StringmE");
+void Array_add30(Array<KeyValuePair<String, uint64_t>>&, Vector<KeyValuePair<String, uint64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringmEE3addE6VectorI12KeyValuePairI6StringmEE");
+void Array_add31(Array<KeyValuePair<String, uint64_t>>&, Slice<KeyValuePair<String, uint64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringmEE3addE5SliceI12KeyValuePairI6StringmEE");
+void Array_add_run10(Array<KeyValuePair<String, uint64_t>>&, uint64_t, KeyValuePair<String, uint64_t>*) asm("_ZN5ArrayI12KeyValuePairI6StringmEE7add_runEmP12KeyValuePairI6StringmE");
+Slice<KeyValuePair<String, uint64_t>> Array_extend10(Array<KeyValuePair<String, uint64_t>>&, uint64_t) asm("_ZN5ArrayI12KeyValuePairI6StringmEE6extendEm");
+void Array_grow_to10(Array<KeyValuePair<String, uint64_t>>&, uint64_t) asm("_ZN5ArrayI12KeyValuePairI6StringmEE7grow_toEm");
+void Array_reallocate10(Array<KeyValuePair<String, uint64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringmEE10reallocateEv");
+void Array_append10(Array<KeyValuePair<String, uint64_t>>&, Slice<KeyValuePair<String, uint64_t>>&) asm("_ZN5ArrayI12KeyValuePairI6StringmEE6appendE5SliceI12KeyValuePairI6StringmEE");
+void HashMapBuilder_init3(HashMapBuilder<String, uint64_t>&, Vector<KeyValuePair<String, uint64_t>>&) asm("_ZN14HashMapBuilderI6StringmEC1E6VectorI12KeyValuePairI6StringmEE");
+uint64_t* HashMapBuilder4(HashMapBuilder<String, uint64_t>&, String&) asm("_ZN14HashMapBuilderI6StringmEixE6String");
 int64_t Slice3(Slice<int64_t>&, uint64_t) asm("_ZN5SliceIiEixEm");
 uint8_t Slice4(Slice<uint8_t>&, uint64_t) asm("_ZN5SliceI2u8EixEm");
 bool Slice6(Slice<uint8_t>&, Slice<uint8_t>&) asm("_ZN5SliceI2u8EeqE5SliceI2u8E");
@@ -3831,6 +3923,38 @@ void Array_append12(Array<uint8_t>&, Slice<uint8_t>&) asm("_ZN5ArrayIcE6appendE5
 void Array_init24(Array<uint8_t>&, uint64_t) asm("_ZN5ArrayIcEC1Em");
 void Vector_init59(Vector<uint8_t>&, Array<uint8_t>&) asm("_ZN6VectorIcEC1E5ArrayIcE");
 void Vector_init60(Vector<uint8_t>&, List<uint8_t>&) asm("_ZN6VectorIcEC1E4ListIcE");
+void Array_add38(Array<Slice<uint8_t>>&, Slice<uint8_t>&) asm("_ZN5ArrayI5SliceI2u8EE3addE5SliceI2u8E");
+void Array_add39(Array<Slice<uint8_t>>&, Vector<Slice<uint8_t>>&) asm("_ZN5ArrayI5SliceI2u8EE3addE6VectorI5SliceI2u8EE");
+void Array_add40(Array<Slice<uint8_t>>&, Slice<Slice<uint8_t>>&) asm("_ZN5ArrayI5SliceI2u8EE3addE5SliceI5SliceI2u8EE");
+void Array_add_run13(Array<Slice<uint8_t>>&, uint64_t, Slice<uint8_t>*) asm("_ZN5ArrayI5SliceI2u8EE7add_runEmP5SliceI2u8E");
+Slice<Slice<uint8_t>> Array_extend13(Array<Slice<uint8_t>>&, uint64_t) asm("_ZN5ArrayI5SliceI2u8EE6extendEm");
+void Array_grow_to13(Array<Slice<uint8_t>>&, uint64_t) asm("_ZN5ArrayI5SliceI2u8EE7grow_toEm");
+void Array_reallocate13(Array<Slice<uint8_t>>&) asm("_ZN5ArrayI5SliceI2u8EE10reallocateEv");
+void Array_append13(Array<Slice<uint8_t>>&, Slice<Slice<uint8_t>>&) asm("_ZN5ArrayI5SliceI2u8EE6appendE5SliceI5SliceI2u8EE");
+void Array_add41(Array<DirectoryEntry>&, DirectoryEntry&) asm("_ZN5ArrayI14DirectoryEntryE3addE14DirectoryEntry");
+void Array_add42(Array<DirectoryEntry>&, Vector<DirectoryEntry>&) asm("_ZN5ArrayI14DirectoryEntryE3addE6VectorI14DirectoryEntryE");
+void Array_add43(Array<DirectoryEntry>&, Slice<DirectoryEntry>&) asm("_ZN5ArrayI14DirectoryEntryE3addE5SliceI14DirectoryEntryE");
+void Array_add_run14(Array<DirectoryEntry>&, uint64_t, DirectoryEntry*) asm("_ZN5ArrayI14DirectoryEntryE7add_runEmP14DirectoryEntry");
+Slice<DirectoryEntry> Array_extend14(Array<DirectoryEntry>&, uint64_t) asm("_ZN5ArrayI14DirectoryEntryE6extendEm");
+void Array_grow_to14(Array<DirectoryEntry>&, uint64_t) asm("_ZN5ArrayI14DirectoryEntryE7grow_toEm");
+void Array_reallocate14(Array<DirectoryEntry>&) asm("_ZN5ArrayI14DirectoryEntryE10reallocateEv");
+void Array_append14(Array<DirectoryEntry>&, Slice<DirectoryEntry>&) asm("_ZN5ArrayI14DirectoryEntryE6appendE5SliceI14DirectoryEntryE");
+void Array_add44(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayImE3addEm");
+void Array_add45(Array<uint64_t>&, Vector<uint64_t>&) asm("_ZN5ArrayImE3addE6VectorImE");
+void Array_add46(Array<uint64_t>&, Slice<uint64_t>&) asm("_ZN5ArrayImE3addE5SliceImE");
+void Array_add_run15(Array<uint64_t>&, uint64_t, uint64_t*) asm("_ZN5ArrayImE7add_runEmPm");
+Slice<uint64_t> Array_extend15(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayImE6extendEm");
+void Array_grow_to15(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayImE7grow_toEm");
+void Array_reallocate15(Array<uint64_t>&) asm("_ZN5ArrayImE10reallocateEv");
+void Array_append15(Array<uint64_t>&, Slice<uint64_t>&) asm("_ZN5ArrayImE6appendE5SliceImE");
+void Array_add47(Array<double>&, double) asm("_ZN5ArrayI3f64E3addE3f64");
+void Array_add48(Array<double>&, Vector<double>&) asm("_ZN5ArrayI3f64E3addE6VectorI3f64E");
+void Array_add49(Array<double>&, Slice<double>&) asm("_ZN5ArrayI3f64E3addE5SliceI3f64E");
+void Array_add_run16(Array<double>&, uint64_t, double*) asm("_ZN5ArrayI3f64E7add_runEmP3f64");
+Slice<double> Array_extend16(Array<double>&, uint64_t) asm("_ZN5ArrayI3f64E6extendEm");
+void Array_grow_to16(Array<double>&, uint64_t) asm("_ZN5ArrayI3f64E7grow_toEm");
+void Array_reallocate16(Array<double>&) asm("_ZN5ArrayI3f64E10reallocateEv");
+void Array_append16(Array<double>&, Slice<double>&) asm("_ZN5ArrayI3f64E6appendE5SliceI3f64E");
 template <class T1> static T1 Array2(Array<T1>&, uint64_t);
 void Vector_init82(Vector<uint32_t>&, uint64_t) asm("_ZN6VectorI3u32EC1Em");
 void Vector_init83(Vector<uint32_t>&, Vector<uint32_t>&) asm("_ZN6VectorI3u32EC1E6VectorI3u32E");
@@ -3846,6 +3970,30 @@ void Array_init34(Array<uint32_t>&, uint64_t) asm("_ZN5ArrayI3u32EC1Em");
 void Vector_init84(Vector<uint32_t>&, Array<uint32_t>&) asm("_ZN6VectorI3u32EC1E5ArrayI3u32E");
 void Vector_init85(Vector<uint32_t>&, List<uint32_t>&) asm("_ZN6VectorI3u32EC1E4ListI3u32E");
 template <class T1> static T1 Vector6(Vector<T1>&, uint64_t);
+void Array_add53(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayI3u64E3addE3u64");
+void Array_add54(Array<uint64_t>&, Vector<uint64_t>&) asm("_ZN5ArrayI3u64E3addE6VectorI3u64E");
+void Array_add55(Array<uint64_t>&, Slice<uint64_t>&) asm("_ZN5ArrayI3u64E3addE5SliceI3u64E");
+void Array_add_run18(Array<uint64_t>&, uint64_t, uint64_t*) asm("_ZN5ArrayI3u64E7add_runEmP3u64");
+Slice<uint64_t> Array_extend18(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayI3u64E6extendEm");
+void Array_grow_to18(Array<uint64_t>&, uint64_t) asm("_ZN5ArrayI3u64E7grow_toEm");
+void Array_reallocate18(Array<uint64_t>&) asm("_ZN5ArrayI3u64E10reallocateEv");
+void Array_append18(Array<uint64_t>&, Slice<uint64_t>&) asm("_ZN5ArrayI3u64E6appendE5SliceI3u64E");
+void Array_add56(Array<Vector<uint8_t>>&, Vector<uint8_t>&) asm("_ZN5ArrayI6VectorI2u8EE3addE6VectorI2u8E");
+void Array_add57(Array<Vector<uint8_t>>&, Vector<Vector<uint8_t>>&) asm("_ZN5ArrayI6VectorI2u8EE3addE6VectorI6VectorI2u8EE");
+void Array_add58(Array<Vector<uint8_t>>&, Slice<Vector<uint8_t>>&) asm("_ZN5ArrayI6VectorI2u8EE3addE5SliceI6VectorI2u8EE");
+void Array_add_run19(Array<Vector<uint8_t>>&, uint64_t, Vector<uint8_t>*) asm("_ZN5ArrayI6VectorI2u8EE7add_runEmP6VectorI2u8E");
+Slice<Vector<uint8_t>> Array_extend19(Array<Vector<uint8_t>>&, uint64_t) asm("_ZN5ArrayI6VectorI2u8EE6extendEm");
+void Array_grow_to19(Array<Vector<uint8_t>>&, uint64_t) asm("_ZN5ArrayI6VectorI2u8EE7grow_toEm");
+void Array_reallocate19(Array<Vector<uint8_t>>&) asm("_ZN5ArrayI6VectorI2u8EE10reallocateEv");
+void Array_append19(Array<Vector<uint8_t>>&, Slice<Vector<uint8_t>>&) asm("_ZN5ArrayI6VectorI2u8EE6appendE5SliceI6VectorI2u8EE");
+void Array_add59(Array<HelperFound>&, HelperFound&) asm("_ZN5ArrayI11HelperFoundE3addE11HelperFound");
+void Array_add60(Array<HelperFound>&, Vector<HelperFound>&) asm("_ZN5ArrayI11HelperFoundE3addE6VectorI11HelperFoundE");
+void Array_add61(Array<HelperFound>&, Slice<HelperFound>&) asm("_ZN5ArrayI11HelperFoundE3addE5SliceI11HelperFoundE");
+void Array_add_run20(Array<HelperFound>&, uint64_t, HelperFound*) asm("_ZN5ArrayI11HelperFoundE7add_runEmP11HelperFound");
+Slice<HelperFound> Array_extend20(Array<HelperFound>&, uint64_t) asm("_ZN5ArrayI11HelperFoundE6extendEm");
+void Array_grow_to20(Array<HelperFound>&, uint64_t) asm("_ZN5ArrayI11HelperFoundE7grow_toEm");
+void Array_reallocate20(Array<HelperFound>&) asm("_ZN5ArrayI11HelperFoundE10reallocateEv");
+void Array_append20(Array<HelperFound>&, Slice<HelperFound>&) asm("_ZN5ArrayI11HelperFoundE6appendE5SliceI11HelperFoundE");
 template <class T1> static T1 Vector9(Vector<T1>&, uint64_t);
 void Vector_init102(Vector<float>&, uint64_t) asm("_ZN6VectorIfEC1Em");
 void Vector_init103(Vector<float>&, Vector<float>&) asm("_ZN6VectorIfEC1E6VectorIfE");
@@ -3860,6 +4008,22 @@ void Array_append21(Array<float>&, Slice<float>&) asm("_ZN5ArrayIfE6appendE5Slic
 void Array_init42(Array<float>&, uint64_t) asm("_ZN5ArrayIfEC1Em");
 void Vector_init104(Vector<float>&, Array<float>&) asm("_ZN6VectorIfEC1E5ArrayIfE");
 void Vector_init105(Vector<float>&, List<float>&) asm("_ZN6VectorIfEC1E4ListIfE");
+void Array_add65(Array<int64_t>&, int64_t) asm("_ZN5ArrayI3i64E3addE3i64");
+void Array_add66(Array<int64_t>&, Vector<int64_t>&) asm("_ZN5ArrayI3i64E3addE6VectorI3i64E");
+void Array_add67(Array<int64_t>&, Slice<int64_t>&) asm("_ZN5ArrayI3i64E3addE5SliceI3i64E");
+void Array_add_run22(Array<int64_t>&, uint64_t, int64_t*) asm("_ZN5ArrayI3i64E7add_runEmP3i64");
+Slice<int64_t> Array_extend22(Array<int64_t>&, uint64_t) asm("_ZN5ArrayI3i64E6extendEm");
+void Array_grow_to22(Array<int64_t>&, uint64_t) asm("_ZN5ArrayI3i64E7grow_toEm");
+void Array_reallocate22(Array<int64_t>&) asm("_ZN5ArrayI3i64E10reallocateEv");
+void Array_append22(Array<int64_t>&, Slice<int64_t>&) asm("_ZN5ArrayI3i64E6appendE5SliceI3i64E");
+void Array_add68(Array<TapeNode>&, TapeNode&) asm("_ZN5ArrayI8TapeNodeE3addE8TapeNode");
+void Array_add69(Array<TapeNode>&, Vector<TapeNode>&) asm("_ZN5ArrayI8TapeNodeE3addE6VectorI8TapeNodeE");
+void Array_add70(Array<TapeNode>&, Slice<TapeNode>&) asm("_ZN5ArrayI8TapeNodeE3addE5SliceI8TapeNodeE");
+void Array_add_run23(Array<TapeNode>&, uint64_t, TapeNode*) asm("_ZN5ArrayI8TapeNodeE7add_runEmP8TapeNode");
+Slice<TapeNode> Array_extend23(Array<TapeNode>&, uint64_t) asm("_ZN5ArrayI8TapeNodeE6extendEm");
+void Array_grow_to23(Array<TapeNode>&, uint64_t) asm("_ZN5ArrayI8TapeNodeE7grow_toEm");
+void Array_reallocate23(Array<TapeNode>&) asm("_ZN5ArrayI8TapeNodeE10reallocateEv");
+void Array_append23(Array<TapeNode>&, Slice<TapeNode>&) asm("_ZN5ArrayI8TapeNodeE6appendE5SliceI8TapeNodeE");
 
 
 // packages/scaly/0.2.1/scaly/memory/PageList.scaly
@@ -3989,7 +4153,7 @@ __attribute__((weak)) void Page_release_page(Page* p)
         ({ auto scaly_t7 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t7), (uint64_t)(({ auto scaly_t9 = (((uint64_t)(0LL))); (scaly_t9 - (((uint64_t)((({ auto scaly_t8 = (((uint64_t)(p->next_object))); (scaly_t8 - (((((uint64_t)(p))) + ((uint64_t)sizeof(Page))))); })))))); })), __ATOMIC_SEQ_CST)); });
     }
     HeapBucketHeader* b = heap_bucket_of(p);
-    uint64_t slot = ((((({ auto scaly_t10 = (((uint64_t)(p))); (scaly_t10 - (((uint64_t)(b)))); })) / 4096ULL)) - 1ULL);
+    uint64_t slot = ((((uint64_t)((uint64_t)((({ auto scaly_t10 = (((uint64_t)(p))); (scaly_t10 - (((uint64_t)(b)))); }))) / (uint64_t)(4096ULL)))) - 1ULL);
     if (page_poison)
     {
         memset(((void*)(p)), (int32_t)221ULL, ((size_t)(4096ULL)));
@@ -4490,9 +4654,9 @@ __attribute__((weak)) void scaly_eputu(uint64_t n)
     while ((val > 0ULL))
     {
         pos = (pos - 1LL);
-        uint64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - (((val / 10ULL)) * 10ULL)); });
+        uint64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - ((((uint64_t)((uint64_t)(val) / (uint64_t)(10ULL)))) * 10ULL)); });
         (*(((buf) + (int64_t)(pos)))) = ((uint8_t)((((((int64_t)(digit))) + 48LL))));
-        val = (val / 10ULL);
+        val = ((uint64_t)((uint64_t)(val) / (uint64_t)(10ULL)));
     }
     int64_t len = (31LL - pos);
     write((int32_t)2ULL, ((void*)((((buf) + (int64_t)(pos))))), ((size_t)(len)));
@@ -4518,9 +4682,9 @@ __attribute__((weak)) void scaly_eputi(int64_t n)
     while ((val > 0LL))
     {
         pos = (pos - 1LL);
-        int64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - (((val / 10LL)) * 10LL)); });
+        int64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - ((((int64_t)((int64_t)(val) / (int64_t)(10LL)))) * 10LL)); });
         (*(((buf) + (int64_t)(pos)))) = ((uint8_t)(((digit + 48LL))));
-        val = (val / 10LL);
+        val = ((int64_t)((int64_t)(val) / (int64_t)(10LL)));
     }
     if (negative)
     {
@@ -5157,6 +5321,23 @@ __attribute__((weak)) void scaly_region_adopt_drain(Page* host, uint64_t* head)
 }
 
 // packages/scaly/0.2.1/scaly/memory/root_pages.scaly
+__attribute__((weak)) int64_t scaly_panic_division_count()
+{
+    return panic_division_count;
+}
+
+// packages/scaly/0.2.1/scaly/memory/root_pages.scaly
+__attribute__((weak)) void scaly_panic_division(const char* where)
+{
+    panic_division_count = (panic_division_count + 1LL);
+    scaly_panic_division_jump(where, ((int32_t)(26LL)));
+    scaly_eputs(((const char*)"Scaly: integer division by zero in "));
+    scaly_eputs(where);
+    scaly_eputnl();
+    exit((int32_t)26ULL);
+}
+
+// packages/scaly/0.2.1/scaly/memory/root_pages.scaly
 __attribute__((weak)) void scaly_panic_again()
 {
     int32_t kind = scaly_panic_last_kind();
@@ -5740,7 +5921,7 @@ __attribute__((weak)) ReceivedRegion* Region_deserialize(scaly_frame* scaly_rp, 
         {
             return (ReceivedRegion*)(nullptr);
         }
-        if ((((len % 4096ULL)) != 0ULL))
+        if (((((uint64_t)((uint64_t)(len) % (uint64_t)(4096ULL)))) != 0ULL))
         {
             return (ReceivedRegion*)(nullptr);
         }
@@ -5893,6 +6074,12 @@ __attribute__((weak)) int64_t Region_panic_resource_count()
 __attribute__((weak)) int64_t Region_panic_deadlock_count()
 {
     return scaly_panic_deadlock_count();
+}
+
+// packages/scaly/0.2.1/scaly/memory/Region.scaly
+__attribute__((weak)) int64_t Region_panic_division_count()
+{
+    return scaly_panic_division_count();
 }
 
 // packages/scaly/0.2.1/scaly/memory/Region.scaly
@@ -6233,36 +6420,36 @@ template <class T> static uint64_t Array_get_capacity(Array<T>& scaly_self)
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_add(Array<T>& scaly_self, T item)
+__attribute__((weak)) void Array_add2(Array<int64_t>& scaly_self, int64_t item)
 {
-    Array<T>* this_ = &scaly_self;
+    Array<int64_t>* this_ = &scaly_self;
     if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
     {
-        Array_reallocate<T>(*(this_));
+        Array_reallocate2(*(this_));
     }
-    T* location = ((this_->buffer) + (int64_t)(this_->length));
+    int64_t* location = ((this_->buffer) + (int64_t)(this_->length));
     (*(location)) = item;
     this_->length = (this_->length + 1ULL);
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_add3(Array<T>& scaly_self, Vector<T>& items)
+__attribute__((weak)) void Array_add4(Array<int64_t>& scaly_self, Vector<int64_t>& items)
 {
-    Array<T>* this_ = &scaly_self;
-    Array_add_run<T>(*(this_), (items).length, (items).data);
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run2(*(this_), (items).length, (items).data);
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_add5(Array<T>& scaly_self, Slice<T>& items)
+__attribute__((weak)) void Array_add6(Array<int64_t>& scaly_self, Slice<int64_t>& items)
 {
-    Array<T>* this_ = &scaly_self;
-    Array_add_run<T>(*(this_), (items).length, (items).data);
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run2(*(this_), (items).length, (items).data);
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_add_run(Array<T>& scaly_self, uint64_t n, T* items_data)
+__attribute__((weak)) void Array_add_run2(Array<int64_t>& scaly_self, uint64_t n, int64_t* items_data)
 {
-    Array<T>* this_ = &scaly_self;
+    Array<int64_t>* this_ = &scaly_self;
     uint64_t new_length = (this_->length + n);
     if ((new_length < this_->length))
     {
@@ -6270,19 +6457,19 @@ template <class T> static void Array_add_run(Array<T>& scaly_self, uint64_t n, T
     }
     if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
     {
-        Array_grow_to<T>(*(this_), new_length);
+        Array_grow_to2(*(this_), new_length);
     }
     if ((n > 0ULL))
     {
-        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(T))))));
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(int64_t))))));
     }
     this_->length = (this_->length + n);
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static Slice<T> Array_extend(Array<T>& scaly_self, uint64_t n)
+__attribute__((weak)) Slice<int64_t> Array_extend2(Array<int64_t>& scaly_self, uint64_t n)
 {
-    Array<T>* this_ = &scaly_self;
+    Array<int64_t>* this_ = &scaly_self;
     uint64_t at = this_->length;
     uint64_t new_length = (at + n);
     if ((new_length < at))
@@ -6291,30 +6478,30 @@ template <class T> static Slice<T> Array_extend(Array<T>& scaly_self, uint64_t n
     }
     if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
     {
-        Array_grow_to<T>(*(this_), new_length);
+        Array_grow_to2(*(this_), new_length);
     }
     this_->length = new_length;
-    return Slice<T>{n, ((this_->buffer) + (int64_t)(at))};
+    return Slice<int64_t>{n, ((this_->buffer) + (int64_t)(at))};
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_grow_to(Array<T>& scaly_self, uint64_t new_length)
+__attribute__((weak)) void Array_grow_to2(Array<int64_t>& scaly_self, uint64_t new_length)
 {
-    Array<T>* this_ = &scaly_self;
-    uint64_t size = ((uint64_t)sizeof(T));
-    Array_reallocate<T>(*(this_));
+    Array<int64_t>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(int64_t));
+    Array_reallocate2(*(this_));
     if ((new_length > this_->capacity))
     {
         Page* own_page = Page_get((void*)(this_));
-        T* old_data = this_->buffer;
+        int64_t* old_data = this_->buffer;
         bool old_small = (((this_->capacity * size)) <= 1024ULL);
         if (((new_length * size) <= 1024ULL))
         {
-            this_->buffer = ((T*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+            this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
         }
         else
         {
-            this_->buffer = ((T*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+            this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
         }
         this_->capacity = new_length;
         if ((this_->length > 0ULL))
@@ -6408,17 +6595,17 @@ template <class T> static Slice<T> Array_as_slice(Array<T>& scaly_self)
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_reallocate(Array<T>& scaly_self)
+__attribute__((weak)) void Array_reallocate2(Array<int64_t>& scaly_self)
 {
-    Array<T>* this_ = &scaly_self;
+    Array<int64_t>* this_ = &scaly_self;
     Page* own_page = Page_get((void*)(this_));
-    uint64_t size = ((uint64_t)sizeof(T));
+    uint64_t size = ((uint64_t)sizeof(int64_t));
     if (((this_->buffer) == (nullptr)))
     {
         uint64_t first_cap = 1ULL;
         if ((size > 0ULL))
         {
-            first_cap = (32ULL / size);
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayIiE10reallocateEv");
         }
         if ((first_cap < 1ULL))
         {
@@ -6426,21 +6613,21 @@ template <class T> static void Array_reallocate(Array<T>& scaly_self)
         }
         if (((first_cap * size) <= 1024ULL))
         {
-            this_->buffer = ((T*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
             this_->capacity = first_cap;
             return;
         }
-        this_->buffer = ((T*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
         this_->capacity = first_cap;
         return;
     }
     bool old_small = (((this_->capacity * size)) <= 1024ULL);
-    T* old_data = this_->buffer;
+    int64_t* old_data = this_->buffer;
     uint64_t old_capacity = this_->capacity;
     uint64_t new_capacity = (this_->capacity * 2ULL);
     if (((new_capacity * size) <= 1024ULL))
     {
-        this_->buffer = ((T*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
         this_->capacity = new_capacity;
         memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
         return;
@@ -6448,11 +6635,11 @@ template <class T> static void Array_reallocate(Array<T>& scaly_self)
     Page* probe_page = Page_allocate_exclusive_page(*(own_page));
     uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
     Page_deallocate_exclusive_page(*(own_page), probe_page);
-    if ((new_capacity < (page_room / size)))
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIiE10reallocateEv")))
     {
-        new_capacity = (page_room / size);
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIiE10reallocateEv");
     }
-    this_->buffer = ((T*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
     this_->capacity = new_capacity;
     memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
     if (((old_small) == (false)))
@@ -6463,10 +6650,10 @@ template <class T> static void Array_reallocate(Array<T>& scaly_self)
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_append(Array<T>& scaly_self, Slice<T>& items)
+__attribute__((weak)) void Array_append2(Array<int64_t>& scaly_self, Slice<int64_t>& items)
 {
-    Array<T>* this_ = &scaly_self;
-    Array_add_run<T>(*(this_), (items).length, (items).data);
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run2(*(this_), (items).length, (items).data);
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
@@ -6632,14 +6819,14 @@ __attribute__((weak)) int64_t Vector3(Vector<int64_t>& scaly_self, uint64_t i)
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
-template <class T> static void Array_add7(Array<T>& scaly_self, T& item)
+__attribute__((weak)) void Array_add8(Array<String>& scaly_self, String& item)
 {
-    Array<T>* this_ = &scaly_self;
+    Array<String>* this_ = &scaly_self;
     if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
     {
-        Array_reallocate<T>(*(this_));
+        Array_reallocate3(*(this_));
     }
-    T* location = ((this_->buffer) + (int64_t)(this_->length));
+    String* location = ((this_->buffer) + (int64_t)(this_->length));
     (*(location)) = item;
     this_->length = (this_->length + 1ULL);
 }
@@ -6683,6 +6870,90 @@ template <class T> static void List_add_on3(List<T>& scaly_self, Page* page, T& 
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add9(Array<String>& scaly_self, Vector<String>& items)
+{
+    Array<String>* this_ = &scaly_self;
+    Array_add_run3(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add10(Array<String>& scaly_self, Slice<String>& items)
+{
+    Array<String>* this_ = &scaly_self;
+    Array_add_run3(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run3(Array<String>& scaly_self, uint64_t n, String* items_data)
+{
+    Array<String>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to3(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(String))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<String> Array_extend3(Array<String>& scaly_self, uint64_t n)
+{
+    Array<String>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to3(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<String>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to3(Array<String>& scaly_self, uint64_t new_length)
+{
+    Array<String>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(String));
+    Array_reallocate3(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        String* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((String*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((String*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
 template <class T> static void Array_put3(Array<T>& scaly_self, uint64_t i, T& item)
 {
     Array<T>* this_ = &scaly_self;
@@ -6691,6 +6962,227 @@ template <class T> static void Array_put3(Array<T>& scaly_self, uint64_t i, T& i
         scaly_panic_oob(((const char*)"Array.put"), i, this_->length);
     }
     (*(((this_->buffer) + (int64_t)(i)))) = item;
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate3(Array<String>& scaly_self)
+{
+    Array<String>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(String));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI6StringE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((String*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((String*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    String* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((String*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6StringE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6StringE10reallocateEv");
+    }
+    this_->buffer = ((String*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append3(Array<String>& scaly_self, Slice<String>& items)
+{
+    Array<String>* this_ = &scaly_self;
+    Array_add_run3(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add11(Array<List<Slot<String>>>& scaly_self, List<Slot<String>>& item)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate4(*(this_));
+    }
+    List<Slot<String>>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add12(Array<List<Slot<String>>>& scaly_self, Vector<List<Slot<String>>>& items)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    Array_add_run4(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add13(Array<List<Slot<String>>>& scaly_self, Slice<List<Slot<String>>>& items)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    Array_add_run4(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run4(Array<List<Slot<String>>>& scaly_self, uint64_t n, List<Slot<String>>* items_data)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to4(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(List<Slot<String>>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<List<Slot<String>>> Array_extend4(Array<List<Slot<String>>>& scaly_self, uint64_t n)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to4(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<List<Slot<String>>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to4(Array<List<Slot<String>>>& scaly_self, uint64_t new_length)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(List<Slot<String>>));
+    Array_reallocate4(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        List<Slot<String>>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<String>>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((List<Slot<String>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate4(Array<List<Slot<String>>>& scaly_self)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(List<Slot<String>>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI6StringEEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<String>>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((List<Slot<String>>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    List<Slot<String>>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((List<Slot<String>>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI6StringEEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI6StringEEE10reallocateEv");
+    }
+    this_->buffer = ((List<Slot<String>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append4(Array<List<Slot<String>>>& scaly_self, Slice<List<Slot<String>>>& items)
+{
+    Array<List<Slot<String>>>* this_ = &scaly_self;
+    Array_add_run4(*(this_), (items).length, (items).data);
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashSetBuilder.scaly
@@ -6711,7 +7203,7 @@ __attribute__((weak)) void HashSetBuilder_reallocate2(HashSetBuilder<String>& sc
             while (Slot<String>* item = ListIterator_next<Slot<String>>((*list_iterator)))
             {
                 uint64_t hash_code = item->hash_code;
-                uint64_t slot_number = (hash_code % ((*new_slots)).length);
+                uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(((*new_slots)).length), "_ZN14HashSetBuilderI6StringE10reallocateEm");
                 List<Slot<String>>* slot_list = Vector_at<List<Slot<String>>>((*new_slots), slot_number);
                 List_add_on3<Slot<String>>(*(slot_list), slots_page, scaly_lvalue((*(item))));
             }
@@ -6739,7 +7231,7 @@ __attribute__((weak)) bool HashSetBuilder_add_internal2(HashSetBuilder<String>& 
     HashSetBuilder<String>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     uint64_t hash_code = String_hash(value);
-    uint64_t slot_number = (hash_code % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(this_->slots->length), "_ZN14HashSetBuilderI6StringE12add_internalE6String");
     List<Slot<String>>* slot_list = Vector_at<List<Slot<String>>>(*(this_->slots), slot_number);
     ListIterator<Slot<String>> iterator = List_get_iterator<Slot<String>>(&scaly_local.f, *(slot_list));
     while (Slot<String>* item = ListIterator_next<Slot<String>>(iterator))
@@ -6765,7 +7257,7 @@ __attribute__((weak)) bool HashSetBuilder_contains2(HashSetBuilder<String>& scal
         return false;
     }
     uint64_t hash = String_hash(value);
-    uint64_t slot_number = (hash % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN14HashSetBuilderI6StringE8containsE6String");
     List<Slot<String>>* slot = Vector_at<List<Slot<String>>>(*(this_->slots), slot_number);
     ListIterator<Slot<String>> iterator = List_get_iterator<Slot<String>>(&scaly_local.f, *(slot));
     while (Slot<String>* item = ListIterator_next<Slot<String>>(iterator))
@@ -6799,6 +7291,165 @@ __attribute__((weak)) void HashSetBuilder_init2(HashSetBuilder<String>& scaly_se
     }
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add14(Array<Vector<String>>& scaly_self, Vector<String>& item)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate5(*(this_));
+    }
+    Vector<String>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add15(Array<Vector<String>>& scaly_self, Vector<Vector<String>>& items)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    Array_add_run5(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add16(Array<Vector<String>>& scaly_self, Slice<Vector<String>>& items)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    Array_add_run5(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run5(Array<Vector<String>>& scaly_self, uint64_t n, Vector<String>* items_data)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to5(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(Vector<String>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<Vector<String>> Array_extend5(Array<Vector<String>>& scaly_self, uint64_t n)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to5(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<Vector<String>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to5(Array<Vector<String>>& scaly_self, uint64_t new_length)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(Vector<String>));
+    Array_reallocate5(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        Vector<String>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<String>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((Vector<String>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate5(Array<Vector<String>>& scaly_self)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(Vector<String>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI6VectorI6StringEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<String>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((Vector<String>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    Vector<String>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((Vector<String>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI6StringEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI6StringEE10reallocateEv");
+    }
+    this_->buffer = ((Vector<String>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append5(Array<Vector<String>>& scaly_self, Slice<Vector<String>>& items)
+{
+    Array<Vector<String>>* this_ = &scaly_self;
+    Array_add_run5(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/containers/HashSet.scaly
 __attribute__((weak)) String Vector5(Vector<String>& scaly_self, uint64_t i)
 {
@@ -6819,7 +7470,7 @@ __attribute__((weak)) bool HashSet_contains2(HashSet<String>& scaly_self, String
         return false;
     }
     uint64_t hash = String_hash(value);
-    uint64_t slot_number = (hash % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN7HashSetI6StringE8containsE6String");
     Vector<String>* slot = Vector_at<Vector<String>>(*(this_->slots), slot_number);
     uint64_t length = slot->length;
     uint64_t i = 0ULL;
@@ -6856,7 +7507,7 @@ __attribute__((weak)) void HashSet_init2(HashSet<String>& scaly_self, HashSetBui
             ListIterator<Slot<String>> list_iterator = ListIterator<Slot<String>>{slot_list->head};
             while (Slot<String>* item = ListIterator_next<Slot<String>>(list_iterator))
             {
-                Array_add7<String>((*array), item->value);
+                Array_add8((*array), item->value);
             }
             if ((((*array)).length > 0ULL))
             {
@@ -6867,56 +7518,374 @@ __attribute__((weak)) void HashSet_init2(HashSet<String>& scaly_self, HashSetBui
     }
 }
 
-// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static void HashMapBuilder_reallocate(HashMapBuilder<K, V>& scaly_self, uint64_t size)
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add17(Array<KeyValuePair<String, int64_t>>& scaly_self, KeyValuePair<String, int64_t>& item)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate6(*(this_));
+    }
+    KeyValuePair<String, int64_t>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add18(Array<KeyValuePair<String, int64_t>>& scaly_self, Vector<KeyValuePair<String, int64_t>>& items)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    Array_add_run6(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add19(Array<KeyValuePair<String, int64_t>>& scaly_self, Slice<KeyValuePair<String, int64_t>>& items)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    Array_add_run6(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run6(Array<KeyValuePair<String, int64_t>>& scaly_self, uint64_t n, KeyValuePair<String, int64_t>* items_data)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to6(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(KeyValuePair<String, int64_t>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<KeyValuePair<String, int64_t>> Array_extend6(Array<KeyValuePair<String, int64_t>>& scaly_self, uint64_t n)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to6(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<KeyValuePair<String, int64_t>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to6(Array<KeyValuePair<String, int64_t>>& scaly_self, uint64_t new_length)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(KeyValuePair<String, int64_t>));
+    Array_reallocate6(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        KeyValuePair<String, int64_t>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate6(Array<KeyValuePair<String, int64_t>>& scaly_self)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(KeyValuePair<String, int64_t>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringiEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    KeyValuePair<String, int64_t>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringiEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringiEE10reallocateEv");
+    }
+    this_->buffer = ((KeyValuePair<String, int64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append6(Array<KeyValuePair<String, int64_t>>& scaly_self, Slice<KeyValuePair<String, int64_t>>& items)
+{
+    Array<KeyValuePair<String, int64_t>>* this_ = &scaly_self;
+    Array_add_run6(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add20(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, List<Slot<KeyValuePair<String, int64_t>>>& item)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate7(*(this_));
+    }
+    List<Slot<KeyValuePair<String, int64_t>>>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add21(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, Vector<List<Slot<KeyValuePair<String, int64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    Array_add_run7(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add22(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, Slice<List<Slot<KeyValuePair<String, int64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    Array_add_run7(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run7(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, uint64_t n, List<Slot<KeyValuePair<String, int64_t>>>* items_data)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to7(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(List<Slot<KeyValuePair<String, int64_t>>>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<List<Slot<KeyValuePair<String, int64_t>>>> Array_extend7(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, uint64_t n)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to7(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<List<Slot<KeyValuePair<String, int64_t>>>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to7(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, uint64_t new_length)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(List<Slot<KeyValuePair<String, int64_t>>>));
+    Array_reallocate7(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        List<Slot<KeyValuePair<String, int64_t>>>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate7(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(List<Slot<KeyValuePair<String, int64_t>>>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    List<Slot<KeyValuePair<String, int64_t>>>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringiEEEE10reallocateEv");
+    }
+    this_->buffer = ((List<Slot<KeyValuePair<String, int64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append7(Array<List<Slot<KeyValuePair<String, int64_t>>>>& scaly_self, Slice<List<Slot<KeyValuePair<String, int64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, int64_t>>>>* this_ = &scaly_self;
+    Array_add_run7(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) void HashMapBuilder_reallocate2(HashMapBuilder<String, int64_t>& scaly_self, uint64_t size)
+{
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     uint64_t hash_size = hashing_get_prime(size);
     Page* own_page = Page_get((void*)(this_));
     Page* slots_page = Page_allocate_exclusive_page(*(own_page));
-    Vector<List<Slot<KeyValuePair<K, V>>>>* new_slots = ({ Vector<List<Slot<KeyValuePair<K, V>>>>* scaly_t1 = (Vector<List<Slot<KeyValuePair<K, V>>>>*)scaly_rt_allocate((void*)(slots_page), sizeof(Vector<List<Slot<KeyValuePair<K, V>>>>), alignof(Vector<List<Slot<KeyValuePair<K, V>>>>)); *scaly_t1 = Vector<List<Slot<KeyValuePair<K, V>>>>{}; Vector_init3<List<Slot<KeyValuePair<K, V>>>>((*scaly_t1), hash_size); scaly_t1; });
+    Vector<List<Slot<KeyValuePair<String, int64_t>>>>* new_slots = ({ Vector<List<Slot<KeyValuePair<String, int64_t>>>>* scaly_t1 = (Vector<List<Slot<KeyValuePair<String, int64_t>>>>*)scaly_rt_allocate((void*)(slots_page), sizeof(Vector<List<Slot<KeyValuePair<String, int64_t>>>>), alignof(Vector<List<Slot<KeyValuePair<String, int64_t>>>>)); *scaly_t1 = Vector<List<Slot<KeyValuePair<String, int64_t>>>>{}; Vector_init3<List<Slot<KeyValuePair<String, int64_t>>>>((*scaly_t1), hash_size); scaly_t1; });
     if (((this_->slots) != (nullptr)))
     {
-        VectorIterator<List<Slot<KeyValuePair<K, V>>>>* vector_iterator = ({ VectorIterator<List<Slot<KeyValuePair<K, V>>>>* scaly_t2 = (VectorIterator<List<Slot<KeyValuePair<K, V>>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(VectorIterator<List<Slot<KeyValuePair<K, V>>>>), alignof(VectorIterator<List<Slot<KeyValuePair<K, V>>>>)); *scaly_t2 = VectorIterator<List<Slot<KeyValuePair<K, V>>>>{}; VectorIterator_init<List<Slot<KeyValuePair<K, V>>>>((*scaly_t2), this_->slots); scaly_t2; });
-        while (List<Slot<KeyValuePair<K, V>>>* element = VectorIterator_next<List<Slot<KeyValuePair<K, V>>>>((*vector_iterator)))
+        VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>* vector_iterator = ({ VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>* scaly_t2 = (VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>), alignof(VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>)); *scaly_t2 = VectorIterator<List<Slot<KeyValuePair<String, int64_t>>>>{}; VectorIterator_init<List<Slot<KeyValuePair<String, int64_t>>>>((*scaly_t2), this_->slots); scaly_t2; });
+        while (List<Slot<KeyValuePair<String, int64_t>>>* element = VectorIterator_next<List<Slot<KeyValuePair<String, int64_t>>>>((*vector_iterator)))
         {
-            ListIterator<Slot<KeyValuePair<K, V>>>* list_iterator = ({ ListIterator<Slot<KeyValuePair<K, V>>>* scaly_t3 = (ListIterator<Slot<KeyValuePair<K, V>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(ListIterator<Slot<KeyValuePair<K, V>>>), alignof(ListIterator<Slot<KeyValuePair<K, V>>>)); *scaly_t3 = ListIterator<Slot<KeyValuePair<K, V>>>{element->head}; scaly_t3; });
-            while (Slot<KeyValuePair<K, V>>* item = ListIterator_next<Slot<KeyValuePair<K, V>>>((*list_iterator)))
+            ListIterator<Slot<KeyValuePair<String, int64_t>>>* list_iterator = ({ ListIterator<Slot<KeyValuePair<String, int64_t>>>* scaly_t3 = (ListIterator<Slot<KeyValuePair<String, int64_t>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(ListIterator<Slot<KeyValuePair<String, int64_t>>>), alignof(ListIterator<Slot<KeyValuePair<String, int64_t>>>)); *scaly_t3 = ListIterator<Slot<KeyValuePair<String, int64_t>>>{element->head}; scaly_t3; });
+            while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>((*list_iterator)))
             {
                 uint64_t hash_code = item->hash_code;
-                uint64_t slot_number = (hash_code % ((*new_slots)).length);
-                List<Slot<KeyValuePair<K, V>>>* slot_list = Vector_at<List<Slot<KeyValuePair<K, V>>>>((*new_slots), slot_number);
-                List_add_on3<Slot<KeyValuePair<K, V>>>(*(slot_list), slots_page, scaly_lvalue((*(item))));
+                uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(((*new_slots)).length), "_ZN14HashMapBuilderI6StringiE10reallocateEm");
+                List<Slot<KeyValuePair<String, int64_t>>>* slot_list = Vector_at<List<Slot<KeyValuePair<String, int64_t>>>>((*new_slots), slot_number);
+                List_add_on3<Slot<KeyValuePair<String, int64_t>>>(*(slot_list), slots_page, scaly_lvalue((*(item))));
             }
         }
         Page_deallocate_exclusive_page(*(own_page), Page_get((void*)(this_->slots)));
     }
-    this_->slots = (Vector<List<Slot<KeyValuePair<K, V>>>>*)&((*new_slots));
+    this_->slots = (Vector<List<Slot<KeyValuePair<String, int64_t>>>>*)&((*new_slots));
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static bool HashMapBuilder_add(HashMapBuilder<K, V>& scaly_self, K& key, V value)
+__attribute__((weak)) bool HashMapBuilder_add2(HashMapBuilder<String, int64_t>& scaly_self, String& key, int64_t value)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     uint64_t hash_size = hashing_get_prime((this_->length + 1ULL));
     if ((((this_->slots) == (nullptr)) ? true : (hash_size > this_->slots->length)))
     {
-        HashMapBuilder_reallocate<K, V>(*(this_), (this_->length + 1ULL));
+        HashMapBuilder_reallocate2(*(this_), (this_->length + 1ULL));
     }
-    return HashMapBuilder_add_internal<K, V>(*(this_), key, value);
+    return HashMapBuilder_add_internal2(*(this_), key, value);
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static bool HashMapBuilder_add_internal(HashMapBuilder<K, V>& scaly_self, K& key, V value)
+__attribute__((weak)) bool HashMapBuilder_add_internal2(HashMapBuilder<String, int64_t>& scaly_self, String& key, int64_t value)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     uint64_t hash_code = String_hash(key);
-    uint64_t slot_number = (hash_code % this_->slots->length);
-    List<Slot<KeyValuePair<K, V>>>* slot_list = Vector_at<List<Slot<KeyValuePair<K, V>>>>(*(this_->slots), slot_number);
-    ListIterator<Slot<KeyValuePair<K, V>>> iterator = List_get_iterator<Slot<KeyValuePair<K, V>>>(&scaly_local.f, *(slot_list));
-    while (Slot<KeyValuePair<K, V>>* item = ListIterator_next<Slot<KeyValuePair<K, V>>>(iterator))
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringiE12add_internalE6Stringi");
+    List<Slot<KeyValuePair<String, int64_t>>>* slot_list = Vector_at<List<Slot<KeyValuePair<String, int64_t>>>>(*(this_->slots), slot_number);
+    ListIterator<Slot<KeyValuePair<String, int64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, int64_t>>>(&scaly_local.f, *(slot_list));
+    while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>(iterator))
     {
         if (String_equals(key, (item->value).key))
         {
@@ -6924,25 +7893,25 @@ template <class K, class V> static bool HashMapBuilder_add_internal(HashMapBuild
         }
     }
     Page* own_page = Page_get((void*)(this_->slots));
-    List_add_on3<Slot<KeyValuePair<K, V>>>(*(slot_list), own_page, scaly_lvalue(Slot<KeyValuePair<K, V>>{KeyValuePair<K, V>{key, value}, hash_code}));
+    List_add_on3<Slot<KeyValuePair<String, int64_t>>>(*(slot_list), own_page, scaly_lvalue(Slot<KeyValuePair<String, int64_t>>{KeyValuePair<String, int64_t>{key, value}, hash_code}));
     this_->length = (this_->length + 1ULL);
     return true;
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static bool HashMapBuilder_contains(HashMapBuilder<K, V>& scaly_self, K& key)
+__attribute__((weak)) bool HashMapBuilder_contains2(HashMapBuilder<String, int64_t>& scaly_self, String& key)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     if (((this_->slots) == (nullptr)))
     {
         return false;
     }
     uint64_t hash = String_hash(key);
-    uint64_t slot_number = (hash % this_->slots->length);
-    List<Slot<KeyValuePair<K, V>>>* slot = Vector_at<List<Slot<KeyValuePair<K, V>>>>(*(this_->slots), slot_number);
-    ListIterator<Slot<KeyValuePair<K, V>>> iterator = List_get_iterator<Slot<KeyValuePair<K, V>>>(&scaly_local.f, *(slot));
-    while (Slot<KeyValuePair<K, V>>* item = ListIterator_next<Slot<KeyValuePair<K, V>>>(iterator))
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringiE8containsE6String");
+    List<Slot<KeyValuePair<String, int64_t>>>* slot = Vector_at<List<Slot<KeyValuePair<String, int64_t>>>>(*(this_->slots), slot_number);
+    ListIterator<Slot<KeyValuePair<String, int64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, int64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>(iterator))
     {
         if (String_equals(key, (item->value).key))
         {
@@ -6953,66 +7922,225 @@ template <class K, class V> static bool HashMapBuilder_contains(HashMapBuilder<K
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static V* HashMapBuilder_get(HashMapBuilder<K, V>& scaly_self, K& key)
+__attribute__((weak)) int64_t* HashMapBuilder_get2(HashMapBuilder<String, int64_t>& scaly_self, String& key)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     if (((this_->slots) == (nullptr)))
     {
-        return (V*)(nullptr);
+        return (int64_t*)(nullptr);
     }
-    List<Slot<KeyValuePair<K, V>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<K, V>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); (scaly_t2 % this_->slots->length); })); });
-    ListIterator<Slot<KeyValuePair<K, V>>> iterator = List_get_iterator<Slot<KeyValuePair<K, V>>>(&scaly_local.f, *(slot));
-    while (Slot<KeyValuePair<K, V>>* item = ListIterator_next<Slot<KeyValuePair<K, V>>>(iterator))
+    List<Slot<KeyValuePair<String, int64_t>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<String, int64_t>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); scaly_remainder<uint64_t>((uint64_t)(scaly_t2), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringiE3getE6String"); })); });
+    ListIterator<Slot<KeyValuePair<String, int64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, int64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>(iterator))
     {
         if (String_equals(key, (item->value).key))
         {
             return (&((item->value).value));
         }
     }
-    return (V*)(nullptr);
+    return (int64_t*)(nullptr);
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
-template <class K, class V> static void HashMapBuilder_init(HashMapBuilder<K, V>& scaly_self, Vector<KeyValuePair<K, V>>& vec)
+__attribute__((weak)) void HashMapBuilder_init2(HashMapBuilder<String, int64_t>& scaly_self, Vector<KeyValuePair<String, int64_t>>& vec)
 {
-    HashMapBuilder<K, V>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     this_->length = 0ULL;
-    this_->slots = (Vector<List<Slot<KeyValuePair<K, V>>>>*)(nullptr);
+    this_->slots = (Vector<List<Slot<KeyValuePair<String, int64_t>>>>*)(nullptr);
     {
         this_->length = 0ULL;
-        this_->slots = (Vector<List<Slot<KeyValuePair<K, V>>>>*)(nullptr);
+        this_->slots = (Vector<List<Slot<KeyValuePair<String, int64_t>>>>*)(nullptr);
         if (((vec).length > 0ULL))
         {
-            HashMapBuilder_reallocate<K, V>(*(this_), (vec).length);
-            VectorIterator<KeyValuePair<K, V>> vector_iterator = ({ VectorIterator<KeyValuePair<K, V>> scaly_t1{}; VectorIterator_init<KeyValuePair<K, V>>(scaly_t1, (&(vec))); scaly_t1; });
-            while (KeyValuePair<K, V>* element = VectorIterator_next<KeyValuePair<K, V>>(vector_iterator))
+            HashMapBuilder_reallocate2(*(this_), (vec).length);
+            VectorIterator<KeyValuePair<String, int64_t>> vector_iterator = ({ VectorIterator<KeyValuePair<String, int64_t>> scaly_t1{}; VectorIterator_init<KeyValuePair<String, int64_t>>(scaly_t1, (&(vec))); scaly_t1; });
+            while (KeyValuePair<String, int64_t>* element = VectorIterator_next<KeyValuePair<String, int64_t>>(vector_iterator))
             {
-                HashMapBuilder_add_internal<K, V>(*(this_), element->key, element->value);
+                HashMapBuilder_add_internal2(*(this_), element->key, element->value);
             }
         }
     }
 }
 
 // packages/scaly/0.2.1/scaly/containers.scaly
-template <class T1, class T2> static T2* HashMapBuilder2(HashMapBuilder<T1, T2>& scaly_self, T1& key)
+__attribute__((weak)) int64_t* HashMapBuilder3(HashMapBuilder<String, int64_t>& scaly_self, String& key)
 {
-    HashMapBuilder<T1, T2>* this_ = &scaly_self;
+    HashMapBuilder<String, int64_t>* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     if (((this_->slots) == (nullptr)))
     {
-        return (T2*)(nullptr);
+        return (int64_t*)(nullptr);
     }
-    List<Slot<KeyValuePair<T1, T2>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<T1, T2>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); (scaly_t2 % this_->slots->length); })); });
-    ListIterator<Slot<KeyValuePair<T1, T2>>> iterator = List_get_iterator<Slot<KeyValuePair<T1, T2>>>(&scaly_local.f, *(slot));
-    while (Slot<KeyValuePair<T1, T2>>* item = ListIterator_next<Slot<KeyValuePair<T1, T2>>>(iterator))
+    List<Slot<KeyValuePair<String, int64_t>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<String, int64_t>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); scaly_remainder<uint64_t>((uint64_t)(scaly_t2), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringiEixE6String"); })); });
+    ListIterator<Slot<KeyValuePair<String, int64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, int64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>(iterator))
     {
         if (String_equals(key, (item->value).key))
         {
             return (&((item->value).value));
         }
     }
-    return (T2*)(nullptr);
+    return (int64_t*)(nullptr);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add23(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, Vector<KeyValuePair<String, int64_t>>& item)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate8(*(this_));
+    }
+    Vector<KeyValuePair<String, int64_t>>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add24(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, Vector<Vector<KeyValuePair<String, int64_t>>>& items)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    Array_add_run8(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add25(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, Slice<Vector<KeyValuePair<String, int64_t>>>& items)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    Array_add_run8(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run8(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, uint64_t n, Vector<KeyValuePair<String, int64_t>>* items_data)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to8(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(Vector<KeyValuePair<String, int64_t>>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<Vector<KeyValuePair<String, int64_t>>> Array_extend8(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, uint64_t n)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to8(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<Vector<KeyValuePair<String, int64_t>>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to8(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, uint64_t new_length)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(Vector<KeyValuePair<String, int64_t>>));
+    Array_reallocate8(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        Vector<KeyValuePair<String, int64_t>>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate8(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(Vector<KeyValuePair<String, int64_t>>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    Vector<KeyValuePair<String, int64_t>>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI12KeyValuePairI6StringiEEE10reallocateEv");
+    }
+    this_->buffer = ((Vector<KeyValuePair<String, int64_t>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append8(Array<Vector<KeyValuePair<String, int64_t>>>& scaly_self, Slice<Vector<KeyValuePair<String, int64_t>>>& items)
+{
+    Array<Vector<KeyValuePair<String, int64_t>>>* this_ = &scaly_self;
+    Array_add_run8(*(this_), (items).length, (items).data);
 }
 
 // packages/scaly/0.2.1/scaly/containers/HashMap.scaly
@@ -7024,7 +8152,7 @@ __attribute__((weak)) bool HashMap_contains2(HashMap<String, int64_t>& scaly_sel
         return false;
     }
     uint64_t hash = String_hash(key);
-    uint64_t slot_number = (hash % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN7HashMapI6StringiE8containsE6String");
     Vector<KeyValuePair<String, int64_t>>* slot = Vector_at<Vector<KeyValuePair<String, int64_t>>>(*(this_->slots), slot_number);
     uint64_t length = slot->length;
     uint64_t i = 0ULL;
@@ -7049,7 +8177,7 @@ __attribute__((weak)) int64_t* HashMap_get2(HashMap<String, int64_t>& scaly_self
         return (int64_t*)(nullptr);
     }
     uint64_t hash = String_hash(key);
-    uint64_t slot_number = (hash % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN7HashMapI6StringiE3getE6String");
     Vector<KeyValuePair<String, int64_t>>* slot = Vector_at<Vector<KeyValuePair<String, int64_t>>>(*(this_->slots), slot_number);
     uint64_t length = slot->length;
     uint64_t i = 0ULL;
@@ -7087,7 +8215,7 @@ __attribute__((weak)) void HashMap_init2(HashMap<String, int64_t>& scaly_self, H
             ListIterator<Slot<KeyValuePair<String, int64_t>>> list_iterator = ListIterator<Slot<KeyValuePair<String, int64_t>>>{slot_list->head};
             while (Slot<KeyValuePair<String, int64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, int64_t>>>(list_iterator))
             {
-                Array_add7<KeyValuePair<String, int64_t>>((*array), item->value);
+                Array_add17((*array), item->value);
             }
             if ((((*array)).length > 0ULL))
             {
@@ -7107,7 +8235,7 @@ __attribute__((weak)) int64_t* HashMap3(HashMap<String, int64_t>& scaly_self, St
         return (int64_t*)(nullptr);
     }
     uint64_t hash = String_hash(key);
-    uint64_t slot_number = (hash % this_->slots->length);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN7HashMapI6StringiEixE6String");
     Vector<KeyValuePair<String, int64_t>>* slot = Vector_at<Vector<KeyValuePair<String, int64_t>>>(*(this_->slots), slot_number);
     uint64_t length = slot->length;
     uint64_t i = 0ULL;
@@ -7121,6 +8249,472 @@ __attribute__((weak)) int64_t* HashMap3(HashMap<String, int64_t>& scaly_self, St
         i = (i + 1ULL);
     }
     return (int64_t*)(nullptr);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add26(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, List<Slot<KeyValuePair<String, uint64_t>>>& item)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate9(*(this_));
+    }
+    List<Slot<KeyValuePair<String, uint64_t>>>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add27(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, Vector<List<Slot<KeyValuePair<String, uint64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    Array_add_run9(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add28(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, Slice<List<Slot<KeyValuePair<String, uint64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    Array_add_run9(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, uint64_t n, List<Slot<KeyValuePair<String, uint64_t>>>* items_data)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to9(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(List<Slot<KeyValuePair<String, uint64_t>>>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<List<Slot<KeyValuePair<String, uint64_t>>>> Array_extend9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, uint64_t n)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to9(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<List<Slot<KeyValuePair<String, uint64_t>>>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, uint64_t new_length)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(List<Slot<KeyValuePair<String, uint64_t>>>));
+    Array_reallocate9(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        List<Slot<KeyValuePair<String, uint64_t>>>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(List<Slot<KeyValuePair<String, uint64_t>>>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    List<Slot<KeyValuePair<String, uint64_t>>>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI4ListI4SlotI12KeyValuePairI6StringmEEEE10reallocateEv");
+    }
+    this_->buffer = ((List<Slot<KeyValuePair<String, uint64_t>>>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append9(Array<List<Slot<KeyValuePair<String, uint64_t>>>>& scaly_self, Slice<List<Slot<KeyValuePair<String, uint64_t>>>>& items)
+{
+    Array<List<Slot<KeyValuePair<String, uint64_t>>>>* this_ = &scaly_self;
+    Array_add_run9(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) void HashMapBuilder_reallocate3(HashMapBuilder<String, uint64_t>& scaly_self, uint64_t size)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    uint64_t hash_size = hashing_get_prime(size);
+    Page* own_page = Page_get((void*)(this_));
+    Page* slots_page = Page_allocate_exclusive_page(*(own_page));
+    Vector<List<Slot<KeyValuePair<String, uint64_t>>>>* new_slots = ({ Vector<List<Slot<KeyValuePair<String, uint64_t>>>>* scaly_t1 = (Vector<List<Slot<KeyValuePair<String, uint64_t>>>>*)scaly_rt_allocate((void*)(slots_page), sizeof(Vector<List<Slot<KeyValuePair<String, uint64_t>>>>), alignof(Vector<List<Slot<KeyValuePair<String, uint64_t>>>>)); *scaly_t1 = Vector<List<Slot<KeyValuePair<String, uint64_t>>>>{}; Vector_init3<List<Slot<KeyValuePair<String, uint64_t>>>>((*scaly_t1), hash_size); scaly_t1; });
+    if (((this_->slots) != (nullptr)))
+    {
+        VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>* vector_iterator = ({ VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>* scaly_t2 = (VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>), alignof(VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>)); *scaly_t2 = VectorIterator<List<Slot<KeyValuePair<String, uint64_t>>>>{}; VectorIterator_init<List<Slot<KeyValuePair<String, uint64_t>>>>((*scaly_t2), this_->slots); scaly_t2; });
+        while (List<Slot<KeyValuePair<String, uint64_t>>>* element = VectorIterator_next<List<Slot<KeyValuePair<String, uint64_t>>>>((*vector_iterator)))
+        {
+            ListIterator<Slot<KeyValuePair<String, uint64_t>>>* list_iterator = ({ ListIterator<Slot<KeyValuePair<String, uint64_t>>>* scaly_t3 = (ListIterator<Slot<KeyValuePair<String, uint64_t>>>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(ListIterator<Slot<KeyValuePair<String, uint64_t>>>), alignof(ListIterator<Slot<KeyValuePair<String, uint64_t>>>)); *scaly_t3 = ListIterator<Slot<KeyValuePair<String, uint64_t>>>{element->head}; scaly_t3; });
+            while (Slot<KeyValuePair<String, uint64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, uint64_t>>>((*list_iterator)))
+            {
+                uint64_t hash_code = item->hash_code;
+                uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(((*new_slots)).length), "_ZN14HashMapBuilderI6StringmE10reallocateEm");
+                List<Slot<KeyValuePair<String, uint64_t>>>* slot_list = Vector_at<List<Slot<KeyValuePair<String, uint64_t>>>>((*new_slots), slot_number);
+                List_add_on3<Slot<KeyValuePair<String, uint64_t>>>(*(slot_list), slots_page, scaly_lvalue((*(item))));
+            }
+        }
+        Page_deallocate_exclusive_page(*(own_page), Page_get((void*)(this_->slots)));
+    }
+    this_->slots = (Vector<List<Slot<KeyValuePair<String, uint64_t>>>>*)&((*new_slots));
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) bool HashMapBuilder_add3(HashMapBuilder<String, uint64_t>& scaly_self, String& key, uint64_t value)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    uint64_t hash_size = hashing_get_prime((this_->length + 1ULL));
+    if ((((this_->slots) == (nullptr)) ? true : (hash_size > this_->slots->length)))
+    {
+        HashMapBuilder_reallocate3(*(this_), (this_->length + 1ULL));
+    }
+    return HashMapBuilder_add_internal3(*(this_), key, value);
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) bool HashMapBuilder_add_internal3(HashMapBuilder<String, uint64_t>& scaly_self, String& key, uint64_t value)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    uint64_t hash_code = String_hash(key);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash_code), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringmE12add_internalE6Stringm");
+    List<Slot<KeyValuePair<String, uint64_t>>>* slot_list = Vector_at<List<Slot<KeyValuePair<String, uint64_t>>>>(*(this_->slots), slot_number);
+    ListIterator<Slot<KeyValuePair<String, uint64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, uint64_t>>>(&scaly_local.f, *(slot_list));
+    while (Slot<KeyValuePair<String, uint64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, uint64_t>>>(iterator))
+    {
+        if (String_equals(key, (item->value).key))
+        {
+            return false;
+        }
+    }
+    Page* own_page = Page_get((void*)(this_->slots));
+    List_add_on3<Slot<KeyValuePair<String, uint64_t>>>(*(slot_list), own_page, scaly_lvalue(Slot<KeyValuePair<String, uint64_t>>{KeyValuePair<String, uint64_t>{key, value}, hash_code}));
+    this_->length = (this_->length + 1ULL);
+    return true;
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) bool HashMapBuilder_contains3(HashMapBuilder<String, uint64_t>& scaly_self, String& key)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (((this_->slots) == (nullptr)))
+    {
+        return false;
+    }
+    uint64_t hash = String_hash(key);
+    uint64_t slot_number = scaly_remainder<uint64_t>((uint64_t)(hash), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringmE8containsE6String");
+    List<Slot<KeyValuePair<String, uint64_t>>>* slot = Vector_at<List<Slot<KeyValuePair<String, uint64_t>>>>(*(this_->slots), slot_number);
+    ListIterator<Slot<KeyValuePair<String, uint64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, uint64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, uint64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, uint64_t>>>(iterator))
+    {
+        if (String_equals(key, (item->value).key))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) uint64_t* HashMapBuilder_get3(HashMapBuilder<String, uint64_t>& scaly_self, String& key)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (((this_->slots) == (nullptr)))
+    {
+        return (uint64_t*)(nullptr);
+    }
+    List<Slot<KeyValuePair<String, uint64_t>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<String, uint64_t>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); scaly_remainder<uint64_t>((uint64_t)(scaly_t2), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringmE3getE6String"); })); });
+    ListIterator<Slot<KeyValuePair<String, uint64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, uint64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, uint64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, uint64_t>>>(iterator))
+    {
+        if (String_equals(key, (item->value).key))
+        {
+            return (&((item->value).value));
+        }
+    }
+    return (uint64_t*)(nullptr);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add29(Array<KeyValuePair<String, uint64_t>>& scaly_self, KeyValuePair<String, uint64_t>& item)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate10(*(this_));
+    }
+    KeyValuePair<String, uint64_t>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add30(Array<KeyValuePair<String, uint64_t>>& scaly_self, Vector<KeyValuePair<String, uint64_t>>& items)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    Array_add_run10(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add31(Array<KeyValuePair<String, uint64_t>>& scaly_self, Slice<KeyValuePair<String, uint64_t>>& items)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    Array_add_run10(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run10(Array<KeyValuePair<String, uint64_t>>& scaly_self, uint64_t n, KeyValuePair<String, uint64_t>* items_data)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to10(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(KeyValuePair<String, uint64_t>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<KeyValuePair<String, uint64_t>> Array_extend10(Array<KeyValuePair<String, uint64_t>>& scaly_self, uint64_t n)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to10(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<KeyValuePair<String, uint64_t>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to10(Array<KeyValuePair<String, uint64_t>>& scaly_self, uint64_t new_length)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(KeyValuePair<String, uint64_t>));
+    Array_reallocate10(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        KeyValuePair<String, uint64_t>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate10(Array<KeyValuePair<String, uint64_t>>& scaly_self)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(KeyValuePair<String, uint64_t>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringmEE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    KeyValuePair<String, uint64_t>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringmEE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI12KeyValuePairI6StringmEE10reallocateEv");
+    }
+    this_->buffer = ((KeyValuePair<String, uint64_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append10(Array<KeyValuePair<String, uint64_t>>& scaly_self, Slice<KeyValuePair<String, uint64_t>>& items)
+{
+    Array<KeyValuePair<String, uint64_t>>* this_ = &scaly_self;
+    Array_add_run10(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/HashMapBuilder.scaly
+__attribute__((weak)) void HashMapBuilder_init3(HashMapBuilder<String, uint64_t>& scaly_self, Vector<KeyValuePair<String, uint64_t>>& vec)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    this_->length = 0ULL;
+    this_->slots = (Vector<List<Slot<KeyValuePair<String, uint64_t>>>>*)(nullptr);
+    {
+        this_->length = 0ULL;
+        this_->slots = (Vector<List<Slot<KeyValuePair<String, uint64_t>>>>*)(nullptr);
+        if (((vec).length > 0ULL))
+        {
+            HashMapBuilder_reallocate3(*(this_), (vec).length);
+            VectorIterator<KeyValuePair<String, uint64_t>> vector_iterator = ({ VectorIterator<KeyValuePair<String, uint64_t>> scaly_t1{}; VectorIterator_init<KeyValuePair<String, uint64_t>>(scaly_t1, (&(vec))); scaly_t1; });
+            while (KeyValuePair<String, uint64_t>* element = VectorIterator_next<KeyValuePair<String, uint64_t>>(vector_iterator))
+            {
+                HashMapBuilder_add_internal3(*(this_), element->key, element->value);
+            }
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers.scaly
+__attribute__((weak)) uint64_t* HashMapBuilder4(HashMapBuilder<String, uint64_t>& scaly_self, String& key)
+{
+    HashMapBuilder<String, uint64_t>* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (((this_->slots) == (nullptr)))
+    {
+        return (uint64_t*)(nullptr);
+    }
+    List<Slot<KeyValuePair<String, uint64_t>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<String, uint64_t>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); scaly_remainder<uint64_t>((uint64_t)(scaly_t2), (uint64_t)(this_->slots->length), "_ZN14HashMapBuilderI6StringmEixE6String"); })); });
+    ListIterator<Slot<KeyValuePair<String, uint64_t>>> iterator = List_get_iterator<Slot<KeyValuePair<String, uint64_t>>>(&scaly_local.f, *(slot));
+    while (Slot<KeyValuePair<String, uint64_t>>* item = ListIterator_next<Slot<KeyValuePair<String, uint64_t>>>(iterator))
+    {
+        if (String_equals(key, (item->value).key))
+        {
+            return (&((item->value).value));
+        }
+    }
+    return (uint64_t*)(nullptr);
 }
 
 // packages/scaly/0.2.1/scaly/containers.scaly
@@ -7320,7 +8914,7 @@ __attribute__((weak)) bool hashing_is_prime(uint64_t candidate)
         uint64_t divisor = 3ULL;
         while (((divisor * divisor) <= candidate))
         {
-            if ((((candidate % divisor)) == 0ULL))
+            if (((scaly_remainder<uint64_t>((uint64_t)(candidate), (uint64_t)(divisor), "_ZN7hashing8is_primeEm")) == 0ULL))
             {
                 return false;
             }
@@ -7337,9 +8931,9 @@ __attribute__((weak)) uint64_t hashing_get_prime(uint64_t size)
     int64_t ti = 0LL;
     while ((ti < 30LL))
     {
-        if (((*(((HASH_PRIMES) + (int64_t)(ti)))) >= size))
+        if (((*(scaly_element(HASH_PRIMES, (int64_t)(ti), 30))) >= size))
         {
-            return (*(((HASH_PRIMES) + (int64_t)(ti))));
+            return (*(scaly_element(HASH_PRIMES, (int64_t)(ti), 30)));
         }
         ti = (ti + 1LL);
     }
@@ -7601,7 +9195,7 @@ __attribute__((weak)) void Array_reallocate11(Array<uint8_t>& scaly_self)
         uint64_t first_cap = 1ULL;
         if ((size > 0ULL))
         {
-            first_cap = (32ULL / size);
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI2u8E10reallocateEv");
         }
         if ((first_cap < 1ULL))
         {
@@ -7631,9 +9225,9 @@ __attribute__((weak)) void Array_reallocate11(Array<uint8_t>& scaly_self)
     Page* probe_page = Page_allocate_exclusive_page(*(own_page));
     uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)1));
     Page_deallocate_exclusive_page(*(own_page), probe_page);
-    if ((new_capacity < (page_room / size)))
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI2u8E10reallocateEv")))
     {
-        new_capacity = (page_room / size);
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI2u8E10reallocateEv");
     }
     this_->buffer = ((uint8_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)1))));
     this_->capacity = new_capacity;
@@ -7950,7 +9544,7 @@ __attribute__((weak)) void Array_reallocate12(Array<uint8_t>& scaly_self)
         uint64_t first_cap = 1ULL;
         if ((size > 0ULL))
         {
-            first_cap = (32ULL / size);
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayIcE10reallocateEv");
         }
         if ((first_cap < 1ULL))
         {
@@ -7980,9 +9574,9 @@ __attribute__((weak)) void Array_reallocate12(Array<uint8_t>& scaly_self)
     Page* probe_page = Page_allocate_exclusive_page(*(own_page));
     uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)1));
     Page_deallocate_exclusive_page(*(own_page), probe_page);
-    if ((new_capacity < (page_room / size)))
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIcE10reallocateEv")))
     {
-        new_capacity = (page_room / size);
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIcE10reallocateEv");
     }
     this_->buffer = ((uint8_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)1))));
     this_->capacity = new_capacity;
@@ -8829,9 +10423,9 @@ __attribute__((weak)) void StringBuilder_append7(StringBuilder& scaly_self, uint
     Array<uint8_t>* digits = ({ Array<uint8_t>* scaly_t1 = (Array<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<uint8_t>), alignof(Array<uint8_t>)); *scaly_t1 = Array<uint8_t>{}; (void)0; scaly_t1; });
     while ((v > 0ULL))
     {
-        uint8_t digit = ({ auto scaly_t2 = (((uint8_t)(((v % 10ULL))))); ((uint8_t)(scaly_t2 + (((uint8_t)'0')))); });
+        uint8_t digit = ({ auto scaly_t2 = (((uint8_t)((((uint64_t)((uint64_t)(v) % (uint64_t)(10ULL))))))); ((uint8_t)(scaly_t2 + (((uint8_t)'0')))); });
         Array_add35((*digits), digit);
-        v = (v / 10ULL);
+        v = ((uint64_t)((uint64_t)(v) / (uint64_t)(10ULL)));
     }
     uint64_t i = ((*digits)).length;
     while ((i > 0ULL))
@@ -9399,7 +10993,7 @@ __attribute__((weak)) void Scheduler_sleep(int64_t ms)
 {
     int64_t now = scaly_eio_now_ns();
     int64_t deadline = 9223372036854775807LL;
-    if ((ms < (((deadline - now)) / 1000000LL)))
+    if ((ms < ((int64_t)((int64_t)(((deadline - now))) / (int64_t)(1000000LL)))))
     {
         deadline = (now + (ms * 1000000LL));
     }
@@ -9442,7 +11036,7 @@ __attribute__((weak)) void Scheduler_sleep_blocking(int64_t deadline)
         {
             return;
         }
-        int64_t us = (left / 1000LL);
+        int64_t us = ((int64_t)((int64_t)(left) / (int64_t)(1000LL)));
         if ((us > 1000000LL))
         {
             us = 1000000LL;
@@ -11129,7 +12723,7 @@ __attribute__((weak)) void* Channel_receive_timeout(Channel* m, int32_t ms, bool
         {
             if ((!(Scheduler_step())))
             {
-                int64_t slice = (((remaining + 999999LL)) / 1000000LL);
+                int64_t slice = ((int64_t)((int64_t)(((remaining + 999999LL))) / (int64_t)(1000000LL)));
                 if (({ auto scaly_t2 = slice; (scaly_t2 > (((int64_t)((int32_t)100ULL)))); }))
                 {
                     slice = ((int64_t)((int32_t)100ULL));
@@ -12037,6 +13631,165 @@ __attribute__((weak)) Slice<uint8_t> os_environment_variable(scaly_frame* scaly_
     return Slice<uint8_t>{((uint64_t)(strlen(v))), ((uint8_t*)(v))};
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add38(Array<Slice<uint8_t>>& scaly_self, Slice<uint8_t>& item)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate13(*(this_));
+    }
+    Slice<uint8_t>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add39(Array<Slice<uint8_t>>& scaly_self, Vector<Slice<uint8_t>>& items)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    Array_add_run13(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add40(Array<Slice<uint8_t>>& scaly_self, Slice<Slice<uint8_t>>& items)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    Array_add_run13(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run13(Array<Slice<uint8_t>>& scaly_self, uint64_t n, Slice<uint8_t>* items_data)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to13(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(Slice<uint8_t>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<Slice<uint8_t>> Array_extend13(Array<Slice<uint8_t>>& scaly_self, uint64_t n)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to13(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<Slice<uint8_t>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to13(Array<Slice<uint8_t>>& scaly_self, uint64_t new_length)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(Slice<uint8_t>));
+    Array_reallocate13(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        Slice<uint8_t>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((Slice<uint8_t>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((Slice<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate13(Array<Slice<uint8_t>>& scaly_self)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(Slice<uint8_t>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI5SliceI2u8EE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((Slice<uint8_t>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((Slice<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    Slice<uint8_t>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((Slice<uint8_t>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI5SliceI2u8EE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI5SliceI2u8EE10reallocateEv");
+    }
+    this_->buffer = ((Slice<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append13(Array<Slice<uint8_t>>& scaly_self, Slice<Slice<uint8_t>>& items)
+{
+    Array<Slice<uint8_t>>* this_ = &scaly_self;
+    Array_add_run13(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/os.scaly
 __attribute__((weak)) Vector<Slice<uint8_t>> os_arguments(scaly_frame* scaly_rp)
 {
@@ -12291,6 +14044,165 @@ __attribute__((weak)) void* dir_remove_worker(void* arg)
     return nullptr;
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add41(Array<DirectoryEntry>& scaly_self, DirectoryEntry& item)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate14(*(this_));
+    }
+    DirectoryEntry* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add42(Array<DirectoryEntry>& scaly_self, Vector<DirectoryEntry>& items)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    Array_add_run14(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add43(Array<DirectoryEntry>& scaly_self, Slice<DirectoryEntry>& items)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    Array_add_run14(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run14(Array<DirectoryEntry>& scaly_self, uint64_t n, DirectoryEntry* items_data)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to14(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(DirectoryEntry))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<DirectoryEntry> Array_extend14(Array<DirectoryEntry>& scaly_self, uint64_t n)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to14(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<DirectoryEntry>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to14(Array<DirectoryEntry>& scaly_self, uint64_t new_length)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(DirectoryEntry));
+    Array_reallocate14(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        DirectoryEntry* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((DirectoryEntry*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((DirectoryEntry*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate14(Array<DirectoryEntry>& scaly_self)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(DirectoryEntry));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI14DirectoryEntryE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((DirectoryEntry*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((DirectoryEntry*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    DirectoryEntry* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((DirectoryEntry*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI14DirectoryEntryE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI14DirectoryEntryE10reallocateEv");
+    }
+    this_->buffer = ((DirectoryEntry*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append14(Array<DirectoryEntry>& scaly_self, Slice<DirectoryEntry>& items)
+{
+    Array<DirectoryEntry>* this_ = &scaly_self;
+    Array_add_run14(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/os/Directory.scaly
 __attribute__((weak)) Array<DirectoryEntry> Directory_list(scaly_frame* scaly_rp, String& path)
 {
@@ -12309,7 +14221,7 @@ __attribute__((weak)) Array<DirectoryEntry> Directory_list(scaly_frame* scaly_rp
         {
             break;
         }
-        Array_add7<DirectoryEntry>((*entries), scaly_lvalue((*({ DirectoryEntry* scaly_t2 = (DirectoryEntry*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(DirectoryEntry), alignof(DirectoryEntry)); *scaly_t2 = DirectoryEntry{(*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init6((*scaly_t3), ((const char*)((&((*(((buf) + (int64_t)(0LL))))))))); scaly_t3; })), (is_dir != (int32_t)0ULL)}; scaly_t2; }))));
+        Array_add41((*entries), scaly_lvalue((*({ DirectoryEntry* scaly_t2 = (DirectoryEntry*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(DirectoryEntry), alignof(DirectoryEntry)); *scaly_t2 = DirectoryEntry{(*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init6((*scaly_t3), ((const char*)((&((*(((buf) + (int64_t)(0LL))))))))); scaly_t3; })), (is_dir != (int32_t)0ULL)}; scaly_t2; }))));
     }
     scaly_eio_dir_close(dir);
     return (*entries);
@@ -12846,6 +14758,165 @@ __attribute__((weak)) int64_t TcpListener_port(TcpListener& scaly_self)
     return ((int64_t)(Io_local_port(this_->fd)));
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add44(Array<uint64_t>& scaly_self, uint64_t item)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate15(*(this_));
+    }
+    uint64_t* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add45(Array<uint64_t>& scaly_self, Vector<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run15(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add46(Array<uint64_t>& scaly_self, Slice<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run15(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run15(Array<uint64_t>& scaly_self, uint64_t n, uint64_t* items_data)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to15(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(uint64_t))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<uint64_t> Array_extend15(Array<uint64_t>& scaly_self, uint64_t n)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to15(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<uint64_t>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to15(Array<uint64_t>& scaly_self, uint64_t new_length)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(uint64_t));
+    Array_reallocate15(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        uint64_t* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate15(Array<uint64_t>& scaly_self)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(uint64_t));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayImE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    uint64_t* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayImE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayImE10reallocateEv");
+    }
+    this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append15(Array<uint64_t>& scaly_self, Slice<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run15(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/os/Tcp.scaly
 __attribute__((weak)) void TcpListener_serve(TcpListener& scaly_self, void* handler)
 {
@@ -12868,7 +14939,7 @@ __attribute__((weak)) void TcpListener_serve(TcpListener& scaly_self, void* hand
     int64_t i = 1LL;
     while ((i < n))
     {
-        Array_add<uint64_t>((*threads), Thread_spawn(((void*)&tcp_serve_thread), ((void*)(cell))));
+        Array_add44((*threads), Thread_spawn(((void*)&tcp_serve_thread), ((void*)(cell))));
         i = (i + 1LL);
     }
     tcp_serve_thread(((void*)(cell)));
@@ -13244,9 +15315,9 @@ __attribute__((weak)) void Drawing_math(Drawing& scaly_self, int64_t x, int64_t 
         {
             StringBuilder* isb$ = ({ StringBuilder* scaly_t4 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t4 = StringBuilder{}; StringBuilder_init((*scaly_t4)); scaly_t4; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\022<tspan font-size=\042"}));
-            StringBuilder_append8((*isb$), (((size * 7LL) / 10LL)));
+            StringBuilder_append8((*isb$), (((int64_t)((int64_t)((size * 7LL)) / (int64_t)(10LL)))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\006\042 dy=\042"}));
-            StringBuilder_append8((*isb$), ((size / 4LL)));
+            StringBuilder_append8((*isb$), (((int64_t)((int64_t)(size) / (int64_t)(4LL)))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\002\042>"}));
             StringBuilder_append2((*isb$), scaly_lvalue((math_text(&scaly_local.f, index))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\010</tspan>"}));
@@ -13338,6 +15409,165 @@ __attribute__((weak)) void Drawing_init(Drawing& scaly_self, int64_t width, int6
     this_->parts = (*({ StringBuilder* scaly_t1 = (StringBuilder*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t1 = StringBuilder{}; StringBuilder_init((*scaly_t1)); scaly_t1; }));
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add47(Array<double>& scaly_self, double item)
+{
+    Array<double>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate16(*(this_));
+    }
+    double* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add48(Array<double>& scaly_self, Vector<double>& items)
+{
+    Array<double>* this_ = &scaly_self;
+    Array_add_run16(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add49(Array<double>& scaly_self, Slice<double>& items)
+{
+    Array<double>* this_ = &scaly_self;
+    Array_add_run16(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run16(Array<double>& scaly_self, uint64_t n, double* items_data)
+{
+    Array<double>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to16(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(double))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<double> Array_extend16(Array<double>& scaly_self, uint64_t n)
+{
+    Array<double>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to16(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<double>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to16(Array<double>& scaly_self, uint64_t new_length)
+{
+    Array<double>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(double));
+    Array_reallocate16(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        double* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((double*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((double*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate16(Array<double>& scaly_self)
+{
+    Array<double>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(double));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI3f64E10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((double*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((double*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    double* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((double*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3f64E10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3f64E10reallocateEv");
+    }
+    this_->buffer = ((double*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append16(Array<double>& scaly_self, Slice<double>& items)
+{
+    Array<double>* this_ = &scaly_self;
+    Array_add_run16(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/draw.scaly
 __attribute__((weak)) void Chart_add(Chart& scaly_self, double value)
 {
@@ -13407,8 +15637,8 @@ __attribute__((weak)) void Chart_series(Chart& scaly_self, String& name)
         Array_put3<String>(this_->names, 0ULL, name);
         return;
     }
-    Array_add<uint64_t>(this_->starts, (this_->values).length);
-    Array_add7<String>(this_->names, name);
+    Array_add44(this_->starts, (this_->values).length);
+    Array_add8(this_->names, name);
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13440,12 +15670,12 @@ __attribute__((weak)) void Chart_put_value(Chart& scaly_self, double x, double v
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     if (((this_->starts).length == 0ULL))
     {
-        Array_add<uint64_t>(this_->starts, 0ULL);
-        Array_add7<String>(this_->names, scaly_lvalue((*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init((*scaly_t1)); scaly_t1; }))));
+        Array_add44(this_->starts, 0ULL);
+        Array_add8(this_->names, scaly_lvalue((*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init((*scaly_t1)); scaly_t1; }))));
     }
-    Array_add<double>(this_->values, value);
-    Array_add<double>(this_->xs, x);
-    Array_add7<String>(this_->labels, name);
+    Array_add47(this_->values, value);
+    Array_add47(this_->xs, x);
+    Array_add8(this_->labels, name);
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13585,9 +15815,9 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
     int64_t slot = pw;
     if ((longest > 0ULL))
     {
-        slot = (pw / (((int64_t)(longest))));
+        slot = scaly_quotient<int64_t>((int64_t)(pw), (int64_t)((((int64_t)(longest)))), "_ZN5Chart7drawingEPN4scaly6memory4PageE");
     }
-    int64_t every = ((int64_t)(((((longest + 11ULL)) / 12ULL))));
+    int64_t every = ((int64_t)((((uint64_t)((uint64_t)(((longest + 11ULL))) / (uint64_t)(12ULL))))));
     if ((every < 1LL))
     {
         every = 1LL;
@@ -13598,9 +15828,9 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         while ((k < longest))
         {
             String name = Chart_label_at(scaly_rp, *(this_), k);
-            if (((String_get_length(name) > 0ULL) ? (({ auto scaly_t13 = (((int64_t)(k))); (scaly_t13 % every); }) == 0LL) : false))
+            if (((String_get_length(name) > 0ULL) ? (({ auto scaly_t13 = (((int64_t)(k))); scaly_remainder<int64_t>((int64_t)(scaly_t13), (int64_t)(every), "_ZN5Chart7drawingEPN4scaly6memory4PageE"); }) == 0LL) : false))
             {
-                int64_t x = ({ auto scaly_t15 = (left + ({ auto scaly_t14 = (((int64_t)(k))); (scaly_t14 * slot); })); (scaly_t15 + (slot / 2LL)); });
+                int64_t x = ({ auto scaly_t15 = (left + ({ auto scaly_t14 = (((int64_t)(k))); (scaly_t14 * slot); })); (scaly_t15 + ((int64_t)((int64_t)(slot) / (int64_t)(2LL)))); });
                 if ((this_->style != 1LL))
                 {
                     x = ({ auto scaly_t16 = (((double)(k))); Chart_place(*(this_), left, pw, scaly_t16, x_low, x_high); });
@@ -13630,13 +15860,13 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
             int64_t y = ({ auto scaly_t22 = (top + ph); (scaly_t22 - (((int64_t)((({ auto scaly_t21 = (({ auto scaly_t20 = (((double)((double)(Array2<double>(this_->values, k)) - (double)(y_low)))); ((double)((double)(scaly_t20) / (double)((((double)((double)(y_high) - (double)(y_low))))))); })); ((double)((double)(scaly_t21) * (double)((((double)(ph)))))); })))))); });
             if ((this_->style == 1LL))
             {
-                int64_t group = (((slot * 4LL)) / 5LL);
-                int64_t bw = (group / series_count);
+                int64_t group = ((int64_t)((int64_t)(((slot * 4LL))) / (int64_t)(5LL)));
+                int64_t bw = scaly_quotient<int64_t>((int64_t)(group), (int64_t)(series_count), "_ZN5Chart7drawingEPN4scaly6memory4PageE");
                 if ((bw < 1LL))
                 {
                     bw = 1LL;
                 }
-                int64_t x = ({ auto scaly_t26 = ({ auto scaly_t24 = (left + ({ auto scaly_t23 = (((int64_t)(((k - from))))); (scaly_t23 * slot); })); (scaly_t24 + (((slot - group)) / 2LL)); }); (scaly_t26 + ({ auto scaly_t25 = (((int64_t)(s))); (scaly_t25 * bw); })); });
+                int64_t x = ({ auto scaly_t26 = ({ auto scaly_t24 = (left + ({ auto scaly_t23 = (((int64_t)(((k - from))))); (scaly_t23 * slot); })); (scaly_t24 + ((int64_t)((int64_t)(((slot - group))) / (int64_t)(2LL)))); }); (scaly_t26 + ({ auto scaly_t25 = (((int64_t)(s))); (scaly_t25 * bw); })); });
                 if ((y < zero))
                 {
                     Drawing_rect((*sheet), x, y, (bw - 1LL), (zero - y), colour);
@@ -13707,7 +15937,7 @@ __attribute__((weak)) int64_t Chart_place(Chart& scaly_self, int64_t left, int64
     Chart* this_ = &scaly_self;
     if (((double)(high) == (double)(low)))
     {
-        return (left + (width / 2LL));
+        return (left + ((int64_t)((int64_t)(width) / (int64_t)(2LL))));
     }
     return (left + (((int64_t)((({ auto scaly_t4 = ({ auto scaly_t3 = (((double)((double)(x) - (double)(low)))); ((double)((double)(scaly_t3) / (double)((((double)((double)(high) - (double)(low))))))); }); ((double)((double)(scaly_t4) * (double)((((double)(width)))))); }))))));
 }
@@ -13848,7 +16078,7 @@ __attribute__((weak)) double Chart_tick(ChartScale& sc, int64_t n)
 __attribute__((weak)) String Chart_colour(scaly_frame* scaly_rp, uint64_t s)
 {
     {
-        auto&& scaly_t1 = (s % 5ULL);
+        auto&& scaly_t1 = ((uint64_t)((uint64_t)(s) % (uint64_t)(5ULL)));
         if (scaly_t1 == 0ULL)
         {
             return (*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init7((*scaly_t2), scaly_lvalue(String{(uint8_t*)"\007#2a5db0"})); scaly_t2; }));
@@ -14067,7 +16297,7 @@ __attribute__((weak)) void Array_reallocate17(Array<uint32_t>& scaly_self)
         uint64_t first_cap = 1ULL;
         if ((size > 0ULL))
         {
-            first_cap = (32ULL / size);
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI3u32E10reallocateEv");
         }
         if ((first_cap < 1ULL))
         {
@@ -14097,9 +16327,9 @@ __attribute__((weak)) void Array_reallocate17(Array<uint32_t>& scaly_self)
     Page* probe_page = Page_allocate_exclusive_page(*(own_page));
     uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)4));
     Page_deallocate_exclusive_page(*(own_page), probe_page);
-    if ((new_capacity < (page_room / size)))
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3u32E10reallocateEv")))
     {
-        new_capacity = (page_room / size);
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3u32E10reallocateEv");
     }
     this_->buffer = ((uint32_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)4))));
     this_->capacity = new_capacity;
@@ -14197,7 +16427,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
 {
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     uint64_t n = (data).length;
-    uint64_t padded_len = (((((n + 9ULL) + 63ULL)) / 64ULL) * 64ULL);
+    uint64_t padded_len = (((uint64_t)((uint64_t)((((n + 9ULL) + 63ULL))) / (uint64_t)(64ULL))) * 64ULL);
     Vector<uint8_t>* m = ({ Vector<uint8_t>* scaly_t1 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t1 = Vector<uint8_t>{}; Vector_init52((*scaly_t1), padded_len); scaly_t1; });
     uint64_t i = 0ULL;
     while ((i < n))
@@ -14255,7 +16485,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
         {
             uint32_t s1 = ({ auto scaly_t15 = ({ auto scaly_t14 = Sha256_rotate(e, (uint32_t)6ULL); (scaly_t14 ^ Sha256_rotate(e, (uint32_t)11ULL)); }); (scaly_t15 ^ Sha256_rotate(e, (uint32_t)25ULL)); });
             uint32_t ch = ({ auto scaly_t17 = ((e & f)); (scaly_t17 ^ (({ auto scaly_t16 = (((uint32_t)(~(e)))); (scaly_t16 & g); }))); });
-            uint32_t t1 = ({ auto scaly_t18 = (((h + s1) + ch) + (*(((SHA256_K) + (int64_t)(t))))); (scaly_t18 + Vector6<uint32_t>((*w), t)); });
+            uint32_t t1 = ({ auto scaly_t18 = (((h + s1) + ch) + (*(scaly_element(SHA256_K, (int64_t)(t), 64)))); (scaly_t18 + Vector6<uint32_t>((*w), t)); });
             uint32_t s0 = ({ auto scaly_t20 = ({ auto scaly_t19 = Sha256_rotate(a, (uint32_t)2ULL); (scaly_t19 ^ Sha256_rotate(a, (uint32_t)13ULL)); }); (scaly_t20 ^ Sha256_rotate(a, (uint32_t)22ULL)); });
             uint32_t maj = ({ auto scaly_t22 = ({ auto scaly_t21 = ((a & bb)); (scaly_t21 ^ ((a & c))); }); (scaly_t22 ^ ((bb & c))); });
             uint32_t t2 = (s0 + maj);
@@ -14377,6 +16607,324 @@ __attribute__((weak)) bool cluster_traits_fit(uint64_t mine, uint64_t theirs)
     return ({ auto scaly_t2 = (((((uint64_t)((uint64_t)(mine) >> (uint64_t)(8LL)))) & 511ULL)); (scaly_t2 == (((((uint64_t)((uint64_t)(theirs) >> (uint64_t)(8LL)))) & 511ULL))); });
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add53(Array<uint64_t>& scaly_self, uint64_t item)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate18(*(this_));
+    }
+    uint64_t* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add54(Array<uint64_t>& scaly_self, Vector<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run18(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add55(Array<uint64_t>& scaly_self, Slice<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run18(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run18(Array<uint64_t>& scaly_self, uint64_t n, uint64_t* items_data)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to18(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(uint64_t))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<uint64_t> Array_extend18(Array<uint64_t>& scaly_self, uint64_t n)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to18(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<uint64_t>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to18(Array<uint64_t>& scaly_self, uint64_t new_length)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(uint64_t));
+    Array_reallocate18(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        uint64_t* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate18(Array<uint64_t>& scaly_self)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(uint64_t));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI3u64E10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    uint64_t* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((uint64_t*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3u64E10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3u64E10reallocateEv");
+    }
+    this_->buffer = ((uint64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append18(Array<uint64_t>& scaly_self, Slice<uint64_t>& items)
+{
+    Array<uint64_t>* this_ = &scaly_self;
+    Array_add_run18(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add56(Array<Vector<uint8_t>>& scaly_self, Vector<uint8_t>& item)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate19(*(this_));
+    }
+    Vector<uint8_t>* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add57(Array<Vector<uint8_t>>& scaly_self, Vector<Vector<uint8_t>>& items)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    Array_add_run19(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add58(Array<Vector<uint8_t>>& scaly_self, Slice<Vector<uint8_t>>& items)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    Array_add_run19(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run19(Array<Vector<uint8_t>>& scaly_self, uint64_t n, Vector<uint8_t>* items_data)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to19(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(Vector<uint8_t>))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<Vector<uint8_t>> Array_extend19(Array<Vector<uint8_t>>& scaly_self, uint64_t n)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to19(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<Vector<uint8_t>>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to19(Array<Vector<uint8_t>>& scaly_self, uint64_t new_length)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(Vector<uint8_t>));
+    Array_reallocate19(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        Vector<uint8_t>* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<uint8_t>*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((Vector<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate19(Array<Vector<uint8_t>>& scaly_self)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(Vector<uint8_t>));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI6VectorI2u8EE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((Vector<uint8_t>*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((Vector<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    Vector<uint8_t>* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((Vector<uint8_t>*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI2u8EE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI6VectorI2u8EE10reallocateEv");
+    }
+    this_->buffer = ((Vector<uint8_t>*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append19(Array<Vector<uint8_t>>& scaly_self, Slice<Vector<uint8_t>>& items)
+{
+    Array<Vector<uint8_t>>* this_ = &scaly_self;
+    Array_add_run19(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/cluster.scaly
 __attribute__((weak)) KeepSet* keep_new()
 {
@@ -14496,7 +17044,7 @@ __attribute__((weak)) scaly_tuple<uint64_t, uint64_t> content_key(uint8_t* data,
 {
     uint64_t a = (14695981039346656037ULL ^ (((uint64_t)(len))));
     uint64_t b = (11400714819323198485ULL + (((uint64_t)(len))));
-    uint64_t words = (len / 8ULL);
+    uint64_t words = ((uint64_t)((uint64_t)(len) / (uint64_t)(8ULL)));
     uint64_t i = 0ULL;
     uint64_t w = 0ULL;
     while ((i <= words))
@@ -15520,6 +18068,165 @@ __attribute__((weak)) uint64_t Cluster_helpers()
     return cluster_peer_count;
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add59(Array<HelperFound>& scaly_self, HelperFound& item)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate20(*(this_));
+    }
+    HelperFound* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add60(Array<HelperFound>& scaly_self, Vector<HelperFound>& items)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    Array_add_run20(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add61(Array<HelperFound>& scaly_self, Slice<HelperFound>& items)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    Array_add_run20(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run20(Array<HelperFound>& scaly_self, uint64_t n, HelperFound* items_data)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to20(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(HelperFound))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<HelperFound> Array_extend20(Array<HelperFound>& scaly_self, uint64_t n)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to20(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<HelperFound>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to20(Array<HelperFound>& scaly_self, uint64_t new_length)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(HelperFound));
+    Array_reallocate20(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        HelperFound* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((HelperFound*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((HelperFound*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate20(Array<HelperFound>& scaly_self)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(HelperFound));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI11HelperFoundE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((HelperFound*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((HelperFound*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    HelperFound* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((HelperFound*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI11HelperFoundE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI11HelperFoundE10reallocateEv");
+    }
+    this_->buffer = ((HelperFound*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append20(Array<HelperFound>& scaly_self, Slice<HelperFound>& items)
+{
+    Array<HelperFound>* this_ = &scaly_self;
+    Array_add_run20(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/cluster.scaly
 template <class T1> static T1 Vector9(Vector<T1>& scaly_self, uint64_t i)
 {
@@ -15542,7 +18249,7 @@ __attribute__((weak)) void Cluster_search()
         scaly_eputs(((const char*)"cluster: "));
         scaly_eputi(((int64_t)((found).length)));
         scaly_eputs(((const char*)" helpers found in "));
-        scaly_eputi((((scaly_eio_now_ns() - t0)) / 1000000LL));
+        scaly_eputi(((int64_t)((int64_t)(((scaly_eio_now_ns() - t0))) / (int64_t)(1000000LL))));
         scaly_eputs(((const char*)" ms"));
         scaly_eputnl();
     }
@@ -16170,7 +18877,7 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
                 if (((base == 2LL) ? true : (base == 3LL)))
                 {
                     Vector<uint8_t> part = (*(((ins) + (int64_t)(j))));
-                    length = ((part).length / elem);
+                    length = scaly_quotient<uint64_t>((uint64_t)((part).length), (uint64_t)(elem), "_ZN7Cluster7run_jobER4PageR10ClusterJobP6VectorI2u8E");
                     data = ((uint64_t)((part).data));
                     j = (j + 1ULL);
                 }
@@ -16227,7 +18934,7 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
     {
         TaskPool* pool = TaskPool_default_pool();
         TaskGroup* g = TaskGroup_create();
-        int64_t step = ({ auto scaly_t9 = ((((hi - lo) + parts) - 1LL)); (scaly_t9 / parts); });
+        int64_t step = ({ auto scaly_t9 = ((((hi - lo) + parts) - 1LL)); scaly_quotient<int64_t>((int64_t)(scaly_t9), (int64_t)(parts), "_ZN7Cluster7run_jobER4PageR10ClusterJobP6VectorI2u8E"); });
         int64_t a = lo;
         while ((a < hi))
         {
@@ -16405,7 +19112,7 @@ __attribute__((weak)) Vector<HelperFound> Helpers_find(scaly_frame* scaly_rp, in
     int64_t deadline = limit;
     for (;;)
     {
-        int64_t left = ((({ auto scaly_t7 = deadline; (scaly_t7 - scaly_eio_now_ns()); })) / 1000000LL);
+        int64_t left = ((int64_t)((int64_t)((({ auto scaly_t7 = deadline; (scaly_t7 - scaly_eio_now_ns()); }))) / (int64_t)(1000000LL)));
         if ((left <= 0LL))
         {
             break;
@@ -16619,12 +19326,12 @@ __attribute__((weak)) int32_t cluster_offer_forced(void* desc, void* cell, int64
         Scheduler_create(Page_allocate_page());
     }
     uint64_t offer = cluster_offers;
-    int64_t chunk = ({ auto scaly_t1 = (((count + ((((int64_t)(n))) * 4LL)) - 1LL)); (scaly_t1 / (((((int64_t)(n))) * 4LL))); });
+    int64_t chunk = ({ auto scaly_t1 = (((count + ((((int64_t)(n))) * 4LL)) - 1LL)); scaly_quotient<int64_t>((int64_t)(scaly_t1), (int64_t)((((((int64_t)(n))) * 4LL))), "_Z20cluster_offer_forcedPvPvi"); });
     if ((chunk < 1LL))
     {
         chunk = 1LL;
     }
-    int64_t stretches = ({ auto scaly_t2 = (((count + chunk) - 1LL)); (scaly_t2 / chunk); });
+    int64_t stretches = ({ auto scaly_t2 = (((count + chunk) - 1LL)); scaly_quotient<int64_t>((int64_t)(scaly_t2), (int64_t)(chunk), "_Z20cluster_offer_forcedPvPvi"); });
     Page* qp = Page_allocate_page();
     int64_t* queue = ((int64_t*)(Page_allocate(*(qp), ((((uint64_t)(stretches))) * 8ULL), 8ULL)));
     int64_t* busy = ((int64_t*)(Page_allocate(*(qp), (n * 8ULL), 8ULL)));
@@ -16813,12 +19520,12 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
     uint64_t n = cluster_peer_count;
     scaly_tuple<uint64_t, uint64_t> w = Cluster_weight(desc, cell);
     double byte_ns = ((double)(10LL));
-    int64_t share = (left / (((((((int64_t)(n))) + 1LL)) * 4LL)));
+    int64_t share = scaly_quotient<int64_t>((int64_t)(left), (int64_t)((((((((int64_t)(n))) + 1LL)) * 4LL))), "_Z21cluster_offer_weighedPvPvii3f64i3i64");
     if ((share < 1LL))
     {
         share = 1LL;
     }
-    int64_t fair = ({ auto scaly_t2 = ((left + (((int64_t)(n))))); (scaly_t2 / (((((int64_t)(n))) + 1LL))); });
+    int64_t fair = ({ auto scaly_t2 = ((left + (((int64_t)(n))))); scaly_quotient<int64_t>((int64_t)(scaly_t2), (int64_t)((((((int64_t)(n))) + 1LL))), "_Z21cluster_offer_weighedPvPvii3f64i3i64"); });
     Page* sp = Page_allocate_page();
     uint64_t* keys = Cluster_offer_keys(desc, cell, sp);
     int64_t* stretch = ((int64_t*)(Page_allocate(*(sp), (n * 8ULL), 8ULL)));
@@ -16945,7 +19652,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
     TaskPool* pool = TaskPool_default_pool();
     TaskGroup* g = (TaskGroup*)(nullptr);
     int64_t fair_parts = (helpers + 1LL);
-    int64_t least = (share / 8LL);
+    int64_t least = ((int64_t)((int64_t)(share) / (int64_t)(8LL)));
     if ((least < 1LL))
     {
         least = 1LL;
@@ -16980,7 +19687,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                     if ((next < count))
                     {
                         int64_t s = (*(((stretch) + (int64_t)(k))));
-                        int64_t fair_2 = (((((count - next) + fair_parts) - 1LL)) / fair_parts);
+                        int64_t fair_2 = scaly_quotient<int64_t>((int64_t)(((((count - next) + fair_parts) - 1LL))), (int64_t)(fair_parts), "_Z21cluster_offer_weighedPvPvii3f64i3i64");
                         if ((s > fair_2))
                         {
                             s = fair_2;
@@ -17024,7 +19731,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                 if ((next < count))
                 {
                     int64_t s = share;
-                    int64_t fair_2 = (((((count - next) + fair_parts) - 1LL)) / fair_parts);
+                    int64_t fair_2 = scaly_quotient<int64_t>((int64_t)(((((count - next) + fair_parts) - 1LL))), (int64_t)(fair_parts), "_Z21cluster_offer_weighedPvPvii3f64i3i64");
                     if ((s > fair_2))
                     {
                         s = fair_2;
@@ -17051,7 +19758,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                 {
                     parts = (hi - lo);
                 }
-                int64_t step = ({ auto scaly_t11 = ((((hi - lo) + parts) - 1LL)); (scaly_t11 / parts); });
+                int64_t step = ({ auto scaly_t11 = ((((hi - lo) + parts) - 1LL)); scaly_quotient<int64_t>((int64_t)(scaly_t11), (int64_t)(parts), "_Z21cluster_offer_weighedPvPvii3f64i3i64"); });
                 int64_t a = lo;
                 while ((a < hi))
                 {
@@ -17362,7 +20069,7 @@ __attribute__((weak)) void Array_reallocate21(Array<float>& scaly_self)
         uint64_t first_cap = 1ULL;
         if ((size > 0ULL))
         {
-            first_cap = (32ULL / size);
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayIfE10reallocateEv");
         }
         if ((first_cap < 1ULL))
         {
@@ -17392,9 +20099,9 @@ __attribute__((weak)) void Array_reallocate21(Array<float>& scaly_self)
     Page* probe_page = Page_allocate_exclusive_page(*(own_page));
     uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)4));
     Page_deallocate_exclusive_page(*(own_page), probe_page);
-    if ((new_capacity < (page_room / size)))
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIfE10reallocateEv")))
     {
-        new_capacity = (page_room / size);
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayIfE10reallocateEv");
     }
     this_->buffer = ((float*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)4))));
     this_->capacity = new_capacity;
@@ -17481,7 +20188,7 @@ __attribute__((weak)) void mm_tiled(Vector<float>& a, Vector<float>& b, Vector<f
 {
     float* ap = (a).data;
     float* bp = (b).data;
-    int64_t mt = (m / 4LL);
+    int64_t mt = ((int64_t)((int64_t)(m) / (int64_t)(4LL)));
     for (int64_t scaly_t1 = 0, scaly_t1_end = mt; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t it = scaly_t1;
@@ -17560,7 +20267,7 @@ __attribute__((weak)) void mm_tiled_dA(Vector<float>& gc, Vector<float>& b, Vect
     float* gcp = (gc).data;
     float* bp = (b).data;
     float* gap = ga->data;
-    int64_t mt = (m / 4LL);
+    int64_t mt = ((int64_t)((int64_t)(m) / (int64_t)(4LL)));
     for (int64_t scaly_t1 = 0, scaly_t1_end = mt; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t it = scaly_t1;
@@ -17639,7 +20346,7 @@ __attribute__((weak)) void mm_tiled_dB(Vector<float>& a, Vector<float>& gc, Vect
     float* ap = (a).data;
     float* gcp = (gc).data;
     float* gbp = gb->data;
-    int64_t kt = (kk / 4LL);
+    int64_t kt = ((int64_t)((int64_t)(kk) / (int64_t)(4LL)));
     for (int64_t scaly_t1 = 0, scaly_t1_end = kt; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t xt = scaly_t1;
@@ -17712,6 +20419,165 @@ __attribute__((weak)) void mm_tiled_dB(Vector<float>& a, Vector<float>& gc, Vect
     }
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add65(Array<int64_t>& scaly_self, int64_t item)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate22(*(this_));
+    }
+    int64_t* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add66(Array<int64_t>& scaly_self, Vector<int64_t>& items)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run22(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add67(Array<int64_t>& scaly_self, Slice<int64_t>& items)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run22(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run22(Array<int64_t>& scaly_self, uint64_t n, int64_t* items_data)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to22(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(int64_t))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<int64_t> Array_extend22(Array<int64_t>& scaly_self, uint64_t n)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to22(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<int64_t>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to22(Array<int64_t>& scaly_self, uint64_t new_length)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(int64_t));
+    Array_reallocate22(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        int64_t* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate22(Array<int64_t>& scaly_self)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(int64_t));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI3i64E10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    int64_t* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((int64_t*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3i64E10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI3i64E10reallocateEv");
+    }
+    this_->buffer = ((int64_t*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append22(Array<int64_t>& scaly_self, Slice<int64_t>& items)
+{
+    Array<int64_t>* this_ = &scaly_self;
+    Array_add_run22(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/tensor.scaly
 __attribute__((weak)) void TapeNode_init(TapeNode& scaly_self, int64_t kind, int64_t in_a, int64_t in_b, int64_t in_c, int64_t r, int64_t n)
 {
@@ -17732,6 +20598,165 @@ __attribute__((weak)) void TapeNode_init(TapeNode& scaly_self, int64_t kind, int
     this_->tok = (*({ Vector<int64_t>* scaly_t4 = (Vector<int64_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<int64_t>), alignof(Vector<int64_t>)); *scaly_t4 = Vector<int64_t>{}; (void)0; scaly_t4; }));
 }
 
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add68(Array<TapeNode>& scaly_self, TapeNode& item)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    if (((((this_->buffer) == (nullptr))) ? true : ((this_->length == this_->capacity))))
+    {
+        Array_reallocate23(*(this_));
+    }
+    TapeNode* location = ((this_->buffer) + (int64_t)(this_->length));
+    (*(location)) = item;
+    this_->length = (this_->length + 1ULL);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add69(Array<TapeNode>& scaly_self, Vector<TapeNode>& items)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    Array_add_run23(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add70(Array<TapeNode>& scaly_self, Slice<TapeNode>& items)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    Array_add_run23(*(this_), (items).length, (items).data);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_add_run23(Array<TapeNode>& scaly_self, uint64_t n, TapeNode* items_data)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    uint64_t new_length = (this_->length + n);
+    if ((new_length < this_->length))
+    {
+        scaly_panic_size(((const char*)"Array.add"), n, this_->length);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to23(*(this_), new_length);
+    }
+    if ((n > 0ULL))
+    {
+        memcpy((void*)(((this_->buffer) + (int64_t)(this_->length))), (void*)(items_data), ((size_t)((n * ((uint64_t)sizeof(TapeNode))))));
+    }
+    this_->length = (this_->length + n);
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) Slice<TapeNode> Array_extend23(Array<TapeNode>& scaly_self, uint64_t n)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    uint64_t at = this_->length;
+    uint64_t new_length = (at + n);
+    if ((new_length < at))
+    {
+        scaly_panic_size(((const char*)"Array.extend"), n, at);
+    }
+    if (((((this_->buffer) == (nullptr))) ? true : ((new_length > this_->capacity))))
+    {
+        Array_grow_to23(*(this_), new_length);
+    }
+    this_->length = new_length;
+    return Slice<TapeNode>{n, ((this_->buffer) + (int64_t)(at))};
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_grow_to23(Array<TapeNode>& scaly_self, uint64_t new_length)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    uint64_t size = ((uint64_t)sizeof(TapeNode));
+    Array_reallocate23(*(this_));
+    if ((new_length > this_->capacity))
+    {
+        Page* own_page = Page_get((void*)(this_));
+        TapeNode* old_data = this_->buffer;
+        bool old_small = (((this_->capacity * size)) <= 1024ULL);
+        if (((new_length * size) <= 1024ULL))
+        {
+            this_->buffer = ((TapeNode*)(Page_allocate(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        else
+        {
+            this_->buffer = ((TapeNode*)(Page_allocate_exclusive_buffer(*(own_page), (new_length * size), ((uint64_t)8))));
+        }
+        this_->capacity = new_length;
+        if ((this_->length > 0ULL))
+        {
+            memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((this_->length * size))));
+        }
+        if (((old_small) == (false)))
+        {
+            Page* old_exclusive_page = Page_get((void*)(old_data));
+            Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+        }
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_reallocate23(Array<TapeNode>& scaly_self)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    Page* own_page = Page_get((void*)(this_));
+    uint64_t size = ((uint64_t)sizeof(TapeNode));
+    if (((this_->buffer) == (nullptr)))
+    {
+        uint64_t first_cap = 1ULL;
+        if ((size > 0ULL))
+        {
+            first_cap = scaly_quotient<uint64_t>((uint64_t)(32ULL), (uint64_t)(size), "_ZN5ArrayI8TapeNodeE10reallocateEv");
+        }
+        if ((first_cap < 1ULL))
+        {
+            first_cap = 1ULL;
+        }
+        if (((first_cap * size) <= 1024ULL))
+        {
+            this_->buffer = ((TapeNode*)(Page_allocate(*(own_page), (first_cap * size), ((uint64_t)8))));
+            this_->capacity = first_cap;
+            return;
+        }
+        this_->buffer = ((TapeNode*)(Page_allocate_exclusive_buffer(*(own_page), (first_cap * size), ((uint64_t)8))));
+        this_->capacity = first_cap;
+        return;
+    }
+    bool old_small = (((this_->capacity * size)) <= 1024ULL);
+    TapeNode* old_data = this_->buffer;
+    uint64_t old_capacity = this_->capacity;
+    uint64_t new_capacity = (this_->capacity * 2ULL);
+    if (((new_capacity * size) <= 1024ULL))
+    {
+        this_->buffer = ((TapeNode*)(Page_allocate(*(own_page), (new_capacity * size), ((uint64_t)8))));
+        this_->capacity = new_capacity;
+        memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+        return;
+    }
+    Page* probe_page = Page_allocate_exclusive_page(*(own_page));
+    uint64_t page_room = Page_get_capacity(*(probe_page), ((uint64_t)8));
+    Page_deallocate_exclusive_page(*(own_page), probe_page);
+    if ((new_capacity < scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI8TapeNodeE10reallocateEv")))
+    {
+        new_capacity = scaly_quotient<uint64_t>((uint64_t)(page_room), (uint64_t)(size), "_ZN5ArrayI8TapeNodeE10reallocateEv");
+    }
+    this_->buffer = ((TapeNode*)(Page_allocate_exclusive_buffer(*(own_page), (new_capacity * size), ((uint64_t)8))));
+    this_->capacity = new_capacity;
+    memcpy((void*)(this_->buffer), (void*)(old_data), ((size_t)((old_capacity * size))));
+    if (((old_small) == (false)))
+    {
+        Page* old_exclusive_page = Page_get((void*)(old_data));
+        Page_deallocate_exclusive_page(*(own_page), old_exclusive_page);
+    }
+}
+
+// packages/scaly/0.2.1/scaly/containers/Array.scaly
+__attribute__((weak)) void Array_append23(Array<TapeNode>& scaly_self, Slice<TapeNode>& items)
+{
+    Array<TapeNode>* this_ = &scaly_self;
+    Array_add_run23(*(this_), (items).length, (items).data);
+}
+
 // packages/scaly/0.2.1/scaly/tensor.scaly
 __attribute__((weak)) int64_t Tape_add_node(scaly_frame* scaly_rp, Tape& scaly_self, int64_t kind, int64_t in_a, int64_t in_b, int64_t in_c, int64_t r, int64_t n)
 {
@@ -17743,7 +20768,7 @@ __attribute__((weak)) int64_t Tape_add_node(scaly_frame* scaly_rp, Tape& scaly_s
     (node).value = (*v);
     (node).grad = (*g);
     int64_t id = ((int64_t)(Array_get_length<TapeNode>(this_->nodes)));
-    Array_add7<TapeNode>(this_->nodes, node);
+    Array_add68(this_->nodes, node);
     return id;
 }
 
@@ -18214,9 +21239,9 @@ __attribute__((weak)) void Tape_fwd_matmul(Tape& scaly_self, int64_t id)
     float* ap = (na->value).data;
     float* bp = (nb->value).data;
     Vector<float> out = node->value;
-    if (((((m / 4LL)) * 4LL) == m))
+    if ((((((int64_t)((int64_t)(m) / (int64_t)(4LL)))) * 4LL) == m))
     {
-        if (((((n / 4LL)) * 4LL) == n))
+        if ((((((int64_t)((int64_t)(n) / (int64_t)(4LL)))) * 4LL) == n))
         {
             mm_tiled(na->value, nb->value, (&(node->value)), m, kk, n);
             return;
@@ -18259,9 +21284,9 @@ __attribute__((weak)) void Tape_bwd_matmul(Tape& scaly_self, int64_t id)
     float* gbp = (nb->grad).data;
     Vector<float> ga = na->grad;
     Vector<float> gb = nb->grad;
-    bool m4 = ((((m / 4LL)) * 4LL) == m);
-    bool kk4 = ((((kk / 4LL)) * 4LL) == kk);
-    bool n4 = ((((n / 4LL)) * 4LL) == n);
+    bool m4 = (((((int64_t)((int64_t)(m) / (int64_t)(4LL)))) * 4LL) == m);
+    bool kk4 = (((((int64_t)((int64_t)(kk) / (int64_t)(4LL)))) * 4LL) == kk);
+    bool n4 = (((((int64_t)((int64_t)(n) / (int64_t)(4LL)))) * 4LL) == n);
     bool did_dA = false;
     if (m4)
     {
@@ -18808,7 +21833,7 @@ __attribute__((weak)) void Tape_fwd_add_bcast(Tape& scaly_self, int64_t id)
     for (int64_t scaly_t1 = 0, scaly_t1_end = r; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t i = scaly_t1;
-        int64_t yb = (((i - (((i / yr)) * yr))) * n);
+        int64_t yb = (((i - ((scaly_quotient<int64_t>((int64_t)(i), (int64_t)(yr), "_ZN4Tape13fwd_add_bcastEi")) * yr))) * n);
         int64_t j = 0LL;
         while ((j < n))
         {
@@ -18834,7 +21859,7 @@ __attribute__((weak)) void Tape_bwd_add_bcast(Tape& scaly_self, int64_t id)
     int64_t i = 0LL;
     while ((i < r))
     {
-        int64_t yb = ((({ auto scaly_t1 = i; (scaly_t1 - (((i / yr)) * yr)); })) * n);
+        int64_t yb = ((({ auto scaly_t1 = i; (scaly_t1 - ((scaly_quotient<int64_t>((int64_t)(i), (int64_t)(yr), "_ZN4Tape13bwd_add_bcastEi")) * yr)); })) * n);
         int64_t j = 0LL;
         while ((j < n))
         {
@@ -18864,12 +21889,12 @@ __attribute__((weak)) void Tape_fwd_attention(Tape& scaly_self, int64_t id)
     int64_t d = node->cols;
     int64_t hs = node->heads;
     int64_t w = node->win;
-    int64_t dh = (d / hs);
+    int64_t dh = scaly_quotient<int64_t>((int64_t)(d), (int64_t)(hs), "_ZN4Tape13fwd_attentionEi");
     float scale = ((float)((float)(((float)1)) / (float)(sqrtf(((float)(dh))))));
     for (int64_t scaly_t1 = 0, scaly_t1_end = t; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t i = scaly_t1;
-        int64_t ws = (((i / w)) * w);
+        int64_t ws = ((scaly_quotient<int64_t>((int64_t)(i), (int64_t)(w), "_ZN4Tape13fwd_attentionEi")) * w);
         int64_t h = 0LL;
         while ((h < hs))
         {
@@ -18964,13 +21989,13 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
     int64_t d = node->cols;
     int64_t hs = node->heads;
     int64_t w = node->win;
-    int64_t dh = (d / hs);
+    int64_t dh = scaly_quotient<int64_t>((int64_t)(d), (int64_t)(hs), "_ZN4Tape13bwd_attentionEi");
     float scale = ((float)((float)(((float)1)) / (float)(sqrtf(((float)(dh))))));
     int64_t dsoff = ((hs * t) * w);
     for (int64_t scaly_t1 = 0, scaly_t1_end = t; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
     {
         int64_t i = scaly_t1;
-        int64_t ws = (((i / w)) * w);
+        int64_t ws = ((scaly_quotient<int64_t>((int64_t)(i), (int64_t)(w), "_ZN4Tape13bwd_attentionEi")) * w);
         int64_t h = 0LL;
         while ((h < hs))
         {
@@ -19002,7 +22027,7 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
     for (int64_t scaly_t11 = 0, scaly_t11_end = t; (int64_t)scaly_t11 < (int64_t)scaly_t11_end; scaly_t11++)
     {
         int64_t i2 = scaly_t11;
-        int64_t ws2 = (((i2 / w)) * w);
+        int64_t ws2 = ((scaly_quotient<int64_t>((int64_t)(i2), (int64_t)(w), "_ZN4Tape13bwd_attentionEi")) * w);
         int64_t h = 0LL;
         while ((h < hs))
         {
@@ -19025,7 +22050,7 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
     for (int64_t scaly_t15 = 0, scaly_t15_end = t; (int64_t)scaly_t15 < (int64_t)scaly_t15_end; scaly_t15++)
     {
         int64_t j5 = scaly_t15;
-        int64_t wsj = (((j5 / w)) * w);
+        int64_t wsj = ((scaly_quotient<int64_t>((int64_t)(j5), (int64_t)(w), "_ZN4Tape13bwd_attentionEi")) * w);
         int64_t wej = (wsj + w);
         int64_t jw = (j5 - wsj);
         int64_t h = 0LL;
@@ -19097,8 +22122,8 @@ __attribute__((weak)) double atan_core3f64(double probe, double th, double tl, d
     uint64_t a2_bits = 13817686660931441804ULL;
     uint64_t a0_bits = 13823048456275842375ULL;
     double pu = ({ auto scaly_t3 = (((double)((double)(z) * (double)((u)._0)))); ((double)((double)(scaly_t3) * (double)(({ auto scaly_t2 = scaly_mul_add(z, scaly_from_bits(a2_bits), ((double)0.19999999976625352)); scaly_mul_add(z, scaly_t2, scaly_from_bits(a0_bits)); })))); });
-    double ah = scaly_from_bits((*(((ATAN_TABLE) + (int64_t)((2ULL * j))))));
-    double al = scaly_from_bits((*(((ATAN_TABLE) + (int64_t)(((2ULL * j) + 1ULL))))));
+    double ah = scaly_from_bits((*(scaly_element(ATAN_TABLE, (int64_t)((2ULL * j)), 130))));
+    double al = scaly_from_bits((*(scaly_element(ATAN_TABLE, (int64_t)(((2ULL * j) + 1ULL)), 130))));
     double sa = ((double)((double)(s) * (double)(ah)));
     double v1 = ((double)((double)(kh) + (double)(sa)));
     double b1 = ((double)((double)(v1) - (double)(kh)));
@@ -19187,9 +22212,9 @@ __attribute__((weak)) double atan2_far3f64(double y, double x)
 __attribute__((weak)) double exp_finish3f64(double probe, int64_t k, double q)
 {
     uint64_t i = ((uint64_t)(((k & 127LL))));
-    int64_t e = (((k - (((int64_t)(i))))) / 128LL);
-    uint64_t th_bits = (*(((EXP_TABLE) + (int64_t)((2ULL * i)))));
-    uint64_t tl_bits = (*(((EXP_TABLE) + (int64_t)(((2ULL * i) + 1ULL)))));
+    int64_t e = ((int64_t)((int64_t)(((k - (((int64_t)(i)))))) / (int64_t)(128LL)));
+    uint64_t th_bits = (*(scaly_element(EXP_TABLE, (int64_t)((2ULL * i)), 256)));
+    uint64_t tl_bits = (*(scaly_element(EXP_TABLE, (int64_t)(((2ULL * i) + 1ULL)), 256)));
     double th = scaly_from_bits(th_bits);
     double t = scaly_mul_add(th, q, scaly_from_bits(tl_bits));
     if ((e < (0LL - 1022LL)))

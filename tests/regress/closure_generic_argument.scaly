@@ -1,0 +1,18 @@
+; Control for xfail_generic_two_types.scaly: a delegate among the parameters of
+; a generic function takes a lambda, a function's name and a closure, as that
+; of any function does.
+;
+; Expected: PASS
+
+define Op delegate(int) returns int
+
+function apply[T](x: T, f: Op) returns int
+    f(3)
+function twice(n: int) returns int
+    n * 2
+
+let op: Op \x: x + 5
+if apply(1, \x: x + 1) = 4 and apply(1, twice) = 6 and apply(1, op) = 8
+    print "PASS"
+else
+    print "FAIL"

@@ -1,0 +1,54 @@
+; The checks both emitters put in, where they have nothing to stop: divisions of
+; every width and sign, the smallest number by -1, a constant divisor, the
+; index of a fixed-size array and of a constant one, an address one behind an
+; array, unwrap() of an option of a number and of a reference. The stops are
+; tests/regress/trap_division_*, trap_array_* and trap_unwrap_*.
+define TABLE: int[] [5, 6, 7]
+define P (n: int)
+
+function part(a: int, b: int) returns int
+    a / b
+
+function rest(a: i32, b: i32) returns i32
+    a % b
+
+function small(a: u8, b: u8) returns u8
+    a / b
+
+function mixed(a: int, b: u8) returns int
+    a / b + a % b
+
+function taken(o: int?) returns int
+    o.unwrap()
+
+function held(o: ref[P]?) returns int
+{
+    let p o.unwrap()
+    p.n
+}
+
+function last(three: int) returns int
+{
+    var b int[4]
+    var i 0
+    while i < 4
+    {
+        b[i] := i * i
+        i := i + 1
+    }
+    let behind &b[4]
+    let first &b[0]
+    b[three] + b[three as u8] + TABLE[three - 1] + ((behind as int) - (first as int))
+}
+
+procedure run(minus: int)
+{
+    let low: int (0 - 9223372036854775807) + minus
+    let low32 (0 - 2147483647 + minus) as i32
+    print "`part(low, minus)` `part(7, minus)` `part(0 - 7, 2)` `rest(low32, minus as i32)` `rest(-7 as i32, 2 as i32)`"
+    print "`small(200 as u8, 7 as u8) as int` `mixed(0 - 100, 7 as u8)` `low / 10` `7 % 4`"
+    var p P(8)
+    print "`taken(Option[int].Some(3))` `held(&p)` `last(3)`"
+}
+
+run(0 - 1)

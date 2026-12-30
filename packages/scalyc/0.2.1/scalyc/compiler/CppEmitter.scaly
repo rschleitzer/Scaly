@@ -104,6 +104,10 @@ define CppEmitter
     var walks: Array[String]        ; ... and their text
     var records: Array[PlannedStructure] ; the plan's records ...
     var unions: Array[PlannedUnion] ; ... and unions, for the walkers' layouts
+    var symbol: String              ; the symbol of the routine being written, for what a check says
+    var array_names: Array[String]  ; the fixed-size arrays of the routine being written, by C++ name ...
+    var array_lengths: Array[String] ; ... and how long each is
+    var address_only: bool          ; the `*` being written stands under a `&`: its index is not asked
     var calls_mul_add: bool         ; a relaxed product and sum is written: the build's FMA decides its last bit
 )
 {
@@ -111,6 +115,10 @@ define CppEmitter
     {
         skip_tests := false
         slots := Array[String]()
+        symbol := String()
+        array_names := Array[String]()
+        array_lengths := Array[String]()
+        address_only := false
         calls_mul_add := false
         walkers := Array[String]()
         walks := Array[String]()
@@ -2814,9 +2822,46 @@ define CppEmitter
         }
         else
             out.append "void* scaly_rt_allocate(void* page, uint64_t size, uint64_t align) asm(\"_ZN4Page8allocateEmm\");\n"
+        this.checks(out, plan)
         ; released on every way out, after the value returned is made
         ; (Emitter.emit_release_before_return#)
         out.append "struct scaly_frame_guard { scaly_frame f; ~scaly_frame_guard() { scaly_rt_release_frame(&f); } };\n\n"
+    }
+
+    ; The checks the LLVM emitter puts in (Emitter.emit_divisor_check#,
+    ; emit_none_trap#, emit_array_address#), through the same helpers of the
+    ; runtime; without a runtime the program just stops.
+    procedure checks(mutable this, mutable out: ref[StringBuilder], plan: Plan)
+    {
+        this.check_helper(out, plan, "scaly_rt_no_divisor", "_Z20scaly_panic_divisionP10const_char", "const char* w", "w")
+        this.check_helper(out, plan, "scaly_rt_nothing", "_Z16scaly_panic_nullP10const_char", "const char* w", "w")
+        this.check_helper(out, plan, "scaly_rt_outside", "_Z15scaly_panic_oobP10const_charmm", "const char* w, uint64_t i, uint64_t n", "w, i, n")
+        ; the smallest number by -1 wraps, its remainder is 0
+        ; (Emitter.emit_signed_division#)
+        out.append "template <class T> static inline T scaly_quotient(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)(0 - (uint64_t)l); return (T)(l / r); }\n"
+        out.append "template <class T> static inline T scaly_remainder(T l, T r, const char* w) { if (r == 0) scaly_rt_no_divisor(w); if ((T)-1 < (T)0 && r == (T)-1) return (T)0; return (T)(l % r); }\n"
+        out.append "template <class P> static inline P scaly_there(P p, const char* w) { if (p == nullptr) scaly_rt_nothing(w); return p; }\n"
+        out.append "template <class U> static inline const U& scaly_some(const U& u, const char* w) { if (u.tag != 0) scaly_rt_nothing(w); return u; }\n"
+        out.append "template <class T> static inline T* scaly_element(T* a, int64_t i, uint64_t n) { if ((uint64_t)i >= n) scaly_rt_outside(\"array[]\", (uint64_t)i, n); return a + i; }\n"
+    }
+
+    procedure check_helper(mutable this, mutable out: ref[StringBuilder], plan: Plan, name: String, mangled: String, params: String, args: String)
+    {
+        let own this.declared_name(mangled)
+        if own.get_length() > 0
+        {
+            let ct CppEmitter.first_param_ctype(plan, mangled)
+            var given args
+            if args.get_length() > 1
+                given := "(`ct`)`args`"
+            else
+                given := "(`ct`)w"
+            out.append "static inline void `name`(`params`) { `own`(`given`); }\n"
+        }
+        else if this.no_prelude
+            out.append "static inline void `name`(`params`) { __builtin_trap(); }\n"
+        else
+            out.append "void `name`(`params`) asm(\"`mangled`\");\n"
     }
 
     procedure declared_name(this, mangled: String) returns String
@@ -2990,6 +3035,9 @@ define CppEmitter
                         named_page := "    void* `pcname` = scaly_rt_force_frame(scaly_rp);\n"
                     }
                 }
+                this.symbol := String(f.mangled_name)
+                this.array_names := Array[String]()
+                this.array_lengths := Array[String]()
                 this.returns_value := f.return_type <> null and CppEmitter.is_unit(*f.return_type) = false
                 if f.return_type <> null
                     this.ret_type := (*f.return_type)
@@ -3479,6 +3527,8 @@ define CppEmitter
                     elem := CppEmitter.first_generic(t)
                 let aname this.declare(raw, String("P"))
                 out.append "`ind``CppEmitter.ctype(elem)` `aname`[`t.array_size`] {};\n"
+                this.array_names.add(String^this(aname))
+                this.array_lengths.add(String^this(t.array_size))
                 return
             }
             let zname this.declare(raw, CppEmitter.kind_of(t))
@@ -5215,10 +5265,10 @@ define CppEmitter
             let ot this.cpp_type(o)
             let text this.operand(o)
             if CppEmitter.is_pointer_type(ot) and CppEmitter.is_pointer_type(c.result_type)
-                return "((`CppEmitter.ctype(c.result_type)`)(`text`))"
+                return "((`CppEmitter.ctype(c.result_type)`)scaly_there(`text`, \"`this.symbol`\"))"
             if CppEmitter.is_pointer_type(ot)
-                return "scaly_payload<`CppEmitter.ctype(c.result_type)`>(*(`text`))"
-            return "scaly_payload<`CppEmitter.ctype(c.result_type)`>(`text`)"
+                return "scaly_payload<`CppEmitter.ctype(c.result_type)`>(scaly_some(*(`text`), \"`this.symbol`\"))"
+            return "scaly_payload<`CppEmitter.ctype(c.result_type)`>(scaly_some(`text`, \"`this.symbol`\"))"
         }
         if c.name = "unwrap_or" and all.length = 2
             return this.operand(all[1])
@@ -5436,7 +5486,24 @@ define CppEmitter
 
     procedure prefix_operation(mutable this, name: String, a: PlannedOperand, t: PlannedType) returns String
     {
+        let asked this.address_only = false
+        this.address_only := false
+        if name = "*" and asked
+        {
+            let element this.array_element(a)
+            if element.get_length() > 0
+                return "(*(`element`))"
+        }
+        if name = "&"
+        {
+            choose a.expr
+                when star: PlannedCall
+                    this.address_only := star.is_operator and star.name = "*"
+                else
+                    0
+        }
         let v this.operand(a)
+        this.address_only := false
         ; `*x` on a record held at its address (binding#) is the record
         if name = "*" and CppEmitter.is_record(this.cpp_type(a))
             return v
@@ -5477,6 +5544,49 @@ define CppEmitter
             }
         this.errors := this.errors + 1
         "SCALY_UNTRANSLATED /* prefix `name` */"
+    }
+
+    ; array_element#: `a + i` where `a` is a fixed-size array, by its own name
+    ; or a constant one: the element's address, the index asked; "" for any
+    ; other operand (Emitter.emit_array_address#).
+    procedure array_element(mutable this, a: PlannedOperand) returns String
+    {
+        if a.member_access <> null
+            return String()
+        choose a.expr
+            when sum: PlannedCall
+            {
+                if sum.is_operator = false or sum.is_intrinsic = false or sum.name <> "+" or sum.args = null or sum.args.length <> 2
+                    return String()
+                let base (*sum.args)[0]
+                if base.member_access <> null
+                    return String()
+                var length String()
+                choose base.expr
+                    when bv: Variable
+                    {
+                        let cn this.local_cname(bv.name)
+                        var i: size_t 0
+                        while i < this.array_names.length
+                        {
+                            if this.array_names[i].equals(cn)
+                                length := String(this.array_lengths[i])
+                            i := i + 1
+                        }
+                    }
+                    when bg: GlobalRef
+                        length := String(bg.global_type.array_size)
+                    else
+                        return String()
+                if length.get_length() = 0
+                    return String()
+                let at this.operand(base)
+                let index this.operand((*sum.args)[1])
+                return "scaly_element(`at`, (int64_t)(`index`), `length`)"
+            }
+            else
+                return String()
+        String()
     }
 
     ; has_place#: may C++ take the address of what this operand is written as?
@@ -5600,6 +5710,18 @@ define CppEmitter
         if w = 1
             return "((`l`) `op_name` (`r`))"
         let op_type CppEmitter.int_type(w, ls)
+        if op_name = "/" or op_name = "%"
+        {
+            var dl "(`op_type`)(`l`)"
+            var dr "(`op_type`)(`r`)"
+            if rw < w and rs <> ls
+                dr := "(`op_type`)(`CppEmitter.int_type(w, rs)`)(`r`)"
+            if CppEmitter.is_nonzero_literal(r)
+                return "((`op_type`)(`dl` `op_name` `dr`))"
+            if op_name = "/"
+                return "scaly_quotient<`op_type`>(`dl`, `dr`, \"`this.symbol`\")"
+            return "scaly_remainder<`op_type`>(`dl`, `dr`, \"`this.symbol`\")"
+        }
         let same CppEmitter.int_type(lw, ls).equals(CppEmitter.int_type(rw, rs))
         ; one type on both sides: C++ computes it so, a narrow type (which C++
         ; promotes) truncated back
@@ -5626,6 +5748,27 @@ define CppEmitter
         if w >= 32
             return "(`lx` `op_name` `rx`)"
         "((`op_type`)(`lx` `op_name` `rx`))"
+    }
+
+    ; is_nonzero_literal#: a divisor written as digits (`10LL`), not zero: it
+    ; needs no question. A minus is none of the digits, so -1 is asked.
+    function is_nonzero_literal(text: String) returns bool
+    {
+        var i: size_t 0
+        var seen false
+        while i < text.get_length()
+        {
+            let c text.get(i)
+            if c >= 0x30 and c <= 0x39
+            {
+                if c <> 0x30
+                    seen := true
+            }
+            else if c <> 0x4C and c <> 0x55
+                return false
+            i := i + 1
+        }
+        seen
     }
 
     function is_comparison(name: String) returns bool

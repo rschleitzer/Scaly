@@ -1,0 +1,10 @@
+; An integer divided by a zero that is written there is refused; by a name it is
+; asked when it runs (trap_division_zero.scaly), and what a define stands for is
+; not asked here, since a test of it may keep the division from running
+; (division_ok.scaly).
+; xfail: this divisor is the constant 0
+
+function part(n: int) returns int
+    n % 0
+
+print "`part(7)`"

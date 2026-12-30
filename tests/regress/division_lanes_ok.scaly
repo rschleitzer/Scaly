@@ -1,0 +1,49 @@
+; The control of trap_division_zero_lanes: lanes that divide, by a vector and by
+; one number for all; the smallest number by -1 wraps in its lane alone and its
+; remainder is 0; unsigned lanes; a failure is caught.
+; Expected: PASS
+
+function part(a: i32x4, b: i32x4) returns i32x4
+    a / b
+
+function rest(a: i32x4, b: i32x4) returns i32x4
+    a % b
+
+function caught(b: i32x4) returns int
+{
+    try let q part(i32x4.splat(8 as i32), b)
+        when d: DivisionByZero: return 100
+    q[0] as int
+}
+
+procedure run(minus: int) returns int
+{
+    let low (0 - 2147483647 + minus) as i32
+    let a i32x4(low, 9 as i32, (0 - 9) as i32, 7 as i32)
+    let b i32x4(minus as i32, 2 as i32, 2 as i32, minus as i32)
+    let q part(a, b)
+    if q[0] <> low or q[1] <> 4 or q[2] <> 0 - 4 or q[3] <> 0 - 7
+        return 1
+    let r rest(a, b)
+    if r[0] <> 0 or r[1] <> 1 or r[2] <> 0 - 1 or r[3] <> 0
+        return 2
+    let h a / (2 as i32)
+    if h[0] <> 0 - 1073741824 or h[3] <> 3
+        return 3
+    let one minus as i32
+    let n a / one
+    if n[0] <> low or n[1] <> 0 - 9
+        return 4
+    let u u32x4(9 as u32, 8 as u32, 4294967295 as u32, 1 as u32) / u32x4(2 as u32, 3 as u32, 4294967295 as u32, 5 as u32)
+    if u[0] <> 4 or u[1] <> 2 or u[2] <> 1 or u[3] <> 0
+        return 5
+    if caught(i32x4(1 as i32, 0 as i32, 1 as i32, 1 as i32)) <> 100 or caught(i32x4.splat(2 as i32)) <> 4
+        return 6
+    0
+}
+
+let answer run(0 - 1)
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

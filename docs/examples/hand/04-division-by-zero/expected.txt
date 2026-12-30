@@ -1,1 +1,2 @@
-status 0
+Scaly: integer division by zero in main
+status 26

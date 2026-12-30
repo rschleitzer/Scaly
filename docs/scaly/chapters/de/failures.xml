@@ -105,7 +105,7 @@ exit status 3</screen>
           </row>
           <row>
             <entry>15</entry>
-            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, ebenso <code>Vector[]</code> und <code>Slice[]</code> sowie <code>at</code> und <code>put</code> der drei, wie in <computeroutput>Vector.put:</computeroutput></entry>
+            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, <code>array[]</code> bei einem Array fester Größe, ebenso <code>Vector[]</code> und <code>Slice[]</code> sowie <code>at</code> und <code>put</code> der drei, wie in <computeroutput>Vector.put:</computeroutput></entry>
             <entry>ein Index außerhalb seines Containers</entry>
             <entry><code>OutOfBounds</code></entry>
           </row>
@@ -124,7 +124,7 @@ exit status 3</screen>
           <row>
             <entry>21</entry>
             <entry><computeroutput>Scaly: null unwrapped as ref in</computeroutput></entry>
-            <entry><code>as ref[T]</code> traf auf null</entry>
+            <entry><code>as ref[T]</code> traf auf null oder <code>unwrap()</code> auf eine Option, die nichts ist</entry>
             <entry><code>NullReference</code></entry>
           </row>
           <row>
@@ -138,6 +138,12 @@ exit status 3</screen>
             <entry><computeroutput>Page.allocate_oversized: out of memory asking for</computeroutput>; anstelle des ersten Namens kann <code>Page.create_stack_bucket</code>, <code>Page.create_heap_bucket</code> oder <code>Region.deserialize</code> stehen</entry>
             <entry>das System gab keinen Speicher mehr her</entry>
             <entry><code>OutOfMemory</code></entry>
+          </row>
+          <row>
+            <entry>26</entry>
+            <entry><computeroutput>Scaly: integer division by zero in</computeroutput></entry>
+            <entry>eine ganzzahlige Division durch null oder deren Rest</entry>
+            <entry><code>DivisionByZero</code></entry>
           </row>
           <row>
             <entry>103</entry>
@@ -286,6 +292,10 @@ print "`third_or_zero(a)`"</programlisting>
           <row>
             <entry><code>Deadlock</code></entry>
             <entry><code>what</code></entry>
+          </row>
+          <row>
+            <entry><code>DivisionByZero</code></entry>
+            <entry><code>where</code>: die Routine, als C-Zeichenkette</entry>
           </row>
         </tbody>
       </tgroup>
@@ -607,7 +617,7 @@ exit status 15</screen>
 
   <section xml:id="failures-not-caught">
     <title>Was sich nicht abfangen lässt</title>
-    <para><indexterm><primary>Speicherzugriffsfehler</primary></indexterm>Ein <code>try</code> fängt die sieben Arten aus
+    <para><indexterm><primary>Speicherzugriffsfehler</primary></indexterm>Ein <code>try</code> fängt die acht Arten aus
       <xref linkend="failures-catch"/> ab. Die anderen Laufzeitfehler, die Scaly
       bemerkt – in der Tabelle der Status heißen sie „nicht abfangbar“ –,
       beenden das Programm, gleich welches <code>try</code> um sie herum steht.
@@ -650,23 +660,36 @@ let zero 0.0
 print "`more` and `1.0 / zero`"</programlisting>
 <screen>-9223372036854775808 and inf</screen>
     <para>Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
-      Ende des Wertebereichs; eine Gleitkommadivision durch null liefert
-      unendlich. Zwei weitere Fälle haben kein Ergebnis, das den Namen
-      verdient. Eine <emphasis>ganzzahlige</emphasis> Division durch null
-      wird nicht geprüft: Auf dem Rechner, auf dem die Programme dieses Buchs
-      liefen, lief ein Programm, das 7 durch eine Null teilte, einfach weiter
-      und gab bei jedem Lauf eine andere Zahl aus. Auch <code>unwrap()</code>
-      wird bei einer Option, die nichts ist, nicht geprüft: Bei einer
-      <code>Option[int]</code>, die <code>None</code> war, lieferte es eine
-      Zahl ohne Bedeutung, und das Programm lief weiter. Prüfen Sie einen
-      Divisor, der null sein kann, und fragen Sie eine Option mit
-      <code>is_none()</code> ab, oder geben Sie <code>unwrap_or</code> den
-      Wert mit, den es stattdessen liefern soll.</para>
-    <para>Es wird auch nicht jeder Index geprüft. Die Prüfung aus
-      <xref linkend="failures-stops"/> ist die der drei Container; der Index
-      eines Arrays fester Größe, <code>var buf int[2]</code>, wird nicht
-      geprüft: Ein Programm, das <code>buf[5]</code> las, lief mit dem weiter,
-      was gerade hinter dem Array lag, einer Zahl ohne Bedeutung.</para>
+      Ende des Wertebereichs, und ebenso die kleinste Zahl eines Typs, wenn sie
+      durch <code>-1</code> geteilt wird; eine Gleitkommadivision durch null
+      liefert unendlich.</para>
+    <para><indexterm><primary>Division durch null</primary></indexterm>Eine <emphasis>ganzzahlige</emphasis> Division durch null hat kein
+      Ergebnis, mit dem es weitergehen könnte; sie ist ein Laufzeitfehler wie
+      die aus <xref linkend="failures-stops"/>. Das gilt auch für
+      <code>unwrap()</code> bei einer Option, die nichts ist, und für einen
+      Index, der außerhalb eines Arrays fester Größe liegt:</para>
+    <programlisting>function share(total: int, heads: int) returns int
+    total / heads
+
+function share_or_nothing(total: int, heads: int) returns int
+{
+    try let s share(total, heads)
+        when d: DivisionByZero
+            return 0
+    s
+}
+
+print "`share_or_nothing(7, 0)`"
+print "`share(7, 0)`"</programlisting>
+<screen>$ scaly run share.scaly || echo "exit status $?"
+Scaly: integer division by zero in _Z5shareii
+0
+exit status 26</screen>
+    <para>Unbemerkt bleibt ein Zugriff über einen Pointer: Ein
+      <code>pointer[T]</code>, auch einer, der von einem Array genommen ist,
+      weiß nicht, wie viele Elemente hinter ihm liegen, und <code>p[i]</code>
+      liest, was dort steht. Ein <code>Slice</code> weiß es und wird
+      geprüft.</para>
   </section>
 
 </chapter>

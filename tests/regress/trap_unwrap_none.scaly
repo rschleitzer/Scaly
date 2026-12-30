@@ -1,0 +1,22 @@
+; Gate: unwrap() of an option of a number that is None answered whatever lay there.
+; expect-rc: 21
+; expect-out: null unwrapped as ref in _Z5taken
+
+function some(n: int) returns int?
+{
+    if n > 0
+        return Option[int].Some(n)
+    Option[int].None
+}
+
+function taken(n: int) returns int
+{
+    let o some(n)
+    o.unwrap()
+}
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    print "`taken(argc - 1)`"
+    0
+}

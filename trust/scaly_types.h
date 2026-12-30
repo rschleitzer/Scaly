@@ -6,6 +6,7 @@ struct SizeOverflowFault;
 struct OutOfMemoryFault;
 struct ResourceExhaustedFault;
 struct DeadlockFault;
+struct DivisionByZeroFault;
 struct OpaqueFile;
 struct OpaqueDir;
 struct PageNode;
@@ -151,6 +152,14 @@ struct ResourceExhaustedFault
 struct DeadlockFault
 {
     const char* what;
+};
+#endif
+
+#ifndef SCALY_TYPE__Z19DivisionByZeroFault
+#define SCALY_TYPE__Z19DivisionByZeroFault
+struct DivisionByZeroFault
+{
+    const char* where;
 };
 #endif
 
@@ -2718,7 +2727,7 @@ struct OpTop
 struct RuntimeFault
 {
     uint8_t tag;
-    uint8_t data[scaly_max_size<OutOfBoundsFault, NullReferenceFault, InvalidRegionFault, SizeOverflowFault, OutOfMemoryFault, ResourceExhaustedFault, DeadlockFault>()];
+    uint8_t data[scaly_max_size<OutOfBoundsFault, NullReferenceFault, InvalidRegionFault, SizeOverflowFault, OutOfMemoryFault, ResourceExhaustedFault, DeadlockFault, DivisionByZeroFault>()];
 };
 #endif
 

@@ -300,8 +300,9 @@ define tool
 
     ; Is `sym` an INSTANCE -- a symbol every package that uses a generic
     ; defines for itself, from one source? Template arguments in its name
-    ; (`_ZN5ArrayIiE3addEi`), or the name of a generic free function with the
-    ; encoded types behind it (`_Z17allocate_slice2u8...`).
+    ; (`_ZN5ArrayIiE3addEi`), or the name of a generic function with the
+    ; encoded types behind it (`_Z17allocate_slice2u8...`) -- a namespace's or
+    ; a record's too (`_ZN3Kit5kindiEi`).
     function is_instance_symbol(sym: String, generics: ref[Array[String]]) returns bool
     {
         let n sym.get_length()
@@ -325,18 +326,16 @@ define tool
             i := tool.past_tags(sym, i + len)
             if i < n and sym.get(i) = 73
                 return true
-            if nested = false
+            var g: size_t 0
+            while g < generics.length
             {
-                var g: size_t 0
-                while g < generics.length
-                {
-                    let name generics.at g
-                    if id.get_length() > name.get_length() and id.starts_with(name)
-                        return true
-                    g := g + 1
-                }
-                return false
+                let name generics.at g
+                if id.get_length() > name.get_length() and id.starts_with(name)
+                    return true
+                g := g + 1
             }
+            if nested = false
+                return false
         }
         false
     }

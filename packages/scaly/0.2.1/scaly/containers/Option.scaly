@@ -32,9 +32,9 @@ define Option[T] union
                 true
     }
 
-    ; Get the value, assuming Option is Some
+    ; Get the value. On a None the program ends as at `x as ref[T]` over a
+    ; null: status 21, caught as a NullReference.
     ; Caller should check is_some() first or use unwrap_or()
-    ; WARNING: Behavior undefined if called on None!
     function unwrap(this: Option[T]) returns T intrinsic
 
     ; Get the value, returning default if None

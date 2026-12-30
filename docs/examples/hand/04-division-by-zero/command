@@ -1,1 +1,1 @@
-scaly run divide.scaly > /dev/null
+scaly run divide.scaly

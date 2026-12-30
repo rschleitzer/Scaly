@@ -1,0 +1,12 @@
+; Gate: an unsigned division by zero, in a narrow type.
+; expect-rc: 26
+; expect-out: integer division by zero in _Z4part
+
+function part(a: u32, b: u32) returns u32
+    a / b
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    print "`part(7, (argc - 1) as u32)`"
+    0
+}
