@@ -4,18 +4,18 @@
 #
 #   https://scaly.io/downloads/dsssl-vscode-<target>.vsix   the extension with
 #       the language server and the engine of one system in it; <target> is
-#       darwin-arm64, darwin-x64, linux-arm64, linux-x64, win32-arm64 or
+#       darwin-arm64, linux-arm64, linux-x64, win32-arm64 or
 #       win32-x64
 #   https://scaly.io/downloads/dsssl-vscode.vsix            the extension
 #       without a program, for any other system
 #   https://scaly.io/downloads/dsssl-vscode.txt             which release of
-#       dazzle the seven are, and their checksums
+#       dazzle the six are, and their checksums
 #
 # The extension is not in the Marketplace; this is how it is handed out, as
 # tools/publish-install.sh hands out Scaly's own (downloads/scaly-vscode.vsix).
 # The page that says how to install it is docs/website/dazzle/vscode/.
 #
-# The seven packages are built by dazzle's release workflow and attached to
+# The six packages are built by dazzle's release workflow and attached to
 # its GitHub release as dsssl-<version>-<target>.vsix and dsssl-<version>.vsix.
 # This script takes them from there -- the newest release, or the one named
 # --, holds each against the release's SHA256SUMS, and uploads them with the
@@ -35,7 +35,7 @@
 set -eu
 REPO="${DAZZLE_GITHUB:-rschleitzer/dazzle}"
 DIST_ID=E3INKQI1B221G9   # same CloudFront distribution as docs/deploy.sh
-TARGETS="darwin-arm64 darwin-x64 linux-arm64 linux-x64 win32-arm64 win32-x64"
+TARGETS="darwin-arm64 linux-arm64 linux-x64 win32-arm64 win32-x64"
 RELEASE=""
 BUILD=""
 DRY=0
@@ -82,7 +82,7 @@ FROM="$W/release"
 OUT="$W/downloads"
 mkdir "$FROM" "$OUT"
 
-# what the release says of itself, and the seven packages by its word
+# what the release says of itself, and the six packages by its word
 base="https://github.com/$REPO/releases/download/$RELEASE"
 fetch() { curl -fsSL -o "$FROM/$1" "$base/$1" || fail "release $RELEASE of $REPO has no $1"; }
 fetch SHA256SUMS
@@ -106,7 +106,7 @@ for target in $TARGETS; do take "dsssl-$version-$target.vsix" "dsssl-vscode-$tar
 take "dsssl-$version.vsix" dsssl-vscode.vsix
 
 # which release they are: for a reader, and for `shasum -a 256 -c` over its
-# last seven lines
+# last six lines
 {
   echo "DSSSL for Visual Studio Code, dazzle's extension with its language server."
   echo "How to install it: https://scaly.io/dazzle/vscode/"
@@ -117,9 +117,9 @@ take "dsssl-$version.vsix" dsssl-vscode.vsix
   cat "$W/sums"
 } > "$OUT/dsssl-vscode.txt"
 rm "$W/sums"
-( cd "$OUT" && tail -7 dsssl-vscode.txt | sha -c - > /dev/null ) || fail "what was laid out is not what was fetched"
+( cd "$OUT" && tail -6 dsssl-vscode.txt | sha -c - > /dev/null ) || fail "what was laid out is not what was fetched"
 
-echo "publish-dsssl-vscode: release $RELEASE of $REPO, version $version: seven packages, each as SHA256SUMS names it"
+echo "publish-dsssl-vscode: release $RELEASE of $REPO, version $version: six packages, each as SHA256SUMS names it"
 if [ -n "$BUILD" ]; then
   echo "publish-dsssl-vscode: BUILD ONLY — what would go up lies in $OUT, nothing was uploaded"
   exit 0

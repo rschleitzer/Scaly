@@ -68,14 +68,13 @@
         <table class="plain">
             <tr><th>System</th><th>Archive of a release</th></tr>
             <tr><td>macOS 26 on Apple silicon</td><td><code>dazzle-&lt;day&gt;-&lt;commit&gt;-darwin-arm64.tar.gz</code></td></tr>
-            <tr><td>macOS 15 and newer on Intel</td><td><code>…-darwin-x86_64.tar.gz</code></td></tr>
             <tr><td>Linux on x86-64, glibc 2.34 and newer (RHEL 9, Debian 12, Ubuntu 22.04 …)</td><td><code>…-linux-x86_64.tar.gz</code></td></tr>
             <tr><td>Linux on arm64, the same</td><td><code>…-linux-aarch64.tar.gz</code></td></tr>
             <tr><td>Windows 10 and newer on x64</td><td><code>…-windows-x86_64.zip</code></td></tr>
             <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
         </table>
         </div>
-        <p class="muted">Each is 3.0 to 3.4 MB.</p>
+        <p class="muted">Each is 3.0 to 3.4 MB. For a Mac with an Intel processor <code>2026-12-29-8252935</code> is the last release.</p>
     </section>
 
     <section aria-labelledby="does">
@@ -128,7 +127,7 @@
         <ul class="plain">
             <li><code>dsssl-&lt;version&gt;-&lt;target&gt;.vsix</code>: the <a href="../vscode/">extension for Visual Studio Code</a>, with the language server and the engine of one system in it. This site hands the same packages out under names that stay.</li>
             <li><code>dazzle-&lt;day&gt;-&lt;commit&gt;-web.tar.gz</code>: the programs as WebAssembly, with the modules that keep them <a href="../web/">in a web page</a>.</li>
-            <li><code>dazzle-book-&lt;day&gt;-&lt;commit&gt;.pdf</code>: <a href="../book/">The dazzle Book</a>, set by the engine of that release.</li>
+            <li><code>dazzle-&lt;day&gt;-&lt;commit&gt;-install.pdf</code>, <code>-user.pdf</code>, <code>-developer.pdf</code>: the three handbooks of <a href="../book/">The dazzle Book</a>, set by the engine of that release; the German ones end in <code>.de.pdf</code>.</li>
             <li><code>SHA256SUMS</code> over all of it. Nothing is published unless every archive was proved on a second machine of its system, with the installation script and the archive alone.</li>
         </ul>
     </section>

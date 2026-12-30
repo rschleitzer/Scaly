@@ -105,7 +105,7 @@ declarations break.
    project's page under `docs/website/`, and the book of dazzle; commit
    the pages; `docs/deploy.sh` puts the website up. After a release of
    dazzle, `tools/publish-dsssl-vscode.sh` goes before it: it lays that
-   release's seven packages of the DSSSL extension under `downloads/`, under
+   release's six packages of the DSSSL extension under `downloads/`, under
    names that stay.
 
 A push proves nothing by itself: no workflow verifies a commit. The bar on a
