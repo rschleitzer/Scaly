@@ -170,7 +170,7 @@
 <li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Textes ist ein Byte, und hinter dem Ende steht -1</a></li>
 <li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, das wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
 <li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</a></li>
-<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>Ein Record hat kein init, das seine Felder wiederholt; eine Konstruktion füllt mit dem Nullwert, was ihr nicht mitgegeben wird</a></li>
+<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>Ein Record hat kein init, das seine Felder wiederholt; ganz ohne Werte konstruiert, besteht er aus Nullwerten</a></li>
 <li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Ob ein Kind fehlen darf, wird an der Markierung der Referenz abgelesen, nicht geraten</a></li>
 <li class="section"><a href="dev-port.html#dev-port-constants"><span class="label">4.3.10. </span>Eine Konstante der Referenz ist ein define in einer Tabelle, die die Reihenfolge der Referenz beibehält, und wird mit ihrem Namen verwendet</a></li>
 <li class="section"><a href="dev-port.html#dev-port-names-taken"><span class="label">4.3.11. </span>Ein Name der Referenz, den Scaly schon vergeben hat, bekommt einen anderen Namen, nie eine andere Gestalt</a></li>
@@ -226,8 +226,8 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf und wird abgelehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Die Werte einer Konstruktion werden gezählt, außer wenn der Record nur einen Buchstaben als Namen hat</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>

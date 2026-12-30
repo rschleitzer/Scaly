@@ -38,8 +38,8 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf und wird abgelehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Die Werte einer Konstruktion werden gezählt, außer wenn der Record nur einen Buchstaben als Namen hat</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
@@ -297,12 +297,11 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
         später als Abweichung.</p>
 </section>
 <section id="dev-traps-bare-function" class="section">
-<h3 class="title"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</h3>
+<h3 class="title"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf und wird abgelehnt</h3>
 <p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Methoden ohne Parameter werden in Go mit leeren Klammern
         aufgerufen. Eine Portierung, die sie aus Gewohnheit weglässt – etwa
         weil hier aus einem Feld der Referenz eine Routine geworden ist –,
-        schreibt den Namen allein. Als Bedingung lässt sich das
-        kompilieren:</p>
+        schreibt den Namen allein. Der Compiler lehnt das ab:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">function</span> ready() <span class="k">returns</span> bool
     <span class="n">true</span>
@@ -318,62 +317,49 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
 }
 print <span class="s">"n is `n`"</span></code></pre>
 <pre class="screen">
-n is 0</pre>
-<p class="para">Keiner der beiden Zweige lief. Die Routine wurde nie aufgerufen,
-        und keine Meldung sagt es. Dasselbe gilt innerhalb eines Records für
-        ein Member, das bloß beim Namen genannt wird: Ist
-        <code class="function">ready</code> eine Methode des Records, so lässt sich
-        <code class="code">if ready</code> in einer anderen seiner Methoden bauen und
-        führt keinen der beiden Zweige aus
-        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>).
-        Wird die Methode über einen Empfänger genannt, lehnt der Compiler
-        den Fehler ab – auf <code class="code">if this.ready</code> und
-        <code class="code">if b.ready</code> antwortet er
-        <samp class="computeroutput">'ready' is a method and stands here without its
-        tuple - a call takes it: 'ready()'</samp> (‚ready‘ ist
-        eine Methode und steht hier ohne ihr Tupel; zu einem Aufruf gehört
-        es: ‚ready()‘). Wo die Portierung eine Methode durch
-        <code class="code">this.</code> aufruft, wie in
-        <code class="code">if this.in_<wbr>await_<wbr>context()</code>, findet der Compiler ein
-        vergessenes Klammerpaar. Hinter einem bloßen Namen findet er es
-        nicht: bei einer freien Routine, bei einem Member, das ohne
-        <code class="code">this.</code> genannt wird, bei einer Routine eines Records,
-        die über den Record genannt wird
-        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>),
-        mit Parametern oder ohne. Dass eine Diagnose deshalb nie gemeldet
-        wird, zeigt sich am Maßstab ihres Durchgangs, bei den Eingaben, die
-        diese Diagnose gebraucht hätten; näher am Fehler gibt es nichts, was
-        darauf hinweist.</p>
+bare-function.scaly:5:1: error: 'ready' is a function and stands here without its tuple - a call takes it: 'ready()', and its address is '&#38;ready'</pre>
+<p class="para">(‚ready‘ ist eine Funktion und steht hier ohne ihr Tupel; zu einem
+        Aufruf gehört es: ‚ready()‘.) Dasselbe gilt innerhalb eines Records
+        für ein Member, das bloß beim Namen genannt wird
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>), für
+        eines, das über seinen Empfänger genannt wird
+        (<code class="code">if this.ready</code>, <code class="code">if b.ready</code>), und für eine
+        Routine eines Records, die über den Record genannt wird
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>), mit
+        Parametern oder ohne, und nicht nur als Bedingung: auch hinter
+        <code class="code">return</code> und als Anweisung. Ein Compiler vor 0.2.39 nahm
+        den bloßen Namen hin und führte keinen der beiden Zweige
+        aus.</p>
 </section>
 <section id="dev-traps-record-arity" class="section">
-<h3 class="title"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</h3>
+<h3 class="title"><span class="label">6.2.7. </span>Die Werte einer Konstruktion werden gezählt, außer wenn der Record nur einen Buchstaben als Namen hat</h3>
 <p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>Ein Record wird aus den Werten seiner Felder in deren
-        Reihenfolge konstruiert, und sind es zu wenige, wird mit dem
-        Nullwert aufgefüllt (<a class="xref" href="dev-port.html#dev-port-zero">Abschnitt 4.3.8</a>). Zu viele
-        werden nicht abgelehnt:</p>
+        Reihenfolge konstruiert, aus allen oder aus keinem
+        (<a class="xref" href="dev-port.html#dev-port-zero">Abschnitt 4.3.8</a>). Ein Wert zu viel wird
+        abgelehnt:</p>
 <pre class="programlisting">
-<code class="language-scaly"><span class="k">define</span> P (a: int  b: bool)
+<code class="language-scaly"><span class="k">define</span> Pair (a: int  b: bool)
 
-<span class="k">let</span> p P(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
-<p class="para">Das lässt sich bauen, und <code class="code">p.a</code> ist danach 3: Der Wert
-        jenseits des letzten Feldes hat das erste überschrieben. Eine
-        Routine, die mit einem Argument zu viel aufgerufen wird, lässt sich
-        nicht kompilieren; diesen Fehler gibt es also nur bei Records. Er
-        entsteht genau dann, wenn ein Feld aus einem Record
-        <em class="emphasis">entfernt</em> wird, dessen Konstruktionen je ein
-        Dutzend Werte aufzählen: Eine Konstruktion, die noch die alte Anzahl
-        hat, lässt sich kompilieren und baut einen Record, dessen erstes
-        Feld falsch ist. Wurde einem Record ein Feld genommen, werden alle
-        seine Konstruktionen mit <b class="command">grep</b> gesucht und von
-        Hand abgezählt.</p>
+<span class="k">let</span> p Pair(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
+<p class="para">ergibt <samp class="computeroutput">wrong number of arguments for Pair:
+        got 3, expected 2</samp> (falsche Anzahl von Argumenten).
+        Wird einem Record, dessen Konstruktionen je ein Dutzend Werte
+        aufzählen, ein Feld genommen, findet der Compiler also jede
+        Konstruktion, die noch die alte Anzahl hat.</p>
+<p class="para">Scaly 0.2.38 und ältere zählen nicht, wenn der Name des Records
+        ein einzelner Großbuchstabe ist, den sie für einen Typparameter
+        halten: Mit <code class="code">P</code> statt <code class="code">Pair</code> lässt sich
+        dieselbe Zeile bauen, und <code class="code">p.a</code> ist danach 3, weil der
+        Wert jenseits des letzten Feldes das erste überschrieben hat. Kein
+        Record der Portierung heißt so.</p>
 </section>
 <section id="dev-traps-unwrap" class="section">
 <h3 class="title"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</h3>
 <p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>Der Compiler lehnt es ab, wenn eine optionale Referenz
         übergeben wird, wo eine vorhandene deklariert ist
-        (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
-        first(p: ref[P])</samp>, kein ‚first‘ nimmt diesen Typ
-        entgegen), und die Portierung antwortet darauf mit
+        (<samp class="computeroutput">optional reference passed to a non<span class="nb">-o</span>ptional
+        reference parameter</samp>, eine optionale Referenz an
+        einem Parameter, der keine nimmt), und die Portierung antwortet darauf mit
         <code class="code">x as ref[P]</code>; in ihren Quellen steht
         <code class="code">as ref[</code> mehr als elftausendmal
         (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E ' a</span><span class="nb">s r</span>ef\[<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>;
@@ -631,7 +617,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 <dt class="term">Eine Methode, über ihren Empfänger genannt, ohne ihre Klammern</dt>
 <dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
           here without its tuple - a call takes it:
-          'ready()'</samp>. Ein bloßer Name wird nicht abgelehnt
+          'ready()'</samp>. Ein bloßer Name wird ebenso abgelehnt
           (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Abschnitt 6.2.6</a>).</p>
 </dd>
 </div>

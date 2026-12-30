@@ -41,7 +41,7 @@
 <li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>A byte of the text is a byte, and past the end is -1</a></li>
 <li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>A slice that grows is an Array on a page; an insert is an append and a shift</a></li>
 <li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>A map is one of three tables of the port's own, chosen by its key</a></li>
-<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>A record has no init that repeats its fields; a construction fills what it is not given with zero</a></li>
+<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>A record has no init that repeats its fields; constructed with no value at all, it is zero</a></li>
 <li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Whether a child may be absent is read from the reference's marker, not guessed</a></li>
 <li class="section"><a href="dev-port.html#dev-port-constants"><span class="label">4.3.10. </span>A constant of the reference is a define in a table that keeps the reference's order, used where it is named</a></li>
 <li class="section"><a href="dev-port.html#dev-port-names-taken"><span class="label">4.3.11. </span>A name of the reference that Scaly has taken gets another name, never another shape</a></li>
@@ -645,18 +645,22 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         changes what a later "is it there" finds.</p>
 </section>
 <section id="dev-port-zero" class="section">
-<h3 class="title"><span class="label">4.3.8. </span>A record has no init that repeats its fields; a construction fills what it is not given with zero</h3>
+<h3 class="title"><span class="label">4.3.8. </span>A record has no init that repeats its fields; constructed with no value at all, it is zero</h3>
 <p class="para"><span id="dev-port-zero-indexterm-1" class="indexterm"></span><span id="dev-port-zero-indexterm-2" class="indexterm"></span>Go zeroes every variable and every field a literal does
         not name, and the reference leans on it: kind 0 is
         <code class="code">KindUnknown</code>, a nil list is an empty list. In the
         port a record is constructed by naming its fields' values in
-        the order of their declaration, and a construction that gives
-        fewer values than there are fields -- none at all included --
-        leaves the rest zero, false or null. A record therefore
+        the order of their declaration -- all of them, or none: a
+        construction without a value, of a record that has no
+        <code class="code">init</code>, leaves every field zero, false or null, and
+        one that gives some of the values is refused
+        (<samp class="computeroutput">property b would be left
+        uninitialized</samp>). A record therefore
         needs no <code class="code">init</code> that takes every field and
         stores it: that is what the bare <code class="code">define</code> already
         does. An <code class="code">init</code> is needed only where a field must
-        start at something other than zero. The three packages have
+        start at something other than zero, or where a construction
+        gives some of the values and leaves the others zero. The three packages have
         53 of them
         (<b class="command">gre<span class="nb">p -r</span>h<span class="nb">E '</span>^\s*init\b<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>);
         one that is needed
@@ -675,12 +679,11 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         (<code class="code">n.firstRestIndex = <span class="nb">-1</span></code>), and the
         reason for the <code class="code">init</code>: the reference's test for a
         rest element is <code class="code">n.firstRestIndex &#62;= 0</code>, which
-        0 would answer with yes for a tuple without one. Not every
-        <code class="code">init</code> of the port is of this kind: several rows
-        of the checker's link tables have one that takes the key and
-        stores null and false into every other field
-        (<code class="classname">DeclaredTypeLink</code>), which the
-        construction would have done.</p>
+        0 would answer with yes for a tuple without one. The other
+        kind is that of several rows of the checker's link tables: one
+        that takes the key and stores null and false into every other
+        field (<code class="classname">DeclaredTypeLink</code>), because a
+        construction with the key alone would be refused.</p>
 <p class="para">Zero-filling belongs to construction. A node and
         a flow node are not constructed: they are carved from the page
         with <code class="methodname">alloc</code>, which returns memory as

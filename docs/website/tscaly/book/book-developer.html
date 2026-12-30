@@ -166,7 +166,7 @@
 <li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>A byte of the text is a byte, and past the end is -1</a></li>
 <li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>A slice that grows is an Array on a page; an insert is an append and a shift</a></li>
 <li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>A map is one of three tables of the port's own, chosen by its key</a></li>
-<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>A record has no init that repeats its fields; a construction fills what it is not given with zero</a></li>
+<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>A record has no init that repeats its fields; constructed with no value at all, it is zero</a></li>
 <li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Whether a child may be absent is read from the reference's marker, not guessed</a></li>
 <li class="section"><a href="dev-port.html#dev-port-constants"><span class="label">4.3.10. </span>A constant of the reference is a define in a table that keeps the reference's order, used where it is named</a></li>
 <li class="section"><a href="dev-port.html#dev-port-names-taken"><span class="label">4.3.11. </span>A name of the reference that Scaly has taken gets another name, never another shape</a></li>
@@ -222,8 +222,8 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>A constant array holds integers; a table of strings is a function</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record given one value too many takes it without a word</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and is refused</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record's construction is counted, unless the record's name is one letter</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>A put past the end ends the program</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>A clone copies the list it will append to</a></li>

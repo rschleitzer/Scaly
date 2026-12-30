@@ -38,8 +38,8 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>A constant array holds integers; a table of strings is a function</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record given one value too many takes it without a word</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and is refused</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record's construction is counted, unless the record's name is one letter</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>A put past the end ends the program</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>A clone copies the list it will append to</a></li>
@@ -286,11 +286,11 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
         difference three passes later.</p>
 </section>
 <section id="dev-traps-bare-function" class="section">
-<h3 class="title"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</h3>
+<h3 class="title"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and is refused</h3>
 <p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Go's methods without parameters are called with empty
         parentheses, and a port that drops them by habit -- a field in
         the reference became a routine here, say -- writes the name
-        alone. As a condition that compiles:</p>
+        alone. The compiler refuses it:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">function</span> ready() <span class="k">returns</span> bool
     <span class="n">true</span>
@@ -306,56 +306,44 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
 }
 print <span class="s">"n is `n`"</span></code></pre>
 <pre class="screen">
-n is 0</pre>
-<p class="para">Neither branch ran. The routine was never called, and no
-        message says so. The same holds inside a record for a member
-        named bare: where <code class="function">ready</code> is a method of
-        the record, <code class="code">if ready</code> in another of its methods
-        builds and runs neither branch
-        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>).
-        Named through a receiver the mistake is refused --
-        <code class="code">if this.ready</code> and <code class="code">if b.ready</code> get
-        <samp class="computeroutput">'ready' is a method and stands here without
-        its tuple - a call takes it: 'ready()'</samp> --, so
-        where the port calls a method through <code class="code">this.</code>, as
-        in <code class="code">if this.in_<wbr>await_<wbr>context()</code>, the
-        compiler finds a forgotten pair of parentheses. It does not
-        find one behind a bare name: a free routine, a member named
-        without <code class="code">this.</code>, a routine of a record named
-        through the record
+bare-function.scaly:5:1: error: 'ready' is a function and stands here without its tuple - a call takes it: 'ready()', and its address is '&#38;ready'</pre>
+<p class="para">The same holds inside a record for a member named bare
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>),
+        for one named through its receiver
+        (<code class="code">if this.ready</code>, <code class="code">if b.ready</code>) and for a
+        routine of a record named through the record
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>),
-        with parameters or without. A
-        diagnostic that is then never reported shows in the yardstick
-        of its pass, on the inputs that needed it; nothing nearer
-        does.</p>
+        with parameters or without, and not only as a condition: behind
+        <code class="code">return</code> and as a statement too. A compiler before
+        0.2.39 took the bare name and ran neither branch.</p>
 </section>
 <section id="dev-traps-record-arity" class="section">
-<h3 class="title"><span class="label">6.2.7. </span>A record given one value too many takes it without a word</h3>
+<h3 class="title"><span class="label">6.2.7. </span>A record's construction is counted, unless the record's name is one letter</h3>
 <p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>A record is constructed from its fields' values in
-        order, and too few are filled up with zero
-        (<a class="xref" href="dev-port.html#dev-port-zero">Section 4.3.8</a>). Too many are not
-        refused:</p>
+        order, all of them or none (<a class="xref" href="dev-port.html#dev-port-zero">Section 4.3.8</a>). One
+        value too many is refused:</p>
 <pre class="programlisting">
-<code class="language-scaly"><span class="k">define</span> P (a: int  b: bool)
+<code class="language-scaly"><span class="k">define</span> Pair (a: int  b: bool)
 
-<span class="k">let</span> p P(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
-<p class="para">builds, and <code class="code">p.a</code> is then 3: the value beyond
-        the last field has overwritten the first. A routine called
-        with one argument too many does not compile, so the
-        fault is special to records -- and it arises exactly when a
-        field is <em class="emphasis">removed</em> from a record whose
-        constructions list a dozen values each: a construction
-        that still has the old count compiles and builds a record
-        whose first field is wrong. After a field is taken from a
-        record, each of its constructions is found with
-        <b class="command">grep</b> and counted by hand.</p>
+<span class="k">let</span> p Pair(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
+<p class="para">gives <samp class="computeroutput">wrong number of arguments for Pair:
+        got 3, expected 2</samp>. So when a field is taken from
+        a record whose constructions list a dozen values each, the
+        compiler finds every construction that still has the old
+        count.</p>
+<p class="para">Scaly 0.2.38 and older do not count where the record's name
+        is a single capital letter, which they take for a type
+        parameter: with <code class="code">P</code> for <code class="code">Pair</code> the same line
+        builds, and <code class="code">p.a</code> is then 3, because the value beyond
+        the last field has overwritten the first. No record of the port is
+        named so.</p>
 </section>
 <section id="dev-traps-unwrap" class="section">
 <h3 class="title"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</h3>
 <p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>An optional reference handed where a present one is
         declared is refused by the compiler
-        (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
-        first(p: ref[P])</samp>), and the port answers it
+        (<samp class="computeroutput">optional reference passed to a non<span class="nb">-o</span>ptional
+        reference parameter</samp>), and the port answers it
         with <code class="code">x as ref[P]</code>; its sources have
         <code class="code">as ref[</code> more than eleven thousand times
         (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E ' a</span><span class="nb">s r</span>ef\[<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>,
@@ -599,7 +587,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 <dt class="term">A method named through its receiver without its parentheses</dt>
 <dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
           here without its tuple - a call takes it:
-          'ready()'</samp>. A bare name is not refused
+          'ready()'</samp>. A bare name is refused likewise
           (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Section 6.2.6</a>).</p>
 </dd>
 </div>
