@@ -1,0 +1,10 @@
+; The same in an assignment, here to a number: it became 0.
+; xfail: null for a value: int is held by value and cannot be nothing
+
+procedure run()
+{
+    var n 3
+    n := null
+    print "`n`"
+}
+run()

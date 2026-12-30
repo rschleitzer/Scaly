@@ -21,7 +21,7 @@ procedure fill(mutable out: ref[Vector[int]], f: IndexFn, wanted: lazy bool)
     if wanted
     {
         var i 0
-        while i < out.length as int
+        while i < (out.length as int)
         {
             out.put(i as size_t, f(i))
             i := i + 1

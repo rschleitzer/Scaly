@@ -1,0 +1,13 @@
+; The same in a loop, inside `not`.
+; xfail: 'ready' is a function and stands here without its tuple
+
+function ready() returns bool
+    true
+
+procedure wait_for()
+{
+    while not ready
+        print "waiting"
+}
+
+wait_for()

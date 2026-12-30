@@ -1,0 +1,14 @@
+; A closure made here and stored through a parameter dies with this routine: it is
+; made on this frame, as one bound to a name is.
+; (what stays legal: closure_in_construction.scaly)
+; xfail: lives on the stack frame and escapes via store
+
+define Op delegate(int) returns int
+define Rec(n: int, var act: Op)
+procedure change(mutable r: ref[Rec], n: int)
+{
+    r.act := \x: x * n
+}
+var r Rec(1, \x: x)
+change(&r, 3)
+print "`r.n`"

@@ -1808,6 +1808,35 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
         <filename>tests/regress/value_arms_settle.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-emitter-must-wrapper">
+      <title>What a Throwing Routine Answers Has the Type of the Routine on Both Sides</title>
+      <para><indexterm><primary><code>throws</code></primary><secondary>how the answer travels</secondary></indexterm><indexterm><primary><function>store_success</function></primary></indexterm><indexterm><primary><function>try_success_value</function></primary></indexterm>The slot of a throwing routine is a status byte and a field
+        of bytes, and nothing in the module says what lies in the field.
+        So both sides ask the plan. <function>store_success</function>
+        writes the answer, at the end of a body and at a
+        <code>return</code> alike: a record that arrives as its address
+        is loaded and copied whole, a number or a reference is stored as
+        it is, and a procedure that answers nothing writes its status.
+        <function>try_success_value</function> and the merge of a
+        <code>choose</code> read it by the type the call has in the plan,
+        never by what the binding says or by a width assumed. The field
+        begins at byte 1: a record is copied into a slot of its own
+        before anything takes its address, and every load and store there
+        is marked with alignment 1.</para>
+      <para>Every slip here is silent. The address of a record written
+        instead of the record points into the frame that is just being
+        left; a record read as a 64-bit number has empty fields; a status
+        nobody wrote is what lay on the caller's stack. A call that is
+        planned as one that cannot throw while its callee does gets no
+        slot at all, so whoever adds a way to resolve a call hands on the
+        error the routine declares, for an operator as for a
+        function.
+        <filename>tests/regress/throws_success_types.scaly</filename>
+        holds the answers type by type, and
+        <filename>tests/regress/throws_free_operator.scaly</filename> the
+        operators.</para>
+    </section>
+
     <section xml:id="dev-emitter-must-release">
       <title>The Frame Is Released After the Result Is Read</title>
       <para><function>emit_release_before_return</function> places

@@ -1,0 +1,7 @@
+; The value of another define is held against the type too: 200 is no i8.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the constant 200 does not fit i8, the type it is declared
+
+define BYTE: u8 200
+define SMALL: i8 BYTE
+print "`SMALL as int`\n"

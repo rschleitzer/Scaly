@@ -1,0 +1,9 @@
+; A type's name as a condition dropped the whole `if`.
+; xfail: if takes a bool, and 'Box' names a type
+
+define Box(n: int)
+
+if Box
+    print "yes"
+else
+    print "no"

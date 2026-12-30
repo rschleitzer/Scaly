@@ -1,0 +1,8 @@
+; A record is a value and cannot be nothing: the binding took null, and the
+; first read ended the program with 139.
+; xfail: null for a value: Box is held by value and cannot be nothing
+
+define Box (var width: int, var height: int)
+
+let b: Box null
+print "`b.height`"

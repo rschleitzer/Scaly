@@ -73,23 +73,22 @@ exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-not-number">
-      <title>Eine Zahl geht als Bedingung durch, und <code>not</code> kehrt ihre Bits um</title>
-      <para><indexterm><primary>Bedingungen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Bedingung ist ein
-        <code>bool</code>, aber ein <code>if</code> nimmt auch eine ganze
-        Zahl an: 0 ist falsch, alles andere ist wahr. Vor einer ganzen Zahl
-        verneint <code>not</code> nichts. Es kehrt jedes Bit um, und das
-        Ergebnis ist nur bei -1 gleich 0:</para>
+      <title>Eine Zahl ist keine Bedingung, auch nicht hinter <code>not</code></title>
+      <para><indexterm><primary>Bedingungen</primary></indexterm>Eine Bedingung ist ein <code>bool</code>. Eine Zahl, eine
+        Referenz oder ein Record an ihrer Stelle wird abgelehnt, von
+        <code>if</code> und <code>while</code> ebenso wie von
+        <code>not</code>, <code>and</code> und <code>or</code>; eine 0,
+        die als falsch gilt, gibt es nicht:</para>
       <programlisting>let left 2
 if not left
-    print "nothing left"
-if left = 0
-    print "really nothing left"</programlisting>
-<screen>nothing left</screen>
-      <para><code>not left</code> ist hier -3, und deshalb wird der Zweig
-        ausgeführt. Schreiben Sie den Vergleich, der gemeint ist:
-        <code>if left = 0</code>. <code>and</code> und <code>or</code>
-        lehnen eine Zahl ab, ebenso die Typumwandlung
-        <code>n as bool</code>.</para>
+    print "nothing left"</programlisting>
+<screen>$ scaly run left.scaly || echo "exit status $?"
+left.scaly:2:8: error: not takes a bool, and this is int: compare it (x &lt;&gt; 0)
+exit status 4</screen>
+      <para>Schreiben Sie den Vergleich, der gemeint ist:
+        <code>if left = 0</code>, und bei einer Referenz, die null sein
+        kann, <code>if r &lt;&gt; null</code>. Eine Typumwandlung hilft
+        nicht: Auch <code>n as bool</code> wird abgelehnt.</para>
     </section>
 
     <section xml:id="pitfalls-caret">
@@ -119,7 +118,7 @@ exit status 4</screen>
 
     <section xml:id="pitfalls-compare-bits">
       <title>Ein Vergleich bindet stärker als <code>xor</code>, <code>&amp;</code> und <code>|</code></title>
-      <para><indexterm><primary>Operatoren</primary><secondary>worüber man stolpert</secondary></indexterm><emphasis>Nicht erkannt.</emphasis> Rechenoperationen binden stärker als
+      <para><indexterm><primary>Operatoren</primary><secondary>worüber man stolpert</secondary></indexterm>Rechenoperationen binden stärker als
         Vergleiche, deshalb braucht <code>a + b = 5</code> keine runden
         Klammern. <code>&amp;</code>, <code>xor</code> und <code>|</code>
         binden schwächer als die Vergleiche, wie ihre Verwandten in C
@@ -129,14 +128,19 @@ exit status 4</screen>
       <programlisting>let a 6
 let b 3
 if a xor b = 3
-    print "taken, though a xor b is `a xor b`"
+    print "taken"</programlisting>
+<screen>$ scaly run bits.scaly || echo "exit status $?"
+bits.scaly:3:1: error: xor between int and a bool: compare the number (x &lt;&gt; 0)
+exit status 4</screen>
+      <programlisting>let a 6
+let b 3
 if (a xor b) = 5
     print "with parentheses: 5"</programlisting>
-<screen>taken, though a xor b is 5
-with parentheses: 5</screen>
-      <para><code>a xor b = 3</code> ist <code>a xor (b = 3)</code>, und da
-        <code>b</code> gleich 3 ist, ergibt das 6 <code>xor</code> wahr:
-        nicht 0, und deshalb wird der Zweig ausgeführt. Setzen Sie die
+<screen>with parentheses: 5</screen>
+      <para><code>a xor b = 3</code> ist <code>a xor (b = 3)</code>, und
+        zwischen einer Zahl und einem <code>bool</code> gibt es kein
+        <code>xor</code>, kein <code>&amp;</code> und kein
+        <code>|</code>. Setzen Sie die
         Bitoperation in runde Klammern, wenn ihr Ergebnis verglichen
         wird.</para>
     </section>
@@ -158,6 +162,15 @@ print "`wrong` and `right`"</programlisting>
         <code>(done / all) as double</code>: 3 geteilt durch 4 ist bei
         ganzen Zahlen 0. Wandeln Sie jeden Operanden in runden Klammern um,
         wie es die zweite Bindung tut.</para>
+      <para>In einer Bedingung nimmt die Typumwandlung den Vergleich mit,
+        und das wird abgelehnt:</para>
+      <programlisting>let name "Ada"
+var i 0
+while i &lt; name.length() as int
+    i := i + 1</programlisting>
+<screen>$ scaly run count.scaly || echo "exit status $?"
+count.scaly:3:25: error: while takes a bool, and this is int: a cast takes the whole operation before it, the comparison too - write a &lt; (b as int)
+exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-mixed">
@@ -184,39 +197,32 @@ narrow.scaly:2:1: error: the initializer narrows int into u8: a narrowing write 
 exit status 4</screen>
       <para>Ein Literal, das in sein Ziel passt, braucht keine
         Typumwandlung, und eines, das nicht passt, ist ein Fehler
-        (<xref linkend="types-literals"/>). Zwei Stellen sind nicht so
-        genau (<xref linkend="pitfalls-narrowed"/>).</para>
+        (<xref linkend="types-literals"/>). Das gilt
+        überall, wo eine Zahl geschrieben wird
+        (<xref linkend="pitfalls-narrowed"/>).</para>
     </section>
 
     <section xml:id="pitfalls-narrowed">
-      <title>Eine Konstruktion und der Wert einer Konstante schneiden eine Zahl stillschweigend ab</title>
-      <para><indexterm><primary>ganze Zahlen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> An zwei Stellen verlangt der
-        Compiler die Typumwandlung nicht, die er sonst überall fordert,
-        wenn ein Typ schmaler ist als der Wert. Eine Variable oder
-        eine berechnete Zahl, die in einer Konstruktion ein Feld füllt,
-        wird auf dessen Breite abgeschnitten, und ein einzelnes Literal,
-        das der ganze Wert einer Konstante oder einer globalen Variable
-        ist, ebenso:</para>
+      <title>Eine Zahl passt an ihre Stelle oder wird abgelehnt, wo immer sie geschrieben wird</title>
+      <para><indexterm><primary>ganze Zahlen</primary></indexterm>Eine Zahl wird mit dem Typ der Stelle verglichen, an die sie
+        kommt, und das gilt nicht nur für eine Bindung oder ein Argument:
+        Auch ein Feld einer Konstruktion, der Vorgabewert eines Felds, die
+        Variante einer Union, der Wert einer Konstante und jedes Element
+        eines konstanten Arrays verlangen es.</para>
       <programlisting>define Pixel(x: u8, y: u8)
 define top: u8 300
 
 let far 300
 let p Pixel(far, 2)
-print "`p.x as int` and `top as int`"</programlisting>
-<screen>44 and 44</screen>
-      <para>Ein Literal in der Konstruktion, <code>Pixel(300, 2)</code>,
-        wird abgelehnt, und <code>define top: u8 200 + 100</code> auch.
-        Prüfen Sie einen Wert, bevor er in ein schmaleres Feld kommt, und
-        zählen Sie bei einer Konstante die Bits nach.</para>
-      <para>Auch in ein breiteres Feld kommt eine Zahl nicht sicher: Ein
-        <code>u8</code> mit dem Wert 200 wird in einem Feld vom Typ
-        <code>int</code> zu -56. Mit der Typumwandlung,
-        <code>n as int</code>, bleibt es 200. Und beim Wert für die
-        Variante einer Union wird gar nichts verglichen, nicht einmal ein
-        Literal: <code>300</code> für eine Variante vom Typ
-        <code>u8</code> wird abgeschnitten, und <code>3</code> für eine vom
-        Typ <code>f64</code> ist nicht 3, sondern deren Bits, als
-        Gleitkommazahl gelesen. Schreiben Sie <code>3.0</code>.</para>
+print "`p.x as int`"</programlisting>
+<screen>$ scaly run pixel.scaly || echo "exit status $?"
+pixel.scaly:2:16: error: the constant 300 does not fit u8, the type it is declared
+pixel.scaly:5:12: error: the value of Pixel.x narrows int into u8: a narrowing write is spelled with its cast (as u8)
+exit status 4</screen>
+      <para>Die Typumwandlung <code>far as u8</code> schneidet die Zahl auf
+        44 ab, und niemand fragt noch einmal: Prüfen Sie den Wert vorher. In
+        ein breiteres Feld kommt eine Zahl ohne Typumwandlung und bleibt,
+        was sie ist.</para>
     </section>
 
     <section xml:id="pitfalls-shift">
@@ -497,20 +503,25 @@ print "`name.length()` letters, `names.length` name"</programlisting>
 
     <section xml:id="pitfalls-condition-call">
       <title>Der Name einer Funktion ist als Bedingung nicht ihr Aufruf</title>
-      <para><indexterm><primary>Bedingungen</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Methode ohne ihr Tupel wird
-        abgelehnt, eine Funktion auf oberster Ebene nicht. Als Bedingung
-        eines <code>if</code> ist ihr bloßer Name weder wahr noch falsch,
-        und keiner der beiden Zweige läuft:</para>
+      <para><indexterm><primary>Bedingungen</primary></indexterm>Der bloße Name einer Funktion ist kein Aufruf und kein Wert:
+        Als Bedingung, hinter <code>return</code>, in einer Bindung mit
+        Typ und als eigene Anweisung wird er abgelehnt, wie eine Methode
+        ohne ihr Tupel (<xref linkend="pitfalls-method-tuple"/>):</para>
       <programlisting>function ready() returns bool
     true
 
 if ready
     print "ready"
 else
-    print "not ready"
-print "done"</programlisting>
-<screen>done</screen>
-      <para>Schreiben Sie <code>if ready()</code>.</para>
+    print "not ready"</programlisting>
+<screen>$ scaly run ready.scaly || echo "exit status $?"
+ready.scaly:4:1: error: 'ready' is a function and stands here without its tuple - a call takes it: 'ready()', and its address is '&amp;ready'
+exit status 4</screen>
+      <para>Schreiben Sie <code>if ready()</code>. Richtig ist der bloße
+        Name dort, wo als Parameter ein <code>delegate</code> deklariert
+        ist, und in <code>let other ready</code>, das der Funktion einen
+        zweiten Namen gibt
+        (<xref linkend="types-closures-delegates"/>).</para>
     </section>
 
     <section xml:id="pitfalls-generic">
@@ -655,50 +666,47 @@ choose s
     </section>
 
     <section xml:id="pitfalls-else">
-      <title>Niemand verlangt das fehlende <code>else</code></title>
-      <para><indexterm><primary><code>else</code> (Schlüsselwort)</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein <code>try</code> oder ein
-        <code>choose</code>, dessen Zweige eine Variante auslassen, wird
-        auch ohne <code>else</code> angenommen. Bei einem <code>try</code>
-        über eine Routine, die Fehler wirft, führt ein Fehler, den kein
-        Zweig nennt, dann den letzten Zweig aus:</para>
-      <programlisting>define Problem union(Empty: int, TooLong: int)
-
-function check(n: int) returns int throws Problem
-{
-    if n = 0
-        throw Problem.Empty(0)
-    if n &gt; 9
-        throw Problem.TooLong(n)
-    n
-}
-
-try let v check(0)
-    when e: TooLong
-        print "too long: `e`"</programlisting>
-<screen>too long: 0</screen>
-      <para>Der Fehler war <code>Empty</code>. Ein <code>choose</code>, das
-        eine Anweisung ist, tut bei einer solchen Variante nichts; eines,
-        das ein Wert ist, wie im Rumpf einer Funktion, liefert eine Zahl
-        ohne Bedeutung. Schreiben Sie das <code>else</code>, wenn die
-        Zweige nicht jede Variante nennen:</para>
+      <title>Ein <code>choose</code> als Anweisung übergeht eine Variante</title>
+      <para><indexterm><primary><code>else</code> (Schlüsselwort)</primary></indexterm><emphasis>Erkannt, wo ein Wert verlangt ist.</emphasis> Ein
+        <code>choose</code>, das als Wert dient, wie im Rumpf einer Funktion,
+        nennt jede Variante oder hat ein <code>else</code>; das gilt auch für
+        ein <code>try</code> über eine Routine, die Fehler wirft. Der Compiler
+        nennt, was fehlt:</para>
       <programlisting>define Shape union(Circle: int, Square: int, Empty)
 
 function area(s: Shape) returns int
     choose s
         when r: Circle: 3 * r * r
         when a: Square: a * a
-        else 0
 
 print "`area(Shape.Square(3))` and `area(Shape.Empty)`"</programlisting>
-<screen>9 and 0</screen>
+<screen>$ scaly run area.scaly || echo "exit status $?"
+area.scaly:4:5: error: this choose is a value and has none for Empty: name every variant in a when arm, or write an else
+exit status 4</screen>
+      <para><emphasis>Nicht erkannt.</emphasis> Ein <code>choose</code>, das
+        eine Anweisung ist, tut bei einer Variante, die kein Zweig nennt,
+        nichts, und es sagt auch nichts. Eine Variante, die später zur Union
+        hinzukommt, wird genauso übergangen:</para>
+      <programlisting>define Shape union(Circle: int, Square: int, Empty)
+
+procedure draw(s: Shape)
+    choose s
+        when r: Circle
+            print "a circle of `r`"
+
+draw(Shape.Circle(3))
+draw(Shape.Square(3))
+print "done"</programlisting>
+<screen>a circle of 3
+done</screen>
     </section>
 
     <section xml:id="pitfalls-closure-record">
-      <title>Eine Closure bekommt einen Namen, bevor sie in einen Record kommt</title>
-      <para><indexterm><primary>Closures</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein Lambda, das unmittelbar unter
-        den Werten einer Konstruktion steht, verdirbt sie: Die anderen
-        Felder gehen verloren und die Closure auch. Wird es zuerst an einen
-        Namen mit seinem Delegate-Typ gebunden, stimmt alles:</para>
+      <title>Eine Closure in einem Feld bekommt einen Namen, bevor sie aufgerufen wird</title>
+      <para><indexterm><primary>Closures</primary></indexterm>Ein Lambda darf unter den Werten
+        einer Konstruktion stehen. Um die Closure aufzurufen, die dann im
+        Feld liegt, binden Sie sie zuerst an einen Namen mit ihrem
+        Delegate-Typ:</para>
       <programlisting>define Op delegate(int) returns int
 define Step(name: String, act: Op)
 {
@@ -710,15 +718,11 @@ define Step(name: String, act: Op)
 }
 
 let n 10
-let lost Step("times ten", \x: x * n)
-let times: Op \x: x * n
-let kept Step("times ten", times)
-print "[`lost.name`]"
-print "[`kept.name`] `kept.run(4)`"</programlisting>
-<screen>[]
-[times ten] 40</screen>
-      <para>Um eine Closure aufzurufen, die in einem Feld liegt, binden Sie
-        sie zuerst, wie es <code>run</code> tut. Ein Parameter, der eine
+let step Step("times ten", \x: x * n)
+let act: Op step.act
+print "[`step.name`] `step.run(4)` `act(5)`"</programlisting>
+<screen>[times ten] 40 50</screen>
+      <para>Dreierlei wird <emphasis>nicht erkannt</emphasis>. Ein Parameter, der eine
         Closure nimmt, wird mit dem Delegate-Typ selbst deklariert. Eine
         <code>ref[Op]</code>, die ihm übergeben wird, geht durch, und das
         System bricht das Programm beim Aufruf ab. Auch
@@ -729,17 +733,11 @@ print "[`kept.name`] `kept.run(4)`"</programlisting>
 
     <section xml:id="pitfalls-return">
       <title>Ein Wert mitten in einem Rumpf liefert nichts</title>
-      <para><indexterm><primary><code>return</code> (Schlüsselwort)</primary></indexterm>In einem Zweig <emphasis>nicht erkannt</emphasis>. Der Wert eines
-        Rumpfs ist sein <emphasis>letzter</emphasis> Ausdruck
-        (<xref linkend="tut-functions"/>); ein Wert, der weiter oben allein
-        steht, liefert nichts. Unmittelbar zwischen den Anweisungen eines
-        Rumpfs lehnt der Compiler einen solchen Wert ab – für eine Zeile
-        <code>0 - 1</code> meldet er dort <computeroutput>the result of
-        operator '-' is discarded - this statement has no
-        effect</computeroutput> (das Ergebnis des Operators wird verworfen,
-        die Anweisung hat keine Wirkung). Im Zweig eines <code>if</code>
-        nimmt ihn der heutige Compiler stillschweigend an: Der Wert wird
-        berechnet und verworfen, und der Rumpf läuft weiter:</para>
+      <para><indexterm><primary><code>return</code> (Schlüsselwort)</primary></indexterm>Der Wert eines Rumpfs ist sein <emphasis>letzter</emphasis>
+        Ausdruck (<xref linkend="tut-functions"/>); ein Wert, der weiter
+        oben allein steht, liefert nichts, und der Compiler lehnt ihn ab,
+        zwischen den Anweisungen eines Rumpfs ebenso wie im Zweig eines
+        <code>if</code> und im Rumpf einer Schleife:</para>
       <programlisting>function sign(n: int) returns int
 {
     if n &lt; 0
@@ -748,7 +746,9 @@ print "[`kept.name`] `kept.run(4)`"</programlisting>
 }
 
 print "the sign of -5 is `sign(0 - 5)`"</programlisting>
-<screen>the sign of -5 is 1</screen>
+<screen>$ scaly run sign.scaly || echo "exit status $?"
+sign.scaly:4:9: error: this value is dropped: a branch in the middle of a body and the body of a loop answer nothing - write 'return' to answer it, 'target := value' to keep it
+exit status 4</screen>
       <para>Wer vor dem Ende ein Ergebnis liefern will, braucht
         <code>return</code>:</para>
       <programlisting>function sign(n: int) returns int
@@ -762,6 +762,24 @@ print "the sign of -5 is `sign(0 - 5)`"</programlisting>
 <screen>the sign of -5 is -1</screen>
       <para>Oder machen Sie das <code>if</code> selbst zum letzten Ausdruck,
         mit beiden Zweigen: <code>if n &lt; 0: 0 - 1 else 1</code>.</para>
+      <para>Einen Wert lässt der Compiler in einem Zweig stehen, die Zahl
+        0: Ein Zweig, der nichts zu tun hat, wird <code>else 0</code>
+        geschrieben.</para>
+      <para>Am Ende gilt dasselbe. Ein Rumpf, der einen Wert liefert,
+        endet auf jedem Weg mit einem oder verlässt die Routine mit
+        <code>return</code>; ein <code>if</code> ohne <code>else</code>,
+        eine Bindung, eine Zuweisung oder eine Schleife ist kein solches
+        Ende:</para>
+      <programlisting>function big(n: int) returns int
+{
+    if n &gt; 2
+        1
+}
+
+print "`big(5)`"</programlisting>
+<screen>$ scaly run big.scaly || echo "exit status $?"
+big.scaly:3:5: error: 'big' returns int, and its body can end here in an 'if' without an 'else' - end every path in a value or a 'return'
+exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-mutable">
@@ -934,17 +952,14 @@ print "`size`"</programlisting>
 size.scaly:2:27: error: the arms of this value are int and f64: every arm answers one type, another width or kind is spelled with its cast
 exit status 4</screen>
       <para>Und ein <code>if</code> ohne <code>else</code> hat keinen Wert,
-        wenn seine Bedingung falsch ist (<xref linkend="cf-overview"/>).
-        Heute bemerkt der Compiler das spät: Die Meldung nennt die Routine
-        so, wie der Linker sie schreibt (<code>main</code> steht für die
-        Anweisungen des Programms), aber keine Zeile, und der Status ist 14,
-        nicht 4:</para>
+        wenn seine Bedingung falsch ist (<xref linkend="cf-overview"/>),
+        und wird als Wert abgelehnt:</para>
       <programlisting>let n 3
 let size if n &gt; 2: 1
 print "`size`"</programlisting>
 <screen>$ scaly run noelse.scaly || echo "exit status $?"
-Emitter: the arms of a binding's value do not all answer a value of one type in main
-exit status 14</screen>
+noelse.scaly:2:10: error: this value can end here in an 'if' without an 'else' - every path of a value answers one
+exit status 4</screen>
     </section>
   </section>
 
@@ -1195,27 +1210,26 @@ print "`x_of(null)`"</programlisting>
     </section>
 
     <section xml:id="pitfalls-null-value">
-      <title>Ein bloßes <code>null</code> geht durch, wo ein Wert gemeint ist</title>
-      <para><indexterm><primary><code>null</code></primary></indexterm><emphasis>Nicht erkannt.</emphasis> Ein Record ist ein Wert und kann
-        nicht nichts sein. Eine Bindung seines Typs nimmt trotzdem
-        <code>null</code> an, und das erste Lesen beendet das Programm mit
-        Status 139:</para>
+      <title>Ein bloßes <code>null</code> wird abgelehnt, wo ein Wert gemeint ist</title>
+      <para><indexterm><primary><code>null</code></primary></indexterm>Ein Record, eine Union, ein Tupel und eine Zahl sind Werte und
+        können nicht nichts sein. Wo ein solcher Wert deklariert ist
+        &#8211; bei einer Bindung, in einer Zuweisung, im Ergebnis einer
+        Routine, bei einem Argument, in einem Feld einer Konstruktion
+        &#8211;, wird ein bloßes <code>null</code> abgelehnt:</para>
       <programlisting role="fragment">define Box(var width: int, var height: int)
 
-let b: Box null
-print "`b.height`"</programlisting>
-      <para>Dasselbe gilt für einen <code>String</code> und einen
-        <code>Slice</code>. Das Argument einer Funktion wird geprüft, und
-        <code>null</code> wird dort abgelehnt; das Feld einer Konstruktion
-        nimmt es an und wird mit Nullen gefüllt. Deklarieren Sie, was
-        fehlen darf, als <code>ref[Box]?</code>, und schreiben Sie eine
-        leere Sicht als <code>Slice[int]()</code>.</para>
-      <para>In einer Konstruktion kann ein bloßes <code>null</code> außerdem
-        am <code>init</code> vorbeigehen. Es hat keinen Typ, passt also zu
-        keinem Parameter vom Typ <code>pointer[int]</code> oder
-        <code>Slice[int]</code>. Sind es ebenso viele Werte wie Felder,
-        werden die Felder der Reihe nach gefüllt, und das
-        <code>init</code> läuft nie:</para>
+let b: Box null</programlisting>
+      <programlisting role="fragment">box.scaly:3:1: error: null for a value: Box is held by value and cannot be nothing - a place that may hold nothing is declared ref[Box]?</programlisting>
+      <para>Deklarieren Sie, was fehlen darf, als <code>ref[Box]?</code>,
+        und schreiben Sie eine leere Sicht als <code>Slice[int]()</code>.
+        An einer Stelle wird <code>null</code> für einen Wert angenommen:
+        bei einem Feld vom Typ <code>Slice</code> oder <code>String</code>
+        in einer Konstruktion, die die Felder der Reihe nach füllt. Das
+        Feld wird mit Nullen gefüllt, und das ist eine leere Sicht, ein
+        leerer Text.</para>
+      <para>Für einen Parameter vom Typ <code>ref[T]?</code> oder
+        <code>pointer[T]</code> ist das bloße <code>null</code> richtig, in
+        einem <code>init</code> wie in jeder Routine:</para>
       <programlisting>define Reading(at: pointer[int], n: int)
 {
     init(at: pointer[int], n: int)
@@ -1225,13 +1239,13 @@ print "`b.height`"</programlisting>
     }
 }
 
-let wrong Reading(null, 3)
-let right Reading(null as pointer[int], 3)
-print "`wrong.n` and `right.n`"</programlisting>
-<screen>3 and 300</screen>
-      <para>Geben Sie dem <code>null</code> seinen Typ. Ein Parameter vom
-        Typ <code>ref[T]?</code> oder <code>pointer[void]</code> nimmt es
-        ohne Typ an.</para>
+let first Reading(null, 3)
+print "`first.n`"</programlisting>
+<screen>300</screen>
+      <para>Verlangt ein <code>init</code> mit ebenso vielen Parametern an
+        dieser Stelle einen Wert, etwa einen <code>Slice[u8]</code>, wird
+        die Konstruktion abgelehnt; die Felder werden nicht am
+        <code>init</code> vorbei gefüllt.</para>
     </section>
 
     <section xml:id="pitfalls-ref-slot">
@@ -1574,9 +1588,11 @@ if miss = null
     print "slot 2 is not there"</programlisting>
 <screen>slot 0 holds 7
 slot 2 is not there</screen>
-      <para>Der Stern liest durch die geprüfte Referenz. Ohne ihn bekommen
-        die Backticks die Referenz selbst: Das Programm läuft, und was es
-        ausgibt, ist nicht die Zahl.</para>
+      <para>Der Stern liest durch die geprüfte Referenz. Ohne ihn bekämen
+        die Backticks etwas, das nichts sein kann, und das lehnt der
+        Compiler ab: <literal>optional reference where a number is
+        wanted</literal>. Eine Methode, die eine Zahl nimmt, lehnt es
+        ebenso ab.</para>
     </section>
 
     <section xml:id="pitfalls-vector">
@@ -1627,25 +1643,28 @@ if ages["Nobody"] = null
     print "Nobody is not in the map"</programlisting>
 <screen>Ada is 36
 Nobody is not in the map</screen>
-      <para>Eine Zuweisung an einen Eintrag wird <emphasis>nicht
-        erkannt</emphasis> und ändert nichts. Schreiben Sie durch die
-        Referenz:</para>
+      <para>Eine Zuweisung an einen Eintrag wird aus demselben Grund
+        abgelehnt:</para>
+      <programlisting>var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+let ages HashMap[String, int](b)
+ages["Ada"] := 37</programlisting>
+<screen>$ scaly run entry.scaly || echo "exit status $?"
+entry.scaly:4:1: error: cannot assign through what the subscript answers: there may be nothing there - bind it, test it and write through it (let r x, if r &lt;&gt; null, *r := value)
+exit status 4</screen>
+      <para>Schreiben Sie durch die Referenz, sobald sie geprüft
+        ist:</para>
       <programlisting>var b HashMapBuilder[String, int]()
 b.add("Ada", 36)
 let ages HashMap[String, int](b)
 
-ages["Ada"] := 37
 let a ages["Ada"]
 if a &lt;&gt; null
-{
-    print "Ada is `*a`"
     *a := 37
-}
 let again ages["Ada"]
 if again &lt;&gt; null
     print "Ada is `*again`"</programlisting>
-<screen>Ada is 36
-Ada is 37</screen>
+<screen>Ada is 37</screen>
       <para>Ein Schlüssel, den die Zuordnung nicht hat, kommt nur mit einer
         neuen Zuordnung hinein.</para>
     </section>

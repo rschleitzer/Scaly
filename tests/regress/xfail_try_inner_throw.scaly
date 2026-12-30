@@ -1,0 +1,22 @@
+; Regression: a throwing call inside the condition of a `try`, not at its end.
+; The try handles the call its operation ends in; the inner one's wrapper was
+; read as its value, and its error was lost, at rc 0.
+; xfail: a throws call inside that operation is not handled
+
+define Problem union (Bad: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Bad(5)
+    n
+}
+
+function g(n: int) returns int
+{
+    try let x f(n) + 1
+        else return 200
+    x
+}
+
+print "`g(0)`"

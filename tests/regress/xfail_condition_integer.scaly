@@ -1,0 +1,8 @@
+; An integer as a condition was tested against zero without a word.
+; xfail: if takes a bool, and this is int: compare it (x <> 0)
+
+let n 3
+if n
+    print "yes"
+else
+    print "no"

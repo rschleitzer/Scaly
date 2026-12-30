@@ -1,0 +1,141 @@
+; Regression: a lambda literal, a function's name or a method's, written where
+; a record's field, a union's variant or an assignment takes a delegate, is the
+; closure an argument would be. In a construction the store of the whole record
+; was dropped -- the other fields were empty and the closure with them (139) --,
+; an assignment was left out. A closure made in what a routine answers lives on
+; the caller's page, one in a record placed by name on that page. And a closure
+; read from a field (`let f: Op r.act`) is that closure, not the method `act`.
+;
+; Expected: PASS
+; run-env: SCALY_POISON=1
+
+use scaly.memory.Page
+
+define Op delegate(int) returns int
+define Rec(n: int, act: Op)
+define Pair(a: Rec, name: String, b: Rec)
+define Act union(Run: Op, None)
+function call(r: Rec, x: int) returns int
+{
+    let f: Op r.act
+    f(x)
+}
+function tail(n: int) returns Rec
+    Rec(n, \x: x * n)
+function said(n: int) returns Rec
+{
+    return Rec(n, \x: x * n)
+}
+function arms(n: int) returns Rec
+    if n > 5: Rec(n, \x: x * n) else Rec(n, \x: x + n)
+function said_arms(n: int) returns Rec
+{
+    return if n > 5: Rec(n, \x: x * n) else Rec(n, \x: x + n)
+}
+function bound(n: int) returns Rec
+{
+    let r Rec(n, \x: x * n)
+    r
+}
+function changed(n: int) returns Rec
+{
+    var r Rec(n, \x: x * n)
+    if n > 5
+        r := Rec(n, \x: x - n)
+    r
+}
+function act(n: int) returns Act
+    Act.Run(\x: x - n)
+function boxed(n: int) returns ref[Rec]
+{
+    let r Rec(n, \x: x * n)
+    &# r
+}
+function pair(n: int) returns Pair
+    Pair(Rec(n, \x: x * n), "pair", Rec(n, double))
+function placed(n: int, p: ref[Page]) returns ref[Rec]
+{
+    Rec^p(n, \x: x * n)
+}
+function hashed(n: int) returns ref[Rec]
+{
+    Rec#(n, \x: x * n)
+}
+function listed(n: int) returns List[Rec]
+{
+    var l List[Rec]()
+    l.add(Rec(n, \x: x * n))
+    l
+}
+function run(a: Act, x: int) returns int
+    choose a
+        when r: Run
+        {
+            let f: Op r
+            f(x)
+        }
+        else
+            0
+function double(n: int) returns int
+    n * 2
+
+; what a routine called afterwards leaves on the stack
+procedure spoil() returns int
+{
+    var v Vector[int](64)
+    var i 0
+    while i < 64
+    {
+        v.put(i as size_t, 1234567)
+        i := i + 1
+    }
+    v[3]
+}
+
+function check(p: ref[Page]) returns int
+{
+    let n 10
+    let here Rec(1, \x: x * n)
+    if here.n <> 1 or call(here, 4) <> 40: return 1
+    let named Rec(act: double, n: 2)
+    if named.n <> 2 or call(named, 4) <> 8: return 2
+    var again Rec(3, double)
+    again.act := \x: x + n
+    if again.n <> 3 or call(again, 4) <> 14: return 3
+    let a tail(3)
+    let b said(3)
+    let c arms(3)
+    let d arms(6)
+    let e said_arms(6)
+    let f bound(3)
+    let g changed(6)
+    let h act(3)
+    let i boxed(3)
+    let j pair(3)
+    let k placed(3, p)
+    let l hashed(3)
+    let m listed(3)
+    let other tail(9)
+    let spoiled spoil()
+    if call(a, 4) <> 12 or a.n <> 3: return 4
+    if call(b, 4) <> 12: return 5
+    if call(c, 4) <> 7 or call(d, 4) <> 24: return 6
+    if call(e, 4) <> 24: return 7
+    if call(f, 4) <> 12: return 8
+    if call(g, 4) <> -2: return 9
+    if run(h, 4) <> 1: return 10
+    if call(i, 4) <> 12: return 11
+    if call(j.a, 4) <> 12 or call(j.b, 4) <> 8 or j.name.equals("pair") = false: return 12
+    if call(k, 4) <> 12 or k.n <> 3: return 13
+    if call(l, 4) <> 12: return 14
+    for r in m
+        if call(r, 4) <> 12: return 15
+    0
+}
+
+let page Page.allocate_root_page()
+let n check(page as ref[Page])
+if n = 0
+    print "PASS"
+else
+    print "FAIL `n`"

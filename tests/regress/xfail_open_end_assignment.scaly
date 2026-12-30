@@ -1,0 +1,13 @@
+; A body that ends in an assignment, in one arm.
+; xfail: 'clip' returns int, and its body can end here in an assignment
+
+function clip(n: int) returns int
+{
+    var m n
+    if n < 9
+        m
+    else
+        m := 9
+}
+
+print "`clip(12)`"

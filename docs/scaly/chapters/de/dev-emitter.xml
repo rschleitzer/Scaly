@@ -1809,6 +1809,36 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
         <filename>tests/regress/value_arms_settle.scaly</filename>.</para>
     </section>
 
+    <section xml:id="dev-emitter-must-wrapper">
+      <title>Was eine werfende Routine liefert, hat auf beiden Seiten den Typ der Routine</title>
+      <para><indexterm><primary><code>throws</code></primary><secondary>wie das Ergebnis übergeben wird</secondary></indexterm><indexterm><primary><function>store_success</function></primary></indexterm><indexterm><primary><function>try_success_value</function></primary></indexterm>Der Platz für das Ergebnis einer werfenden Routine besteht aus
+        einem Statusbyte und einem Feld von Bytes, und nichts im Modul sagt,
+        was in dem Feld liegt. Beide Seiten fragen deshalb den Plan.
+        <function>store_success</function> schreibt das Ergebnis, am Ende
+        eines Rumpfs und bei einem <code>return</code> gleich: Ein Record, der
+        als seine Adresse ankommt, wird geladen und ganz kopiert, eine Zahl
+        oder eine Referenz wird gespeichert, wie sie ist, und eine Prozedur,
+        die nichts liefert, schreibt ihren Status.
+        <function>try_success_value</function> und die Zusammenführung eines
+        <code>choose</code> lesen es mit dem Typ, den der Aufruf im Plan hat,
+        nie nach dem, was die Bindung sagt, und nie mit einer angenommenen
+        Breite. Das Feld beginnt bei Byte 1: Ein Record wird in einen eigenen
+        Platz kopiert, bevor irgendetwas seine Adresse nimmt, und jedes Laden
+        und Speichern dort ist mit der Ausrichtung 1 gekennzeichnet.</para>
+      <para>Jedes Versehen hier bleibt stumm. Die Adresse eines Records, die
+        statt des Records geschrieben wird, zeigt in den Frame, der gerade
+        verlassen wird; ein Record, der als 64-Bit-Zahl gelesen wird, hat leere
+        Felder; ein Status, den niemand geschrieben hat, ist das, was auf dem
+        Stack des Aufrufers lag. Ein Aufruf, der als nicht werfend geplant ist,
+        während die gerufene Routine wirft, bekommt gar keinen Platz. Wer einen
+        Weg hinzufügt, einen Aufruf aufzulösen, gibt deshalb den Fehler weiter,
+        den die Routine deklariert, bei einem Operator wie bei einer
+        Funktion. <filename>tests/regress/throws_success_types.scaly</filename>
+        sichert die Ergebnisse Typ für Typ, und
+        <filename>tests/regress/throws_free_operator.scaly</filename> die
+        Operatoren.</para>
+    </section>
+
     <section xml:id="dev-emitter-must-release">
       <title>Der Frame wird freigegeben, nachdem das Ergebnis gelesen ist</title>
       <para><function>emit_release_before_return</function> stellt die

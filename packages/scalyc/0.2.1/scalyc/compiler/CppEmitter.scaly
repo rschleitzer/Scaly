@@ -63,6 +63,7 @@ define CppEmitter
     var fn_kinds: Array[String]     ; per routine declared, how each parameter is passed (parameter_kinds#)
     var defined: Array[String]      ; the symbols whose body is written (the plan may list one twice)
     var template_names: Array[String] ; the generic concepts planned as templates (is_concept_template#)
+    var letters: String             ; the types of the program named with one capital letter
     var no_prelude: bool            ; no runtime: a frame is never forced (--no-prelude, not the stdlib)
     var has_page: bool              ; the routine being written received a frame (its caller page)
     var held: Array[String]         ; locals that hold a record by its address on a page (binding#)
@@ -99,6 +100,10 @@ define CppEmitter
     var f_name: Array[String]       ; ... their name
     var f_params: Array[String]     ; ... their parameters, tab-separated
     var slots: Array[String]        ; the slots of the routine being written: a copy whose address is taken (spilled#)
+    var walkers: Array[String]      ; the walkers of a received region that are written (walker#) ...
+    var walks: Array[String]        ; ... and their text
+    var records: Array[PlannedStructure] ; the plan's records ...
+    var unions: Array[PlannedUnion] ; ... and unions, for the walkers' layouts
     var calls_mul_add: bool         ; a relaxed product and sum is written: the build's FMA decides its last bit
 )
 {
@@ -107,6 +112,10 @@ define CppEmitter
         skip_tests := false
         slots := Array[String]()
         calls_mul_add := false
+        walkers := Array[String]()
+        walks := Array[String]()
+        records := Array[PlannedStructure]()
+        unions := Array[PlannedUnion]()
         fn_mangled := Array[String]()
         fn_names := Array[String]()
         fn_slots := Array[size_t]()
@@ -118,6 +127,7 @@ define CppEmitter
         fn_kinds := Array[String]()
         defined := Array[String]()
         template_names := Array[String]()
+        letters := String()
         no_prelude := false
         has_page := false
         held := Array[String]()
@@ -332,11 +342,12 @@ define CppEmitter
         ; which is only declared: every instance's layout is written out
         var templates Array[String]()
         var forwards StringBuilder()
+        this.letters := CppEmitter.one_letter_types(plan)
         if plan.structures <> null
         {
             for st in plan.structures
             {
-                if st.is_generic_placeholder = false and CppEmitter.is_uninstantiated_template(st.mangled_name) = false
+                if this.is_structure_template(st) = false
                     CppEmitter.forward_declaration(&rec, &forwards, &templates, CppEmitter.type_name_of(st.mangled_name))
                 else
                     this.template_names.add(String(st.mangled_name))
@@ -346,7 +357,7 @@ define CppEmitter
         {
             for un in plan.unions
             {
-                if un.is_generic_placeholder = false and CppEmitter.is_uninstantiated_template(un.mangled_name) = false
+                if this.is_union_template(un) = false
                     CppEmitter.forward_declaration(&rec, &forwards, &templates, CppEmitter.type_name_of(un.mangled_name))
                 else
                     this.template_names.add(String(un.mangled_name))
@@ -423,6 +434,16 @@ define CppEmitter
             }
             out.append("\n" as char)
         }
+        if plan.structures <> null
+        {
+            for st in plan.structures
+                this.records.add(st)
+        }
+        if plan.unions <> null
+        {
+            for un in plan.unions
+                this.unions.add(un)
+        }
         this.runtime(&out, plan)
         this.globals(&out, plan)
         ; the routines of generic instances: a template where they agree
@@ -488,6 +509,8 @@ define CppEmitter
                 out.append d
             out.append("\n" as char)
         }
+        for w in this.walks
+            out.append w
         out.append(bodies.to_string())
 
         ; the free `get` the runtime declares, forwarding to Page.get
@@ -715,8 +738,16 @@ define CppEmitter
     procedure wanted(this, f: PlannedFunction) returns bool
     {
         ; a generic routine planned as its template is never called: the
-        ; LLVM emitter gives it an empty body (Emitter.is_uninstantiated_template#)
-        if CppEmitter.is_uninstantiated_template(f.mangled_name) or this.is_concept_template(f.mangled_name)
+        ; LLVM emitter gives it an empty body, and decides by the same three
+        ; questions (Emitter.signature_has_unbound_type#,
+        ; is_uninstantiated_template#, is_concept_template#): a parameter of
+        ; its own that stands in the signature unbound says it whatever its
+        ; name is, and a record named `T` that is bound says the contrary
+        if CppEmitter.signature_mentions(f, false)
+            return false
+        if CppEmitter.is_uninstantiated_template(f.mangled_name, "") and CppEmitter.signature_mentions(f, true) = false
+            return false
+        if this.is_concept_template(f.mangled_name)
             return false
         if this.names_template_type(f)
             return false
@@ -752,21 +783,140 @@ define CppEmitter
                 inner := CppEmitter.first_generic(inner)
             return this.is_template_type(inner)
         }
+        if Planner.type_mentions_generic_param(t)
+            return true
         if t.mangled_name.get_length() = 0
             return false
-        if CppEmitter.is_uninstantiated_template(t.mangled_name)
+        if CppEmitter.is_uninstantiated_template(t.mangled_name, "") and CppEmitter.has_resolved_letter(t) = false
             return true
         CppEmitter.contains(&this.template_names, t.mangled_name)
     }
 
+    ; Does a parameter or the result of `f` mention a type parameter nothing
+    ; bound -- or, with `letter`, a record named with one capital letter?
+    function signature_mentions(f: PlannedFunction, letter: bool) returns bool
+    {
+        if f.return_type <> null and CppEmitter.type_mentions(*f.return_type, letter)
+            return true
+        if f.input = null
+            return false
+        for item in f.input
+        {
+            if item.item_type <> null and CppEmitter.type_mentions(*item.item_type, letter)
+                return true
+        }
+        false
+    }
+
+    function type_mentions(t: PlannedType, letter: bool) returns bool
+    {
+        if letter
+            return CppEmitter.has_resolved_letter(t)
+        Planner.type_mentions_generic_param(t)
+    }
+
+    ; Emitter.type_has_resolved_letter#: a record named with one capital
+    ; letter, itself or among the arguments. Its type has a symbol, a type
+    ; parameter's has none.
+    function has_resolved_letter(t: PlannedType) returns bool
+    {
+        if t.name.get_length() = 1 and t.mangled_name.get_length() > 0
+        {
+            let c t.name.get 0
+            if c >= 0x41 and c <= 0x5A
+                return true
+        }
+        if t.generics = null
+            return false
+        for g in t.generics
+        {
+            if CppEmitter.has_resolved_letter(g)
+                return true
+        }
+        false
+    }
+
+    function one_letter_types(plan: Plan) returns String
+    {
+        var found StringBuilder()
+        if plan.structures <> null
+        {
+            for st in plan.structures
+            {
+                if st.name.get_length() = 1 and st.mangled_name.get_length() > 0
+                    found.append(st.name)
+            }
+        }
+        if plan.unions <> null
+        {
+            for un in plan.unions
+            {
+                if un.name.get_length() = 1 and un.mangled_name.get_length() > 0
+                    found.append(un.name)
+            }
+        }
+        if plan.delegates <> null
+        {
+            for d in plan.delegates
+            {
+                if d.get_length() = 1
+                    found.append(d)
+            }
+        }
+        found.to_string()
+    }
+
+    ; A record planned as its template: marked so, or one whose symbol names a
+    ; letter and whose fields name a parameter nothing bound, or a letter that
+    ; is no type of the program (a `Stack[T]` that only counts). A record of
+    ; the program that is named `T`, and `Slice[T]` of it, are none.
+    procedure is_structure_template(this, st: PlannedStructure) returns bool
+    {
+        if st.is_generic_placeholder
+            return true
+        if CppEmitter.is_uninstantiated_template(st.mangled_name, "") = false
+            return false
+        if st.properties <> null
+        {
+            for p in st.properties
+            {
+                if Planner.type_mentions_generic_param(p.prop_type)
+                    return true
+            }
+        }
+        CppEmitter.is_uninstantiated_template(st.mangled_name, this.letters)
+    }
+
+    procedure is_union_template(this, un: PlannedUnion) returns bool
+    {
+        if un.is_generic_placeholder
+            return true
+        if CppEmitter.is_uninstantiated_template(un.mangled_name, "") = false
+            return false
+        if un.variants <> null
+        {
+            for v in un.variants
+            {
+                if v.var_type <> null and Planner.type_mentions_generic_param(*v.var_type)
+                    return true
+            }
+        }
+        CppEmitter.is_uninstantiated_template(un.mangled_name, this.letters)
+    }
+
     ; Emitter.is_uninstantiated_template#, the same reading of the symbol: a
-    ; one-letter type name T, K or V, or any capital letter in a type position.
-    function is_uninstantiated_template(mangled: String) returns bool
+    ; one-letter type name T, K or V, or any capital letter in a type position,
+    ; those in `known` left out (the types of the program so named).
+    function is_uninstantiated_template(mangled: String, known: String) returns bool
     {
         let n mangled.get_length()
         if n <= 2
             return false
         var i: size_t 2
+        ; a routine of a record or namespace of one letter (`_ZN1T4makeEi`):
+        ; no type parameter owns a routine
+        if n > 5 and mangled.starts_with("_ZN1") and mangled.get(5) >= 0x30 and mangled.get(5) <= 0x39
+            i := 5
         while i < n
         {
             let c mangled.get i
@@ -795,6 +945,11 @@ define CppEmitter
             if length = 1 and i < n
             {
                 let letter mangled.get i
+                if known.contains("`letter as char`")
+                {
+                    i := i + length
+                    continue
+                }
                 if letter = 0x54 or letter = 0x4B or letter = 0x56
                     return true
                 if letter >= 0x41 and letter <= 0x5A
@@ -3229,7 +3384,13 @@ define CppEmitter
             this.binding(out, tr.cond, depth)
             return
         }
-        var t: PlannedType Planner.make_int_type()
+        ; the type the wrapper holds is the call's own; what the binding says
+        ; is what it is converted to (Emitter.try_success_value#)
+        var held: PlannedType Planner.make_int_type()
+        if tr.cond.operation <> null and tr.cond.operation.length > 0
+            if CppEmitter.is_unit((*tr.cond.operation)[tr.cond.operation.length - 1].result_type) = false
+                held := (*tr.cond.operation)[tr.cond.operation.length - 1].result_type
+        var t: PlannedType held
         if tr.cond.binding_item.item_type <> null
             t := (*tr.cond.binding_item.item_type)
         var name String()
@@ -3242,7 +3403,7 @@ define CppEmitter
         out.append "`ind`{\n`ind`    auto&& `w` = `this.operands(tr.cond.operation)`;\n"
         out.append "`ind`    if (`w`.status == 0)\n`ind`    {\n"
         if name.get_length() > 0
-            out.append "`ind`        `name` = scaly_result_at<`CppEmitter.ctype(t)`>(`w`, 0);\n"
+            out.append "`ind`        `name` = scaly_result_at<`CppEmitter.ctype(held)`>(`w`, 0);\n"
         out.append "`ind`    }\n"
         let saved_caught String(this.caught)
         let saved_type String(this.caught_type)
@@ -3666,10 +3827,9 @@ define CppEmitter
                 return this.statement_value(e, result_type)
             when vc: VariantConstruction
             {
-                let u CppEmitter.ctype(vc.union_type)
-                if vc.value = null
-                    return "scaly_unit_variant<`u`>(`vc.variant_tag`)"
-                return "scaly_variant<`u`>(`vc.variant_tag`, `this.operand(*vc.value)`)"
+                if CppEmitter.is_page_variant(vc)
+                    return "(*`this.variant_storage(vc)`)"
+                return this.variant_value(vc)
             }
             when test: Is
             {
@@ -4091,6 +4251,21 @@ define CppEmitter
         out.to_string()
     }
 
+    ; choose_else#: the `else` of a choose behind the chain of its arms; the
+    ; block alone where there is no arm.
+    procedure choose_else(mutable this, mutable out: ref[StringBuilder], c: PlannedChoose, first: bool, depth: size_t, tail: bool)
+    {
+        if c.alternative = null
+            return
+        let ind CppEmitter.indent_of(depth)
+        if first
+            out.append "`ind`    {\n"
+        else
+            out.append "`ind`    else\n`ind`    {\n"
+        this.arm_statements(out, *c.alternative, depth + 2, tail)
+        out.append "`ind`    }\n"
+    }
+
     ; `choose`: a switch over the tag, each arm with its binding a copy of
     ; the payload; over an Option of a reference the null test.
     procedure choose_statement(mutable this, mutable out: ref[StringBuilder], c: PlannedChoose, depth: size_t, tail: bool)
@@ -4147,34 +4322,42 @@ define CppEmitter
                     out.append "`ind`    }\n"
                 }
             }
+            this.choose_else(out, c, first, depth, tail)
             out.append "`ind`}\n"
             return
         }
         if CppEmitter.is_npo_option(st)
         {
-            out.append "`ind`if (`CppEmitter.ctype(st)` `v` = `this.operand(subject)`)\n`ind`{\n"
+            ; the reference is the tag: Some (index 0) where it is not null,
+            ; None where it is
+            out.append "`ind`{\n`ind`    `CppEmitter.ctype(st)` `v` = `this.operand(subject)`;\n"
+            var first true
             if c.cases <> null
             {
                 for w in c.cases
                 {
+                    var test "`v` == nullptr"
+                    if w.variant_index = 0
+                        test := "`v` != nullptr"
+                    if first
+                        out.append "`ind`    if (`test`)\n`ind`    {\n"
+                    else
+                        out.append "`ind`    else if (`test`)\n`ind`    {\n"
+                    first := false
                     let arm_mark this.locals.length
-                    if w.name.get_length() > 0
+                    if w.name.get_length() > 0 and w.variant_index = 0
                     {
                         let ncname this.declare(w.name, CppEmitter.kind_of(w.variant_type))
-                        out.append "`ind`    `CppEmitter.ctype(w.variant_type)` `ncname` = `v`;\n"
+                        out.append "`ind`        `CppEmitter.ctype(w.variant_type)` `ncname` = `v`;\n"
                     }
                     if w.consequent <> null
-                        this.arm_statements(out, *w.consequent, depth + 1, tail)
+                        this.arm_statements(out, *w.consequent, depth + 2, tail)
                     this.end_scope(arm_mark)
+                    out.append "`ind`    }\n"
                 }
             }
+            this.choose_else(out, c, first, depth, tail)
             out.append "`ind`}\n"
-            if c.alternative <> null
-            {
-                out.append "`ind`else\n`ind`{\n"
-                this.arm_statements(out, *c.alternative, depth + 1, tail)
-                out.append "`ind`}\n"
-            }
             return
         }
         var access "."
@@ -4210,15 +4393,7 @@ define CppEmitter
                 out.append "`ind`    }\n"
             }
         }
-        if c.alternative <> null
-        {
-            if first
-                out.append "`ind`    {\n"
-            else
-                out.append "`ind`    else\n`ind`    {\n"
-            this.arm_statements(out, *c.alternative, depth + 2, tail)
-            out.append "`ind`    }\n"
-        }
+        this.choose_else(out, c, first, depth, tail)
         out.append "`ind`}\n"
     }
 
@@ -4298,6 +4473,8 @@ define CppEmitter
         let lowered this.lowered_call(c)
         if lowered.get_length() > 0
             return lowered
+        if c.mangled_name.starts_with("_scaly_walk_")
+            return this.walk_call(c)
         var callee this.declared_name(c.mangled_name)
         if callee.get_length() = 0
             callee := this.declare_from_call(c, false)
@@ -4318,6 +4495,215 @@ define CppEmitter
         if pre.get_length() > 0
             return "({ `pre.to_string()``text`; })"
         text
+    }
+
+    ; ------------------------------------------------------------------
+    ; The walkers of a received region (Emitter, "compiler-generated region
+    ; swizzle walkers"): `rr.fix_graph(root)` is a call of `_scaly_walk_<T>`,
+    ; a routine no source holds. One is written for every type the root
+    ; reaches; it fixes each slot that holds an address and goes on where the
+    ; address leads. The rules are the LLVM emitter's, one by one: a List's
+    ; `tail` is fixed and not walked, a Node's chain is walked in a loop, a
+    ; Slice as a Vector is.
+    ; ------------------------------------------------------------------
+
+    procedure walk_call(mutable this, c: PlannedCall) returns String
+    {
+        if c.args = null or c.args.length <> 2
+            return this.untranslated("fix_graph without a root")
+        let root (*c.args)[1]
+        if root.result_type.name <> "pointer" or root.result_type.generics = null
+            return this.untranslated("fix_graph of no pointer")
+        let walker this.walker(CppEmitter.first_generic(root.result_type))
+        let region (*c.args)[0]
+        ; the region is a value or a pointer to one, as the binding holds it
+        let receiver this.as_kind(region, "P", "ReceivedRegion*")
+        "`walker`((void*)(`receiver`), (void*)(`this.operand(root)`))"
+    }
+
+    ; The name of the walker of `t`, written on first demand: its name is
+    ; noted before its body, since a type may reach itself.
+    procedure walker(mutable this, t: PlannedType) returns String
+    {
+        var symbol "_scaly_walk_`t.mangled_name`"
+        if t.mangled_name.get_length() = 0
+            symbol := "_scaly_walk_`t.name`"
+        let name CppEmitter.identifier_of(symbol)
+        if CppEmitter.contains(&this.walkers, name)
+            return String(name)
+        if this.walkers.length = 0
+        {
+            this.walks.add(String("// the walkers of a received region\n"))
+            this.walks.add(String("uint64_t scaly_rt_fix_value(void* rr, uint64_t old) asm(\"_ZN14ReceivedRegion9fix_valueEm\");\n"))
+            this.walks.add(String("static inline uint8_t* scaly_walk_slot(void* rr, void* slot) { void* p; __builtin_memcpy(&p, slot, sizeof p); p = (void*)(size_t)scaly_rt_fix_value(rr, (uint64_t)(size_t)p); __builtin_memcpy(slot, &p, sizeof p); return (uint8_t*)p; }\n"))
+        }
+        this.walkers.add(String(name))
+        this.walks.add(String("static void `name`(void* rr, void* at);\n"))
+        var body StringBuilder()
+        this.walk_body(&body, t)
+        this.walks.add(String("static void `name`(void* rr, void* at)\n{\n`body.to_string()`}\n"))
+        String(name)
+    }
+
+    procedure walk_body(mutable this, mutable out: ref[StringBuilder], t: PlannedType)
+    {
+        if CppEmitter.is_pointer_type(t) or t.name = "String"
+        {
+            this.walk_value(out, t, "at", "    ")
+            return
+        }
+        let ct CppEmitter.ctype(t)
+        if t.name = "Vector" or t.name = "Slice" or t.name = "Array"
+        {
+            var buffer "data"
+            if t.name = "Array"
+                buffer := "buffer"
+            out.append "    uint8_t* data = scaly_walk_slot(rr, &((`ct`*)at)->`buffer`);\n"
+            if t.generics = null
+                return
+            let elem CppEmitter.first_generic(t)
+            if this.needs_walk(elem) = false
+                return
+            out.append "    size_t count; __builtin_memcpy(&count, &((`ct`*)at)->length, sizeof count);\n"
+            out.append "    if (data)\n        for (size_t i = 0; i < count; i++)\n        {\n"
+            this.walk_value(out, elem, "data + i * sizeof(`CppEmitter.ctype(elem)`)", "            ")
+            out.append "        }\n"
+            return
+        }
+        if t.name = "Node"
+        {
+            out.append "    while (at)\n    {\n"
+            let elem CppEmitter.first_generic(t)
+            if this.needs_walk(elem)
+                this.walk_value(out, elem, "&((`ct`*)at)->element", "        ")
+            out.append "        at = scaly_walk_slot(rr, &((`ct`*)at)->next);\n    }\n"
+            return
+        }
+        for st in this.records
+        {
+            if st.mangled_name.equals(t.mangled_name) = false
+                continue
+            if st.properties = null
+                return
+            for p in st.properties
+            {
+                let place "&((`ct`*)at)->`CppEmitter.local_name(p.name)`"
+                ; the `head` chain reaches the last cell already, and an
+                ; address is fixed once
+                if t.name = "List" and p.name = "tail"
+                    out.append "    scaly_walk_slot(rr, `place`);\n"
+                else if this.needs_walk(p.prop_type)
+                    this.walk_value(out, p.prop_type, place, "    ")
+            }
+            return
+        }
+        for un in this.unions
+        {
+            if un.mangled_name.equals(t.mangled_name) = false
+                continue
+            if un.variants = null
+                return
+            out.append "    switch (((`ct`*)at)->tag)\n    {\n"
+            for v in un.variants
+            {
+                if v.var_type <> null
+                {
+                    let vt (*v.var_type)
+                    if CppEmitter.is_unit(vt) = false and this.needs_walk(vt)
+                    {
+                        out.append "    case `v.tag`:\n    {\n"
+                        this.walk_value(out, vt, "((`ct`*)at)->data", "        ")
+                        out.append "        break;\n    }\n"
+                    }
+                }
+            }
+            out.append "    default: break;\n    }\n"
+            return
+        }
+        let missing this.untranslated("the layout of a message")
+        out.append "    `missing`;\n"
+    }
+
+    ; One value of type `t` at `place`: an address is fixed in its slot and
+    ; followed, a String's buffer is fixed, a record held by value is walked.
+    procedure walk_value(mutable this, mutable out: ref[StringBuilder], t: PlannedType, place: String, ind: String)
+    {
+        if CppEmitter.is_pointer_type(t)
+        {
+            var target CppEmitter.first_generic(t)
+            if CppEmitter.is_npo_option(t)
+                target := CppEmitter.first_generic(target)
+            if this.walks_into(target)
+            {
+                let walker this.walker(target)
+                out.append "`ind`if (uint8_t* p = scaly_walk_slot(rr, `place`))\n`ind`    `walker`(rr, p);\n"
+            }
+            else
+                out.append "`ind`scaly_walk_slot(rr, `place`);\n"
+            return
+        }
+        if t.name = "String"
+        {
+            out.append "`ind`scaly_walk_slot(rr, `place`);\n"
+            return
+        }
+        if this.needs_walk(t)
+        {
+            let walker this.walker(t)
+            out.append "`ind``walker`(rr, `place`);\n"
+        }
+    }
+
+    ; Emitter.region_walker_descends#: a number, a buffer of bytes and the
+    ; allocator's own records are left as they are.
+    procedure walks_into(this, target: PlannedType) returns bool
+    {
+        if CppEmitter.is_unit(target) or target.name = "const_char"
+            return false
+        this.needs_walk(target)
+    }
+
+    ; Emitter.region_type_needs_walk#: does a value of `t` hold an address?
+    ; It follows what is held by value alone, which holds no type in itself.
+    procedure needs_walk(this, t: PlannedType) returns bool
+    {
+        if CppEmitter.is_pointer_type(t) or t.name = "String"
+            return true
+        if CppEmitter.primitive(t.name).get_length() > 0
+            return false
+        let name t.name
+        match name
+            case "Page" case "PageList" case "PageNode" case "PageListIterator": return false
+            case "HeapBucketHeader" case "StackBucketHeader" case "const_char": return false
+        for st in this.records
+        {
+            if st.mangled_name.equals(t.mangled_name)
+            {
+                if st.properties = null
+                    return false
+                for p in st.properties
+                {
+                    if this.needs_walk(p.prop_type)
+                        return true
+                }
+                return false
+            }
+        }
+        for un in this.unions
+        {
+            if un.mangled_name.equals(t.mangled_name)
+            {
+                if un.variants = null
+                    return false
+                for v in un.variants
+                {
+                    if v.var_type <> null and this.needs_walk(*v.var_type)
+                        return true
+                }
+                return false
+            }
+        }
+        false
     }
 
     ; ------------------------------------------------------------------
@@ -4514,7 +4900,7 @@ define CppEmitter
         if name = "this"
             return String("scaly_rt_page_get((void*)this_)")
         if CppEmitter.contains(&this.locals, name)
-            return "(void*)(`CppEmitter.local_name(name)`)"
+            return "(void*)(`this.local_cname(name)`)"
         "(void*)(this_->`CppEmitter.local_name(name)`)"
     }
 
@@ -4551,9 +4937,41 @@ define CppEmitter
                 if t.is_region_alloc
                     return this.tuple_storage(t)
             }
+            when vc: VariantConstruction
+            {
+                if CppEmitter.is_page_variant(vc)
+                    return this.variant_storage(vc)
+            }
             else
                 0
         String()
+    }
+
+    ; A variant stands on a page for a `^name` alone; without one, and with
+    ; `#`, it is a value of the frame (Emitter.region_alloc_life#).
+    function is_page_variant(vc: PlannedVariantConstruction) returns bool
+    {
+        choose vc.union_type.life
+            when r: Reference
+                return true
+            else
+                return false
+        false
+    }
+
+    procedure variant_value(mutable this, vc: PlannedVariantConstruction) returns String
+    {
+        let u CppEmitter.ctype(vc.union_type)
+        if vc.value = null
+            return "scaly_unit_variant<`u`>(`vc.variant_tag`)"
+        "scaly_variant<`u`>(`vc.variant_tag`, `this.operand(*vc.value)`)"
+    }
+
+    procedure variant_storage(mutable this, vc: PlannedVariantConstruction) returns String
+    {
+        let u CppEmitter.ctype(vc.union_type)
+        let p this.temp()
+        "({ `u`* `p` = (`u`*)scaly_rt_allocate(`this.page_for(vc.union_type.life)`, sizeof(`u`), alignof(`u`)); *`p` = `this.variant_value(vc)`; `p`; })"
     }
 
     ; `&^page v`: a copy of v on that page, its address.
@@ -5079,13 +5497,22 @@ define CppEmitter
             }
             when s: As
                 return a.member_access <> null
+            when vc: PlannedVariantConstruction
+                return a.member_access <> null or CppEmitter.is_page_variant(vc)
             when t: PlannedTuple
             {
-                if a.member_access <> null or t.components = null or t.components.length <> 1
+                ; a record built on a page lies there: a copy of it in the
+                ; frame would be gone with the routine
+                if a.member_access <> null or t.is_region_alloc
                     return true
+                if t.components = null or t.components.length <> 1
+                    return false
                 let inner t.components[0].value
                 if inner = null or inner.length <> 1
                     return true
+                ; parentheses around a value, or a record built of the one
+                if CppEmitter.is_record(t.tuple_type) and CppEmitter.ctype(inner[0].result_type).equals(CppEmitter.ctype(t.tuple_type)) = false
+                    return false
                 return CppEmitter.has_place(inner[0])
             }
             else

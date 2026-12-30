@@ -1,0 +1,6 @@
+; A store into what an operator answers.
+; xfail: cannot assign to what '+' answers: it is a value and no place
+
+var a 1
+(a + 1) := 3
+print "`a`"

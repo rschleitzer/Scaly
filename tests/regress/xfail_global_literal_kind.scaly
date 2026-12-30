@@ -1,0 +1,6 @@
+; An integer as the value of a floating-point constant made a module LLVM refuses.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the value of RATE is an integer, and it is declared f64
+
+define RATE: f64 3
+print "`RATE`\n"

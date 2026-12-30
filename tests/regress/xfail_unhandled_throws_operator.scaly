@@ -1,0 +1,17 @@
+; Regression: the error of a free operator that throws, not handled: it compiled
+; and the program died (signal 11). throws_free_operator.scaly is the use.
+; xfail: the error of this throws call is not handled
+
+define Problem union (Bad: int)
+define Grid (n: int)
+
+operator -(l: Grid, r: Grid) returns Grid throws Problem
+{
+    if r.n > l.n
+        throw Problem.Bad(r.n - l.n)
+    Grid(l.n - r.n)
+}
+
+let a Grid(5)
+let c a - a
+print "`c.n`"

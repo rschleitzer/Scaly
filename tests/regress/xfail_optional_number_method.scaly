@@ -1,0 +1,12 @@
+; ... and as the argument of a method that takes a number: the address went on.
+; xfail: optional reference where a number is wanted: Option[ref[int]] may be nothing, and twice takes the number itself
+
+define Reg (k: int)
+{
+    function twice(this, n: int) returns int
+        n * 2
+}
+
+let v Vector[int](1)
+v.put(0, 66)
+print "`Reg(1).twice(v.get(0))`"

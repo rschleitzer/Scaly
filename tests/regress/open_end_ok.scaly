@@ -1,0 +1,112 @@
+; What stays legal beside xfail_open_end_* and xfail_dropped_*: a body that
+; leaves on every path or answers on every path -- behind a loop that only a
+; `return` leaves (a nested loop's own `break` is not its own, a labelled one
+; is), a `repeat` that answers by `break`, a call that never returns, a throw --;
+; the number 0 as an arm that does nothing; a routine without a value.
+; Expected: PASS
+
+define Shade union (Red, Green)
+
+function by_arms(n: int) returns int
+{
+    if n > 2
+        match n
+            case 3: 30
+            else 40
+    else
+        return 1
+}
+
+function by_return(n: int) returns int
+{
+    var i 0
+    while true
+    {
+        i := i + 1
+        var j 0
+        repeat
+        {
+            j := j + 1
+            if j > 3
+                break
+        }
+        if i = n
+            return i + j
+    }
+}
+
+function by_break(n: int) returns int
+{
+    var i 0
+    repeat
+    {
+        i := i + 1
+        if i = n
+            break i * 10
+    }
+}
+
+procedure by_exit(n: int) returns int
+{
+    if n > 0
+        return n
+    exit(3)
+}
+
+function by_throw(n: int) returns int throws Shade
+{
+    if n > 0
+        return n
+    throw Red
+}
+
+function by_choose(s: Shade) returns int
+{
+    var seen 0
+    choose s
+        when r: Red
+            seen := 1
+        else
+            0
+    choose s
+        when r: Red
+            seen + 1
+        when g: Green
+            seen + 2
+}
+
+procedure count(mutable n: ref[int])
+{
+    if n > 0
+        n := n + 1
+}
+
+procedure check() returns int
+{
+    var good 0
+    if by_arms(3) = 30 and by_arms(9) = 40 and by_arms(1) = 1
+        good := good + 1
+    if by_return(5) = 9
+        good := good + 1
+    if by_break(4) = 40
+        good := good + 1
+    if by_exit(6) = 6
+        good := good + 1
+    try let t by_throw(7)
+        else
+            return 0
+    if t = 7
+        good := good + 1
+    if by_choose(Red) = 2 and by_choose(Green) = 2
+        good := good + 1
+    var c 1
+    count(&c)
+    if c = 2
+        good := good + 1
+    good
+}
+
+if check() = 7
+    print "PASS"
+else
+    print "FAIL"

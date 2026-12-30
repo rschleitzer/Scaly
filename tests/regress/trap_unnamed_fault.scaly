@@ -1,0 +1,18 @@
+; Regression: a failure no arm of its `try` names, with no `else` and no catch
+; point outside, ends the program as it would without the `try`: the kind's own
+; words and status. It was dropped, and the program answered 7 with status 0.
+; try_unnamed_fault_goes_on.scaly: a catcher outside.
+; expect-rc: 15
+; expect-out: Array[]: index out of bounds (index 3, length 1)
+
+function fourth(a: Array[int]) returns int
+{
+    try let x a[3]
+        when e: NullReference
+            return 0 - 1
+    7
+}
+
+var a Array[int]()
+a.add(1)
+print "`fourth(a)`"

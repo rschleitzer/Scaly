@@ -1118,6 +1118,9 @@ define Planner
         ; and whether it takes the caller page (operator_has_page#): its call
         ; then names and passes it, as its definition has it (2026-11-23)
         var resolved_op_has_page: bool
+        ; and the error it declares, null for none: a call of it is a throwing
+        ; one, as a member's is
+        var resolved_op_throws: ref[PlannedType]?
 
         ; Set by resolve_operator_call# to the matched operator's planned
         ; parameter types (excluding `this`) ONLY when the match succeeded via
@@ -1765,6 +1768,7 @@ define Planner
             model_operator_index := FunctionIndex.create(65536, 262144)
             resolved_op_is_intrinsic := false
             resolved_op_has_page := false
+            resolved_op_throws := null
             stack_base := 0
             stack_budget := 0
             loaded_packages := Array[KeyValuePair[String, Module]]^this()
@@ -6415,11 +6419,59 @@ define Planner
             1
         }
 
+        ; check_literal_initializer#: a single literal that is a global's whole
+        ; value, or an element's, is held against the declared type as an
+        ; expression is (fold_initializer#): it was put into the object file
+        ; cut to the width, `define B: u8 300` was 44. One of another kind --
+        ; `3` for an f64, a text for an int -- made a module LLVM refuses.
+        ; The value itself is left to the caller.
+        procedure check_literal_initializer(mutable this: Planner, literal: PlannedOperand, t: PlannedType, name: String)
+        {
+            var given ""
+            choose literal.expr
+                when pc: scalyc.compiler.Plan.PlannedConstant
+                {
+                    choose pc.value
+                        when i: IntegerConstant
+                            given := "an integer"
+                        when h: HexConstant
+                            given := "an integer"
+                        when b: BooleanConstant
+                            return
+                        when c: CharacterConstant
+                            return
+                        when s: StringConstant
+                            given := "a text"
+                        when n: NullConstant
+                            return
+                        else
+                            given := "a floating-point number"
+                }
+                else
+                    return
+            let wants_integer Planner.type_is_integer_like(t)
+            let wants_float Planner.type_is_float_like(t)
+            if given = "an integer" and wants_integer
+            {
+                let run Vector[PlannedOperand](1)
+                run.put(0, literal)
+                var value: size_t 0
+                let answer this.fold_initializer(run, t, &value)
+                return
+            }
+            if wants_integer = false and wants_float = false
+                return
+            if wants_float and given = "a floating-point number"
+                return
+            this.add_diagnostic(literal.loc, String^this("the value of `name` is `given`, and it is declared `Planner.get_readable_name(t)`"))
+        }
+
         ; prefold_array_rows#: each element of a constant array that is more
         ; than a literal, folded by fold_initializer# in place, so that
         ; fold_array_elements# meets literals; a refused one stands as it is
-        ; (reported)
-        procedure prefold_array_rows(mutable this: Planner, value: Vector[PlannedOperand], elem: PlannedType)
+        ; (reported). A literal is held against the element's type
+        ; (check_literal_initializer#)
+        procedure prefold_array_rows(mutable this: Planner, value: Vector[PlannedOperand], elem: PlannedType, name: String)
         {
             if value.length = 0
                 return
@@ -6429,12 +6481,20 @@ define Planner
                     if mx.operations = null
                         return
                     var rows (*mx.operations)
+                    ; an array of one element is one row
+                    if rows.length = 1
+                    {
+                        for cell in rows[0]
+                            this.check_literal_initializer(cell, elem, name)
+                    }
                     if rows.length < 2
                         return
                     var ri: size_t 0
                     while ri < rows.length
                     {
                         var row rows[ri]
+                        if row.length = 1
+                            this.check_literal_initializer(row[0], elem, name)
                         if row.length > 1
                         {
                             var folded: size_t 0
@@ -10089,6 +10149,148 @@ define Planner
                     null
         }
 
+        ; find_null_initializer#: the init of a construction with a bare `null`
+        ; among its arguments, asked where no init took the types. The type of
+        ; a bare null is `pointer[void]`, and an init parameter `pointer[X]`
+        ; takes that from no variable -- but from the null it does, as a
+        ; parameter of a routine does. Until this pass `Reading(null, 3)` went
+        ; past `init(at: pointer[int], n: int)` and filled the fields, in
+        ; silence. Gate null_finds_init.
+        procedure find_null_initializer(
+            mutable this: Planner,
+            mutable struct_name: String,
+            args: PlannedOperand,
+            arg_types: Vector[PlannedType]
+        ) returns ref[Initializer]?
+        {
+            let nulls this.null_arguments(args, arg_types.length)
+            if nulls = 0
+                return null
+            let concept_ref this.lookup_concept(struct_name)
+            if concept_ref = null
+                return null
+            let c (*concept_ref)
+            choose c.definition
+                when s: Structure
+                {
+                    var i: size_t 0
+                    while i < s.initializers.length
+                    {
+                        let init_ptr s.initializers.get i
+                        if init_ptr <> null
+                        {
+                            let ini (*init_ptr)
+                            if this.check_initializer_null_match(ini, arg_types, nulls, false)
+                                return init_ptr
+                        }
+                        i := i + 1
+                    }
+                    ; an init that wants a value there was meant all the same:
+                    ; past it the fields would be filled and it never run
+                    i := 0
+                    while i < s.initializers.length
+                    {
+                        let init_ptr s.initializers.get i
+                        if init_ptr <> null
+                        {
+                            let ini (*init_ptr)
+                            if this.check_initializer_null_match(ini, arg_types, nulls, true)
+                            {
+                                this.report_null_into_init(ini, nulls, args.loc)
+                                return null
+                            }
+                        }
+                        i := i + 1
+                    }
+                }
+                else
+                    0
+            null
+        }
+
+        procedure report_null_into_init(mutable this: Planner, mutable ini: Initializer, nulls: u64, loc: Span)
+        {
+            var j: size_t 0
+            while j < ini.input.length and j < 64
+            {
+                if (nulls & ((1 as u64) << j)) <> 0
+                {
+                    let p_ptr ini.input.get j
+                    if p_ptr <> null and p_ptr.type <> null
+                    {
+                        let planned_pt this.plan_type((*p_ptr.type))
+                        if this.type_holds_a_value(planned_pt)
+                        {
+                            this.report_null_for_value(planned_pt, loc)
+                            return
+                        }
+                    }
+                }
+                j := j + 1
+            }
+        }
+
+        ; Which of a construction's arguments are the bare null, bit i for
+        ; argument i (the first 64).
+        function null_arguments(this: Planner, args: PlannedOperand, count: size_t) returns u64
+        {
+            var mask: u64 0
+            choose args.expr
+                when t: PlannedTuple
+                {
+                    if t.components = null or t.components.length <> count
+                        return 0
+                    var i: size_t 0
+                    while i < count and i < 64
+                    {
+                        let cp t.components.get i
+                        if cp <> null and cp.value <> null and cp.value.length = 1
+                        {
+                            let vp cp.value.get 0
+                            if vp <> null and this.operand_is_null_constant((*vp))
+                                mask := mask | ((1 as u64) << i)
+                        }
+                        i := i + 1
+                    }
+                }
+                else
+                    0
+            mask
+        }
+
+        procedure check_initializer_null_match(
+            mutable this: Planner,
+            mutable ini: Initializer,
+            arg_types: Vector[PlannedType],
+            nulls: u64,
+            values: bool
+        ) returns bool
+        {
+            if ini.input.length <> arg_types.length
+                return false
+            var j: size_t 0
+            while j < arg_types.length
+            {
+                let p_ptr ini.input.get j
+                if p_ptr = null
+                    return false
+                if p_ptr.type <> null
+                {
+                    let planned_pt this.plan_type((*p_ptr.type))
+                    let arg arg_types[j]
+                    var ok: bool Planner.types_compatible(planned_pt, arg)
+                    if ok = false
+                        ok := Planner.region_value_matches_pointer(planned_pt, arg)
+                    if ok = false and j < 64 and (nulls & ((1 as u64) << j)) <> 0
+                        ok := planned_pt.name = "pointer" or (values and this.type_holds_a_value(planned_pt))
+                    if ok = false
+                        return false
+                }
+                j := j + 1
+            }
+            true
+        }
+
         ; check_initializer_option_match#: the compatible match, except that an
         ; Option around a reference also matches a `ref` parameter of the same
         ; pointee -- at least one argument must need it. The argument gate at
@@ -13457,6 +13659,36 @@ define Planner
             out_ref
         }
 
+        ; fit_integer_value#: an integer written into a place declared `target`
+        ; that no parameter and no binding is -- a component of a positional
+        ; construction, a field's default, a variant's payload, a lane of a
+        ; vector: what plan_call_args# does with an argument. A constant takes
+        ; the target's type or does not fit it, a value `if` settles in its
+        ; arms, a wider value is a narrowing write and reported, a narrower
+        ; one widens by its own sign. The store took each as it stood: `P(big)`
+        ; with an i32 field kept the low half, and an i32 of -1 in an int
+        ; field was 4294967295.
+        procedure fit_integer_value(mutable this: Planner, target: PlannedType, value: PlannedOperand, position: String) returns PlannedOperand
+        {
+            if Planner.type_is_integer_like(target) = false
+                return value
+            var a value
+            if a.member_access = null and Planner.operand_is_value_join(a) and Planner.value_join_shape(target) > 0
+            {
+                let settled this.settle_value_arms(a, target, true)
+                if Planner.value_join_shape(settled.result_type) = Planner.value_join_shape(target)
+                    return settled
+                a := settled
+            }
+            if this.constant_shape(a)
+                return this.settle_constant(a, target)
+            this.report_integer_narrowing(target, a, a.loc, position)
+            a := this.narrow_constant_integer_operand(target, a)
+            if this.integer_operand_widens(target, a)
+                return this.widen_integer_operand(target, a)
+            a
+        }
+
         ; fit_number_components: a number in a positional construction takes
         ; its field's type, as an argument takes its parameter's
         ; (plan_call_args#). A floating-point value of the other width: a
@@ -13464,16 +13696,18 @@ define Planner
         ; path took either as it stood, and `V3(1.0, 0.0, 0.5)` with f32
         ; fields stored the eight bytes of a double into each four-byte field
         ; (the next field's bits, and past the record's end), the type check
-        ; accepting it, floats being one family. An integer literal is settled
-        ; to the field's width (settle_constant#: rc 4 where it does not fit)
-        ; instead of being cut at the store -- a kernel (GpuKernel) reads the
-        ; plan's types, and `Ray(o, d, 0)` held a 64-bit 0 for an i32 field.
+        ; accepting it, floats being one family. An integer takes the field's
+        ; width as an argument takes its parameter's (fit_integer_value#) --
+        ; a kernel (GpuKernel) reads the plan's types, and `Ray(o, d, 0)` held
+        ; a 64-bit 0 for an i32 field. A field's type is read under the type
+        ; arguments of the construction: `Box[i32](big)` fills an i32.
         ; Positional like coerce_string_components_to_cstr#, whose shape this
         ; is; the vector is rebuilt only where a component changed.
         procedure fit_number_components(
             mutable this: Planner,
             mutable struct_name: String,
-            comps: ref[Vector[PlannedComponent]]?
+            comps: ref[Vector[PlannedComponent]]?,
+            ctor_type: PlannedType
         ) returns ref[Vector[PlannedComponent]]?
         {
             if comps = null
@@ -13483,6 +13717,7 @@ define Planner
                 return comps
             let c (*concept_ref)
             var out_ref: ref[Vector[PlannedComponent]]? comps
+            let scope this.enter_concept_generic_scope(struct_name, ctor_type)
             choose c.definition
                 when s: Structure
                 {
@@ -13504,21 +13739,21 @@ define Planner
                                 {
                                     let ft this.plan_type((*prop_ptr.type))
                                     let vals (*cc.value)
-                                    if Planner.type_is_integer_like(ft) and vals.length = 1 and Planner.constant_type_is_untyped(ft) = false
+                                    if Planner.type_is_integer_like(ft) and vals.length = 1
                                     {
-                                        let ivp vals.get 0
-                                        if ivp <> null
-                                        {
-                                            let ia (*ivp)
-                                            if this.operand_is_integer_constant(ia) and Planner.types_equal(ia.result_type, ft) = false
-                                            {
-                                                var int_arr Array[PlannedOperand]()
-                                                int_arr.add(this.settle_constant(ia, ft))
-                                                var int_vec Vector[PlannedOperand](int_arr)
-                                                nc_value := &int_vec
-                                                changed := true
-                                            }
-                                        }
+                                        let ia vals[0]
+                                        ; a default (fill_default_components#) was
+                                        ; judged where the field is declared
+                                        ; (plan_property#), in its own file
+                                        let judged diagnostics.length
+                                        let fitted this.fit_integer_value(ft, ia, "the value of `struct_name`.`prop_ptr.name`")
+                                        if cc.loc.start = prop_ptr.span.start and cc.loc.end = prop_ptr.span.end
+                                            diagnostics.length := judged
+                                        var int_arr Array[PlannedOperand]()
+                                        int_arr.add fitted
+                                        var int_vec Vector[PlannedOperand](int_arr)
+                                        nc_value := &int_vec
+                                        changed := true
                                     }
                                     if Planner.type_is_float_like(ft) and vals.length = 1
                                     {
@@ -13560,6 +13795,7 @@ define Planner
                 }
                 else
                     0
+            this.leave_concept_generic_scope(scope)
             out_ref
         }
 
@@ -13637,6 +13873,65 @@ define Planner
                         out_ref := &built_vec
                     }
                     0
+                }
+                else
+                    0
+            out_ref
+        }
+
+        ; closure_components#: a lambda literal, a function or a method named
+        ; among the values of a positional construction, where the field is a
+        ; delegate, becomes the closure an argument becomes
+        ; (closure_for_lambda_arg#). Left as it was planned it had no value,
+        ; the store of the whole record was dropped, and every field was zero.
+        procedure closure_components(
+            mutable this: Planner,
+            mutable struct_name: String,
+            mutable comps: ref[Vector[PlannedComponent]]?,
+            ctor_type: PlannedType
+        ) returns ref[Vector[PlannedComponent]]?
+        {
+            if comps = null
+                return comps
+            let concept_ref this.lookup_concept(struct_name)
+            if concept_ref = null
+                return comps
+            var out_ref: ref[Vector[PlannedComponent]]? comps
+            choose (*concept_ref).definition
+                when s: Structure
+                {
+                    let scope this.enter_concept_generic_scope(struct_name, ctor_type)
+                    var changed false
+                    var built Array[PlannedComponent]()
+                    var ci: size_t 0
+                    for cc in comps
+                    {
+                        var value: ref[Vector[PlannedOperand]]? cc.value
+                        if cc.name = null and cc.value <> null and ci < s.properties.length and s.properties[ci].type <> null
+                        {
+                            let vals (*cc.value)
+                            let ft this.plan_type((*s.properties[ci].type))
+                            if vals.length = 1 and this.is_delegate_type(ft.name)
+                            {
+                                let closure this.closure_for_lambda_arg(vals[0], ft)
+                                if closure <> null
+                                {
+                                    var one Vector[PlannedOperand](1)
+                                    one.put(0, (*closure))
+                                    value := &one
+                                    changed := true
+                                }
+                            }
+                        }
+                        built.add(PlannedComponent(cc.loc, cc.name, value, cc.attributes))
+                        ci := ci + 1
+                    }
+                    this.leave_concept_generic_scope(scope)
+                    if changed
+                    {
+                        var built_vec Vector[PlannedComponent](built)
+                        out_ref := &built_vec
+                    }
                 }
                 else
                     0
@@ -13795,6 +14090,16 @@ define Planner
                 return
             if ft.name.length() = 0
                 return
+
+            ; `pointer[void]`, the type of a bare null, is accepted below
+            ; whatever the field is: a value is asked for here. A Slice or a
+            ; String is not: the field is filled with zeros, and that is the
+            ; empty one, well formed (`Request(null, null, ...)`)
+            if this.operand_is_null_constant(a) and ft.name <> "Slice" and ft.name <> "String" and this.type_holds_a_value(ft)
+            {
+                this.report_null_for_value(ft, a.loc)
+                return
+            }
 
             ; The same restriction report_method_arg_types# carries: an
             ; argument whose type is a fresh variable, unnamed or void matches
@@ -16154,11 +16459,15 @@ define Planner
                         ; resolves more operators.
                         var pre_intrinsic: bool true
                         var pre_page: bool false
+                        var pre_throws: ref[PlannedType]? null
                         if rt_ref <> null
                         {
                             pre_intrinsic := this.resolved_op_is_intrinsic
                             if pre_intrinsic = false
+                            {
                                 pre_page := this.resolved_op_has_page
+                                pre_throws := this.resolved_op_throws
+                            }
                         }
                         ; A prefix operator a record declares, `operator -(this)`,
                         ; is found as the binary ones are (find_member_operator#)
@@ -16235,7 +16544,10 @@ define Planner
                                 rt := Planner.make_bool_type()
                             ; `not` on a SIMD mask is lane-wise and stays a mask
                             if prefix_name = "not" and Planner.is_simd_mask_name(rest_result.result_type.name) = false
+                            {
+                                this.report_condition(rest_result, "not")
                                 rt := Planner.make_bool_type()
+                            }
                             if prefix_name = "*"
                             {
                                 ; Dereference: result is the pointer's
@@ -16286,6 +16598,7 @@ define Planner
                             ; address_of_is_identity#.
                             if prefix_name = "&"
                             {
+                                this.report_address_of_member(rest_result)
                                 if Planner.address_of_is_identity(rest_result)
                                     rt := rest_result.result_type
                                 else if this.operand_addr_is_frame_local(rest_result)
@@ -16561,12 +16874,12 @@ define Planner
                             mangled,
                             pre_intrinsic,
                             true,
-                            false,
+                            pre_throws <> null,
                             pre_page,
                             &args_holder_p,
                             rt,
                             Lifetime.Unspecified(Unspecified()),
-                            null,
+                            pre_throws,
                             false
                         )
                         let prefix_op PlannedOperand(
@@ -17393,6 +17706,10 @@ define Planner
                                         if call_args_holder.length > 0
                                             bv_payload := call_args_holder.get(0)
                                         this.report_variant_payload_shape(bv_union_name, fn_name, bv_payload, result.loc)
+                                        ; declared by several, its union is
+                                        ; the target's (retarget_bare_variant#)
+                                        if this.unions_declaring(fn_name) < 2
+                                            bv_payload := this.fit_variant_payload(bv_union_ty, fn_name, bv_payload)
                                         let bv_vc PlannedVariantConstruction(
                                             result.loc,
                                             bv_union_ty,
@@ -19375,7 +19692,9 @@ define Planner
                             ; concept's own generic scope — see
                             ; enter_concept_generic_scope#.
                             let ctor_scope this.enter_concept_generic_scope(fn_name, ctor_struct_type)
-                            let init_match this.find_initializer(fn_name, ctor_arg_types)
+                            var init_match: ref[Initializer]? this.find_initializer(fn_name, ctor_arg_types)
+                            if init_match = null
+                                init_match := this.find_null_initializer(fn_name, second, ctor_arg_types)
                             this.leave_concept_generic_scope(ctor_scope)
                             if init_match <> null
                             {
@@ -19660,8 +19979,9 @@ define Planner
                             ; the defaults are filled so a defaulted field's
                             ; own literal is covered by the same walk.
                             components_holder := this.coerce_string_components_to_cstr(fn_name, components_holder, ctor_struct_type)
+                            components_holder := this.closure_components(fn_name, components_holder, ctor_struct_type)
                             components_holder := this.deref_ref_components(fn_name, components_holder)
-                            components_holder := this.fit_number_components(fn_name, components_holder)
+                            components_holder := this.fit_number_components(fn_name, components_holder, ctor_struct_type)
 
                             ; The type check for this path. AFTER the coercion
                             ; above, whose whole job is to give a String
@@ -19764,6 +20084,57 @@ define Planner
                             return result
         }
 
+        ; fit_variant_payload#: a number as a variant's payload takes the type
+        ; the variant declares -- an integer by fit_integer_value#, a floating-
+        ; point number of the other width as in a construction
+        ; (fit_number_components#) --, and one of the other KIND is refused:
+        ; stored as it stood, `3` for an f64 was its bits read as a double
+        procedure fit_variant_payload(mutable this: Planner, union_type: PlannedType, variant_name: String, payload: ref[PlannedOperand]?) returns ref[PlannedOperand]?
+        {
+            if payload = null
+                return payload
+            let source (*payload)
+            let source_float Planner.type_is_float_like(source.result_type)
+            ; a lambda literal (or a routine's name): the closure an argument
+            ; becomes, where the variant declares a delegate
+            var declaring String^this(union_type.name)
+            let made this.lookup_variant_type(declaring, variant_name)
+            if made <> null and this.is_delegate_type(made.name)
+            {
+                let closure this.closure_for_lambda_arg(source, (*made))
+                if closure <> null
+                    return closure
+                return payload
+            }
+            if Planner.type_is_integer_like(source.result_type) = false and source_float = false
+                return payload
+            var union_name String^this(union_type.name)
+            let scope this.enter_concept_generic_scope(union_name, union_type)
+            let declared this.lookup_variant_type(union_name, variant_name)
+            this.leave_concept_generic_scope(scope)
+            if declared = null
+                return payload
+            let wanted (*declared)
+            let wanted_float Planner.type_is_float_like(wanted)
+            if source_float <> wanted_float and (wanted_float or Planner.is_integer_type(Planner.normalize_type_name(wanted.name)))
+            {
+                let given Planner.get_readable_name(source.result_type)
+                let place Planner.get_readable_name(wanted)
+                this.add_diagnostic(source.loc, String^this("`given` cannot fill `union_name`.`variant_name`, which is declared `place`: an integer and a floating-point number are not converted by themselves - write the literal so, or the value with its cast (as `place`)"))
+                return payload
+            }
+            if wanted_float
+            {
+                if Planner.normalize_type_name(wanted.name) = Planner.normalize_type_name(source.result_type.name)
+                    return payload
+                if this.operand_is_float_constant(source)
+                    return &^this this.retype_float_operand(source, wanted)
+                let cast PlannedAs(source.loc, wanted, &^this source)
+                return PlannedOperand^this(source.loc, PlannedExpression.As cast, null, wanted)
+            }
+            &^this this.fit_integer_value((*declared), source, "the value of `union_name`.`variant_name`")
+        }
+
         ; A union's variant applied to a tuple, of collapse_application#: the
         ; variant construction, its payload the tuple's one component.
         procedure collapse_variant(
@@ -19839,6 +20210,7 @@ define Planner
                                 else
                                     0
                             this.report_variant_payload_shape(ctor_union_type.name, ctor_variant_name, payload_holder, second.loc)
+                            payload_holder := this.fit_variant_payload(ctor_union_type, ctor_variant_name, payload_holder)
 
                             let vc PlannedVariantConstruction(
                                 second.loc,
@@ -20378,30 +20750,14 @@ define Planner
             ; plain typo in a comparison. Report loudly instead;
             ; visibility-hidden names get the same use hint as
             ; function-not-found.
-            let lhs_unknown this.unknown_identifier_name(result)
-            if lhs_unknown.get_length() > 0
-            {
-                var lsb StringBuilder()
-                lsb.append "unknown identifier: "
-                lsb.append lhs_unknown
-                let lvis this.use_vis_hint(lhs_unknown)
-                if lvis.get_length() > 0
-                    lsb.append lvis
-                this.add_diagnostic(result.loc, lsb.to_string())
+            let lhs_said diagnostics.length
+            this.report_valueless_name(result)
+            if diagnostics.length <> lhs_said
                 return result
-            }
-            let rhs_unknown this.unknown_identifier_name(rhs)
-            if rhs_unknown.get_length() > 0
-            {
-                var rsb StringBuilder()
-                rsb.append "unknown identifier: "
-                rsb.append rhs_unknown
-                let rvis this.use_vis_hint(rhs_unknown)
-                if rvis.get_length() > 0
-                    rsb.append rvis
-                this.add_diagnostic(rhs.loc, rsb.to_string())
+            let rhs_said diagnostics.length
+            this.report_valueless_name(rhs)
+            if diagnostics.length <> rhs_said
                 return result
-            }
 
             ; before any operator resolves: Slice declares its own `<>`
             this.report_null_test_on_view(result, rhs, op_name, result.loc)
@@ -20759,6 +21115,7 @@ define Planner
                     if op_name = "&" or op_name = "|" or op_name = "xor"
                         combined_type := result.result_type
                 }
+                this.report_bool_beside_number(result, rhs, op_name)
 
                 ; 5.1: the same passthrough for the float family.
                 ; Without it float arithmetic resolves to a fresh
@@ -20830,20 +21187,24 @@ define Planner
             ; a user operator that takes the caller page is named and called
             ; with it, as plan_operator# defines it (operator_has_page#)
             var bin_page false
+            var bin_throws: ref[PlannedType]? null
             if resolved <> null and bin_is_intrinsic = false
+            {
                 bin_page := this.resolved_op_has_page
+                bin_throws := this.resolved_op_throws
+            }
             let call PlannedCall(
                 result.loc,
                 op_name,
                 this.mangle_binary_operator(op_name, op_left.result_type, op_right.result_type, bin_page),
                 bin_is_intrinsic,
                 true,
-                false,
+                bin_throws <> null,
                 bin_page,
                 &two_args_holder,
                 combined_type,
                 Lifetime.Unspecified(Unspecified()),
-                null,
+                bin_throws,
                 false
             )
             result := PlannedOperand(
@@ -21003,6 +21364,14 @@ define Planner
             r
         }
 
+        ; operator_throws#: the planned type of the error an operator declares
+        procedure operator_throws(mutable this: Planner, mutable o: Operator) returns ref[PlannedType]?
+        {
+            if o.throws_ = null
+                return null
+            &^this this.plan_type((*o.throws_))
+        }
+
         procedure resolve_prefix_operator_call(
             mutable this: Planner,
             mutable name: String,
@@ -21035,6 +21404,7 @@ define Planner
                     {
                         this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                         this.resolved_op_has_page := Planner.operator_has_page(o)
+                        this.resolved_op_throws := this.operator_throws(o)
                         return rt
                     }
                 }
@@ -21054,6 +21424,7 @@ define Planner
                     {
                         this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                         this.resolved_op_has_page := Planner.operator_has_page(o)
+                        this.resolved_op_throws := this.operator_throws(o)
                         return rt
                     }
                 }
@@ -21100,6 +21471,7 @@ define Planner
                     {
                         this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                         this.resolved_op_has_page := Planner.operator_has_page(o)
+                        this.resolved_op_throws := this.operator_throws(o)
                         ; A user (non-intrinsic) operator is dispatched as a real
                         ; call mangled under its DECLARED parameter types. Record
                         ; them so the construction site mangles (and, where a
@@ -21129,6 +21501,7 @@ define Planner
                     {
                         this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                         this.resolved_op_has_page := Planner.operator_has_page(o)
+                        this.resolved_op_throws := this.operator_throws(o)
                         if this.resolved_op_is_intrinsic = false
                             this.resolved_op_fold_params := this.operator_planned_param_types(o)
                         return rt
@@ -21163,6 +21536,7 @@ define Planner
                         {
                             this.resolved_op_is_intrinsic := false
                             this.resolved_op_has_page := Planner.operator_has_page(o)
+                            this.resolved_op_throws := this.operator_throws(o)
                             this.resolved_op_fold_params := this.operator_planned_param_types(o)
                             return rt
                         }
@@ -21248,14 +21622,16 @@ define Planner
                                 {
                                     let rt_model (*o.returns_)
                                     let r &^this this.plan_type(rt_model)
-                                    type_substitutions.length := saved_len
                                     this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                                     this.resolved_op_has_page := Planner.operator_has_page(o)
+                                    this.resolved_op_throws := this.operator_throws(o)
+                                    type_substitutions.length := saved_len
                                     return r
                                 }
-                                type_substitutions.length := saved_len
                                 this.resolved_op_is_intrinsic := Planner.operator_is_intrinsic(o)
                                 this.resolved_op_has_page := Planner.operator_has_page(o)
+                                this.resolved_op_throws := this.operator_throws(o)
+                                type_substitutions.length := saved_len
                                 return &^this Planner.make_void_type()
                             }
                         }
@@ -24000,7 +24376,7 @@ define Planner
         }
 
         ; the call simd_call_kind# recognized, planned
-        procedure plan_simd_call(mutable this: Planner, kind: int, result: PlannedOperand, second: PlannedOperand, fn_name: String, arg_ops: Vector[PlannedOperand]) returns PlannedOperand
+        procedure plan_simd_call(mutable this: Planner, kind: int, result: PlannedOperand, second: PlannedOperand, fn_name: String, mutable arg_ops: Vector[PlannedOperand]) returns PlannedOperand
         {
             if kind = 11 or kind = 13
             {
@@ -24065,7 +24441,7 @@ define Planner
                 let lanes Planner.simd_lanes(fn_name)
                 if arg_ops.length <> lanes
                     this.add_diagnostic(second.loc, String^this("`fn_name` takes `lanes` lanes, one argument each; `fn_name`.splat(x) puts one value into every lane"))
-                return this.simd_operand(second.loc, "simd.make", arg_ops, Planner.simd_type(fn_name), second.member_access)
+                return this.simd_operand(second.loc, "simd.make", this.fit_lanes(fn_name, arg_ops), Planner.simd_type(fn_name), second.member_access)
             }
             var rest Vector[PlannedOperand](2)
             rest.put(0, arg_ops[1])
@@ -24103,7 +24479,24 @@ define Planner
             }
         }
 
-        procedure plan_simd_static(mutable this: Planner, t: String, m: String, arg_ops: Vector[PlannedOperand], second: PlannedOperand) returns PlannedOperand
+        ; fit_lanes#: each integer among `args` as a lane of the vector type
+        ; `t` (fit_integer_value#)
+        procedure fit_lanes(mutable this: Planner, t: String, mutable args: Vector[PlannedOperand]) returns Vector[PlannedOperand]
+        {
+            let lane Planner.simd_element_type(t)
+            let fitted Vector[PlannedOperand]^this(args.length)
+            var i: size_t 0
+            while i < args.length
+            {
+                fitted.put(i, args[i])
+                if Planner.type_is_integer_like(args[i].result_type)
+                    fitted.put(i, this.fit_integer_value(lane, args[i], "a lane of `t`"))
+                i := i + 1
+            }
+            fitted
+        }
+
+        procedure plan_simd_static(mutable this: Planner, t: String, m: String, mutable arg_ops: Vector[PlannedOperand], second: PlannedOperand) returns PlannedOperand
         {
             var want: size_t 0
             match m
@@ -24144,7 +24537,10 @@ define Planner
             var rt Planner.simd_type(t)
             if rn.get_length() > 0 and rn <> t
                 rt := Planner.simd_result_type(rn)
-            this.simd_operand(second.loc, "simd.`m`", arg_ops, rt, second.member_access)
+            var given arg_ops
+            if m = "splat" or m = "iota"
+                given := this.fit_lanes(t, arg_ops)
+            this.simd_operand(second.loc, "simd.`m`", given, rt, second.member_access)
         }
 
         procedure plan_simd_method(mutable this: Planner, recv: PlannedOperand, m: String, arg_ops: Vector[PlannedOperand], second: PlannedOperand) returns PlannedOperand
@@ -27193,6 +27589,7 @@ define Planner
             var planned_cond_collapsed this.collapse_operand_sequence(planned_cond_flat)
             let bool_ty Planner.make_bool_type()
             planned_cond_collapsed := this.deref_ref_into_pointee(bool_ty, planned_cond_collapsed)
+            this.report_condition(planned_cond_collapsed, "if")
             this.add_equality_constraint(bool_ty, planned_cond_collapsed.result_type, f.span)
 
             ; Flow narrowing: `if x <> null` proves x in the consequent,
@@ -28216,6 +28613,7 @@ define Planner
         {
             this.push_scope()
             let planned_body this.plan_action(r.action)
+            this.report_dropped_leaf(PlannedStatement.Action(planned_body))
             this.pop_scope()
             ; A `repeat` is an infinite loop exiting only via break. Its value
             ; (for `let x repeat { ... break v ... }`) is the type of the first
@@ -28383,6 +28781,12 @@ define Planner
             this.report_block_in_condition(w.condition.operation, "while")
             this.push_scope()
             let planned_cond this.plan_binding(w.condition)
+            if planned_cond.binding_item.name = null and planned_cond.operation <> null
+            {
+                let tested (*planned_cond.operation)
+                if tested.length = 1
+                    this.report_condition(tested[0], "while")
+            }
             ; `while x <> null` proves x at the top of the body -- the linked
             ; list walk, and the shape a plain `if` cannot reach. The scope
             ; this function already pushed carries the fact, and the walk in
@@ -28403,6 +28807,7 @@ define Planner
                 }
             }
             let planned_body this.plan_action(w.action)
+            this.report_dropped_leaf(PlannedStatement.Action(planned_body))
             this.pop_scope()
 
             ; ... and the NEGATION, for everything that FOLLOWS the loop:
@@ -28422,7 +28827,7 @@ define Planner
                         var pn_name String()
                         var pn_positive: bool false
                         if this.narrow_null_test((*pn_c), &pn_name, &pn_positive)
-                            if pn_positive = false and this.action_contains_break(planned_body) = false
+                            if pn_positive = false and this.action_contains_break(planned_body, 0, "") = false
                                 this.define_narrowed(pn_name)
                     }
                 }
@@ -28694,6 +29099,7 @@ define Planner
             this.define_local(f.identifier, loop_var_type, false, false)
 
             let planned_body this.plan_action(f.action)
+            this.report_dropped_leaf(PlannedStatement.Action(planned_body))
             this.pop_scope()
 
             ; The COLLAPSED sequence goes into the plan: every reader of
@@ -28950,6 +29356,144 @@ define Planner
             null
         }
 
+        ; report_inner_throw#: a throwing call INSIDE the condition of a `try`,
+        ; as an argument or an operand (`try let x f(1) + 1`). The try unpacks
+        ; the wrapper of the call the condition ends in and no other: the inner
+        ; one was read as a value, its error lost.
+        procedure report_inner_throw(mutable this: Planner, bind: PlannedBinding, is_throwing: bool)
+        {
+            if bind.operation = null
+                return
+            var inner false
+            if is_throwing = false
+                inner := Planner.ops_contain_throwing_call(bind.operation)
+            else
+                choose (*bind.operation)[bind.operation.length - 1].expr
+                    when c: Call
+                        inner := Planner.ops_contain_throwing_call(c.args)
+                    else
+                        0
+            if inner
+                this.add_diagnostic(bind.loc, String^this("this try handles the error of the call its operation ends in, and a throws call inside that operation is not handled -- bind the inner call with a try of its own first"))
+        }
+
+        ; variants_left_out#: the variants of a union that no arm names, as a
+        ; list for a message; empty when every one is named or the union does
+        ; not resolve (a template's parameter). The arms are asked by the same
+        ; lookup that gives them their tag (plan_when#), in the same namespace.
+        procedure variants_left_out(mutable this: Planner, union_type: PlannedType, arms: Vector[When]) returns String
+        {
+            if Planner.is_unit_type(union_type)
+                return String^this("")
+            let saved_scope planning_ns_path
+            if this.type_name_is_multi(union_type)
+                planning_ns_path := String^this(Planner.ns_path_in(Planner.pointee_mangled(union_type)))
+            var sb StringBuilder()
+            let concept_ref this.when_union_concept(union_type.name)
+            if concept_ref <> null
+                choose (*concept_ref).definition
+                    when u: scalyc.compiler.Model.Union
+                    {
+                        let count u.variants.length
+                        var named Vector[bool](count + 1)
+                        var i: size_t 0
+                        while i < count
+                        {
+                            named.put(i, false)
+                            i := i + 1
+                        }
+                        for arm in arms
+                            if arm.variant.length > 0
+                            {
+                                let tag this.when_variant_tag(union_type.name, arm.variant[arm.variant.length - 1])
+                                if tag >= 0
+                                    named.put(tag as size_t, true)
+                            }
+                        var missing: size_t 0
+                        i := 0
+                        while i < count
+                        {
+                            if named[i] = false
+                            {
+                                if missing > 0 and missing < 4
+                                    sb.append ", "
+                                if missing < 4
+                                    sb.append(u.variants[i].name)
+                                missing := missing + 1
+                            }
+                            i := i + 1
+                        }
+                        if missing > 4
+                            sb.append " and `missing - 4` more"
+                    }
+                    else
+                        0
+            planning_ns_path := saved_scope
+            String^this(sb.to_string())
+        }
+
+        ; report_foreign_error_arms#: an arm that names nothing the guarded call
+        ; throws -- another type, or a variant's name where the error is no union
+        ; at all. It kept tag 0 and took the errors of the first variant, whatever
+        ; its own name said (a name that is known nowhere is plan_when#'s to
+        ; refuse). True when one was reported.
+        procedure report_foreign_error_arms(mutable this: Planner, t: Try, throws_type: PlannedType) returns bool
+        {
+            if Planner.is_unit_type(throws_type) or t.catches.length = 0
+                return false
+            let concept_ref this.when_union_concept(throws_type.name)
+            if concept_ref = null
+                return false
+            var is_union false
+            choose (*concept_ref).definition
+                when u: scalyc.compiler.Model.Union
+                    is_union := true
+                else
+                    0
+            if is_union = false
+            {
+                this.add_diagnostic(t.span, String^this("the error of this call is a `throws_type.name`, which is no union: there is no variant a when arm could name -- take it with an else"))
+                return true
+            }
+            let saved_scope planning_ns_path
+            if this.type_name_is_multi(throws_type)
+                planning_ns_path := String^this(Planner.ns_path_in(Planner.pointee_mangled(throws_type)))
+            var found false
+            for arm in t.catches
+                if arm.variant.length > 0
+                {
+                    let name arm.variant[arm.variant.length - 1]
+                    if this.when_variant_tag(throws_type.name, name) < 0
+                    {
+                        found := true
+                        if this.lookup_concept(name) <> null
+                            this.add_diagnostic(arm.span, String^this("`name` is no variant of `throws_type.name`, the error this call throws"))
+                    }
+                }
+            planning_ns_path := saved_scope
+            found
+        }
+
+        ; report_try_left_open#: a `try` over a throwing call without an `else`
+        ; whose arms do not name every variant of the declared error. The
+        ; emitter's switch has nowhere to send the one left out: it was
+        ; `unreachable`, and LLVM gave it to the arm there was, with the other
+        ; variant's payload. A runtime fault is not asked here: its kinds stand
+        ; in no signature (Emitter.emit_try_panic_catch#).
+        procedure report_try_left_open(mutable this: Planner, t: Try, throws_type: PlannedType)
+        {
+            if t.alternative <> null
+                return
+            if t.catches.length = 0
+            {
+                this.add_diagnostic(t.span, String^this("this try handles no error: the call it guards throws `throws_type.name` -- write a when arm for each of its variants, or an else"))
+                return
+            }
+            let missing this.variants_left_out(throws_type, t.catches)
+            if missing.length() > 0
+                this.add_diagnostic(t.span, String^this("this try has no arm for `missing` of `throws_type.name`: an error it does not handle would be lost -- name every variant in a when arm, or write an else"))
+        }
+
         ; plan_try: try { binding } catch WhenPatterns else alt.
         procedure plan_try(mutable this: Planner, mutable t: Try) returns PlannedTry
         {
@@ -29010,6 +29554,10 @@ define Planner
             }
 
             this.report_try_without_throw(t, planned_bind)
+            this.report_inner_throw(planned_bind, is_throwing)
+            if is_throwing and this.planning_template = false
+                if this.report_foreign_error_arms(t, throws_type) = false
+                    this.report_try_left_open(t, throws_type)
 
             ; The PANIC form: nothing in the condition throws, and the arms
             ; name RuntimeFault variants. Then the arms select on THAT union,
@@ -29033,7 +29581,14 @@ define Planner
                 if w_ptr <> null
                 {
                     let w (*w_ptr)
-                    catches_arr.add(this.plan_when(w, union_for_catches, false, null))
+                    let arm this.plan_when(w, union_for_catches, false, null)
+                    ; the arm's record is written by the runtime whether the
+                    ; arm reads it or not (scaly_panic_fill): without its
+                    ; layout here the emitter made room for a pointer, and the
+                    ; runtime wrote past it
+                    if catches_panic
+                        this.ensure_type_layout(arm.variant_type)
+                    catches_arr.add arm
                 }
                 ci := ci + 1
             }
@@ -29221,6 +29776,8 @@ define Planner
                             {
                                 this.add_diagnostic(w.span, "unknown variant: `variant_name`")
                             }
+                            else if this.planning_template = false
+                                this.add_diagnostic(w.span, String^this("`variant_name` is no variant of `union_type.name`"))
                         }
                     }
                 }
@@ -29434,6 +29991,152 @@ define Planner
             this.stmt_flows_payload_to_escaping(w.consequent, w.name)
         }
 
+        ; report_throws_choose#: a `choose` over a throwing call has two arms,
+        ; Error and Success (plan_when# knows a few more spellings of them). An
+        ; arm of another name -- a variant of the error, or of the result --
+        ; kept a tag of its own union and was compared with the STATUS, so it
+        ; ran for the wrong case; and without an Error arm and an `else` the
+        ; error was lost, as one nobody handles (report_unhandled_throw#).
+        procedure report_throws_choose(mutable this: Planner, c: Choose)
+        {
+            var has_error false
+            for w in c.cases
+                if w.variant.length > 0
+                {
+                    let name w.variant[w.variant.length - 1]
+                    if name = "Error" or name = "err" or name = "error"
+                        has_error := true
+                    else if name <> "Success" and name <> "Ok" and name <> "ok" and name <> "value" and name <> "node"
+                    {
+                        this.add_diagnostic(w.span, String^this("a choose over a throws call has the arms Error and Success, and `name` is neither -- choose over the error inside the Error arm, or handle the call with a try, whose arms name its variants"))
+                        return
+                    }
+                }
+            if has_error = false and c.alternative = null
+                this.add_diagnostic(c.span, String^this("this choose over a throws call has no arm for its error, which would be lost -- write a when arm for Error, or an else"))
+        }
+
+        ; report_open_choose#: a `choose` whose value is USED, with no `else`,
+        ; that leaves a variant out: for that one there is no value, and what
+        ; was read was undefined. Asked where a value is consumed
+        ; (settle_value_arms#) and at the end of a body, through the arms of
+        ; every join that hands it on. As a statement such a choose does
+        ; nothing for the variant and is right.
+        procedure report_open_choose(mutable this: Planner, op: PlannedOperand)
+        {
+            if op.member_access <> null
+                return
+            choose op.expr
+                when ch: PlannedChoose
+                {
+                    if ch.alternative = null
+                        this.report_choose_left_open(ch)
+                    else
+                        this.report_open_choose_in((*ch.alternative))
+                    if ch.cases <> null
+                        for w in (*ch.cases)
+                            if w.consequent <> null
+                                this.report_open_choose_in((*w.consequent))
+                }
+                when iff: PlannedIf
+                {
+                    if iff.consequent <> null
+                        this.report_open_choose_in((*iff.consequent))
+                    if iff.alternative <> null
+                        this.report_open_choose_in((*iff.alternative))
+                }
+                when mt: PlannedMatch
+                {
+                    if mt.branches <> null
+                        for b in (*mt.branches)
+                            if b.consequent <> null
+                                this.report_open_choose_in((*b.consequent))
+                    if mt.alternative <> null
+                        this.report_open_choose_in((*mt.alternative))
+                }
+                when blk: PlannedBlock
+                {
+                    if blk.statements <> null and blk.statements.length > 0
+                        this.report_open_choose_in((*blk.statements)[blk.statements.length - 1])
+                }
+                else
+                    0
+        }
+
+        ; The statement half of report_open_choose#: what an arm answers is the
+        ; operand of its last action.
+        procedure report_open_choose_in(mutable this: Planner, stmt: PlannedStatement)
+        {
+            choose stmt
+                when a: PlannedAction
+                {
+                    if a.target = null and a.source <> null and a.source.length = 1
+                        this.report_open_choose((*a.source)[0])
+                }
+                else
+                    0
+        }
+
+        ; report_choose_left_open#: the diagnosis itself, by the tags the arms
+        ; were given, so that a cleared or a cast name cannot fool it.
+        procedure report_choose_left_open(mutable this: Planner, ch: PlannedChoose)
+        {
+            if ch.cases = null or ch.condition = null or ch.condition.length = 0 or this.planning_template
+                return
+            let subject (*ch.condition)[ch.condition.length - 1]
+            var throwing false
+            choose subject.expr
+                when call: Call
+                    throwing := call.can_throw
+                else
+                    0
+            var union_type: PlannedType subject.result_type
+            if (union_type.name = "ref" or union_type.name = "pointer") and union_type.generics <> null and union_type.generics.length > 0
+                union_type := (*union_type.generics)[0]
+            var missing ""
+            if throwing
+            {
+                ; Error is report_throws_choose#'s
+                if this.choose_has_tag(ch, 0) = false
+                    missing := "Success"
+            }
+            else
+            {
+                let concept_ref this.when_union_concept(union_type.name)
+                if concept_ref = null
+                    return
+                var sb StringBuilder()
+                choose (*concept_ref).definition
+                    when u: scalyc.compiler.Model.Union
+                    {
+                        var i: size_t 0
+                        while i < u.variants.length
+                        {
+                            if this.choose_has_tag(ch, i) = false
+                            {
+                                if sb.get_length() > 0
+                                    sb.append ", "
+                                sb.append(u.variants[i].name)
+                            }
+                            i := i + 1
+                        }
+                    }
+                    else
+                        0
+                missing := sb.to_string()
+            }
+            if missing.length() > 0
+                this.add_diagnostic(ch.loc, String^this("this choose is a value and has none for `missing`: name every variant in a when arm, or write an else"))
+        }
+
+        function choose_has_tag(this: Planner, ch: PlannedChoose, tag: size_t) returns bool
+        {
+            for w in (*ch.cases)
+                if w.variant_index = tag
+                    return true
+            false
+        }
+
         procedure plan_choose(mutable this: Planner, mutable c: Choose) returns PlannedChoose
         {
             this.report_block_in_condition(c.condition, "choose")
@@ -29558,6 +30261,9 @@ define Planner
                 }
                 i := i + 1
             }
+
+            if is_throws_call
+                this.report_throws_choose(c)
 
             var alternative_ref: ref[PlannedStatement]? null
             if c.alternative <> null
@@ -30126,6 +30832,7 @@ define Planner
                 let lone_ptr planned_value.get 0
                 if lone_ptr <> null and Planner.operand_is_value_join((*lone_ptr))
                 {
+                    this.report_open_value((*lone_ptr))
                     let settled this.settle_value_arms((*lone_ptr), (*lone_ptr).result_type, false)
                     var settled_arr Array[PlannedOperand]()
                     settled_arr.add settled
@@ -33219,6 +33926,7 @@ define Planner
                     this.pop_scope()
                     scopes := scopes - 1
                 }
+                this.report_condition(right, name.as_slice())
                 let other this.collapse_operand_sequence(this.plan_operands(protocol.lazy_other[entry as size_t]))
                 let bool_ty Planner.make_bool_type()
                 var cond_holder Vector[PlannedOperand](1)
@@ -34321,6 +35029,36 @@ define Planner
             this.add_diagnostic(at, String^this(msg))
         }
 
+        ; names_delegate_field#: does `path` (`r.act`) lead from a local, or
+        ; from a field of the record being planned, over fields to one that
+        ; holds a closure? That is a value to bind; taken for a method, the
+        ; closure made of it called the record's bytes (138).
+        procedure names_delegate_field(mutable this: Planner, path: Vector[String]) returns bool
+        {
+            var at: PlannedType Planner.make_void_type()
+            var next: size_t 0
+            let base this.lookup_local_binding(path[0])
+            if base <> null
+            {
+                at := base.binding_type
+                next := 1
+            }
+            else if current_structure_name <> null
+                at := PlannedType(Span(0, 0), String((*current_structure_name)), "", null, Lifetime.Unspecified(Unspecified()), null, "", null)
+            else
+                return false
+            while next < path.length
+            {
+                let field this.lookup_property(Planner.pointee_name(at), path[next])
+                if field = null or field.type = null
+                    return false
+                var written: Type (*field.type)
+                at := this.plan_type(written)
+                next := next + 1
+            }
+            this.is_delegate_type(at.name)
+        }
+
         ; delegate_binding#: `let g: Callback <lambda>` -- the closure of the
         ; lambda monomorphized against the delegate's signature, a value g holds
         procedure delegate_binding(mutable this: Planner, mutable b: Binding, mutable del_name: String, mutable dl: Lambda) returns PlannedBinding
@@ -34354,7 +35092,7 @@ define Planner
                 this.define_local((*b.item.name), del_pt, b.binding_type = "var", false)
                 ; Track it as a stack closure for escape
                 ; checking (returning it would dangle).
-                local_closure_names.add(String((*b.item.name)))
+                local_closure_names.add(this.closure_name_key((*b.item.name)))
             }
             return PlannedBinding(b.span, b.binding_type, pitem, &op_vec)
         }
@@ -34422,7 +35160,7 @@ define Planner
                                 ; a method on a receiver (`let f: IntFn c.add`):
                                 ; the closure of the lambda that calls it on
                                 ; the receiver it captures (BareMethod)
-                                if dpath.length >= 2 and dft.generics = null
+                                if dpath.length >= 2 and dft.generics = null and this.names_delegate_field(dpath) = false
                                 {
                                     let mdparams this.delegate_param_types(del_name)
                                     var mlm this.function_lambda(dpath, mdparams.length, b.span)
@@ -34960,17 +35698,7 @@ define Planner
                     this.report_ambiguous_bare_variant(collapsed)
                 if is_stack_array_decl = false
                 {
-                    let init_unknown this.unknown_identifier_name(collapsed)
-                    if init_unknown.get_length() > 0
-                    {
-                        var bsb StringBuilder()
-                        bsb.append "unknown identifier: "
-                        bsb.append init_unknown
-                        let bvis this.use_vis_hint(init_unknown)
-                        if bvis.get_length() > 0
-                            bsb.append bvis
-                        this.add_diagnostic(collapsed.loc, bsb.to_string())
-                    }
+                    this.report_valueless_name(collapsed)
                 }
             }
 
@@ -34995,6 +35723,7 @@ define Planner
 
             ; A value `if`/`match`/block as the initializer: its arms agree on
             ; one type first (settle_value_arms#).
+            this.report_open_value(collapsed)
             if planned_item.item_type <> null
                 collapsed := this.settle_value_arms(collapsed, (*planned_item.item_type), true)
             else
@@ -35114,6 +35843,10 @@ define Planner
                         scope_type := stamped
                     }
                 this.define_local(n, scope_type, b.binding_type.equals "var", false)
+                ; a closure of this frame under a second name, or a record that
+                ; holds one: it dies with the frame as well
+                if this.operand_is_stack_closure(collapsed)
+                    local_closure_names.add(this.closure_name_key(n))
             }
 
             ; s93: only include the collapsed operand when there's an
@@ -35370,7 +36103,12 @@ define Planner
                     if this.is_bare_variant_start(vc.loc.start) = false
                         return op
                     if vc.union_type.mangled_name = target.mangled_name
-                        return op
+                    {
+                        if vc.value = null
+                            return op
+                        let kept PlannedVariantConstruction(vc.loc, vc.union_type, vc.variant_name, vc.variant_tag, this.fit_variant_payload(vc.union_type, vc.variant_name, vc.value))
+                        return PlannedOperand^this(op.loc, PlannedExpression.VariantConstruction kept, op.member_access, op.result_type)
+                    }
                     vname := String(vc.variant_name)
                     payload := vc.value
                 }
@@ -35403,6 +36141,7 @@ define Planner
                     return op
             if has_payload <> (payload <> null)
                 return op
+            payload := this.fit_variant_payload(target, vname, payload)
             let vc2 PlannedVariantConstruction(op.loc, target, vname, tag as size_t, payload)
             PlannedOperand^this(op.loc, PlannedExpression.VariantConstruction vc2, null, target)
         }
@@ -35903,9 +36642,14 @@ define Planner
             loc: Span
         )
         {
-            if target_type.name <> "ref"
-                return
             if this.operand_is_null_constant(source) = false
+                return
+            if this.type_holds_a_value(target_type)
+            {
+                this.report_null_for_value(target_type, loc)
+                return
+            }
+            if target_type.name <> "ref"
                 return
             ; ★★★ THE EXEMPTION THAT STOOD HERE IS GONE, AND ITS REASON WAS
             ; REFUTED BEFORE IT WAS REMOVED (2026-08-24). It skipped every
@@ -35950,6 +36694,64 @@ define Planner
             sb.append "it is a raw address"
             let rmsg sb.to_string()
             this.add_diagnostic(loc, String^this(rmsg))
+        }
+
+        ; type_holds_a_value#: is a place of this type a value that cannot be
+        ; nothing -- a number, a tuple, a record or a union held by value? A
+        ; reference, a pointer, an option and a delegate can, and a type
+        ; parameter says nothing until it is bound.
+        procedure type_holds_a_value(mutable this: Planner, t: PlannedType) returns bool
+        {
+            if t.name.get_length() = 0 or t.variable <> null
+                return false
+            if t.name = "pointer" or t.name = "ref" or t.name = "Option" or Planner.is_unit_type(t)
+                return false
+            if Planner.is_type_parameter(t) or this.is_concept_parameter_name(t.name)
+                return false
+            if Planner.is_scalar_value_type_name(t.name) or t.name = "(,)"
+                return true
+            if this.is_delegate_type(t.name)
+                return false
+            let c this.lookup_concept_any(t.name)
+            if c = null
+                return false
+            choose c.definition
+                when st: Structure
+                    return true
+                when un: scalyc.compiler.Model.Union
+                    return true
+                else
+                    return false
+            false
+        }
+
+        ; report_null_for_value#: `let b: Box null` compiled, and the first
+        ; read ended the program with status 139; an `int` was filled with
+        ; the address 0. Asked at a typed binding, an assignment, a returned
+        ; value (report_null_into_ref#) and a field of a construction by
+        ; position (check_one_component_type#).
+        ; Gates xfail_null_for_value*, null_for_value_ok.
+        procedure report_null_for_value(mutable this: Planner, t: PlannedType, loc: Span)
+        {
+            let tname Planner.get_readable_name(t)
+            var sb StringBuilder()
+            sb.append "null for a value: "
+            sb.append tname
+            sb.append " is held by value and cannot be nothing"
+            if t.name = "Slice"
+            {
+                sb.append " - an empty view is written "
+                sb.append tname
+                sb.append "()"
+            }
+            else
+            {
+                sb.append " - a place that may hold nothing is declared ref["
+                sb.append tname
+                sb.append "]?"
+            }
+            let nmsg sb.to_string()
+            this.add_diagnostic(loc, String^this(nmsg))
         }
 
         ; operand_is_null_through_casts#: a bare `null` LITERAL, seen through
@@ -37151,6 +37953,89 @@ define Planner
             this.type_conforms_as_variant(inner, source_type)
         }
 
+        ; A target that is a VALUE of its own -- a constant, what an operator
+        ; or a routine answers -- has no place a store could reach; the
+        ; statement did nothing at rc 0 (`five() := 6`, `LIMIT := 5`,
+        ; `map["Ada"] := 37`). A routine's `ref[T]` or `pointer[T]` is stored
+        ; through, and so is a field of what the reference refers to; a field
+        ; of a record answered by value has no address in the emitter. An
+        ; option over one is not: the emitter's store has no arm for it, and
+        ; whether there is a place is what the option leaves open.
+        procedure report_placeless_target(mutable this: Planner, target: PlannedOperand)
+        {
+            if this.planning_template or this.said_inside(target.loc.start)
+                return
+            let constant this.constant_global_under(target)
+            if constant.get_length() > 0
+            {
+                this.add_diagnostic(target.loc, String^this("cannot assign to `constant`: it is a constant - declare it 'mutable' to change it"))
+                return
+            }
+            var chain false
+            if target.member_access <> null
+            {
+                let hops (*target.member_access)
+                chain := hops.length > 0
+            }
+            choose target.expr
+                when k: scalyc.compiler.Plan.PlannedConstant
+                    this.add_diagnostic(target.loc, String^this("cannot assign to a constant: it is a value and no place"))
+                when call: PlannedCall
+                {
+                    if call.name = "*" or call.name = "[]" and Planner.planned_type_is_slot(call.result_type) = false
+                        return
+                    let slot Planner.planned_type_is_slot(call.result_type)
+                    var who "'`call.name`'"
+                    if call.name = "[]"
+                        who := "the subscript"
+                    if chain
+                    {
+                        if slot = false
+                            this.add_diagnostic(target.loc, String^this("cannot assign to a field of what `who` answers: it is a value of its own and gone after the statement - bind it to a 'var' and assign there"))
+                        return
+                    }
+                    if slot = false
+                    {
+                        this.add_diagnostic(target.loc, String^this("cannot assign to what `who` answers: it is a value and no place"))
+                        return
+                    }
+                    if call.result_type.name = "Option"
+                        this.add_diagnostic(target.loc, String^this("cannot assign through what `who` answers: there may be nothing there - bind it, test it and write through it (let r x, if r <> null, *r := value)"))
+                }
+                else
+                    0
+        }
+
+        ; the constant a target is, or an element of which it is, or ""
+        function constant_global_under(this: Planner, target: PlannedOperand) returns String
+        {
+            var op target
+            while true
+            {
+                choose op.expr
+                    when g: PlannedGlobalRef
+                    {
+                        let found this.lookup_global(g.name)
+                        if found <> null and found.is_mutable = false
+                            return String(g.name)
+                        return String("")
+                    }
+                    when call: PlannedCall
+                    {
+                        if call.is_operator = false or call.args = null
+                            return String("")
+                        if call.name <> "*" and call.name <> "[]" and call.name <> "+"
+                            return String("")
+                        let args (*call.args)
+                        if args.length = 0
+                            return String("")
+                        op := args[0]
+                    }
+                    else
+                        return String("")
+            }
+        }
+
         ; report_unassignable_ref_target#: a `set` whose target is a
         ; NON-MUTABLE reference and whose source stores through nothing.
         ;
@@ -37296,6 +38181,22 @@ define Planner
             true
         }
 
+        ; report_null_returned#: a bare `null` as an arm or the last value of
+        ; what a routine answers, where the routine answers a value.
+        procedure report_null_returned(mutable this: Planner, rt: PlannedType, op: PlannedOperand)
+        {
+            if this.operand_is_null_constant(op) or this.type_holds_a_value(rt) = false
+                return
+            var leaves Array[PlannedOperand]()
+            if this.collect_value_leaves(op, leaves) = false
+                return
+            for leaf in leaves
+            {
+                if this.operand_is_null_constant(leaf)
+                    this.report_null_for_value(rt, leaf.loc)
+            }
+        }
+
         ; report_return_narrowing#: the two RETURN positions ask what a
         ; binding, a `:=` and an argument ask (report_integer_narrowing#).
         ; Until 2026-11-10 neither did: `returns i32 { return big }` with an
@@ -37306,6 +38207,7 @@ define Planner
         ; hold, so the arm that MADE the value wide is asked first.
         procedure report_return_narrowing(mutable this: Planner, rt: PlannedType, op: PlannedOperand)
         {
+            this.report_null_returned(rt, op)
             if Planner.is_integer_type(Planner.normalize_type_name(rt.name)) = false
                 return
             var leaves Array[PlannedOperand]()
@@ -37894,6 +38796,22 @@ define Planner
                 this.add_diagnostic(rhs.loc, String^this("`op_name` takes bools, and its right operand is `rhs.result_type.name`: the bitwise operator is `bitwise`"))
         }
 
+        ; `&`, `|` and `xor` between a bool and a number have no meaning of
+        ; their own: `6 xor true` came out with no type, which every
+        ; declaration accepted, and as a condition it was true. Said at the
+        ; number.
+        procedure report_bool_beside_number(mutable this: Planner, lhs: PlannedOperand, rhs: PlannedOperand, op_name: String)
+        {
+            if this.planning_template
+                return
+            if op_name <> "&" and op_name <> "|" and op_name <> "xor"
+                return
+            if lhs.result_type.name = "bool" and Planner.is_number_type(rhs.result_type.name)
+                this.add_diagnostic(rhs.loc, String^this("`op_name` between a bool and `rhs.result_type.name`: compare the number (x <> 0)"))
+            if rhs.result_type.name = "bool" and Planner.is_number_type(lhs.result_type.name)
+                this.add_diagnostic(lhs.loc, String^this("`op_name` between `lhs.result_type.name` and a bool: compare the number (x <> 0)"))
+        }
+
         ; an integer or a floating-point type
         function is_number_type(name: String) returns bool
             Planner.is_integer_type(name) or name = "float" or name = "double" or name = "f32" or name = "f64"
@@ -38309,6 +39227,37 @@ define Planner
             this.report_arg_types_from(f, lookup_st.name, method_name, arg_types, arg_ops, loc, param_start)
         }
 
+        ; is_optional_number#: `ref[int]?` -- an option of a reference to a
+        ; number, a bool or a char.
+        function is_optional_number(t: PlannedType) returns bool
+        {
+            if Planner.planned_type_is_npo_ref(t) = false
+                return false
+            let gens (*t.generics)
+            var pointee: PlannedType gens[0]
+            if Planner.type_strip_one_reference(gens[0], &pointee) = false
+                return false
+            Planner.is_scalar_value_type_name(pointee.name)
+        }
+
+        ; report_optional_number#: `sb.append(v.get(0))`, and an interpolation
+        ; of it, which is that call: one character of the address was written.
+        ; A `ref[int]` is read where its number is wanted, a `ref[int]?` never,
+        ; since it may be nothing. Gates xfail_optional_number_append,
+        ; xfail_optional_number_method, optional_number_ok.
+        procedure report_optional_number(mutable this: Planner, arg_type: PlannedType, method_name: String, loc: Span)
+        {
+            let aname Planner.get_readable_name(arg_type)
+            var sb StringBuilder()
+            sb.append "optional reference where a number is wanted: "
+            sb.append aname
+            sb.append " may be nothing, and "
+            sb.append method_name
+            sb.append " takes the number itself - test it against null and read it with a star (*r)"
+            let omsg sb.to_string()
+            this.add_diagnostic(loc, String^this(omsg))
+        }
+
         ; The judge of report_method_arg_types#, for a parameter list that
         ; starts at `param_start`: 1 for a method (its `this` is the receiver),
         ; 0 for a QUALIFIED static or namespace call, whose arguments line up
@@ -38386,6 +39335,14 @@ define Planner
                                     ; which exists for the literal fold.
                                     if ok = false and Planner.gate_char_like(bare_p) and Planner.gate_char_like(bare_a)
                                         ok := true
+                                }
+                                ; an optional reference to a number where the
+                                ; number is wanted: nothing reads it, and the
+                                ; ADDRESS went on as the number
+                                if judge and ok and reported = false and Planner.is_optional_number(arg) and Planner.is_scalar_value_type_name(planned_p.name)
+                                {
+                                    reported := true
+                                    this.report_optional_number(arg, method_name, loc)
                                 }
                                 if ok = false
                                     if arg.name = "String"
@@ -38704,6 +39661,163 @@ define Planner
             }
         }
 
+        ; The same where the operation ends as a value of its own: a name that
+        ; resolves to nothing, or to a routine nobody calls. An ARGUMENT and a
+        ; component of a construction ask report_unknown_identifier# alone: a
+        ; routine's name is right there where the parameter is a delegate, and
+        ; the match of the call says so where it is not.
+        procedure report_valueless_name(mutable this: Planner, op: PlannedOperand)
+        {
+            this.report_unknown_identifier(op)
+            this.report_bare_routine(op)
+        }
+
+        ; A routine's bare name where a VALUE is wanted: nothing is called and
+        ; no address is taken (`&f` is the address), so there is no value, and
+        ; what stood around the name was dropped at rc 0: `if ready` ran
+        ; neither of its branches, `return ready` answered 0, `let q ready`
+        ; held nothing.
+        procedure report_bare_routine(mutable this: Planner, op: PlannedOperand)
+        {
+            if this.planning_template or op.member_access <> null or this.said_inside(op.loc.start)
+                return
+            choose op.expr
+                when t: PlannedType
+                {
+                    if this.names_bare_routine(t)
+                    {
+                        ; `&` reaches the routines at file level alone
+                        var where_it_is ""
+                        if t.name.index_of(46) < 0
+                            where_it_is := ", and its address is '&`t.name`'"
+                        this.add_diagnostic(op.loc, String^this("'`t.name`' is a function and stands here without its tuple - a call takes it: '`t.name`()'`where_it_is`"))
+                    }
+                }
+                else
+                    0
+        }
+
+        ; `&Ns.ready`: the address of a member has no reference to go by
+        ; (function_ref_candidate# knows the routines at file level), and the
+        ; statement around it was dropped.
+        procedure report_address_of_member(mutable this: Planner, op: PlannedOperand)
+        {
+            if this.planning_template or op.member_access <> null
+                return
+            choose op.expr
+                when t: PlannedType
+                {
+                    if t.name.index_of(46) >= 0 and this.names_bare_routine(t)
+                        this.add_diagnostic(op.loc, String^this("the address of '`t.name`' cannot be taken, a member has none: name a function at file level that calls it"))
+                }
+                else
+                    0
+        }
+
+        ; Was the last thing said said at this place or behind it? Then it
+        ; was said about the operation that begins here, and what is left of
+        ; that operation is not judged once more.
+        function said_inside(this: Planner, start: size_t) returns bool
+        {
+            if diagnostics.length = 0
+                return false
+            let last diagnostics[diagnostics.length - 1]
+            last.start >= start
+        }
+
+        ; does a type operand that stands as a value name a routine and
+        ; nothing else? A dotted name is a member of what it is named through
+        ; (`Ns.ready`), which is_function does not know.
+        procedure names_bare_routine(mutable this: Planner, t: PlannedType) returns bool
+        {
+            if t.generics <> null or t.name.get_length() = 0
+                return false
+            if t.name.index_of(46) >= 0
+            {
+                let path Planner.split_dotted(t.name)
+                if path.length < 2 or this.lookup_concept(t.name) <> null or this.lookup_global(t.name) <> null
+                    return false
+                let holder path[path.length - 2]
+                let member path[path.length - 1]
+                if this.lookup_variant_tag(holder, member) >= 0
+                    return false
+                if this.lookup_methods(holder, member).length > 0
+                    return true
+                let space this.lookup_namespace_concept(holder)
+                if space = null
+                    return false
+                var found Array[Function]()
+                choose space.definition
+                    when ns: Namespace
+                        this.collect_methods_in(ns.members, member, found)
+                    else
+                        0
+                return found.length > 0
+            }
+            if this.is_function(t.name) = false
+                return false
+            if Planner.is_primitive_type_name(t.name) or Planner.is_operator_name(t.name) or this.is_operator(t.name) or this.operator_by_protocol(t.name)
+                return false
+            if this.is_delegate_type(t.name)
+                return false
+            this.lookup_concept(t.name) = null and this.lookup_global(t.name) = null and this.lookup_local_binding(t.name) = null
+        }
+
+        ; A condition is a bool. Anything else was tested against zero as it
+        ; came: an integer without a word, a type's name dropped the whole
+        ; `if`, a record or a reference reached LLVM as a comparison it
+        ; refuses, without a line. `what` is the word the message begins with
+        ; ("if", "while", "not", "and", "or").
+        procedure report_condition(mutable this: Planner, op: PlannedOperand, what: Slice[u8])
+        {
+            if this.planning_template or this.said_inside(op.loc.start)
+                return
+            let t op.result_type
+            if t.name = "bool" or t.name.get_length() = 0 or Planner.is_generic_type_param_name(t.name)
+                return
+            if op.member_access = null
+                choose op.expr
+                    when named: PlannedType
+                    {
+                        if named.name.get_length() = 0
+                            return
+                        this.report_valueless_name(op)
+                        if this.said_inside(op.loc.start) = false
+                            this.add_diagnostic(op.loc, String^this("`what` takes a bool, and '`named.name`' names a type"))
+                        return
+                    }
+                    else
+                        0
+            ; `i < n as int` casts the comparison, not n
+            if op.member_access = null
+                choose op.expr
+                    when cast: PlannedAs
+                    {
+                        if cast.value <> null
+                        {
+                            let under (*cast.value)
+                            if under.result_type.name = "bool"
+                            {
+                                this.add_diagnostic(op.loc, String^this("`what` takes a bool, and this is `t.name`: a cast takes the whole operation before it, the comparison too - write a < (b as `t.name`)"))
+                                return
+                            }
+                        }
+                    }
+                    else
+                        0
+            if Planner.is_number_type(t.name)
+            {
+                this.add_diagnostic(op.loc, String^this("`what` takes a bool, and this is `t.name`: compare it (x <> 0)"))
+                return
+            }
+            if Planner.planned_type_is_slot(t)
+            {
+                this.add_diagnostic(op.loc, String^this("`what` takes a bool, and this is a reference: compare it with null (x <> null)"))
+                return
+            }
+            this.add_diagnostic(op.loc, String^this("`what` takes a bool, and this is `t.name`"))
+        }
+
         ; collapse_grouping_target#: a PARENTHESIZED `set` target is a
         ; GROUPING, not a value. `set (p).v: 55` means what `set p.v: 55`
         ; means and `set (*p).v: 77` means the store the author wrote -- but
@@ -38944,7 +40058,10 @@ define Planner
             ; slot is still pointer-shaped -- so re-reading the type reported a
             ; dropped store on a statement that stores perfectly well.
             if a.target.length > 0 and set_stores_through = false
+            {
                 this.report_unassignable_ref_target(planned_target_collapsed, planned_target_collapsed.loc)
+                this.report_placeless_target(planned_target_collapsed)
+            }
             if a.target.length > 0
                 this.report_when_binding_store(a.target)
 
@@ -38971,6 +40088,8 @@ define Planner
             ; stood before, and a no-op there): judged unsettled, `kind := if
             ; c: 4 else 1` into an i32 read as an `int` narrowed (rc 4).
             if a.target.length > 0
+                this.report_open_value(planned_source_collapsed)
+            if a.target.length > 0
                 planned_source_collapsed := this.settle_value_arms(planned_source_collapsed, planned_target_collapsed.result_type, true)
 
             ; ... and does the source conform to the target -- report_type_mismatch#.
@@ -38985,6 +40104,15 @@ define Planner
             ; that held -1 kept the upper half set (9 read back as -4294967287).
             if a.target.length > 0
                 planned_source_collapsed := this.widen_integer_operand(planned_target_collapsed.result_type, planned_source_collapsed)
+            ; a lambda literal into a place declared a delegate: the closure an
+            ; argument becomes. As it was planned it had no value, and the
+            ; assignment was left out
+            if a.target.length > 0 and this.is_delegate_type(planned_target_collapsed.result_type.name)
+            {
+                let closure this.closure_for_lambda_arg(planned_source_collapsed, planned_target_collapsed.result_type)
+                if closure <> null
+                    planned_source_collapsed := (*closure)
+            }
 
             ; Unknown identifier as the WHOLE source of a `set`: a bare
             ; single-operand RHS has no binary operator whose collapse
@@ -38996,17 +40124,7 @@ define Planner
                 planned_source_collapsed := this.retarget_bare_variant(planned_target_collapsed.result_type, planned_source_collapsed)
             if a.target.length > 0
             {
-                let src_unknown this.unknown_identifier_name(planned_source_collapsed)
-                if src_unknown.get_length() > 0
-                {
-                    var ssb StringBuilder()
-                    ssb.append "unknown identifier: "
-                    ssb.append src_unknown
-                    let svis this.use_vis_hint(src_unknown)
-                    if svis.get_length() > 0
-                        ssb.append svis
-                    this.add_diagnostic(planned_source_collapsed.loc, ssb.to_string())
-                }
+                this.report_valueless_name(planned_source_collapsed)
             }
 
             ; Double-quoted char literal as the IMPLICIT return (tail) of a
@@ -39032,7 +40150,7 @@ define Planner
             if (do_tail_check or inside_tail_value) and a.target.length = 0 and this.current_return_type <> null
                 planned_source_collapsed := this.retarget_bare_variant((*this.current_return_type), planned_source_collapsed)
             if a.target.length = 0
-                this.report_unknown_identifier(planned_source_collapsed)
+                this.report_valueless_name(planned_source_collapsed)
 
             var tail_leaves_converted: bool false
             if do_tail_check
@@ -39075,6 +40193,8 @@ define Planner
                         ; its last statement, not this operand. A no-op after
                         ; any of the three above has fired (the leaf is no
                         ; longer a literal). See convert_tail_literal#.
+                        if Planner.is_unit_type(trt) = false
+                            this.report_open_choose(planned_source_collapsed)
                         let tail_conv this.convert_tail_literal(planned_source_collapsed, trt)
                         if tail_conv <> null
                         {
@@ -39447,7 +40567,12 @@ define Planner
             ; Runs AFTER the promotion above so a promoted tail is judged by
             ; its promoted state.
             if do_tail_check and a.target.length = 0
+            {
                 this.check_tail_ref_escape(planned_source_collapsed, action_loc)
+                ; one made in the answer that nothing moved
+                if this.holds_stack_closure(planned_source_collapsed, true) and this.holds_stack_closure(planned_source_collapsed, false) = false
+                    this.add_diagnostic(action_loc, "a closure bound to a local lives on the stack frame and cannot be returned - return the lambda directly (return \\x: ...) so it is allocated on the caller's region")
+            }
 
             let result_type planned_source_collapsed.result_type
 
@@ -39914,8 +41039,14 @@ define Planner
         ; access hop) of a local bound to a stack (Lifetime.Local) closure —
         ; recorded in local_closure_names at plan_binding#. A member hop
         ; (`clo.field`) is a read THROUGH the closure, not the closure value, so
-        ; it does not qualify. Used by the CLOSURE store-escape check.
+        ; it does not qualify. Used by the CLOSURE store-escape check. So is
+        ; a lambda literal made a closure of this frame, and a record or a
+        ; variant that holds either.
         function operand_is_stack_closure(this: Planner, op: PlannedOperand) returns bool
+            this.holds_stack_closure(op, true)
+
+        ; ... `made`: also one made in `op` itself, not bound to a name
+        function holds_stack_closure(this: Planner, op: PlannedOperand, made: bool) returns bool
         {
             if op.member_access <> null
             {
@@ -39925,10 +41056,46 @@ define Planner
             }
             choose op.expr
                 when v: Variable
-                    return this.array_contains_name(local_closure_names, v.name)
+                    return this.array_contains_name(local_closure_names, this.closure_name_key(v.name))
+                when cl: PlannedClosure
+                    return made and Planner.lifetime_is_local(cl.life)
+                when t: PlannedTuple
+                {
+                    if t.components = null
+                        return false
+                    for c in (*t.components)
+                    {
+                        if c.value <> null
+                        {
+                            let run (*c.value)
+                            if run.length = 1 and this.holds_stack_closure(run[0], made)
+                                return true
+                        }
+                    }
+                    return false
+                }
+                when vc: PlannedVariantConstruction
+                    return vc.value <> null and this.holds_stack_closure((*vc.value), made)
                 else
                     return false
             false
+        }
+
+        ; closure_name_key#: a name of local_closure_names, with the scope it
+        ; stands in: a generic body planned in the middle of a routine has
+        ; names of its own (scope_isolation_base), and an `s` there is not
+        ; the `s` here
+        function closure_name_key(this: Planner, name: String) returns String
+            "`scope_isolation_base`:`name`"
+
+        ; closure_moved#: a closure of this frame, made on `life`'s page
+        ; instead, with what it captured
+        procedure closure_moved(mutable this: Planner, op: PlannedOperand, cl: PlannedClosure, life: Lifetime) returns ref[PlannedOperand]?
+        {
+            if Planner.lifetime_is_local(cl.life) = false
+                return null
+            let moved PlannedClosure(cl.loc, cl.thunk_name, cl.real_name, cl.closure_type_name, cl.captures, cl.capture_types, cl.param_types, cl.return_type, cl.fn_type, life)
+            PlannedOperand^this(op.loc, PlannedExpression.Closure moved, op.member_access, op.result_type)
         }
 
         ; target_is_frame_external: true when a store TARGET writes into memory
@@ -53478,6 +54645,11 @@ define Planner
 
         procedure restamp_operand_life(mutable this: Planner, op: PlannedOperand, new_life: Lifetime) returns ref[PlannedOperand]?
         {
+            choose op.expr
+                when cl: PlannedClosure
+                    return this.closure_moved(op, cl, new_life)
+                else
+                    0
             if Planner.result_owns_page_guts(op.result_type) = false
                 return null
             choose op.expr
@@ -53764,6 +54936,8 @@ define Planner
         procedure promote_escaping_guts(mutable this: Planner, op: PlannedOperand, new_life: Lifetime) returns ref[PlannedOperand]?
         {
             choose op.expr
+                when cl: PlannedClosure
+                    return this.closure_moved(op, cl, new_life)
                 when c: PlannedCall
                 {
                     if c.is_operator
@@ -53956,6 +55130,14 @@ define Planner
             ; page — wrong and emission-changing. A real local-page allocation
             ; carries Local life; a stack value carries Unspecified and must
             ; stay stack.
+            if this.holds_stack_closure(op, true)
+            {
+                ; a closure made in the answer, bare or in a record that stays
+                ; a stack value: the closure moves, the record does not
+                let moved this.promote_escaping_guts(op, new_life)
+                if moved <> null
+                    return moved
+            }
             if this.operand_is_local_page_construction(op)
             {
                 let direct this.restamp_operand_life(op, new_life)
@@ -54938,6 +56120,8 @@ define Planner
                 return op
             if has_target and Planner.is_unit_type(target)
                 return op
+            if Planner.is_unit_type(op.result_type) = false
+                this.report_open_choose(op)
             var leaves Array[PlannedOperand]()
             if this.collect_value_leaves(op, leaves) = false
                 return op
@@ -55068,7 +56252,9 @@ define Planner
             ; a closure bound to a local, answered as the body's last expression
             ; or in a record: behind `return` it was refused, here it left the
             ; routine with its frame
-            if this.operand_is_stack_closure(op)
+            ; (one made in the answer itself is moved to the caller's page:
+            ; judged behind that, at the return and at the body's end)
+            if this.holds_stack_closure(op, false)
             {
                 this.add_diagnostic(loc, "a closure bound to a local lives on the stack frame and cannot be returned - return the lambda directly (return \\x: ...) so it is allocated on the caller's region")
                 return
@@ -55199,7 +56385,9 @@ define Planner
             ; same shape), so it belongs on the same traversal: this visitor
             ; already recurses over variant payloads, choose/if/match arms and a
             ; block's last statement, and already runs on the implicit tail.
-            if this.current_return_type <> null
+            ; (a value is judged leaf by leaf, report_null_returned#: this
+            ; visitor walks the arguments of a construction as well)
+            if this.current_return_type <> null and this.type_holds_a_value((*this.current_return_type)) = false
                 this.report_null_into_ref((*this.current_return_type), op, op.loc)
 
             ; Leaf: judge REFERENCES only — is_local_ref_pointer (a pointer/
@@ -55335,7 +56523,7 @@ define Planner
                                     while lci < local_closure_names.length
                                     {
                                         let lcn_ptr local_closure_names.get lci
-                                        if lcn_ptr <> null and (*lcn_ptr) = (*evn_ptr)
+                                        if lcn_ptr <> null and (*lcn_ptr) = this.closure_name_key((*evn_ptr))
                                             is_stack_closure := true
                                         lci := lci + 1
                                     }
@@ -55363,7 +56551,7 @@ define Planner
             ; either. It was found in ../tscaly/packages/tscaly by writing three
             ; `AssignmentKind*` constants that no `define` in the package
             ; declared: every gate stayed green.
-            this.report_unknown_identifier(planned_collapsed)
+            this.report_valueless_name(planned_collapsed)
 
             ; Double-quoted char literal in return position (`return "]"` in
             ; a char/u8-returning function): fold the string constant into a
@@ -55379,6 +56567,7 @@ define Planner
             if this.current_return_type <> null
             {
                 let rrt (*this.current_return_type)
+                this.report_open_value(planned_collapsed)
                 planned_collapsed := this.settle_value_arms(planned_collapsed, rrt, true)
                 var rt_is_charlike: bool false
                 if rrt.name = "char"
@@ -55556,7 +56745,33 @@ define Planner
                 let nested_promoted this.promote_escaping_guts(planned_collapsed, nested_call_life)
                 if nested_promoted <> null
                     planned_collapsed := (*nested_promoted)
+                ; a closure made in an arm of the answer
+                if Planner.operand_is_value_join(planned_collapsed)
+                {
+                    var leaves Array[PlannedOperand]()
+                    var held false
+                    if this.collect_value_leaves(planned_collapsed, leaves)
+                        for leaf in leaves
+                        {
+                            if this.holds_stack_closure(leaf, true)
+                                held := true
+                        }
+                    if held
+                    {
+                        let arms this.promote_tail_operand(planned_collapsed, nested_call_life)
+                        if arms <> null
+                            planned_collapsed := (*arms)
+                    }
+                }
             }
+
+            ; a record that still holds a closure of this frame
+            choose planned_collapsed.expr
+                when v: Variable
+                    0
+                else
+                    if planned_flat.length > 0 and this.operand_is_stack_closure(planned_collapsed)
+                        this.add_diagnostic(r.span, "a closure bound to a local lives on the stack frame and cannot be returned - return the lambda directly (return \\x: ...) so it is allocated on the caller's region")
 
             var holder Vector[PlannedOperand](1)
             if planned_flat.length > 0
@@ -55916,6 +57131,356 @@ define Planner
                 this.add_diagnostic(op.loc, String^this("this statement is only a value and does nothing - an assignment is written 'target := value' (a ':' after a name ends the statement)"))
         }
 
+        ; A routine that returns a value answers one at the end of its body
+        ; or leaves before it. A body that ends in anything else answered 0,
+        ; or what lay in the register, at rc 0 -- `if n > 2: 1` even where
+        ; the condition holds, because an `if` without an `else` is no value.
+        procedure report_open_end(mutable this: Planner, impl: PlannedImplementation, return_type: ref[PlannedType]?, name: String)
+        {
+            if this.planning_template or return_type = null
+                return
+            let t (*return_type)
+            if Planner.is_unit_type(t) or t.name = "void"
+                return
+            choose impl
+                when a: PlannedAction
+                {
+                    var at a.loc
+                    let how this.action_open_end(a, &at)
+                    ; (said already where the end is a value's own)
+                    if how.get_length() > 0 and this.reported_at(at.start) = false
+                        this.add_diagnostic(at, String^this("'`name`' returns `Planner.get_readable_name(t)`, and its body can end here `how` - end every path in a value or a 'return'"))
+                }
+                else
+                    0
+        }
+
+        function reported_at(this: Planner, start: size_t) returns bool
+        {
+            var i: size_t 0
+            while i < diagnostics.length
+            {
+                let d diagnostics[i]
+                if d.start = start
+                    return true
+                i := i + 1
+            }
+            false
+        }
+
+        ; The same where the value is taken: `let size if n > 2: 1` has none
+        ; where the condition is false. It was noticed in the emitter alone,
+        ; status 14 without a line.
+        procedure report_open_value(mutable this: Planner, op: PlannedOperand)
+        {
+            if this.planning_template or op.member_access <> null or Planner.operand_is_value_join(op) = false
+                return
+            var ops Vector[PlannedOperand](1)
+            ops.put(0, op)
+            var at op.loc
+            let how this.action_open_end(PlannedAction(op.loc, &ops, null, op.result_type), &at)
+            ; a unit is a value and may be kept
+            if how = "in a call that answers nothing" and Planner.is_unit_type(op.result_type)
+                return
+            if how.get_length() > 0 and this.reported_at(at.start) = false
+                this.add_diagnostic(at, String^this("this value can end here `how` - every path of a value answers one"))
+        }
+
+        ; how a statement at the end of a body can end without a value, or ""
+        ; where it answers one or leaves; `at` is the place then. A `try` and
+        ; the missing `else` of a `choose` are not judged here.
+        procedure statement_open_end(mutable this: Planner, s: PlannedStatement, mutable at: ref[Span]) returns String
+        {
+            choose s
+                when a: PlannedAction
+                    return this.action_open_end(a, at)
+                when b: PlannedBinding
+                {
+                    at := b.loc
+                    return "in a binding"
+                }
+                else
+                    0
+            ""
+        }
+
+        procedure action_open_end(mutable this: Planner, a: PlannedAction, mutable at: ref[Span]) returns String
+        {
+            if a.target <> null
+            {
+                let target (*a.target)
+                if target.length > 0
+                {
+                    at := a.loc
+                    return "in an assignment"
+                }
+            }
+            if a.source = null
+                return ""
+            let source (*a.source)
+            if source.length <> 1 or source[0].member_access <> null
+                return ""
+            let op source[0]
+            choose op.expr
+                when i: PlannedIf
+                {
+                    if i.consequent = null
+                        return ""
+                    if i.alternative = null
+                    {
+                        at := i.loc
+                        return "in an 'if' without an 'else'"
+                    }
+                    let first this.statement_open_end((*i.consequent), at)
+                    if first.get_length() > 0
+                        return first
+                    return this.statement_open_end((*i.alternative), at)
+                }
+                when b: PlannedBlock
+                {
+                    if b.statements = null
+                        return ""
+                    let stmts (*b.statements)
+                    if stmts.length = 0
+                    {
+                        at := b.loc
+                        return "in an empty block"
+                    }
+                    return this.statement_open_end(stmts[stmts.length - 1], at)
+                }
+                when m: PlannedMatch
+                {
+                    if m.branches <> null
+                    {
+                        let branches (*m.branches)
+                        var k: size_t 0
+                        while k < branches.length
+                        {
+                            let consequent branches[k].consequent
+                            if consequent <> null
+                            {
+                                let how this.statement_open_end((*consequent), at)
+                                if how.get_length() > 0
+                                    return how
+                            }
+                            k := k + 1
+                        }
+                    }
+                    if m.alternative = null
+                    {
+                        at := m.loc
+                        return "in a 'match' without an 'else'"
+                    }
+                    return this.statement_open_end((*m.alternative), at)
+                }
+                when c: PlannedChoose
+                {
+                    if c.cases <> null
+                    {
+                        let cases (*c.cases)
+                        var k: size_t 0
+                        while k < cases.length
+                        {
+                            let consequent cases[k].consequent
+                            if consequent <> null
+                            {
+                                let how this.statement_open_end((*consequent), at)
+                                if how.get_length() > 0
+                                    return how
+                            }
+                            k := k + 1
+                        }
+                    }
+                    if c.alternative = null
+                        return ""
+                    return this.statement_open_end((*c.alternative), at)
+                }
+                when f: PlannedFor
+                {
+                    at := f.loc
+                    return "behind a loop"
+                }
+                when w: PlannedWhile
+                {
+                    var forever false
+                    if w.cond.operation <> null
+                    {
+                        let tested (*w.cond.operation)
+                        if tested.length = 1
+                            forever := Planner.planned_is_bool(tested[0], true)
+                    }
+                    if forever and this.action_contains_break(w.body, 1, w.loop_label) = false
+                        return ""
+                    at := w.loc
+                    return "behind a loop"
+                }
+                when r: PlannedRepeat
+                {
+                    if Planner.is_unit_type(r.value_type) = false or this.action_contains_break(r.body, 1, r.loop_label) = false
+                        return ""
+                    at := r.loc
+                    return "behind a loop"
+                }
+                when call: PlannedCall
+                {
+                    if Planner.is_unit_type(call.result_type) and Planner.operand_is_noreturn_call(op) = false
+                    {
+                        at := op.loc
+                        return "in a call that answers nothing"
+                    }
+                }
+                else
+                    0
+            ""
+        }
+
+        ; What a statement leaves behind where nobody takes it: the last
+        ; value of a branch of an `if`, a `match` or a `choose` in the middle
+        ; of a body, and of a loop's body wherever the loop stands. Computed
+        ; and dropped at rc 0 (`if n < 0: 0 - 1` in front of a last value was
+        ; meant as `return 0 - 1`). The number 0 is let pass: `else 0` is how
+        ; an arm that does nothing is written.
+        procedure report_dropped_value(mutable this: Planner, stmt: PlannedStatement)
+        {
+            choose stmt
+                when a: PlannedAction
+                    this.report_dropped_action(a)
+                else
+                    0
+        }
+
+        procedure report_dropped_action(mutable this: Planner, a: PlannedAction)
+        {
+            if this.planning_template or a.target <> null or a.source = null
+                return
+            let source (*a.source)
+            if source.length <> 1 or source[0].member_access <> null
+                return
+            choose source[0].expr
+                when i: PlannedIf
+                {
+                    if i.consequent <> null
+                        this.report_dropped_leaf((*i.consequent))
+                    if i.alternative <> null
+                        this.report_dropped_leaf((*i.alternative))
+                }
+                when b: PlannedBlock
+                {
+                    if b.statements <> null
+                    {
+                        let stmts (*b.statements)
+                        if stmts.length > 0
+                            this.report_dropped_leaf(stmts[stmts.length - 1])
+                    }
+                }
+                when m: PlannedMatch
+                {
+                    if m.branches <> null
+                    {
+                        let branches (*m.branches)
+                        var k: size_t 0
+                        while k < branches.length
+                        {
+                            let consequent branches[k].consequent
+                            if consequent <> null
+                                this.report_dropped_leaf((*consequent))
+                            k := k + 1
+                        }
+                    }
+                    if m.alternative <> null
+                        this.report_dropped_leaf((*m.alternative))
+                }
+                when c: PlannedChoose
+                {
+                    if c.cases <> null
+                    {
+                        let cases (*c.cases)
+                        var k: size_t 0
+                        while k < cases.length
+                        {
+                            let consequent cases[k].consequent
+                            if consequent <> null
+                                this.report_dropped_leaf((*consequent))
+                            k := k + 1
+                        }
+                    }
+                    if c.alternative <> null
+                        this.report_dropped_leaf((*c.alternative))
+                }
+                else
+                    0
+        }
+
+        procedure report_dropped_leaf(mutable this: Planner, stmt: PlannedStatement)
+        {
+            if Planner.statement_is_zero(stmt)
+                return
+            choose stmt
+                when a: PlannedAction
+                {
+                    if a.target = null and a.source <> null and this.planning_template = false
+                    {
+                        let source (*a.source)
+                        if source.length = 1 and Planner.operand_is_only_value(source[0])
+                        {
+                            this.add_diagnostic(source[0].loc, String^this("this value is dropped: a branch in the middle of a body and the body of a loop answer nothing - write 'return' to answer it, 'target := value' to keep it"))
+                            return
+                        }
+                    }
+                }
+                else
+                    0
+            this.report_effect_free_statement(stmt)
+            this.report_dropped_value(stmt)
+        }
+
+        ; a name, a constant, or what an operator answers; a comparison with
+        ; `=` is left to report_effect_free_statement#, which says what was
+        ; probably meant
+        function operand_is_only_value(op: PlannedOperand) returns bool
+        {
+            if op.member_access <> null
+                return false
+            choose op.expr
+                when v: Variable
+                    return true
+                when k: scalyc.compiler.Plan.PlannedConstant
+                    return true
+                when g: GlobalRef
+                    return true
+                when call: PlannedCall
+                    return call.is_operator and call.name <> "="
+                else
+                    return false
+            false
+        }
+
+        ; the statement `0`
+        function statement_is_zero(stmt: PlannedStatement) returns bool
+        {
+            choose stmt
+                when a: PlannedAction
+                {
+                    if a.target <> null or a.source = null
+                        return false
+                    let source (*a.source)
+                    if source.length <> 1 or source[0].member_access <> null
+                        return false
+                    choose source[0].expr
+                        when c: scalyc.compiler.Plan.PlannedConstant
+                            choose c.value
+                                when n: IntegerConstant
+                                    return n.value = 0
+                                else
+                                    return false
+                        else
+                            return false
+                }
+                else
+                    return false
+            false
+        }
+
         procedure report_effect_free_statement(mutable this: Planner, stmt: PlannedStatement)
         {
             choose stmt
@@ -55969,7 +57534,9 @@ define Planner
         ; A call to a NORETURN extern leaves the block as surely as a `return`
         ; does, and the ports write the guard that way: `if peer = null exit 3`.
         ; The list is the emitter's own (Emitter.mark_noreturn_callee) -- the
-        ; two must name the same three functions, or one of them is guessing.
+        ; two must name the same functions, or one of them is guessing: C's
+        ; three, and the runtime's traps (root_pages.scaly), which end the
+        ; program or jump to a catch point.
         function operand_is_noreturn_call(op: PlannedOperand) returns bool
         {
             if op.member_access <> null
@@ -55977,8 +57544,16 @@ define Planner
             choose op.expr
                 when nc: scalyc.compiler.Plan.PlannedCall
                 {
-                    if nc.name = "exit" or nc.name = "abort" or nc.name = "_exit"
-                        return true
+                    let callee nc.name
+                    match callee
+                        case "exit" case "abort" case "_exit"
+                            return true
+                        case "scaly_panic_oob" case "scaly_panic_null" case "scaly_panic_region"
+                            return true
+                        case "scaly_panic_size" case "scaly_panic_string" case "scaly_panic_oom"
+                            return true
+                        case "scaly_panic_resource" case "scaly_panic_deadlock" case "scaly_panic_again"
+                            return true
                     return false
                 }
                 else
@@ -55998,7 +57573,14 @@ define Planner
         ; narrowing. Over-conservative in the one direction that only ever
         ; costs a diagnostic, where the other costs a null deref.
         ; ================================================================
-        function ops_contain_break(this: Planner, ops_ref: ref[Vector[PlannedOperand]]?) returns bool
+        ; `reach` says which breaks count: 0 any at all, 1 those that leave
+        ; the loop whose body is walked (its `label`, "" where it has none),
+        ; 2 the same from inside a loop nested in it, where only the label
+        ; reaches out.
+        function break_reach_inside(reach: size_t) returns size_t
+            if reach = 0: 0 as size_t else 2 as size_t
+
+        function ops_contain_break(this: Planner, ops_ref: ref[Vector[PlannedOperand]]?, reach: size_t, loop_name: String) returns bool
         {
             if ops_ref = null
                 return false
@@ -56007,14 +57589,14 @@ define Planner
             while ob_i < ob_ops.length
             {
                 let ob_p ob_ops.get ob_i
-                if ob_p <> null and this.operand_contains_break((*ob_p))
+                if ob_p <> null and this.operand_contains_break((*ob_p), reach, loop_name)
                     return true
                 ob_i := ob_i + 1
             }
             false
         }
 
-        function stmts_contain_break(this: Planner, stmts_ref: ref[Vector[PlannedStatement]]?) returns bool
+        function stmts_contain_break(this: Planner, stmts_ref: ref[Vector[PlannedStatement]]?, reach: size_t, loop_name: String) returns bool
         {
             if stmts_ref = null
                 return false
@@ -56023,21 +57605,21 @@ define Planner
             while sb_i < sb_st.length
             {
                 let sb_p sb_st.get sb_i
-                if sb_p <> null and this.statement_contains_break(sb_p as ref[PlannedStatement])
+                if sb_p <> null and this.statement_contains_break(sb_p as ref[PlannedStatement], reach, loop_name)
                     return true
                 sb_i := sb_i + 1
             }
             false
         }
 
-        function stmt_opt_contains_break(this: Planner, st_ref: ref[PlannedStatement]?) returns bool
+        function stmt_opt_contains_break(this: Planner, st_ref: ref[PlannedStatement]?, reach: size_t, loop_name: String) returns bool
         {
             if st_ref = null
                 return false
-            this.statement_contains_break(st_ref as ref[PlannedStatement])
+            this.statement_contains_break(st_ref as ref[PlannedStatement], reach, loop_name)
         }
 
-        function components_contain_break(this: Planner, c_ref: ref[Vector[PlannedComponent]]?) returns bool
+        function components_contain_break(this: Planner, c_ref: ref[Vector[PlannedComponent]]?, reach: size_t, loop_name: String) returns bool
         {
             if c_ref = null
                 return false
@@ -56046,21 +57628,21 @@ define Planner
             while cb_i < cb_c.length
             {
                 let cb_p cb_c.get cb_i
-                if cb_p <> null and this.ops_contain_break(cb_p.value)
+                if cb_p <> null and this.ops_contain_break(cb_p.value, reach, loop_name)
                     return true
                 cb_i := cb_i + 1
             }
             false
         }
 
-        function action_contains_break(this: Planner, a: PlannedAction) returns bool
+        function action_contains_break(this: Planner, a: PlannedAction, reach: size_t, loop_name: String) returns bool
         {
-            if this.ops_contain_break(a.source)
+            if this.ops_contain_break(a.source, reach, loop_name)
                 return true
-            this.ops_contain_break(a.target)
+            this.ops_contain_break(a.target, reach, loop_name)
         }
 
-        function whens_contain_break(this: Planner, w_ref: ref[Vector[PlannedWhen]]?) returns bool
+        function whens_contain_break(this: Planner, w_ref: ref[Vector[PlannedWhen]]?, reach: size_t, loop_name: String) returns bool
         {
             if w_ref = null
                 return false
@@ -56069,14 +57651,14 @@ define Planner
             while wb_i < wb_w.length
             {
                 let wb_p wb_w.get wb_i
-                if wb_p <> null and this.stmt_opt_contains_break(wb_p.consequent)
+                if wb_p <> null and this.stmt_opt_contains_break(wb_p.consequent, reach, loop_name)
                     return true
                 wb_i := wb_i + 1
             }
             false
         }
 
-        function branches_contain_break(this: Planner, b_ref: ref[Vector[PlannedBranch]]?) returns bool
+        function branches_contain_break(this: Planner, b_ref: ref[Vector[PlannedBranch]]?, reach: size_t, loop_name: String) returns bool
         {
             if b_ref = null
                 return false
@@ -56085,73 +57667,79 @@ define Planner
             while bb_i < bb_b.length
             {
                 let bb_p bb_b.get bb_i
-                if bb_p <> null and this.stmt_opt_contains_break(bb_p.consequent)
+                if bb_p <> null and this.stmt_opt_contains_break(bb_p.consequent, reach, loop_name)
                     return true
                 bb_i := bb_i + 1
             }
             false
         }
 
-        function statement_contains_break(this: Planner, st: ref[PlannedStatement]) returns bool
+        function statement_contains_break(this: Planner, st: ref[PlannedStatement], reach: size_t, loop_name: String) returns bool
         {
             choose st
                 when b: PlannedBreak
-                    return true
+                {
+                    if reach = 0
+                        return true
+                    if b.loop_label.get_length() > 0
+                        return b.loop_label = loop_name
+                    return reach = 1
+                }
                 when a: PlannedAction
                 {
-                    if this.ops_contain_break(a.source)
+                    if this.ops_contain_break(a.source, reach, loop_name)
                         return true
-                    return this.ops_contain_break(a.target)
+                    return this.ops_contain_break(a.target, reach, loop_name)
                 }
                 when bd: PlannedBinding
-                    return this.ops_contain_break(bd.operation)
+                    return this.ops_contain_break(bd.operation, reach, loop_name)
                 when r: PlannedReturn
-                    return this.ops_contain_break(r.result)
+                    return this.ops_contain_break(r.result, reach, loop_name)
                 when t: PlannedThrow
-                    return this.ops_contain_break(t.result)
+                    return this.ops_contain_break(t.result, reach, loop_name)
                 else
                     return false
             false
         }
 
-        function operand_contains_break(this: Planner, op: PlannedOperand) returns bool
+        function operand_contains_break(this: Planner, op: PlannedOperand, reach: size_t, loop_name: String) returns bool
         {
             choose op.expr
                 when c: scalyc.compiler.Plan.PlannedCall
-                    return this.ops_contain_break(c.args)
+                    return this.ops_contain_break(c.args, reach, loop_name)
                 when tp: scalyc.compiler.Plan.PlannedTuple
-                    return this.components_contain_break(tp.components)
+                    return this.components_contain_break(tp.components, reach, loop_name)
                 when bl: scalyc.compiler.Plan.PlannedBlock
-                    return this.stmts_contain_break(bl.statements)
+                    return this.stmts_contain_break(bl.statements, reach, loop_name)
                 when iff: scalyc.compiler.Plan.PlannedIf
                 {
-                    if this.ops_contain_break(iff.condition) or this.stmt_opt_contains_break(iff.consequent)
+                    if this.ops_contain_break(iff.condition, reach, loop_name) or this.stmt_opt_contains_break(iff.consequent, reach, loop_name)
                         return true
-                    return this.stmt_opt_contains_break(iff.alternative)
+                    return this.stmt_opt_contains_break(iff.alternative, reach, loop_name)
                 }
                 when ch: scalyc.compiler.Plan.PlannedChoose
                 {
-                    if this.whens_contain_break(ch.cases)
+                    if this.whens_contain_break(ch.cases, reach, loop_name)
                         return true
-                    return this.stmt_opt_contains_break(ch.alternative)
+                    return this.stmt_opt_contains_break(ch.alternative, reach, loop_name)
                 }
                 when mt: scalyc.compiler.Plan.PlannedMatch
                 {
-                    if this.branches_contain_break(mt.branches)
+                    if this.branches_contain_break(mt.branches, reach, loop_name)
                         return true
-                    return this.stmt_opt_contains_break(mt.alternative)
+                    return this.stmt_opt_contains_break(mt.alternative, reach, loop_name)
                 }
                 when wh: scalyc.compiler.Plan.PlannedWhile
-                    return this.action_contains_break(wh.body)
+                    return this.action_contains_break(wh.body, Planner.break_reach_inside(reach), loop_name)
                 when fr: scalyc.compiler.Plan.PlannedFor
-                    return this.action_contains_break(fr.body)
+                    return this.action_contains_break(fr.body, Planner.break_reach_inside(reach), loop_name)
                 when rp: scalyc.compiler.Plan.PlannedRepeat
-                    return this.action_contains_break(rp.body)
+                    return this.action_contains_break(rp.body, Planner.break_reach_inside(reach), loop_name)
                 when tr: scalyc.compiler.Plan.PlannedTry
                 {
-                    if this.whens_contain_break(tr.catches)
+                    if this.whens_contain_break(tr.catches, reach, loop_name)
                         return true
-                    return this.stmt_opt_contains_break(tr.alternative)
+                    return this.stmt_opt_contains_break(tr.alternative, reach, loop_name)
                 }
                 else
                     return false
@@ -56348,6 +57936,7 @@ define Planner
                         ; statement do anything at all? See
                         ; report_effect_free_statement#.
                         this.report_effect_free_statement(pl)
+                        this.report_dropped_value(pl)
                     }
                     result.put(i, pl)
 
@@ -56489,7 +58078,13 @@ define Planner
             if p.initializer <> null
             {
                 let init_ops (*p.initializer)
-                let planned_init this.plan_operands(init_ops)
+                var planned_init this.plan_operands(init_ops)
+                if planned_init.length > 0 and Planner.type_is_integer_like(prop_type)
+                {
+                    let one Vector[PlannedOperand](1)
+                    one.put(0, this.fit_integer_value(prop_type, this.collapse_operand_sequence(planned_init), "the default of `p.name`"))
+                    planned_init := one
+                }
                 var init_holder Vector[PlannedOperand](planned_init)
                 initializer_ref := &init_holder
             }
@@ -59181,6 +60776,7 @@ define Planner
                 f_has_return := true
             this.check_tail_escape := f_has_return
             let planned_impl this.plan_implementation(f.implementation)
+            this.report_open_end(planned_impl, return_type, f.name)
             this.promote_tail_return := saved_ptr
             this.check_tail_escape := saved_cte
             this.in_tail_value := saved_itv
@@ -61342,7 +62938,7 @@ define Planner
                 arr_count := Planner.global_array_count(value_holder)
                 if arr_count > 0
                 {
-                    this.prefold_array_rows(value_holder, planned_type)
+                    this.prefold_array_rows(value_holder, planned_type, name)
                     let bad_elem Planner.fold_array_elements(protocol, value_holder, planned_type)
                     if bad_elem > 0
                     {
@@ -61401,6 +62997,8 @@ define Planner
                             }
                         }
                     }
+                    if is_plain_const
+                        this.check_literal_initializer(value_holder[0], planned_type, name)
                     if is_plain_const = false
                     {
                         var folded: size_t 0

@@ -1,0 +1,8 @@
+; A store into an element of a constant array compiled and ended with a bus
+; error when the program was built.
+; xfail: cannot assign to STEPS: it is a constant
+
+define STEPS: int[] [1, 2, 3]
+
+STEPS[1] := 5
+print "`STEPS[1]`"

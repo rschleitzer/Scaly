@@ -1,0 +1,8 @@
+; A routine's bare name as a statement: nothing was called, rc 0.
+; xfail: 'go' is a function and stands here without its tuple
+
+procedure go()
+    print "went"
+
+go
+print "end"

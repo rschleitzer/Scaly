@@ -1,0 +1,11 @@
+; A literal as the payload of a variant has to fit it.
+; (what stays legal: integer_component_width.scaly)
+; xfail: the constant 300 does not fit u8
+
+define Kind union(Byte: u8, None)
+let k Kind.Byte(300)
+choose k
+    when b: Byte
+        print "`b as int`\n"
+    else
+        print "none\n"

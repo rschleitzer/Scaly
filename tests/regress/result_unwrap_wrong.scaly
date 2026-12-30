@@ -1,0 +1,25 @@
+; Regression: unwrap() of a Result that is an Error, and unwrap_error() of one
+; that is an Ok, answered undefined bytes (the value of a `choose` without the
+; arm). They stop as `x as ref[T]` over a null does, and are caught so.
+; Expected: PASS
+
+function good(r: Result[int, int]) returns int
+{
+    try let v r.unwrap()
+        when n: NullReference: return 0 - 1
+    v
+}
+
+function bad(r: Result[int, int]) returns int
+{
+    try let v r.unwrap_error()
+        when n: NullReference: return 0 - 2
+    v
+}
+
+let ok Result[int, int].Ok(5)
+let err Result[int, int].Error(6)
+if good(ok) = 5 and good(err) = 0 - 1 and bad(err) = 6 and bad(ok) = 0 - 2
+    print "PASS"
+else
+    print "FAIL"

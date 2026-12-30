@@ -1,0 +1,10 @@
+; A field of a record a call answers: a module LLVM refused, without a line.
+; xfail: cannot assign to a field of what 'made' answers
+
+define Box(var n: int)
+
+function made() returns Box
+    Box(1)
+
+made().n := 6
+print "done"

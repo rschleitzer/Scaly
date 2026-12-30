@@ -1,7 +1,7 @@
 ; An `if` without `else` has no value where its condition is false: bound, it
-; is refused (Emitter.refuse_broken_join#). Before 2026-11-10 the binding was
-; dropped and `v` read 0 at rc 0.
-; xfail: do not all answer a value of one type
+; is refused with its place (Planner.report_open_value#); the emitter's net is
+; Emitter.refuse_broken_join#.
+; xfail: this value can end here in an 'if' without an 'else'
 
 function pick(c: int, k: i32) returns int
 {

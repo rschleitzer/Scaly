@@ -1,0 +1,6 @@
+; A single literal that is the whole value of a constant was cut to its type.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the constant 300 does not fit u8, the type it is declared
+
+define TOP: u8 300
+print "`TOP as int`\n"

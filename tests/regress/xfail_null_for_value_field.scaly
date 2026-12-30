@@ -1,0 +1,8 @@
+; ... and in a field of a construction by position
+; xfail: null for a value: Box is held by value and cannot be nothing
+
+define Box (width: int)
+define Shelf (box: Box, n: int)
+
+let s Shelf(null, 3)
+print "`s.n`"

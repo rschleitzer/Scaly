@@ -1,0 +1,7 @@
+; A wider integer in a lane is a narrowing write.
+; (what stays legal: integer_component_width.scaly)
+; xfail: a lane of i32x4 narrows int into i32
+
+let big 5000000005
+let v i32x4(big, 2, 3, 4)
+print "`v[1] as int`\n"

@@ -1,0 +1,8 @@
+; `not` on a number.
+; xfail: not takes a bool, and this is int
+
+let n 3
+if not n
+    print "zero"
+else
+    print "not zero"

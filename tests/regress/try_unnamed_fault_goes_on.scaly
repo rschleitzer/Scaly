@@ -1,0 +1,99 @@
+; Regression: a failure of a kind no `when` arm names, and no `else`, was
+; caught and dropped: the program went on behind the `try` as if nothing had
+; happened. It goes to the next catch point outside now, as if the inner `try`
+; were not there -- with what it carried, counted once, the regions of the
+; routines between given back (scaly_panic_again, Emitter.emit_try_panic_catch#).
+; trap_unnamed_fault.scaly: nobody outside.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+
+define Point (var x: int)
+
+function x_of(p: ref[Point]?) returns int
+{
+    let sure p as ref[Point]
+    sure.x
+}
+
+function inner(a: Array[int], at: size_t) returns int
+{
+    let noise "a text on the page of a routine that is left: `at`"
+    try let x a[at]
+        when n: NullReference
+            return 0 - 1
+    x + noise.length() - noise.length()
+}
+
+function middle(a: Array[int], at: size_t) returns int
+{
+    try let x inner(a, at)
+        when s: SizeOverflow: return 0 - 2
+        when d: Deadlock: return 0 - 3
+    x
+}
+
+function outer(a: Array[int], at: size_t) returns int
+{
+    try let x middle(a, at)
+        when o: OutOfBounds
+            return 100 + (o.index as int) * 10 + (o.length as int)
+    x
+}
+
+function null_named(p: ref[Point]?) returns int
+{
+    try let x x_of(p)
+        when n: NullReference: return 50
+    x
+}
+
+function in_an_else(a: Array[int]) returns int
+{
+    try let x a[7]
+        else
+        {
+            try let y a[9]
+                when n: NullReference: return 1
+            return y
+        }
+    x
+}
+
+function nested(a: Array[int]) returns int
+{
+    try let x in_an_else(a)
+        when o: OutOfBounds: return o.index as int
+    x
+}
+
+procedure run() returns int
+{
+    var a Array[int]()
+    a.add(4)
+    a.add(5)
+    if outer(a, 1) <> 5
+        return 1
+    let before Region.panic_oob_count()
+    if outer(a, 3) <> 132
+        return 2
+    if Region.panic_oob_count() - before <> 1
+        return 3
+    if null_named(null) <> 50
+        return 4
+    if nested(a) <> 9
+        return 5
+    var i 0
+    while i < 200
+    {
+        if outer(a, 6) <> 162
+            return 6
+        i := i + 1
+    }
+    0
+}
+
+let answer run()
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

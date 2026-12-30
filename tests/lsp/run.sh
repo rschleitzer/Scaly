@@ -2988,6 +2988,18 @@ d = diagnose("file://" + path, src) or []
 check(len(at(d, 0)) + len(at(d, 1)) == 1, "invented-guard: the broken header is reported")
 check(at(d, 7) == [],
       "invented-guard: the call to the name the repair BLANKED is not reported")
+# ... nor may it miss what the broken line was about to say: with that line
+# blanked the body ends in an `if` without an `else`
+src = ("function sign(n: int) returns int\n"
+       "{\n"
+       "    if n < 0\n"
+       "        return -1\n"
+       "    n.\n"                              # line 4: being typed
+       "}\n")
+path = ws + "/lsp_pasterror_missing.scaly"
+open(path, "w").write(src)
+d = diagnose("file://" + path, src) or []
+check(len(d) == 1, "invented-guard: a body whose last line is unfinished is not called one without a value (%d)" % len(d))
 sys.exit(1 if failures else 0)
 PY
 rc=$?

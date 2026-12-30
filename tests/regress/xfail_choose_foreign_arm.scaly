@@ -1,0 +1,13 @@
+; Regression: an arm that names a type which is no variant of the union kept
+; tag 0 and took the first variant.
+; xfail: Detail is no variant of Shape
+
+define Detail (a: int)
+define Shape union (Circle: int, Square: int, Empty)
+
+function area(s: Shape) returns int
+    choose s
+        when d: Detail: 1
+        else 2
+
+print "`area(Shape.Circle(4))`"

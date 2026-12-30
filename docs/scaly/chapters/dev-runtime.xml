@@ -880,7 +880,8 @@ try.catch:
   ]
 
 try.unmatched:
-  br label %try.end
+  call void @_Z17scaly_panic_againv()
+  unreachable
 
 try.arm:
   call void @scaly_panic_fill(ptr %panic.payload)
@@ -1532,29 +1533,37 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
     </section>
 
     <section xml:id="dev-runtime-must-unnamed">
-      <title>A Kind No Arm Names Is Dropped Where There Is No <code>else</code></title>
-      <para><indexterm><primary><code>try</code></primary><secondary>a kind of failure no arm names</secondary></indexterm>The switch over the kind has a default. With an
+      <title>A Kind No Arm Names Goes Further Out Where There Is No <code>else</code></title>
+      <para><indexterm><primary><code>try</code></primary><secondary>a kind of failure no arm names</secondary></indexterm><indexterm><primary><function>scaly_panic_again</function></primary></indexterm>The switch over the kind has a default. With an
         <code>else</code> it is the <code>else</code>. Without one it is
-        a block that goes on behind the <code>try</code>
-        (<code>try.unmatched</code> in the listing of
-        <xref linkend="dev-runtime-failure-try"/>): the failure
-        was caught and unwound, no arm ran, and the program continues
-        with whatever the <code>try</code> was to bind, which is
-        then nothing anybody may read. The program of
-        <xref linkend="dev-runtime-failure-try"/> with one arm, for the
-        wrong kind:</para>
-      <programlisting language="scaly">    try let x third(v)
-        when e: NullReference
-            print "caught: a null"
-    print "the program goes on"
-    0</programlisting>
-      <screen>the program goes on
-0</screen>
-      <para>It is not raised again for an outer catch point, and it
-        does not end the process. A <code>try</code> with arms that
-        must not lose a failure has an <code>else</code>. The fixtures
-        that cross kinds and arms all write one, so no test holds what
-        happens without.</para>
+        <code>try.unmatched</code> in the listing of
+        <xref linkend="dev-runtime-failure-try"/>, a call of
+        <function>scaly_panic_again</function>
+        (<filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>),
+        which never returns. The failure was caught and unwound this far,
+        and goes on as if this <code>try</code> were not there: with a
+        catch point further out, <function>scaly_panic_reraise</function>
+        jumps to it with everything the failure carried, and it is not
+        counted a second time; without one, the helper of the kind speaks
+        and exits, so that the words and the status are those of a failure
+        nobody guarded. A block that ran on behind the <code>try</code>
+        instead would hand the program a binding nobody wrote, and the
+        failure would be lost without a word.</para>
+      <para>A new kind therefore gets a case in
+        <function>scaly_panic_again</function> as well, beside the places
+        of <xref linkend="dev-runtime-must-order"/>; without it the failure
+        speaks as an index out of bounds.
+        <methodname>Region.panic_again</methodname> is the same for a
+        program that uses <methodname>Region.run_guarded</methodname>, and
+        it is what keeps the routine in the image of the compiler, where a
+        program run from memory finds it
+        (<xref linkend="dev-runtime-must-jit"/>).
+        <filename>tests/regress/try_unnamed_fault_goes_on.scaly</filename>
+        holds the way to an outer catch point, the count and the regions;
+        <filename>tests/regress/trap_unnamed_fault.scaly</filename> holds
+        the end without one. What an arm may leave out where the error is
+        <emphasis>thrown</emphasis> is not decided here: the planner
+        refuses it (<xref linkend="types-errors-try"/>).</para>
     </section>
 
     <section xml:id="dev-runtime-must-arm">

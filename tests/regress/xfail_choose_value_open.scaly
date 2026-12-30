@@ -1,0 +1,16 @@
+; Regression: a `choose` used as a value that leaves a variant out and has no
+; `else`: for that variant the value was undefined, at rc 0.
+; choose_open_ok.scaly holds what stays legal.
+; xfail: this choose is a value and has none for Empty
+
+define Shape union (Circle: int, Square: int, Empty)
+
+function area(s: Shape) returns int
+{
+    let a choose s
+        when r: Circle: 3 * r * r
+        when q: Square: q * q
+    a + 1
+}
+
+print "`area(Shape.Empty)`"

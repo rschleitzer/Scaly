@@ -1,0 +1,6 @@
+; ... and the first value of a mutable global.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the constant 5000000000 does not fit i32, the type it is declared
+
+mutable count: i32 5000000000
+print "`count as int`\n"

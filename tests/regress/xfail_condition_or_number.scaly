@@ -1,0 +1,13 @@
+; The right side of `or` is put in as a branch, so the check of two numbers
+; in a logical operator did not see it.
+; xfail: or takes a bool, and this is int
+
+procedure m(b: bool, n: int)
+{
+    if b or n
+        print "yes"
+    else
+        print "no"
+}
+
+m(false, 3)

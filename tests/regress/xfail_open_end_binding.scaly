@@ -1,0 +1,9 @@
+; A body that ends in a binding answered 0.
+; xfail: 'twice' returns int, and its body can end here in a binding
+
+function twice(n: int) returns int
+{
+    let result n * 2
+}
+
+print "`twice(5)`"

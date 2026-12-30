@@ -1,0 +1,14 @@
+; A null where an init wants a Slice: the init was passed by and never ran.
+; xfail: an empty view is written Slice[u8]()
+
+define View (s: Slice[u8], n: int)
+{
+    init(s: Slice[u8], n: int)
+    {
+        this.s := s
+        this.n := n * 100
+    }
+}
+
+let v View(null, 2)
+print "`v.n`"

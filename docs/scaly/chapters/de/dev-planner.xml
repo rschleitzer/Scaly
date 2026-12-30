@@ -1182,6 +1182,39 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       stillschweigend ein anderes Programm ist. In den folgenden Regeln geht
       es deshalb darum, dass so etwas gemeldet wird.</para>
 
+    <section xml:id="dev-planner-must-cover">
+      <title>Zweige ohne ein <code>else</code> werden mit der Union verglichen</title>
+      <para><indexterm><primary><code>choose</code></primary><secondary>Zweige, die jede Variante nennen</secondary></indexterm>Der Emitter schreibt eine Verzweigung nach der Kennung, und wo kein
+        <code>else</code> steht, hat er nichts, was er hinter die Kennungen
+        setzen könnte, die kein Zweig nennt. Der Planner sorgt deshalb dafür,
+        dass es dort, wo es darauf ankommt, keine gibt:
+        <methodname>Planner.report_try_left_open</methodname> bei einem
+        <code>try</code> über einen Aufruf, der wirft,
+        <methodname>Planner.report_open_choose</methodname> bei einem
+        <code>choose</code>, dessen Wert gebraucht wird. Gefragt wird, wo Werte
+        verbraucht werden (<methodname>Planner.settle_value_arms</methodname>),
+        und am Ende eines Rumpfs, durch die Zweige jeder Verzweigung hindurch,
+        die den Wert weitergibt. Eine neue Stelle, die einen Wert verbraucht,
+        fragt ebenfalls. Ein <code>choose</code>, das eine Anweisung ist, wird
+        nicht gefragt: Es tut bei der ausgelassenen Variante nichts, und genau
+        das besagt es.</para>
+      <para>Ein Zweig, der keine Variante der Union nennt, wird abgelehnt, ob
+        der Name ein Typ ist oder nicht. Er hat keine Kennung, und die Zahl,
+        die er behielte, 0, ist die der ersten Variante. Ein
+        <code>choose</code> über einen werfenden Aufruf vergleicht den Status
+        und keine Kennung; es hat die Zweige <code>Error</code> und
+        <code>Success</code> und keinen anderen
+        (<methodname>Planner.report_throws_choose</methodname>). Bliebe die
+        Frage aus, so ließe sich jeder dieser Fälle übersetzen: Der Zweig einer
+        anderen Variante läuft mit Nutzdaten, die nicht seine sind, oder eine
+        Routine liefert Bytes, die niemand geschrieben hat. Die Testprogramme
+        sind <filename>tests/regress/xfail_try_*</filename> und
+        <filename>tests/regress/xfail_choose_*</filename>;
+        <filename>tests/regress/try_arms_cover_ok.scaly</filename> und
+        <filename>tests/regress/choose_open_ok.scaly</filename> zeigen, was
+        erlaubt bleibt.</para>
+    </section>
+
     <section xml:id="dev-planner-must-diagnostic">
       <title>Was wegfiele, ist eine Diagnose mit ihrer Stelle</title>
       <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>ein weggefallenes Konstrukt ist eine Diagnose</secondary></indexterm>Überall, wo eine Routine des Planners bei einem Konstrukt
@@ -1213,10 +1246,12 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <function>report_unknown_identifier</function>, dort aufgerufen, wo
         eine Operation als Wert endet: bei einem Argument eines Aufrufs, bei
         einem Wert in runden Klammern, bei der Quelle einer Zuweisung, bei
-        einem zurückgegebenen Wert; der Initialisierer einer Bindung und die
-        beiden Seiten eines Operators melden dasselbe in ihren eigenen
-        Routinen. Eine neue Position, an der eine zusammengefasste Operation
-        als Wert verwendet wird, ruft sie ebenfalls auf. Was als unbekannt
+        einem zurückgegebenen Wert, beim Initialisierer einer Bindung, bei
+        den beiden Seiten eines Operators. Eine neue Position, an der eine
+        zusammengefasste Operation als Wert verwendet wird, ruft sie
+        ebenfalls auf, genauer
+        <function>report_valueless_name</function>
+        (<xref linkend="dev-planner-must-condition"/>). Was als unbekannt
         zählt, entscheidet
         <function>unknown_identifier_name</function>.</para>
       <para>Das sichern
@@ -1226,6 +1261,76 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_unknown_receiver.scaly</filename>; was
         nicht gemeldet werden darf, steht in
         <filename>tests/regress/unknown_name_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-condition">
+      <title>Eine Bedingung ist ein <code>bool</code>, und der Name einer Routine ist kein Wert</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>eine Bedingung ist ein <code>bool</code></secondary></indexterm>Der Emitter vergleicht eine Bedingung mit 0, welchen Typ sie
+        auch hat, und was gar keinen Wert hat, lässt er samt beiden
+        Zweigen weg. Deshalb verlangt
+        <function>report_condition</function> von jeder Bedingung einen
+        <code>bool</code>: von der eines <code>if</code> und eines
+        <code>while</code>, vom Operanden von <code>not</code> und von
+        der verzögerten rechten Seite von <code>and</code> und
+        <code>or</code>, die als Zweig eingesetzt wird und die die Prüfung
+        zweier Zahlen in einem logischen Operator nie zu sehen bekommt.
+        Ein neues Konstrukt mit einer Bedingung ruft sie auf. Ein Typ, der
+        noch nicht bekannt ist, bleibt unbeanstandet, ebenso der Rumpf
+        einer Vorlage: Geprüft werden ihre Instanzen.</para>
+      <para>Der bloße Name einer Routine bleibt wie ein unbekannter Name
+        ein <classname>PlannedType</classname>, aber
+        <function>unknown_identifier_name</function> lässt ihn durch.
+        <function>report_valueless_name</function> lehnt beide ab und ist
+        dort aufzurufen, wo eine Operation als Wert endet. Argumente und
+        die Komponenten einer Konstruktion rufen nur
+        <function>report_unknown_identifier</function> auf: Dort ist der
+        Name einer Routine richtig, wenn ein <code>delegate</code>
+        deklariert ist, und sonst lehnt ihn die Zuordnung des Aufrufs
+        ab.</para>
+      <para>Das sichern die Testprogramme
+        <filename>tests/regress/xfail_condition_*.scaly</filename>,
+        <filename>tests/regress/xfail_routine_returned.scaly</filename>
+        und
+        <filename>tests/regress/xfail_routine_statement.scaly</filename>;
+        was erlaubt bleiben muss, steht in
+        <filename>tests/regress/condition_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-open-end">
+      <title>Ein Wert wird auf jedem Weg geliefert, und keiner fällt weg</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>ein Weg ohne Wert</secondary></indexterm>Ein Rumpf, der ohne seinen Wert endet, liefert 0 oder das, was
+        gerade im Register liegt, und der Aufrufer merkt nichts davon.
+        Deshalb geht <function>report_open_end</function> das Ende jedes
+        Rumpfs ab, der einen Wert liefert: Ein <code>if</code> oder ein
+        <code>match</code> ohne <code>else</code>, eine Bindung, eine
+        Zuweisung, ein leerer Block, ein Aufruf, der nichts liefert, und
+        eine Schleife, die ihre Bedingung oder ihr eigenes
+        <code>break</code> verlassen kann, sind kein Ende.
+        <function>report_open_value</function> fragt dasselbe, wo ein
+        Wert genommen wird: beim Initialisierer einer Bindung, bei der
+        Quelle einer Zuweisung, bei einem Argument, bei einem
+        zurückgegebenen Wert. Beide lesen
+        <function>action_open_end</function>: Eine neue Kontrollstruktur
+        bekommt dort ihren Fall, sonst endet ihr Rumpf stillschweigend.
+        Nicht beurteilt werden dort ein <code>try</code> und das fehlende
+        <code>else</code> eines <code>choose</code>.</para>
+      <para>Die andere Seite ist
+        <function>report_dropped_leaf</function>: Ein Name, eine Konstante
+        oder das Ergebnis eines Operators als Letztes in einem Zweig mitten
+        in einem Rumpf oder im Rumpf einer Schleife geht nirgendwohin. Die
+        Zahl 0 bleibt unbeanstandet, denn so wird ein Zweig geschrieben,
+        der nichts tut.</para>
+      <para>Ob ein <code>break</code> die betreffende Schleife verlässt,
+        sagt <function>action_contains_break</function> mit seinem
+        <code>reach</code>: 1 zählt nur die eigenen der Schleife, während
+        die Einengung hinter einem <code>while</code> nach jedem fragt
+        (0).</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_open_end_*.scaly</filename>,
+        <filename>tests/regress/xfail_dropped_*.scaly</filename> und
+        <filename>tests/regress/xfail_value_if_without_else.scaly</filename>;
+        was erlaubt bleiben muss, steht in
+        <filename>tests/regress/open_end_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-tuple">
@@ -1251,25 +1356,42 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         ließe die Verträglichkeit allein einen breiten Wert an eine schmale
         Stelle, und seine obere Hälfte ginge ohne ein Wort verloren. Wo ein
         Wert geschrieben wird – bei einer Bindung mit Typangabe, einer
-        Zuweisung, einem Argument, einem zurückgegebenen Wert –, lehnen
+        Zuweisung, einem Argument, einem zurückgegebenen Wert, einer
+        Komponente einer Konstruktion nach Position, dem Vorgabewert eines
+        Felds, dem Wert für die Variante einer Union, einem Element eines
+        SIMD-Vektors –, lehnen
         <function>report_integer_narrowing</function> und
         <function>report_return_narrowing</function> eine Quelle ab, die
         breiter ist als ihr Ziel, es sei denn, sie ist eine Konstante, die
         hineinpasst (sie bekommt den Typ des Ziels), oder im Quelltext steht
         die Typumwandlung. In der anderen Richtung braucht der Quelltext
         nichts; der Wert wird nach der Vorzeichenbehaftung seines eigenen
-        Typs erweitert. Eine neue Stelle, an der ein Wert unter einem
-        deklarierten Typ abgelegt wird, ruft die Prüfung mit dem Namen der
-        Position auf; mit ihm beginnt die Meldung.</para>
+        Typs erweitert. Eine Stelle, die weder Parameter noch
+        Bindung ist, ruft <function>fit_integer_value</function> auf, das
+        alles davon tut – die Konstante, die Zweige eines <code>if</code>
+        als Wert, die Prüfung und das Erweitern –, mit dem Namen der
+        Position; mit ihm beginnt die Meldung. Sonst speichert der Emitter
+        den Wert in seiner eigenen Breite: Bei einem schmalen bleibt in der
+        oberen Hälfte stehen, was dort stand, oder sie wird mit dem falschen
+        Vorzeichen gefüllt. Ein Vorgabewert wird einmal beurteilt, wo sein
+        Feld deklariert ist (<function>plan_property</function>), weil eine
+        Konstruktion, die ihn nimmt, in einer anderen Datei stehen
+        kann.</para>
       <para>Das sichern
         <filename>tests/regress/xfail_integer_narrowing_binding.scaly</filename>,
-        <filename>tests/regress/xfail_integer_narrowing_set.scaly</filename>
+        <filename>tests/regress/xfail_integer_narrowing_set.scaly</filename>,
+        <filename>tests/regress/xfail_return_narrows.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_component.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_generic.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_default.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_variant.scaly</filename>
         und
-        <filename>tests/regress/xfail_return_narrows.scaly</filename>; was
+        <filename>tests/regress/xfail_integer_narrowing_lane.scaly</filename>; was
         erlaubt bleibt, sichern
-        <filename>tests/regress/integer_width_mixing.scaly</filename>
+        <filename>tests/regress/integer_width_mixing.scaly</filename>,
+        <filename>tests/regress/return_narrowing_ok.scaly</filename>
         und
-        <filename>tests/regress/return_narrowing_ok.scaly</filename>.</para>
+        <filename>tests/regress/integer_component_width.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-refusal">
@@ -1386,6 +1508,18 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/address_of_optional_cell.scaly</filename>;
         kein Test findet eine neue Stelle, die nur nach dem Namen
         fragt.</para>
+      <para>Die Argumente einer Methode sind ein eigener Fall, denn ihre
+        Prüfung nimmt die Option und die Referenz ab, bevor sie vergleicht.
+        Eine <code>ref[int]?</code> käme durch, wo die Zahl verlangt ist,
+        und niemand liest sie: Die Adresse ginge als Zahl weiter.
+        <function>report_optional_number</function> lehnt das ab und damit
+        auch eine <code>ref[int]?</code> in einer Interpolation, die ein
+        Argument von <code>append</code> ist. Das sichern
+        <filename>tests/regress/xfail_optional_number_append.scaly</filename>
+        und
+        <filename>tests/regress/xfail_optional_number_method.scaly</filename>;
+        was erlaubt bleibt, sichert
+        <filename>tests/regress/optional_number_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-through">
@@ -1569,7 +1703,13 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         der Antwort (<function>planned_type_is_slot</function>), nicht
         nach dem Namen des Containers: Ein Indexzugriff, der eine Referenz
         oder einen Zeiger liefert, nennt eine Stelle, und der Wert kommt
-        an.</para>
+        an. Für das Übrige ist
+        <function>report_placeless_target</function> da: für eine
+        Konstante und ein Element eines konstanten Arrays, für das, was
+        ein Operator oder eine Routine als Wert liefert, für ein Feld
+        eines solchen Records und für eine Option über einer Referenz
+        (<code>map[key] := v</code>), für die der Emitter kein Speichern
+        hat.</para>
       <para>Die andere Hälfte: Ein Ziel, das eine Stelle hat, behält sie in
         jeder Schreibweise. <code>(p).x := v</code>,
         <code>(*p).x := v</code> und
@@ -1582,12 +1722,14 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       <para>Das sichern
         <filename>tests/regress/xfail_unassignable_ref_target.scaly</filename>,
         <filename>tests/regress/xfail_set_on_let_or_param.scaly</filename>,
-        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>
+        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>,
+        <filename>tests/regress/xfail_store_*.scaly</filename>
         und
         <filename>tests/regress/xfail_unknown_target_field.scaly</filename>;
         dass ein Wert ankommt, wo er ankommen muss, sichern
         <filename>tests/regress/dereffed_member_store.scaly</filename>,
-        <filename>tests/regress/cast_member_store.scaly</filename>
+        <filename>tests/regress/cast_member_store.scaly</filename>,
+        <filename>tests/regress/store_place_ok.scaly</filename>
         und
         <filename>tests/regress/subscript_assignment_ok.scaly</filename>.</para>
     </section>
@@ -1677,19 +1819,25 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         sich deshalb die Aufrufer an: Einer, der zufällig so viele Werte
         nennt, wie der Record Felder hat, lässt sich weiterhin
         kompilieren, und das <code>init</code> läuft nicht mehr.</para>
-      <para>Zweierlei geht durch, das nicht durchgehen sollte. Ein bloßes
-        <code>null</code> hat den Typ <code>pointer[void]</code>, der in
-        keinem Durchgang auf einen Parameter vom Typ
-        <code>pointer[X]</code> eines <code>init</code> passt; die Prüfung
-        von eben lässt ein solches Argument in Ruhe, und stimmt die Anzahl
-        der Argumente mit der der Felder überein, werden die Felder
-        gefüllt, und das <code>init</code> läuft nicht.
-        <code>null as pointer[X]</code> findet es. Und eine ganze Zahl,
-        die keine Konstante ist, wird nicht nach ihrer Breite gefragt
-        (<xref linkend="dev-planner-must-narrowing"/>): Ein
-        <code>int</code> geht in ein Feld vom Typ <code>i32</code>, und
-        seine obere Hälfte ist abgeschnitten, wo dasselbe Argument eines
-        <code>init</code> abgelehnt wird.</para>
+      <para>Eine Zahl bekommt den Typ ihres Felds
+        (<function>fit_number_components</function>,
+        <xref linkend="dev-planner-must-narrowing"/>).</para>
+      <para>Ein bloßes <code>null</code> hat den Typ
+        <code>pointer[void]</code>, der in keinem der Durchgänge nach Typen
+        auf einen Parameter vom Typ <code>pointer[X]</code> passt. Deshalb
+        fragt <function>find_null_initializer</function>, wo kein
+        <code>init</code> gefunden wurde, noch einmal die Operanden: Das
+        <code>null</code> selbst passt auf einen <code>pointer[X]</code>,
+        eine Variable vom Typ <code>pointer[void]</code> nicht. Verlangt
+        ein <code>init</code> mit dieser Anzahl von Parametern an seiner
+        Stelle einen Wert, wird die Konstruktion abgelehnt
+        (<function>report_null_for_value</function>); sonst würden die
+        Felder gefüllt, und das <code>init</code> liefe nicht. Dieselbe
+        Meldung steht an jeder Stelle, die einen Wert enthalten soll
+        (<function>type_holds_a_value</function>); eine Komponente für
+        einen <classname>Slice</classname> oder einen
+        <classname>String</classname> kommt durch, denn die Nullen, die sie
+        hinterlässt, sind der leere.</para>
       <para>Das sichern
         <filename>tests/regress/xfail_tuple_component_type.scaly</filename>,
         <filename>tests/regress/xfail_tuple_component_option.scaly</filename>
@@ -1699,8 +1847,42 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/tuple_component_type_ok.scaly</filename>,
         <filename>tests/regress/tuple_component_option_ok.scaly</filename>
         und
-        <filename>tests/regress/init_arity_type_ok.scaly</filename>. Für
-        die beiden Fälle, die durchgehen, gibt es keinen Test.</para>
+        <filename>tests/regress/init_arity_type_ok.scaly</filename>. Das
+        <code>null</code> sichern
+        <filename>tests/regress/null_finds_init.scaly</filename>,
+        <filename>tests/regress/null_for_value_ok.scaly</filename>,
+        <filename>tests/regress/xfail_null_for_value_field.scaly</filename>
+        und
+        <filename>tests/regress/xfail_null_for_value_init.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-closure">
+      <title>Ein Lambda wird dort zur Closure, wo ein Delegat deklariert ist</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>ein Lambda an der Stelle eines Delegaten</secondary></indexterm>Ein Lambda-Literal hat keinen eigenen Wert: Es entsteht für
+        den Delegaten, auf den es trifft. Deshalb übergibt es jede Stelle,
+        an der ein Wert unter einem deklarierten Typ geschrieben wird, an
+        <function>closure_for_lambda_arg</function>, das auch den Namen
+        einer Funktion und den einer Methode nimmt: ein Argument, eine
+        Komponente einer Konstruktion
+        (<function>closure_components</function>), der Wert für eine
+        Variante (<function>fit_variant_payload</function>), eine Zuweisung.
+        Eine Stelle, die das auslässt, erzeugt für das Lambda nichts, und
+        damit entfällt auch das Speichern, zu dem es gehört: Jedes Feld des
+        Records ist leer, ohne Meldung.</para>
+      <para>Eine solche Closure entsteht im Stackframe. In dem, was eine
+        Routine liefert, kommt sie auf die Page des Aufrufers
+        (<function>promote_escaping_guts</function>,
+        <function>promote_tail_operand</function>), in einem Record, der mit
+        Namen auf eine Page gelegt ist, auf diese; was im Stackframe bleibt
+        und ihn verlässt, wird abgelehnt.
+        <function>holds_stack_closure</function> stellt die Frage auch für
+        einen Record und eine Variante und für die Namen, an die sie
+        gebunden sind.</para>
+      <para>Das sichern
+        <filename>tests/regress/closure_in_construction.scaly</filename>,
+        <filename>tests/regress/xfail_closure_store_escape.scaly</filename>
+        und
+        <filename>tests/regress/xfail_closure_record_escape.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-widening">
@@ -2018,15 +2200,17 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         berechnen lässt, ist eine Diagnose und nie eine 0, mit der das
         Programm weiterläuft. Ein Ausdruck aus Gleitkommazahlen wird nicht
         berechnet, nicht einmal <code>-1.5</code>; ein einzelnes Literal
-        wird genommen. Bei diesem
-        einzelnen Literal liegt auch die Lücke: Es wird nicht an seinem
-        Typ geprüft, und <code>define B: u8 300</code> ist 44, wo
-        <code>100 + 200</code> abgelehnt wird.</para>
+        wird genommen. Auch ein einzelnes
+        Literal wird an seinem Typ geprüft, von
+        <function>check_literal_initializer</function>: Es kommt so, wie es
+        dasteht, in die Objektdatei; ohne die Prüfung wäre
+        <code>define B: u8 300</code> also 44 und
+        <code>define F: f64 3</code> ein Modul, das LLVM ablehnt.</para>
       <para>Ein konstantes Array, <code>define X: int[] [3, 5, 9]</code>,
         geht Element für Element denselben Weg
         (<function>prefold_array_rows</function>,
-        <function>fold_array_elements</function>) und hat dieselbe Lücke.
-        Seine Elemente sind ganze Zahlen, das Element eines Arrays mit nur
+        <function>fold_array_elements</function>), und seine Literale
+        werden ebenso geprüft. Seine Elemente sind ganze Zahlen, das Element eines Arrays mit nur
         einem muss ein Literal sein, und ein Array mit
         <code>mutable</code> wird abgelehnt. Der Emitter schreibt es als
         <code>[N x T]</code>; sein geplanter Typ ist
@@ -2040,11 +2224,17 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/global_init_exact.scaly</filename>,
         <filename>tests/regress/const_array_folded_elements.scaly</filename>,
         <filename>tests/regress/xfail_global_init_nofold.scaly</filename>,
-        <filename>tests/regress/xfail_const_array_element.scaly</filename>
+        <filename>tests/regress/xfail_const_array_element.scaly</filename>,
+        <filename>tests/regress/global_array_subscript.scaly</filename>; für
+        die Literale
+        <filename>tests/regress/xfail_global_literal_width.scaly</filename>,
+        <filename>tests/regress/xfail_global_literal_kind.scaly</filename>,
+        <filename>tests/regress/xfail_const_array_literal_width.scaly</filename>
         und
-        <filename>tests/regress/global_array_subscript.scaly</filename>.
-        Für das Literal, das nicht passt, und für das Schreiben in ein
-        konstantes Array gibt es keinen Test.</para>
+        <filename>tests/regress/xfail_const_array_single_width.scaly</filename>,
+        und was erlaubt bleibt,
+        <filename>tests/regress/global_literal_width.scaly</filename>. Für
+        das Schreiben in ein konstantes Array gibt es keinen Test.</para>
     </section>
 
     <section xml:id="dev-planner-must-members">

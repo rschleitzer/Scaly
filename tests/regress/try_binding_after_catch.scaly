@@ -1,0 +1,87 @@
+; Regression: what a `try` binds, read behind an arm or an `else` that does not
+; leave: the slot was never written there and the program read what the stack
+; held. It is zero now -- for a number, a flag, a reference, a text, a record --
+; after a failure and after a thrown error, each time round a loop.
+; And an arm that names a kind and does not read its binding: the room for the
+; record was a pointer's, and the runtime wrote the slot beside it.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+
+define Problem union (Bad: int, Worse)
+define Big (a: int, b: f64, s: String, on: bool)
+
+function big(n: int) returns Big throws Problem
+{
+    if n = 0
+        throw Problem.Bad(77)
+    Big(n, 2.5, "text", true)
+}
+
+function number(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    n
+}
+
+function made(a: Array[int], at: size_t) returns Big
+    Big(a[at], 2.5, "made", true)
+
+function dirty(n: int) returns int
+{
+    var buffer int[64]
+    var i 0
+    while i < 64
+    {
+        buffer[i] := n + i
+        i := i + 1
+    }
+    buffer[n % 64]
+}
+
+procedure run() returns int
+{
+    var a Array[int]()
+    a.add(5)
+    var i 0
+    while i < 4
+    {
+        dirty(i + 1000)
+        let even i % 2 = 0
+        var n 0
+        if even
+            n := 9
+        try let b big(n)
+            when e: Bad
+                dirty(e)
+            else
+                dirty(3)
+        if even and (b.a <> 9 or b.on = false or b.s <> "text")
+            return 1
+        if even = false and (b.a <> 0 or b.b <> 0.0 or b.on or b.s.length() <> 0)
+            return 2
+        try let x number(n)
+            else dirty(4)
+        if x <> n
+            return 3
+        try let y a[(n / 9 + 1) as size_t]
+            else dirty(5)
+        if y <> 0
+            return 4
+        try let m made(a, (1 - n / 9) as size_t)
+            when o: OutOfBounds
+                dirty(6)
+        if even and (m.a <> 5 or m.s <> "made")
+            return 5
+        if even = false and (m.a <> 0 or m.on or m.s.length() <> 0)
+            return 6
+        i := i + 1
+    }
+    0
+}
+
+let answer run()
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

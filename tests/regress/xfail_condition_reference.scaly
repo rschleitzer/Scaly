@@ -1,0 +1,15 @@
+; A reference as a condition reached LLVM as a comparison it refuses.
+; xfail: compare it with null (x <> null)
+
+define Box(n: int)
+
+procedure m(b: ref[Box]?)
+{
+    if b
+        print "there"
+    else
+        print "none"
+}
+
+let b Box(1)
+m(&b)

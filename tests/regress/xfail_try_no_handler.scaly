@@ -1,0 +1,20 @@
+; Regression: a `try` over a throwing call with neither an arm nor an `else`
+; dropped the error and went on with a value that was none.
+; xfail: this try handles no error
+
+define Problem union (Bad: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Bad(5)
+    n
+}
+
+function g(n: int) returns int
+{
+    try let x f(n)
+    x
+}
+
+print "`g(0)`"

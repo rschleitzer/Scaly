@@ -1,0 +1,14 @@
+; A routine's bare name as the value returned: every call answered 0.
+; xfail: 'ready' is a function and stands here without its tuple
+
+function ready() returns bool
+    true
+
+function asked(n: int) returns bool
+{
+    if n = 1
+        return ready
+    false
+}
+
+print "`asked(1)`"

@@ -27,22 +27,27 @@ define Result[T, E] union
                 return false
     }
 
-    ; Unwrap the success value - panics if error
-    ; Caller should check is_ok() first or use unwrap_or()
+    ; Unwrap the success value. On an error there is none, and the program ends
+    ; as at `x as ref[T]` over a null: status 21, caught as a NullReference.
+    ; Ask is_ok() first, or use unwrap_or().
     function unwrap(this: Result[T, E]) returns T
     {
         choose this
             when ok: Ok
                 return ok
+            else
+                scaly_panic_null("Result.unwrap")
     }
 
-    ; Unwrap the error value - panics if ok
-    ; Caller should check is_error() first
+    ; Unwrap the error value; on a success it ends as unwrap does on an error.
+    ; Ask is_error() first.
     function unwrap_error(this: Result[T, E]) returns E
     {
         choose this
             when err: Error
                 return err
+            else
+                scaly_panic_null("Result.unwrap_error")
     }
 
     ; Get success value or default

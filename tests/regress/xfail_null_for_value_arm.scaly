@@ -1,0 +1,13 @@
+; ... in an arm of what a routine answers
+; xfail: error: null for a value: Box
+
+define Box (width: int)
+
+function made(small: bool) returns Box
+{
+    if small
+        Box(1)
+    else null
+}
+
+print "`made(false).width`"

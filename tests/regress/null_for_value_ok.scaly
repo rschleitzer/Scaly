@@ -1,0 +1,37 @@
+; What may be nothing takes a bare null: an optional reference, a pointer, an
+; option, a type parameter's reference.
+; And a Slice or a String among the components of a construction: the field is
+; zeros, which is the empty one.
+define Chain (var next: ref[Chain]?, var raw: pointer[int], text: String, view: Slice[u8])
+
+function first[T](v: Vector[T]) returns ref[T]?
+{
+    if v.length = 0
+        return null
+    v.get(0)
+}
+
+function next_of(n: ref[Chain]) returns ref[Chain]?
+{
+    if n.next = null
+        null
+    else
+        n.next
+}
+
+procedure run()
+{
+    var n Chain(null, null, null, null)
+    var q: ref[Chain]? null
+    q := &n
+    q := null
+    n.next := null
+    n.raw := null
+    var cell: ref[Chain]? null
+    let none first(Vector[int](0))
+    if q = null and cell = null and none = null and next_of(&n) = null and n.text.length() = 0 and n.view.length = 0
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()

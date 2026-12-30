@@ -14,7 +14,7 @@ let n 10
 let f \x: { if x > 0
             {
                 let n 999
-                x + n
+                let inner x + n
             }
             x + n }
 

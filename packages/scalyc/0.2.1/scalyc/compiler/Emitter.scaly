@@ -424,6 +424,8 @@ define Emitter
         var current_function: LLVMValueRef
         current_block: LLVMBasicBlockRef
         var current_function_can_throw: bool
+        ; ... and what it answers when it does not throw (success_value#)
+        var current_success_type: ref[PlannedType]?
         ; The Result wrapper of the throwing call a `try` is handling, while
         ; its catch arms and its else are emitted: a `throw` without a value
         ; there (`else throw`) passes on THAT error (emit_rethrow#). Null
@@ -685,6 +687,7 @@ define Emitter
             current_function := null
             current_block := null
             current_function_can_throw := false
+            current_success_type := null
             rethrow_wrapper := null
             function_local_frame := null
             function_local_page := null
@@ -4808,6 +4811,9 @@ define Emitter
                 known := true
             if name = "_Z20scaly_panic_deadlockP10const_char3i32"
                 known := true
+            ; And the one that hands a failure no arm names further out.
+            if name = "_Z17scaly_panic_againv"
+                known := true
             if known = false
                 return
 
@@ -5039,6 +5045,22 @@ define Emitter
                 let fty LLVMFunctionType(void_ty, ptys.data, 1, 0)
                 fn := LLVMAddFunction(llvm_module, "_Z21scaly_panic_unwind_toP4Page", fty)
                 LLVMSetLinkage(fn, LLVMLinkage.External())
+            }
+            fn
+        }
+
+        ; The way on for a failure no arm names (emit_try_panic_catch#).
+        procedure get_panic_again_fn(mutable this) returns LLVMValueRef
+        {
+            let name "_Z17scaly_panic_againv"
+            var fn LLVMGetNamedFunction(llvm_module, name.c_data())
+            if fn = null
+            {
+                let void_ty LLVMVoidTypeInContext(context)
+                let fty LLVMFunctionType(void_ty, null as pointer[LLVMTypeRef], 0, 0)
+                fn := LLVMAddFunction(llvm_module, name.c_data(), fty)
+                LLVMSetLinkage(fn, LLVMLinkage.External())
+                mark_noreturn_callee(fn, name)
             }
             fn
         }
@@ -6046,6 +6068,13 @@ define Emitter
                     llvm_return_type := mapped
                 }
             }
+
+            ; A procedure that answers nothing and throws has the wrapper too: its
+            ; status is all the caller reads. Without it the first parameter was
+            ; no result slot, nothing was written there, and the caller took
+            ; what lay on the stack for the status.
+            if can_throw_sret and sret_type = null
+                sret_type := build_throws_result_type(LLVMInt64TypeInContext(context), map_type(func.throws_type.unwrap()), func.mangled_name)
 
             ; Page parameter (function#) prepends an implicit `ptr` arg
             ; before user-declared params. Mirrors Emitter.cpp:1247-1250.
@@ -7935,6 +7964,7 @@ define Emitter
                     {
                         if func.throws_type <> null
                             current_function_can_throw := true
+                        current_success_type := func.return_type
                     }
 
                     ; Create entry block
@@ -8143,48 +8173,7 @@ define Emitter
                                 if sret_attr_imp <> null
                                 {
                                     let result_sty LLVMGetTypeAttributeValue(sret_attr_imp)
-                                    let i8_ty_imp LLVMInt8TypeInContext(context)
-                                    let tag_ptr_imp LLVMBuildStructGEP2(builder, result_sty, sret_ptr, 0, "ret.tag.ptr")
-                                    LLVMBuildStore(builder, LLVMConstInt(i8_ty_imp, 0, 0), tag_ptr_imp)
-                                    if result <> null
-                                    {
-                                        let data_ptr_imp LLVMBuildStructGEP2(builder, result_sty, sret_ptr, 1, "ret.data.ptr")
-                                        let rt2 func.return_type.unwrap()
-                                        ; s194: a genuinely scalar/ref/ptr return
-                                        ; type stores its value as-is into the data
-                                        ; field (copy_struct_value plain-stores
-                                        ; non-structs, align 1). Only a STRUCT
-                                        ; return whose body yielded a pointer-to-
-                                        ; struct (heap `Foo(...)`) needs the load-
-                                        ; first so the whole aggregate is memcpy'd,
-                                        ; not just 8 bytes of the pointer.
-                                        var ret_is_value: bool false
-                                        if map_intrinsic_type_by_name(rt2.name) <> null
-                                            ret_is_value := true
-                                        if rt2.name = "pointer"
-                                            ret_is_value := true
-                                        if rt2.name = "ref"
-                                            ret_is_value := true
-                                        if is_npo_option(rt2)
-                                            ret_is_value := true
-                                        var to_store_imp result
-                                        if ret_is_value = false
-                                        {
-                                            if LLVMGetTypeKind(LLVMTypeOf result) = LLVMTypeKind.Pointer()
-                                            {
-                                                var sty_imp map_type rt2
-                                                if LLVMGetTypeKind(sty_imp) <> LLVMTypeKind.Struct()
-                                                    sty_imp := get_or_create_struct_placeholder(rt2.name, rt2.mangled_name)
-                                                if LLVMGetTypeKind(sty_imp) = LLVMTypeKind.Struct()
-                                                    to_store_imp := LLVMBuildLoad2(builder, sty_imp, result, "sret.body")
-                                            }
-                                        }
-                                        ; s178: memcpy when to_store_imp is a load —
-                                        ; kills the spill slot; non-structs become a
-                                        ; plain align-1 store of the value.
-                                        let tsi_ty LLVMTypeOf(to_store_imp)
-                                        copy_struct_value(data_ptr_imp, to_store_imp, tsi_ty)
-                                    }
+                                    this.store_success(result_sty, sret_ptr, result)
                                 }
                             }
                             if current_function_can_throw = false
@@ -11364,6 +11353,10 @@ define Emitter
                 {
                     return emit_box bx
                 }
+                ; a lambda is taken apart by the planner, into a routine and what
+                ; it captures: one met here has no value of its own
+                when lm: Lambda
+                    return null
         }
 
         ; Emit a function-reference value (GAP B): the address of the named symbol,
@@ -11428,10 +11421,13 @@ define Emitter
             ; Allocate the closure record. A non-escaping closure (Lifetime.Local)
             ; lives on the stack frame (freed at return, no runtime dependency); an
             ; escaping closure (Lifetime.Call / `#`) is heap-allocated on the
-            ; caller's page so it outlives this frame.
+            ; caller's page so it outlives this frame. One in a record that is
+            ; placed on a page by name (`Step^p(..., \x: ...)`) lies there too.
             var on_caller: bool false
             choose clo.life
                 when c: Lifetime.Call
+                    on_caller := true
+                when named: Lifetime.Reference
                     on_caller := true
                 else
                     0
@@ -11505,13 +11501,21 @@ define Emitter
         }
 
         ; Resolve the page a closure record is allocated on from its lifetime:
-        ; Local → this function's local region; Call (`#`) → caller's `rp`.
+        ; Local → this function's local region; Call (`#`) → caller's `rp`;
+        ; Reference (`^p`) → the page of that name.
         procedure resolve_closure_page(mutable this, life: scalyc.compiler.Model.Lifetime) returns LLVMValueRef
         {
             var on_caller: bool false
             choose life
                 when c: Lifetime.Call
                     on_caller := true
+                when named: Lifetime.Reference
+                {
+                    var place String(named.location)
+                    let page resolve_reference_page(place)
+                    if page <> null
+                        return page
+                }
                 else
                     0
             if on_caller
@@ -13740,7 +13744,9 @@ define Emitter
                 if call_can_throw_sret
                 {
                     var wrap_base mapped
-                    if LLVMGetTypeKind(mapped) = LLVMTypeKind.Pointer()
+                    if Planner.is_unit_type(call.result_type)
+                        wrap_base := LLVMInt64TypeInContext(context)
+                    else if LLVMGetTypeKind(mapped) = LLVMTypeKind.Pointer()
                     {
                         var rt_is_ref: bool false
                         if call.result_type.name = "pointer"
@@ -24274,9 +24280,9 @@ define Emitter
         ;
         ; ★No value is bound on the catch path: the binding leaks into the
         ; enclosing scope (see plan_try). Where a catch path falls through to
-        ; the end (a `when` arm that does not return, the unmatched path with
-        ; no `else`), the value goes through a slot so it dominates its uses
-        ; (try_value_at_end#); after a caught fault it is meaningless.
+        ; the end (a `when` arm that does not return, an `else` that does not
+        ; leave), the value goes through a slot so it dominates its uses
+        ; (try_value_at_end#); after a caught fault it is zero.
         procedure emit_try_panic_catch(mutable this, mutable try_expr: PlannedTry) returns LLVMValueRef
         {
             let i32_ty LLVMInt32TypeInContext(context)
@@ -24307,7 +24313,7 @@ define Emitter
 
             ; --- the guarded work
             LLVMPositionBuilderAtEnd(builder, body_block)
-            let result_value emit_operands try_expr.cond.operation
+            let result_value this.fit_binding_value(try_expr.cond, emit_operands(try_expr.cond.operation))
             let pop_ty LLVMGlobalGetValueType(pop_fn)
             LLVMBuildCall2(builder, pop_ty, pop_fn, null as pointer[LLVMValueRef], 0, "")
             if try_expr.cond.binding_item.name <> null
@@ -24349,9 +24355,10 @@ define Emitter
                 let kind LLVMBuildCall2(builder, kind_ty, kind_fn, null as pointer[LLVMValueRef], 0, "panic.kind")
                 let i32k_ty LLVMInt32TypeInContext(context)
 
-                var unmatched_block create_block("try.unmatched")
+                var unmatched_name "try.unmatched"
                 if try_expr.alternative <> null
-                    unmatched_block := create_block("try.else")
+                    unmatched_name := "try.else"
+                let unmatched_block create_block(unmatched_name)
 
                 let arm_count try_expr.catches.length as int
                 let arm_switch LLVMBuildSwitch(builder, kind, unmatched_block, arm_count as u32)
@@ -24392,14 +24399,22 @@ define Emitter
                     }
                 }
 
-                ; The unmatched path: the else arm when there is one, otherwise
-                ; fall through to the end. It is reachable only if a trap kind
-                ; arrives that no arm names.
+                ; The unmatched path: the else arm when there is one; otherwise
+                ; the failure is not this try's and goes further out
+                ; (scaly_panic_again). It fell through to the end, and the
+                ; program ran on as if nothing had happened.
                 LLVMPositionBuilderAtEnd(builder, unmatched_block)
                 if try_expr.alternative <> null
                 {
                     let alt2 (*try_expr.alternative)
                     emit_statement alt2
+                }
+                else
+                {
+                    let again_fn get_panic_again_fn()
+                    let again_ty LLVMGlobalGetValueType(again_fn)
+                    LLVMBuildCall2(builder, again_ty, again_fn, null as pointer[LLVMValueRef], 0, "")
+                    LLVMBuildUnreachable builder
                 }
                 let uterm LLVMGetBasicBlockTerminator(LLVMGetInsertBlock builder)
                 if uterm = null
@@ -24425,23 +24440,53 @@ define Emitter
 
             LLVMPositionBuilderAtEnd(builder, end_block)
             if catch_reaches_end
-                return this.try_value_at_end(try_expr, result_value, body_exit, end_block)
+                return this.try_value_at_end(try_expr, result_value, body_exit, catch_block, end_block)
             result_value
         }
 
+        ; clear_caught_value#: what a `try` binds holds zero -- 0, false, null,
+        ; an empty text -- where a caught path runs on to the end: the slot was
+        ; never written there, and a program that read the name read what the
+        ; stack held. Written first thing in the block the caught path enters.
+        procedure clear_caught_value(mutable this, mutable slot: LLVMValueRef, mutable ty: LLVMTypeRef, mutable catch_block: LLVMBasicBlockRef, mutable end_block: LLVMBasicBlockRef)
+        {
+            if catch_block = null
+                return
+            let first LLVMGetFirstInstruction catch_block
+            if first = null
+                LLVMPositionBuilderAtEnd(builder, catch_block)
+            else
+                LLVMPositionBuilderBefore(builder, first)
+            LLVMBuildStore(builder, LLVMConstNull ty, slot)
+            LLVMPositionBuilderAtEnd(builder, end_block)
+        }
+
         ; A `try let x f()` whose CATCH path falls through to the end as well --
-        ; a `when` arm that does not return, or the unmatched path when no `else`
-        ; is written: `x` was the body's SSA value, which does not dominate the
+        ; a `when` arm or an `else` that does not leave: `x` was the body's SSA value, which does not dominate the
         ; end block, and every use after the try was invalid IR. The in-process
         ; object path built it without a word; the JIT's verifier refused it
         ; (tests/aot/catch_on_main_stack.scaly, "Instruction does not dominate
         ; all uses", on every target; found 2026-10-03). The value is spilled on
-        ; the body's way out and read back at the end; after a caught fault the
-        ; slot holds nothing anyone may rely on, as before.
-        procedure try_value_at_end(mutable this, try_expr: PlannedTry, mutable value: LLVMValueRef, mutable body_exit: LLVMBasicBlockRef, mutable end_block: LLVMBasicBlockRef) returns LLVMValueRef
+        ; the body's way out and read back at the end; after a caught fault it
+        ; is zero (clear_caught_value#).
+        procedure try_value_at_end(mutable this, try_expr: PlannedTry, mutable value: LLVMValueRef, mutable body_exit: LLVMBasicBlockRef, mutable catch_block: LLVMBasicBlockRef, mutable end_block: LLVMBasicBlockRef) returns LLVMValueRef
         {
             if value = null or try_expr.cond.binding_item.name = null
                 return value
+            ; a record in a slot of its own dominates; it is only cleared
+            if LLVMIsAAllocaInst(value) <> null
+            {
+                ; ... where it is the call's own result: a name's slot is not
+                ; this try's to clear
+                choose (*try_expr.cond.operation)[try_expr.cond.operation.length - 1].expr
+                    when c: Call
+                        0
+                    else
+                        return value
+                let held LLVMGetAllocatedType value
+                this.clear_caught_value(value, held, catch_block, end_block)
+                return value
+            }
             if LLVMIsAInstruction(value) = null
                 return value
             let exit_term LLVMGetBasicBlockTerminator body_exit
@@ -24449,6 +24494,7 @@ define Emitter
                 return value
             let ty LLVMTypeOf value
             let slot entry_alloca(ty, "try.value")
+            this.clear_caught_value(slot, ty, catch_block, end_block)
             LLVMPositionBuilderBefore(builder, exit_term)
             LLVMBuildStore(builder, value, slot)
             LLVMPositionBuilderAtEnd(builder, end_block)
@@ -24456,6 +24502,49 @@ define Emitter
             let name_ref try_expr.cond.binding_item.name
             define_variable(*name_ref, back)
             back
+        }
+
+        ; try_success_value#: what a throwing call answered, out of the data
+        ; field of its Result wrapper. The TYPE is the call's own: it was the
+        ; binding's annotation or else an i64, so everything but an int lost its
+        ; value where nothing was annotated -- a record read as empty fields, a
+        ; float as its bits, a reference compared as a number.
+        ;
+        ; The field stands at an odd address, so a record is copied into a slot
+        ; of its own, which the name then stands for as it does for the result
+        ; of any other call: one that allocates through its own address on the
+        ; frame's page (resident_sret_slot#), any other on the stack.
+        procedure try_success_value(mutable this, try_expr: PlannedTry, mutable data_ptr: LLVMValueRef) returns LLVMValueRef
+        {
+            var ok_type LLVMInt64TypeInContext(context)
+            var by_address false
+            if try_expr.cond.operation <> null and try_expr.cond.operation.length > 0
+            {
+                let answered (*try_expr.cond.operation)[try_expr.cond.operation.length - 1].result_type
+                let mapped map_return_type answered
+                if mapped <> null and LLVMGetTypeKind(mapped) <> LLVMTypeKind.Void()
+                {
+                    ok_type := mapped
+                    ; a record this root has no layout of (emit_function_decl#'s
+                    ; wrap_base): its address is all there is
+                    if LLVMGetTypeKind(mapped) = LLVMTypeKind.Pointer() and this.type_is_pointer_shaped(answered) = false
+                        by_address := true
+                }
+            }
+            if by_address
+                return data_ptr
+            if LLVMGetTypeKind(ok_type) = LLVMTypeKind.Struct() and LLVMCountStructElementTypes(ok_type) > 0
+            {
+                var slot resident_sret_slot(ok_type)
+                if slot = null
+                    slot := entry_alloca(ok_type, "ok.slot")
+                let size LLVMSizeOf(ok_type)
+                LLVMBuildMemCpy(builder, slot, 1, data_ptr, 1, size)
+                return slot
+            }
+            let ok_value LLVMBuildLoad2(builder, ok_type, data_ptr, "ok.val")
+            LLVMSetAlignment(ok_value, 1)
+            this.fit_binding_value(try_expr.cond, ok_value)
         }
 
         procedure emit_try(mutable this, mutable try_expr: PlannedTry) returns LLVMValueRef
@@ -24537,31 +24626,15 @@ define Emitter
             ; way execution falls through past the merge, so the Ok block
             ; dominates subsequent statements.
             LLVMPositionBuilderAtEnd(builder, ok_block)
-            var ok_type LLVMInt64TypeInContext(context)
-            if try_expr.cond.binding_item.item_type <> null
-            {
-                let mapped map_type(try_expr.cond.binding_item.item_type.unwrap())
-                if mapped <> null
-                    ok_type := mapped
-            }
             let ok_one LLVMConstInt(i8_ty, 1, 0)
             var ok_idx Vector[LLVMValueRef](1)
             ok_idx.put(0, ok_one)
             let ok_data_ptr LLVMBuildInBoundsGEP2(builder, i8_ty, result_ptr, ok_idx.data, 1, "ok.data.ptr")
-            let ok_value LLVMBuildLoad2(builder, ok_type, ok_data_ptr, "ok.val")
-            LLVMSetAlignment(ok_value, 1)
+            let ok_value this.try_success_value(try_expr, ok_data_ptr)
             if try_expr.cond.binding_item.name <> null
             {
                 let name_ref try_expr.cond.binding_item.name
-                let name (*name_ref)
-                if try_expr.cond.binding_type = "var"
-                {
-                    let alloca entry_alloca(ok_type, name.c_data())
-                    LLVMBuildStore(builder, ok_value, alloca)
-                    define_variable(name, alloca)
-                }
-                else
-                    define_variable(name, ok_value)
+                define_variable(*name_ref, ok_value)
             }
             let ok_term LLVMGetBasicBlockTerminator(LLVMGetInsertBlock builder)
             if ok_term = null
@@ -24600,18 +24673,15 @@ define Emitter
                 }
 
                 ; Catches present: switch on the inner error tag. Default → else
-                ; dropper if present, otherwise unreachable (errors assumed
-                ; exhaustive; routing unmatched errors to merge would break the Ok
-                ; value's domination of statements after the try).
+                ; dropper if present, otherwise unreachable: without an else the
+                ; arms name every variant (Planner.report_try_left_open#).
                 if has_catches
                 {
-                    var default_block create_block("try.unmatched")
-                    var have_else: bool false
-                    if try_expr.alternative <> null
-                    {
-                        default_block := create_block("try.else")
-                        have_else := true
-                    }
+                    let have_else try_expr.alternative <> null
+                    var default_name "try.unmatched"
+                    if have_else
+                        default_name := "try.else"
+                    let default_block create_block(default_name)
                     let catch_count try_expr.catches.length as int
                     let catch_switch LLVMBuildSwitch(builder, err_tag, default_block, catch_count as u32)
 
@@ -24695,10 +24765,10 @@ define Emitter
             ; value made in try.ok does not dominate the end: spill it, as the
             ; panic catch does (2026-11-01: `try let t f(4)  else print ...`
             ; followed by a use of t was "Instruction does not dominate all
-            ; uses", LLVM aborted). A `var` binding has its slot already.
+            ; uses", LLVM aborted).
             LLVMPositionBuilderAtEnd(builder, merge_block)
-            if err_reaches_end and try_expr.cond.binding_type <> "var"
-                return this.try_value_at_end(try_expr, ok_value, ok_block, merge_block)
+            if err_reaches_end
+                return this.try_value_at_end(try_expr, ok_value, ok_block, err_block, merge_block)
             ok_value
         }
 
@@ -26841,6 +26911,64 @@ define Emitter
             stored_value
         }
 
+        ; fit_binding_value#: the value of an annotated binding at the width its
+        ; annotation says. A `try` binds what the call it guards answered, and
+        ; asks here as every binding does (emit_try#).
+        procedure fit_binding_value(mutable this, binding: PlannedBinding, mutable value: LLVMValueRef) returns LLVMValueRef
+        {
+            var fitted value
+            ; A float-annotated binding whose initializer evaluated at the other
+            ; FP width (`var x: float <f64 expr>`): convert the VALUE to the
+            ; annotated width up front so alloca/store and every later load
+            ; agree on the slot type. Literal inits are already retyped by the
+            ; planner; this catches computed initializers.
+            if fitted <> null
+                if binding.binding_item.item_type <> null
+                {
+                    let fit_ref binding.binding_item.item_type
+                    let fit_mapped map_type((*fit_ref))
+                    if fit_mapped <> null
+                    {
+                        let fit_kind LLVMGetTypeKind(fit_mapped)
+                        let val_kind LLVMGetTypeKind(LLVMTypeOf fitted)
+                        if fit_kind = LLVMTypeKind.Float() and val_kind = LLVMTypeKind.Double()
+                            fitted := LLVMBuildFPTrunc(builder, fitted, fit_mapped, "bind.fptrunc")
+                        if fit_kind = LLVMTypeKind.Double() and val_kind = LLVMTypeKind.Float()
+                            fitted := LLVMBuildFPExt(builder, fitted, fit_mapped, "bind.fpext")
+                        ; s201: an integer-annotated binding whose initializer
+                        ; evaluated WIDER (`var n: u16 0` — the literal `0` is
+                        ; i64) must truncate the VALUE to the annotated width so
+                        ; the alloca (typed from the value below), every load, and
+                        ; every `set n: ...` store agree. Without it the alloca is
+                        ; i64 while reads are i16 and increments store 8 bytes —
+                        ; Partition.resplit's n_new/n_classes desynced. scaly/
+                        ; scalyc have no narrow-int var with a wider (literal)
+                        ; initializer (their narrow vars init from casts/derefs),
+                        ; so this is cycle-neutral for the self-compile.
+                        if fit_kind = LLVMTypeKind.Integer()
+                            if val_kind = LLVMTypeKind.Integer()
+                            {
+                                let bind_dbits LLVMGetIntTypeWidth(fit_mapped)
+                                let bind_sbits LLVMGetIntTypeWidth(LLVMTypeOf fitted)
+                                if bind_sbits > bind_dbits
+                                    fitted := LLVMBuildTrunc(builder, fitted, fit_mapped, "bind.trunc")
+                                ; 2026-09-17: and a NARROWER initializer widens to
+                                ; the annotation by its own signedness — the slot
+                                ; was typed from the value, so `var c: int n.kind`
+                                ; kept an i32 slot every int read overran.
+                                if bind_sbits < bind_dbits
+                                {
+                                    if this.binding_initializer_is_signed(binding)
+                                        fitted := LLVMBuildSExt(builder, fitted, fit_mapped, "bind.sext")
+                                    else
+                                        fitted := LLVMBuildZExt(builder, fitted, fit_mapped, "bind.zext")
+                                }
+                            }
+                    }
+                }
+            fitted
+        }
+
         ; Emit a binding (let/var declaration)
         ; The signedness of a binding's initializer, read off its planned type
         ; (the first collapsed operand); signed when nothing says otherwise, as
@@ -26948,55 +27076,7 @@ define Emitter
                 }
             }
 
-            ; A float-annotated binding whose initializer evaluated at the other
-            ; FP width (`var x: float <f64 expr>`): convert the VALUE to the
-            ; annotated width up front so alloca/store and every later load
-            ; agree on the slot type. Literal inits are already retyped by the
-            ; planner; this catches computed initializers.
-            if value <> null
-                if binding.binding_item.item_type <> null
-                {
-                    let fit_ref binding.binding_item.item_type
-                    let fit_mapped map_type((*fit_ref))
-                    if fit_mapped <> null
-                    {
-                        let fit_kind LLVMGetTypeKind(fit_mapped)
-                        let val_kind LLVMGetTypeKind(LLVMTypeOf value)
-                        if fit_kind = LLVMTypeKind.Float() and val_kind = LLVMTypeKind.Double()
-                            value := LLVMBuildFPTrunc(builder, value, fit_mapped, "bind.fptrunc")
-                        if fit_kind = LLVMTypeKind.Double() and val_kind = LLVMTypeKind.Float()
-                            value := LLVMBuildFPExt(builder, value, fit_mapped, "bind.fpext")
-                        ; s201: an integer-annotated binding whose initializer
-                        ; evaluated WIDER (`var n: u16 0` — the literal `0` is
-                        ; i64) must truncate the VALUE to the annotated width so
-                        ; the alloca (typed from the value below), every load, and
-                        ; every `set n: ...` store agree. Without it the alloca is
-                        ; i64 while reads are i16 and increments store 8 bytes —
-                        ; Partition.resplit's n_new/n_classes desynced. scaly/
-                        ; scalyc have no narrow-int var with a wider (literal)
-                        ; initializer (their narrow vars init from casts/derefs),
-                        ; so this is cycle-neutral for the self-compile.
-                        if fit_kind = LLVMTypeKind.Integer()
-                            if val_kind = LLVMTypeKind.Integer()
-                            {
-                                let bind_dbits LLVMGetIntTypeWidth(fit_mapped)
-                                let bind_sbits LLVMGetIntTypeWidth(LLVMTypeOf value)
-                                if bind_sbits > bind_dbits
-                                    value := LLVMBuildTrunc(builder, value, fit_mapped, "bind.trunc")
-                                ; 2026-09-17: and a NARROWER initializer widens to
-                                ; the annotation by its own signedness — the slot
-                                ; was typed from the value, so `var c: int n.kind`
-                                ; kept an i32 slot every int read overran.
-                                if bind_sbits < bind_dbits
-                                {
-                                    if this.binding_initializer_is_signed(binding)
-                                        value := LLVMBuildSExt(builder, value, fit_mapped, "bind.sext")
-                                    else
-                                        value := LLVMBuildZExt(builder, value, fit_mapped, "bind.zext")
-                                }
-                            }
-                    }
-                }
+            value := this.fit_binding_value(binding, value)
 
             ; Create alloca for the binding
             if binding.binding_item.name <> null
@@ -27355,6 +27435,49 @@ define Emitter
             LLVMPositionBuilderAtEnd(builder, bb)
         }
 
+        ; store_success#: the answer of a throwing routine that throws nothing,
+        ; {i8 status, [N x i8] data}: status 0 and, where it answers anything,
+        ; the value in the data field, at the end of the body and at a `return`
+        ; alike. The field stands at byte 1, so every store is marked align 1
+        ; (copy_struct_value#).
+        procedure store_success(mutable this, mutable wrapper_ty: LLVMTypeRef, mutable wrapper: LLVMValueRef, mutable value: LLVMValueRef)
+        {
+            let i8_ty LLVMInt8TypeInContext(context)
+            let tag_ptr LLVMBuildStructGEP2(builder, wrapper_ty, wrapper, 0, "ret.tag.ptr")
+            LLVMBuildStore(builder, LLVMConstInt(i8_ty, 0, 0), tag_ptr)
+            if value = null or current_success_type = null
+                return
+            if Planner.is_unit_type((*current_success_type))
+                return
+            let data_ptr LLVMBuildStructGEP2(builder, wrapper_ty, wrapper, 1, "ret.data.ptr")
+            let answer this.success_value(value)
+            let answer_ty LLVMTypeOf(answer)
+            copy_struct_value(data_ptr, answer, answer_ty)
+        }
+
+        ; success_value#: what a throwing routine writes into the data field of
+        ; its Result wrapper, at the end of its body and at a `return` alike. A
+        ; record that arrived as its ADDRESS -- a call's result in its slot, an
+        ; object on a page -- is loaded, so that the whole of it is copied: a
+        ; `return` wrote the address, of the routine's own frame, into the
+        ; field. A number, a reference and a nullable one are the value.
+        procedure success_value(mutable this, mutable value: LLVMValueRef) returns LLVMValueRef
+        {
+            if current_success_type = null
+                return value
+            let answered (*current_success_type)
+            if map_intrinsic_type_by_name(answered.name) <> null or answered.name = "pointer" or answered.name = "ref" or is_npo_option(answered)
+                return value
+            if LLVMGetTypeKind(LLVMTypeOf value) <> LLVMTypeKind.Pointer()
+                return value
+            var ty map_type answered
+            if LLVMGetTypeKind(ty) <> LLVMTypeKind.Struct()
+                ty := get_or_create_struct_placeholder(answered.name, answered.mangled_name)
+            if LLVMGetTypeKind(ty) = LLVMTypeKind.Struct()
+                return LLVMBuildLoad2(builder, ty, value, "sret.body")
+            value
+        }
+
         ; emit_return's body: the value, and the return instruction.
         procedure emit_return_instruction(mutable this, mutable ret: PlannedReturn) returns bool
         {
@@ -27394,22 +27517,7 @@ define Emitter
                 if current_function_can_throw
                 {
                     let result_sty LLVMGetTypeAttributeValue(sret_attr)
-                    let i8_ty_ret LLVMInt8TypeInContext(context)
-                    let tag_ptr LLVMBuildStructGEP2(builder, result_sty, sret_ptr, 0, "ret.tag.ptr")
-                    LLVMBuildStore(builder, LLVMConstInt(i8_ty_ret, 0, 0), tag_ptr)
-                    let data_ptr LLVMBuildStructGEP2(builder, result_sty, sret_ptr, 1, "ret.data.ptr")
-                    ; s150: data_ptr lives at byte offset 1 of the Result wrapper
-                    ; (which has struct-alignment 1), so any natural-aligned T
-                    ; load/store at this address is misaligned. Mark the store
-                    ; align 1 so LLVM doesn't lower it to an aligned sequence.
-                    ; Mirrors stage-0 emitReturn's CreateAlignedStore(..., Align 1).
-                    if ret_val <> null
-                    {
-                        ; s178: memcpy when ret_val is a load — the helper
-                        ; marks fallback stores align 1 (s150).
-                        let rv_ty LLVMTypeOf(ret_val)
-                        copy_struct_value(data_ptr, ret_val, rv_ty)
-                    }
+                    this.store_success(result_sty, sret_ptr, ret_val)
                     LLVMBuildRetVoid builder
                     return true
                 }

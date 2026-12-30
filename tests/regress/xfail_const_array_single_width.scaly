@@ -1,0 +1,6 @@
+; ... also the only one.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the constant 256 does not fit u8, the type it is declared
+
+define TABLE: u8[] [256]
+print "`TABLE[0] as int`\n"

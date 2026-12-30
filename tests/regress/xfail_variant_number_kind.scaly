@@ -1,0 +1,11 @@
+; An integer as the payload of a floating-point variant was its bits.
+; (what stays legal: integer_component_width.scaly)
+; xfail: int cannot fill Kind.Real, which is declared f64
+
+define Kind union(Real: f64, None)
+let k Kind.Real(3)
+choose k
+    when r: Real
+        print "`r`\n"
+    else
+        print "none\n"

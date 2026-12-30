@@ -1,0 +1,62 @@
+; Regression: an integer that fills a component of a construction, a field's
+; default, a union's variant or a lane of a vector is widened by its own sign,
+; as an argument is. The store took it at its own width: a u8 of 200 was -56 in
+; an int field, an i32 as the payload of an int variant had whatever stood
+; behind it in its upper half. And a constant takes the width of its place.
+;
+; Expected: PASS
+
+define Rec(a: i32, b: u8, c: int)
+define Kind union(Small: i32, Byte: u8, Wide: int, Half: f32, Real: f64)
+define Cell[T](v: T)
+define Preset(a: int, b: i32(5), c: u8(7), d: int(9), e: i32(0 - 1))
+
+function wide(k: Kind) returns int
+    choose k
+        when s: Small: s as int
+        when b: Byte: b as int
+        when w: Wide: w
+        when h: Half: (h * (2.0 as f32)) as int
+        when r: Real: (r * 2.0) as int
+
+function pick(m: i32, up: bool) returns int
+{
+    let r Rec(1, 2, if up: m else 3)
+    r.c
+}
+
+function check() returns int
+{
+    let m (0 - 1) as i32
+    let u 200 as u8
+    let s Rec(m, u, m)
+    if s.c <> -1 or (s.b as int) <> 200: return 1
+    let t Rec(u, u, u)
+    if (t.a as int) <> 200 or t.c <> 200: return 2
+    if wide(Kind.Wide(m)) <> -1: return 3
+    if wide(Kind.Small(u)) <> 200: return 4
+    if wide(Wide(u)) <> 200: return 5
+    let bare: Kind Wide(m)
+    if wide(bare) <> -1: return 6
+    if Option[int].Some(m).unwrap() <> -1: return 7
+    if Cell[int](m).v <> -1: return 8
+    if (Cell[i32](0 - 1).v as int) <> -1: return 9
+    let d Preset(1)
+    if (d.b as int) <> 5 or (d.c as int) <> 7 or d.d <> 9 or (d.e as int) <> -1: return 10
+    let v i64x2(m, m)
+    if (v[1] as int) <> -1: return 11
+    let w i64x2.splat(u)
+    if (w[1] as int) <> 200: return 12
+    if pick(m, true) <> -1 or pick(m, false) <> 3: return 13
+    if wide(Kind.Half(1.5)) <> 3 or wide(Kind.Real(1.5 as f32)) <> 3: return 14
+    let named Rec(c: m, a: 7, b: u)
+    if named.c <> -1: return 15
+    if (Rec((s.c as i32), u, 1).a as int) <> -1: return 16
+    0
+}
+
+let n check()
+if n = 0
+    print "PASS\n"
+else
+    print "FAIL `n`\n"

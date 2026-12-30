@@ -1,0 +1,8 @@
+; A wider integer in a component of a construction is a narrowing write.
+; (what stays legal: integer_component_width.scaly)
+; xfail: the value of Rec.a narrows int into i32: a narrowing write is spelled with its cast (as i32)
+
+define Rec(a: i32, b: int)
+let big 5000000005
+let r Rec(big, 1)
+print "`r.b`\n"

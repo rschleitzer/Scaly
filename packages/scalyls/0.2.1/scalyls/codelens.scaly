@@ -492,6 +492,8 @@ define codelens
                 return codelens.storage_lens(text, mut.start, "mutable", mut.binding.annotation, "thread-local: one cell per thread")
             when sh: SharedSyntax
                 return codelens.storage_lens(text, sh.start, "shared", sh.binding.annotation, "process-global: the declarer owns the race discipline")
+            when l: LibrariesSyntax
+                return ""
     }
 
     ; ====================================================================

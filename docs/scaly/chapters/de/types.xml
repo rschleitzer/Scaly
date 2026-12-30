@@ -125,8 +125,8 @@ let x 42             ; x is int
       Operation mit solchen Werten – behält ihren genauen Wert, bis sie auf
       den Typ trifft, als der sie verwendet wird, und in diesen Typ muss sie
       dann passen. Eine Konstante, die nicht passt, ist ein Fehler beim
-      Kompilieren; ihr Wert wird nicht auf die Breite des Typs gekürzt (die
-      Ausnahme steht in <xref linkend="pitfalls-narrowed"/>):</para>
+      Kompilieren; ihr Wert wird nicht auf die Breite des Typs gekürzt
+      (<xref linkend="pitfalls-narrowed"/>):</para>
     <programlisting>
 let a: u8 200 + 55   ; 255
 let b: u8 300        ; error: the constant 300 does not fit u8
@@ -499,7 +499,9 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
         Compiler legt sie deshalb von selbst in der Region des Aufrufers an,
         hinter <literal>return</literal> ebenso wie als letzter Ausdruck des
         Rumpfs –
-        eine Funktion kann also Funktionen herstellen:</para>
+        eine Funktion kann also Funktionen herstellen. Dasselbe gilt, wenn
+        eine Routine einen Record oder eine Variante liefert, unter deren
+        Werten ein Lambda steht:</para>
       <programlisting>
 define IntFn delegate(int) returns int
 
@@ -601,10 +603,11 @@ try let v read_thing(false)
       </programlisting>
       <para>Decken die <literal>when</literal>-Zweige nicht alle Varianten des
         Fehlers ab, schreiben Sie eine <literal>else</literal>-Klausel. Der
-        Compiler verlangt sie nicht, und ein Fehler, den kein Zweig nennt,
-        führt dann den letzten Zweig aus
-        (<xref linkend="pitfalls-else"/>). Verlässt ein Zweig die Routine
-        nicht, läuft sie ohne einen Wert in der Bindung weiter
+        Compiler lehnt ein <literal>try</literal> ab, das eine Variante
+        auslässt, und ebenso einen Zweig, der etwas nennt, das der Aufruf nicht
+        wirft. Ein Fehler, der keine Union ist, hat keine Varianten, die man
+        nennen könnte: Ihn nimmt ein <literal>else</literal>. Verlässt ein Zweig die Routine
+        nicht, läuft sie mit null in der Bindung weiter
         (<xref linkend="failures-catch-care"/>).</para>
     </section>
 
@@ -707,10 +710,16 @@ choose s
     when b: Box: b.width * b.height
     else 0.0</programlisting>
       <para>Sind nicht alle Varianten abgedeckt, schreiben Sie eine
-        <literal>else</literal>-Klausel. Der Compiler verlangt sie nicht,
-        und ein <literal>choose</literal>, das als Wert dient, hat dann für
-        die ausgelassene Variante keinen
-        (<xref linkend="pitfalls-else"/>).</para>
+        <literal>else</literal>-Klausel. Der Compiler verlangt sie, wo das
+        <literal>choose</literal> als Wert dient; als Anweisung tut es bei der
+        ausgelassenen Variante nichts (<xref linkend="pitfalls-else"/>). Ein
+        Zweig, der einen Typ nennt, der keine Variante der Union ist, wird
+        abgelehnt.</para>
+      <para>Ein <literal>choose</literal> über einen Aufruf, der mit
+        <literal>throws</literal> deklariert ist, hat die beiden Zweige
+        <literal>Error</literal> und <literal>Success</literal>; der erste
+        bindet den Fehler, der zweite das Ergebnis. Der Zweig für den Fehler
+        oder ein <literal>else</literal> darf nicht fehlen.</para>
     </section>
 
     <section xml:id="types-unions-option">

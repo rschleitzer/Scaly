@@ -1,0 +1,21 @@
+; Regression: a `choose` over a throwing call without an Error arm and without
+; an `else` lost the error without a word.
+; xfail: has no arm for its error
+
+define Problem union (Bad: int, Worse: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Worse(5)
+    n
+}
+
+procedure g(n: int)
+{
+    choose f(n)
+        when s: Success
+            print "`s`"
+}
+
+g(0)

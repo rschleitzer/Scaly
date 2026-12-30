@@ -1,0 +1,7 @@
+; A store into a constant did nothing.
+; xfail: cannot assign to a constant: it is a value and no place
+
+define LIMIT: int 4
+
+LIMIT := 5
+print "`LIMIT`"

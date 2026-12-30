@@ -1,0 +1,9 @@
+; `as` takes the whole operation before it: the condition is the comparison
+; made a number, not a comparison with a converted length.
+; xfail: a cast takes the whole operation before it, the comparison too - write a < (b as int)
+
+let s "abc"
+var i 0
+while i < s.length() as int
+    i := i + 1
+print "`i`"

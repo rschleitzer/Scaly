@@ -2920,6 +2920,7 @@ Page* scaly_force_frame(Frame*) asm("_Z17scaly_force_frameP5Frame");
 void scaly_release_frame(Frame*) asm("_Z19scaly_release_frameP5Frame");
 void scaly_region_adopt_push(uint64_t*, Page*) asm("_Z23scaly_region_adopt_pushP3u64R4Page");
 void scaly_region_adopt_drain(Page*, uint64_t*) asm("_Z24scaly_region_adopt_drainR4PageP3u64");
+void scaly_panic_again() asm("_Z17scaly_panic_againv");
 Page* scaly_panic_mark() asm("_Z16scaly_panic_markv");
 int64_t scaly_panic_pages_unwound() asm("_Z25scaly_panic_pages_unwoundv");
 void scaly_panic_unwind_to(Page*) asm("_Z21scaly_panic_unwind_toP4Page");
@@ -2952,6 +2953,7 @@ int64_t Region_run_guarded(void*, void*, int32_t*) asm("_ZN6Region11run_guardedE
 const char* Region_panic_what() asm("_ZN6Region10panic_whatEv");
 int64_t Region_panic_index() asm("_ZN6Region11panic_indexEv");
 int64_t Region_panic_length() asm("_ZN6Region12panic_lengthEv");
+void Region_panic_again() asm("_ZN6Region11panic_againEv");
 int64_t Region_panic_oob_count() asm("_ZN6Region15panic_oob_countEv");
 int64_t Region_panic_null_count() asm("_ZN6Region16panic_null_countEv");
 int64_t Region_panic_region_count() asm("_ZN6Region18panic_region_countEv");
@@ -5155,6 +5157,52 @@ __attribute__((weak)) void scaly_region_adopt_drain(Page* host, uint64_t* head)
 }
 
 // packages/scaly/0.2.1/scaly/memory/root_pages.scaly
+__attribute__((weak)) void scaly_panic_again()
+{
+    int32_t kind = scaly_panic_last_kind();
+    const char* what = scaly_panic_last_what();
+    uint64_t index = ((uint64_t)(scaly_panic_last_index()));
+    uint64_t length = ((uint64_t)(scaly_panic_last_length()));
+    int32_t code = scaly_panic_last_code();
+    if ((scaly_catch_active() != (int32_t)0ULL))
+    {
+        scaly_panic_reraise(kind, what, index, length, code);
+    }
+    {
+        auto&& scaly_t1 = kind;
+        if (scaly_t1 == (int32_t)1ULL)
+        {
+            scaly_panic_null(what);
+        }
+        else if (scaly_t1 == (int32_t)2ULL)
+        {
+            scaly_panic_region(what, index);
+        }
+        else if (scaly_t1 == (int32_t)3ULL)
+        {
+            scaly_panic_size(what, index, length);
+        }
+        else if (scaly_t1 == (int32_t)4ULL)
+        {
+            scaly_panic_oom(what, index);
+        }
+        else if (scaly_t1 == (int32_t)5ULL)
+        {
+            scaly_panic_resource(what, index, code);
+        }
+        else if (scaly_t1 == (int32_t)6ULL)
+        {
+            scaly_panic_deadlock(what, code);
+        }
+        else
+        {
+            scaly_panic_oob(what, index, length);
+        }
+    }
+    exit(code);
+}
+
+// packages/scaly/0.2.1/scaly/memory/root_pages.scaly
 __attribute__((weak)) Page* scaly_panic_mark()
 {
     return stack_top;
@@ -5791,6 +5839,12 @@ __attribute__((weak)) int64_t Region_panic_index()
 __attribute__((weak)) int64_t Region_panic_length()
 {
     return scaly_panic_last_length();
+}
+
+// packages/scaly/0.2.1/scaly/memory/Region.scaly
+__attribute__((weak)) void Region_panic_again()
+{
+    scaly_panic_again();
 }
 
 // packages/scaly/0.2.1/scaly/memory/Region.scaly
@@ -7215,6 +7269,10 @@ __attribute__((weak)) int64_t Result_unwrap2(Result<int64_t, bool>& scaly_self)
             int64_t ok = scaly_payload<int64_t>(*scaly_t1);
             return ok;
         }
+        else
+        {
+            scaly_panic_null(((const char*)"Result.unwrap"));
+        }
     }
 }
 
@@ -7228,6 +7286,10 @@ __attribute__((weak)) bool Result_unwrap_error2(Result<int64_t, bool>& scaly_sel
         {
             bool err = scaly_payload<bool>(*scaly_t1);
             return err;
+        }
+        else
+        {
+            scaly_panic_null(((const char*)"Result.unwrap_error"));
         }
     }
 }
@@ -12662,7 +12724,7 @@ __attribute__((weak)) TcpStream TcpStream_of_task(scaly_frame* scaly_rp)
     void* a = Scheduler_task_arg();
     if (((a) == (nullptr)))
     {
-        return TcpStream{(int32_t)((0LL - 1LL))};
+        return TcpStream{(int32_t)18446744073709551615ULL};
     }
     return TcpStream{((int32_t)((((uint64_t)(a)))))};
 }
@@ -12848,7 +12910,7 @@ __attribute__((weak)) TcpStream TcpListener_accept(scaly_frame* scaly_rp, TcpLis
     TcpListener* this_ = &scaly_self;
     if ((this_->fd < (int32_t)0ULL))
     {
-        return TcpStream{(int32_t)((0LL - 1LL))};
+        return TcpStream{(int32_t)18446744073709551615ULL};
     }
     int32_t c = Io_accept(this_->fd);
     if ((c >= (int32_t)0ULL))

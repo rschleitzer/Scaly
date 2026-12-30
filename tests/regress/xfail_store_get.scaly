@@ -1,0 +1,7 @@
+; The same through a named method.
+; xfail: cannot assign through what 'get' answers
+
+var v Vector[int](3)
+v.put(1, 7)
+v.get(1) := 9
+print "`v[1]`"

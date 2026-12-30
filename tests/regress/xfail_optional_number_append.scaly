@@ -1,0 +1,6 @@
+; A `ref[int]?` in backticks: one character of its address was written.
+; xfail: optional reference where a number is wanted: Option[ref[int]] may be nothing, and append takes the number itself
+
+let v Vector[int](1)
+v.put(0, 66)
+print "`v.get(0)`"

@@ -1,0 +1,26 @@
+; The address of what is built in one expression: a record on a page stays
+; there -- one field of a number made it a copy in the frame, which was gone
+; with the routine --, a record without a page is a value of the frame.
+define One (v: int)
+define Two (a: int, b: int)
+
+function one_on(host: ref[Page], n: int) returns ref[One]
+    &One^host(7)
+
+function two_on(host: ref[Page]) returns ref[Two]
+    &Two^host(1, 2)
+
+function read(one: ref[One], two: ref[Two]) returns int
+    one.v * 10 + two.a + two.b
+
+procedure run()
+{
+    let host Page.allocate_page()
+    var page host
+    let a one_on(host, 1)
+    let b one_on(host, 2)
+    let n 4
+    print "`a.v` `b.v` `Page.get(a) = host` `two_on(host).b` "
+    print "`read(&One(3), &Two(4, 5))` `read(&One(n), &Two(n, n))` `read(&One^page(6), &Two^page(n, 1))`\n"
+}
+run()

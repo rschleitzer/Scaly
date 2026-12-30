@@ -1,5 +1,2 @@
-the TooLong arm ran with 77
-behind the try
-the TooLong arm ran with 12
-behind the try
-status 0
+arm.scaly:14:5: error: this try has no arm for Empty of Problem: an error it does not handle would be lost -- name every variant in a when arm, or write an else
+status 4

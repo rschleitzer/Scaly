@@ -1,0 +1,12 @@
+; The value of a loop's body goes nowhere.
+; xfail: this value is dropped: a branch in the middle of a body
+
+function total(n: int) returns int
+{
+    var sum 0
+    for i in n
+        sum + i
+    sum
+}
+
+print "`total(5)`"

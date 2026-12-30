@@ -486,6 +486,8 @@ define semantic
                 return false
             when u: UseSyntax
                 return false
+            when l: LibrariesSyntax
+                return false
     }
 
     function export_has_start(export_: ExportSyntax, start: size_t) returns bool
@@ -1122,6 +1124,12 @@ define semantic
                 return semantic.walk_operand_opt(az.value, mode, offset)
             when vc: VariantConstruction
                 return semantic.walk_operand_opt(vc.value, mode, offset)
+            when fn: FunctionRef
+                return semantic.none()
+            when clo: Closure
+                return semantic.none()
+            when bx: Box
+                return semantic.walk_operand_opt(bx.value, mode, offset)
     }
 
     ; Is this expression a plain statement block? (see walk_operand#)

@@ -116,8 +116,7 @@ let x 42             ; x is int
       declared <literal>int</literal>, and an operation over such — keeps its
       exact value until it meets the type it is used as, and then it must fit
       that type. A constant that does not fit is a compile-time error, not a
-      value cut to the width (<xref linkend="pitfalls-narrowed"/> has the
-      exception):</para>
+      value cut to the width (<xref linkend="pitfalls-narrowed"/>):</para>
     <programlisting>
 let a: u8 200 + 55   ; 255
 let b: u8 300        ; error: the constant 300 does not fit u8
@@ -458,7 +457,9 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
         dies with it. A closure <emphasis>returned</emphasis> from a function
         must outlive the frame, so the compiler allocates it on the caller's
         region automatically, behind <literal>return</literal> and as the
-        last expression of the body alike — factory functions work:</para>
+        last expression of the body alike — factory functions work. So does
+        a routine that answers a record or a variant with a lambda among
+        its values:</para>
       <programlisting>
 define IntFn delegate(int) returns int
 
@@ -552,10 +553,11 @@ try let v read_thing(false)
         print "other error"
       </programlisting>
       <para>If not all error variants are covered by <literal>when</literal>
-        arms, write an <literal>else</literal> clause. The compiler does not
-        ask for it, and an error that no arm names then runs the last arm
-        (<xref linkend="pitfalls-else"/>). An arm that does not leave the
-        routine lets it go on without a value in the binding
+        arms, write an <literal>else</literal> clause. The compiler refuses a
+        <literal>try</literal> that leaves a variant out, and an arm that
+        names something the call does not throw. An error that is no union has
+        no variants to name: an <literal>else</literal> takes it. An arm that does not leave the
+        routine lets it go on with zero in the binding
         (<xref linkend="failures-catch-care"/>).</para>
     </section>
 
@@ -647,9 +649,16 @@ choose s
     when b: Box: b.width * b.height
     else 0.0</programlisting>
       <para>If not all variants are covered, write an <literal>else</literal>
-        clause. The compiler does not ask for it, and a
-        <literal>choose</literal> used as a value then has none for the
-        variant left out (<xref linkend="pitfalls-else"/>).</para>
+        clause. The compiler asks for it where the
+        <literal>choose</literal> is used as a value; as a statement it does
+        nothing for the variant left out (<xref linkend="pitfalls-else"/>).
+        An arm that names a type which is no variant of the union is
+        refused.</para>
+      <para>A <literal>choose</literal> over a call that
+        <literal>throws</literal> has the two arms <literal>Error</literal>
+        and <literal>Success</literal>; the first binds the error, the second
+        the result. The arm for the error, or an <literal>else</literal>, is
+        not to be left out.</para>
     </section>
 
     <section xml:id="types-unions-option">

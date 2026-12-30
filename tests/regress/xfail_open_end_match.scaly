@@ -1,0 +1,11 @@
+; A `match` without an `else` answered what lay in the register.
+; xfail: 'name' returns int, and its body can end here in a 'match' without an 'else'
+
+function name(n: int) returns int
+{
+    match n
+        case 5: 1
+        case 6: 2
+}
+
+print "`name(7)`"

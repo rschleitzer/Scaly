@@ -1,0 +1,62 @@
+; Regression: a FREE operator declared `throws`. Its call was planned as one
+; that throws nothing: it had no result slot (signal 11), and in a `try` it was
+; refused as calling no throws function. A member operator always worked.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+
+define E union (Bad: int, Worse)
+define Grid (n: int)
+define Tag (s: String)
+operator -(l: Grid, r: Grid) returns Grid throws E
+{
+    if r.n > l.n
+        throw E.Bad(r.n - l.n)
+    Grid(l.n - r.n)
+}
+operator ~(g: Grid) returns int throws E
+{
+    if g.n = 0
+        throw E.Worse
+    0 - g.n
+}
+operator +(a: Tag, b: Tag) returns String throws E
+{
+    if a.s.length() = 0
+        throw E.Worse
+    return "`a.s``b.s`"
+}
+function code(a: int, b: int) returns int
+{
+    let x Grid(a)
+    let y Grid(b)
+    try let c x - y
+        when e: Bad: return 100 + e
+        when w: Worse: return 1
+    c.n
+}
+function pre(a: int) returns int
+{
+    let x Grid(a)
+    try let c ~x
+        else return 7
+    c
+}
+function chosen(a: int, b: int) returns int
+{
+    let x Grid(a)
+    let y Grid(b)
+    choose x - y
+        when s: Success: return s.n
+        when e: Error: return -1
+}
+function join(a: String, b: String) returns String
+{
+    try let s Tag(a) + Tag(b)
+        else return "empty"
+    s
+}
+
+if code(5, 3) = 2 and code(3, 5) = 102 and pre(4) = 0 - 4 and pre(0) = 7 and chosen(9, 1) = 8 and chosen(1, 9) = 0 - 1 and join("ab", "cd") = "abcd" and join("", "cd") = "empty"
+    print "PASS"
+else
+    print "FAIL"

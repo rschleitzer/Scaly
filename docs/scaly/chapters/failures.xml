@@ -297,70 +297,58 @@ print "going on"</programlisting>
 going on</screen>
 
     <section xml:id="failures-catch-care">
-      <title>Four Things to Know About <code>try</code> Today</title>
-      <para>What this section says is what the compiler of this book
-        does with a <code>try</code>, each shown by a program. None of it
-        is a rule of the language to build a program on.</para>
-      <para><emphasis>Arms without an <code>else</code> let the other
-        kinds through — silently.</emphasis> Where a failure is of a kind
-        no arm names and there is no <code>else</code>, the program is
-        neither stopped nor told: it goes on behind the
-        <code>try</code>. Here an index is out of bounds, the one arm
-        waits for a null, and the function answers as if nothing had
-        happened:</para>
+      <title>Three Things to Know About <code>try</code></title>
+      <para><emphasis>Arms take the kinds they name, and no
+        other.</emphasis> Where a failure is of a kind no arm names and
+        there is no <code>else</code>, it goes on as if the
+        <code>try</code> were not there: to a <code>try</code> further
+        out, and where there is none, it ends the program with its own
+        message and status. Here an index is out of bounds and the arm in
+        <code>fourth</code> waits for a null; the caller names the right
+        kind the first time, and nobody does the second:</para>
       <programlisting>function fourth(a: Array[int]) returns int
 {
     try let x a[3]
         when e: NullReference
             return 0 - 1
-    7
+    x
+}
+
+function fourth_or_index(a: Array[int]) returns int
+{
+    try let x fourth(a)
+        when e: OutOfBounds
+            return e.index as int
+    x
 }
 
 var a Array[int]()
 a.add(1)
-print "went on and answered `fourth(a)`"</programlisting>
-<screen>went on and answered 7</screen>
-      <para>So end a <code>try</code> that catches failures with an
-        <code>else</code>, unless its arms name every kind the operation
-        can fail with.</para>
-      <para><emphasis>A branch that does not leave goes on without a
-        value.</emphasis> After a caught failure the binding of the
-        <code>try</code> was never given a value. A branch that returns,
-        as the one in <code>third_or_zero</code> above does, never meets
-        it. A branch that only prints and lets the program run on to a
-        line that reads the binding reads a number without meaning: the
-        program below printed a different one at each
-        <command>scaly run</command>.</para>
-      <programlisting role="fragment">var a Array[int]()
+print "`fourth_or_index(a)`"
+print "`fourth(a)`"</programlisting>
+<screen>$ scaly run unnamed.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+3
+exit status 15</screen>
+      <para>A <code>try</code> that must let no failure pass ends with an
+        <code>else</code>.</para>
+      <para><emphasis>A branch that does not leave goes on with
+        zero.</emphasis> Behind a caught failure or a thrown error the
+        binding of the <code>try</code> was given no value by the
+        operation. A branch that returns, as the one in
+        <code>third_or_zero</code> above does, never meets it. Where a
+        branch lets the routine run on, the binding holds zero: 0,
+        <code>false</code>, null, an empty text, a record of such
+        fields. That is no value the operation answered, so let the branch
+        leave, or note that it ran:</para>
+      <programlisting>var a Array[int]()
 a.add(1)
 try let x a[3]
 else
     print "no such slot"
 print "x is `x`"</programlisting>
-      <para><emphasis>Arms together with an <code>else</code> belong in a
-        routine.</emphasis> Among the statements of a program itself, a
-        <code>try</code> with a <code>when</code> arm and an
-        <code>else</code> is more than <command>scaly run</command>
-        manages today, whether it catches a failure or handles a thrown
-        error. It does not refuse the program; it fails itself, with
-        status 134 and a message meant for its makers:</para>
-      <programlisting role="fragment">var a Array[int]()
-a.add(1)
-try let x a[3]
-    when e: NullReference
-        print "a null"
-    else
-        print "something else"
-print "going on"</programlisting>
-      <programlisting role="fragment">Basic Block in function 'main' does not have terminator!
-label %try.unmatched
-LLVM ERROR: Broken module found, compilation aborted!</programlisting>
-      <para><command>scaly build</command> built the same program, and
-        what it built caught the failure in its <code>else</code>. The
-        same lines inside a procedure run and catch under
-        <command>scaly run</command> too. At the top level, arms alone
-        work there, as the programs above show, and so does an
-        <code>else</code> alone.</para>
+<screen>no such slot
+x is 0</screen>
       <para><emphasis>A <code>try</code> over a routine that
         <code>throws</code> handles what the routine throws, and no
         failure.</emphasis> Its <code>else</code> takes the thrown error
@@ -481,11 +469,11 @@ function checked(n: int) returns int
 
 print "`checked(5)`, `checked(0)` and `checked(12)`"</programlisting>
 <screen>5, 0 and 9</screen>
-    <para>The <code>else</code> is not to be left out here either. The
-      compiler of this book accepted a <code>try</code> over
-      <code>check</code> that had the one arm for <code>TooLong</code>
-      and no <code>else</code>, and an <code>Empty</code> error then ran
-      that arm, with its own value in the arm's binding.</para>
+    <para>The <code>else</code> may be left out only where the arms name
+      every variant. With the one arm for <code>TooLong</code> and no
+      <code>else</code>, the compiler refuses the <code>try</code> and
+      names what is missing: <computeroutput>this try has no arm for Empty
+      of Problem</computeroutput>.</para>
     <para>The difference is in who must act. A thrown error is the
       routine's way to say <quote>this can happen, deal with it</quote>,
       and it is the right way for whatever a caller can be expected to

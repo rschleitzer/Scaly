@@ -52,12 +52,12 @@ if args.length > 0
     let first: Slice[u8] args[0]
     which := first[0]
 }
-if which = ("h" as char) as u8
+if which = (("h" as char) as u8)
 {
     one_pass(null as pointer[void])
     print "not reached"
 }
-if which = ("c" as char) as u8
+if which = (("c" as char) as u8)
 {
     var caught_passes 0
     var pass 0

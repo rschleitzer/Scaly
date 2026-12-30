@@ -1,0 +1,54 @@
+; A bare `null` for a `pointer[X]` parameter of an init finds that init, as it
+; finds a routine. Its type is `pointer[void]`, which no `pointer[X]` takes, so
+; the construction went past the init and filled the fields by position: the
+; init never ran, rc 0.
+define Reading (at: pointer[int], n: int)
+{
+    init(at: pointer[int], n: int)
+    {
+        this.at := at
+        this.n := n * 100
+    }
+}
+
+; two pointers, a number of another order, and an init of another arity
+define Span (from: pointer[u8], to: pointer[u8], n: int)
+{
+    init(n: int, from: pointer[u8], to: pointer[u8])
+    {
+        this.from := from
+        this.to := to
+        this.n := n + 1
+    }
+    init(n: int)
+    {
+        this.from := null
+        this.to := null
+        this.n := n
+    }
+}
+
+define Cell[T](at: pointer[T], n: int)
+{
+    init(at: pointer[T], n: int)
+    {
+        this.at := at
+        this.n := n * 10
+    }
+}
+
+procedure run()
+{
+    let a Reading(null, 3)
+    let b Reading(null as pointer[int], 3)
+    var x 5
+    let c Reading(&x as pointer[int], 4)
+    let s Span(1, null, null)
+    let t Span(8)
+    let g Cell[int](null, 2)
+    if a.n = 300 and b.n = 300 and c.n = 400 and s.n = 2 and t.n = 8 and g.n = 20 and a.at = null
+        print "PASS"
+    else
+        print "FAIL `a.n` `b.n` `c.n` `s.n` `t.n` `g.n`"
+}
+run()

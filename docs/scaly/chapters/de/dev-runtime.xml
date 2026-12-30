@@ -920,7 +920,8 @@ try.catch:
   ]
 
 try.unmatched:
-  br label %try.end
+  call void @_Z17scaly_panic_againv()
+  unreachable
 
 try.arm:
   call void @scaly_panic_fill(ptr %panic.payload)
@@ -1612,30 +1613,39 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
     </section>
 
     <section xml:id="dev-runtime-must-unnamed">
-      <title>Eine Art, die kein Zweig nennt, wird verworfen, wenn es kein <code>else</code> gibt</title>
-      <para><indexterm><primary><code>try</code></primary><secondary>eine Art von Laufzeitfehler, die kein Zweig nennt</secondary></indexterm>Die Verzweigung nach der Art hat einen Zweig für alle übrigen. Mit
+      <title>Eine Art, die kein Zweig nennt, geht weiter nach außen, wenn es kein <code>else</code> gibt</title>
+      <para><indexterm><primary><code>try</code></primary><secondary>eine Art von Laufzeitfehler, die kein Zweig nennt</secondary></indexterm><indexterm><primary><function>scaly_panic_again</function></primary></indexterm>Die Verzweigung nach der Art hat einen Zweig für alle übrigen. Mit
         einem <code>else</code> ist er das <code>else</code>. Ohne eines ist
-        er ein Block, der hinter dem <code>try</code> weiterläuft
-        (<code>try.unmatched</code> im Listing von
-        <xref linkend="dev-runtime-failure-try"/>): Der Laufzeitfehler wurde
-        abgefangen, die Regionen sind abgewickelt, kein Zweig ist gelaufen,
-        und das Programm geht mit dem weiter, was das <code>try</code> binden
-        sollte und was nun nichts ist, das jemand lesen darf. Das Programm aus
-        <xref linkend="dev-runtime-failure-try"/> mit einem einzigen Zweig,
-        für die falsche Art:</para>
-      <programlisting language="scaly">    try let x third(v)
-        when e: NullReference
-            print "caught: a null"
-    print "the program goes on"
-    0</programlisting>
-      <screen>the program goes on
-0</screen>
-      <para>Der Laufzeitfehler wird nicht für einen äußeren Auffangpunkt
-        erneut ausgelöst, und er beendet den Prozess nicht. Ein
-        <code>try</code> mit Zweigen, dem kein Laufzeitfehler entgehen darf,
-        hat ein <code>else</code>. Die Testprogramme, die Arten und Zweige
-        über Kreuz stellen, haben alle eines, daher sichert kein Test, was
-        ohne eines geschieht.</para>
+        er <code>try.unmatched</code> im Listing von
+        <xref linkend="dev-runtime-failure-try"/>, ein Aufruf von
+        <function>scaly_panic_again</function>
+        (<filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>),
+        der nie zurückkehrt. Der Laufzeitfehler wurde bis hierher abgefangen
+        und die Regionen sind abgewickelt; nun geht er weiter, als stünde
+        dieses <code>try</code> nicht da: Gibt es einen Auffangpunkt weiter
+        außen, springt <function>scaly_panic_reraise</function> dorthin, mit
+        allem, was der Laufzeitfehler mitbrachte, und er wird nicht ein
+        zweites Mal gezählt; gibt es keinen, spricht die Hilfsroutine der Art
+        und beendet den Prozess, sodass Worte und Status die eines
+        Laufzeitfehlers sind, den niemand geschützt hat. Ein Block, der
+        stattdessen hinter dem <code>try</code> weiterliefe, gäbe dem Programm
+        eine Bindung, die niemand geschrieben hat, und der Laufzeitfehler
+        ginge ohne ein Wort verloren.</para>
+      <para>Eine neue Art bekommt deshalb auch in
+        <function>scaly_panic_again</function> einen Fall, neben den Stellen
+        aus <xref linkend="dev-runtime-must-order"/>; ohne ihn meldet sich der
+        Laufzeitfehler als Index außerhalb der Grenzen.
+        <methodname>Region.panic_again</methodname> tut dasselbe für ein
+        Programm, das <methodname>Region.run_guarded</methodname> benutzt, und
+        hält die Routine im Abbild des Compilers, wo ein Programm, das aus dem
+        Speicher läuft, sie findet
+        (<xref linkend="dev-runtime-must-jit"/>).
+        <filename>tests/regress/try_unnamed_fault_goes_on.scaly</filename>
+        sichert den Weg zu einem äußeren Auffangpunkt, die Zählung und die
+        Regionen, <filename>tests/regress/trap_unnamed_fault.scaly</filename>
+        das Ende ohne einen. Was ein Zweig auslassen darf, wenn der Fehler
+        <emphasis>geworfen</emphasis> ist, entscheidet sich nicht hier: Der
+        Planner lehnt es ab (<xref linkend="types-errors-try"/>).</para>
     </section>
 
     <section xml:id="dev-runtime-must-arm">

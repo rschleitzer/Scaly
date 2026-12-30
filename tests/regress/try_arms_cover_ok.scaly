@@ -1,0 +1,67 @@
+; The limits of xfail_try_arm_left_out, xfail_try_foreign_arm and
+; xfail_try_arm_without_union: arms that name every variant need no `else`, by
+; the variant's name or by its payload's type, across a namespace; some arms
+; with an `else` are enough; an error that is a record goes to an `else`; and
+; both arms and an `else` may stand among the statements of the program.
+; Expected: PASS
+
+define Detail (a: int)
+define Shapes
+{
+    define Problem union (Missing, Detail: Detail, Late: int)
+}
+define Problem union (Only: int)
+
+function f(n: int) returns int throws Shapes.Problem
+{
+    if n = 0
+        throw Shapes.Problem.Missing
+    if n = 1
+        throw Shapes.Problem.Detail(Detail(40))
+    if n = 2
+        throw Shapes.Problem.Late(50)
+    n
+}
+
+function every(n: int) returns int
+{
+    try let x f(n)
+        when m: Missing: return 30
+        when d: Detail: return d.a
+        when l: Late: return l
+    x
+}
+
+function some(n: int) returns int
+{
+    try let x f(n)
+        when l: Late: return l
+        else return 60
+    x
+}
+
+function r(n: int) returns int throws Detail
+{
+    if n = 0
+        throw Detail(5)
+    n
+}
+
+function record_error(n: int) returns int
+{
+    try let x r(n)
+        else return 70
+    x
+}
+
+var top 0
+try let x f(1)
+    when l: Late
+        top := 1
+    else
+        top := 2
+
+if every(0) = 30 and every(1) = 40 and every(2) = 50 and every(3) = 3 and some(0) = 60 and some(1) = 60 and some(2) = 50 and record_error(0) = 70 and record_error(8) = 8 and top = 2
+    print "PASS"
+else
+    print "FAIL"

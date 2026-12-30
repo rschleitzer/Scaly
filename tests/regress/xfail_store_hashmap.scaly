@@ -1,0 +1,11 @@
+; A store into an entry of a map: its `[]` answers a reference that may be
+; nothing, the emitter has no store for one, and the map kept what it had.
+; xfail: cannot assign through what the subscript answers
+
+var b HashMapBuilder[String, int]()
+b.add("Ada", 36)
+let ages HashMap[String, int](b)
+ages["Ada"] := 37
+let a ages["Ada"]
+if a <> null
+    print "`*a`"

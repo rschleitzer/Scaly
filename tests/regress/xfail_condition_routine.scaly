@@ -1,0 +1,10 @@
+; A routine's bare name as a condition: neither branch ran, rc 0.
+; xfail: 'ready' is a function and stands here without its tuple
+
+function ready() returns bool
+    true
+
+if ready
+    print "yes"
+else
+    print "no"

@@ -1,0 +1,24 @@
+; Regression: a `try` over a throwing call whose arms do not name every variant
+; of its error, and no `else`. The variant left out ran the arm there was, with
+; its own payload in the arm's binding (77 as a TooLong), at rc 0.
+; try_arms_cover_ok.scaly holds what stays legal.
+; xfail: this try has no arm for Empty of Problem
+
+define Problem union (TooLong: int, Empty: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(77)
+    n
+}
+
+function g(n: int) returns int
+{
+    try let x f(n)
+        when t: TooLong
+            return t
+    x
+}
+
+print "`g(0)`"

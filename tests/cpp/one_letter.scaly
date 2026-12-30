@@ -1,0 +1,71 @@
+; A record named with one capital letter is a type like another, and a type
+; parameter is one whatever its name is: which of the plan's routines and
+; records are templates is asked of the types, not of the letters
+; (tests/regress/one_letter_type.scaly without its closures, which the C++
+; does not have).
+define T(var s: String, n: int)
+{
+    function make(n: int) returns int
+        n + 1
+    function len(this) returns int
+        (s.length() as int) + n
+    operator + (that: T) returns int
+        n + that.n
+}
+define P(a: int)
+{
+    operator + (that: P) returns P
+        P(a + that.a)
+    operator == (that: P) returns bool
+        a = that.a
+    function plus[X](this, x: X) returns X
+        x + (a as X)
+}
+define Box[E](v: E)
+{
+    function held(this) returns E
+        v
+}
+define U union(A: int, B: String)
+define N
+{
+    function same[X](x: X) returns X
+        x
+}
+function made(n: int) returns P
+    P(n)
+function pick[Item](a: Item, b: Item) returns Item
+    if a > b: a else b
+function both[U](u: U, p: P) returns int
+    p.a + (sizeof U as int)
+function check() returns int
+{
+    let t T("abc", 6)
+    if t.len() <> 9: return 1
+    if T.make(3) <> 4: return 2
+    if t + t <> 12: return 3
+    let p P(1) + P(2)
+    if p.a <> 3: return 4
+    if (p == P(3)) = false: return 5
+    if p.plus(4) <> 7: return 6
+    let b Box[int](4)
+    if b.held() <> 4: return 9
+    let c Box[P](p)
+    if c.v.a <> 3: return 10
+    if made(8).a <> 8: return 11
+    var v Array[T]()
+    v.add(t)
+    if v[0].len() <> 9: return 12
+    if N.same(p).a <> 3: return 13
+    if both(1 as u8, p) <> 4: return 15
+    let l List[T]()
+    if l.count() <> 0: return 16
+    if pick(3, 4) <> 4: return 17
+    if "`t.n` `p.a`" <> "6 3": return 18
+    0
+}
+let n check()
+if n = 0
+    print "PASS\n"
+else
+    print "FAIL `n`\n"

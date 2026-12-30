@@ -1,0 +1,15 @@
+; A record that holds a closure bound to a name dies with the frame as the
+; closure does.
+; (what stays legal: closure_in_construction.scaly)
+; xfail: lives on the stack frame and cannot be returned
+
+define Op delegate(int) returns int
+define Rec(n: int, var act: Op)
+function make(n: int) returns Rec
+{
+    let k: Op \x: x * n
+    let r Rec(1, k)
+    return r
+}
+let r make(3)
+print "`r.n`"

@@ -1,0 +1,18 @@
+; Regression: the same as the end of a body, inside an `if`'s arm: what a
+; function answers is a value too (xfail_choose_value_open.scaly).
+; xfail: this choose is a value and has none for Square, Empty
+
+define Shape union (Circle: int, Square: int, Empty)
+
+function area(s: Shape, on: bool) returns int
+{
+    if on
+    {
+        choose s
+            when r: Circle: 3 * r * r
+    }
+    else
+        0
+}
+
+print "`area(Shape.Empty, true)`"

@@ -1,0 +1,68 @@
+; The limits of xfail_choose_value_open and its siblings: a `choose` that is a
+; statement may leave variants out and does nothing for them; one that is a
+; value may leave out the `else` where its arms name every variant, through a
+; reference and for an option too; an arm that leaves the routine has no value
+; to give; and a throwing call has the arms Error and Success.
+; Expected: PASS
+
+define Shape union (Circle: int, Square: int, Empty)
+
+define Problem union (Bad: int, Worse: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Worse(5)
+    n
+}
+
+function sides(s: Shape) returns int
+    choose s
+        when c: Circle: 0
+        when q: Square: 4
+        when e: Empty: 1
+
+function through(s: ref[Shape]) returns int
+{
+    let n choose s
+        when c: Circle: c
+        when q: Square: q
+        when e: Empty: return 70
+    n + 1
+}
+
+function maybe(n: int?) returns int
+    choose n
+        when s: Some: s
+        when o: None: 50
+
+function reached(p: ref[Shape]?) returns int
+    choose p
+        when s: Some: sides(s)
+        when n: None: 60
+
+function noted(s: Shape) returns int
+{
+    var seen 0
+    choose s
+        when q: Square
+            seen := q
+    seen
+}
+
+function called(n: int) returns int
+    choose f(n)
+        when s: Success: s
+        when e: Error: 90
+
+function called_else(n: int) returns int
+    choose f(n)
+        when s: Success: s
+        else 91
+
+let square Shape.Square(6)
+let empty Shape.Empty
+if sides(square) = 4 and sides(empty) = 1 and through(&square) = 7 and through(&empty) = 70 and maybe(Option[int].Some(3)) = 3 and maybe(Option[int].None) = 50 and reached(&square) = 4 and reached(null) = 60 and noted(square) = 6 and noted(empty) = 0 and called(2) = 2 and called(0) = 90 and called_else(0) = 91
+    print "PASS"
+else
+    print "FAIL"

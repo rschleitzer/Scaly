@@ -1,0 +1,8 @@
+; A store into what a function answers by value did nothing.
+; xfail: cannot assign to what 'five' answers: it is a value and no place
+
+function five() returns int
+    5
+
+five() := 6
+print "`five()`"

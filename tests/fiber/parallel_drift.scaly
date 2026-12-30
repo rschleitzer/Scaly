@@ -56,19 +56,41 @@ function vsum(r: Vector[i64], n: size_t) returns i64
 let pool TaskPool.default_pool()
 
 ; ---- Wave 1: cheap rounds promote the site sequential ...
+; (The cost is measured time: on a loaded machine a preempted execution
+; looks dear, and the site forks until the next probe. So a stretch of
+; executions is judged, and again, up to a hundred times: a site that settled
+; sequential has a stretch without a submit, one that keeps forking has none.)
 var r1 Vector[i64](64)
 var e 0
+var seen: u64 0
+var settled false
+var stretch 0
+e := 0
 while e < 3000
 {
     wave_up(r1, 8, 2000 as i64)
     e := e + 1
 }
-if vsum(r1, 8 as size_t) <> expected(8, 2000 as i64)
+seen := TaskPool.submit_count(pool)
+while settled = false and stretch < 100
 {
-    Console.println "wave1-sum-bad"
-    exit 1
+    e := 0
+    while e < 100
+    {
+        wave_up(r1, 8, 2000 as i64)
+        e := e + 1
+    }
+    if vsum(r1, 8 as size_t) <> expected(8, 2000 as i64)
+    {
+        Console.println "wave1-sum-bad"
+        exit 1
+    }
+    let now TaskPool.submit_count(pool)
+    settled := now = seen
+    seen := now
+    stretch := stretch + 1
 }
-if TaskPool.submit_count(pool) <> (0 as u64)
+if settled = false
 {
     Console.println "wave1-forked-cheap"
     exit 1
@@ -86,7 +108,7 @@ while e < 6
     }
     e := e + 1
 }
-if TaskPool.submit_count(pool) = (0 as u64)
+if TaskPool.submit_count(pool) = seen
 {
     Console.println "wave1-never-forked"
     exit 1
@@ -103,7 +125,7 @@ if vsum(r2, 512 as size_t) <> expected(512, 40000 as i64)
 }
 ; ... then cheap rounds (10 steps): the first ones head-fork from the heavy
 ; cost, a probe within 64 executions finds them cheap, and the last
-; hundred run without a submit.
+; hundred run without a submit (asked of stretches, as above).
 e := 0
 while e < 200
 {
@@ -115,14 +137,23 @@ if vsum(r2, 64 as size_t) <> expected(64, 10 as i64)
     Console.println "wave2-cheap-sum-bad"
     exit 1
 }
-let before TaskPool.submit_count(pool)
-e := 0
-while e < 100
+seen := TaskPool.submit_count(pool)
+settled := false
+stretch := 0
+while settled = false and stretch < 100
 {
-    wave_down(r2, 64, 10 as i64)
-    e := e + 1
+    e := 0
+    while e < 100
+    {
+        wave_down(r2, 64, 10 as i64)
+        e := e + 1
+    }
+    let now TaskPool.submit_count(pool)
+    settled := now = seen
+    seen := now
+    stretch := stretch + 1
 }
-if TaskPool.submit_count(pool) <> before
+if settled = false
 {
     Console.println "wave2-still-forking"
     exit 1

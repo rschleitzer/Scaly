@@ -1,0 +1,46 @@
+; The stores that must arrive beside xfail_store_*: through a routine's
+; `ref[T]`, into a field behind a reference that may be null, through a star
+; on such a reference, into an element of an array of fixed size.
+; Expected: PASS
+
+define Box(var n: int)
+{
+    procedure slot(mutable this) returns ref[int]
+        &n
+    procedure maybe(mutable this) returns ref[int]?
+        &n
+}
+
+procedure check() returns int
+{
+    var good 0
+    var b Box(1)
+    b.slot() := 6
+    if b.n = 6
+        good := good + 1
+    *b.maybe() := 7
+    if b.n = 7
+        good := good + 1
+    var a Array[Box]()
+    a.add(Box(3))
+    a.get(0).n := 9
+    if a[0].n = 9
+        good := good + 1
+    var entries HashMapBuilder[String, int]()
+    entries.add("Ada", 36)
+    let ages HashMap[String, int](entries)
+    *ages.get("Ada") := 37
+    let age ages["Ada"]
+    if age <> null and *age = 37
+        good := good + 1
+    var cells int[4]
+    cells[2] := 5
+    if cells[2] = 5
+        good := good + 1
+    good
+}
+
+if check() = 5
+    print "PASS"
+else
+    print "FAIL"

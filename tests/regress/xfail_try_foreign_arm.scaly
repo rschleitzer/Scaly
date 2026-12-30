@@ -1,0 +1,25 @@
+; Regression: an arm that names a type the call does not throw kept tag 0 and
+; took the errors of the first variant, before the `else` could.
+; xfail: Detail is no variant of Problem, the error this call throws
+
+define Detail (a: int)
+define Problem union (Bad: int, Worse: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Bad(5)
+    n
+}
+
+function g(n: int) returns int
+{
+    try let x f(n)
+        when e: Detail
+            return 100
+        else
+            return 200
+    x
+}
+
+print "`g(0)`"

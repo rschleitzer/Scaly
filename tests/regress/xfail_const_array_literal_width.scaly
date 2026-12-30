@@ -1,0 +1,6 @@
+; ... and a literal that is an element of a constant array.
+; (what stays legal: global_literal_width.scaly)
+; xfail: the constant 300 does not fit u8, the type it is declared
+
+define TABLE: u8[] [1, 300, 3]
+print "`TABLE[1] as int`\n"

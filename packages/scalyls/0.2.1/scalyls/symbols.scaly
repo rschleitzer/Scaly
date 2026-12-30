@@ -221,6 +221,8 @@ define symbols
                 return ""
             when u: UseSyntax
                 return ""
+            when l: LibrariesSyntax
+                return ""
     }
 
     ; A `private` declaration unwraps to its exported construct.
@@ -1896,6 +1898,8 @@ define symbols
                 return ""
             when u: UseSyntax
                 return ""
+            when l: LibrariesSyntax
+                return ""
     }
 
     ; A `private` declaration unwraps to its exported construct.
@@ -3106,6 +3110,8 @@ define symbols
                 return ""
             when u: UseSyntax
                 return ""
+            when l: LibrariesSyntax
+                return ""
     }
 
     ; A `private` declaration unwraps to its exported construct.
@@ -3763,6 +3769,8 @@ define symbols
             when pkg: PackageSyntax
                 return ""
             when u: UseSyntax
+                return ""
+            when l: LibrariesSyntax
                 return ""
     }
 
@@ -4598,6 +4606,11 @@ define symbols
         sb.to_string()
     }
 
+    ; The planner's messages about something that is not there, by their
+    ; words: Planner.report_open_end#, report_try_left_open#, plan_choose#.
+    function names_what_is_missing(message: String) returns bool
+        message.contains("its body can end here") or message.contains("has no arm for") or message.contains("this try handles no error")
+
     ; Is a diagnostic produced from `repaired` safe to report against the buffer
     ; `original` it was repaired from?
     ;
@@ -4607,8 +4620,11 @@ define symbols
     ; reports `unknown identifier: N` — about a name that is right there on the
     ; reader's screen. A false diagnostic is worse than a missing one, so
     ; diagnostics.broken_buffer_report# asks this before it keeps one, and
-    ; two classes are dropped:
+    ; three classes are dropped:
     ;
+    ;   * anything that says what is MISSING -- a body's end without a value, a
+    ;     `try` or a `choose` without an arm (names_what_is_missing#): the line
+    ;     that is being written may be the one that is missed;
     ;   * anything located ON a blanked line — it is a statement about spaces;
     ;   * anything whose message QUOTES a word that a blanked line carries. That
     ;     is exactly the shape of the class above, because every name-resolution
@@ -4642,6 +4658,8 @@ define symbols
         let len original.get_length()
         if repaired.get_length() <> len
             return true
+        if symbols.names_what_is_missing(message)
+            return false
 
         var line_start: size_t 0
         while line_start <= len
@@ -5806,6 +5824,8 @@ define symbols
                 return ""
             when u: UseSyntax
                 return ""
+            when l: LibrariesSyntax
+                return ""
     }
 
     ; A `private` declaration unwraps to its exported construct.
@@ -6038,6 +6058,8 @@ define symbols
             when pkg: PackageSyntax
                 return ""
             when u: UseSyntax
+                return ""
+            when l: LibrariesSyntax
                 return ""
     }
 
@@ -6784,6 +6806,8 @@ define symbols
                 return inst.start
             when intr: IntrinsicSyntax
                 return intr.start
+            when l: LinkedSyntax
+                return l.start
     }
 
     ; The offset of an action's first token.
@@ -6977,6 +7001,8 @@ define symbols
             when pkg: PackageSyntax
                 return ""
             when u: UseSyntax
+                return ""
+            when l: LibrariesSyntax
                 return ""
     }
 
@@ -9340,6 +9366,8 @@ define symbols
             when pkg: PackageSyntax
                 return ""
             when u: UseSyntax
+                return ""
+            when l: LibrariesSyntax
                 return ""
     }
 
@@ -13506,6 +13534,8 @@ define symbols
             when pkg: PackageSyntax
                 return ""
             when u: UseSyntax
+                return ""
+            when l: LibrariesSyntax
                 return ""
     }
 

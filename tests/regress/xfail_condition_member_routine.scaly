@@ -1,0 +1,13 @@
+; The same named through the namespace that holds it.
+; xfail: 'Ns.ready' is a function and stands here without its tuple
+
+define Ns
+{
+    function ready() returns bool
+        true
+}
+
+if Ns.ready
+    print "yes"
+else
+    print "no"

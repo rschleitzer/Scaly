@@ -1,0 +1,12 @@
+; A `return` in the branch does not close the other way.
+; xfail: 'big' returns int, and its body can end here in an 'if' without an 'else'
+
+function big(n: int) returns int
+{
+    if n > 4
+        return 2
+    else if n > 2
+        return 1
+}
+
+print "`big(1)`"

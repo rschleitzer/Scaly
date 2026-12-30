@@ -1,0 +1,30 @@
+; An optional reference to a number, read with a star behind its test, and
+; handed on where it may be nothing.
+define Reg (k: int)
+{
+    function twice(this, n: int) returns int
+        n * 2
+    function held(this, n: ref[int]?) returns int
+    {
+        if n = null
+            return 0
+        *n + k
+    }
+}
+
+procedure run()
+{
+    var n 66
+    let r: ref[int]? &n
+    let none: ref[int]? null
+    let reg Reg(1)
+    if r <> null
+    {
+        let text "`*r` `reg.twice(*r)` `reg.held(r)` `reg.held(none)`"
+        if text = "66 132 67 0"
+            print "PASS"
+        else
+            print "FAIL `text`"
+    }
+}
+run()

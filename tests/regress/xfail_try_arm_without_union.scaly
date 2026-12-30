@@ -1,0 +1,23 @@
+; Regression: a `when` arm over a call whose error is a record: there is no
+; variant to compare with, and the arm was compared with the record's first
+; byte. An `else` takes such an error (try_arms_cover_ok.scaly).
+; xfail: which is no union
+
+define Detail (a: int)
+
+function f(n: int) returns int throws Detail
+{
+    if n = 0
+        throw Detail(5)
+    n
+}
+
+function g(n: int) returns int
+{
+    try let x f(n)
+        when e: Error
+            return 100
+    x
+}
+
+print "`g(0)`"

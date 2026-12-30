@@ -309,73 +309,60 @@ print "going on"</programlisting>
 going on</screen>
 
     <section xml:id="failures-catch-care">
-      <title>Vier Dinge, die man heute über <code>try</code> wissen muss</title>
-      <para>Dieser Abschnitt beschreibt, was der Compiler dieses Buchs mit
-        einem <code>try</code> tut, und zeigt es jeweils an einem Programm.
-        Nichts davon ist eine Regel der Sprache, auf die man ein Programm
-        bauen sollte.</para>
-      <para><emphasis>Zweige ohne ein <code>else</code> lassen die anderen
-        Arten durch – stillschweigend.</emphasis> Ist ein Laufzeitfehler von
-        einer Art, die kein Zweig nennt, und gibt es kein <code>else</code>,
-        wird das Programm nicht angehalten, und es erfährt auch nichts davon:
-        Es läuft hinter dem <code>try</code> weiter. Hier liegt ein Index außerhalb
-        der Grenzen, der einzige Zweig wartet auf null, und die Funktion
-        liefert ihr Ergebnis, als wäre nichts geschehen:</para>
+      <title>Drei Dinge, die man über <code>try</code> wissen muss</title>
+      <para><emphasis>Zweige nehmen die Arten, die sie nennen, und keine
+        andere.</emphasis> Ist ein Laufzeitfehler von einer Art, die kein
+        Zweig nennt, und gibt es kein <code>else</code>, geht er weiter, als
+        stünde das <code>try</code> nicht da: an ein <code>try</code> weiter
+        außen, und wenn es keines gibt, beendet er das Programm mit seiner
+        eigenen Meldung und seinem Status. Hier liegt ein Index außerhalb der
+        Grenzen, und der Zweig in <code>fourth</code> wartet auf null; beim
+        ersten Mal nennt der Aufrufer die richtige Art, beim zweiten Mal
+        niemand:</para>
       <programlisting>function fourth(a: Array[int]) returns int
 {
     try let x a[3]
         when e: NullReference
             return 0 - 1
-    7
+    x
+}
+
+function fourth_or_index(a: Array[int]) returns int
+{
+    try let x fourth(a)
+        when e: OutOfBounds
+            return e.index as int
+    x
 }
 
 var a Array[int]()
 a.add(1)
-print "went on and answered `fourth(a)`"</programlisting>
-<screen>went on and answered 7</screen>
-      <para>Schließen Sie deshalb ein <code>try</code>, das Laufzeitfehler
-        abfängt, mit einem <code>else</code> ab, es sei denn, seine Zweige
-        nennen jede Art, an der die Operation scheitern kann.</para>
-      <para><emphasis>Ein Zweig, der nicht hinausführt, läuft ohne einen Wert
-        weiter.</emphasis> Nach einem abgefangenen Laufzeitfehler hat die
-        Bindung des <code>try</code> nie einen Wert bekommen. Ein Zweig, der
-        zurückkehrt, wie der in <code>third_or_zero</code> oben, bekommt das
-        nie zu spüren. Gibt ein Zweig nur etwas aus und lässt das Programm zu
-        einer Zeile weiterlaufen, die die Bindung liest, so liest diese Zeile
-        eine Zahl ohne Bedeutung: Das folgende Programm gab bei jedem
-        <command>scaly run</command> eine andere aus.</para>
-      <programlisting role="fragment">var a Array[int]()
+print "`fourth_or_index(a)`"
+print "`fourth(a)`"</programlisting>
+<screen>$ scaly run unnamed.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+3
+exit status 15</screen>
+      <para>Ein <code>try</code>, das keinen Laufzeitfehler durchlassen darf,
+        endet mit einem <code>else</code>.</para>
+      <para><emphasis>Nach einem Zweig, der nicht hinausführt, steht in der
+        Bindung null.</emphasis> Hinter einem abgefangenen Laufzeitfehler oder
+        einem geworfenen Fehler hat die Operation der Bindung des
+        <code>try</code> keinen Wert gegeben. Ein Zweig, der zurückkehrt, wie
+        der in <code>third_or_zero</code> oben, bekommt das nie zu spüren.
+        Lässt ein Zweig die Routine weiterlaufen, ist die Bindung mit Nullen
+        gefüllt: 0, <code>false</code>, null, ein leerer Text, ein Record aus
+        solchen Feldern. Das ist kein Wert, den die Operation geliefert hat;
+        lassen Sie den Zweig deshalb hinausführen, oder merken Sie sich, dass
+        er gelaufen ist:</para>
+      <programlisting>var a Array[int]()
 a.add(1)
 try let x a[3]
 else
     print "no such slot"
 print "x is `x`"</programlisting>
-      <para><emphasis>Zweige zusammen mit einem <code>else</code> gehören in
-        eine Routine.</emphasis> Zwischen den Anweisungen eines Programms selbst
-        ist ein <code>try</code> mit einem <code>when</code>-Zweig und einem
-        <code>else</code> mehr, als <command>scaly run</command> heute
-        bewältigt, ob dort nun ein Laufzeitfehler abgefangen oder ein
-        geworfener Fehler behandelt wird. Der Befehl lehnt das
-        Programm nicht ab; er scheitert selbst, mit Status 134 und einer
-        Meldung, die für seine Entwickler gedacht ist:</para>
-      <programlisting role="fragment">var a Array[int]()
-a.add(1)
-try let x a[3]
-    when e: NullReference
-        print "a null"
-    else
-        print "something else"
-print "going on"</programlisting>
-      <programlisting role="fragment">Basic Block in function 'main' does not have terminator!
-label %try.unmatched
-LLVM ERROR: Broken module found, compilation aborted!</programlisting>
-      <para><command>scaly build</command> baute dasselbe Programm, und das
-        gebaute Programm fing den Laufzeitfehler in seinem
-        <code>else</code> ab. Dieselben Zeilen in einer Prozedur laufen auch
-        unter <command>scaly run</command> und fangen den Laufzeitfehler ab.
-        Auf oberster Ebene kommt dieser Befehl mit Zweigen allein zurecht, wie
-        die Programme oben zeigen, und ebenso mit einem <code>else</code>
-        allein.</para>
+<screen>no such slot
+x is 0</screen>
       <para><emphasis>Ein <code>try</code> um eine Routine mit
         <code>throws</code> behandelt, was die Routine wirft, und fängt keinen
         Laufzeitfehler ab.</emphasis> Sein <code>else</code> nimmt den
@@ -496,11 +483,11 @@ function checked(n: int) returns int
 
 print "`checked(5)`, `checked(0)` and `checked(12)`"</programlisting>
 <screen>5, 0 and 9</screen>
-    <para>Auch hier darf das <code>else</code> nicht fehlen. Der Compiler
-      dieses Buchs nahm ein <code>try</code> um <code>check</code> an, das
-      nur den einen Zweig für <code>TooLong</code> und kein <code>else</code>
-      hatte, und bei einem Fehler <code>Empty</code> lief dann dieser Zweig,
-      mit dem Wert dieses Fehlers in der Bindung des Zweigs.</para>
+    <para>Das <code>else</code> darf nur fehlen, wenn die Zweige jede
+      Variante nennen. Mit dem einen Zweig für <code>TooLong</code> und ohne
+      <code>else</code> lehnt der Compiler das <code>try</code> ab und nennt,
+      was fehlt: <computeroutput>this try has no arm for Empty of
+      Problem</computeroutput>.</para>
     <para>Der Unterschied liegt darin, wer handeln muss. Mit einem geworfenen
       Fehler sagt die Routine <quote>Das kann vorkommen, kümmere dich
       darum</quote>, und das ist der richtige Weg für alles, dessen

@@ -1133,6 +1133,35 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       this pass is rarely a crash; it is a program that is quietly a
       different program. So the rules below are about saying it.</para>
 
+    <section xml:id="dev-planner-must-cover">
+      <title>Arms Without an <code>else</code> Are Held Against the Union</title>
+      <para><indexterm><primary><code>choose</code></primary><secondary>arms that name every variant</secondary></indexterm>The emitter writes a switch over the tag, and where no
+        <code>else</code> was written it has nothing to put behind the
+        tags no arm names. So the planner makes sure that there are none
+        where it matters: <methodname>Planner.report_try_left_open</methodname>
+        for a <code>try</code> over a call that throws,
+        <methodname>Planner.report_open_choose</methodname> for a
+        <code>choose</code> whose value is used, asked where values are
+        consumed (<methodname>Planner.settle_value_arms</methodname>) and at
+        the end of a body, through the arms of every join that hands the
+        value on. A new place that consumes a value asks it too. A
+        <code>choose</code> that is a statement is not asked: it does
+        nothing for the variant left out, which is what it says.</para>
+      <para>An arm that names no variant of the union is refused, whether
+        or not the name is a type. It has no tag, and the number it would
+        keep, 0, is that of the first variant. A <code>choose</code> over a
+        throwing call compares the status and not a tag; it has the arms
+        <code>Error</code> and <code>Success</code> and no other
+        (<methodname>Planner.report_throws_choose</methodname>). Left
+        unasked, each of these compiles: another variant's arm runs with a
+        payload that is not its own, or a routine answers bytes nobody
+        wrote. The fixtures are <filename>tests/regress/xfail_try_*</filename>
+        and <filename>tests/regress/xfail_choose_*</filename>, with
+        <filename>tests/regress/try_arms_cover_ok.scaly</filename> and
+        <filename>tests/regress/choose_open_ok.scaly</filename> for what
+        stays legal.</para>
+    </section>
+
     <section xml:id="dev-planner-must-diagnostic">
       <title>What Would Be Dropped Is a Diagnostic With Its Place</title>
       <para><indexterm><primary>rules of the Planner for diagnostics</primary><secondary>a dropped construct is a diagnostic</secondary></indexterm>Wherever a routine of the Planner gives up on a construct
@@ -1162,10 +1191,11 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         check for it, <function>report_unknown_identifier</function>,
         is called where an operation ends as a value: at an argument of
         a call, at a value in parentheses, at the source of an
-        assignment, at a returned value; the initializer of a binding
-        and the two sides of an operator say the same in their own
-        routines. A new position where a collapsed operation is used as
-        a value calls it too.
+        assignment, at a returned value, at the initializer of a
+        binding, at the two sides of an operator. A new position where
+        a collapsed operation is used as a value calls it too, or
+        rather <function>report_valueless_name</function>
+        (<xref linkend="dev-planner-must-condition"/>).
         <function>unknown_identifier_name</function> decides what
         counts as unknown.</para>
       <para>Held by
@@ -1175,6 +1205,70 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_unknown_receiver.scaly</filename>;
         what must stay unreported is
         <filename>tests/regress/unknown_name_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-condition">
+      <title>A Condition Is a <code>bool</code>, and a Routine's Name Is No Value</title>
+      <para><indexterm><primary>rules of the Planner for diagnostics</primary><secondary>a condition is a <code>bool</code></secondary></indexterm>The Emitter tests a condition against zero, whatever its type,
+        and what has no value at all it leaves out together with both
+        branches. So <function>report_condition</function> holds every
+        condition against <code>bool</code>: that of an
+        <code>if</code> and a <code>while</code>, the operand of
+        <code>not</code>, and the delayed right side of <code>and</code>
+        and <code>or</code>, which is put in as a branch and which the
+        check of two numbers in a logical operator never sees. A new
+        construct with a condition calls it. A type that is not known
+        yet is left alone, and so is the body of a template: its
+        instances are judged.</para>
+      <para>A routine's bare name stays a
+        <classname>PlannedType</classname>, as an unknown name does, but
+        <function>unknown_identifier_name</function> lets it pass.
+        <function>report_valueless_name</function> refuses both, and is
+        the one to call where an operation ends as a value. Arguments
+        and the components of a construction call
+        <function>report_unknown_identifier</function> alone: there a
+        routine's name is right where a <code>delegate</code> is
+        declared, and otherwise the match of the call refuses it.</para>
+      <para>Held by the fixtures
+        <filename>tests/regress/xfail_condition_*.scaly</filename>,
+        <filename>tests/regress/xfail_routine_returned.scaly</filename>
+        and
+        <filename>tests/regress/xfail_routine_statement.scaly</filename>;
+        what must stay legal is
+        <filename>tests/regress/condition_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-open-end">
+      <title>A Value Is Answered on Every Path, and None Is Dropped</title>
+      <para><indexterm><primary>rules of the Planner for diagnostics</primary><secondary>a path without a value</secondary></indexterm>A body that ends without its value answers 0 or what lies in
+        the register, and the caller cannot tell. So
+        <function>report_open_end</function> walks the end of every body
+        that returns a value: an <code>if</code> or a
+        <code>match</code> without an <code>else</code>, a binding, an
+        assignment, an empty block, a call that answers nothing and a
+        loop that its condition or its own <code>break</code> can leave
+        are no ends. <function>report_open_value</function> asks the
+        same where a value is taken: a binding's initializer, the source
+        of an assignment, an argument, a returned value. Both read
+        <function>action_open_end</function>: a new control structure
+        gets its case there, or its body ends silently. It does not
+        judge a <code>try</code>, nor the missing <code>else</code> of a
+        <code>choose</code>.</para>
+      <para>The other side is <function>report_dropped_leaf</function>:
+        a name, a constant or an operator's result as the last thing of
+        a branch in the middle of a body, or of a loop's body, goes
+        nowhere. The number 0 is let pass, as the way an arm is written
+        that does nothing.</para>
+      <para>Whether a <code>break</code> leaves the loop in question is
+        <function>action_contains_break</function> with its
+        <code>reach</code>: 1 counts the loop's own, where the narrowing
+        behind a <code>while</code> asks for any (0).</para>
+      <para>Held by
+        <filename>tests/regress/xfail_open_end_*.scaly</filename>,
+        <filename>tests/regress/xfail_dropped_*.scaly</filename> and
+        <filename>tests/regress/xfail_value_if_without_else.scaly</filename>;
+        what must stay legal is
+        <filename>tests/regress/open_end_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-tuple">
@@ -1200,24 +1294,38 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         compatibility alone would let a wide value into a narrow place
         and lose its upper half without a word. Where a value is
         written — a typed binding, an assignment, an argument, a
-        returned value — <function>report_integer_narrowing</function>
+        returned value, a component of a construction by position, a
+        field's default, the value of a union's variant, a lane of a
+        vector — <function>report_integer_narrowing</function>
         and <function>report_return_narrowing</function> refuse a
         source that is wider than its target, unless it is a constant
         that fits (it is retyped to the target) or the source wrote the
         cast. The other direction needs nothing from the source; the
-        value is widened by the signedness of its own type. A new place
-        where a value is stored under a declared type calls the check
-        with the name of the position, which is the first words of the
-        message.</para>
+        value is widened by the signedness of its own type. A place that is
+        no parameter and no binding calls
+        <function>fit_integer_value</function>, which does all of it —
+        the constant, the arms of a value <code>if</code>, the check and
+        the widening — with the name of the position, the first words of
+        the message. Without it the Emitter stores the value at its own
+        width: a narrow one leaves what was in the upper half, or fills
+        it with the wrong sign. A default is judged once, where its
+        field is declared (<function>plan_property</function>), because
+        a construction that takes it may stand in another file.</para>
       <para>Held by
         <filename>tests/regress/xfail_integer_narrowing_binding.scaly</filename>,
-        <filename>tests/regress/xfail_integer_narrowing_set.scaly</filename>
+        <filename>tests/regress/xfail_integer_narrowing_set.scaly</filename>,
+        <filename>tests/regress/xfail_return_narrows.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_component.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_generic.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_default.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_variant.scaly</filename>
         and
-        <filename>tests/regress/xfail_return_narrows.scaly</filename>;
+        <filename>tests/regress/xfail_integer_narrowing_lane.scaly</filename>;
         what stays legal, by
-        <filename>tests/regress/integer_width_mixing.scaly</filename>
+        <filename>tests/regress/integer_width_mixing.scaly</filename>,
+        <filename>tests/regress/return_narrowing_ok.scaly</filename>
         and
-        <filename>tests/regress/return_narrowing_ok.scaly</filename>.</para>
+        <filename>tests/regress/integer_component_width.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-refusal">
@@ -1332,6 +1440,18 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         and
         <filename>tests/regress/address_of_optional_cell.scaly</filename>;
         no test finds a new place that does.</para>
+      <para>The arguments of a method have a case of their own, because
+        that check takes the option and the reference off before it
+        compares. A <code>ref[int]?</code> where the number is wanted
+        would pass, and nothing reads it: the address goes on as the
+        number. <function>report_optional_number</function> refuses it,
+        and with it a <code>ref[int]?</code> in an interpolation, which is
+        an argument of <code>append</code>. Held by
+        <filename>tests/regress/xfail_optional_number_append.scaly</filename>
+        and
+        <filename>tests/regress/xfail_optional_number_method.scaly</filename>;
+        what stays legal, by
+        <filename>tests/regress/optional_number_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-through">
@@ -1506,7 +1626,12 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         the record does not declare. The second asks for the type of the
         answer (<function>planned_type_is_slot</function>), not for the
         name of the container: a subscript that answers a reference or a
-        pointer names a place, and the store arrives.</para>
+        pointer names a place, and the store arrives.
+        <function>report_placeless_target</function> has the rest: a
+        constant and an element of a constant array, what an operator or
+        a routine answers by value, a field of such a record, and an
+        option over a reference (<code>map[key] := v</code>), for which
+        the Emitter has no store.</para>
       <para>The other half: a target that has a place keeps it in
         every spelling. <code>(p).x := v</code>,
         <code>(*p).x := v</code> and
@@ -1519,12 +1644,14 @@ missing.scaly:5:7: error: function not found: shwo</screen>
       <para>Held by
         <filename>tests/regress/xfail_unassignable_ref_target.scaly</filename>,
         <filename>tests/regress/xfail_set_on_let_or_param.scaly</filename>,
-        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>
+        <filename>tests/regress/xfail_subscript_assignment.scaly</filename>,
+        <filename>tests/regress/xfail_store_*.scaly</filename>
         and
         <filename>tests/regress/xfail_unknown_target_field.scaly</filename>;
         the stores that must arrive, by
         <filename>tests/regress/dereffed_member_store.scaly</filename>,
-        <filename>tests/regress/cast_member_store.scaly</filename>
+        <filename>tests/regress/cast_member_store.scaly</filename>,
+        <filename>tests/regress/store_place_ok.scaly</filename>
         and
         <filename>tests/regress/subscript_assignment_ok.scaly</filename>.</para>
     </section>
@@ -1610,18 +1737,23 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         that happens to name as many values as the record has fields
         goes on compiling, and the <code>init</code> no longer
         runs.</para>
-      <para>Two things pass that should not. A bare <code>null</code>
-        has the type <code>pointer[void]</code>, which matches a
-        parameter of type <code>pointer[X]</code> of an
-        <code>init</code> in no pass; the check above leaves such an
-        argument alone, and where the number of arguments is that of the
-        fields, the fields are filled and the <code>init</code> does not
-        run. <code>null as pointer[X]</code> finds it. And an integer
-        that is no constant is not asked for its width
-        (<xref linkend="dev-planner-must-narrowing"/>): an
-        <code>int</code> goes into an <code>i32</code> field with its
-        upper half cut off, where the same argument of an
-        <code>init</code> is refused.</para>
+      <para>A number takes the type of its field
+        (<function>fit_number_components</function>,
+        <xref linkend="dev-planner-must-narrowing"/>).</para>
+      <para>A bare <code>null</code> has the type
+        <code>pointer[void]</code>, which matches a parameter of type
+        <code>pointer[X]</code> in none of the passes by type. So
+        <function>find_null_initializer</function> asks the operands once
+        more where no <code>init</code> was found: the null itself fits a
+        <code>pointer[X]</code>, a variable of type
+        <code>pointer[void]</code> does not. Where an <code>init</code> of
+        that arity wants a value in its place, the construction is refused
+        (<function>report_null_for_value</function>), or the fields would
+        be filled and the <code>init</code> would not run. The same
+        message stands at every place that is declared to hold a value
+        (<function>type_holds_a_value</function>); a component for a
+        <classname>Slice</classname> or a <classname>String</classname> is
+        let through, because the zeros it leaves are the empty one.</para>
       <para>Held by
         <filename>tests/regress/xfail_tuple_component_type.scaly</filename>,
         <filename>tests/regress/xfail_tuple_component_option.scaly</filename>
@@ -1631,8 +1763,39 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/tuple_component_type_ok.scaly</filename>,
         <filename>tests/regress/tuple_component_option_ok.scaly</filename>
         and
-        <filename>tests/regress/init_arity_type_ok.scaly</filename>. No
-        test holds the two things that pass.</para>
+        <filename>tests/regress/init_arity_type_ok.scaly</filename>. For
+        the null: <filename>tests/regress/null_finds_init.scaly</filename>,
+        <filename>tests/regress/null_for_value_ok.scaly</filename>,
+        <filename>tests/regress/xfail_null_for_value_field.scaly</filename>
+        and
+        <filename>tests/regress/xfail_null_for_value_init.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-closure">
+      <title>A Lambda Where a Delegate Is Declared Becomes a Closure There</title>
+      <para><indexterm><primary>rules of the Planner for calls and values</primary><secondary>a lambda at a delegate</secondary></indexterm>A lambda literal has no value of its own: it is made for
+        the delegate it meets. So every place where a value is written
+        under a declared type hands it to
+        <function>closure_for_lambda_arg</function>, which takes a
+        function's name and a method's too: an argument, a component of
+        a construction (<function>closure_components</function>), the
+        value of a variant (<function>fit_variant_payload</function>),
+        an assignment. A place that leaves it out emits nothing for the
+        lambda, and with it the store it was part of is gone: every
+        field of the record is empty, without a message.</para>
+      <para>Such a closure is made on the frame. In what a routine
+        answers it is moved to the caller's page
+        (<function>promote_escaping_guts</function>,
+        <function>promote_tail_operand</function>), in a record placed
+        by name to that page; what is left on the frame and leaves it
+        is refused. <function>holds_stack_closure</function> asks the
+        question of a record and a variant as well, and of the names
+        bound to them.</para>
+      <para>Held by
+        <filename>tests/regress/closure_in_construction.scaly</filename>,
+        <filename>tests/regress/xfail_closure_store_escape.scaly</filename>
+        and
+        <filename>tests/regress/xfail_closure_record_escape.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-widening">
@@ -1932,14 +2095,18 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         must fit the declared type. What does not fold is a diagnostic,
         never a 0 that the program goes on with. An expression of
         floating-point numbers does not fold, not even
-        <code>-1.5</code>; a single literal is taken. That single literal is also the gap: it is not
-        held against its type, and <code>define B: u8 300</code> is 44,
-        where <code>100 + 200</code> is refused.</para>
+        <code>-1.5</code>; a single literal is taken. A
+        single literal is held against the type as well, by
+        <function>check_literal_initializer</function>: it goes into the
+        object file as it stands, so without the check
+        <code>define B: u8 300</code> would be 44, and
+        <code>define F: f64 3</code> a module that LLVM
+        refuses.</para>
       <para>A constant array, <code>define X: int[] [3, 5, 9]</code>,
         goes the same way element by element
         (<function>prefold_array_rows</function>,
-        <function>fold_array_elements</function>), and has the same
-        gap. Its elements are integers, the element of an array of
+        <function>fold_array_elements</function>), its literals
+        checked in the same way. Its elements are integers, the element of an array of
         one must be a literal, and a <code>mutable</code> array is
         refused. The Emitter writes it as <code>[N x T]</code>; its
         planned type is <code>pointer[T]</code>, so that
@@ -1952,11 +2119,17 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/global_init_exact.scaly</filename>,
         <filename>tests/regress/const_array_folded_elements.scaly</filename>,
         <filename>tests/regress/xfail_global_init_nofold.scaly</filename>,
-        <filename>tests/regress/xfail_const_array_element.scaly</filename>
+        <filename>tests/regress/xfail_const_array_element.scaly</filename>,
+        <filename>tests/regress/global_array_subscript.scaly</filename>;
+        for the literals by
+        <filename>tests/regress/xfail_global_literal_width.scaly</filename>,
+        <filename>tests/regress/xfail_global_literal_kind.scaly</filename>,
+        <filename>tests/regress/xfail_const_array_literal_width.scaly</filename>
         and
-        <filename>tests/regress/global_array_subscript.scaly</filename>.
-        No test holds the literal that does not fit or the store into a
-        constant array.</para>
+        <filename>tests/regress/xfail_const_array_single_width.scaly</filename>,
+        what stays legal by
+        <filename>tests/regress/global_literal_width.scaly</filename>.
+        No test holds the store into a constant array.</para>
     </section>
 
     <section xml:id="dev-planner-must-members">

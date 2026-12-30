@@ -449,6 +449,15 @@ define Region
     function panic_length() returns i64
         scaly_panic_last_length()
 
+    ; Hand on what run_guarded reported: to the next catch point outside, and
+    ; where there is none the program ends with the failure's own words and
+    ; status. A `try` whose arms do not name the kind does the same.
+    ; It is also what keeps scaly_panic_again in the image of the compiler: a
+    ; program run from memory takes it from there, and the emitter alone calls
+    ; it by name.
+    procedure panic_again()
+        scaly_panic_again()
+
     ; How many traps this thread has raised, caught and fatal alike, one
     ; reader per KIND. Each counter sits at its kind's ONE panic site
     ; (root_pages.scaly), which is what makes it a single load instead of one

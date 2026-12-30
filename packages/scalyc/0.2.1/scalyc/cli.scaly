@@ -2957,7 +2957,7 @@ define cli
         ; Find last '/' or '\'
         var start 0
         var i 0
-        while i < file_path.get_length() as int
+        while i < (file_path.get_length() as int)
         {
             let c file_path.get(i as size_t)
             if c = "/"

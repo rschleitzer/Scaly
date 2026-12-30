@@ -1,0 +1,12 @@
+; A value in a branch in the middle of a body was computed and dropped: the
+; function answered 1 for every number.
+; xfail: this value is dropped: a branch in the middle of a body
+
+function sign(n: int) returns int
+{
+    if n < 0
+        0 - 1
+    1
+}
+
+print "`sign(0 - 5)`"

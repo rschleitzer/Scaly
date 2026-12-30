@@ -1,0 +1,20 @@
+; Regression: a `choose` over a throwing call compares the STATUS of the
+; answer; an arm that names a variant of the error was compared with it too and
+; ran for the wrong case.
+; xfail: has the arms Error and Success, and Bad is neither
+
+define Problem union (Bad: int, Worse: int)
+
+function f(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Worse(5)
+    n
+}
+
+function g(n: int) returns int
+    choose f(n)
+        when b: Bad: 100
+        else 200
+
+print "`g(3)`"

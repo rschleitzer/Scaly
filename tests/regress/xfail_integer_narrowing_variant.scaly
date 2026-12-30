@@ -1,0 +1,12 @@
+; A wider integer as the payload of a variant is a narrowing write.
+; (what stays legal: integer_component_width.scaly)
+; xfail: the value of Kind.Byte narrows int into u8
+
+define Kind union(Byte: u8, None)
+let big 300
+let k Kind.Byte(big)
+choose k
+    when b: Byte
+        print "`b as int`\n"
+    else
+        print "none\n"

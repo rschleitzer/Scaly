@@ -1,0 +1,83 @@
+; What stays legal beside the checks of a condition (xfail_condition_*,
+; xfail_routine_*): a call, a bool read through a reference, a generic's
+; comparison, a chain of `and`, `or`, `not` and `xor`, a converted operand in
+; parentheses; and the places a routine's bare name is right in: an argument
+; where a delegate is declared, a binding, the address.
+; Expected: PASS
+
+define IntFn delegate(int) returns int
+
+define Gate(open: bool)
+{
+    function is_open(this) returns bool
+        open
+    function passes(this, n: int) returns bool
+        is_open() and n > 0
+}
+
+define Ns
+{
+    function ready() returns bool
+        true
+}
+
+function ready() returns bool
+    true
+
+function twice(n: int) returns int
+    n * 2
+
+function apply(f: IntFn, n: int) returns int
+    f(n)
+
+function first_is[T](a: T, b: T) returns bool
+{
+    if a = b
+        return true
+    false
+}
+
+function through(b: ref[bool]) returns bool
+{
+    if b
+        return true
+    false
+}
+
+procedure check() returns int
+{
+    var good 0
+    if ready()
+        good := good + 1
+    if Ns.ready() and not false
+        good := good + 1
+    let g Gate(true)
+    if g.open
+        good := good + 1
+    if g.passes(3) xor false
+        good := good + 1
+    if first_is(4, 4) or false
+        good := good + 1
+    var t true
+    if through(&t)
+        good := good + 1
+    let text "abc"
+    var i 0
+    while i < (text.length() as int)
+        i := i + 1
+    if i = 3
+        good := good + 1
+    let same twice
+    let typed: IntFn twice
+    if apply(twice, 3) = 6 and same(4) = 8 and typed(5) = 10
+        good := good + 1
+    let at: pointer[void] &twice
+    if at <> null
+        good := good + 1
+    good
+}
+
+if check() = 9
+    print "PASS"
+else
+    print "FAIL"

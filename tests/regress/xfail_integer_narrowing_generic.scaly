@@ -1,0 +1,8 @@
+; The field of a generic record has the type the construction writes.
+; (what stays legal: integer_component_width.scaly)
+; xfail: the value of Cell.v narrows int into i32
+
+define Cell[T](v: T)
+let big 5000000005
+let c Cell[i32](big)
+print "`c.v as int`\n"

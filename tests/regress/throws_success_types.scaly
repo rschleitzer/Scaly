@@ -1,0 +1,163 @@
+; Regression: what a throwing call answers, taken by a `try` and by a `choose`,
+; for every shape of result. The try read an i64 where nothing was annotated: a
+; record came out with empty fields, a float as its bits, a reference did not
+; compile. An explicit `return` of a record held by its address (a text built
+; from a number) wrote that address, of the routine's own frame, and a
+; procedure without a result never wrote its status at all.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+
+define Problem union (Bad: int, Worse)
+define Two (a: int, b: int)
+define Big (a: int, b: int, c: int, d: int, s: String)
+define Counter (var n: int)
+define Shape union (Circle: f64, Pair: Two)
+
+function big(n: int) returns Big throws Problem
+{
+    if n = 0
+        throw Problem.Bad(1)
+    Big(n, n + 1, n + 2, n + 3, "s`n`")
+}
+function text(n: int) returns String throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    return "text `n`"
+}
+function pass(n: int) returns String throws Problem
+{
+    try let t text(n)
+        else throw
+    return t
+}
+function list(n: int) returns Array[int] throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    var a Array[int]()
+    a.add(n)
+    a.add(n + 1)
+    return a
+}
+function shape(n: int) returns Shape throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    return Shape.Pair(Two(n, 9))
+}
+function real(n: int) returns f64 throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    2.5
+}
+function small(n: int) returns i32 throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    (0 - n) as i32
+}
+function maybe(n: int) returns ref[Two]? throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    if n = 1
+        return null
+    &# Two(n, 3)
+}
+procedure nothing(mutable c: ref[Counter], n: int) throws Problem
+{
+    if n = 0
+        throw Problem.Worse
+    if n = 1
+        return
+    c.n := c.n + 1
+}
+define Host (n: int)
+{
+    function get(this, k: int) returns Big throws Problem
+    {
+        if k = 0
+            throw Problem.Bad(1)
+        Big(n, k, 3, 4, "big `k`")
+    }
+}
+
+procedure run() returns int
+{
+    try let b big(4)
+        else return 1
+    if b.a <> 4 or b.d <> 7 or b.s <> "s4"
+        return 2
+    try let p pass(5)
+        else return 3
+    if p <> "text 5"
+        return 4
+    try let l list(6)
+        else return 5
+    if l.length <> 2 or l[1] <> 7
+        return 6
+    try let s shape(8)
+        else return 7
+    choose s
+        when k: Pair
+        {
+            if k.a <> 8 or k.b <> 9
+                return 8
+        }
+        else
+            return 9
+    try let r real(1)
+        else return 10
+    if r <> 2.5
+        return 11
+    try let w: int small(4)
+        else return 12
+    if w <> 0 - 4
+        return 13
+    try let m maybe(2)
+        else return 14
+    if m = null
+        return 15
+    if m.a <> 2 or m.b <> 3
+        return 16
+    try let none maybe(1)
+        else return 17
+    if none <> null
+        return 18
+    let h Host(9)
+    var k 1
+    while k < 4
+    {
+        try let g h.get(k)
+            else return 19
+        let expected "big `k`"
+        if g.a <> 9 or g.b <> k or g.s <> expected
+            return 20
+        k := k + 1
+    }
+    var c Counter(0)
+    var failed 0
+    try nothing(&c, 2)
+        else return 21
+    try nothing(&c, 1)
+        else return 22
+    try nothing(&c, 0)
+        else failed := 1
+    if c.n <> 1 or failed <> 1
+        return 23
+    choose text(7)
+        when t: Success
+            if t <> "text 7"
+                return 24
+        when e: Error
+            return 25
+    0
+}
+
+let answer run()
+if answer = 0
+    print "PASS"
+else
+    print "FAIL `answer`"

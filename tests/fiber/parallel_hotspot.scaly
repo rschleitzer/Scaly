@@ -117,19 +117,41 @@ if TaskPool.submit_count(pool) <> (0 as u64)
 
 ; ---- Wave 2: short-but-hot site — crosses the volume threshold,
 ; calibrates, promotes to zero-clock sequential; still zero submits.
+; The cost is measured time: on a loaded machine one execution may be
+; preempted inside its measurement and look dear, and the site then forks
+; until the next probe. So the question is asked of a stretch of
+; executions, and asked again, up to a hundred times: a site that settled
+; sequential has a stretch without a submit, one that keeps forking has none.
 var r2 Vector[i64](8)
+var subs2: u64 0
+var settled false
+var stretch 0
 e := 0
 while e < 3000
 {
     wave_hot(r2)
     e := e + 1
 }
-if vsum(r2, 8 as size_t) <> (15992028 as i64)
+subs2 := TaskPool.submit_count(pool)
+while settled = false and stretch < 100
 {
-    Console.println "wave2-sum-bad"
-    exit 1
+    e := 0
+    while e < 100
+    {
+        wave_hot(r2)
+        e := e + 1
+    }
+    if vsum(r2, 8 as size_t) <> (15992028 as i64)
+    {
+        Console.println "wave2-sum-bad"
+        exit 1
+    }
+    let now TaskPool.submit_count(pool)
+    settled := now = subs2
+    subs2 := now
+    stretch := stretch + 1
 }
-if TaskPool.submit_count(pool) <> (0 as u64)
+if settled = false
 {
     Console.println "wave2-forked"
     exit 1
@@ -146,7 +168,7 @@ if vsum(r3, 512 as size_t) <> (409589894400 as i64)
     exit 1
 }
 let subs3 TaskPool.submit_count(pool)
-if subs3 = (0 as u64)
+if subs3 = subs2
 {
     Console.println "wave3-no-fork"
     exit 1

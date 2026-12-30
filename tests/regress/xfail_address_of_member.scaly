@@ -1,0 +1,12 @@
+; The address of a routine named through what holds it: `&` knows the routines
+; at file level alone, and the statement around it was dropped at rc 0.
+; xfail: the address of 'Ns.ready' cannot be taken
+
+define Ns
+{
+    function ready() returns bool
+        true
+}
+
+let at: pointer[void] &Ns.ready
+print "`at <> null`"

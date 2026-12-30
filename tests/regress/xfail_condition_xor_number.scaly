@@ -1,0 +1,7 @@
+; `xor` between a number and a bool came out with no type at all.
+; xfail: xor between int and a bool: compare the number (x <> 0)
+
+if 6 xor true
+    print "yes"
+else
+    print "no"

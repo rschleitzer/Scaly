@@ -1290,6 +1290,40 @@ procedure scaly_region_adopt_drain(mutable host: ref[Page], mutable head: pointe
 ; exactly what this replaces -- and it is safe because those frames are gone
 ; with the stack they lived on, so nothing can release the same page twice.
 
+; A failure whose kind no `when` arm of the `try` that caught it names, where
+; the `try` has no `else`: it was not meant for this catcher, and goes on as if
+; the `try` were not there. The emitter calls this in `try.unmatched`, behind
+; scaly_catch_caught, so the catcher's own frame is unlinked and its regions
+; are back. With a catch point further out it jumps there, uncounted (the raise
+; was counted). Without one the kind's own helper speaks and exits: the words
+; are those the failure would have ended the program with. Never returns.
+procedure scaly_panic_again()
+{
+    let kind scaly_panic_last_kind()
+    let what scaly_panic_last_what()
+    let index scaly_panic_last_index() as size_t
+    let length scaly_panic_last_length() as size_t
+    let code scaly_panic_last_code()
+    if scaly_catch_active() <> 0
+        scaly_panic_reraise(kind, what, index, length, code)
+    match kind
+        case 1
+            scaly_panic_null(what)
+        case 2
+            scaly_panic_region(what, index)
+        case 3
+            scaly_panic_size(what, index, length)
+        case 4
+            scaly_panic_oom(what, index)
+        case 5
+            scaly_panic_resource(what, index, code)
+        case 6
+            scaly_panic_deadlock(what, code)
+        else
+            scaly_panic_oob(what, index, length)
+    exit code
+}
+
 ; The watermark a catch point records before it runs guarded code.
 function scaly_panic_mark() returns pointer[Page]
     stack_top

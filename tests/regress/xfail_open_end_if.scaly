@@ -1,0 +1,11 @@
+; A body whose last thing is an `if` without an `else` answered 0 at rc 0, even
+; where the condition holds.
+; xfail: 'big' returns int, and its body can end here in an 'if' without an 'else'
+
+function big(n: int) returns int
+{
+    if n > 2
+        1
+}
+
+print "`big(5)`"
