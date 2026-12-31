@@ -1592,7 +1592,11 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <filename>tests/regress/try_unnamed_fault_goes_on.scaly</filename>
         holds the way to an outer catch point, the count and the regions;
         <filename>tests/regress/trap_unnamed_fault.scaly</filename> holds
-        the end without one. What an arm may leave out where the error is
+        the end without one, and
+        <filename>tests/regress/trap_unnamed_division.scaly</filename> the
+        same of a division by zero: every kind needs its own case in
+        <function>scaly_panic_again</function>, or it is told as an index
+        out of bounds. What an arm may leave out where the error is
         <emphasis>thrown</emphasis> is not decided here: the planner
         refuses it (<xref linkend="types-errors-try"/>).</para>
     </section>

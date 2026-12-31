@@ -1674,7 +1674,11 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <filename>tests/regress/try_unnamed_fault_goes_on.scaly</filename>
         sichert den Weg zu einem äußeren Auffangpunkt, die Zählung und die
         Regionen, <filename>tests/regress/trap_unnamed_fault.scaly</filename>
-        das Ende ohne einen. Was ein Zweig auslassen darf, wenn der Fehler
+        das Ende ohne einen und
+        <filename>tests/regress/trap_unnamed_division.scaly</filename>
+        dasselbe für eine Division durch null: Jede Art braucht ihren eigenen
+        Fall in <function>scaly_panic_again</function>, sonst wird sie als Index
+        außerhalb der Grenzen gemeldet. Was ein Zweig auslassen darf, wenn der Fehler
         <emphasis>geworfen</emphasis> ist, entscheidet sich nicht hier: Der
         Planner lehnt es ab (<xref linkend="types-errors-try"/>).</para>
     </section>

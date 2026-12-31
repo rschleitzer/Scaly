@@ -3837,7 +3837,7 @@ if.end:                                           ; preds = %if.then, %entry
   %match.cmp = icmp eq i32 %call, 1
   br i1 %match.cmp, label %match.case, label %match.next
 
-match.end:                                        ; preds = %match.next19, %match.case18, %match.case15, %match.case12, %match.case9, %match.case6, %match.case
+match.end:                                        ; preds = %match.next22, %match.case21, %match.case18, %match.case15, %match.case12, %match.case9, %match.case6, %match.case
   call void @exit(i32 %call4)
   ret void
 
@@ -3886,6 +3886,14 @@ match.case18:                                     ; preds = %match.next16
   br label %match.end
 
 match.next19:                                     ; preds = %match.next16
+  %match.cmp23 = icmp eq i32 %call, 7
+  br i1 %match.cmp23, label %match.case21, label %match.next22
+
+match.case21:                                     ; preds = %match.next19
+  call void @_Z20scaly_panic_divisionP10const_char(ptr %call1)
+  br label %match.end
+
+match.next22:                                     ; preds = %match.next19
   call void @_Z15scaly_panic_oobP10const_charmm(ptr %call1, i64 %call2, i64 %call3)
   br label %match.end
 }

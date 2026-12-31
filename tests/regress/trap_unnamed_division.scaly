@@ -1,0 +1,24 @@
+; Gate: an integer division by zero that a `try` caught and no `when` arm of it
+; names, with no `else` and no catch point outside, ends the program with its
+; own words and its own status, as if the `try` were not there. It was told as
+; an index out of bounds, status 15 (scaly_panic_again had no arm for the kind).
+; trap_unnamed_fault.scaly is the same of another kind, trap_division_zero.scaly
+; the same division without the `try`.
+; expect-rc: 26
+; expect-out: integer division by zero in _Z4partii
+
+function part(a: int, b: int) returns int
+    a / b
+
+function guarded(a: int, b: int) returns int
+{
+    try let q part(a, b)
+        when n: NullReference: return 0 - 1
+    q
+}
+
+procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
+{
+    print "`guarded(7, argc - 1)`"
+    0
+}

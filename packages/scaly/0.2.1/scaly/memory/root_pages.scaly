@@ -1341,6 +1341,8 @@ procedure scaly_panic_again()
             scaly_panic_resource(what, index, code)
         case 6
             scaly_panic_deadlock(what, code)
+        case 7
+            scaly_panic_division(what)
         else
             scaly_panic_oob(what, index, length)
     exit code

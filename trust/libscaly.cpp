@@ -5375,6 +5375,10 @@ __attribute__((weak)) void scaly_panic_again()
         {
             scaly_panic_deadlock(what, code);
         }
+        else if (scaly_t1 == (int32_t)7ULL)
+        {
+            scaly_panic_division(what);
+        }
         else
         {
             scaly_panic_oob(what, index, length);
