@@ -911,7 +911,7 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
               <code class="literal">default</code>, <code class="literal">id</code>, and
               all of them in a <code class="literal">mode</code>. No
               <code class="literal">query</code> rule. A pattern is a path of
-              names with attributes; its other qualifiers need
+              names with attributes; the qualifiers beyond the standard need
               <code class="option"><span class="nb">-2</span></code>
               (<a class="xref" href="processing.html#processing-patterns">Section 15.2</a>).</td>
 </tr>
@@ -1284,9 +1284,9 @@ $ <kbd class="userinput">dazzle -2 -t fot -o lenient.fot -d lenient.dsl xml.dcl 
           loosely, and the place of a flow object mostly not at all
           (<a class="xref" href="conformance.html#conformance-style-checks">Section 36.7.2</a>).</p>
 </li>
-<li class="listitem"><p class="para">An error in a stylesheet does not end the run, and with
-          the backends that came from Jade it does not change the exit
-          code (<a class="xref" href="models.html#models-check">Section 30.5</a>).</p>
+<li class="listitem"><p class="para">An error in a stylesheet does not end the run
+          (<a class="xref" href="models.html#models-check">Section 30.5</a>). Only the exit status is no
+          longer Jade's: it is 1 (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>).</p>
 </li>
 <li class="listitem"><p class="para">The procedures of the prolog are defined as the standard
           suggests they <span class="quote">“could be defined”</span>, not as fast as

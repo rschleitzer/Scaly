@@ -120,8 +120,8 @@
       <code class="function">run</code>, <code class="function">run_kept</code> und
       <code class="function">run_main</code> dieselbe. In Scaly deklariert eine
       Prozedur die Speicherzellen der Module, in die sie selbst oder etwas,
-      das sie aufruft, schreibt, und der Compiler weist jede Routine auf dem
-      Weg dorthin zurück, die eine davon auslässt. Die neun Namen sind also
+      das sie aufruft, schreibt, und der Compiler lehnt jede Routine auf dem
+      Weg dorthin ab, die eine davon auslässt. Die neun Namen sind also
       der gesamte Zustand eines Laufs, der nicht auf seiner Speicherseite
       liegt:</p>
 <div class="informaltable">
@@ -393,7 +393,7 @@
 <dt class="term"><code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code></dt>
 <dd class="listitem"><p class="para">lässt <code class="function">load_stylesheet</code> melden, wie viel
             Speicher das Parsen der Spezifikation belegt und zurückgegeben
-            hat (<a class="xref" href="dev-rules.html">Kapitel 9</a>).</p>
+            hat (<a class="xref" href="dev-rules.html#dev-rules-pinned">Abschnitt 9.11.3</a>).</p>
 </dd>
 </div>
 </dl>
@@ -433,7 +433,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-G</span></code>, <code class="option"><span class="nb">-2</span></code>, <code class="option"><span class="nb">-s</span></code></td>
 <td class="entry"><code class="property">debug</code>, <code class="property">dsssl2</code>, <code class="property">strict</code></td>
-<td class="entry"><code class="methodname">Interpreter.make</code>: Mit <code class="option"><span class="nb">-G</span></code> gibt ein Fehler in einem Ausdruck an, von wo dieser aufgerufen wurde, und kein Endaufruf wird ersetzt; <code class="option"><span class="nb">-2</span></code> lässt die Formen von DSSSL2 zu; <code class="option"><span class="nb">-s</span></code> weist die Zeichennamen zurück, die über die der Norm hinausgehen (<a class="xref" href="dev-interpreter.html">Kapitel 7</a>)</td>
+<td class="entry"><code class="methodname">Interpreter.make</code>: Mit <code class="option"><span class="nb">-G</span></code> gibt ein Fehler in einem Ausdruck an, von wo dieser aufgerufen wurde, und kein Endaufruf wird ersetzt; <code class="option"><span class="nb">-2</span></code> lässt die Formen von DSSSL2 zu; <code class="option"><span class="nb">-s</span></code> lehnt die Zeichennamen ab, die über die der Norm hinausgehen (<a class="xref" href="dev-interpreter.html">Kapitel 7</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-C</span></code>, <code class="option"><span class="nb">-D</span></code>, <code class="option"><span class="nb">-R</span></code></td>
 <td class="entry"><code class="property">catalog_<wbr>sysids</code>, <code class="property">map_catalog_<wbr>document</code>, <code class="property">search_dirs</code>, <code class="property">restrict_<wbr>reading</code></td>
@@ -531,7 +531,7 @@
       erzeugt und seinen Inhalt durchlässt. Die beiden anderen Schritte
       geschehen einmal, wenn der Interpreter erzeugt wird, und entfallen,
       wenn ein Host einen übergibt (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>). Der eine
-      betrifft die Einheiten: 72 000 je Zoll für jedes Backend, 1440 für
+      betrifft die Einheiten: 72 000 je Zoll für jedes Backend, 1440 für
       <code class="literal">rtf</code>, dessen Längen Twips sind. Der andere betrifft
       die Tabelle der Erweiterungen, die das Backend hat
       (<a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>):</p>
@@ -655,7 +655,7 @@
 <li class="listitem"><p class="para"><code class="methodname">DssslSpecEventHandler.load</code> geht die
           Ereignisse durch und liefert die Teile, die zu lesen sind: die
           verlangte Spezifikation und was sie verwendet
-          (<a class="xref" href="dev-rules.html">Kapitel 9</a>). Die Arena wird zurückgegeben. Gibt
+          (<a class="xref" href="dev-rules.html#dev-rules-document">Abschnitt 9.3</a>). Die Arena wird zurückgegeben. Gibt
           es keine Teile oder hat das Dokument die DSSSL-Architektur nicht
           als Basisarchitektur, so wird der Wahrheitswert falsch geliefert:
           Es wurde nichts geladen.</p>
@@ -865,7 +865,7 @@
       Möglichkeit, es zu maskieren. Darauf folgt ein einziges
       <code class="function">write</code>. Beim Deskriptor kommt
       <code class="option"><span class="nb">-f</span></code> ins Spiel. Kein Deskriptor des Prozesses wird
-      umgebogen; die Umleitung geschieht im Programm, auf jedem System,
+      auf eine andere Datei gerichtet; die Umleitung geschieht im Programm, auf jedem System,
       auf dem es läuft, in gleicher Weise: Die Datei wird angelegt,
       <code class="property">msg_fd</code> ist ihr Deskriptor, und
       <code class="methodname">CodingSystemKit<wbr>.set_<wbr>message_fd</code> legt ihn in
@@ -1162,8 +1162,8 @@ status 0</pre>
         <code class="methodname">TransformFOTBuilder<wbr>.failed</code>. Eine Datei,
         die verlangt und nicht geschrieben wurde, ist nämlich ein Fehler
         des Laufs, den kein Parser und kein Interpreter gezählt hat. Der
-        Zweig der Seiten-Backends ruft <code class="function">status_of</code>
-        nicht auf. Er liefert 1, wenn <code class="property">errors</code> des
+        Zweig der Seiten-Backends endet nicht in <code class="function">status_of</code>.
+        Er liefert 1, wenn <code class="property">errors</code> des
         Builders etwas gezählt hat, 1 für eine Datei, die
         <code class="methodname">PdfFOTBuilder<wbr>.finish</code> nicht schreiben
         konnte oder, weil das PDF keine Seite hätte
@@ -1491,7 +1491,7 @@ status 0</pre>
 </section>
 <section id="dev-cli-page" class="section">
 <h3 class="title"><span class="label">16.10.5. </span>Ein Lauf für einen Host, der aufbewahrt, legt seine Werte auf die übergebene Speicherseite, nicht in seinen Stackrahmen</h3>
-<p class="para"><span id="dev-cli-page-indexterm-1" class="indexterm"></span><span id="dev-cli-page-indexterm-2" class="indexterm"></span>In Scaly liegt ein Wert, der ohne Kennzeichnung erzeugt wird,
+<p class="para"><span id="dev-cli-page-indexterm-1" class="indexterm"></span><span id="dev-cli-page-indexterm-2" class="indexterm"></span>In Scaly liegt ein Wert, der ohne Lebensdauer-Marke erzeugt wird,
         im Stackrahmen der Prozedur, die ihn erzeugt hat, und ist verschwunden,
         sobald die Prozedur zurückkehrt; <code class="literal">^host</code> legt ihn
         auf die Speicherseite, die <code class="property">host</code> nennt. Beim
@@ -1531,7 +1531,8 @@ status 0</pre>
         aus, dann mit gesetztem <code class="envar">SCALY_<wbr>POISON</code>. Daraus machen
         <code class="function">run</code> und <code class="function">run_kept</code> ein
         <code class="methodname">Page.enable_<wbr>poison</code>: Jede Speicherseite,
-        die zurückgegeben wird, wird vorher überschrieben. Ein
+        die zurückgegeben wird, wird vorher überschrieben
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Abschnitt 3.11.3</a>). Ein
         Lesezugriff auf einen Stackrahmen, den es nicht mehr gibt,
         scheitert deshalb sofort und gelingt nicht durch Glück.
         <code class="filename">tests/<wbr>run.sh</code> setzt die Variable auch für die
@@ -1644,8 +1645,8 @@ status 0</pre>
         genau das, was durch
         <code class="methodname">ParserState<wbr>.write_<wbr>stderr</code> geht oder
         ausdrücklich auf <code class="property">msg_fd</code> geschrieben wird, und
-        sonst nichts. Eine Zeile, die mit den Routinen der
-        Laufzeitbibliothek für die Standardfehlerausgabe zusammengesetzt
+        sonst nichts. Eine Zeile, die mit den Routinen des
+        Laufzeitsystems für die Standardfehlerausgabe zusammengesetzt
         wird, geht auf den Deskriptor 2, mit <code class="option"><span class="nb">-f</span></code> wie
         ohne.</p>
 <p class="para">Eine neue Meldung der Kommandozeile ist ein
@@ -1675,7 +1676,7 @@ status 0</pre>
         die Datei von <code class="option"><span class="nb">-f</span></code> geöffnet ist, also auf der
         Standardfehlerausgabe, wie im Original: ein unbekannter Ausgabetyp
         und mit ihm die Zeile für <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code>. Was noch mit
-        den Routinen der Laufzeitbibliothek auf den Deskriptor 2 geht, ist
+        den Routinen des Laufzeitsystems auf den Deskriptor 2 geht, ist
         keine Meldung eines Laufs: die Zeilen von
         <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code> und
         <code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code> und zwei Hinweise, die die
@@ -1778,7 +1779,7 @@ status 0</pre>
         Deklaration aus einer Datei gelesen wird, und das ist bei jedem
         XML-Dokument der Fall. Ein Eintrag passt dann auf keinen klein
         geschriebenen Namen. Das Nachschlagen ist Sache des Parsers
-        (<a class="xref" href="dev-parser.html">Kapitel 5</a>); die Regel steht hier, weil der Fall,
+        (<a class="xref" href="dev-parser.html#dev-parser-catalog-names">Abschnitt 5.13.2</a>); die Regel steht hier, weil der Fall,
         der sie sichert, zur Kommandozeile gehört: ein Katalog, mit
         <code class="option"><span class="nb">-c</span></code> genannt, darin ein Dokumenttyp, ein
         XML-Dokument mit einem klein geschriebenen Namen, und als Ausgabe
@@ -1827,7 +1828,7 @@ status 0</pre>
         wenn er vor diesem steht. Am Ende der Kette kann er nichts
         wegnehmen: <code class="option"><span class="nb">-t s</span></code> bleibt <code class="literal">sgml</code>.
         Die Konstanten werden in <code class="function">run_main</code> nach ihrem
-        Wert verglichen und nirgends gespeichert; eine neue bekommt also
+        Wert verglichen und nirgends abgelegt; eine neue bekommt also
         die nächste Zahl.</p>
 <p class="para">Der leere Name ist der Anfang jedes Namens, und das Original
         wählt für ihn den ersten. Hier gilt er als Anfang von keinem:
@@ -1946,7 +1947,7 @@ dazzle-cli: PASS</pre>
 <td class="entry">das Programm, in einem leeren Verzeichnis mit einem eigenen Benutzerverzeichnis gestartet, legt seinen Katalog ab und liest ein Stylesheet, das mit seinem öffentlichen Bezeichner genannt ist; die erzeugten Daten sind die, die <code class="filename">tools/<wbr>dssslgen.py</code> liefert</td>
 </tr>
 <tr class="row"><td class="entry">„MS-DOS file names“, „line terminator“ (<code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>msdos/</code>)</td>
-<td class="entry">ein Befehl, wie eine Batchdatei von Windows ihn schreibt, mit <code class="envar">SP_FILENAMES</code>; zur Kontrolle derselbe Befehl, mit seinen Namen als POSIX-Namen gelesen; das Zeilenende mit <code class="envar">SP_LINE_TERM</code></td>
+<td class="entry">ein Befehl, wie eine Batchdatei von Windows ihn schreibt, mit <code class="envar">SP_FILENAMES</code>; als Gegenprobe derselbe Befehl, mit seinen Namen als POSIX-Namen gelesen; das Zeilenende mit <code class="envar">SP_LINE_TERM</code></td>
 </tr>
 <tr class="row"><td class="entry">„output option“, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre.dsl</code></td>
 <td class="entry">ein Stylesheet mit <code class="literal">sgml</code>, <code class="literal">sgml<span class="nb">-r</span>aw</code>, <code class="literal">sgml<span class="nb">-h</span>tml</code> (<a class="xref" href="dev-cli.html#dev-cli-option">Abschnitt 16.9</a>)</td>

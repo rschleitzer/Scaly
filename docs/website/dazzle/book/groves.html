@@ -160,10 +160,10 @@
 (attribute-values (bread))     ==&#62; (<span class="s">"bread"</span> <span class="s">"8"</span> <span class="s">"main"</span>)
 (node-property 'implied? (node-list-first (attributes (bread)))) ==&#62; <span class="n">#f</span>
 (data (attribute <span class="s">"serves"</span> (bread))) ==&#62; <span class="s">"8"</span></code></pre>
-<p class="para">The first five lines are things the tutorial did with
+<p class="para">The first four lines are things the tutorial did with
       <code class="literal">gi</code>, <code class="literal">id</code>,
-      <code class="literal">parent</code>, <code class="literal">children</code> and
-      <span id="groves-properties-indexterm-3" class="indexterm"></span><code class="literal">attributes</code>: the property
+      <code class="literal">parent</code> and <code class="literal">children</code>, and the
+      fifth is what the procedure <span id="groves-properties-indexterm-3" class="indexterm"></span><code class="literal">attributes</code> gives: the property
       <code class="literal">content</code> of an element holds its children, and
       <code class="literal">attributes</code> its attributes. A character has the
       property <code class="literal">char</code>, whose value is the character
@@ -577,7 +577,8 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       place for a declaration. The parser, however, looks for a file named
       <code class="filename">catalog</code> in the directory of every document it
       opens, and a catalog can name the SGML declaration for the documents
-      beside it. So the second document lives in a directory of its own,
+      beside it (<a class="xref" href="command-line.html#command-line-catalogs-declaration">Section 33.7.2</a>).
+      So the second document lives in a directory of its own,
       with a <code class="filename">catalog</code> of one line:</p>
 <pre class="programlisting">
 <code>SGMLDECL "../xml.dcl"</code></pre>

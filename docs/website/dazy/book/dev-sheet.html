@@ -862,11 +862,12 @@
 <section id="dev-sheet-asked-behind" class="section">
 <h3 class="title"><span class="label">17.9.7. </span>What a Change of the Pages Asks Anew Is Asked Behind the Commands, Never Through the View's Turn</h3>
 <p class="para">The page's listener for a change
-        (<code class="function">rules_told</code>, among those the view tells in
+        (<code class="function">rules_told</code>,
+        <a class="xref" href="dev-app-page.html#dev-app-page-rules-told">Section 19.17.17</a>, among those the view tells in
         <code class="methodname">on_change</code>) runs inside the view's turn
         (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>). It asks nothing there. It
-        notes that <code class="literal">editor<wbr>.geometry</code> or the scale is
-        another object than last time, and on a timer asks through a
+        notes that <code class="literal">editor<wbr>.geometry</code> is another object or the
+        scale another number than last time, and on a timer asks through a
         function that chains to <code class="literal">view.busy</code> without
         <code class="methodname">View.run</code>:
         <code class="methodname">Coupled<wbr>.made_by</code> and
@@ -1013,7 +1014,7 @@
         begins with their name and <code class="literal">SKIP</code> and end well.
         A test that fails there, or passes without saying that it held
         nothing, hides a missing piece of the build
-        (<a class="xref" href="dev-testing.html">Chapter 3</a>).
+        (<a class="xref" href="dev-testing.html#dev-testing-skip-named">Section 3.12.5</a>).
         <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> has a second such case:
         with an engine whose pages do not name the rules it holds that
         nothing is answered and the list is what the server alone makes
@@ -1096,7 +1097,7 @@ dazy-rules: SKIP (no language server beside the engine: dssslls.wasm and dssslls
 <section id="dev-sheet-browser" class="section">
 <h2 class="title"><span class="label">17.11. </span>Trying It in a Browser</h2>
 <p class="para">The way to drive a browser without a window is told in
-      <a class="xref" href="dev-testing.html">Chapter 3</a>. Four things are particular to this
+      <a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.7</a>. Four things are particular to this
       panel.</p>
 <div class="itemizedlist">
 <ul>

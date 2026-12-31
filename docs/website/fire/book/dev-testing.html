@@ -381,7 +381,7 @@
 </div>
 <p class="para">The server is stopped with SIGTERM and waited for; a trap
       stops the server and removes the container however the script
-      ends. A port for PostgreSQL or for the server that somebody
+      ends. A port for the database or for the server that somebody
       listens on already is refused with a line that names the
       variable to set.</p>
 <section id="dev-testing-pyrtest" class="section">
@@ -692,8 +692,8 @@ PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
         be counted as the script counts them:</p>
 <pre class="programlisting">
 <code class="language-sh">grep -vc <span class="s">'^#\|^$'</span> tools/turns/queries.txt tools/turns/steps.txt tools/turns/last.txt</code></pre>
-<p class="para">There are more than four hundred requests and more than two
-        hundred and fifty steps.
+<p class="para">There are more than four hundred and fifty requests and more
+        than three hundred and fifty steps.
         <code class="filename">README.md</code> gives both numbers, and its steps
         are, as in the last line of the turns, the sum of the two files
         of steps. Two of the steps are marked with
@@ -823,13 +823,14 @@ healthy</pre>
               the write, and a GET behind it that shows what it left.
               Every id, identifier and name the step makes carries
               <code class="literal">zz{S}</code>; the body is a file of
-              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. No line of the
-              turns posts a bundle that writes: the bundles of
+              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. A bundle that
+              writes is a <code class="literal">POST</code> to
+              <code class="literal">..<span class="nb">/f</span>ire</code>, as the batch
+              <code class="filename">tools/<wbr>turns/<wbr>steps/<wbr>admin/<wbr>bundle-<wbr>if-<wbr>match.json</code>;
+              the bundles of
               <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> change
-              nothing, and the one of
-              <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, sent to
-              <code class="literal">..<span class="nb">/f</span>ire</code>, only reads. A transaction and a batch that
-              write are among the steps of the variant
+              nothing. A transaction that goes through is only among
+              the steps of the variant
               (<a class="xref" href="dev-testing.html#dev-testing-variant">Section 3.7</a>), whose script
               knows the line
               <code class="literal">BUNDLE <var class="replaceable">file</var></code>.</p>
@@ -943,7 +944,7 @@ client: csharp ended in order on SIGTERM</pre>
 <td class="entry">an address beside FHIR that changes data does it on POST; every other method is refused with 405, and nothing is changed</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>origin.sh</code></td>
-<td class="entry">a change that a page of another origin asks for is refused, each way to change data; what passes, and the setting <code class="envar">Origins</code></td>
+<td class="entry">a change that a page of another origin asks for is refused, each way to change data; what passes, and the setting <code class="envar">Origins</code> (<a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
 <td class="entry">no request ends the process: searches with up to 2500 alternatives, a chain over 1200 resources; and a conditional interaction by a chain or a reverse chain that more than ten thousand resources meet is refused</td>
@@ -988,7 +989,7 @@ writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
 ...
 writes: FAILED -- 53 of 74 checks
 checks: FAILED -- 1 of 1 scripts</pre>
-<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Four
+<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span><span id="dev-testing-checks-indexterm-6" class="indexterm"></span>Four
       variables choose what is checked. <code class="envar">FIRE_SERVER</code> names
       another server than
       <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, an older build

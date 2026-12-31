@@ -111,7 +111,7 @@
 </div>
 <p class="para">The memory matters more than the processor: compiling the
       engine takes four and a half gigabytes at its peak.</p>
-<p class="para">The scripts of the tests take the installed Scaly as well,
+<p class="para"><span id="dev-building-need-indexterm-3" class="indexterm"></span>The scripts of the tests take the installed Scaly as well,
       and can be told another.
       <code class="filename">tests/<wbr>toolchain.sh</code>, which every one of
       them reads first, takes the compiler from
@@ -173,7 +173,7 @@
       <code class="filename">tools/<wbr>next-<wbr>version.sh</code> begins the next
       when one was published: it renames the directory and follows
       with every declaration and with the number a program says for
-      itself.</p>
+      itself (<a class="xref" href="dev-release.html#dev-release-versions">Section 19.7</a>).</p>
 </section>
 <section id="dev-building-programs" class="section">
 <h2 class="title"><span class="label">2.3. </span>The Three Programs</h2>
@@ -246,7 +246,8 @@ scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly 
 <kbd class="userinput">./dazzle -v &#60; /dev/null</kbd>
 ./dazzle:I: "dazzle" version "0.2.0"</pre>
 <p class="para">The day and the commit a released program says are stamped
-      in by the script that builds a release; <b class="command">onsgmls</b>
+      in by the script that builds a release
+      (<a class="xref" href="dev-release.html#dev-release-tree">Section 19.12.2</a>); <b class="command">onsgmls</b>
       says the version of the OpenSP it is a port of, 1.5.2, as the
       original does.</p>
 <p class="para"><span id="dev-building-programs-indexterm-2" class="indexterm"></span>The programs need nothing beside them. What the original
@@ -298,7 +299,8 @@ web/build.sh dssslls out</code></pre>
       <code class="envar">WASI_SDK</code>, else the last
       <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi<span class="nb">-s</span>dk<span class="nb">-*</span></code>. Without
       one it says so in a line and ends with the status 3, which
-      the suites read as "skipped". What it writes into the
+      the suites read as "skipped"
+      (<a class="xref" href="dev-testing.html#dev-testing-skipped">Section 3.9</a>). What it writes into the
       directory:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">

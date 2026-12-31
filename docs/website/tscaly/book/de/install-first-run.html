@@ -77,8 +77,8 @@ usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
       <code class="option"><span class="nb">--b</span>atch</code><span id="install-first-run-program-indexterm-2" class="indexterm"></span> gibt vor und nach jedem Befehl den Dateibaum aus; so
       bekommt man das erzeugte JavaScript zu sehen.
       <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code><span id="install-first-run-program-indexterm-3" class="indexterm"></span> gibt keine Bäume aus und prüft mit einem Pool von
-      Checkern: mit vier, wenn weder der Befehl noch die Variable
-      <code class="envar">TSCALY_<wbr>CHECKERS</code> eine andere Zahl nennt, und nie mit
+      Checkern: mit vier, wenn weder <code class="option"><span class="nb">--s</span>ingleThreaded</code> noch die Variable
+      <code class="envar">TSCALY_<wbr>CHECKERS</code> etwas anderes bestimmt, und nie mit
       mehr, als es Dateien zu prüfen gibt. <code class="option"><span class="nb">--b</span>atch</code> prüft
       dagegen mit einem einzigen, sofern diese Variable nicht gesetzt ist.
       Für ein großes Projekt und für eine Messung ist die zweite Art die
@@ -148,7 +148,7 @@ run hello.ts
             Deklarationen dessen, was die Sprache selbst mitbringt –
             <code class="literal">Array</code>, <code class="literal">String</code> und so
             weiter –, und liest sie aus Bibliotheksdateien; dieser Text
-            ist ihr Stellvertreter. Die Zahl ist die Länge des Textes in
+            ist ihr Stellvertreter. Die Zahl ist die Länge des Texts in
             Byte, und hinter dem Text wird ein weiteres Zeilenende
             überlesen: Hier besteht der Text aus zwölf Zeilen mit zusammen
             344 Byte, die Zeilenenden mitgezählt, und eine leere Zeile folgt.
@@ -193,7 +193,7 @@ run hello.ts
 <dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-7" class="indexterm"></span>Der Befehl: Was auf das Wort und sein Leerzeichen folgt,
             sind die Argumente der Kommandozeile, hier die eine Datei.
             Mehrere Argumente werden nicht durch Leerzeichen getrennt,
-            sondern durch das Zeichen U+001F, den Unit Separator; <a class="xref" href="user-command-line.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, wie man eine solche Zeile
+            sondern durch das Zeichen U+001F, den Unit Separator; <a class="xref" href="user-command-line.html#user-command-line-scenario">Abschnitt 2.2, „Die Szenariendatei“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, wie man eine solche Zeile
             schreibt.</p>
 </dd>
 </div>
@@ -233,7 +233,7 @@ L 3 /home/src/tslibs/TS/Lib/lib.es5.d.ts</pre>
       Zeile, die mit <code class="literal">F</code> beginnt, steht für eine Datei.
       Sie enthält deren Änderungszeit – einen Tick der eigenen Uhr des
       Szenarios, keine Tageszeit –, eine 1, wenn der Befehl dieses
-      Schritts die Datei geschrieben hat, die Länge ihres Textes in Byte
+      Schritts die Datei geschrieben hat, die Länge ihres Texts in Byte
       und ihren Pfad; darauf folgen der Text und ein Zeilenende. Eine Datei, die mit
       <code class="literal">file<span class="nb">-a</span>s</code> genannt ist, steht mit der Länge 0 und
       ohne Text da, und zwar vor dem Befehl wie nach ihm: Die beiden Bäume
@@ -251,9 +251,9 @@ L 3 /home/src/tslibs/TS/Lib/lib.es5.d.ts</pre>
 !!! List files end
 
 ==== POST</pre>
-<p class="para"><span id="install-first-run-run-indexterm-2" class="indexterm"></span><code class="literal">==== EXIT</code> sagt, wie der Befehl geendet
+<p class="para"><span id="install-first-run-run-indexterm-2" class="indexterm"></span><span id="install-first-run-run-indexterm-3" class="indexterm"></span><code class="literal">==== EXIT</code> sagt, wie der Befehl geendet
       hat, mit den Namen, die der Compiler für seine Exit-Status
-      hat:</p>
+      hat (<a class="xref" href="user-command-line.html#user-command-line-status">Abschnitt 2.4, „Die Exit-Status eines Befehls“ im Buch <cite>Benutzerhandbuch</cite></a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 71%"><col style="width: 29%"></colgroup>
@@ -312,7 +312,7 @@ function greet(name) {
 console.log(greet("world"));
 
 ==== TSCALY-END</pre>
-<p class="para"><span id="install-first-run-run-indexterm-3" class="indexterm"></span>Das ist das JavaScript, das der Compiler für
+<p class="para"><span id="install-first-run-run-indexterm-4" class="indexterm"></span>Das ist das JavaScript, das der Compiler für
       <code class="filename made">hello.ts</code> erzeugt hat, und dahinter
       die Zeile, mit der die Antwort des Szenarios endet. Das JavaScript
       steht in der Antwort und sonst nirgends: Auf die Platte wurde keine
@@ -352,7 +352,7 @@ console.log(greet("world"));</pre>
 Hello, world!</pre>
 <p class="para">Dasselbe Skript schreibt auch Szenarien, und mit einem einzigen
       Befehl spielt es eines nach und zeigt die Antwort; so arbeitet das
-      Benutzerhandbuch (<a class="xref" href="user-command-line.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+      Benutzerhandbuch (<a class="xref" href="user-command-line.html#user-command-line-script">Abschnitt 2.5, „Das Skript des Buchs für Szenarien“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </section>
 <section id="install-first-run-error" class="section">
 <h2 class="title"><span class="label">3.5. </span>Ein Lauf, der einen Fehler meldet</h2>
@@ -386,7 +386,7 @@ wrong.ts(5,19): error TS2345: Argument of type 'number' is not assignable to par
       die zweite Hälfte dieses Namens stimmt: Der Baum unter <code class="literal">==== POST</code>
       enthält eine <code class="filename made">wrong.js</code>. Ein Fehler in
       den Typen hält den Compiler nicht vom Erzeugen ab, sofern keine
-      Option das verlangt (<a class="xref" href="user-compiling.html">Kapitel 3, „Prüfen und Erzeugen“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+      Option das verlangt (<a class="xref" href="user-compiling.html#user-compiling-emitted">Abschnitt 3.4, „Was erzeugt wird“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </section>
 <section id="install-first-run-libraries" class="section">
 <h2 class="title"><span class="label">3.6. </span>Der Stellvertreter und die echten Vorgabebibliotheken</h2>

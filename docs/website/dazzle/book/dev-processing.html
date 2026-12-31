@@ -383,7 +383,7 @@
         and a <code class="classname">PopModeInsn</code> behind it, which call
         <code class="methodname">VM.push_mode</code> and
         <code class="methodname">VM.pop_mode</code>
-        (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>).</p>
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-others">Section 7.3.4</a>).</p>
 <p class="para">A procedure that asks for nodes to be processed --
         <code class="literal">process-<wbr>children</code>,
         <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> and the others of
@@ -484,7 +484,7 @@
       whose values are constants, already converted into records, and
       the inherited characteristics as two arrays of specifications
       (which keyword of which class goes where is decided at compile
-      time: <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>). When the
+      time: <a class="xref" href="dev-interpreter.html#dev-interpreter-make">Section 7.3.5</a>). When the
       instruction is executed it makes a
       <code class="classname">FlowObj</code>, a record of the class
       (<code class="property">foc</code>), the style
@@ -674,7 +674,8 @@
         body gives when it is evaluated with the characteristics bound
         (<code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code>, on the
         context's own machine, so that the body sees the current node and
-        mode). The classes with ports record part of their content and
+        mode; <a class="xref" href="dev-interpreter.html#dev-interpreter-make">Section 7.3.5</a>).
+        The classes with ports record part of their content and
         hand it over in another order
         (<a class="xref" href="dev-processing.html#dev-processing-ports">Section 10.6</a>), the table classes keep
         a state between them (<a class="xref" href="dev-processing.html#dev-processing-tables">Section 10.7</a>),
@@ -928,7 +929,7 @@
 </section>
 <section id="dev-processing-asking" class="section">
 <h3 class="title"><span class="label">10.5.3. </span>Asking: <code class="literal">inherited-</code> and <code class="literal">actual-</code></h3>
-<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span>For every characteristic the interpreter installs two
+<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>For every characteristic the interpreter installs two
         procedures, <code class="literal">inherited-</code> and
         <code class="literal">actual-</code> with its name
         (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3, “Asking for what is inherited” in <cite>User's Guide</cite></a>). Both are one
@@ -962,7 +963,7 @@
         keeps the list of characteristics the evaluation under way has
         asked for, and a characteristic found in it a second time is
         "circular use of actual value of characteristic ...".</p>
-<p class="para"><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>That list is more than a guard. It is the
+<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>That list is more than a guard. It is the
         <code class="property">dependencies</code> of the entry being evaluated,
         and it decides how long the value holds. A value computed from
         inherited values alone is right for as long as its entry is on
@@ -987,7 +988,7 @@
         at again one level further in. This is the whole of "depends
         on": a dependant follows the flow objects inwards, and costs
         nothing where no such expression is written.</p>
-<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Whatever these procedures answer is a value of the expression
+<p class="para"><span id="dev-processing-asking-indexterm-6" class="indexterm"></span>Whatever these procedures answer is a value of the expression
         language again. For a computed specification that is the value
         its expression gave. For a constant one the record has to be
         turned back into a value, and that is
@@ -1588,7 +1589,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         after the node is done has the same choice: make it on the
         record's <code class="property">host</code>, or keep the bracket.
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>columnstyles.dsl</code> is
-        the document with such columns.</p>
+        the stylesheet of a document with such columns.</p>
 </section>
 <section id="dev-processing-captured-region" class="section">
 <h3 class="title"><span class="label">10.10.4. </span>The Region of a Bracket Stays if an Element in It Was Captured, and No Element Is Captured in a Bracket That Was Not</h3>
@@ -2053,7 +2054,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
 <p class="para">Such a machine lives in the bracket, and its two stacks
         with it. A machine that grows a stack while the frame mark is
         at work is one of the cases the mark must be told of
-        (<a class="xref" href="dev-values.html#dev-values-memory">Section 8.9</a>); the fixture for it is a
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-mark">Section 7.8.8</a>); the fixture for it is a
         characteristic whose expression recurses forty deep,
         <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>,
         and what it shows when the rule is broken is a paragraph that
@@ -2077,7 +2078,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         in <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code> if it takes
         no content. The name and the backends it is bound under are
         <a class="xref" href="dev-rules.html#dev-rules-extension">Section 9.10</a>, its keywords
-        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Section 7.3</a>, its records the next
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-new-keyword">Section 7.3.7</a>, its records the next
         rule. The arm is easy to forget because nothing complains: a
         class without one falls to the end of the chain and is its
         content, as a class of another backend is.
@@ -2098,7 +2099,8 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         characteristics are slots of the flow object and no record. Every execution of the
         instruction copies it into the new
         <code class="classname">FlowObj</code>, because the instruction is
-        shared by every node the rule is evaluated for. And
+        shared by every node the rule is evaluated for
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-prototype">Section 7.8.13</a>). And
         <code class="methodname">ProcessContext<wbr>.resolve_nics</code> copies it
         again before the side chain writes the computed values,
         because one flow object may be carried out more than once -- a
@@ -2219,7 +2221,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
 </section>
 <section id="dev-processing-loop" class="section">
 <h3 class="title"><span class="label">10.10.18. </span>A Node Is Not Processed Inside Its Own Processing: A New Way to Aim Processing at a Node Goes Through <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></h3>
-<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span>The children of a node cannot contain the node, so processing
+<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span><span id="dev-processing-loop-indexterm-3" class="indexterm"></span>The children of a node cannot contain the node, so processing
         children always ends. <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> can
         name any node, the current one and its ancestors among them,
         and a rule that does so has no bottom.

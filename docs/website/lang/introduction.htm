@@ -51,20 +51,20 @@
         there is no syntax to ask for it. The proof rests on the difference
         between a <code class="code">function</code>, which only reads its arguments and
         returns a value, and a <code class="code">procedure</code>, which may change
-        things.</p>
+        things (<a class="xref" href="scaling-why.htm">Chapter 3</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Memory without ceremony</em> — Memory is managed
         in regions the compiler infers: no garbage collector, no reference
         counting, no manual freeing, and in ordinary code no annotations. An
         escape checker proves at compile time that no reference outlives its
-        memory.</p>
+        memory (<a class="xref" href="types.htm#types-lifetimes">Section 16.14</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">A uniform grammar</em> — Operators are ordinary
         identifiers rather than keywords baked into the grammar, so the
         language and its standard library share one small, regular syntax. An
         operation is read from left to right, the type of the value in hand
         saying what comes next; how strongly operators bind is stated by the
-        standard library, not by the compiler.</p>
+        standard library, not by the compiler (<a class="xref" href="expressions.htm">Chapter 19</a>).</p>
 </li>
 </ul>
 </div>

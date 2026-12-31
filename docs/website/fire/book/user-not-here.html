@@ -78,7 +78,7 @@
           and that includes the routes for maintenance under
           <code class="literal"><span class="nb">/a</span>dmin</code> and
           <code class="literal"><span class="nb">/p</span>urgeschema</code>
-          (<a class="xref" href="user-databases.html">Chapter 6</a>). Only the reseed route asks for
+          (<a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a>). Only the reseed route asks for
           something, the secret of <code class="envar">ReseedSecret</code> in its
           path.</p>
 </li>
@@ -319,8 +319,9 @@
           <code class="literal">:not</code> stands behind it.</p>
 </li>
 <li class="listitem"><p class="para">A parameter without a value, <code class="literal">family=</code>,
-          is no condition. The exception is
-          <code class="literal">_id=</code>, which finds nothing.</p>
+          is no condition. An exception is
+          <code class="literal">_id=</code>, which finds nothing; the others are in
+          <a class="xref" href="user-search.html#user-search-parameters">Section 3.2</a>.</p>
 </li>
 <li class="listitem"><p class="para">Refused with 400, because they are not implemented:
           <code class="literal">_text</code>, <code class="literal">_content</code>,
@@ -430,7 +431,7 @@
 <li class="listitem"><p class="para"><code class="literal">phonetic</code> does no phonetic matching.
           It is answered like <code class="literal">name</code>.</p>
 </li>
-<li class="listitem"><p class="para">A comma always parts alternatives. There is no
+<li class="listitem"><p class="para">But for <code class="literal">:not</code>, a comma always parts alternatives. There is no
           <code class="literal">\,</code>, so a value with a comma in it cannot
           be searched for. In the value of a composite a comma parts
           nothing:
@@ -733,7 +734,7 @@
 </li>
 <li class="listitem"><p class="para">The three databases do not answer every request alike.
           What a search finds and how it sorts depends on the database
-          in four things, the case of a letter beyond ASCII among them
+          in five things, the case of a letter beyond ASCII among them
           (<a class="xref" href="user-search.html#user-search-databases">Section 3.13</a>). And the data of a
           Binary that is no base64 is stored by SQLite as it is sent,
           where PostgreSQL refuses it with 400.</p>

@@ -313,8 +313,8 @@
 <p class="para">Ein Stylesheet ist ein SGML-Dokument, und die Dateien, die als
       Entitäten hereingeholt werden, sind ein Teil davon. Der Parser
       liest alles, bevor der erste Ausdruck als Ausdruck gelesen wird.
-      Das dazzle-Buch behandelt das unter „Traps“ in seinem Kapitel
-      „Writing Stylesheets in an Editor“; im Folgenden steht, was es in
+      Das dazzle-Buch behandelt das unter „Fallen“ in seinem Kapitel
+      „Stylesheets in einem Editor schreiben“; im Folgenden steht, was es in
       diesen Dateien bedeutet.</p>
 <section id="dev-print-sgml-markup" class="section">
 <h3 class="title"><span class="label">21.3.1. </span>Ein Kleiner-als-Zeichen vor einem Buchstaben ist Markup, auch in einer Zeichenkette und in einem Kommentar</h3>
@@ -444,7 +444,7 @@
 <p class="para">Die Form mit dem Punkt, die Scheme für eine Prozedur mit
         beliebig vielen Argumenten hat, wird nicht gelesen:
         <samp class="computeroutput">unexpected token "."</samp>
-        (unerwartetes Zeichen „.“), und dann ist die Prozedur überall
+        (unerwartetes Token „.“), und dann ist die Prozedur überall
         undefiniert, wo sie aufgerufen wird. DSSSL schreibt
         <code class="code">(define (h name atts #!rest content) …)</code> und
         <code class="code">#!optional</code> mit einem Vorgabewert in Klammern für ein
@@ -458,9 +458,9 @@
         (<code class="code">char<span class="nb">-u</span>pcase</code>, <code class="code">char<span class="nb">-d</span>owncase</code>), und die,
         die sagen, welcher von zwei Texten zuerst kommt, arbeiten nach
         einer Sprache, die ein Stylesheet definiert hat. Diese
-        Stylesheets definieren keine, und die Satzmaschine hält mit
+        Stylesheets definieren keine, und die Satzmaschine hält an:
         <samp class="computeroutput">no current language</samp> (keine
-        aktuelle Sprache) an (das dazzle-Buch, Anhang „Messages“). Eine
+        aktuelle Sprache; das dazzle-Buch, Anhang „Meldungen“). Eine
         Sprache des Systems ist auch nicht zu haben: Die externe Prozedur
         <code class="code">language</code> antwortet in dieser Satzmaschine für jede
         Sprache und jedes Land <code class="literal">#f</code>, und
@@ -611,7 +611,7 @@
 </section>
 <section id="dev-print-char-units" class="section">
 <h3 class="title"><span class="label">21.5.5. </span>Ein <code class="literal">em</code> ist die Größe der Grundschrift, wo immer es steht</h3>
-<p class="para">Der Standard hat keine Einheit, die der Schrift folgt. Die
+<p class="para"><span id="dev-print-char-units-indexterm-1" class="indexterm"></span>Der Standard hat keine Einheit, die der Schrift folgt. Die
         Bibliothek definiert der Bequemlichkeit halber eine,
         <code class="code">(define<span class="nb">-u</span>nit em %bf<span class="nb">-s</span>ize%)</code>, und sie ist eine feste
         Länge: <code class="literal">2em</code> in einer Fußnote oder einer
@@ -676,7 +676,7 @@
         keiner Seite steht, ist im Skript mit seinem Grund aufgeführt
         (<code class="constant">HIDDEN</code>); bei allem anderen, was keine
         Stelle hat, schlägt der Test fehl. Ein neues Element in der
-        Zeile, das Text aufnimmt, braucht keine Regel, um zu bestehen:
+        Zeile, das Text aufnimmt, braucht dafür keine Regel:
         Die Standardregel gibt ihm eine Sequenz.</p>
 </section>
 <section id="dev-print-no-paragraph" class="section">
@@ -878,7 +878,7 @@
         annimmt: Es kann <code class="code">error</code> aufrufen, durch eine Zahl
         teilen, die keine ist, nach dem ersten Kind eines Elements
         fragen, das keines hat. Für ein Satzprogramm, das einmal am Ende
-        läuft, ist das ein Ärgernis. Für einen Editor ist es eine Wand:
+        läuft, ist das ein Ärgernis. Einem Editor versperrt es den Weg:
         Zwischen zwei Tastendrücken hat ein Verweis noch kein Ziel, hat
         eine Tabelle eine Zelle ohne Spalte, hat eine Liste einen
         Listenpunkt, in dem nichts steht, und ein Stylesheet, das dort
@@ -950,9 +950,8 @@
 <h3 class="title"><span class="label">21.7.1. </span><code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> nimmt den ganzen Absatz mit</h3>
 <p class="para"><span id="dev-print-keep-next-indexterm-1" class="indexterm"></span><span id="dev-print-keep-next-indexterm-2" class="indexterm"></span>Die Satzmaschine hält einen Block mit dem nächsten zusammen,
         indem sie ihn <em class="emphasis">ganz</em> auf die nächste Seite
-        nimmt, und gibt den Zusammenhalt vor einem Block auf, der länger
-        als eine halbe Seite ist, oder vor einer Tabellenzeile, die
-        geteilt wird. Bei einer Überschrift ist das gewollt. Bei jedem
+        nimmt, und gibt den Zusammenhalt auf, wenn das, was mitginge,
+        eine halbe Seite oder mehr ausmacht. Bei einer Überschrift ist das gewollt. Bei jedem
         Absatz vor einem Listing hinterließe es halb leere Seiten. Die
         Regel für einen Absatz, der etwas ankündigt, ist deshalb eng
         gefasst und richtet sich nach dessen letztem Zeichen
@@ -1212,7 +1211,7 @@
             zusammengeführt werden. Die Zeile wird mit dem ersten ihrer
             Stichwörter gesetzt, das in diesem Teil Markup hat
             (<code class="function">shown<span class="nb">-t</span>erm</code>); ein Buch, in dem das erste
-            Stichwort eines Textes ohne Markup und ein späteres
+            Stichwort eines Texts ohne Markup und ein späteres
             ausgezeichnet ist, ändert also seine gedruckte Zeile, wenn
             diese Prozedur angetastet wird.</p>
 </li>
@@ -1349,7 +1348,7 @@
       dem die Satzmaschine genannt wird; die Skripte unter
       <code class="filename">docbook/<wbr>tests/<wbr>sheets/</code> sind in python3
       geschrieben und verwenden nur die Standardbibliothek, und jedes
-      setzt Dokumente zur Seitenbeschreibung und stellt ihr Fragen.</p>
+      setzt Dokumente, lässt sich die Seitenbeschreibung ausgeben und stellt ihr Fragen.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>

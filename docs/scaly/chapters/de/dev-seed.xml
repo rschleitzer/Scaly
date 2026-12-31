@@ -227,7 +227,7 @@
       <varlistentry>
         <term>die Wurzel, <filename role="made">/tmp/scalyc_seed_root</filename></term>
         <listitem>
-          <para><indexterm significance="preferred"><primary><filename>tools/seed-root-key.sh</filename></primary></indexterm>Der Compiler des eingecheckten Seeds, gebaut von
+          <para><indexterm significance="preferred"><primary><filename>tools/seed-root-key.sh</filename></primary></indexterm><indexterm><primary>Wurzel des Bootstraps</primary></indexterm>Der Compiler des eingecheckten Seeds, gebaut von
             <filename>tools/build-from-seed.sh</filename> ohne das
             Werkzeug und den Sprachserver. Er hängt nur vom Seed und von
             dem Skript ab, das ihn baut, und wird deshalb aufbewahrt: Der
@@ -275,7 +275,7 @@
       <function>link_stage</function> linkt beide, und eine Suite, der der
       Compiler einer Stufe übergeben wird, findet dessen Werkzeug über
       <filename>tools/scaly-of.sh</filename>. Die Stufen werden ohne
-      Optimierung der IR kompiliert, und jedes Kompilieren des
+      Optimierung der IR kompiliert, und jede Kompilierung des
       Compiler-Pakets läuft mit einem Stack von 64 MB (<command>ulimit -s
       65520</command>).</para>
     <programlisting language="sh">tools/bootstrap.sh            # the root, stage 1, stage 2
@@ -655,7 +655,7 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         <filename role="made">scalyc/build/</filename> erst, nachdem aus
         ihm der Seed neu geschrieben wurde.</para>
       <para>Sonst wird eine Änderung mit einem Compiler ausprobiert, der
-        sie nicht enthält, und ob der Test bestanden ist oder
+        sie nicht enthält, und ob der Test gelingt oder
         fehlschlägt, liegt am alten Compiler. Dass eine Änderung in einem Programm steckt,
         ist nachgewiesen, wenn das Programm etwas tut, wozu nur die
         Änderung es bringt. Die Messlatte hält die Reihenfolge ein:
@@ -776,7 +776,7 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
 
     <section xml:id="dev-seed-must-guard">
       <title>Eine neue Schutzprüfung im Emitter wird mit <filename>tools/cycle.sh</filename> erprobt</title>
-      <para><indexterm><primary><filename>tools/cycle.sh</filename></primary></indexterm>Eine Schutzprüfung des Emitters beendet das Kompilieren, wenn der
+      <para><indexterm><primary><filename>tools/cycle.sh</filename></primary></indexterm>Eine Schutzprüfung des Emitters beendet die Kompilierung, wenn der
         Plan eine Form hat, die er nicht haben darf; so arbeitet
         <function>refuse_broken_join</function>
         (<xref linkend="dev-emitter-must-dominate"/>). Die Skripte, die den
@@ -878,7 +878,9 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         Standardbibliothek in das Laufzeitarchiv, und zwar in
         <filename>tools/bootstrap.sh</filename>, in
         <filename>tools/cycle.sh</filename>, in
-        <filename>tools/build-from-seed.sh</filename> und im
+        <filename>tools/build-from-seed.sh</filename>, in
+        <filename>tools/install.sh</filename>, unter Windows in
+        <filename>tools/win-archive.sh</filename> und im
         Installationsskript. Die Skripte des Quellbaums fügen hinzu, was
         <filename>tools/gpu.sh</filename> erzeugt, unter macOS den Host
         der Grafikkarte.</para>
@@ -906,9 +908,9 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         <filename>tools/interfaces.sh</filename> mit genau dem Compiler
         auf, der danach die Dateien erzeugt. Die drei Dateien des
         Sprachservers erzeugen sie mit gesetztem
-        <envar>SCALY_REQUIRE_INTERFACES</envar>; damit ist ein Paket, das
-        im Cache keine Schnittstelle hat, ein Fehler des
-        Compilers.</para>
+        <envar>SCALY_REQUIRE_INTERFACES</envar>; damit meldet der
+        Compiler einen Fehler, wenn ein Paket im Cache keine
+        Schnittstelle hat.</para>
       <para>Ohne die Variable gelingt das Erzeugen auch auf einem Rechner,
         dessen Cache keine Schnittstelle enthält, und liefert ein anderes
         <filename>seed/scalyls.ll</filename>: einen Seed, der sich von

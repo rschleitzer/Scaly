@@ -210,8 +210,8 @@ fork-plan: others.scaly:12:5: three + three</pre>
       Kerne hat: <code class="code">fib(35)</code> führt zu etwa dreißig Millionen Aufrufen.
       Jedes Paar an den Pool zu übergeben, würde weit mehr kosten als die
       Additionen, die das erspart. Und bei jedem Paar zu entscheiden, ob es
-      sich lohnt, kostet ebenfalls zu viel – die Frames, die in den ersten
-      Mikrosekunden betreten werden, würden entscheiden, bevor irgendeine Uhr
+      sich lohnt, kostet ebenfalls zu viel – die Aufrufe, die in den ersten
+      Mikrosekunden beginnen, würden entscheiden, bevor irgendeine Uhr
       etwas sagen könnte. Scaly tut keines von beiden.</p>
 <p class="para">Bei jedem Paar nahe dem Anfang der Rekursion vermerkt der laufende
       Aufruf seinen ersten Aufruf als einen, den ein anderer Kern übernehmen
@@ -231,13 +231,13 @@ fork-plan: others.scaly:12:5: three + three</pre>
       Unterhalb der zwölften Ebene läuft die Funktion als einfache Kopie, die
       auch ohne diese Schreibzugriffe auskommt. Was an Kosten übrig bleibt,
       zeigt sich, wenn die Aufrufe selbst keine Arbeit tun: Als dieser Mechanismus gebaut wurde,
-      dauerten 200 000 einzelne Läufe von <code class="code">fib(15)</code> etwa dreimal so
+      dauerten 200 000 einzelne Läufe von <code class="code">fib(15)</code> etwa dreimal so
       lange wie die einfache Funktion. Eine Rekursion, deren Aufrufe etwas
       berechnen, zahlt nichts Messbares.</p>
 <p class="para"><span id="scaling-forks-when-indexterm-4" class="indexterm"></span>Drei Dinge halten eine Rekursion auf einem Kern: ein Pool mit nur
       einem Worker (<kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd>), ein Aufruf
       innerhalb eines <code class="code">try</code> – ein Laufzeitfehler auf einem anderen
-      Kern könnte die Stelle nicht erreichen, die ihn abfängt – und ein Build mit
+      Kern könnte die Stelle nicht erreichen, die ihn abfängt (<a class="xref" href="failures.htm#failures-catch">Abschnitt 14.3</a>) – und ein Build mit
       <code class="option"><span class="nb">-g</span></code>, dessen Debugger einen einzigen Rumpf je Funktion
       erwartet. Das Letzte weiß der Compiler schon beim Kompilieren, deshalb
       führt <kbd class="userinput">scalyc <span class="nb">--t</span>ask<span class="nb">-p</span>lan <span class="nb">-g</span></kbd> kein Paar auf; über

@@ -189,7 +189,8 @@ a line of the contents: "1.1. Tide Tables ... 1"</pre>
 <p class="para"><span id="parameters-where-indexterm-1" class="indexterm"></span>Ein Parameter wird nie in <code class="filename">param.dsl</code>
       geändert. Diese Datei gehört der Ausstattung, und eine geänderte
       Kopie der Ausstattung wird durch keine neuere ersetzt (<a class="xref" href="outfit.html#outfit-changed">Abschnitt 13.4</a>). Geändert wird ein Parameter in einem
-      eigenen Stylesheet, das die dazy-Stylesheets verwendet und neu bestimmt,
+      eigenen Stylesheet (<a class="xref" href="adapting.html">Kapitel 16</a>), das die dazy-Stylesheets
+      verwendet und neu bestimmt,
       was es anders haben will. Ein solches Stylesheet kann sehr
       klein sein. Dies ist <code class="filename">house.dsl</code>, neben dem
       Hafenführer:</p>
@@ -222,7 +223,7 @@ a line of the contents: "1.1. Tide Tables ... 1"</pre>
 <p class="para">Die ersten sechs Zeilen und die letzten vier sind immer
       dieselben. Sie nennen die Hauptdatei der dazy-Stylesheets, sagen,
       dass dieses Stylesheet deren Spezifikation verwendet, und sagen, wo
-      diese Spezifikation liegt. Dazwischen steht das Ihre: hier neun
+      diese Spezifikation liegt. Dazwischen steht das Ihre: hier acht
       Parameter, jeder mit
       <code class="code">(define <var class="replaceable">Name</var> <var class="replaceable">Wert</var>)</code>
       neu definiert. Eine Zeile, die mit einem Semikolon beginnt, ist ein
@@ -251,15 +252,15 @@ a line of the contents: "Tide Tables ... 1"</pre>
 <ul>
 <li class="listitem"><p class="para">Ein Parameter, der aus einem anderen berechnet wird, folgt
           ihm. <code class="filename">house.dsl</code> nennt das Papier und zwei
-          Ränder; die Breite des Textes, die
+          Ränder; die Breite des Texts, die
           <code class="filename">param.dsl</code> aus dem Papier und den Rändern
           berechnet, beträgt 112 Millimeter, ohne dass sie erwähnt worden
-          wäre. Dasselbe gilt für die Größe des Textes: Die
+          wäre. Dasselbe gilt für die Größe des Texts: Die
           Überschriften, das Listing und der Abstand der Zeilen sind alle
-          in Schriftgrößen des Textes angegeben und sind mit ihr kleiner
+          in Schriftgrößen des Texts angegeben und sind mit ihr kleiner
           geworden.</p>
 </li>
-<li class="listitem"><p class="para">Eine Länge wird mit ihrer Einheit und ohne Leerzeichen
+<li class="listitem"><p class="para"><span id="parameters-where-indexterm-2" class="indexterm"></span>Eine Länge wird mit ihrer Einheit und ohne Leerzeichen
           geschrieben: <code class="code">18mm</code>, <code class="code">9.5pt</code>,
           <code class="code">2em</code>, <code class="code">8.5in</code>. Der Name einer Schrift
           oder eines Papiers ist eine Zeichenkette zwischen doppelten
@@ -267,7 +268,7 @@ a line of the contents: "Tide Tables ... 1"</pre>
           heißt nein. Ein Wort mit einem Hochkomma davor, wie
           <code class="code">'start</code>, ist einer von wenigen festen Werten.</p>
 </li>
-<li class="listitem"><p class="para"><span id="parameters-where-indexterm-2" class="indexterm"></span>Die Satzmaschine meldet nichts zu einem Parameter, den sie
+<li class="listitem"><p class="para"><span id="parameters-where-indexterm-3" class="indexterm"></span>Die Satzmaschine meldet nichts zu einem Parameter, den sie
           nicht kennt. Ein falsch geschriebener Name,
           <code class="code">%bf<span class="nb">-s</span>ise%</code>, ist schlicht ein eigener Name, den
           nichts verwendet, und die Seiten bleiben, wie sie waren. Das
@@ -308,7 +309,8 @@ a line of the contents: "Tide Tables ... 1"</pre>
       die Zeile, die ihn definiert, mit seiner Vorgabe. Um einen zu
       ändern, kopieren Sie seine Zeile in Ihr eigenes Stylesheet und
       geben ihm einen anderen Wert.</p>
-<p class="para">Die Liste ist vollständig. Ein Beispiel liest
+<p class="para">Die Liste ist vollständig; die Parameter, die nur HTML hat, stehen
+      in einer eigenen Liste (<a class="xref" href="html.html#html-param">Abschnitt 17.8</a>). Ein Beispiel liest
       <code class="filename">param.dsl</code> dort, wo die Stylesheets liegen, und
       dieses Kapitel, wie es erzeugt wurde, und meldet, wie viele
       Parameter die Datei definiert und ob jeder hier seinen Eintrag
@@ -435,7 +437,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%page<span class="nb">-n</span>umbers-<wbr>begin-<wbr>with<span class="nb">-t</span>ext%</code><span id="param-pages-indexterm-13" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Beginnen die Seiten des Textes bei 1, während die
+<dd class="listitem"><p class="para">Beginnen die Seiten des Texts bei 1, während die
             Seiten vor dem Text mit i, ii, iii nummeriert sind,
             und wird von Kapitel zu Kapitel weitergezählt?
             <code class="code">#f</code>: Jede Seite hat die Nummer ihrer
@@ -520,7 +522,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="code">%body<span class="nb">-f</span>ont-<wbr>family%</code><span id="param-type-indexterm-1" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Die Schriftfamilie des Textes.</p>
+<dd class="listitem"><p class="para">Die Schriftfamilie des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %body-font-family% <span class="s">"Times New Roman"</span>)</code></pre>
 </dd>
@@ -542,7 +544,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%admon-<wbr>font-<wbr>family%</code><span id="param-type-indexterm-4" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Die Schriftfamilie des Wortes über einem Merkkasten
+<dd class="listitem"><p class="para">Die Schriftfamilie des Worts über einem Merkkasten
             und seines Titels.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %admon-font-family% %title-font-family%)</code></pre>
@@ -575,14 +577,14 @@ definitions the chapter does not print as the file has them: none</pre>
 <dt class="term"><code class="code">%visual-<wbr>acuity%</code><span id="param-type-indexterm-8" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Wie gut die Augen des Lesers sind: "tiny" "normal"
             "presbyopic" "large-type". Daraus ergibt sich die
-            Schriftgröße des Textes.</p>
+            Schriftgröße des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %visual-acuity% <span class="s">"normal"</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%bf<span class="nb">-s</span>ize%</code><span id="param-type-indexterm-9" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Die Schriftgröße des Textes.</p>
+<dd class="listitem"><p class="para">Die Schriftgröße des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %bf-size%
   (<span class="k">case</span> %visual-acuity%
@@ -621,7 +623,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <dt class="term"><code class="code">%smaller-<wbr>size-<wbr>factor%</code><span id="param-type-indexterm-13" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Die Schriftgröße dessen, was kleiner gesetzt wird –
             ein Merkkasten, ein rechtlicher Hinweis – als Faktor
-            der Schriftgröße des Textes.</p>
+            der Schriftgröße des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %smaller-size-factor% <span class="n">0.9</span>)</code></pre>
 </dd>
@@ -629,7 +631,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <div class="varlistentry">
 <dt class="term"><code class="code">%footnote-<wbr>size-<wbr>factor%</code><span id="param-type-indexterm-14" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Die Schriftgröße einer Fußnote, als Faktor der
-            Schriftgröße des Textes.</p>
+            Schriftgröße des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %footnote-size-factor% <span class="n">0.9</span>)</code></pre>
 </dd>
@@ -638,10 +640,9 @@ definitions the chapter does not print as the file has them: none</pre>
 <dt class="term"><code class="code">%verbatim-<wbr>size-<wbr>factor%</code><span id="param-type-indexterm-15" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Die Schriftgröße eines Listings und von
             Schreibmaschinenschrift in einer Zeile, als Faktor
-            der Schriftgröße des Textes ringsum.
-            <code class="code">#f</code>: Ein Listing ist so groß, wie seine
-            Spalten es erlauben
-            (<code class="code">%verbatim-<wbr>default-<wbr>width%</code>).</p>
+            der Schriftgröße des Texts ringsum. <code class="code">#f</code>:
+            Ein Listing ist so groß, wie seine Spalten es
+            erlauben (<code class="code">%verbatim-<wbr>default-<wbr>width%</code>).</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %verbatim-size-factor% <span class="n">0.9</span>)</code></pre>
 </dd>
@@ -987,7 +988,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="code">%chapter-<wbr>autolabel%</code><span id="param-labels-and-numbers-indexterm-1" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben Kapitel und Anhänge ihre Nummer („Kapitel 3“,
+<dd class="listitem"><p class="para">Werden Kapitel und Anhänge nummeriert („Kapitel 3“,
             „Anhang B“)?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %chapter-autolabel% <span class="n">#t</span>)</code></pre>
@@ -995,7 +996,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%section-<wbr>autolabel%</code><span id="param-labels-and-numbers-indexterm-2" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben Abschnitte ihre Nummer („3.2“)?</p>
+<dd class="listitem"><p class="para">Werden Abschnitte nummeriert („3.2“)?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %section-autolabel% <span class="n">#t</span>)</code></pre>
 </dd>
@@ -1044,7 +1045,8 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%equation-<wbr>autolabel%</code><span id="param-labels-and-numbers-indexterm-8" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Hat eine Gleichung ohne Titel ihre Nummer rechts?</p>
+<dd class="listitem"><p class="para">Bekommt eine Gleichung ohne Titel rechts eine
+            Nummer?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %equation-autolabel% <span class="n">#t</span>)</code></pre>
 </dd>
@@ -1425,7 +1427,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <dt class="term"><code class="code">%simplelist-<wbr>column-<wbr>width%</code><span id="param-lists-indexterm-1" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Wie breit die Spalten einer einfachen Liste sind,
             die als Tabelle gesetzt wird; <code class="code">#f</code>: Sie
-            teilen sich die Breite des Textes.</p>
+            teilen sich die Breite des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %simplelist-column-width% <span class="n">#f</span>)</code></pre>
 </dd>
@@ -1527,46 +1529,46 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>programlisting-<wbr>lines%</code><span id="param-listings-indexterm-6" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jedes Programmlistings ihre
-            Nummern? (Ein einzelnes Listing verlangt seine
-            eigenen mit linenumbering="numbered".)</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jedes Programmlistings nummeriert?
+            (Ein einzelnes Listing verlangt es für sich mit
+            linenumbering="numbered".)</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-programlisting-lines% <span class="n">#f</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>screen-<wbr>lines%</code><span id="param-listings-indexterm-7" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jedes screen-Elements ihre Nummern?</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jedes screen-Elements nummeriert?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-screen-lines% <span class="n">#f</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>synopsis-<wbr>lines%</code><span id="param-listings-indexterm-8" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jeder Synopse ihre Nummern?</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jeder Synopse nummeriert?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-synopsis-lines% <span class="n">#f</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>funcsynopsisinfo-<wbr>lines%</code><span id="param-listings-indexterm-9" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jedes funcsynopsisinfo-Elements
-            ihre Nummern?</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jedes funcsynopsisinfo-Elements
+            nummeriert?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-funcsynopsisinfo-lines% <span class="n">#f</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>literallayout-<wbr>lines%</code><span id="param-listings-indexterm-10" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jedes literallayout-Elements ihre
-            Nummern?</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jedes literallayout-Elements
+            nummeriert?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-literallayout-lines% <span class="n">#f</span>)</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">%number-<wbr>address-<wbr>lines%</code><span id="param-listings-indexterm-11" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Haben die Zeilen jeder Adresse ihre Nummern?</p>
+<dd class="listitem"><p class="para">Werden die Zeilen jeder Adresse nummeriert?</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %number-address-lines% <span class="n">#f</span>)</code></pre>
 </dd>
@@ -1895,7 +1897,7 @@ definitions the chapter does not print as the file has them: none</pre>
 <dt class="term"><code class="code">%link<span class="nb">-c</span>olor<span class="nb">-r</span>gb%</code><span id="param-links-indexterm-1" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Die Farbe eines Links, als drei Zahlen von 0 bis 1
             für Rot, Grün und Blau; <code class="code">#f</code> für die
-            Farbe des Textes.</p>
+            Farbe des Texts.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> %link-color-rgb% '(<span class="n">0</span> <span class="n">0.25</span> <span class="n">0.55</span>))</code></pre>
 </dd>
@@ -2499,7 +2501,7 @@ a line of 195 characters in a listing; %verbatim-wrap% is #t,
         umgekehrter Schrägstrich, den der dritte Fall des Beispiels
         definiert, ist für eine Shell das Zeichen, dass eine Zeile
         weitergeht, und überall außer in einer Shell würde er als Teil
-        des Textes gelesen. Einen Pfeil, der umkehrt
+        des Texts gelesen. Einen Pfeil, der umkehrt
         (<code class="code">#\U<span class="nb">-2</span>1A9</code>), haben nur wenige
         Schreibmaschinenschriften, und die Satzmaschine nimmt ihn aus
         irgendeiner anderen Schrift des Rechners, die ihn hat.
@@ -2630,7 +2632,7 @@ the picture of the figure: 160 mm wide in one column, 73.6 mm in two, which is
 <p class="para"><span id="parameters-columns-indexterm-3" class="indexterm"></span>Ein Bild ist so breit, wie es angibt, und nicht breiter als
       seine Spalte. Das Bild der Abbildung des Hafenführers gibt keine
       Breite an: Über eine ganze Seite hinweg nimmt es die Breite des
-      Textes ein und bei zwei Spalten die seiner Spalte, wie die Zeile
+      Texts ein und bei zwei Spalten die seiner Spalte, wie die Zeile
       über das Bild zeigt. Eine Grenze: Eine Tabelle, die geteilt wird,
       geht auf der nächsten Seite weiter, nicht in der nächsten
       Spalte.</p>
@@ -2682,7 +2684,7 @@ a click on "ports" in the index: the caret is in book &#62; chapter &#62; sectio
         Beide Spalten beginnen auf gleicher Höhe darunter. Das
         Stichwortverzeichnis des Hafenführers oben hat fünf Zeilen, drei
         in seiner ersten Spalte und zwei in seiner zweiten; das nächste
-        Beispiel ordnet hundert Stichwörter mehr ein:</p>
+        Beispiel ordnet hundert weitere Stichwörter ein:</p>
 <pre class="screen">
 the index as the stylesheets are: it begins a page, numbered 5, and has 2
     pages; its heading stands 25 mm from the left edge
@@ -2725,7 +2727,7 @@ an entry with sixty lines under it, %index-columns% 1 and
         sie verteilt (<code class="code">%index-<wbr>balance-<wbr>columns%</code>). Mit
         <code class="code">#f</code> wird die erste Spalte gefüllt, und die zweite ist
         so lang wie der Rest. Der Parameter gehört dem
-        Stichwortverzeichnis allein. Der für die Spalten des Textes einer
+        Stichwortverzeichnis allein. Der für die Spalten des Texts einer
         Seite, <code class="code">%page<span class="nb">-b</span>alance-<wbr>columns?%</code>, ist von Haus aus
         ausgeschaltet und wirkt nicht auf ein
         Stichwortverzeichnis.</p>
@@ -2851,7 +2853,7 @@ patterns/hyph-de.pat.txt: hafen1meis wasser1stand niedrig1was
       Kommandozeile oben sie mit demselben Verzeichnis setzt. Das Stylesheet
       muss <code class="code">%hyphenation%</code> nach wie vor einschalten. Das
       Beispiel startet das Programm mit einem Verzeichnis, in dem ein
-      Buch, die Ausstattung und ein Stylesheet liegen, dessen eine Zeile
+      Buch, die Ausstattung und ein Stylesheet aus einer Zeile liegen, die
       dies tut, und mit den beiden Trennmusterdateien von
       oben:</p>
 <pre class="screen">

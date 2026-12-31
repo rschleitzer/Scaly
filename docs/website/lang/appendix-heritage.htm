@@ -418,10 +418,10 @@
       are inferred, ordinary code names none, and what the programmer sees is
       a refusal when a value would outlive its region. That check is escape
       analysis — the analysis Java and Go compilers use to decide what may
-      live on the stack — turned from an optimization into a rule.</p>
+      live on the stack — turned from an optimisation into a rule.</p>
 <p class="para">The pattern <code class="literal">0xDD</code> that <code class="literal">SCALY_<wbr>POISON</code>
       <span id="heritage-memory-indexterm-4" class="indexterm"></span>writes over released memory is the one Microsoft's debug heap writes
-      over freed blocks.</p>
+      over freed blocks (<a class="xref" href="dev-memory.htm#dev-memory-poison">Section 8.2.7, “<code class="envar">SCALY_<wbr>POISON</code>: The Witness of a Use After Release” in <cite>Developer's Guide</cite></a>).</p>
 </section>
 <section id="heritage-scaling" class="section">
 <h2 class="title"><span class="label">D.6. </span>Self-Scaling</h2>
@@ -603,7 +603,7 @@
 <p class="para"><span id="heritage-own-indexterm-8" class="indexterm"></span>What does seem to be Scaly's own lies elsewhere. The lifetime
       suffixes on a construction — <code class="literal">#</code> for the caller's
       region, <code class="literal">^name</code> for a named one, <code class="literal">!</code>
-      for a thrown value — are a notation found nowhere else, small as it
+      for a thrown value (<a class="xref" href="types.htm#types-lifetime-explicit">Section 16.14.3</a>) — are a notation found nowhere else, small as it
       is. So is the pairing that gives the language its name: regions the
       compiler infers, functions the compiler checks to be pure, and a plain
       <code class="literal">for</code> that runs in parallel because of both. Each
@@ -627,7 +627,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term">LLVM</dt>
-<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-3" class="indexterm"></span>Everything behind the emitter — optimization, code
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-3" class="indexterm"></span>Everything behind the emitter — optimisation, code
           generation for every target, the in-process JIT — is LLVM, begun
           by Chris Lattner and Vikram Adve at the University of Illinois in
           2000. Debug information is DWARF.</p>

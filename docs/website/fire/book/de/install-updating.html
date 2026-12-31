@@ -75,7 +75,7 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
       dauerten Erzeugen und Bauen etwa zehn Sekunden, und das neue Programm
       arbeitete mit der SQLite-Datei des alten weiter.</p>
 <p class="para">Vor dem ersten Start des neuen Servers kommt eine Sicherung der
-      Datenbank (<a class="xref" href="install-databases.html">Kapitel 5</a>): Dieser Start ist der
+      Datenbank (<a class="xref" href="install-databases.html#install-databases-backup">Abschnitt 5.7</a>): Dieser Start ist der
       einzige Zeitpunkt, zu dem ein Server von sich aus ein Schema
       ändert.</p>
 </section>
@@ -143,10 +143,10 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
         <code class="literal">:missing=true</code> eine Ressource ohne Zeilen für
         eine, der der Wert fehlt, und löscht oder ersetzt sie.</p>
 </aside>
-<p class="para">Ein Parameter ohne Tabelle, zum Beispiel
-      <code class="literal">status</code>, lehnt die erste Anfrage mit 400 ab;
-      einer, der aus anderen zusammengesetzt ist, und
-      <code class="literal">_lastUpdated</code> lehnen beide ab. Das schadet
+<p class="para">Bei einem Parameter ohne Tabelle, zum Beispiel
+      <code class="literal">status</code>, wird die erste Anfrage mit 400 abgelehnt;
+      bei einem, der aus anderen zusammengesetzt ist, und bei
+      <code class="literal">_lastUpdated</code> werden beide abgelehnt. Das schadet
       nicht. Die Schleife gibt für jeden Parameter den Status der
       zweiten Anfrage aus.
       Ist er bei einem Parameter, der eine Tabelle hat, nicht 200, so

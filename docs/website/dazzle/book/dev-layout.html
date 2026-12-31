@@ -456,7 +456,8 @@
       <a class="xref" href="dev-session.html#dev-session-sequence">Section 15.8</a>.</p>
 <p class="para"><code class="property">laid</code> counts the pages
       <code class="function">emit_page</code> closes, over all passes. It is the
-      work of the layout as a kept engine answers it, a number that is the
+      work of the layout as a kept engine answers it
+      (<a class="xref" href="dev-session.html#dev-session-answer">Section 15.9</a>), a number that is the
       same on every machine.</p>
 </section>
 <section id="dev-layout-sequences" class="section">
@@ -1174,7 +1175,7 @@
 </section>
 <section id="dev-layout-columns-balance" class="section">
 <h3 class="title"><span class="label">13.8.2. </span>The Balance: a Height Found by Laying Out Again</h3>
-<p class="para"><span id="dev-layout-columns-balance-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-2" class="indexterm"></span>On the last page of a set that is balanced the columns but the
+<p class="para"><span id="dev-layout-columns-balance-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-2" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-3" class="indexterm"></span>On the last page of a set that is balanced the columns but the
         last end at a height above the foot, so that all are about equally
         long, the first ones rather the longer.
         <code class="property">balance</code> has for every set, by its number,
@@ -1235,7 +1236,7 @@
 </li>
 </ol>
 </div>
-<p class="para"><span id="dev-layout-columns-balance-indexterm-3" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-4" class="indexterm"></span>The fifth step's second condition is what keeps the balance
+<p class="para"><span id="dev-layout-columns-balance-indexterm-4" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-5" class="indexterm"></span>The fifth step's second condition is what keeps the balance
         from parting what stays together. A column as short as the
         balance makes it is an area like another, and at the top of an
         area a block kept with the next is not taken along; so at many a
@@ -1414,7 +1415,7 @@
 </section>
 <section id="dev-layout-tables" class="section">
 <h2 class="title"><span class="label">13.10. </span>Tables, and a Row in Parts</h2>
-<p class="para"><span id="dev-layout-tables-indexterm-1" class="indexterm"></span><span id="dev-layout-tables-indexterm-2" class="indexterm"></span>A table is set in three layers
+<p class="para"><span id="dev-layout-tables-indexterm-1" class="indexterm"></span><span id="dev-layout-tables-indexterm-2" class="indexterm"></span><span id="dev-layout-tables-indexterm-3" class="indexterm"></span>A table is set in three layers
       (<a class="xref" href="tables.html">Chapter 20, “Tables” in <cite>User's Guide</cite></a> for what a stylesheet says).
       <code class="function">flow_table</code> finds the widths of the columns: a
       column that gives a length has it, what is left of the table's
@@ -1480,7 +1481,7 @@
       does not fit goes to the next page, not to the next column. That is
       a limit of the layout as it is, and a reason not to set long tables
       in columns.</p>
-<p class="para"><span id="dev-layout-tables-indexterm-3" class="indexterm"></span><span id="dev-layout-tables-indexterm-4" class="indexterm"></span>For a row in parts the layout needs to know where each cell
+<p class="para"><span id="dev-layout-tables-indexterm-4" class="indexterm"></span><span id="dev-layout-tables-indexterm-5" class="indexterm"></span>For a row in parts the layout needs to know where each cell
       can be parted, and it learns that the way a footnote does. While
       the cells of a group of one row are set,
       <code class="property">row_nobreak</code> is the level of
@@ -1552,7 +1553,7 @@
       <code class="function">put_box</code> writes the background as one rectangle
       and the border as four lines, the top line left out where the box
       came from the area before and the bottom line where it goes on, if
-      <code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code> says so; the lines are longer by
+      <code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code> says so; these two are longer by
       half their thickness at each end, so that they meet in the corners.
       A frame of no height is nothing. While a box that fills its frame
       with a colour is open, <code class="property">box_back</code> is that
@@ -1749,7 +1750,7 @@
 </section>
 <section id="dev-layout-fonts" class="section">
 <h2 class="title"><span class="label">13.15. </span>Fonts and Images</h2>
-<p class="para"><span id="dev-layout-fonts-indexterm-1" class="indexterm"></span><span id="dev-layout-fonts-indexterm-2" class="indexterm"></span><span id="dev-layout-fonts-indexterm-3" class="indexterm"></span>A snapshot of characteristics names its font family by a number
+<p class="para"><span id="dev-layout-fonts-indexterm-1" class="indexterm"></span><span id="dev-layout-fonts-indexterm-2" class="indexterm"></span><span id="dev-layout-fonts-indexterm-3" class="indexterm"></span><span id="dev-layout-fonts-indexterm-4" class="indexterm"></span>A snapshot of characteristics names its font family by a number
       into <code class="property">families</code>, which has for each family
       named its name and four fonts of the document, regular, bold,
       italic and bold italic, each -1 until it is asked for.
@@ -1811,7 +1812,7 @@
       builder: the document that the measuring pass filled is emptied of
       its pages between the passes and keeps its fonts, and a builder
       that is kept keeps them for every later setting.</p>
-<p class="para"><span id="dev-layout-fonts-indexterm-4" class="indexterm"></span>An image is read by <code class="function">image_of</code> when its
+<p class="para"><span id="dev-layout-fonts-indexterm-5" class="indexterm"></span>An image is read by <code class="function">image_of</code> when its
       graphic is first sized in a pass: the file is probed for its size
       in pixels and the resolution it states (a PDF for the size of its
       page), and eight numbers are kept for it in

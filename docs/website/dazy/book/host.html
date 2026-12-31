@@ -115,7 +115,8 @@
 <dt class="term"><code class="code">LOCKED</code></dt>
 <dd class="listitem"><p class="para"><span id="host-rules-indexterm-4" class="indexterm"></span>Nothing in such an element changes by a command of the
             user. Typing into the head of the notice answers false, and
-            the reason is <code class="literal">REFUSED<wbr>.PROTECTED</code>. The
+            the reason is <code class="literal">REFUSED<wbr>.PROTECTED</code>
+            (<a class="xref" href="editor-api.html#editor-api-refusals">Section 23.11</a>). The
             caret goes there, text is selected and copied there; it is
             there to be read.</p>
 </dd>
@@ -345,7 +346,8 @@
         file of its own, named from where the document lies;
         <code class="code">editor<wbr>.file_<wbr>join(node)</code> ends that;
         <code class="code">editor<wbr>.file_<wbr>rename(node, name)</code> names the file anew;
-        <code class="code">editor<wbr>.file_<wbr>proposed(node)</code> proposes a name. Each
+        <code class="code">editor<wbr>.file_<wbr>proposed(node)</code> proposes a name,
+        <code class="literal">{ folder, name }</code>. Each of the other three
         answers 0 or a reason that <code class="code">FILE_WHY</code> puts into
         words. None of them is a step of the document: undo does not
         take them back, only the opposite command does. After each the
@@ -374,7 +376,7 @@
         the caret. What to do when the user has changes of his own in a
         file that changed outside is the host's decision; the
         application merges the two texts line by line with a module of
-        its own and takes in what does not collide.</p>
+        its own and takes in what does not collide (<a class="xref" href="files.html#files-outside">Section 10.4</a>).</p>
 </section>
 </section>
 <section id="host-long" class="section">
@@ -422,7 +424,9 @@
 <dd class="listitem"><p class="para">What was added for the application is an option that is
             off unless given, a listener that nobody has to set, a new
             method, or a new module: the editor's <code class="code">stops</code>,
-            <code class="code">exact</code> and <code class="code">written</code>; the view's <code class="code">links</code>,
+            <code class="code">exact</code>, <code class="code">written</code>, <code class="code">flowed</code>,
+            <code class="code">carries</code> and <code class="code">onward</code>; the view's
+            <code class="code">patience</code>, <code class="code">near</code>, <code class="code">leaves</code>, <code class="code">links</code>,
             <code class="code">on_unset</code>, <code class="code">on_context</code> and
             <code class="code">on_address</code>; the path's <code class="code">used</code>,
             <code class="code">selected</code>, <code class="code">over</code> and

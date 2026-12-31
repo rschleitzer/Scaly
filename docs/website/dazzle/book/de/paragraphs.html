@@ -176,7 +176,7 @@ $ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl h
       eingezogen. Der zweite ist links und rechts um je einen Zentimeter
       schmaler als die anderen, ein Block, der vom Text abgesetzt ist. Der
       dritte ist die Umkehrung des ersten: Seine erste Zeile beginnt am
-      Rand, und die anderen sind um 8 mm eingerückt. Das ist ein <dfn class="firstterm">hängender
+      Rand, und die anderen sind um 8 mm eingezogen. Das ist ein <dfn class="firstterm">hängender
       Einzug</dfn><span id="paragraphs-indents-indexterm-5" class="indexterm"></span>. Die nummerierten Arbeitsschritte in
       <a class="xref" href="stylesheet.html">Kapitel 12, „Ein vollständiges Stylesheet“</a> sind so entstanden, mit einem
       Zeilenfeld für die Nummer.</p>
@@ -538,8 +538,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.d
 <pre class="programlisting">
 <code class="language-dsssl">    <span class="a">widow-count:</span> <span class="n">1</span>
     <span class="a">orphan-count:</span> <span class="n">1</span></code></pre>
-<p class="para">an der Seitenfolge. In der Seitenbeschreibung dazu hat jede erste
-      Seite fünf Zeilen: Die Überschrift steht am Fuß einer Seite und ihr
+<p class="para">an der Seitenfolge. In der Seitenbeschreibung dazu hat die jeweils erste
+      Seite eines Tages fünf Zeilen: Die Überschrift steht am Fuß einer Seite und ihr
       Absatz auf der nächsten, vom Absatz des zweiten Tages steht eine Zeile
       vor dem Umbruch, und vom Absatz des dritten steht eine Zeile danach.
       Das sind die drei Fehler, die einem Leser auffallen, und zwei davon
@@ -572,7 +572,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.d
     &#60;<span class="t">caption</span>&#62;Depths at low water, in feet.&#60;/<span class="t">caption</span>&#62;
   &#60;/<span class="t">night</span>&#62;
   &#60;<span class="t">night</span>&#62;</code></pre>
-<p class="para">Das Stylesheet <code class="filename">whole.dsl</code> setzt eine Nacht auf
+<p class="para">Das Stylesheet <code class="filename">whole.dsl</code> setzt jede Nacht auf
       Seiten mit sechs Zeilen. Die Tabelle der Signale ist ein Absatz, der
       ganz bleiben soll, und eine Unterschrift bleibt bei dem, wozu sie
       gehört:</p>
@@ -665,8 +665,8 @@ page
 page
   28   34  Depths at low water, in feet.
 ...</pre>
-<p class="para">Jetzt sind die Signale der ersten Nacht in zwei und zwei Zeilen
-      geteilt, und die Unterschrift der zweiten Nacht steht ohne ihre Karte
+<p class="para">Jetzt sind die Signale der ersten Nacht geteilt, zwei Zeilen hier und
+      zwei dort, und die Unterschrift der zweiten Nacht steht ohne ihre Karte
       am Anfang einer Seite.</p>
 <p class="para"><span id="paragraphs-keeps-indexterm-14" class="indexterm"></span>Was auf die nächste Seite mitgeht, nimmt dort seinen Platz am
       Anfang ein, und der Block, bei dem es bleibt, steht darunter wie
@@ -974,7 +974,8 @@ page
 <p class="para">Die Trennmuster einer wirklichen Sprache hat jemand erarbeitet,
       und sie stehen jeweils unter einer eigenen Lizenz. Mit dazzle werden
       keine ausgeliefert: Wer einen Text setzt, legt die Datei für dessen
-      Sprache in ein solches Verzeichnis. Das Beispiel erfindet deshalb
+      Sprache in ein solches Verzeichnis
+      (<a class="xref" href="install-working.html#install-working-hyphenation">Abschnitt 3.4, „Trennmuster“ im Buch <cite>Installation</cite></a>). Das Beispiel erfindet deshalb
       eine Sprache. Das Verzeichnis <code class="filename">patterns</code> enthält
       unter dem Namen <code class="literal">zz</code> eine Handvoll Muster für die
       Wörter eines einzigen Satzes und dazu ein Wort, das eine Ausnahme
@@ -1740,8 +1741,8 @@ line 198 25 to 198 85 of 1000</pre>
       wie der Absatz, ohne dass es bei ihnen angegeben ist. Die Linien
       haben keinen eigenen Abstand; die 3 Punkt stammen von dem Absatz
       zwischen ihnen.</p>
-<p class="para">3. 24 Punkt, der größere Wert von 3 und 24; und 30 Punkt, der
-      größere von 30 und 24. Niemals 27 oder 54.</p>
+<p class="para">3. 24 Punkt, der größere der Werte 3 und 24; und 30 Punkt, der
+      größere der Werte 30 und 24. Niemals 27 oder 54.</p>
 </section>
 </section>
 </main>

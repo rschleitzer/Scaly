@@ -42,7 +42,7 @@
 <p class="para">Unser Netz rechnet bisher Punkt für Punkt. In diesem Kapitel
     schreiben wir dieselbe Rechnung für alle Punkte auf einmal, mit
     Matrizen, und sehen, wie Scaly die vielen Zahlen hält und schnell
-    verrechnet.</p>
+    mit ihnen rechnet.</p>
 <section id="matrices-rows" class="section">
 <h2 class="title"><span class="label">3.1. </span>Eine Zeile je Punkt</h2>
 <p class="para"><span id="matrices-rows-indexterm-1" class="indexterm"></span>Ein Neuron bildet für einen Punkt seine gewichtete Summe
@@ -71,7 +71,7 @@
 <figure class="informalequation">
 <div class="math"><math display="block"><mi>Z</mi><mo>=</mo><mi>X</mi><mi>W</mi><mo>+</mo><mi>b</mi><mspace width="2em"></mspace><mi>H</mi><mo>=</mo><mi>tanh</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow></math></div>
 </figure>
-<p class="para"><span id="matrices-rows-indexterm-4" class="indexterm"></span>Den Bias zählen wir dabei zu jeder Zeile, und tanh wirkt auf jede
+<p class="para"><span id="matrices-rows-indexterm-4" class="indexterm"></span>Den Bias addieren wir dabei zu jeder Zeile, und tanh wirkt auf jede
       Zahl für sich. Jede weitere Schicht ist dieselbe Zeile noch einmal,
       mit <span class="inlineequation"><math><mi>H</mi></math></span> statt <span class="inlineequation"><math><mi>X</mi></math></span> als Eingabe. Die ganze
       Vorwärtsrechnung unseres Netzes sind drei solche Zeilen.</p>
@@ -101,7 +101,7 @@
 <section id="matrices-backprop" class="section">
 <h2 class="title"><span class="label">3.2. </span>Backpropagation mit Matrizen</h2>
 <p class="para"><span id="matrices-backprop-indexterm-1" class="indexterm"></span>Rückwärts geht es genauso. <span id="matrices-backprop-indexterm-2" class="indexterm"></span>In Kapitel 2 hatte jedes Neuron für
-      jeden Punkt seinen Anteil am Fehler, den Fehler nach seiner Summe.
+      jeden Punkt seinen Anteil am Fehler, die Ableitung des Fehlers nach seiner Summe.
       Schreiben wir auch diese Anteile untereinander, eine Zeile je Punkt
       und eine Spalte je Neuron, entsteht eine Matrix <span class="inlineequation"><math><mi>D</mi></math></span>, so groß
       wie <span class="inlineequation"><math><mi>Z</mi></math></span>: <span class="inlineequation"><math><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math></span> ist der Anteil von Neuron <span class="inlineequation"><math><mi>j</mi></math></span> am

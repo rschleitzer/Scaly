@@ -287,7 +287,7 @@
       letzten Zeilenvorschub. Die Art ist ein einzelnes Zeichen. Der Kopf der erzeugten Datei
       <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> zählt alle Arten auf; geschrieben
       wird er von <code class="filename">codegen/<wbr>model.scm</code>, und dort kommt
-      eine neue Art hinzu:</p>
+      eine neue Art hinzu (<a class="xref" href="dev-generator.html#dev-generator-record">Abschnitt 6.11.13</a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 8%"><col style="width: 58%"><col style="width: 33%"></colgroup>
@@ -503,7 +503,8 @@ status 4</pre>
       einen Record eingelesen. Nur die Liste <code class="envar">Origins</code> wird
       anderswo gelesen, von <code class="function">origin_<wbr>setting</code> in
       <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code>, Eintrag
-      für Eintrag. Es gibt acht Einstellungen:</p>
+      für Eintrag. Es gibt acht Einstellungen
+      (<a class="xref" href="install-configuring.html#install-configuring-settings">Abschnitt 4.1, „Die Einstellungen“ im Buch <cite>Installation</cite></a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 36%"><col style="width: 21%"><col style="width: 43%"></colgroup>
@@ -848,14 +849,18 @@ Content-Length: 0</pre>
       <code class="literal">if<span class="nb">-m</span>atch</code>, <code class="literal">if<span class="nb">-n</span>one-<wbr>match</code>,
       <code class="literal">if<span class="nb">-n</span>one-<wbr>exist</code>, <code class="literal">prefer</code> und
       <code class="literal">x<span class="nb">-p</span>rovenance</code>. (Eine achte,
-      <code class="literal">expect</code>, liest vor jedem Handler die Verbindung:
+      <code class="literal">expect</code>, wird vor jedem Handler gelesen, von der Verbindung:
       <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Abschnitt 7.12.6</a>; und
       <code class="literal">origin</code> und <code class="literal">sec<span class="nb">-f</span>etch<span class="nb">-s</span>ite</code> liest
       die Schranke: <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>.) Nach
-      <code class="literal">content<span class="nb">-t</span>ype</code> fragt keiner: Ein Rumpf wird als JSON
-      gelesen, wie auch immer die Anfrage ihn bezeichnet, und eine
+      <code class="literal">content<span class="nb">-t</span>ype</code> liest keiner einen Rumpf: Er gilt als
+      JSON, wie auch immer die Anfrage ihn bezeichnet, und eine
       Ressource, die als XML gesendet wird, wird als
-      <code class="literal">Invalid JSON</code> (ungültiges JSON) abgelehnt. Ein Wert
+      <code class="literal">Invalid JSON</code> (ungültiges JSON) abgelehnt. Nur die
+      Suche nach einem NUL-Zeichen, mit der jeder Handler beginnt, der zu
+      einer Anweisung an die Datenbank kommt, fragt
+      nach dieser Kopfzeile, um ein Formular zu erkennen
+      (<a class="xref" href="dev-interactions.html#dev-interactions-address">Abschnitt 8.10.1</a>). Ein Wert
       wird verglichen, wie er gekommen ist, bis auf Leerzeichen davor und
       dahinter (<code class="function">trim</code>): <code class="literal">Prefer</code> muss
       genau <code class="literal">return=minimal</code> oder
@@ -895,12 +900,14 @@ Content-Length: 0</pre>
 <p class="para"><span id="dev-runtime-reading-indexterm-5" class="indexterm"></span>Die Reihenfolge, in der ein Handler eine Anfrage prüft, gehört zu
       seiner Antwort, denn eine Anfrage kann zwei Fehler zugleich haben,
       und beide Server müssen denselben nennen.
-      <code class="function">resource_post</code> prüft in dieser Reihenfolge: Der
+      <code class="function">resource_post</code> sucht nach einem NUL-Zeichen und
+      prüft dann in dieser Reihenfolge: Der
       Rumpf ist ein JSON-Objekt (<code class="literal">Invalid JSON</code>); es hat
       einen <code class="literal">resourceType</code>, der ein Text ist; dieser nennt den
       Typ aus dem Pfad; der Validator nimmt die Ressource an
       (<code class="function">acceptable</code>, das das OperationOutcome selbst
-      schreibt); und erst dann wird <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>
+      schreibt: <a class="xref" href="dev-interactions.html#dev-interactions-validator">Abschnitt 8.2</a>); und erst
+      dann wird <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>
       beachtet. <code class="function">resource_put</code> prüft die ID aus dem Pfad,
       bevor es den Rumpf parst (<code class="function">valid_id</code>: Buchstaben,
       Ziffern, Bindestrich und Punkt, höchstens 64), danach das JSON, den
@@ -1055,7 +1062,7 @@ Content-Length: 298
 <tbody class="tbody">
 <tr class="row"><td class="entry">400</td>
 <td class="entry"><code class="literal">invalid</code></td>
-<td class="entry">ein Rumpf, der kein JSON-Objekt ist; ein Typ oder eine ID, die nicht zum Pfad passen; eine ID oder eine Version in falscher Form; eine Suche, die das Repository ablehnt; ein bedingtes Anlegen, Aktualisieren oder Löschen ohne Kriterien oder mit einem, das sich nicht anwenden lässt; ein Anlegen oder Aktualisieren, dessen Daten kein base64 sind, wenn der Typ seine Daten getrennt hält (der Wortlaut ist der Satz, den .NET dafür hat)</td>
+<td class="entry">ein NUL-Zeichen in der Anfrage; ein Rumpf, der kein JSON-Objekt ist; ein Typ oder eine ID, die nicht zum Pfad passen; eine ID oder eine Version in falscher Form; eine Suche, die das Repository ablehnt; ein bedingtes Anlegen, Aktualisieren oder Löschen ohne Kriterien oder mit einem, das sich nicht anwenden lässt; ein Anlegen oder Aktualisieren, dessen Daten kein base64 sind, wenn der Typ seine Daten getrennt hält (der Wortlaut ist der Satz, den .NET dafür hat)</td>
 </tr>
 <tr class="row"><td class="entry">400</td>
 <td class="entry">der des Validators</td>
@@ -1518,14 +1525,16 @@ Content-Length: 447
         <code class="literal">Binary</code> wird nur mit dem Typ verglichen, den
         eine Anfrage oder eine Ressource nennt, und wo etwas mit einer
         Provenance geschieht, wird zuerst
-        <code class="function">known_type</code> gefragt. Drei weitere Namen von
+        <code class="function">known_type</code> gefragt. Vier weitere Namen von
         FHIR stehen zwischen Anführungszeichen und sind keine Typen, die
         der Server speichert: <code class="literal">OperationOutcome</code> wird in
         Antworten geschrieben; <code class="literal">Bundle</code> wird in
         Antworten geschrieben, und daran werden ein eingesandtes Bundle,
         eine Datei mit Anfangsdaten und die Seite der HTML-Form erkannt;
         <code class="literal">SearchParameter</code> ist das letzte Segment einer
-        festen Route. Um das nach einer Änderung zu prüfen, suchen Sie
+        festen Route; <code class="literal">Resource</code> steht in der Seite der HTML-Form für
+        einen Typ, der nicht nur aus Buchstaben besteht.
+        Um das nach einer Änderung zu prüfen, suchen Sie
         die Namen der Typen zwischen Anführungszeichen; von denen des
         unveränderten Modells finden sich nur jene zwei – und, wenn
         Sie nach allen Namen des Modells suchen, <code class="literal">"Location"</code>, das dort die
@@ -1826,8 +1835,8 @@ Content-Length: 447
           nichts.</p>
 </li>
 <li class="listitem"><p class="para">Ohne <code class="literal">Origin</code> kommt die Anfrage
-          durch: Sie ist nicht die eines Browsers, oder er ist zu alt, um ihn zu
-          nennen. Mit einem prüft
+          durch: Sie kommt nicht von einem Browser oder von einem, der zu alt
+          ist, um ihn zu nennen. Mit einem prüft
           <code class="function">is_own_<wbr>origin</code> Host und Port daraus an der
           Kopfzeile <code class="literal">Host</code>, ohne den Port, den das Schema
           der Adresse von sich aus hat. Das Schema wird nicht verglichen,
@@ -1941,7 +1950,7 @@ Content-Length: 447
         Ressource, die richtig ist: Ein Client, dem 400 gemeldet wird,
         sendet sie nicht noch einmal, und der Text des Treibers verrät
         einem Fremden etwas über die Datenbank. Auf der Scaly-Seite treffen
-        die beiden nie zusammen, denn eine Operation des Speichers
+        die beiden nie zusammen, denn eine Operation des Datenspeichers
         antwortet mit einem Status und nicht mit einem Text:
         <code class="constant">UNREADABLE</code> ist der des Inhalts,
         <code class="constant">FAILED</code> und <code class="constant">BROKEN</code> sind es
@@ -1954,7 +1963,7 @@ Content-Length: 447
         <code class="function">ContentException<wbr>.Reading</code>, und ein Handler, der
         schreibt, antwortet mit 400 und der Meldung nur bei einer
         <code class="classname">ContentException</code>, bei nichts anderem, was
-        das Schreiben auslöst. Ein
+        beim Schreiben geworfen wird. Ein
         <code class="literal">catch (Exception)</code>, das mit
         <code class="literal">ex.Message</code> antwortet, darf nicht wiederkommen;
         alles andere geht an die Middleware weiter, die mit 503 oder 500
@@ -1963,7 +1972,7 @@ Content-Length: 447
         liest, wird ebenso eingefasst, sonst wird aus seiner Ablehnung
         Status 500. Den Wortlaut der Ablehnungen sichern die Ressourcen aus
         <code class="filename">tools/<wbr>turns/<wbr>refused/</code>. Kein Skript lässt einen
-        Treiber scheitern; dass ein Speicher, der nicht antworten kann, 503
+        Treiber scheitern; dass ein Datenspeicher, der nicht antworten kann, 503
         ergibt, sieht man dort, wo eine Suchtabelle fehlt, in
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>databases/<wbr>upkeep.sh</code>.</p>
 </section>

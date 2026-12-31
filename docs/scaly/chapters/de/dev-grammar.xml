@@ -384,7 +384,7 @@ cmp packages/scalyc/0.2.1/scalyc/compiler/parser.scaly ../packages/scalyc/0.2.1/
       dem der Lexer steht, ein Token ein und überspringt dann, was auf das
       Token folgt: Leerzeichen, Tabulatoren, Wagenrückläufe, Kommentare und
       einen umgekehrten Schrägstrich samt dem Zeilenende dahinter, der eine
-      Zeile fortsetzt. Ein Zeilenvorschub wird nur am Anfang des Textes
+      Zeile fortsetzt. Ein Zeilenvorschub wird nur am Anfang des Texts
       übersprungen und hinter <literal>{</literal>, <literal>(</literal>,
       <literal>[</literal>, einem Komma und <literal>:=</literal>, wo ein
       Konstrukt offensichtlich weitergeht. Überall sonst ist ein
@@ -617,7 +617,7 @@ cmp packages/scalyc/0.2.1/scalyc/compiler/parser.scaly ../packages/scalyc/0.2.1/
       <option>--lex</option> führt nur den Lexer aus und gibt unter einer
       Zeile <computeroutput>Tokens:</computeroutput> für jedes Token eine
       Zeile aus, ohne zu sagen, für welches, und keine für das Token, das bis
-      zum Ende des Textes reicht; man erfährt also ungefähr, wie viele Tokens
+      zum Ende des Texts reicht; man erfährt also ungefähr, wie viele Tokens
       ein Text hat, und sonst nichts. Mit einer Datei
       <filename role="made">sum.scaly</filename> aus zwei Zeilen,
       <code>let a 1 + 2 * 3</code> und <code>print(a)</code>:</para>
@@ -685,8 +685,8 @@ private.scaly:1:9: expected Export</screen>
       <para>Das sichert <filename>tests/dazzle/codegen/run.sh</filename>: Es
         erzeugt die Dateien in einem temporären Verzeichnis und vergleicht sie
         mit dem Quellbaum. Eine von Hand bearbeitete Ausgabe und ein Generator,
-        der ohne seine Ausgabe geändert wurde, fallen also beide dort auf – bei
-        den Ausgaben, die das Skript aufführt, und das sind nicht alle
+        der ohne seine Ausgabe geändert wurde, fallen also beide dort auf –
+        wenn die Ausgabe in der Liste des Skripts steht
         (<xref linkend="dev-grammar-outputs"/>).</para>
     </section>
 
@@ -708,10 +708,10 @@ private.scaly:1:9: expected Export</screen>
         die Farben eines Editors, eine Seite des Buchs –, fällt keinem Compiler
         und keiner anderen Suite auf, wenn sie falsch ist, und braucht den
         Vergleich deshalb am meisten. Beim heutigen Stand der Listen
-        vergleicht der Fall für <filename>codegen/scaly.dsl</filename> sechs
-        der acht Ausgaben dieses Stylesheets:
+        vergleicht der Fall für <filename>codegen/scaly.dsl</filename> alle
+        acht Ausgaben dieses Stylesheets, darunter
         <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename> und
-        <filename>docs/scaly/grammar.xml</filename> fehlen darin.
+        <filename>docs/scaly/grammar.xml</filename>.
         <filename>docs/book/words.js</filename> wird zwar verglichen, steht
         aber nicht in der Liste von <filename>mkp</filename>, und ebenso wenig
         stehen dort die Programme unter
@@ -859,9 +859,9 @@ private.scaly:1:9: expected Export</screen>
         <literal>Invalid</literal>, ein Fehler des Programms. Eine Syntax wird
         deshalb so geschrieben, dass ihr erster Inhalt sie von allem anderen
         unterscheidet, was an derselben Stelle stehen darf – meistens ist das
-        ihr Schlüsselwort. Für eine abstrakte Syntax, deren Alternativen in der
-        Reihenfolge versucht werden, in der sie geschrieben sind, folgt daraus
-        zweierlei:</para>
+        ihr Schlüsselwort. Daraus folgt dreierlei, das erste für eine abstrakte
+        Syntax, deren Alternativen in der Reihenfolge versucht werden, in der sie
+        geschrieben sind:</para>
       <itemizedlist>
         <listitem>
           <para>Wenn zwei Alternativen gleich beginnen, legt sich die frühere
@@ -1024,7 +1024,7 @@ private.scaly:1:9: expected Export</screen>
         <filename>codegen/parser.scm</filename> schreibt deshalb etwas in
         <function>parse_program</function>, das es in keine andere Prozedur
         schreibt: Hinter der letzten Anweisung überspringt die Prozedur
-        Trennzeichen und verlangt das Ende des Textes, oder sie wirft
+        Trennzeichen und verlangt das Ende des Texts, oder sie wirft
         <literal>unexpected trailing input - the construct before this
         point did not parse</literal> (unerwartete überzählige Eingabe: Das
         Konstrukt vor dieser Stelle ließ sich nicht parsen).</para>

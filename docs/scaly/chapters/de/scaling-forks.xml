@@ -159,8 +159,8 @@ fork-plan: others.scaly:12:5: three + three</screen>
       Kerne hat: <code>fib(35)</code> führt zu etwa dreißig Millionen Aufrufen.
       Jedes Paar an den Pool zu übergeben, würde weit mehr kosten als die
       Additionen, die das erspart. Und bei jedem Paar zu entscheiden, ob es
-      sich lohnt, kostet ebenfalls zu viel – die Frames, die in den ersten
-      Mikrosekunden betreten werden, würden entscheiden, bevor irgendeine Uhr
+      sich lohnt, kostet ebenfalls zu viel – die Aufrufe, die in den ersten
+      Mikrosekunden beginnen, würden entscheiden, bevor irgendeine Uhr
       etwas sagen könnte. Scaly tut keines von beiden.</para>
     <para>Bei jedem Paar nahe dem Anfang der Rekursion vermerkt der laufende
       Aufruf seinen ersten Aufruf als einen, den ein anderer Kern übernehmen
@@ -180,13 +180,13 @@ fork-plan: others.scaly:12:5: three + three</screen>
       Unterhalb der zwölften Ebene läuft die Funktion als einfache Kopie, die
       auch ohne diese Schreibzugriffe auskommt. Was an Kosten übrig bleibt,
       zeigt sich, wenn die Aufrufe selbst keine Arbeit tun: Als dieser Mechanismus gebaut wurde,
-      dauerten 200 000 einzelne Läufe von <code>fib(15)</code> etwa dreimal so
+      dauerten 200&#160;000 einzelne Läufe von <code>fib(15)</code> etwa dreimal so
       lange wie die einfache Funktion. Eine Rekursion, deren Aufrufe etwas
       berechnen, zahlt nichts Messbares.</para>
     <para><indexterm><primary>Gabelungen</primary></indexterm>Drei Dinge halten eine Rekursion auf einem Kern: ein Pool mit nur
       einem Worker (<userinput>SCALY_WORKERS=1</userinput>), ein Aufruf
       innerhalb eines <code>try</code> – ein Laufzeitfehler auf einem anderen
-      Kern könnte die Stelle nicht erreichen, die ihn abfängt – und ein Build mit
+      Kern könnte die Stelle nicht erreichen, die ihn abfängt (<xref linkend="failures-catch"/>) – und ein Build mit
       <option>-g</option>, dessen Debugger einen einzigen Rumpf je Funktion
       erwartet. Das Letzte weiß der Compiler schon beim Kompilieren, deshalb
       führt <userinput>scalyc --task-plan -g</userinput> kein Paar auf; über

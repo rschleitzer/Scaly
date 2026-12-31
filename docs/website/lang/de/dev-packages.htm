@@ -171,7 +171,7 @@ packages/json/
       <code class="filename">packages/<wbr><var class="replaceable">Name</var>/<wbr>published</code>
       hat für jede veröffentlichte Version des Pakets eine Zeile: die
       Version, den Commit, in dem ihr Verzeichnis lag, als sie
-      veröffentlicht wurde, und den git-Tree dieses Verzeichnisses. Zeilen,
+      veröffentlicht wurde, und den Git-Tree dieses Verzeichnisses. Zeilen,
       die mit einem Semikolon beginnen, sind Kommentare. Dies ist
       <code class="filename">packages/<wbr>json/<wbr>published</code>:</p>
 <pre class="screen">
@@ -189,9 +189,9 @@ packages/json/
       <code class="literal">json</code> oben gibt es in der Geschichte des
       Repositorys und sonst nirgends, und die Zeile führt den, der diese
       Version holt, zu ihrem Commit
-      (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1, „Pakete aus einem git-Repository“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+      (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1, „Pakete aus einem Git-Repository“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 <p class="para">Was eine Zeile sagt, lässt sich bei git erfragen. Das dritte Feld
-      ist der git-Tree des Verzeichnisses in dem Commit, den das zweite
+      ist der Git-Tree des Verzeichnisses in dem Commit, den das zweite
       nennt:</p>
 <pre class="programlisting">
 <code class="language-sh">git rev-parse <span class="n">356a0dc33fab96c0b6237466670489a49d84fbfe</span>:packages/json/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span></code></pre>
@@ -338,7 +338,7 @@ published: tls 0.2.0 is published and differs here:
       <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>. Damit lehnt der Compiler ein
       deklariertes Paket ab, das keine Schnittstelle im Cache hat, und
       nennt das Skript, das die Schnittstellen schreibt
-      (<a class="xref" href="dev-seed.htm">Kapitel 3</a>).</p>
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Abschnitt 3.8.10</a>).</p>
 <p class="para"><span id="dev-packages-interfaces-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>interface/<wbr>roundtrip.sh</code> weist nach, dass
       eine Schnittstelle alles enthält, was ein Aufrufer braucht. Das
       Skript nimmt ein Paket und die Wurzeldatei von etwas, das dieses Paket
@@ -638,7 +638,7 @@ greet-0.1.0-75e9272b6ff4a1f0.o</pre>
         mit <b class="command">scal<span class="nb">y b</span>uild</b>, führt es mit gesetztem
         <code class="envar">SCALY_<wbr>POISON</code> aus und vergleicht, was das Programm
         ausgegeben hat, mit der Zeile <code class="literal">; Expected:</code> am
-        Kopf des Programms. Ein Test ist bestanden, wenn das Programm mit
+        Kopf des Programms. Ein Test gelingt, wenn das Programm mit
         Status 0 endet und genau das ausgegeben hat. Am Ende der Suite steht die
         Zählung, <code class="literal">json: 5 PASS, 0 FAIL</code>, und darunter eine
         Zeile für jeden Test, der fehlgeschlagen ist.</p>
@@ -790,7 +790,7 @@ greet-0.1.0-75e9272b6ff4a1f0.o</pre>
         zwei Tabellen liest, die es nicht anlegt, <code class="literal">items</code>
         und <code class="literal">fortune</code>, und darin bestimmte Zeilen
         erwartet. Welche das sind, steht am Kopf des Tests; die Daten
-        liegen nicht in diesem Quellbaum. Bestanden ist der Test also nur
+        liegen nicht in diesem Quellbaum. Der Test gelingt also nur
         mit einem Server, der sie bekommen hat.</p>
 </section>
 <section id="dev-packages-redis" class="section">
@@ -876,7 +876,7 @@ greet-0.1.0-75e9272b6ff4a1f0.o</pre>
 <section id="dev-packages-frozen" class="section">
 <h3 class="title"><span class="label">13.7.1. </span>Ein veröffentlichtes Versionsverzeichnis ändert sich nicht</h3>
 <p class="para"><span id="dev-packages-frozen-indexterm-1" class="indexterm"></span>Ein Versionsverzeichnis, das die Liste seines Pakets nennt, bleibt
-        der git-Tree, den die Liste nennt: Keine Datei darin wird
+        der Git-Tree, den die Liste nennt: Keine Datei darin wird
         bearbeitet, keine kommt hinzu, keine wird weggenommen, und das gilt
         auch für einen Kommentar und ein Leerzeichen. Eine veröffentlichte
         Version ist heraus. Unter ihrer Nummer liegt sie in Caches und bei
@@ -889,7 +889,7 @@ greet-0.1.0-75e9272b6ff4a1f0.o</pre>
         Messlatte, schlägt bei einem solchen Verzeichnis fehl, bei einer
         Änderung, die nicht eingecheckt ist, ebenso wie bei einer neuen
         Datei. <kbd class="userinput">scaly publish <span class="nb">--c</span>heck</kbd> prüft dasselbe
-        an dem verzeichneten git-Tree, und dass das Werkzeug dies tut,
+        an dem verzeichneten Git-Tree, und dass das Werkzeug dies tut,
         sichert der Teil <code class="literal">publish</code> von
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>.</p>
 </section>
@@ -1045,12 +1045,12 @@ greet-0.1.0-75e9272b6ff4a1f0.o</pre>
         <code class="literal">SKIP</code> und dem aus, was fehlt, und endet mit
         Status 0; können nur einige Tests nicht laufen, wird jeder genannt,
         und die Zeile mit den Zählungen sagt, wie viele es sind. Nie
-        ist eine Suite bestanden, die nichts ausgeführt und nichts gemeldet
+        gelingt eine Suite, die nichts ausgeführt und nichts gemeldet
         hat.
         Die Messlatte läuft auch auf einem Rechner ohne Postgres oder
         ngtcp2 durch, und ihr Protokoll sagt trotzdem, was nicht geprüft
         wurde; eine Suite, die hier schwiege, hielte man für
-        bestanden. Eine neue Suite, die etwas von außerhalb des
+        gelungen. Eine neue Suite, die etwas von außerhalb des
         Quellbaums braucht, beginnt mit derselben Abfrage und derselben
         Zeile.</p>
 </section>

@@ -115,7 +115,7 @@
 </div>
 <p class="para">Eigenes SQL, am Server vorbei, ist kein Weg: Eine Ressource
       besteht aus ihrer Zeile und den Zeilen ihrer Suchtabellen
-      (<a class="xref" href="user-databases.html">Kapitel 6</a>), und nur der Server leitet die
+      (<a class="xref" href="user-databases.html#user-databases-holds">Abschnitt 6.1</a>), und nur der Server leitet die
       einen aus der anderen ab.</p>
 </section>
 <section id="user-loading-requests" class="section">
@@ -390,7 +390,7 @@ Practitioner|drx|1</pre>
       schützt davor, dass die Anfrage aus Versehen gesendet wird, nicht vor
       jemandem, der ein solches Protokoll liest. Wie die übrigen Anfragen
       unter <code class="uri"><span class="nb">/a</span>dmin</code> sind beide für den gedacht, der die Datenbank
-      pflegt (<a class="xref" href="user-databases.html">Kapitel 6</a>).</p>
+      pflegt (<a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>).</p>
 <p class="para">Die Starts und die Anfragen dieses Abschnitts sind das Beispiel
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>loading/<wbr>seeding.sh</code>; die Schleife,
       die Transaktion und der Import aus den Abschnitten davor sind
@@ -504,14 +504,14 @@ Practitioner|drx|1</pre>
           eine Datei auf derselben Platte, vor einem PostgreSQL hinter dem Netz
           eines Containers. Das sagt etwas darüber, wo die Datenbank stand,
           nicht darüber, welche zu wählen ist: SQLite führt immer nur einen
-          Schreibvorgang aus (<a class="xref" href="user-databases.html">Kapitel 6</a>), und die acht
+          Schreibvorgang aus (<a class="xref" href="user-databases.html#user-databases-three">Abschnitt 6.4</a>), und die acht
           Schleifen nebeneinander brachten bei beiden einen Gewinn.</p>
 </li>
 </ul>
 </div>
 <p class="para"><span id="user-loading-long-indexterm-2" class="indexterm"></span>Der
       Server kann seine Suchindizes entfernen und neu anlegen
-      (<a class="xref" href="user-databases.html">Kapitel 6</a>), und gedacht ist das für große
+      (<a class="xref" href="user-databases.html#user-databases-indexes">Abschnitt 6.6.4</a>), und gedacht ist das für große
       Ladevorgänge. Auch das wurde auf diese Weise versucht, mit denselben
       Vorbehalten: <code class="filename">tools/<wbr>throughput/<wbr>load.py</code> mit 3000
       Patienten und ihren Observations, in einer Datenbank, die für jeden Lauf

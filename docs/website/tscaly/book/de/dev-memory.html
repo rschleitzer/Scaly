@@ -33,7 +33,7 @@
 <ol>
 <li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Welche Region was enthält</a></li>
-<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage Collector wurde</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>Was eine Signatur sagt</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Was aus den Goroutinen wurde</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>Was gelten muss</a><ol>
@@ -54,14 +54,14 @@
 </ol>
 </nav>
 <p class="para"><span id="dev-memory-indexterm-1" class="indexterm"></span><span id="dev-memory-indexterm-2" class="indexterm"></span>Die Referenz ist ein Go-Programm: Sie legt Speicher an, wo
-    sie will, ein Garbage-Collector holt zurück, worauf nichts mehr
+    sie will, ein Garbage Collector holt zurück, worauf nichts mehr
     verweist, und sie startet eine Goroutine, wo immer sich Arbeit
     aufteilen lässt. Scaly hat keinen Collector, und was die Referenz an
     Goroutinen abgibt, führt die Portierung in einem einzigen Thread aus
     oder in den wenigen Workern, die sie selbst startet. Speicher gehört zu
     Regionen, die als Ganzes zurückgehen, eine Routine sagt in ihrer
     Signatur, was sie schreibt, und der Compiler prüft beides am Code.
-    Dieses Kapitel sagt von allem, was die Referenz ihrer Laufzeit
+    Dieses Kapitel sagt von allem, was die Referenz ihrem Laufzeitsystem
     überlässt, wo es in der Portierung geblieben ist: welche Region was
     enthält, während ein Programm kompiliert wird; was die Portierung tut,
     wo die Referenz Abfall in großer Menge hinterlässt; was die
@@ -222,7 +222,7 @@
 <td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="methodname">DriverProgram.load</code> und <code class="methodname">DriverProgram<wbr>.create_<wbr>extra_<wbr>checkers</code></td>
 <td class="entry">mit mehr als einem Checker: jeder Checker mit allen Typen, Signaturen und Tabellen, die er anlegt</td>
 </tr>
-<tr class="row"><td class="entry">eine Arbeitsseite</td>
+<tr class="row"><td class="entry">eine temporäre Speicherseite</td>
 <td class="entry">innerhalb einer einzelnen Routine, freigegeben, bevor diese zurückkehrt</td>
 <td class="entry">was Abfall ist, sobald die Antwort feststeht (<a class="xref" href="dev-memory.html#dev-memory-scratch">Abschnitt 5.6.4</a>)</td>
 </tr>
@@ -241,7 +241,7 @@
       wenn der Aufruf zurückkehrt, dem die Region gehört. Fast nichts wird
       einzeln freigegeben, und nur selten ist es nötig: Die meisten Daten eines
       Compilers werden gebraucht, bis die letzte Diagnose ausgegeben ist.
-      Die Ausnahmen sind die Arbeitsseiten des nächsten Abschnitts.</p>
+      Die Ausnahmen sind die temporären Speicherseiten des nächsten Abschnitts.</p>
 <p class="para"><span id="dev-memory-who-indexterm-2" class="indexterm"></span>Das letzte Szenario einer Messung wird nicht einmal
       zurückgegeben. Unter <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> ruft
       <code class="function">run_scenario</code> <code class="code">exit(0)</code> auf, nachdem
@@ -251,7 +251,7 @@
       Prozess der Referenz tut.</p>
 </section>
 <section id="dev-memory-gc" class="section">
-<h2 class="title"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</h2>
+<h2 class="title"><span class="label">5.3. </span>Was aus dem Garbage Collector wurde</h2>
 <p class="para">Was eine Kompilierung bis zu ihrem Ende behält, braucht keinen
       Collector: Seine Region geht auf einmal zurück. In drei Situationen
       leistet der Collector der Referenz eine andere Art von Arbeit, und für
@@ -364,7 +364,7 @@ signature does not declare `mutable`</pre>
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="code">mutable</code></td>
-<td class="entry">eine Speicherzelle für jeden Thread: Ein Worker liest den Wert, den der Quelltext ihr gibt, nicht den, den der Hauptthread geschrieben hat</td>
+<td class="entry">eine Speicherzelle für jeden Thread: Ein Worker liest den Wert, den der Quelltext ihr gibt, nicht den, den der Haupt-Thread geschrieben hat</td>
 <td class="entry">zwei: <code class="varname">bench_mode</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> und <code class="varname">localized_<wbr>messages</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">shared</code></td>
@@ -386,7 +386,7 @@ signature does not declare `mutable`</pre>
       globale Variable <code class="varname">own</code>, die <code class="code">mutable</code> ist,
       und eine globale Variable <code class="varname">one</code>, die
       <code class="code">shared</code> ist; beide sind mit 1 deklariert. Es belegt sie im
-      Hauptthread mit 7 und lässt sie von einer einzelnen Aufgabe eines
+      Haupt-Thread mit 7 und lässt sie von einer einzelnen Aufgabe eines
       <code class="classname">TaskPool</code> lesen:</p>
 <pre class="screen">
 main thread: own 7, one 7; worker: own 1, one 7</pre>
@@ -436,7 +436,7 @@ main thread: own 7, one 7; worker: own 1, one 7</pre>
         Checker 0 läuft im aufrufenden Thread, die anderen laufen je in
         einem Worker, und die Diagnosen werden danach in der Reihenfolge der
         Dateien eingesammelt, die jeder Datei von dem Checker, der sie
-        geprüft hat.</p>
+        geprüft hat (<a class="xref" href="dev-checker.html#dev-checker-pool">Abschnitt 8.9</a>).</p>
 </li>
 </ul>
 </div>
@@ -503,8 +503,8 @@ main thread: own 7, one 7; worker: own 1, one 7</pre>
         Tabellen, die er füllt. In einem Pool bekommt auch Checker 0 eine
         eigene Speicherseite statt der des Programms.</p>
 </li>
-<li class="listitem"><p class="para"><span id="dev-memory-parallel-indexterm-6" class="indexterm"></span>Das wenige andere, was beim Prüfen in Gemeinsames
-        geschrieben wird – darunter die Modulauflösung durch die Caches von
+<li class="listitem"><p class="para"><span id="dev-memory-parallel-indexterm-6" class="indexterm"></span>Das wenige andere, was beim Prüfen in den gemeinsamen
+        Zustand geschrieben wird – darunter die Modulauflösung durch die Caches von
         <code class="classname">ProgramFiles</code>, die sich erst bei Bedarf
         füllen, und das bis zum Bedarf aufgeschobene Parsen des JSDoc einer
         Datei –,
@@ -514,7 +514,7 @@ main thread: own 7, one 7; worker: own 1, one 7</pre>
         einziger Spinlock dient für alles.</p>
 </li>
 <li class="listitem"><p class="para">Die Optionen des Checkers sind globale Variablen,
-        deklariert als <code class="code">shared</code>, und werden im Hauptthread
+        deklariert als <code class="code">shared</code>, und werden im Haupt-Thread
         belegt, bevor der erste Worker startet.</p>
 </li>
 </ul>
@@ -559,7 +559,7 @@ Page.allocate: this page is OVERSIZED (next_object == null)
         warum. Eine einzige Routine tut es nicht:
         <code class="function">xxh3_probe</code> aus
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> nimmt
-        die Speicherseite des Textes, den sie gelesen hat, und
+        die Speicherseite des Texts, den sie gelesen hat, und
         <b class="command">tscaly_exe<span class="nb">c --x</span>xh3</b> endet bei einer Datei, die
         nicht auf eine Speicherseite passt, mit dem Text oben. Kein Maßstab
         zielt darauf: Zeigen würde es erst eine große Einheit des
@@ -575,14 +575,14 @@ Page.allocate: this page is OVERSIZED (next_object == null)
         Fehlt das Suffix, wo es gebraucht wird, vergeht der Wert mit dem
         Aufruf der Routine, und der Record behielte eine Referenz auf
         Speicher, der zurückgegeben ist. Kann der Compiler dieser Referenz
-        folgen, lehnt seine Escape-Prüfung das Programm ab:</p>
+        folgen, lehnt seine <span id="dev-memory-outlives-indexterm-2" class="indexterm"></span>Escape-Prüfung das Programm ab:</p>
 <pre class="screen">
 keep.scaly:13:12: error: reference into a local page escapes via store -
 allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</pre>
 <p class="para">(Die Meldung ist eine einzige Zeile; hier ist sie umbrochen,
         damit sie passt.) Eine Sicht, die von Hand aus einem rohen Zeiger
         entsteht, ist keine solche Referenz: Eine Routine der Beispiele, die
-        ein <code class="code">Slice[char]</code> über dem Puffer einer lokalen
+        einen <code class="code">Slice[char]</code> über dem Puffer einer lokalen
         Zeichenkette zurückgibt, wird ohne Meldung gebaut
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>view<wbr>.scaly</code>), und die
         Zeichenketten der Portierung sind solche Sichten
@@ -599,11 +599,12 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
         <code class="function">combine_<wbr>paths</code>,
         <code class="methodname">Parser<wbr>.parse_ex</code>). Der Treiber schaltet den
         Poison-Modus der Standardbibliothek ein, wenn die Umgebungsvariable
-        <code class="envar">SCALY_<wbr>POISON</code> gesetzt ist
-        (<code class="methodname">DriverProgram.load</code>): Eine Speicherseite,
+        <span id="dev-memory-outlives-indexterm-3" class="indexterm"></span><code class="envar">SCALY_<wbr>POISON</code> gesetzt ist
+        (<code class="methodname">DriverProgram.load</code>,
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Abschnitt 10.13</a>): Eine Speicherseite,
         die zurückgeht, wird vorher mit einem Muster überschrieben. Ein
         Lesen durch eine Referenz, die ihre Seite überlebt hat, trifft dann
-        auf dieses Muster und führt zu einem Speicherfehler, wenn es einem
+        auf dieses Muster und führt zu einem Speicherzugriffsfehler, wenn es einem
         dort gelesenen Zeiger folgt, statt zufällig gutzugehen. Das
         ist das Instrument für einen vermuteten Verstoß; die Maßstäbe vergleichen Antworten und sehen
         einen Verstoß nur, wenn die falsch gelesenen Bytes zufällig eine
@@ -654,13 +655,13 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
         <code class="methodname">ProgramLoader<wbr>.resolve_<wbr>one_on</code> kopiert die ID
         des Pakets, die Kennung eines Stopps, die Zeilen eines Trace und den
         aufgelösten Pfad.</p>
-<p class="para">Ohne die Arbeitsseite ist nichts falsch, aber es bleibt alles: Die
+<p class="para">Ohne die temporäre Speicherseite ist nichts falsch, aber es bleibt alles: Die
         Resolver eines großen Programms und jeder Kandidatenpfad, den sie
         gebildet haben, bleiben in der Region, bis die Kompilierung endet.
         Mit der Seite, aber ohne die Kopie liest der Aufrufer Speicher, der
         zurückgegeben ist. Das eine zeigt sich nur am Speicher, den eine
         Messung meldet, das andere so, wie es in
-        <a class="xref" href="dev-memory.html#dev-memory-outlives">Abschnitt 5.6.2</a> steht. Eine Arbeitsseite ist
+        <a class="xref" href="dev-memory.html#dev-memory-outlives">Abschnitt 5.6.2</a> steht. Eine temporäre Speicherseite ist
         ihre beiden Aufrufe wert, wenn viel Abfall entsteht und die Routine
         oft läuft; für gewöhnliche vorübergehende Werte braucht es keine,
         denn eine Konstruktion ohne Suffix vergeht ohnehin mit ihrem
@@ -708,7 +709,7 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
 <h3 class="title"><span class="label">5.6.6. </span>Eine globale Variable, die Worker lesen, ist shared und wird belegt, bevor sie starten</h3>
 <p class="para"><span id="dev-memory-shared-options-indexterm-1" class="indexterm"></span><span id="dev-memory-shared-options-indexterm-2" class="indexterm"></span>Eine globale Variable, die als <code class="code">mutable</code>
         deklariert ist, ist für jeden Thread eine eigene Speicherzelle. Was
-        der Hauptthread hineinschreibt, ist nicht das, was ein Worker liest:
+        der Haupt-Thread hineinschreibt, ist nicht das, was ein Worker liest:
         Der Worker hat seine eigene Zelle mit dem Wert, den die Deklaration
         ihr gibt
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>threads<wbr>.scaly</code> zeigt
@@ -720,7 +721,7 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
         Programms. Der Fehler lässt sich kompilieren, und bei einem einzigen
         Checker ändert er nichts.</p>
 <p class="para">Eine globale Variable, die <code class="code">shared</code> ist, wird durch
-        nichts geschützt. Die Optionen werden im Hauptthread geschrieben,
+        nichts geschützt. Die Optionen werden im Haupt-Thread geschrieben,
         bevor irgendein Checker läuft
         (<code class="methodname">Checker<wbr>.set_<wbr>strict_<wbr>null_<wbr>checks</code>,
         <code class="methodname">Checker<wbr>.set_<wbr>options</code> und ihresgleichen,
@@ -733,7 +734,7 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
         Stelle: Die Speicherseite, auf der ein Worker beim Parsen baut, ist
         eine je Datei und nicht eine je Thread, denn eine Seite, die ein
         Thread behält, wäre eine globale Variable, deklariert als
-        <code class="code">mutable</code>, und jede Routine vom Eintritt des Workers an
+        <code class="code">mutable</code>, und jede Routine vom Einstieg des Workers an
         aufwärts müsste sie nennen (der Kommentar über
         <code class="function">preparse_run</code>).</p>
 </section>
@@ -869,7 +870,8 @@ reads no global that can change - pass the value in, or make it a procedure</pre
         erlaubt für eine Gruppe nur einen einreichenden Thread. Eine Aufgabe
         des Parsens, die weitere Dateien entdeckt, reicht diese also nicht
         ein: Sie legt sie an der Front des Laders ab, und der eigene Thread
-        des Durchlaufs übergibt sie dem Pool und hält dabei keine Sperre.
+        des Durchlaufs übergibt sie dem Pool und hält dabei keine Sperre
+        (<a class="xref" href="dev-driver.html#dev-driver-never-submits">Abschnitt 10.15.8</a>).
         Eine Aufgabe, die unter der Sperre des Laders einreicht, kann beim
         Einreichen blockieren, während sie die Sperre hält und die Worker,
         die die Warteschlange leeren sollten, auf die Sperre

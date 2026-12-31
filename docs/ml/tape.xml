@@ -1,7 +1,7 @@
 <chapter xml:id="tape">
   <title>The Tape</title>
 
-  <para>In chapter 3 we derived every derivative by hand and wrote a
+  <para>In chapter 3 (<xref linkend="matrices-backprop"/>) we derived every derivative by hand and wrote a
     function for each. In this chapter the program forms them itself: we
     write only the forward computation, the way the formulas read, and the
     way back follows from it.</para>
@@ -249,7 +249,7 @@ procedure backward(mutable loss: Value)
     <para><indexterm significance="preferred"><primary>ReLU</primary></indexterm><indexterm><primary>activation function</primary></indexterm><indexterm><primary>tape</primary><secondary>a new kind of entry</secondary></indexterm>What does the tape bring if it computes the same numbers more
       slowly? It pays off as soon as the network changes. In the two hidden
       layers, let us take instead of tanh the activation chapter 2
-      mentioned for large networks, ReLU:</para>
+      mentioned for large networks (<xref linkend="field-loss"/>), ReLU:</para>
     <informalequation><mml:math><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>max</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>0</mml:mn><mml:mo>,</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
     <para>The output stays tanh; it is still to answer between −1 and 1.
       With the tape ReLU needs what tanh needs: a function that makes an

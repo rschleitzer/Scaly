@@ -99,7 +99,8 @@
             with which the scripts link the port's programs themselves
             (<a class="xref" href="dev-building.html#dev-building-yardsticks">Section 2.4</a>). The generators
             of <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> are scripts
-            in Python too, and read the submodule -- all but
+            in Python too (<a class="xref" href="dev-upstream.html#dev-upstream-generators">Section 11.4</a>), and
+            read the submodule -- all but
             <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>,
             whose head says that it asks the Go toolchain
             instead.</p>
@@ -210,9 +211,9 @@ error: package not found: tscaly 0.2.0: <var class="replaceable">installation</v
       <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>.
       Two files that every such script reads first say how.</p>
 <p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> says
-      which compiler and which runtime: <code class="envar">SCALYC</code>, by
+      which compiler and which runtime: <code class="envar">SCALYC</code><span id="dev-building-yardsticks-indexterm-6" class="indexterm"></span>, by
       default the <b class="command">scalyc</b> on the
-      <code class="envar">PATH</code>, and <code class="envar">LIBSCALY</code>, by default
+      <code class="envar">PATH</code>, and <code class="envar">LIBSCALY</code><span id="dev-building-yardsticks-indexterm-7" class="indexterm"></span>, by default
       <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> of the
       installation that compiler belongs to -- found by following the
       link on the <code class="envar">PATH</code> to the compiler itself and going
@@ -446,7 +447,7 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
       toolchain is built on -- the README names version 21, on macOS
       Homebrew's <code class="literal">llvm@21</code>. The README says what the
       three steps took on its machine, and that the training run uses
-      one checker. This guide did not run the recipe.</p>
+      one checker, which the command as it stands does not (<a class="xref" href="user-performance.html#user-performance-pgo">Section 7.7, “Building with a Profile” in <cite>User's Guide</cite></a>). This guide did not run the recipe.</p>
 </section>
 <section id="dev-building-windows" class="section">
 <h2 class="title"><span class="label">2.10. </span>Windows</h2>

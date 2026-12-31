@@ -750,8 +750,8 @@ private.scaly:1:9: expected Export</pre>
 <p class="para">Held by <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>:
         it generates into a scratch directory and compares with the
         tree, so an output edited by hand, and a generator changed
-        without its output, both fail there — for the outputs it
-        lists, which are not all
+        without its output, both fail there — if the output is in
+        its list
         (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Section 5.9.2</a>).</p>
 </section>
 <section id="dev-grammar-outputs" class="section">
@@ -772,10 +772,10 @@ private.scaly:1:9: expected Export</pre>
         exactly the one no compiler and no other suite will catch when
         it is wrong, and so needs the comparison most. As the lists
         stand, the case for <code class="filename">codegen/<wbr>scaly.dsl</code>
-        compares six of that stylesheet's eight outputs:
+        compares all eight outputs of that stylesheet, among them
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
-        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> are not in it,
-        and <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> is compared but is
+        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>.
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> is compared but is
         not in <code class="filename">mkp</code>'s list, and neither are the
         programs under <code class="filename">tests/<wbr>selfhosted/</code>, which
         the cases for the test stylesheets compare.</p>
@@ -904,8 +904,8 @@ private.scaly:1:9: expected Export</pre>
         <code class="literal">Invalid</code>, an error of the
         program. A syntax is therefore written so that its first
         content tells it from everything else that may stand at the
-        same place — in most cases its keyword. Two things follow for
-        an abstract syntax, whose alternatives are tried in the order
+        same place — in most cases its keyword. Three things follow, the
+        first for an abstract syntax, whose alternatives are tried in the order
         they are written:</p>
 <div class="itemizedlist">
 <ul>

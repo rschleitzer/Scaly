@@ -290,7 +290,7 @@ let (q, r) divide(17, 5)     ; q is 3, r is 2
 <p class="para"><span id="types-pointers-indexterm-1" class="indexterm"></span><span id="types-pointers-indexterm-2" class="indexterm"></span>Für die maschinennahe Umsetzung von Datenstrukturen wie
         <code class="literal">Page</code>, <code class="literal">HashMap</code> oder
         <code class="literal">List</code> gibt es den Typ
-        <code class="literal">pointer[T]</code>. Er ist ein Notausgang für alle, die
+        <code class="literal">pointer[T]</code>. Er ist ein Ausweg für alle, die
         solche Strukturen schreiben, und nicht für alltäglichen Code
         gedacht.</p>
 <pre class="programlisting">
@@ -599,9 +599,9 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
 </section>
 <section id="types-closures-lifetime" class="section">
 <h3 class="title"><span class="label">16.10.3. </span>Lebensdauer einer Closure</h3>
-<p class="para"><span id="types-closures-lifetime-indexterm-1" class="indexterm"></span><span id="types-closures-lifetime-indexterm-2" class="indexterm"></span>Eine an eine lokale Variable gebundene Closure lebt im Stackframe
+<p class="para"><span id="types-closures-lifetime-indexterm-1" class="indexterm"></span><span id="types-closures-lifetime-indexterm-2" class="indexterm"></span>Eine an eine lokale Variable gebundene Closure lebt im Stackrahmen
         und vergeht mit ihm. Eine Closure, die von einer Funktion
-        <em class="emphasis">zurückgegeben</em> wird, muss den Stackframe überleben; der
+        <em class="emphasis">zurückgegeben</em> wird, muss den Stackrahmen überleben; der
         Compiler legt sie deshalb von selbst in der Region des Aufrufers an,
         hinter <code class="literal">return</code> ebenso wie als letzter Ausdruck des
         Rumpfs –
@@ -621,9 +621,9 @@ let add5 make_adder(5)
 let r add5(2)                ; 7
       </code></pre>
 <p class="para"><em class="emphasis">Nicht</em> erlaubt ist es, eine auf dem Stack
-        angelegte Closure aus ihrem Stackframe hinauszuschmuggeln – eine
+        angelegte Closure aus ihrem Stackrahmen hinauszuschmuggeln – eine
         lokale Bindung zurückzugeben, sie in einem Objekt abzulegen, das den
-        Stackframe überlebt, oder sie einer Routine zu übergeben, die sie
+        Stackrahmen überlebt, oder sie einer Routine zu übergeben, die sie
         ablegt. All das lehnt der Compiler mit einem Fehler ab:</p>
 <pre class="programlisting">
 <code>
@@ -666,7 +666,7 @@ function parse(input: String) returns AST throws ParseError
     ...
 }
       </code></pre>
-<p class="para">Unter der Oberfläche ist das gleichbedeutend damit,
+<p class="para">Intern ist das gleichbedeutend damit,
         <code class="literal">Result[AST, ParseError]</code> zurückzugeben, hat aber der
         Klarheit wegen eine eigene Syntax.</p>
 </section>
@@ -713,7 +713,7 @@ try let v read_thing(false)
         auslässt, und ebenso einen Zweig, der etwas nennt, das der Aufruf nicht
         wirft. Ein Fehler, der keine Union ist, hat keine Varianten, die man
         nennen könnte: Ihn nimmt ein <code class="literal">else</code>. Verlässt ein Zweig die Routine
-        nicht, läuft sie mit null in der Bindung weiter
+        nicht, läuft sie mit dem Wert 0 in der Bindung weiter
         (<a class="xref" href="failures.htm#failures-catch-care">Abschnitt 14.3.1</a>).</p>
 </section>
 <section id="types-errors-propagate" class="section">
@@ -730,8 +730,11 @@ function process(x: int) returns int throws E
     v * 2
 }
       </code></pre>
-<p class="para">Stimmt der Fehlertyp genau überein, wird der Fehler von selbst
-        weitergereicht. Das vereinfacht tief verschachtelten Code wie Parser
+<p class="para">Der Fehler wird weitergereicht, wie er ist; wer <code class="literal">inner</code>
+        aufruft, wirft also denselben Fehlertyp. Kein Fehler wird unbemerkt
+        weitergereicht: Ein Aufruf, der werfen kann, wird ohne ein
+        <code class="literal">try</code> oder ein <code class="literal">choose</code> um ihn
+        herum abgelehnt. Das vereinfacht tief verschachtelten Code wie Parser
         und Visitors.</p>
 </section>
 <section id="types-errors-lifetime" class="section">
@@ -836,7 +839,8 @@ choose s
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Der Typ Option</h3>
 <p class="para"><code class="literal">Option[T]</code> <span id="types-unions-option-indexterm-1" class="indexterm"></span>ist die Union der Standardbibliothek für
-        Werte, die null sein dürfen:</p>
+        Werte, die null sein dürfen, kurz geschrieben <code class="literal">T?</code>
+        (<a class="xref" href="expressions.htm#tests-OPTIONAL-SUGAR">Abschnitt 19.10.2</a>):</p>
 <pre class="programlisting">
 <code>
 define Option[T] union
@@ -946,7 +950,7 @@ print "`t.get() + u.get()`"    ; 10
 </section>
 <section id="types-generics-mangling" class="section">
 <h3 class="title"><span class="label">16.13.2. </span>Namenskodierung</h3>
-<p class="para"><span id="types-generics-mangling-indexterm-1" class="indexterm"></span>Der Planner erzeugt für jede Instanz eindeutige kodierte Namen (Name
+<p class="para"><span id="types-generics-mangling-indexterm-1" class="indexterm"></span><span id="types-generics-mangling-indexterm-2" class="indexterm"></span>Der Planner erzeugt für jede Instanz eindeutige kodierte Namen (Name
         Mangling) nach den Konventionen der Itanium-ABI:</p>
 <pre class="programlisting">
 <code>
@@ -997,8 +1001,8 @@ HashMap[String, int] → _ZN7HashMapI6StringiE...
 <h3 class="title"><span class="label">16.14.2. </span>Escape-Prüfung</h3>
 <p class="para"><span id="types-escape-indexterm-1" class="indexterm"></span>Der Compiler prüft, dass keine Referenz den Speicher überlebt, auf
         den sie zeigt. Würde eine Referenz auf einen lokalen Wert dem
-        Stackframe entkommen – weil sie zurückgegeben wird, weil sie in einem
-        Objekt abgelegt wird, das den Stackframe überlebt, oder weil sie einer
+        Stackrahmen entkommen – weil sie zurückgegeben wird, weil sie in einem
+        Objekt abgelegt wird, das den Stackrahmen überlebt, oder weil sie einer
         Routine übergeben wird, die sie ablegt –, ist das ein Fehler beim
         Kompilieren:</p>
 <pre class="programlisting">

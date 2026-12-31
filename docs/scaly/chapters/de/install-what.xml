@@ -133,7 +133,7 @@
           </row>
           <row>
             <entry><filename role="made">scaly-<replaceable>Version</replaceable>-darwin-arm64.tar.gz</filename></entry>
-            <entry>macOS 26 und neuer auf Apple Silicon</entry>
+            <entry>macOS 26 und neuer auf einem Mac mit Apple-Chip</entry>
           </row>
           <row>
             <entry><filename role="made">scaly-<replaceable>Version</replaceable>-linux-x86_64.tar.gz</filename></entry>
@@ -160,7 +160,7 @@
       letzte Version, die eines hatte, und sie bleibt auf der Website. Das
       Installationsskript sagt das auf einem solchen Mac und nennt die
       Zeile, mit der sie installiert wird.</para>
-    <para>Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
+    <para><indexterm><primary>glibc</primary></indexterm>Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
       System, für das sie gedacht sind; denn ein Linux-Programm startet
       mit der C-Bibliothek, gegen die es gelinkt wurde, und mit neueren.
       Deshalb starten ihre Programme unter RHEL 9 und den daraus
@@ -213,15 +213,15 @@
       C-Compiler da sein, bevor das Installationsskript gestartet wird;
       auf diesem Weg holt es keines von beiden
       (<xref linkend="install-installer-seed"/>).</para>
-    <para><command>git</command> ist zum Installieren nicht nötig: Die
+    <para><indexterm><primary><command>git</command></primary></indexterm><command>git</command> ist zum Installieren nicht nötig: Die
       Installationsskripte rufen es nicht auf. Das Werkzeug ruft es für
-      alles auf, was aus einem git-Repository geholt wird: für ein Paket,
+      alles auf, was aus einem Git-Repository geholt wird: für ein Paket,
       das ein Programm mit seiner Herkunft deklariert
       (<xref linkend="mod-package-source"/>), und für ein Programm, das
       mit <userinput>scaly install</userinput> gebaut wird
       (<xref linkend="tut-install-program"/>). Auch für
       <userinput>scaly next</userinput> und
-      <userinput>scaly publish</userinput>, die in einem git-Repository mit
+      <userinput>scaly publish</userinput>, die in einem Git-Repository mit
       Paketen arbeiten, ruft das Werkzeug es auf.</para>
   </section>
 

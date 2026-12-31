@@ -35,11 +35,11 @@
 <li class="section"><a href="dev-port.html#dev-port-files"><span class="label">4.2. </span>Welchem Paket der Referenz welche Datei entspricht</a></li>
 <li class="section"><a href="dev-port.html#dev-port-must"><span class="label">4.3. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-port.html#dev-port-dispatch"><span class="label">4.3.1. </span>Ein Interface mit vielen Implementierungen ist eine Union, und eine Methode darauf ein choose</a></li>
-<li class="section"><a href="dev-port.html#dev-port-payload"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld eines Zweigs wird geschrieben, indem man den Zweig herauskopiert und zurückschreibt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-payload"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld einer Variante wird geschrieben, indem man die Variante herauskopiert und zurückschreibt</a></li>
 <li class="section"><a href="dev-port.html#dev-port-embedding"><span class="label">4.3.3. </span>Ein eingebettetes Struct ist ein benanntes Feld, und ein hochgereichtes Feld wird gesucht, bevor es als Nullwert gilt</a></li>
-<li class="section"><a href="dev-port.html#dev-port-strings"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziges Slice[char]</a></li>
-<li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Textes ist ein Byte, und hinter dem Ende steht -1</a></li>
-<li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, das wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
+<li class="section"><a href="dev-port.html#dev-port-strings"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziger Slice[char]</a></li>
+<li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Texts ist ein Byte, und hinter dem Ende steht -1</a></li>
+<li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, der wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
 <li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</a></li>
 <li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>Ein Record hat kein init, das seine Felder wiederholt; ganz ohne Werte konstruiert, besteht er aus Nullwerten</a></li>
 <li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Ob ein Kind fehlen darf, wird an der Markierung der Referenz abgelesen, nicht geraten</a></li>
@@ -71,7 +71,7 @@
     in ihrem Verzeichnis meldet 298 126). Geschrieben haben sie Leute,
     die sich auf das verließen, was Go bietet: Interfaces, eingebettete
     Structs, Maps, Slices, die wachsen, mehrere Ergebnisse, Closures, einen
-    Garbage-Collector, Goroutinen. Scaly bietet nichts davon in derselben
+    Garbage Collector, Goroutinen. Scaly bietet nichts davon in derselben
     Form. Dieses Kapitel beschreibt, wie die Portierung trotzdem entsteht:
     zuerst die Methode und dann, Konstrukt für Konstrukt, die Form, die
     jedes Ding aus Go hier annimmt. Jede Form wurde einmal festgelegt, und
@@ -80,7 +80,7 @@
     Funktion portiert, schreibt sie in diesem Vokabular. So bleibt die
     Portierung ein einziges Programm, und wer sie liest, findet von jeder
     ihrer Zeilen zu der Zeile der Referenz, die sie wiedergibt. Was aus dem
-    Garbage-Collector und aus den Goroutinen wurde, ist das Thema von
+    Garbage Collector und aus den Goroutinen wurde, ist das Thema von
     <a class="xref" href="dev-memory.html">Kapitel 5</a>; was schiefgeht, ohne dass der Compiler es
     meldet, steht in <a class="xref" href="dev-traps.html">Kapitel 6</a>.</p>
 <section id="dev-port-method" class="section">
@@ -159,9 +159,9 @@
       (<a class="xref" href="dev-port.html#dev-port-names-taken">Abschnitt 4.3.11</a>). Aus dem Struct, das die
       Referenz für eine Art von Knoten oder eine Art von Typ hat, wird ein
       Record mit <code class="code">Data</code> hinter dem Namen, und der Name selbst ist
-      der Zweig der Union (<a class="xref" href="dev-port.html#dev-port-dispatch">Abschnitt 4.3.1</a>):
+      die Variante der Union (<a class="xref" href="dev-port.html#dev-port-dispatch">Abschnitt 4.3.1</a>):
       <code class="code">ConditionalType</code> ist der Record
-      <code class="classname">ConditionalTypeData</code> unter dem Zweig
+      <code class="classname">ConditionalTypeData</code> unter der Variante
       <code class="code">Conditional</code>. Aus den Structs <code class="code">...Links</code> des
       Checkers werden Zeilen mit einem Namen im Singular, aus
       <code class="code">AliasSymbolLinks</code> wird
@@ -174,7 +174,7 @@
       Reihenfolge ist oft eine Antwort. Die Portierung weicht von der
       Referenz ab, wo Scaly für das, was Go schreibt, keine Form hat – von
       diesen Stellen handelt dieses Kapitel –, wo die Referenz auf ihren
-      eigenen Garbage-Collector oder ihre eigenen Goroutinen Rücksicht nimmt
+      eigenen Garbage Collector oder ihre eigenen Goroutinen Rücksicht nimmt
       (<a class="xref" href="dev-memory.html">Kapitel 5</a>) und wo ein Mechanismus der Referenz
       hier nichts zu tun hätte; dann sagt ein Kommentar in der Routine, was
       weggelassen ist und warum.
@@ -298,7 +298,7 @@
       diese fünf Befehle ihn nicht starten.</p>
 <section id="dev-port-dispatch" class="section">
 <h3 class="title"><span class="label">4.3.1. </span>Ein Interface mit vielen Implementierungen ist eine Union, und eine Methode darauf ein choose</h3>
-<p class="para"><span id="dev-port-dispatch-indexterm-1" class="indexterm"></span><span id="dev-port-dispatch-indexterm-2" class="indexterm"></span><span id="dev-port-dispatch-indexterm-3" class="indexterm"></span>Die Referenz greift auf die eigenen Felder eines Knotens
+<p class="para"><span id="dev-port-dispatch-indexterm-1" class="indexterm"></span><span id="dev-port-dispatch-indexterm-2" class="indexterm"></span><span id="dev-port-dispatch-indexterm-3" class="indexterm"></span><span id="dev-port-dispatch-indexterm-4" class="indexterm"></span>Die Referenz greift auf die eigenen Felder eines Knotens
         über ein Interface zu, <code class="code">nodeData</code>, und auf die eines Typs
         über <code class="code">TypeData</code>. 170 Structs ihres Pakets
         <code class="filename made">ast</code> haben ein eigenes
@@ -308,13 +308,13 @@
         Methodentabelle. Die Nutzdaten eines Knotens sind die Union
         <code class="classname">NodeData</code> in
         <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code> mit 190
-        Zweigen: ein Zweig für jedes Struct, das die Referenz für einen
+        Varianten: eine Variante für jedes Struct, das die Referenz für einen
         Knoten hat, benannt wie das Struct, darunter <code class="code">Token</code> für
         die Arten, die keine Felder haben. Die Nutzdaten eines Typs sind
         die Union <code class="classname">TypeData</code> in
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code> mit
-        neunzehn Zweigen. Eine Methode des Interface ist eine einzige
-        Routine, die nach dem Zweig unterscheidet. <code class="code">Text</code> in der
+        neunzehn Varianten. Eine Methode des Interface ist eine einzige
+        Routine, die nach der Variante unterscheidet. <code class="code">Text</code> in der
         Referenz (<code class="filename made">internal/<wbr>ast/<wbr>ast.go</code>):</p>
 <pre class="programlisting">
 <code class="language-go"><span class="k">func</span> (n *Node) Text() string {
@@ -354,11 +354,11 @@
         um –, und so ist die Übertragung fast mechanisch: Aus der
         Verzweigung wird das <code class="code">choose</code>, aus der Umwandlung die
         Bindung des <code class="code">when</code>. Ein
-        <code class="code">choose</code> nennt einen Zweig mit dem Wort, das die Union
+        <code class="code">choose</code> nennt eine Variante mit dem Wort, das die Union
         dafür hat; eine Routine, die mehrere Arten bedient, hat deshalb
         einen Zweig für jede, auch wenn sich diese Arten einen Record
         teilen.</p>
-<p class="para">Eine neue Art von Knoten verlangt einen neuen Zweig von
+<p class="para">Eine neue Art von Knoten verlangt eine neue Variante von
         <code class="classname">NodeData</code> und eine Zeile in jeder Routine, die
         alle Arten durchgeht, allen voran
         <code class="methodname">AstNode<wbr>.child_<wbr>count</code> und
@@ -370,7 +370,7 @@
         abweicht.</p>
 </section>
 <section id="dev-port-payload" class="section">
-<h3 class="title"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld eines Zweigs wird geschrieben, indem man den Zweig herauskopiert und zurückschreibt</h3>
+<h3 class="title"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld einer Variante wird geschrieben, indem man die Variante herauskopiert und zurückschreibt</h3>
 <p class="para"><span id="dev-port-payload-indexterm-1" class="indexterm"></span>Die Referenz hat einen Zeiger auf die Nutzdaten eines Typs
         und füllt dort mit einer einzigen Zuweisung ein Memo
         (<code class="filename made">internal/<wbr>checker/<wbr>flow.go</code>):</p>
@@ -381,10 +381,10 @@
     }
     <span class="k">return</span> t.finalArrayType
 }</code></pre>
-<p class="para">In der Portierung sind die Nutzdaten ein Zweig einer Union, die
+<p class="para">In der Portierung sind die Nutzdaten eine Variante einer Union, die
         als Wert gehalten wird, und was ein <code class="code">when</code> bindet, ist
-        eine Kopie des Zweigs. Eine Zuweisung an die Bindung würde die Kopie
-        ändern und sonst nichts. Deshalb wird der Zweig herauskopiert,
+        eine Kopie der Variante. Ein Ablegen in der Bindung würde die Kopie
+        ändern und sonst nichts. Deshalb wird die Variante herauskopiert,
         geändert und als Ganzes zurückgeschrieben.
         <code class="methodname">Checker<wbr>.get_<wbr>final_<wbr>array_type</code> legt sein Memo
         über diesen Setter ab:</p>
@@ -403,22 +403,22 @@
 <p class="para">Der Checker hat einen Setter dieser Gestalt für jedes Feld der
         Nutzdaten, das erst spät gefüllt wird
         (<b class="command">gre<span class="nb">p -c '</span>\.dat<span class="nb">a :</span><span class="nb">= T</span>ypeData\.<span class="nb">' p</span>ackages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</b>
-        zählt 61 solche Zuweisungen). Die direkte Zuweisung an einen Zweig,
-        der als Wert gehalten wird, lehnt der Compiler ab:</p>
+        zählt 61 solche Stellen). Das direkte Ablegen in einer Variante,
+        die als Wert gehalten wird, lehnt der Compiler ab:</p>
 <pre class="screen">
 error: the when binding a is a copy of the union arm, and a store into it
 changes nothing; copy the arm out, change the copy and write the arm back</pre>
 <p class="para">Was er nicht ablehnen kann, ist die halb ausgeführte Form: Wird
-        die Kopie geändert und nicht zurückgeschrieben, so kompiliert das,
+        die Kopie geändert und nicht zurückgeschrieben, so lässt sich das kompilieren,
         und das Memo wird bei jeder Frage neu berechnet. Das ist langsam,
         und es ist falsch, wo immer die Antwort nach ihrer Identität
-        verglichen wird. Sechs Zweige von <code class="classname">TypeData</code>
+        verglichen wird. Sechs Varianten von <code class="classname">TypeData</code>
         halten eine Referenz
         (<code class="code">Interface: ref[InterfaceTypeData]</code>,
         <code class="code">Conditional: ref[ConditionalTypeData]</code>): Dort bindet ein
-        <code class="code">when</code> eine Kopie der Referenz, eine Zuweisung über sie
+        <code class="code">when</code> eine Kopie der Referenz, ein Ablegen über sie
         erreicht den Record, und das Zurückschreiben ändert nichts. Die
-        Setter des Checkers haben trotzdem für beide Arten von Zweigen die
+        Setter des Checkers haben trotzdem für beide Arten von Varianten die
         eine Gestalt
         (<code class="function">set_conditional_<wbr>true_type</code>,
         <code class="function">mark_base_<wbr>types_<wbr>resolved</code>), und nirgends in den
@@ -456,7 +456,7 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         lokalen Symbole eines Containers in
         <code class="code">LocalsContainerBase</code>, und eine Art, deren Struct keines
         von beiden einbettet, hat weder das eine noch das andere. In der
-        Portierung sind die Nutzdaten eines Knotens ein Zweig einer Union;
+        Portierung sind die Nutzdaten eines Knotens eine Variante einer Union;
         was eine Basis enthält, ist deshalb ein Fach jedes Knotens:
         <code class="property">parent</code>, <code class="property">symbol</code>,
         <code class="property">flow_node</code> und
@@ -466,8 +466,8 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         <code class="property">locals</code> und dergleichen –, liegen in einem
         Record <code class="classname">NodeExtras</code>, den ein Knoten beim ersten
         Schreiben bekommt. Verloren geht dabei die Ablehnung durch den
-        Compiler: Ein Symbol, das an einem Token abgelegt wird, kompiliert
-        hier. Dass das nicht geschieht, sichert der Maßstab des Binders: Er
+        Compiler: Ein Symbol an einem Token abzulegen, lässt sich hier
+        kompilieren. Dass das nicht geschieht, sichert der Maßstab des Binders: Er
         vergleicht, welche Knoten ein Symbol besitzen.</p>
 <p class="para">Die Falle liegt im Lesen der Referenz, nicht im Schreiben der
         Portierung. Go reicht die Felder eines eingebetteten Structs hoch,
@@ -481,7 +481,7 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         <code class="code">x</code> nie erwähnt. Wer nur diesen Konstruktor daneben
         liest, hält das Feld für unbelegt, also für einen Nullwert; eine
         Bedingung, die in diesem Glauben portiert wurde, ist auf eine Weise
-        falsch, die kompiliert und die nur eine eigens dafür gemachte
+        falsch, die sich kompilieren lässt und die nur eine eigens dafür gemachte
         Eingabe zeigt. Nennt ein Ausdruck der Referenz ein Feld, das der
         Konstruktor nicht belegt, so wird es in den eingebetteten Structs
         gesucht, bevor es als Nullwert gilt. Nichts in der Suite sucht nach
@@ -490,16 +490,16 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         solche hat.</p>
 </section>
 <section id="dev-port-strings" class="section">
-<h3 class="title"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziges Slice[char]</h3>
+<h3 class="title"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziger Slice[char]</h3>
 <p class="para"><span id="dev-port-strings-indexterm-1" class="indexterm"></span><span id="dev-port-strings-indexterm-2" class="indexterm"></span>Ein Name, der Text eines Literals, der Wert eines Tokens,
         ein Pfad: Wo die Referenz einen <code class="code">string</code> hat, hat die
-        Portierung ein <code class="code">Slice[char]</code>, eine Sicht auf Bytes samt
+        Portierung einen <code class="code">Slice[char]</code>, eine Sicht auf Bytes samt
         ihrer Länge, als einen einzigen Wert. Aus <code class="code">Name string</code>
         im <code class="code">Symbol</code> der Referenz wird
         <code class="code">name: Slice[char]</code> im <code class="classname">Symbol</code> der
         Portierung; <code class="function">identifier_<wbr>text_of</code> von oben
         antwortet mit einem. Ein Zeichenketten-Literal im Quelltext ist ein
-        <code class="code">Slice[char]</code>, wo eines erwartet wird
+        <code class="code">Slice[char]</code>, wo einer erwartet wird
         (<code class="code">let none: Slice[char] ""</code>). Keine Routine der
         Portierung nimmt einen Text als Zeiger und Länge in zwei Parametern
         entgegen; zerlegt wird eine Sicht nur für den
@@ -520,7 +520,7 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         wo er Stück für Stück zusammengesetzt wird.</p>
 </section>
 <section id="dev-port-bytes" class="section">
-<h3 class="title"><span class="label">4.3.5. </span>Ein Byte des Textes ist ein Byte, und hinter dem Ende steht -1</h3>
+<h3 class="title"><span class="label">4.3.5. </span>Ein Byte des Texts ist ein Byte, und hinter dem Ende steht -1</h3>
 <p class="para"><span id="dev-port-bytes-indexterm-1" class="indexterm"></span>Der Scanner der Referenz liest den Quelltext Byte für Byte
         und dekodiert eine Rune nur, wo ein Byte nicht ASCII ist
         (<code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code>):</p>
@@ -545,13 +545,13 @@ changes nothing; copy the arm out, change the copy and write the arm back</pre>
         mehr, während die Token selbst noch richtig aussehen. Die -1 für
         „hinter dem Ende“ funktioniert in Scaly, weil ein <code class="code">char</code>
         sein Vorzeichen nicht erweitert: Das Byte 0xC3, mit
-        <code class="code">as int</code> gelesen, ist 195. Kein Byte eines Textes ist
+        <code class="code">as int</code> gelesen, ist 195. Kein Byte eines Texts ist
         also negativ, und <code class="code">ch &#60; 0</code> bedeutet das Ende und
         nichts anderes. Gesichert ist diese Regel dadurch, dass der Maßstab
         des Scanners die Positionen Token für Token vergleicht.</p>
 </section>
 <section id="dev-port-slices" class="section">
-<h3 class="title"><span class="label">4.3.6. </span>Ein Slice, das wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</h3>
+<h3 class="title"><span class="label">4.3.6. </span>Ein Slice, der wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</h3>
 <p class="para"><span id="dev-port-slices-indexterm-1" class="indexterm"></span><span id="dev-port-slices-indexterm-2" class="indexterm"></span><code class="code">[]T</code> mit <code class="code">append</code> aus Go ist das
         <code class="classname">Array</code> der Standardbibliothek: angelegt mit
         <code class="code">&#38;Array[T]^host()</code>, wo es aufbewahrt wird, und mit
@@ -587,7 +587,7 @@ result.add(signature)
 }
 result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre>
 <p class="para">Das Anhängen kommt zuerst, weil <code class="methodname">put</code>
-        seinen Index prüft und eine Zuweisung hinter dem Ende das Programm
+        seinen Index prüft und ein Ablegen hinter dem Ende das Programm
         beendet (<a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.9</a>). Die Schleife zählt
         abwärts, weil sie aufwärts ein einziges Element über den ganzen
         hinteren Teil kopieren würde. Wo die Referenz ihre Liste der
@@ -802,8 +802,8 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         ihn schreibt (<code class="constant">KindIdentifier</code>,
         <code class="constant">SymbolFlagsClass</code>), und ist ein
         <code class="code">int</code>: Die Portierung hat keine Aufzählungstypen, und so
-        kompiliert auch eine Art, die übergeben wird, wo ein Flag erwartet
-        wird. Eine Konstante aus
+        lässt es sich auch kompilieren, wenn eine Art übergeben wird, wo ein Flag
+        erwartet wird. Eine Konstante aus
         <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code> wird in den beiden
         Paketen darüber mit ihrem bloßen Namen verwendet, in einem Vergleich
         oder als Argument.</p>
@@ -928,7 +928,7 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         <code class="code">ref[Symbol]?</code>; ist das erste Ergebnis eine Zeichenkette,
         so sagt die Sicht ohne Bytes „keine“
         (<code class="methodname">Checker<wbr>.get_<wbr>literal_<wbr>property_<wbr>name_text</code>,
-        <a class="xref" href="dev-port.html#dev-port-strings">Abschnitt 4.3.4</a>). Und ein Slice, das die Referenz
+        <a class="xref" href="dev-port.html#dev-port-strings">Abschnitt 4.3.4</a>). Und ein Slice, den die Referenz
         entgegennimmt und gewachsen zurückgibt, ist das
         <code class="classname">Array</code> des Aufrufers, das an Ort und Stelle
         wächst: <code class="code">addTypesToUnion</code> antwortet mit
@@ -1013,8 +1013,8 @@ sys.trace_pop(la_tid, TracePhaseCheck, <span class="s">"checkSourceFile"</span>,
         <code class="code">delegate</code>. Scaly hat beides, aber eine Closure, die an
         eine lokale Variable gebunden ist, lebt im Stackrahmen, und der
         Compiler lässt nicht zu, dass sie abgelegt oder einer aufgerufenen
-        Routine übergeben wird, die sie behält; außerdem ist ein Aufruf über ein
-        Delegate der Aufruf von etwas, in das der Compiler nicht
+        Routine übergeben wird, die sie behält; außerdem ist ein Aufruf über einen
+        Delegaten der Aufruf von etwas, in das der Compiler nicht
         hineinsehen kann. Die Portierung macht stattdessen aus jeder Closure
         Daten und eine Routine. In der Referenz
         (<code class="filename made">internal/<wbr>checker/<wbr>checker.go</code>,
@@ -1082,7 +1082,7 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         <code class="code">parseParametersWorker</code> in Go liest den Await-Kontext,
         bevor es ihn ändert, und verwendet den alten Wert in der Closure,
         die es dem Listen-Parser übergibt. In der Portierung ist der Wert
-        ein Feld des Parsers, und ein Feld hat keinen Geltungsbereich: Es
+        ein Feld des Parsers, und ein Feld hat keinen Gültigkeitsbereich: Es
         wird um den Aufruf herum gesichert, belegt und wiederhergestellt,
         genau wie die Kontext-Flags daneben
         (<code class="methodname">Parser<wbr>.parse_<wbr>parameters_<wbr>worker</code>:
@@ -1180,7 +1180,7 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         Verteiler und, falls er etwas einfängt, was kein anderer Rumpf
         einfängt, einen neuen Parameter an jeder Aufrufstelle. Auf
         diese Stellen weist der Compiler dann eine nach der anderen hin, denn ein Aufruf mit zu
-        wenigen Argumenten kompiliert nicht
+        wenigen Argumenten lässt sich nicht kompilieren
         (<samp class="computeroutput">no 'add' takes (int) - declared: add(a: int,
         b: int)</samp>). Ein
         Rumpf, der im Verteiler fehlt, fällt durch bis zu dem, was die
@@ -1267,7 +1267,8 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
 }</code></pre>
 <p class="para">Was <code class="methodname">Parser<wbr>.rewind</code> zurücksetzt, ist das,
         was <code class="code">rewind</code> der Referenz zurücksetzt, und dazu noch
-        eines, das hier einen Teil davon vertritt. Die Referenz kürzt ihre Liste
+        eines, das hier einen Teil davon vertritt
+        (<a class="xref" href="dev-base.html#dev-base-rewind">Abschnitt 7.8.18</a>). Die Referenz kürzt ihre Liste
         der Diagnosen bis zur gemerkten Stelle: Eine Spekulation, die Fehler
         gemeldet hat und verworfen wurde, hat nichts gemeldet. Vermerkt die
         Portierung innerhalb der Spekulation einen Stopp, so steht
@@ -1358,7 +1359,7 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         (<a class="xref" href="dev-port.html#dev-port-links">Abschnitt 4.3.25</a>).</p>
 <p class="para">Eine ID ist von außen zu beobachten, und bei ihr tut die
         Portierung, was die Referenz tut: Die ID eines Symbols ist Teil des
-        Namens, unter dem ein privates Member abgelegt wird, und Namen
+        Namens, unter dem ein privater Member abgelegt wird, und Namen
         kommen bis in die Dumps. <code class="methodname">Symbol.id_of</code> gibt
         dem Symbol, das zuerst fragt, unter einer Sperre die nächste Nummer
         eines einzigen prozessweiten Zählers. Die Stapelprogramme der
@@ -1378,7 +1379,8 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         Dutzend weiteren: Das sind Maps vom Zeiger zu einem Record mit
         Fakten, deren <code class="code">Get</code> für einen Schlüssel, den es nicht
         findet, einen leeren Record anlegt. In der Portierung sind es Arrays
-        von Zeilen im <code class="classname">Checker</code>, mit demselben Leser.
+        von Zeilen im <code class="classname">Checker</code>, mit demselben Leser
+        (<a class="xref" href="dev-checker.html#dev-checker-records">Abschnitt 8.5</a>).
         Bei den Tabellen, die am häufigsten gefragt werden, ist die
         Link-Ordnungszahl des Schlüssels der Index:</p>
 <pre class="programlisting">
@@ -1503,11 +1505,11 @@ fresh</code></pre>
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code> ist
         beides; <code class="property">single_line</code> wird an den Stellen
         gelesen, an denen sie sich unterscheiden. Eine Implementierung mit
-        eigenem Zustand wäre stattdessen ein Zweig einer Union. So sind die
-        Arten von Typ-Mappern der Referenz die neun Zweige von
+        eigenem Zustand wäre stattdessen eine Variante einer Union. So sind die
+        Arten von Typ-Mappern der Referenz die neun Varianten von
         <code class="classname">TypeMapperData</code>, darunter
         <code class="code">Function</code> für den Mapper, der in der Referenz eine
-        einfache Funktion umhüllt: Der Zweig trägt eine Konstante, die sagt,
+        einfache Funktion umhüllt: Die Variante trägt eine Konstante, die sagt,
         welche der Funktionen es ist
         (<code class="constant">FunctionMapperRestrictive</code> und ihre
         Verwandten).</p>
@@ -1569,12 +1571,12 @@ fresh</code></pre>
       außer der Reihe oder eine falsch beantwortete Spekulation, der des
       Binders ein anders nummeriertes Symbol, der des Checkers ein zweimal
       angelegtes Memo oder einen Meldungscode aus dem falschen Vergleich.
-      Der Compiler sichert, was er sehen kann: Er weist eine Zuweisung an
-      die Bindung eines <code class="code">when</code> zurück, eine optionale Referenz,
+      Der Compiler sichert, was er sehen kann: Er weist ein Ablegen in
+      der Bindung eines <code class="code">when</code> zurück, eine optionale Referenz,
       die übergeben wird, wo eine vorhandene deklariert ist, und einen
       Aufruf mit zu wenigen Argumenten, nachdem ein Parameter hinzugekommen
       ist. Zwischen beidem liegt das, wofür dieses Kapitel da ist:
-      Formen, die kompilieren, die bei den meisten Eingaben bestehen
+      Formen, die sich kompilieren lassen, die bei den meisten Eingaben richtig antworten
       und die bei der einen Eingabe falsch sind, die sie von denen der Referenz unterscheidet.</p>
 </section>
 </section>

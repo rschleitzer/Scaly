@@ -490,7 +490,7 @@ function bad(n: int) returns IntFn
 
     <section xml:id="types-closures-impl">
       <title>Implementation</title>
-      <para>A named-called lambda costs nothing at runtime: each call site is
+      <para>A lambda called by its name costs nothing at runtime: each call site is
         monomorphized into a direct call, with captures passed as leading
         arguments. A delegate-typed closure is a small record — a code pointer
         plus the captured values — and calling it is one indirect call. No
@@ -573,7 +573,10 @@ function process(x: int) returns int throws E
     v * 2
 }
       </programlisting>
-      <para>When the error type matches exactly, the error propagates automatically.
+      <para>The error is passed on as it is, so the caller of <literal>inner</literal>
+        throws the same error type. No error is passed on unseen: a call that
+        throws is refused without a <literal>try</literal> or a
+        <literal>choose</literal> around it.
         This simplifies deeply nested code like parsers and visitors.</para>
     </section>
 
@@ -669,7 +672,8 @@ choose s
     <section xml:id="types-unions-option">
       <title>Option Type</title>
       <para><literal>Option[T]</literal> <indexterm significance="preferred"><primary><code>Option[T]</code></primary></indexterm>is the standard library's union for
-        nullable values:</para>
+        nullable values, written <literal>T?</literal> for short
+        (<xref linkend="tests-OPTIONAL-SUGAR"/>):</para>
       <programlisting>
 define Option[T] union
 (
@@ -761,7 +765,7 @@ print "`t.get() + u.get()`"    ; 10
 
     <section xml:id="types-generics-mangling">
       <title>Name Mangling</title>
-      <para><indexterm class="endofrange" startref="ix.generics"/>The Planner generates unique mangled names for each instantiation,
+      <para><indexterm class="endofrange" startref="ix.generics"/><indexterm><primary>mangled names</primary></indexterm>The Planner generates unique mangled names for each instantiation,
         following Itanium ABI conventions:</para>
       <programlisting>
 List[int]            → _ZN4ListIiE...

@@ -73,8 +73,8 @@ usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
       <code class="option"><span class="nb">--b</span>atch</code><span id="install-first-run-program-indexterm-2" class="indexterm"></span> prints the tree of files before and after every command,
       which is how the emitted JavaScript comes to be seen.
       <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code><span id="install-first-run-program-indexterm-3" class="indexterm"></span> prints no trees and checks with a pool of checkers -- four, where
-      neither the command nor the variable
-      <code class="envar">TSCALY_<wbr>CHECKERS</code> says another number, and never
+      neither <code class="option"><span class="nb">--s</span>ingleThreaded</code> nor the variable
+      <code class="envar">TSCALY_<wbr>CHECKERS</code> says otherwise, and never
       more than there are files to check --, where
       <code class="option"><span class="nb">--b</span>atch</code> checks with one unless that variable is
       set; it is the way for a large project and for a measurement
@@ -186,7 +186,7 @@ run hello.ts
 <dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-7" class="indexterm"></span>The command: what follows the word and its blank are the
             arguments of the command line, here the one file. Several
             arguments are separated not by blanks but by the character
-            U+001F, the unit separator; <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a> says how such a line is
+            U+001F, the unit separator; <a class="xref" href="user-command-line.html#user-command-line-scenario">Section 2.2, “The Scenarios File” in <cite>User's Guide</cite></a> says how such a line is
             written.</p>
 </dd>
 </div>
@@ -241,8 +241,8 @@ L 3 /home/src/tslibs/TS/Lib/lib.es5.d.ts</pre>
 !!! List files end
 
 ==== POST</pre>
-<p class="para"><span id="install-first-run-run-indexterm-2" class="indexterm"></span><code class="literal">==== EXIT</code> is how the command ended, by
-      the names the compiler has for its exit statuses:</p>
+<p class="para"><span id="install-first-run-run-indexterm-2" class="indexterm"></span><span id="install-first-run-run-indexterm-3" class="indexterm"></span><code class="literal">==== EXIT</code> is how the command ended, by
+      the names the compiler has for its exit statuses (<a class="xref" href="user-command-line.html#user-command-line-status">Section 2.4, “The Exit Statuses of a Command” in <cite>User's Guide</cite></a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 71%"><col style="width: 29%"></colgroup>
@@ -296,7 +296,7 @@ function greet(name) {
 console.log(greet("world"));
 
 ==== TSCALY-END</pre>
-<p class="para"><span id="install-first-run-run-indexterm-3" class="indexterm"></span>That is the JavaScript the compiler emitted for
+<p class="para"><span id="install-first-run-run-indexterm-4" class="indexterm"></span>That is the JavaScript the compiler emitted for
       <code class="filename made">hello.ts</code>, and the line that ends
       the scenario's answer. The JavaScript is in the answer
       and nowhere else: no file was written to the disk.</p>
@@ -333,7 +333,7 @@ console.log(greet("world"));</pre>
 Hello, world!</pre>
 <p class="para">The same script writes scenarios, and replays one and shows
       the answer in one command; that is how the User's Guide works
-      (<a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>).</p>
+      (<a class="xref" href="user-command-line.html#user-command-line-script">Section 2.5, “The Book's Script for Scenarios” in <cite>User's Guide</cite></a>).</p>
 </section>
 <section id="install-first-run-error" class="section">
 <h2 class="title"><span class="label">3.5. </span>A Run That Reports an Error</h2>
@@ -368,7 +368,7 @@ wrong.ts(5,19): error TS2345: Argument of type 'number' is not assignable to par
       second half of that name holds: the tree under <code class="literal">====
       POST</code> has a <code class="filename made">wrong.js</code>.
       An error of the types does not keep the compiler from emitting,
-      unless an option says so (<a class="xref" href="user-compiling.html">Chapter 3, “Checking and Emitting” in <cite>User's Guide</cite></a>).</p>
+      unless an option says so (<a class="xref" href="user-compiling.html#user-compiling-emitted">Section 3.4, “What Is Emitted” in <cite>User's Guide</cite></a>).</p>
 </section>
 <section id="install-first-run-libraries" class="section">
 <h2 class="title"><span class="label">3.6. </span>The Stand-in and the Real Default Libraries</h2>

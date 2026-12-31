@@ -49,7 +49,7 @@
 <li class="section"><a href="dev-port.html#dev-port-one-source"><span class="label">4.7.9. </span>Nichts entscheidet sich an dem System, auf dem das Programm kompiliert wird</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.8. </span>Wodurch die Portierung gesichert ist</a></li>
+<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.8. </span>Was die Portierung sichert</a></li>
 </ol>
 </nav>
 <p class="para"><span id="dev-port-indexterm-1" class="indexterm"></span>dazzle ist kein eigener Entwurf. Sein Parser und
@@ -160,7 +160,7 @@
 <section id="dev-port-shapes" class="section">
 <h2 class="title"><span class="label">4.3. </span>Was die Sprache geändert hat</h2>
 <p class="para"><span id="dev-port-shapes-indexterm-1" class="indexterm"></span>Scaly kennt keine Klassen, die erben, keine virtuellen Aufrufe
-      und keine Speicherbereinigung. Dafür hat es Summentypen und
+      und keinen Garbage Collector. Dafür hat es Summentypen und
       Speicher in Regionen. Fünf Formen des Originals wurden deshalb
       umgebaut, immer auf dieselbe Weise, und wer sie kennt, hat das
       meiste, was er zum Lesen der Portierung braucht.</p>
@@ -239,8 +239,7 @@
 <h2 class="title"><span class="label">4.4. </span>Die Tabellen, die niemand geschrieben hat</h2>
 <p class="para"><span id="dev-port-generated-indexterm-1" class="indexterm"></span>Vier Skripte unter <code class="filename">tools/</code> schreiben
       Module der Pakete aus anderen Dateien. Ihre Ausgabe liegt im
-      Repository, ein Build braucht also kein python. Die Skripte werden
-      ausgeführt, wenn sich ihre Quelle ändert.</p>
+      Repository, ein Build braucht also kein python.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 38%"></colgroup>
@@ -311,7 +310,7 @@ tools/dssslgen.py --check</code></pre>
       freigegeben, mit allem, was darauf liegt; nichts wird einzeln
       freigegeben, und nichts wird eingesammelt. Das Original gibt
       Speicher im Parser durch Referenzzählung frei und im Interpreter
-      durch eine Speicherbereinigung. Die Portierung musste also für jede
+      durch einen Garbage Collector. Die Portierung musste also für jede
       Art von Objekt entscheiden, auf welcher Speicherseite es liegt, und
       es sind durchweg dieselben wenigen Speicherseiten.</p>
 <div class="variablelist">
@@ -347,7 +346,8 @@ tools/dssslgen.py --check</code></pre>
             was beim Parsen eines jeden entstanden ist, wird
             freigegeben, sobald der Lader es durchlaufen und
             herauskopiert hat, was er aufbewahrt
-            (<code class="envar">DZ_SPEC_<wbr>ARENA</code><code class="literal">=0</code> schaltet
+            (<a class="xref" href="dev-rules.html#dev-rules-pinned">Abschnitt 9.11.3</a>;
+            <code class="envar">DZ_SPEC_<wbr>ARENA</code><code class="literal">=0</code> schaltet
             das aus; <code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code>
             prüft beide Wege).</p>
 </dd>
@@ -358,10 +358,10 @@ tools/dssslgen.py --check</code></pre>
             der Interpreter Speicher in einer Region, die freigegeben
             wird, wenn der Knoten fertig ist: Jeder Wert, der unterwegs
             entstanden ist, verschwindet mit ihr. Innerhalb dieser Region
-            merkt sich jeder Rahmen eines Aufrufs, wie weit sie belegt
+            merkt sich der Stackrahmen jedes Aufrufs, wie weit sie belegt
             war, und setzt sie an seinem Ende auf diesen Stand zurück,
             wenn sechs Bedingungen besagen, dass nichts mehr erreichbar
-            ist, was in dem Rahmen entstanden ist. Die Bedingungen stehen
+            ist, was in dem Stackrahmen entstanden ist. Die Bedingungen stehen
             im Kopf von
             <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code>,
             und dort steht auch, wann die vierte entfallen darf.
@@ -424,8 +424,8 @@ tools/dssslgen.py --check</code></pre>
           <code class="literal">T#(...)</code> auf der Speicherseite des
           Aufrufers und ein bloßes <code class="literal">T(...)</code> dort, wo
           es nach dem Befund des Compilers zulässig ist – bei einem
-          lokalen Wert ist das der Stackrahmen. Der Compiler lehnt eine
-          Speicherung ab, durch die ein Wert des Stackrahmens diesen
+          lokalen Wert ist das der Stackrahmen. Der Compiler lehnt es
+          ab, einen Wert des Stackrahmens so abzulegen, dass er diesen
           überleben würde, mit einer Meldung über eine Referenz, die
           entkommt. Die Abhilfe ist, den Wert auf der Speicherseite zu
           erzeugen, auf der er abgelegt wird.</p>
@@ -622,8 +622,9 @@ tools/dssslgen.py --check</code></pre>
         <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>programs/<wbr>dazzle<wbr>.scaly</code>
         und von <code class="methodname">Cli.run</code>. Eine neue Speicherzelle
         wird in jede dieser Listen die Kette hinauf eingetragen, auch in
-        die der fünf Routinen, die eine Webseite in der Bibliothek der
-        Satzmaschine aufruft (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>); der
+        die der vier Routinen, mit denen eine Webseite in der Bibliothek der
+        Satzmaschine einen Lauf startet, und in die von
+        <code class="function">run_with</code> dahinter (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>); der
         Compiler nennt die Routine, bei der sie fehlt. Die Bibliotheken
         für eine Webseite haben zwei Speicherzellen, die mit Absicht
         <code class="literal">mutable</code> sind: Darin steht, was sie zwischen
@@ -632,21 +633,21 @@ tools/dssslgen.py --check</code></pre>
 <section id="dev-port-regions" class="section">
 <h3 class="title"><span class="label">4.7.7. </span>Was eine Speicherseite überlebt, wird von ihr wegkopiert, und nichts auf einer bleibenden Speicherseite zeigt in eine, die verschwindet</h3>
 <p class="para"><span id="dev-port-regions-indexterm-1" class="indexterm"></span>Jede Speicherseite, die vorzeitig freigegeben wird – die der
-        Ereignisse, einer Regel, eines Rahmens, des Parsens einer
+        Ereignisse, einer Regel, eines Stackrahmens, des Parsens einer
         Spezifikation –, ist durch eine einzige Regel sicher: Ein Wert,
         der noch gebraucht wird, wurde auf eine bleibende Speicherseite
         kopiert, bevor seine eigene verschwand, und kein Wert auf einer
         bleibenden Speicherseite enthält eine Referenz in die
         verschwundene. Eine innere Speicherseite darf nach außen zeigen,
-        auf die des Laufs, nie umgekehrt. Der Compiler erkennt die
-        Speicherung eines lokalen Werts, der entkommt. Eine Referenz in
+        auf die des Laufs, nie umgekehrt. Der Compiler erkennt das
+        Ablegen eines lokalen Werts, der entkommt. Eine Referenz in
         eine Region, die eine Routine von Hand freigibt, erkennt er nicht.
         Wird nach der Freigabe über eine solche Referenz gelesen, stehen
         die alten Bytes fast immer noch da, und das Ergebnis ist durch
         Glück richtig.</p>
 <p class="para"><span id="dev-port-regions-indexterm-2" class="indexterm"></span>Deshalb überlassen es die Suiten nicht dem Glück. Ist
-        <code class="envar">SCALY_<wbr>POISON</code> gesetzt, lassen beide Programme die
-        Laufzeitbibliothek jede Speicherseite bei der Freigabe
+        <code class="envar">SCALY_<wbr>POISON</code> gesetzt, lassen beide Programme das
+        Laufzeitsystem jede Speicherseite bei der Freigabe
         überschreiben, und ein Lesen daraus schlägt sofort und jedes Mal
         fehl. <code class="filename">tests/<wbr>run.sh</code> führt die Suiten der
         Satzmaschine und das Korpus auf diese Weise aus
@@ -669,7 +670,7 @@ tools/dssslgen.py --check</code></pre>
         jedem System linken und löst in einer Webseite einen Trap aus.
         Eine Routine mit einem Parameter vom Typ
         <code class="literal">long</code>, der unter Windows eine andere Breite hat,
-        wird gar nicht aufgerufen. Die Laufzeitbibliothek hat dafür eine mit
+        wird gar nicht aufgerufen. Das Laufzeitsystem hat dafür eine mit
         festen Breiten (<code class="function">scaly_<wbr>eio_seek</code> anstelle von
         <code class="literal">fseek</code>). Und wenn mehrere Module dieselbe
         Routine deklarieren – <code class="literal">strerror</code> wird von acht
@@ -695,7 +696,7 @@ tools/dssslgen.py --check</code></pre>
 </section>
 </section>
 <section id="dev-port-tests" class="section">
-<h2 class="title"><span class="label">4.8. </span>Wodurch die Portierung gesichert ist</h2>
+<h2 class="title"><span class="label">4.8. </span>Was die Portierung sichert</h2>
 <p class="para">Alles in <a class="xref" href="dev-testing.html">Kapitel 3</a>, was mit dem Original
       vergleicht: das Korpus für den Parser, die Suiten des Interpreters
       und die der Backends, die das Original hat. Die Regeln dieses

@@ -302,24 +302,25 @@ startxref
 <p class="para"><span id="dev-file-state-indexterm-4" class="indexterm"></span><span id="dev-file-state-indexterm-5" class="indexterm"></span>Zwei weitere Felder begleiten einen Pfad.
       <code class="property">in_path</code> ist von
       <code class="function">begin_path</code> bis <code class="function">end_path</code>
-      wahr. Ist es falsch, schreiben die Punkte eines Pfads und sein Ende
-      nichts; so steht im Inhalt kein Punkt ohne Pfad und kein
-      <code class="literal">Q</code> ohne sein <code class="literal">q</code>. Ist es wahr,
-      schreibt ein zweites <code class="function">begin_path</code> nichts: Der
+      wahr. Hat das Feld den Wert falsch, schreiben die Punkte eines Pfads
+      und sein Ende nichts; so steht im Inhalt kein Punkt ohne Pfad und kein
+      <code class="literal">Q</code> ohne sein <code class="literal">q</code>. Hat es den Wert
+      wahr, schreibt ein zweites <code class="function">begin_path</code> nichts: Der
       offene Pfad geht weiter. <code class="property">path_color</code> ist die
-      Farbe, die das Dokument kannte, als der Pfad begann. Solange der
-      Pfad offen ist, ist <code class="property">cur_color</code> <span class="quote">„nicht
-      bekannt“</span>, und wenn er endet, enthält das Feld wieder jene
-      Farbe (<a class="xref" href="dev-file.html#dev-file-path-colour">Abschnitt 2.7.7</a>).
-      <code class="function">begin_page</code> und <code class="function">clear</code>
-      belegen <code class="property">in_path</code> mit falsch und schreiben
-      nichts.</p>
+      Farbe, die das Dokument kannte, als der Pfad begann. Solange der Pfad
+      offen ist, ist <code class="property">cur_color</code> <span class="quote">„nicht
+      bekannt“</span>, und wenn er endet, enthält das Feld wieder jene Farbe
+      (<a class="xref" href="dev-file.html#dev-file-path-colour">Abschnitt 2.7.7</a>).
+      <code class="function">begin_page</code> und <code class="function">clear</code> belegen
+      <code class="property">in_path</code> mit falsch und schreiben nichts.</p>
 </section>
 <section id="dev-file-values" class="section">
 <h2 class="title"><span class="label">2.4. </span>Wie Werte geschrieben werden</h2>
 <p class="para"><span id="dev-file-values-indexterm-1" class="indexterm"></span>Der letzte Teil des Moduls ist eine Handvoll Prozeduren, die je
       einen Wert an einen Puffer anhängen, an den Inhalt oder an die Datei.
-      Jeder Wert, der geschrieben wird, geht durch sie:</p>
+      Jeder Wert, der geschrieben wird, geht durch sie, nur nicht die
+      Zählart einer Seitenbezeichnung
+      (<a class="xref" href="dev-file.html#dev-file-escaped">Abschnitt 2.7.8</a>):</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -343,8 +344,8 @@ startxref
 <dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-5" class="indexterm"></span>der Quotient zweier Zahlen mit bis zu sechs
             Nachkommastellen, abgeschnitten und nicht gerundet: die
             Unterschneidung zwischen zwei Stücken eines Textlaufs und die
-            Matrix eines Form-Objekts, die mehr als drei Nachkommastellen
-            braucht.</p>
+            Matrix eines Form-Objekts (<a class="xref" href="dev-images.html#dev-images-form">Abschnitt 4.7.4</a>),
+            die mehr als drei Nachkommastellen braucht.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -698,17 +699,17 @@ startxref
         es schon geschrieben hat. Ein <code class="literal">Q</code> im Inhalt bringt
         die Farbe und den Abstand zurück, die vor seinem
         <code class="literal">q</code> galten, ohne dass das Dokument davon erfährt.
-        Deshalb belegt <code class="function">restore</code>
+        Deshalb belegt <code class="function">restore</code> das Feld
         <code class="property">cur_color</code> mit -1 und
         <code class="property">cur_spacing</code> mit einer Zahl, die kein Aufrufer
         angibt, und die nächste Farbe und der nächste Abstand werden in
         jedem Fall geschrieben. Merkt sich das Dokument eines Tages noch
         etwas anderes vom Zustand einer Seite, wird auch das dort
         zurückgesetzt und ebenso in <code class="function">begin_page</code>.
-        <code class="filename">tests/<wbr>states<wbr>.scaly</code> legt nach einem Sichern
-        eine Farbe fest und nach dem Wiederherstellen dieselbe noch einmal
-        und weist durch Zählen nach, dass sie beide Male geschrieben wird.
-        Bei dem <code class="literal">Q</code>, das <code class="function">end_path</code>
+        <code class="filename">tests/<wbr>states<wbr>.scaly</code> legt nach einem Sichern eine
+        Farbe fest und nach dem Wiederherstellen dieselbe noch einmal und
+        weist durch Zählen nach, dass sie beide Male geschrieben wird. Bei
+        dem <code class="literal">Q</code>, das <code class="function">end_path</code>
         schreibt, wird anders verfahren, denn dort weiß das Dokument, auf
         welchem Stand die Datei wieder ist.</p>
 </section>

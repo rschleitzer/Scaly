@@ -52,7 +52,7 @@
 <li class="section"><a href="dev-fonts.html#dev-fonts-objects"><span class="label">3.9. </span>Die fünf Objekte einer übergebenen Schrift</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-files"><span class="label">3.10. </span>Die Schriftdateien eines Verzeichnisses</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-must"><span class="label">3.11. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-fonts.html#dev-fonts-generated"><span class="label">3.11.1. </span>Die Breitentabelle wird generiert, nie bearbeitet</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-generated"><span class="label">3.11.1. </span>Die Breitentabelle wird erzeugt, nie bearbeitet</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-measured"><span class="label">3.11.2. </span>Gemessen wird, was gesetzt wird</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-numbers"><span class="label">3.11.3. </span>In einer Teilschrift behält jede Glyphe ihre Nummer</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-record-whole"><span class="label">3.11.4. </span>Eine Schrift ist ein vollständiger Datensatz oder gar keiner</a></li>
@@ -143,10 +143,10 @@
         das Zeichen, und 0 für die fünf Codes, die die Kodierung undefiniert
         lässt; <code class="function">encode</code> durchsucht sie. Zuletzt kommen
         einige Zeichen, die der Kodierung fehlen und für die ein anderes
-        einsteht: Die Trennstriche U+2010 und U+2011 und das Minuszeichen
+        einsteht: Die Bindestriche U+2010 und U+2011 und das Minuszeichen
         U+2212 werden zum Bindestrich-Minus, die Leerzeichen fester Breite
-        U+2000 bis U+200A zum Leerzeichen, der waagerechte Strich U+2015
-        zum Geviertstrich. <code class="function">has_character</code> fragt
+        U+2000 bis U+200A zum Leerzeichen, der waagerechte Strich U+2015 zum
+        Geviertstrich. <code class="function">has_character</code> fragt
         <code class="function">encode</code> und versteht eine 0 als Nein. Wer damit
         setzt oder misst, nimmt anstelle einer 0 den Code des Fragezeichens,
         0x3F: <code class="function">PdfFont<wbr>.text_<wbr>width</code>,
@@ -167,11 +167,10 @@
         32 und für eine Schriftnummer unter 0 und sonst den Eintrag an der
         Stelle Schriftnummer mal 224 plus Code minus 32. Ein Code, den die
         Kodierung undefiniert lässt, hat die Breite 0.</p>
-<p class="para">Die Datei ist generiert.
-        <code class="filename">tools/<wbr>metrics.py</code> liest die Metrikdateien von
-        Adobe (Adobe Font Metrics) für die acht Schriften in
-        <code class="filename">tools<span class="nb">/a</span>fm/</code>. Eine solche Datei hat für jede
-        Glyphe der Schrift eine Zeile mit ihrer Breite
+<p class="para">Die Datei wird erzeugt. <code class="filename">tools/<wbr>metrics.py</code>
+        liest die Metrikdateien von Adobe (Adobe Font Metrics) für die acht
+        Schriften in <code class="filename">tools<span class="nb">/a</span>fm/</code>. Eine solche Datei hat
+        für jede Glyphe der Schrift eine Zeile mit ihrer Breite
         (<code class="literal">WX</code>) und ihrem Namen (<code class="literal">N</code>), und
         auf den Namen kommt es an: Das Skript kennt zu jedem Code der
         Kodierung den Glyphennamen – <code class="literal">space</code> bis
@@ -181,10 +180,10 @@
         161, dazu <code class="literal">space</code> bei 160 und
         <code class="literal">hyphen</code> bei 173 – und schreibt für jeden Code die
         Breite der Glyphe dieses Namens, und 0, wenn der Code keine hat. Es
-        schreibt auch die Tabelle <code class="constant">PDF_WINANSI_HIGH</code>,
-        und zwar nach dem, was Pythons eigene Codepage 1252 zu den Codes
-        128 bis 159 angibt. Mit <code class="option"><span class="nb">--c</span>heck</code> schreibt es nichts
-        und vergleicht die Datei im Quellbaum mit dem, was es schreiben
+        schreibt auch die Tabelle <code class="constant">PDF_WINANSI_HIGH</code>, und
+        zwar nach dem, was Pythons eigene Codepage 1252 zu den Codes 128 bis
+        159 angibt. Mit <code class="option"><span class="nb">--c</span>heck</code> schreibt es nichts und
+        vergleicht die Datei im Quellbaum mit dem, was es schreiben
         würde.</p>
 <pre class="programlisting">
 <code class="language-sh">python3 tools/metrics.py --check</code></pre>
@@ -389,7 +388,7 @@
 <code class="language-scaly"><span class="k">procedure</span> parse(data: Slice[u8], file: size_t, <span class="k">mutable</span> records: ref[Array[int]], <span class="k">mutable</span> names: ref[Array[u8]]) <span class="k">returns</span> bool</code></pre>
 <p class="para"><span id="dev-fonts-parse-indexterm-1" class="indexterm"></span><code class="function">parse</code> liest die Datei, die in
       <code class="literal">data</code> bei <code class="literal">file</code> beginnt, und
-      liefert, ob sie eine Schrift ist, die das Paket verwenden kann. Die
+      antwortet, ob sie eine Schrift ist, die das Paket verwenden kann. Die
       Schritte:</p>
 <div class="orderedlist">
 <ol type="1">
@@ -405,8 +404,8 @@
           PostScript-Umrissen wird als Schriftdatei eingebettet, und die
           Sammlung selbst ist keine Schriftdatei, die ein PDF-Reader annimmt:
           <code class="function">single</code> schreibt die Tabellen der ersten
-          Schrift als eigene Datei, wenn das Dokument geschrieben
-          wird.</p>
+          Schrift als eigene Datei, wenn das Dokument geschrieben wird
+          (<a class="xref" href="dev-fonts.html#dev-fonts-objects">Abschnitt 3.9</a>).</p>
 </li>
 <li class="listitem"><p class="para">Das Tabellenverzeichnis beginnt mit einer Version. Drei
           werden angenommen: 0x00010000 und die Zeichen
@@ -960,18 +959,19 @@
 <section id="dev-fonts-must" class="section">
 <h2 class="title"><span class="label">3.11. </span>Was gelten muss</h2>
 <section id="dev-fonts-generated" class="section">
-<h3 class="title"><span class="label">3.11.1. </span>Die Breitentabelle wird generiert, nie bearbeitet</h3>
-<p class="para"><span id="dev-fonts-generated-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code> ist Byte
-        für Byte das, was <code class="filename">tools/<wbr>metrics.py</code> schreibt.
-        Eine Änderung an der Tabelle – eine andere Schrift, ein anderer
-        Code, ein Kommentar – ist eine Änderung am Skript, das danach
-        ausgeführt wird. Die Tabelle besteht aus 1792 Zahlen, die niemand
-        durch Lesen prüfen kann; prüfen lässt sich, dass sie von Adobe
-        stammen, und das stimmt nur, solange das Skript sie erzeugt hat.
-        Eine von Hand berichtigte Zahl ginge außerdem verloren, sobald das
-        Skript das nächste Mal läuft. <code class="filename">tests/<wbr>run.sh</code> ruft
-        das Skript nach den Testprogrammen mit <code class="option"><span class="nb">--c</span>heck</code> auf
-        und zählt eine Abweichung als Fehlschlag.</p>
+<h3 class="title"><span class="label">3.11.1. </span>Die Breitentabelle wird erzeugt, nie bearbeitet</h3>
+<p class="para"><span id="dev-fonts-generated-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code> ist Byte für
+        Byte das, was <code class="filename">tools/<wbr>metrics.py</code> schreibt. Eine
+        Änderung an der Tabelle – eine andere Schrift, ein anderer Code, ein
+        Kommentar – ist eine Änderung am Skript, das danach ausgeführt wird.
+        Die Tabelle besteht aus 1792 Zahlen, die niemand durch Lesen prüfen
+        kann; prüfen lässt sich, dass sie von Adobe stammen, und das stimmt
+        nur, wenn das Skript sie erzeugt hat. Eine von Hand berichtigte Zahl
+        ginge außerdem verloren, sobald das Skript das nächste Mal läuft.
+        <code class="filename">tests/<wbr>run.sh</code> ruft das Skript nach den
+        Testprogrammen mit <code class="option"><span class="nb">--c</span>heck</code> auf und zählt eine
+        Abweichung als Fehlschlag
+        (<a class="xref" href="dev-testing.html#dev-testing-generated">Abschnitt 5.5.4</a>).</p>
 </section>
 <section id="dev-fonts-measured" class="section">
 <h3 class="title"><span class="label">3.11.2. </span>Gemessen wird, was gesetzt wird</h3>
@@ -1274,14 +1274,13 @@
 </section>
 <section id="dev-fonts-glyph-count" class="section">
 <h3 class="title"><span class="label">3.11.8. </span>Eine Glyphe, die die Schrift nicht mitzählt, ist die Glyphe 0</h3>
-<p class="para"><span id="dev-fonts-glyph-count-indexterm-1" class="indexterm"></span><span id="dev-fonts-glyph-count-indexterm-2" class="indexterm"></span>Zwei Tabellen sprechen von Glyphen: <code class="literal">maxp</code> sagt, wie
+<p class="para"><span id="dev-fonts-glyph-count-indexterm-1" class="indexterm"></span><span id="dev-fonts-glyph-count-indexterm-2" class="indexterm"></span>In zwei Tabellen geht es um Glyphen: <code class="literal">maxp</code> sagt, wie
         viele es gibt, und die Zeichentabelle nennt sie. In einer
         beschädigten Schrift kann die zweite Tabelle eine Glyphe nennen, die
-        die erste nicht mitzählt. <code class="function">glyph</code>
-        liefert dafür 0 wie für ein Zeichen, das in der Zeichentabelle
-        fehlt. So wird das Zeichen gesetzt und gemessen wie jedes andere,
-        das die Schrift nicht hat, und auch
-        <code class="function">has_character</code> antwortet dafür
+        die erste nicht mitzählt. <code class="function">glyph</code> liefert dafür 0
+        wie für ein Zeichen, das in der Zeichentabelle fehlt. So wird das
+        Zeichen gesetzt und gemessen wie jedes andere, das die Schrift nicht
+        hat, und auch <code class="function">has_character</code> antwortet dafür
         ebenso.</p>
 <p class="para">Der Grund ist <code class="property">glyphs_used</code>. Es hat für eine
         Schrift so viele Bits, wie <code class="literal">maxp</code> Glyphen zählt,
@@ -1482,9 +1481,10 @@
             mit PostScript-Umrissen, deren Dokument dasselbe ist wie das der
             Schrift allein; dieselbe Sammlung mit ihrem Tabellenverzeichnis
             am Ende der Datei: abgeschnitten, mit einer um eins zu hohen
-            Anzahl und mit einer Tabelle, die zweihundertmal genannt wird;
-            und eine Schrift, deren Glyphen sich die Bytes ihrer Umrisse
-            teilen und deren Teilschrift dadurch nicht länger wird.</p>
+            Anzahl und mit einer Tabelle, die zweihundertmal zusätzlich
+            genannt wird; und eine Schrift, deren Glyphen sich die Bytes
+            ihrer Umrisse teilen und deren Teilschrift dadurch nicht länger
+            wird.</p>
 </dd>
 </div>
 <div class="varlistentry">

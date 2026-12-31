@@ -595,7 +595,7 @@ patient_last_updated()                 <span class="c">; Patient, _lastUpdated</
         act on every one: a date with the prefix <code class="literal">ap</code>,
         for one, is no condition there, and finds every resource that
         has a value for the parameter
-        (<a class="xref" href="user-not-here.html">Appendix A</a>).</p>
+        (<a class="xref" href="user-search.html#user-search-date">Section 3.3.3</a>).</p>
 <p class="para">The texts a criterion is made of are not copied by it. A
         value that is not a literal must live until
         <code class="methodname">where</code> has added the criterion; then
@@ -660,7 +660,7 @@ q.revinclude(observation_subject())
             <code class="literal">near</code> of Location and
             <code class="literal">section<span class="nb">-t</span>ext</code> of Composition, have no
             function either, and the server refuses them
-            (<a class="xref" href="user-not-here.html">Appendix A</a>);</p>
+            (<a class="xref" href="user-not-here.html#user-not-here-search">Section A.3</a>);</p>
 </li>
 <li class="listitem"><p class="para">a modifier the types do not have, written behind the
             name: <code class="literal">q.param("birthdate:<wbr>missing",
@@ -711,7 +711,7 @@ q.count(<span class="n">50</span>)
 }</code></pre>
 <p class="para"><span id="user-clients-pages-indexterm-2" class="indexterm"></span><code class="methodname">FhirClient<wbr>.autocomplete</code> takes a search
         and the name of a parameter and asks the server's
-        autocomplete (<a class="xref" href="user-bundles.html">Chapter 4</a>): the answer is a
+        autocomplete (<a class="xref" href="user-bundles.html#user-bundles-autocomplete">Section 4.10</a>): the answer is a
         JSON array of the values that parameter has among the
         resources the search finds. Of the search's conditions the
         server looks at the first only.</p>
@@ -755,7 +755,7 @@ client: FAILED -- conditional create (status 200) {"resourceType":"Patient","ide
 <ul>
 <li class="listitem"><p class="para"><span id="user-clients-not-indexterm-1" class="indexterm"></span>It speaks HTTP without TLS and sends no credentials. That
           fits the server as it stands
-          (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>); it does not fit a
+          (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>); it does not fit a
           server behind something that asks for either.</p>
 </li>
 <li class="listitem"><p class="para">It has one connection and waits for each answer.</p>

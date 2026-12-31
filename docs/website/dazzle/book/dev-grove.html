@@ -237,8 +237,8 @@
       while <code class="literal">origin</code>, <code class="literal">grove<span class="nb">-r</span>oot</code>
       and the siblings still see what is above. That is how the
       original has it, deliberately, and
-      <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> holds ten such values
-      for four nodes (the fixture <code class="literal">axis1</code>).</p>
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> holds twelve such values
+      for each of four nodes (the fixture <code class="literal">axis1</code>).</p>
 <p class="para">The siblings have a rule of their own again: the document
       element has none, and the processing instructions of the prolog
       are siblings of each other and not of what follows the document
@@ -455,7 +455,8 @@
         (<code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code>:
         41 runs where the original has 52): there the cuts of the
         original are those of its reading, which the port's parser
-        does not repeat character for character. The test puts
+        does not repeat character for character
+        (<a class="xref" href="dev-testing.html#dev-testing-deviations">Section 3.11.2</a>). The test puts
         neighbouring runs together on both sides and then asks for
         the same bytes, so that nothing but the cuts may differ; and
         it fails if the two outputs ever come out alike, because
@@ -543,7 +544,8 @@
         event copies it, unless it is a location: the origin a
         location points to lies on the page of the run. The suites run
         with <code class="envar">SCALY_<wbr>POISON</code>, under which a string that
-        was not copied reads as garbage at its first use.</p>
+        was not copied reads as garbage at its first use
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Section 3.11.3</a>).</p>
 </section>
 </section>
 <section id="dev-grove-tests" class="section">

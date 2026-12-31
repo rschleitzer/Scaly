@@ -106,14 +106,14 @@ $ <kbd class="userinput">git diff</kbd>
 <li class="listitem"><p class="para">A character you type is that character, in its line of its
           file. The lines are not broken anew.</p>
 </li>
-<li class="listitem"><p class="para">What a tree does not have is kept: comments, the document
-          type declaration with its internal subset, characters written
-          as references (<code class="literal">&#38;#8212;</code>) or in a
-          <code class="literal">CDATA</code> section. In a text that changed, the
-          characters it still has are the bytes they were, also where an
-          element came in among them or a paragraph was split or joined.
-          What you cut or copy and paste is new: a character that was a
-          reference comes in as the character.</p>
+<li class="listitem"><p class="para"><span id="files-diff-indexterm-3" class="indexterm"></span>What a tree
+          does not have is kept: comments, the document type declaration
+          with its internal subset, characters written as references
+          (<code class="literal">&#38;#8212;</code>) or in a <code class="literal">CDATA</code>
+          section. In a text that changed, the characters it still has are
+          the bytes they were, also where an element came in among them or a
+          paragraph was split or joined. What you cut or copy and paste is
+          new: a character that was a reference comes in as the character.</p>
 </li>
 <li class="listitem"><p class="para">An attribute you change is changed inside its start tag:
           the new value between the quotes the old one had, a new
@@ -383,12 +383,12 @@ manual.pdf written: 42 pages, 1.9 MB, in 410 ms -- the document as it stands (it
 <section id="files-fonts" class="section">
 <h3 class="title"><span class="label">10.5.1. </span>Fonts</h3>
 <p class="para"><span id="files-fonts-indexterm-1" class="indexterm"></span>The pages are set with the fonts of your machine. The program
-        lists the font files that lie where the system keeps its fonts,
-        and the page takes those of the families the stylesheets of the
-        directory name, together with the faces the engine falls back on
-        where a family is missing or lacks a character. The canvas draws
-        with these files and the PDF embeds them. The line under the bar
-        names the families that were taken.</p>
+        lists the font files that lie where the system keeps its fonts
+        (<a class="xref" href="install-working.html#install-fonts">Section 3.6, “Fonts” in <cite>Installation</cite></a>), and the page takes those of the
+        families the stylesheets of the directory name, together with the
+        faces the engine falls back on where a family is missing or lacks a
+        character. The canvas draws with these files and the PDF embeds
+        them. The line under the bar names the families that were taken.</p>
 <p class="para">If the machine has none of the families, the pages are set
         with the standard fonts, which have no file, and the line says
         <samp class="computeroutput">the standard fonts</samp>. The pages

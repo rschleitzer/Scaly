@@ -207,11 +207,11 @@ dazzle:E: no current language</pre>
            (<span class="n">#\Y</span> <span class="n">#\y</span>) (<span class="n">#\Z</span> <span class="n">#\z</span>)))
 
 (<span class="k">declare-default-language</span> latin)</code></pre>
-<p class="para">The clause <code class="literal">toupper</code> lists pairs of a
+<p class="para">The clause <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">toupper</code> lists pairs of a
       character and its capital; <code class="literal">tolower</code> lists the
       pairs for the other direction, and neither is derived from the
-      other. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> looks its argument up in the
-      first list, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in the second. A
+      other. <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> looks its argument up in the
+      first list, <span id="generators-language-indexterm-6" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in the second. A
       character that is not listed is its own capital: digits and the
       underscore pass through, and so does every letter you did not think
       of. If the names of your models have letters beyond these, the lists
@@ -911,7 +911,7 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
       sorts, and its comparison <code class="literal">string&#60;?</code> needs a
       language, as the capitals did. This time the language has to say
       the order of its characters, in a clause
-      <code class="literal">collate</code>. From the stylesheet
+      <span id="generators-sorted-indexterm-5" class="indexterm"></span><code class="literal">collate</code>. From the stylesheet
       <code class="filename">sorted.dsl</code>:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define-language</span> sorting
@@ -947,7 +947,7 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
                        (node-list-&#62;list
                          (select-elements (descendants (current-node))
                                           <span class="s">"field"</span>))))))))</code></pre>
-<p class="para"><span id="generators-sorted-indexterm-5" class="indexterm"></span>The order of the characters is the order in which they are
+<p class="para"><span id="generators-sorted-indexterm-6" class="indexterm"></span>The order of the characters is the order in which they are
       listed: the underscore first here, then the letters. Sorting is by
       insertion, the simplest way there is: a list is sorted by sorting
       its rest and putting its first member where it belongs. For some

@@ -75,7 +75,7 @@ if b.area() = 12
       gesucht. Ist ein deklariertes Paket nirgends zu finden, scheitert das
       Kompilieren mit einer Fehlermeldung, die die durchsuchten Stellen
       nennt.</para>
-    <para><indexterm><primary>Versionen eines Pakets</primary></indexterm>Die Version in einer Deklaration ist ein <emphasis>Minimum</emphasis>.
+    <para><indexterm><primary>Versionen eines Pakets</primary></indexterm><indexterm><primary>Versionslinie eines Pakets</primary></indexterm>Die Version in einer Deklaration ist ein <emphasis>Minimum</emphasis>.
       Beim Kompilieren wird von jedem Paket eine einzige Version genommen, und
       wenn ein Programm dasselbe Paket über mehrere Deklarationen erreicht –
       seine eigene und die der Pakete, die es verwendet –, ist es die höchste
@@ -118,11 +118,11 @@ if b.area() = 12
       und das Programm, in das es eingebaut wird, enthält ihre Rümpfe, und
       zwar einmal.</para>
     <section xml:id="mod-package-source">
-      <title>Pakete aus einem git-Repository</title>
-      <para><indexterm><primary>Pakete</primary><secondary>aus einem git-Repository</secondary></indexterm>Eine Deklaration darf nennen, woher ihr Paket kommt, als Zeichenkette
+      <title>Pakete aus einem Git-Repository</title>
+      <para><indexterm><primary>Pakete</primary><secondary>aus einem Git-Repository</secondary></indexterm>Eine Deklaration darf nennen, woher ihr Paket kommt, als Zeichenkette
         hinter der Version:</para>
       <programlisting>package json 0.1.3 "github.com/someone/json"</programlisting>
-      <para>Die Quelle ist ein git-Repository, das das Paket unter
+      <para>Die Quelle ist ein Git-Repository, das das Paket unter
         <filename>packages/json/0.1.3/</filename> enthält – so angeordnet wie
         die eigenen Pakete eines Projekts. Ein Repository liefert jede
         Version, die es veröffentlicht hat
@@ -150,7 +150,7 @@ if b.area() = 12
         die Kopie bearbeitet, passt damit eine Abhängigkeit an.</para>
       <para>Eine Version, die in der Liste des Pakets steht, wird aus dem dort
         genannten Commit genommen, jede andere von der Spitze des
-        Standard-Branches. Eine veröffentlichte Version ändert sich nicht
+        Hauptbranches. Eine veröffentlichte Version ändert sich nicht
         (<xref linkend="mod-package-versions"/>). Beim ersten Holen werden der
         Commit und der Inhalt des Verzeichnisses der Version daneben
         festgehalten; eine Version, die noch einmal geholt wird und nicht mehr
@@ -165,7 +165,8 @@ if b.area() = 12
         das es über zwei verschiedene Quellen erreicht, wird abgelehnt; zwei
         Schreibweisen derselben Adresse dagegen sind eine Quelle.</para>
       <para>Ein Paket darf Dateien in C oder Assembler mitbringen, und sie
-        werden auf dem Rechner kompiliert, der es baut; das Werkzeug meldet
+        werden auf dem Rechner kompiliert, der es baut
+        (<xref linkend="tools-environment"/>); das Werkzeug meldet
         das, wenn es ein solches Paket holt.</para>
       <para><indexterm><primary>Pakete</primary><secondary>Namen von, eigene</secondary></indexterm>Was ein Paket definiert, gehört dem Paket: Zwei Pakete dürfen jedes
         eine Funktion, einen Record mit seinen Methoden oder eine veränderliche
@@ -236,18 +237,18 @@ if b.area() = 12
       <programlisting>0.1.2 8c1f0e…  5d2a97…
 0.1.3 b41c77…  0e93ab…</programlisting>
       <para>Die Zeile nennt die Version, den Commit, in dem ihr Verzeichnis
-        lag, als sie veröffentlicht wurde, und den git-Tree dieses
+        lag, als sie veröffentlicht wurde, und den Git-Tree dieses
         Verzeichnisses. <command>scaly publish</command> schreibt die Zeilen;
         sonst braucht das niemand zu tun. Ein Verzeichnis einer Version
         <emphasis>ohne</emphasis> Zeile ist eine Version in Arbeit: Sie darf
-        sich von Commit zu Commit ändern, auch auf dem Standard-Branch, und
+        sich von Commit zu Commit ändern, auch auf dem Hauptbranch, und
         ein Programm, das sie deklariert, bekommt sie in dem Stand, in dem sie
         geholt wurde, bis <command>scaly update</command> sie neu holt und
         meldet, was sich verschoben hat
         (<xref linkend="mod-package-source"/>).</para>
       <para><emphasis>Eine veröffentlichte Version ändert sich
         nicht.</emphasis> Ihre Zeile bleibt, wie sie ist, und ihr Verzeichnis
-        bleibt, solange es im Quellbaum liegt, der git-Tree, den die Zeile
+        bleibt, solange es im Quellbaum liegt, der Git-Tree, den die Zeile
         nennt. Eine Korrektur, wie klein sie auch sei, ist eine neue Version:
         Kopieren Sie das Verzeichnis, und ändern Sie die Kopie.</para>
       <para><emphasis>Eine veröffentlichte Version darf den Quellbaum
@@ -332,7 +333,7 @@ scaly publish</programlisting>
         werden hochgeladen. Von da an steht die Version fest.</para>
       <para>Die nächste Version eines Pakets entsteht demnach so: Geben Sie
         <filename>packages/json/0.1.3/</filename> die Nummer, die die Änderung
-        verlangt, arbeiten Sie dort und checken Sie ein, solange es
+        verlangt, arbeiten Sie dort und legen Sie Commits an, solange es
         dauert, und rufen Sie <userinput>scaly publish</userinput> auf, wenn
         die Version fertig ist. Das Verzeichnis darf kopiert werden, dann
         liegen beide Versionen nebeneinander; es darf ebenso gut
@@ -391,7 +392,7 @@ define shapes
         Tests aus (<xref linkend="testing-packages"/>). Ein Programm in dem
         Verzeichnis, das <filename>packages/</filename> enthält, verwendet das
         Paket mit <code>package shapes 0.1.0</code>; ist das Verzeichnis erst
-        irgendwo ein git-Repository, kann das jedes Programm, indem es dieses
+        irgendwo ein Git-Repository, kann das jedes Programm, indem es dieses
         Repository als Quelle nennt.</para>
     </section>
     <section xml:id="mod-package-programs">

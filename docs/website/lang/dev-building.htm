@@ -258,7 +258,7 @@ llvm-env: prefix=/opt/homebrew/opt/llvm@21  llc=/opt/homebrew/opt/llvm@21/bin/ll
 </section>
 <section id="dev-building-from-seed" class="section">
 <h2 class="title"><span class="label">2.4. </span>From the Seed to Three Programs</h2>
-<p class="para"><span id="dev-building-from-seed-indexterm-1" class="indexterm"></span><span id="dev-building-from-seed-indexterm-2" class="indexterm"></span><span id="dev-building-from-seed-indexterm-3" class="indexterm"></span><span id="dev-building-from-seed-indexterm-4" class="indexterm"></span><span id="dev-building-from-seed-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> takes the place
+<p class="para"><span id="dev-building-from-seed-indexterm-1" class="indexterm"></span><span id="dev-building-from-seed-indexterm-2" class="indexterm"></span><span id="dev-building-from-seed-indexterm-3" class="indexterm"></span><span id="dev-building-from-seed-indexterm-4" class="indexterm"></span><span id="dev-building-from-seed-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> takes the path
       of the compiler as its one argument, by default
       <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>, and puts
       the tool and the language server beside it. Each program is its
@@ -555,7 +555,7 @@ mkp: skipping codegen — no DSSSL engine (the committed generated files stay va
 </div>
 </div>
 <p class="para"><code class="filename">tools/<wbr>cycle.sh</code>
-      (<a class="xref" href="dev-seed.htm">Chapter 3</a>) makes one more at the place and in
+      (<a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Section 3.4</a>) makes one more at the place and in
       the way of the bootstrap, and the installer
       <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>, where it builds
       from the seed, an optimised one in the installation's
@@ -736,14 +736,14 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       package that declares one behind it in the list is refused,
       and a new package is given its place there. The status is 1
       if a package failed.
-      <code class="filename">build.sh</code>, <code class="filename">tools/<wbr>bar.sh</code>
-      and <code class="filename">tools/<wbr>seed.sh</code> run it.</p>
+      <code class="filename">build.sh</code>, <code class="filename">tools/<wbr>bar.sh</code>,
+      <code class="filename">tools/<wbr>seed.sh</code> and <code class="filename">trust/<wbr>check.sh</code> run it.</p>
 <p class="para">Without the interfaces everything compiles all the same,
-      each package read from its sources. The one place that insists
-      on them is the making of the seed
+      each package read from its sources. The one thing that insists
+      on them is the emission of the seed
       (<code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code> in
-      <code class="filename">tools/<wbr>seed.sh</code>,
-      <a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+      <code class="filename">tools/<wbr>seed.sh</code> and <code class="filename">trust/<wbr>check.sh</code>,
+      <a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Section 3.8.10</a>).</p>
 </section>
 <section id="dev-building-windows" class="section">
 <h2 class="title"><span class="label">2.11. </span>Windows</h2>
@@ -1245,11 +1245,12 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
 <h2 class="title"><span class="label">2.13. </span>What Holds the Build</h2>
 <p class="para">A build has no suite of its own; it is held by what is done
       with its products. The run of all suites,
-      <code class="filename">tools/<wbr>bar.sh</code>, begins with four of the
+      <code class="filename">tools/<wbr>bar.sh</code>, begins with five of the
       scripts in a row — <code class="filename">mkp</code>,
       <code class="filename">tools/<wbr>bootstrap.sh</code>,
       <code class="filename">tools/<wbr>seed.sh</code>,
-      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> — before
+      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>,
+      <code class="filename">tools/<wbr>interfaces.sh</code> — before
       any suite runs
       (<a class="xref" href="dev-testing.htm">Chapter 4</a>, <a class="xref" href="dev-seed.htm">Chapter 3</a>): a
       script of this chapter that is broken stops it there. Beyond

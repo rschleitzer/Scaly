@@ -556,7 +556,7 @@ page R8 note</screen>
 
     <section xml:id="dev-memory-residence">
       <title>Where the Result of a Call Lives</title>
-      <para><indexterm significance="preferred"><primary>return residence</primary></indexterm><indexterm><primary><methodname>Planner.build_return_residence_set</methodname></primary></indexterm>A call that hands its callee a page gets a result that may lie
+      <para><indexterm significance="preferred"><primary>return residence</primary></indexterm><indexterm><primary><methodname>Planner.build_return_residence_set</methodname></primary></indexterm><indexterm><primary><envar>SCALYC_RR_PROBE</envar></primary></indexterm>A call that hands its callee a page gets a result that may lie
         on that page. Stamping every such result
         <literal>Local</literal> is safe and far too coarse: a result
         built on a page the caller named, or handed back from an
@@ -671,7 +671,7 @@ page R8 note</screen>
         call through a function value has no callee to ask and is
         judged argument by argument, as if it stored each
         (<methodname>Planner.escape_check_indirect_call</methodname>).</para>
-      <para><indexterm><primary>escape checking</primary><secondary>the deep gate</secondary></indexterm>A second, sharper judgement rides on the same walk:
+      <para><indexterm><primary>escape checking</primary><secondary>the deep gate</secondary></indexterm><indexterm><primary><envar>SCALYC_DEEP_GATE_OFF</envar></primary></indexterm>A second, sharper judgement rides on the same walk:
         <methodname>Planner.escape_check_deep</methodname>, with the
         message that the callee <literal>keeps this argument beyond its
         frame</literal>. It reads facts gathered from the model together
@@ -906,7 +906,7 @@ PASS</screen>
         given another signature its symbol is looked for in
         <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>
         and changed there in the same commit; every suite that links a
-        program holds it.</para>
+        program holds it (<xref linkend="dev-emitter-must-symbols"/>).</para>
     </section>
 
     <section xml:id="dev-memory-must-layout">
@@ -930,7 +930,7 @@ PASS</screen>
         (<xref linkend="dev-seed"/>).
         <filename>tests/regress/page_field_user.scaly</filename> reads
         the fields of a page and of a node of its list from a program
-        and holds their values.</para>
+        and holds their values (<xref linkend="dev-emitter-must-layouts"/>).</para>
     </section>
 
     <section xml:id="dev-memory-must-oversized">
@@ -1191,6 +1191,7 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
       <para><indexterm><primary><methodname>Planner.escape_check_value_store</methodname></primary></indexterm>A local container stored by its name, <literal>out := a</literal>
         with <literal>out</literal> a <literal>ref[Array[int]]</literal>, is
         served as a returned one is: it is built on the caller's page. Rule 8
+        (<xref linkend="dev-memory-caller-page"/>)
         gives the routine that page, and for this it has to count the
         container as built here. An <literal>Array[int]()</literal> bound to
         a name holds nothing yet, but it is there to be filled, and what it

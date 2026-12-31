@@ -198,7 +198,7 @@
             compiler itself, and the scripts that build a compiler
             from that C++ and compare the seed it emits with the one
             in <code class="filename">seed/</code>
-            (<a class="xref" href="dev-seed.htm">Chapter 3</a>).</p>
+            (<a class="xref" href="dev-seed.htm#dev-seed-trust">Section 3.6</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -543,12 +543,9 @@
         builds with an engine at hand, and until then the file and
         its source say two things.</p>
 <p class="para">The suite <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>
-        holds it for the files it names: it generates them again, in a
+        holds it for every file of the table: it generates them again, in a
         directory of its own, and compares each with what is
-        committed, byte for byte. Two files of the table are not
-        among them,
-        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
-        and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>
+        committed, byte for byte
         (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Section 5.9.2</a>). The suite needs a
         checkout of the engine and says
         <samp class="computeroutput">SKIP</samp> with the reason where

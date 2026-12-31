@@ -207,7 +207,7 @@ these pages are set with a stylesheet made from the document type -- its
 <p class="para">Solange diese Schaltfläche nicht gedrückt wurde, wird das
       Stylesheet bei jedem Öffnen des Dokuments neu erzeugt, aus dem
       Dokumenttyp, wie er dann ist, und ebenso, wenn sich der Dokumenttyp
-      unter dem geöffneten Dokument ändert. So ist es richtig, solange ein
+      ändert, während das Dokument geöffnet ist. So ist es richtig, solange ein
       Dokumenttyp noch geschrieben wird: Nehmen Sie ein Element in die DTD
       auf, und das Element hat seine Regel (<a class="xref" href="stylesheet.html#stylesheet-type">Abschnitt 21.3</a>). Was die Schaltfläche tut und wie das
       Stylesheet von dort aus weitergeschrieben wird, steht am Anfang von
@@ -343,7 +343,7 @@ these pages are set with a stylesheet made from the document type -- its
 <p class="para"><span id="setup-sources-indexterm-1" class="indexterm"></span>Die Reihenfolge der Tabelle ist die Reihenfolge der Arbeit. Schon
       mit dem Dokumenttyp lässt sich ein Dokument bearbeiten, auf den
       Seiten des aus ihm erzeugten Stylesheets. Hinweise machen das angenehm und kosten eine
-      Zeile je Element; sie gehören zum Dokumenttyp und reisen mit ihm.
+      Zeile je Element; sie gehören zum Dokumenttyp und werden mit ihm weitergegeben.
       Eine Griffdatei braucht es nur für das, was Hinweise nicht sagen
       können, oder um für eine Gruppe von Dokumenten etwas anderes zu
       sagen.</p>
@@ -374,8 +374,9 @@ these pages are set with a stylesheet made from the document type -- its
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Hinweise.</em> Die des Dokumenttyps. Hat er
           keine und ist das Dokument ein DocBook-Dokument, werden dem
-          Dokumenttyp die Hinweise für DocBook untergelegt, die die
-          Anwendung mitbringt.</p>
+          Dokumenttyp die Hinweise für DocBook untergelegt: die aus der
+          Kopie der Ausstattung, mit der das Dokument gesetzt wird (<a class="xref" href="outfit.html#outfit-copy-used">Abschnitt 13.2.3</a>), oder, wenn es keine Kopie gibt,
+          die, die die Anwendung mitbringt.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Beide zusammen.</em> Die Griffe, die sich
           aus den Hinweisen ergeben, liegen unter den von Hand

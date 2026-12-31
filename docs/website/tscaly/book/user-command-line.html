@@ -254,7 +254,7 @@ run hello.ts
 </div>
 </dl>
 </div>
-<p class="para">Then come the steps. A step is the line
+<p class="para"><span id="user-command-line-scenario-indexterm-9" class="indexterm"></span>Then come the steps. A step is the line
       <code class="literal">step</code> with its number, counted from 0, the edits
       of the tree, and one command. The numbers are not only names:
       the library files are laid before the commands of step 0, so
@@ -270,7 +270,7 @@ run hello.ts
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="literal">write</code> <var class="replaceable">bytes</var> <var class="replaceable">path</var>, then the text</dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-9" class="indexterm"></span>A file with this text, new or in the place of the one
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-10" class="indexterm"></span>A file with this text, new or in the place of the one
             that was there. As with <code class="literal">deflib</code>, the
             length is what lets the text hold any line, also one that
             looks like a word of the format.</p>
@@ -278,7 +278,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">file</code> <var class="replaceable">path</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-10" class="indexterm"></span>A file that lies on the machine's disk under this very
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-11" class="indexterm"></span>A file that lies on the machine's disk under this very
             path. Its text is not in the scenario: the program reads it
             from the disk the first time something asks for it. Under
             <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> a file nothing asks for is
@@ -301,7 +301,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">delete</code> <var class="replaceable">path</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-11" class="indexterm"></span>The file is taken away.</p>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-12" class="indexterm"></span>The file is taken away.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -317,7 +317,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">run</code> <var class="replaceable">arguments</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-12" class="indexterm"></span>The command: the arguments of <b class="command">tsc</b>,
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-13" class="indexterm"></span><span id="user-command-line-scenario-indexterm-14" class="indexterm"></span>The command: the arguments of <b class="command">tsc</b>,
             separated not by blanks but by the character U+001F, the
             unit separator, so that an argument may hold a blank.
             <code class="literal">run</code> and a blank with nothing behind it is
@@ -326,7 +326,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">cycle</code></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-13" class="indexterm"></span>In the place of <code class="literal">run</code>, behind a step
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-15" class="indexterm"></span>In the place of <code class="literal">run</code>, behind a step
             that started a watching command: the watcher is told which
             files the edits of this step changed and does its next
             round (<a class="xref" href="user-compiling.html#user-compiling-watch">Section 3.11</a>). Where no
@@ -336,7 +336,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">unsupported</code> <var class="replaceable">anything</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-14" class="indexterm"></span>Also in the place of a command: the step stops with
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-16" class="indexterm"></span>Also in the place of a command: the step stops with
             the tag <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>. The
             yardstick writes this word where a baseline of the original
             has an edit the format cannot say.</p>
@@ -1409,8 +1409,8 @@ error TS6369: Option '--build' must be the first command line argument.</pre>
       <code class="option"><span class="nb">--f</span>orce</code>, <code class="option"><span class="nb">--c</span>lean</code>,
       <code class="option"><span class="nb">--b</span>uilders</code>, <code class="option"><span class="nb">--s</span>topBuildOnErrors</code>),
       those of watching, and the first 28 of the compiler's table,
-      which the two commands share (<a class="xref" href="user-options.html">Appendix A</a>
-      marks them). Each side refuses the other's options, and names
+      which the two commands share (<a class="xref" href="user-options.html#user-options-shared">Section A.5</a>
+      lists them). Each side refuses the other's options, and names
       the right place:</p>
 <pre class="screen">
 $ python3 ../lib/scenario.py run one hello.ts --verbose
@@ -1573,7 +1573,7 @@ $ TSCALY_STATS=1 tscaly_exec --batch hello.scenario | grep -c '^stat '
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="envar">SCALY_<wbr>POISON</code></dt>
-<dd class="listitem"><p class="para">A debugging aid of the Scaly runtime: memory that was
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-9" class="indexterm"></span>A debugging aid of the Scaly runtime: memory that was
             given back is overwritten, so that a read of it fails at
             once.</p>
 </dd>

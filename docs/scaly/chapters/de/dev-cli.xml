@@ -5,7 +5,7 @@
     Eintrittspunkten. Zwischen der Kommandozeile und dem Compiler stehen vier
     Module dieses Pakets:
     <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename> liest die
-    Optionen und steuert einen Kompiliervorgang;
+    Optionen und steuert eine Kompilierung;
     <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename> ist alles,
     was <command>scaly</command> um das Kompilieren herum tut – der
     Build-Cache, das Holen, das Installieren, das Veröffentlichen –;
@@ -65,7 +65,8 @@
       ihre Argumente ansehen. <function>Parts.run_if_worker</function> prüft,
       ob dieser Prozess als Worker gestartet wurde, der den Code für einen Teil
       eines großen Moduls erzeugt (dafür startet das Programm sich selbst noch
-      einmal, mit dem Wort <literal>--scalyc-part</literal>); wenn ja, erledigt
+      einmal, mit dem Wort <literal>--scalyc-part</literal>;
+      <xref linkend="dev-emitter-output-parts"/>); wenn ja, erledigt
       der Prozess diese Arbeit und endet mit ihrem Status. Danach findet
       <function>cli.adopt_home</function> die Installation, zu der das Programm
       gehört (<xref linkend="dev-cli-home"/>). Anschließend übergibt
@@ -78,7 +79,7 @@
 
   <section xml:id="dev-cli-options">
     <title>Die Optionen</title>
-    <para><indexterm significance="preferred"><primary><classname>Options</classname></primary></indexterm><indexterm><primary><function>cli.parse_args</function></primary></indexterm><indexterm><primary>Optionen des Compilers</primary></indexterm>Einen Kompiliervorgang beschreibt ein einziger Record,
+    <para><indexterm significance="preferred"><primary><classname>Options</classname></primary></indexterm><indexterm><primary><function>cli.parse_args</function></primary></indexterm><indexterm><primary>Optionen des Compilers</primary></indexterm>Eine Kompilierung beschreibt ein einziger Record,
       <classname>Options</classname>, am Kopf von
       <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>: ein Feld für
       jede Option, meist mit einem Kommentar, der sagt, für welche, und ein
@@ -93,11 +94,11 @@
       Pakets, die das nicht tun).</para>
     <para>Die Schleife von <function>cli.parse_args</function> ist eine Kette
       von Vergleichen. Ein Argument, das mit einem Bindestrich beginnt, ist
-      eine Option oder der Fehler <literal>Unknown option</literal>
+      eine Option oder ergibt den Fehler <literal>Unknown option</literal>
       (unbekannte Option); eine Option, die einen Wert braucht
       (<option>-o</option>, <option>--run</option>,
       <option>--target</option>, <option>--pgo</option>), nimmt das nächste
-      Argument und ist ohne eines ein Fehler; bei <option>-L</option>,
+      Argument, und fehlt es, so ist das ein Fehler; bei <option>-L</option>,
       <option>-l</option> und <option>-mcpu=</option> steht der Wert im
       selben Argument. Ein Argument ohne Bindestrich, das auf
       <literal>.a</literal> oder <literal>.o</literal> endet, wird
@@ -132,9 +133,9 @@
           <row><entry><option>--lex</option>, <option>--parse</option>, <option>--model</option>, <option>--plan</option></entry><entry><property>lex_only</property>, <property>parse_only</property>, <property>model_only</property>, <property>plan_only</property></entry><entry><function>cli.run</function> hört nach dieser Stufe mit Status 0 auf</entry></row>
           <row><entry><option>--no-prelude</option></entry><entry><property>no_prelude</property></entry><entry>wird <function>Modeler.build_program_selected</function> übergeben: Das Prelude wird nicht geladen</entry></row>
           <row><entry><option>--use-vis</option>, <option>--no-use-vis</option></entry><entry><property>use_vis</property>, <property>no_use_vis</property></entry><entry>werden im Planner belegt, bevor er plant; die erste gibt außerdem nach dem Plan ihren Bericht aus</entry></row>
-          <row><entry><option>--host-report</option>, <option>--pointer-report</option>, <option>--write-report</option>, <option>--purity-check</option></entry><entry><property>host_report</property>, <property>pointer_report</property>, <property>write_report</property>, <property>purity_check</property></entry><entry>Berichte aus dem Plan, ausgegeben, bevor die Diagnosen des Planners den Kompiliervorgang beenden: Auch ein Quellbaum, der sich noch nicht kompilieren lässt, wird so vermessen. Mit einer der beiden letzten läuft die Reinheitsprüfung, die ein Programm ablehnt, nicht, und es wird keine Schnittstelle geschrieben</entry></row>
+          <row><entry><option>--host-report</option>, <option>--pointer-report</option>, <option>--write-report</option>, <option>--purity-check</option></entry><entry><property>host_report</property>, <property>pointer_report</property>, <property>write_report</property>, <property>purity_check</property></entry><entry>Berichte aus dem Plan (<xref linkend="dev-memory-reports"/>), ausgegeben, bevor die Diagnosen des Planners die Kompilierung beenden: Auch ein Quellbaum, der sich noch nicht kompilieren lässt, wird so vermessen. Mit einer der beiden letzten läuft die Reinheitsprüfung, die ein Programm ablehnt, nicht, und es wird keine Schnittstelle geschrieben</entry></row>
           <row><entry><option>--emit-interface</option>, <option>--emit-surface</option></entry><entry><property>emit_interface</property>, <property>emit_surface</property></entry><entry><function>cli.emit_interface</function>, nach der Reinheitsprüfung; die zweite belegt beide Felder</entry></row>
-          <row><entry><option>--task-plan</option>, <option>--loop-census</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></entry><entry><property>task_plan</property>, <property>loop_census</property>, <property>gpu_plan</property>, <property>gpu_msl</property>, <property>gpu_wgsl</property></entry><entry>Berichte, die nach der Reinheitsprüfung ausgegeben werden; ist sonst nichts verlangt, endet <function>cli.run</function> dort mit Status 0</entry></row>
+          <row><entry><option>--task-plan</option>, <option>--loop-census</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></entry><entry><property>task_plan</property>, <property>loop_census</property>, <property>gpu_plan</property>, <property>gpu_msl</property>, <property>gpu_wgsl</property></entry><entry>Berichte, die nach der Reinheitsprüfung ausgegeben werden (<xref linkend="dev-scaling-reports"/>); ist sonst nichts verlangt, endet <function>cli.run</function> dort mit Status 0</entry></row>
           <row><entry><option>--run</option> <replaceable>Funktion</replaceable>, <option>--jit</option></entry><entry><property>run_mode</property> mit <property>run_function</property>, <property>jit_program</property></entry><entry>der Plan wird im Prozess des Compilers selbst ausgeführt; der Status ist, was die Funktion oder das Programm zurückgibt</entry></row>
           <row><entry><option>--emit-cpp</option></entry><entry><property>emit_cpp</property></entry><entry>der <classname>CppEmitter</classname> schreibt den Plan als C++ in die Datei, die <option>-o</option> nennt</entry></row>
           <row><entry><option>--no-tests</option></entry><entry><property>no_tests</property></entry><entry><property>skip_tests</property> des Emitters: Testfunktionen werden weggelassen</entry></row>
@@ -206,14 +207,14 @@
   </section>
 
   <section xml:id="dev-cli-run">
-    <title>Ein Kompiliervorgang</title>
+    <title>Eine Kompilierung</title>
     <para><indexterm significance="preferred"><primary><function>cli.run</function></primary></indexterm><indexterm><primary>Exit-Status</primary><secondary>des Compilers</secondary></indexterm><function>cli.run</function> ist eine einzige lange Prozedur, die die
       Stufen der Reihe nach durchläuft und beim Ersten aufhört, was verlangt
       ist oder schiefgeht. Sie liest die Datei, parst sie, lässt den
       <literal>Modeler</literal>, der dabei die Pakete lädt, das Modell bauen,
       legt einen Planner an, registriert bei ihm die Pakete des Modells und
-      lässt ihn planen; sie gibt die Berichte aus, die auch bei einem
-      gescheiterten Kompiliervorgang erscheinen sollen, dann die Diagnosen des
+      lässt ihn planen; sie gibt die Berichte aus, die auch bei einer
+      gescheiterten Kompilierung erscheinen sollen, dann die Diagnosen des
       Planners; sie lässt die Reinheitsprüfung laufen, schreibt eine
       Schnittstelle, wenn eine verlangt ist, und gibt die Berichte über
       Schleifen aus. Danach nimmt sie einen von fünf Ausgängen: die Tests von
@@ -224,12 +225,12 @@
       (<option>-c</option>) oder als Objektdatei, die gelinkt wird. Die Stufen
       selbst sind das Thema von <xref linkend="dev-modeler"/>,
       <xref linkend="dev-planner"/> und <xref linkend="dev-emitter"/>.</para>
-    <para>Der Status sagt, wie weit der Kompiliervorgang gekommen ist:</para>
+    <para>Der Status sagt, wie weit die Kompilierung gekommen ist:</para>
     <informaltable>
       <tgroup cols="2">
         <colspec colwidth="1*"/><colspec colwidth="9*"/>
         <thead>
-          <row><entry>Status</entry><entry>was den Kompiliervorgang beendet hat</entry></row>
+          <row><entry>Status</entry><entry>was die Kompilierung beendet hat</entry></row>
         </thead>
         <tbody>
           <row><entry>1</entry><entry>eine falsche Option, keine Eingabedatei, eine Datei, die sich nicht lesen lässt oder leer ist, <option>--library</option> für eine Zielplattform, für die es das nicht gibt, eine Schnittstelle, die sich nicht schreiben ließ; bei <command>scaly test</command> ein fehlgeschlagener Test</entry></row>
@@ -245,8 +246,8 @@
         </tbody>
       </tgroup>
     </informaltable>
-    <para>Bei <option>--jit</option> und <option>--run</option> endet ein
-      gelungener Kompiliervorgang mit dem, was das Programm oder die Funktion
+    <para>Bei <option>--jit</option> und <option>--run</option> endet eine
+      gelungene Kompilierung mit dem, was das Programm oder die Funktion
       zurückgegeben hat; ein Status aus dieser Tabelle kann dort also auch der
       des Programms selbst sein.</para>
 
@@ -274,9 +275,9 @@
         (<function>cli.runtime_archive_path</function>:
         <filename role="made">lib/libscaly.a</filename> in dem Verzeichnis, das
         <envar>SCALY_HOME</envar> nennt, sonst
-        <filename role="made">/tmp/libscaly.a</filename>, und
-        <filename role="made">libscaly.lib</filename> bei einer
-        Windows-Zielplattform; wie dieses Archiv entsteht, steht in
+        <filename role="made">/tmp/libscaly.a</filename>; bei einer Windows-Zielplattform
+        <filename role="made">libscaly.lib</filename>, ohne die Variable
+        im Verzeichnis der temporären Datei; wie dieses Archiv entsteht, steht in
         <xref linkend="dev-building"/>). Bei <command>scaly build</command>
         (<property>Options.tool_build</property>) gibt es kein Archiv: Die
         Kommandozeile nennt die Objektdateien aller Pakete, die das Programm
@@ -428,7 +429,7 @@ the language server scalyls.</screen>
           <function>Modeler.project_base</function> – dem Verzeichnis, in dem
           das Programm läuft, sofern nicht <envar>SCALY_PROJECT</envar> ein
           anderes nennt; das tut nur <command>scaly publish</command>, für die
-          Dauer eines Kompiliervorgangs
+          Dauer einer Kompilierung
           (<xref linkend="dev-cli-publish"/>);</para></listitem>
         <listitem><para>bei einer Deklaration, die eine Quelle nennt, das, was
           von dort geholt wurde:
@@ -455,8 +456,8 @@ the language server scalyls.</screen>
         vorher <function>Modeler.select_versions</function>: Die Routine liest
         jede Deklaration, die von der Wurzeldatei aus zu erreichen ist, und von
         jedem Paket bleibt je Versionslinie die höchste Version. Das Werkzeug
-        lässt sich diese Auswahl für ein Programm geben und reicht sie an jeden
-        Kompiliervorgang weiter, den es für ein Paket startet
+        lässt sich diese Auswahl für ein Programm geben und reicht sie an jede
+        Kompilierung weiter, die es für ein Paket startet
         (<property>Options.selected_versions</property>). Wie der Lader ein
         gefundenes Paket liest – über seine Schnittstelle im Cache oder aus
         seinen Quellen –, ist das Thema von
@@ -479,7 +480,7 @@ the language server scalyls.</screen>
         Pakete liegt und keine Wurzeldatei enthält, ruft sie
         <function>tool.fetch_package</function> auf; danach macht sie mit der
         Wurzeldatei dieses Pakets weiter. Eine Liste der schon gelesenen
-        Wurzeldateien sorgt dafür, dass der Gang ein Ende hat.</para>
+        Wurzeldateien sorgt dafür, dass der Durchlauf ein Ende hat.</para>
       <para><function>tool.fetch_package</function> legt ein Paket allein
         mit <command>git</command> ab. Ein Aufruf, der aus einem
         benennbaren Grund scheitern kann, geht über
@@ -499,14 +500,14 @@ the language server scalyls.</screen>
           steht, wird noch einmal geholt, aus dem Commit ihrer Zeile; eine, die
           nicht in ihr steht, wird von der Spitze
           genommen.</para></listitem>
-        <listitem><para>Der git-Tree von
+        <listitem><para>Der Git-Tree von
           <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
           in diesem Commit wird abgefragt. Eine veröffentlichte Version,
-          deren git-Tree nicht der ist, den ihre Zeile nennt, wird
+          deren Git-Tree nicht der ist, den ihre Zeile nennt, wird
           abgelehnt. Ebenso eine Version, die hier schon einmal mit einem
-          anderen git-Tree geholt wurde: Die Datei
+          anderen Git-Tree geholt wurde: Die Datei
           <filename role="made"><replaceable>Version</replaceable>.fetched</filename>
-          neben dem Verzeichnis enthält den Commit, den git-Tree, die Quelle
+          neben dem Verzeichnis enthält den Commit, den Git-Tree, die Quelle
           und die Angabe, ob die Version veröffentlicht war.</para></listitem>
         <listitem><para>Das eine Verzeichnis wird in eine eigens dafür
           angelegte Arbeitskopie ausgecheckt und durch Umbenennen an seine
@@ -540,7 +541,7 @@ the language server scalyls.</screen>
         mit einer Endung, und der Schlüssel besteht aus sechzehn
         hexadezimalen Ziffern. Nach <command>scaly build</command> für ein
         Programm, das nur die Standardbibliothek benutzt, enthält der Cache
-        auf einem Mac mit Apple Silicon:</para>
+        auf einem Mac mit Apple-Chip:</para>
       <screen>scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-eio.c.o
 scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-fcontext_arm64.S.o
 scaly-0.2.1-744fb3e24df94b3a-scaly-gpu-gpu_darwin.c.o
@@ -787,7 +788,7 @@ test test_greeting ... ok
       <para><indexterm significance="preferred"><primary><function>tool.next_version</function></primary></indexterm><function>tool.next_version</function> beginnt die nächste Version eines
         Pakets in dem Repository, in dem es läuft (wann sie fällig ist,
         steht in <xref linkend="dev-packages-versions"/>). Mit Status 2
-        lehnt es ein Verzeichnis ab, das in keinem git-Repository liegt oder
+        lehnt es ein Verzeichnis ab, das in keinem Git-Repository liegt oder
         nicht dessen Wurzel mit
         <filename role="made">packages/<replaceable>Paket</replaceable></filename>
         darin ist; und mit Status 1 einen Paketnamen, der kein einfacher
@@ -843,11 +844,11 @@ test test_greeting ... ok
         <listitem><para><emphasis>Nichts Veröffentlichtes hat sich
           geändert.</emphasis> Für jedes Paket wird die Liste an der Spitze des
           Remotes mit <command>git show</command> gelesen, und jede ihrer
-          Zeilen muss mit demselben Commit und demselben git-Tree in der
+          Zeilen muss mit demselben Commit und demselben Git-Tree in der
           hiesigen Liste stehen
           (<function>tool.published_field</function>). Und jede Version, die
           die hiesige Liste nennt und deren Verzeichnis noch im Quellbaum
-          liegt, muss in einem Commit stehen, der git-Tree sein, den ihre Zeile
+          liegt, muss in einem Commit stehen, der Git-Tree sein, den ihre Zeile
           nennt (<command>git rev-parse</command>), und darf keine Änderung
           enthalten, die in keinem Commit steht. Jeder Verstoß ergibt eine
           Zeile; schon einer beendet den Befehl mit
@@ -886,7 +887,7 @@ test test_greeting ... ok
         <listitem><para>Die Version davor kann den Quellbaum verlassen haben.
           Dann wird ihr Commit aus ihrer Zeile genommen, mit
           <command>git worktree add</command> daneben ausgecheckt und
-          anschließend wieder entfernt; und für diesen einen Kompiliervorgang
+          anschließend wieder entfernt; und für diese eine Kompilierung
           nennt <envar>SCALY_PROJECT</envar> diese Arbeitskopie, damit die
           Pakete, die die alte Version deklariert, im Quellbaum ihrer Zeit
           gesucht werden und nicht in einem, der inzwischen weiter
@@ -905,7 +906,7 @@ test test_greeting ... ok
         <function>tool.publish_write</function>, dass unter
         <filename>packages/</filename> nichts liegt, was in keinem Commit
         steht, hängt an jede Liste die Zeile aus Version, aktuellem Commit und
-        git-Tree des Verzeichnisses an, legt für die Listen einen Commit an und
+        Git-Tree des Verzeichnisses an, legt für die Listen einen Commit an und
         lädt ihn zum Remote hoch. Scheitert das Hochladen, so ist die Liste hier
         in einem Commit festgehalten, und die Meldung sagt das.</para>
     </section>
@@ -918,7 +919,7 @@ test test_greeting ... ok
       Zeile und so viele weitere, wie es braucht, um ihre geschweiften, runden
       und eckigen Klammern zu schließen (<function>repl.read_entry</function>,
       <function>repl.open_count</function>), und dann so viele weitere, wie nötig
-      sind, bis der Parser nicht mehr ganz am Ende des Textes stehen bleibt
+      sind, bis der Parser nicht mehr ganz am Ende des Texts stehen bleibt
       (<function>repl.incomplete</function>) – der Kopf einer Funktion wartet
       also auf ihren Rumpf. Eine Eingabe, die mit einem Doppelpunkt beginnt,
       ist ein Befehl (<function>repl.command</function>); keine Anweisung in
@@ -1005,7 +1006,10 @@ test test_greeting ... ok
       und den Cache sucht. Der <literal>Modeler</literal> liest noch eine
       weitere, wenn er ein Paket lädt,
       <envar>SCALY_REQUIRE_INTERFACES</envar>; <xref linkend="dev-packages"/>
-      erklärt sie. Die übrigen Module des Compilers lesen eigene Schalter, mit
+      erklärt sie. In einer anderen,
+      <envar>SCALY_INTERFACE_ORIGINS</envar>, hält er für den eigenen Prozess
+      fest, für welches Verzeichnis eine Schnittstelle steht. Die übrigen
+      Module des Compilers lesen eigene Schalter, mit
       denen sich etwas ausprobieren oder verfolgen lässt.</para>
     <informaltable>
       <tgroup cols="2">
@@ -1035,7 +1039,7 @@ test test_greeting ... ok
     <title>Was gelten muss</title>
 
     <section xml:id="dev-cli-one-door">
-      <title>Jeder Kompiliervorgang geht durch <function>cli.run</function>, mit einem <classname>Options</classname></title>
+      <title>Jede Kompilierung geht durch <function>cli.run</function>, mit einem <classname>Options</classname></title>
       <para>Ein Befehl des Werkzeugs, der den Compiler braucht, legt ein
         <classname>Options</classname> an, belegt die Felder, auf die es ihm
         ankommt, und ruft <function>cli.run</function> auf; den Planner oder
@@ -1079,7 +1083,7 @@ test test_greeting ... ok
 
     <section xml:id="dev-cli-key-all">
       <title>Alles, was das kompilierte Paket verändert, geht in seinen Schlüssel im Cache ein</title>
-      <para>Ist der Name eines Eintrags im Cache gefunden, wird der Eintrag nie
+      <para><indexterm><primary>Schlüssel des Build-Caches</primary></indexterm>Ist der Name eines Eintrags im Cache gefunden, wird der Eintrag nie
         mehr angesehen: Es gibt keinen Zeitstempel und keine Prüfung seines
         Inhalts. In den Schlüssel muss deshalb alles eingehen, wovon die
         Objektdatei abhängt – der Compiler, die Zielplattform, die
@@ -1133,7 +1137,7 @@ test test_greeting ... ok
         seinen Namen und seine Versionslinie; bei Scaly-Code, den diese
         Kennzeichnung erfasst, kommt das deshalb nicht vor.
         <function>tool.check_definitions</function> ist das Netz darunter.
-        Es liest die Liste, die jeder Kompiliervorgang eines Pakets neben
+        Es liest die Liste, die jede Kompilierung eines Pakets neben
         die Objektdatei schreibt (<property>Options.defs_file</property>:
         Zeilen, die mit <literal>g</literal> beginnen, nennen die
         generischen Funktionen, die anderen die definierten Symbole), lässt
@@ -1192,8 +1196,8 @@ test test_greeting ... ok
     </section>
 
     <section xml:id="dev-cli-fetched-same">
-      <title>Eine noch einmal geholte Version ist derselbe git-Tree wie zuvor</title>
-      <para>In den Angaben neben einem geholten Verzeichnis steht der git-Tree,
+      <title>Eine noch einmal geholte Version ist derselbe Git-Tree wie zuvor</title>
+      <para>In den Angaben neben einem geholten Verzeichnis steht der Git-Tree,
         der geholt wurde, und <function>tool.fetch_package</function> lehnt es
         ab, wenn ein zweites Holen einen anderen bringt, und nennt beide
         Commits. Sonst käme eine veröffentlichte Version, die jemand doch noch
@@ -1242,7 +1246,7 @@ test test_greeting ... ok
         Pfad ausschreibt. Zwei Arten von Dateien enthalten einen solchen Pfad
         und müssen ihn behalten: eine Liste veröffentlichter Versionen, deren
         Zeilen sich nicht ändern, und eine Datei in einer veröffentlichten
-        Version eines anderen Pakets, deren git-Tree sonst nicht mehr der wäre,
+        Version eines anderen Pakets, deren Git-Tree sonst nicht mehr der wäre,
         den ihre Zeile nennt (<xref linkend="dev-packages-published"/>).
         <function>tool.is_frozen_file</function> nennt beide. Ein Pfad, den der
         Befehl nicht umschreiben kann – einer, der mit einer Variablen gebildet
@@ -1287,7 +1291,7 @@ test test_greeting ... ok
 
     <section xml:id="dev-cli-windows-line">
       <title>Ein Flag der Linkzeile wird zweimal geschrieben, und eine Zeile mit Anführungszeichen bekommt auf einem Host mit Windows ein weiteres Paar</title>
-      <para>Die Kommandozeile, mit der <function>cli.run</function> linkt, wird
+      <para><indexterm><primary>Anführungszeichen in einer Kommandozeile von Windows</primary></indexterm>Die Kommandozeile, mit der <function>cli.run</function> linkt, wird
         für zwei Linker gebaut, und jedes Flag hat neben seiner Schreibweise
         für <command>clang</command> eine für den Linker der Build Tools: Ein
         Flag, das für den einen hinzukommt, ist auch für den anderen fällig
@@ -1371,7 +1375,7 @@ SCALY_CC=$PWD/cc scaly build program.scaly</programlisting>
         Sitzung endet. Der Teil <literal>repl</literal> von
         <filename>tests/tool/run.sh</filename> sichert die ersten beiden: In
         <filename>tests/tool/repl.session</filename>, ausgeführt mit gesetztem
-        <envar>SCALY_POISON</envar>, füllt eine spätere Eingabe ein
+        <envar>SCALY_POISON</envar> (<xref linkend="dev-memory-poison"/>), füllt eine spätere Eingabe ein
         <classname>Array</classname>, das eine frühere gebunden hat, und ein
         <classname>String</classname> wird nach der Eingabe gezeigt, die ihn
         angelegt hat. Das dritte sichert kein Test.</para>
@@ -1425,11 +1429,11 @@ SCALY_CC=$PWD/cc scaly build program.scaly</programlisting>
       <command>clang</command> und <command>llvm-profdata</command> von LLVM
       und dessen Laufzeitsystem für Profile für <literal>pgo</literal>;
       <command>python3</command> und ein Pseudoterminal für
-      <literal>repl-pty</literal>; einen Mac mit Apple Silicon und Rosetta,
+      <literal>repl-pty</literal>; einen Mac mit Apple-Chip und Rosetta,
       oder Windows, für <literal>target</literal>; Windows für
       <literal>bare</literal> und <literal>spaced-scratch</literal>;
       <literal>export</literal> wird unter Windows übersprungen. Am Ende steht
-      eine Zeile, die zählt, was bestanden und was fehlgeschlagen ist, und
+      eine Zeile, die zählt, was gelungen und was fehlgeschlagen ist, und
       darunter wird jeder Fehlschlag genannt. Wie die Suiten zusammen
       laufen, steht in <xref linkend="dev-testing"/>.</para>
   </section>

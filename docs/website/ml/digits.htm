@@ -129,7 +129,7 @@ $ cd ..</pre>
 <figure class="informalequation">
 <div class="math"><math display="block"><mo>−</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>−</mo><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mo>∑</mo><mrow><mi>k</mi></mrow></msub><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mo stretchy="false">)</mo></mrow></math></div>
 </figure>
-<p class="para">Derived by <span class="inlineequation"><math><msub><mi>z</mi><mi>j</mi></msub></math></span>, the first part gives −1 if <span class="inlineequation"><math><mi>j</mi></math></span> is the right
+<p class="para">Differentiated by <span class="inlineequation"><math><msub><mi>z</mi><mi>j</mi></msub></math></span>, the first part gives −1 if <span class="inlineequation"><math><mi>j</mi></math></span> is the right
       digit, and 0 otherwise; the second gives <span class="inlineequation"><math><msub><mi>p</mi><mi>j</mi></msub></math></span>, the derivative of
       the logarithm times that of <span class="inlineequation"><math><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></math></span>. With <span class="inlineequation"><math><msub><mi>y</mi><mi>j</mi></msub></math></span> equal to 1 at the
       place of the right digit and 0 elsewhere, exactly the row
@@ -208,7 +208,7 @@ $ cd ..</pre>
       each picture with a random one at its place or before it.
       <code class="literal">learn</code> <span id="digits-batches-indexterm-6" class="indexterm"></span><span id="digits-batches-indexterm-7" class="indexterm"></span>takes a batch's rows out and takes a step
       with them. It is a procedure of its own so that the batch and the
-      step's entries go with its page, like the report in chapter 3. <span id="digits-batches-indexterm-8" class="indexterm"></span><span id="digits-batches-indexterm-9" class="indexterm"></span>The
+      step's entries go with its page, like the report in chapter 3 (<a class="xref" href="matrices.htm#matrices-memory">Section 3.3</a>). <span id="digits-batches-indexterm-8" class="indexterm"></span><span id="digits-batches-indexterm-9" class="indexterm"></span>The
       step itself is the one of chapter 4, with a hidden layer of 128
       neurons and ten outputs:</p>
 <pre class="programlisting fragment">
@@ -271,7 +271,7 @@ $ cd ..</pre>
       matrix products <span class="inlineequation"><math><msub><mi>G</mi><mi>C</mi></msub><msup><mi>B</mi><mi>T</mi></msup></math></span> and <span class="inlineequation"><math><msup><mi>A</mi><mi>T</mi></msup><msub><mi>G</mi><mi>C</mi></msub></math></span>, each a function that fills a
       new matrix, and <code class="literal">add_to</code> adds them to the entry. That
       way Scaly sees that every round of their loops fills a row of its own,
-      and spreads them over the cores. Written as in chapter 4, through the
+      and spreads them over the cores. Written as in chapter 4 (<a class="xref" href="tape.htm#tape-back">Section 4.2</a>), through the
       reference, they ran one after the other.</p>
 </section>
 <section id="digits-learned" class="section">

@@ -102,8 +102,8 @@
 <p class="para"><span id="ref-images-kinds-indexterm-4" class="indexterm"></span>Das PDF gibt zu einem Bild seine Pixel an und ob diese grau sind,
       aus Rot, Grün und Blau bestehen oder aus den vier Druckfarben, und
       sonst nichts. Ein Farbprofil und ein Gammawert, die eine Datei
-      enthält, werden darin nicht genannt – bei einem PNG bleiben sie
-      zurück wie alles außer den Bildzeilen und der Palette –, und ebenso
+      enthält, werden darin nicht genannt – bei einem PNG fallen sie
+      weg wie alles außer den Bildzeilen und der Palette –, und ebenso
       wenig die Auflösung, die <code class="function">resolution</code> für das
       Programm liest.</p>
 </section>
@@ -184,12 +184,14 @@
       Transparenzwerte noch einmal etwa ebenso viele.</p>
 <p class="para">Ein Bild, das in jedem Pixel deckend ist, bekommt keine weiche
       Maske. Ein Bild, dessen Bildzeilen sich beim Dekodieren als
-      beschädigt erweisen, hält die Datei nicht auf: Es wird als ein Bild
+      beschädigt erweisen, verhindert die Datei nicht: Es wird als ein Bild
       geschrieben, das ganz und gar durchsichtig ist, und zeigt
       nichts.</p>
 <p class="para"><span id="ref-images-alpha-indexterm-5" class="indexterm"></span>Die Transparenz, die ein PNG mit einer Palette einzelnen Farben der
       Palette geben kann, wird nicht gelesen: Ein solches Bild wird
-      angenommen, und alle seine Farben sind deckend.</p>
+      angenommen, und alle seine Farben sind deckend. Ebenso wenig wird die eine Farbe
+      gelesen, die ein PNG in Grau oder in Farbe ohne Alphakanal als
+      durchsichtig angeben kann.</p>
 </section>
 <section id="ref-images-pdf" class="section">
 <h2 class="title"><span class="label">13.4. </span>Ein PDF als Bild</h2>
@@ -214,8 +216,8 @@
       (<a class="xref" href="ref-document.html#ref-document-form-turn">Abschnitt 9.7.10</a>).</p>
 <p class="para"><span id="ref-images-pdf-indexterm-4" class="indexterm"></span>Manche Programme speichern eine Änderung, indem sie etwas an die
       Datei anhängen: Ein Objekt wird an ihrem Ende noch einmal
-      geschrieben, unter derselben Nummer. Es zählt das letzte Objekt mit
-      einer Nummer; die Seite wird also so genommen, wie sie nach der
+      geschrieben, unter derselben Nummer. Von mehreren Objekten mit
+      derselben Nummer zählt das letzte; die Seite wird also so genommen, wie sie nach der
       Änderung ist.</p>
 <p class="para">Das Paket liest PDF-Dateien nur so weit, wie es hierfür nötig ist,
       und nicht jede Datei:</p>

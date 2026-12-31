@@ -144,7 +144,7 @@
       aufgelistet wurden (<literal>find</literal>), wie viele Dateien gelesen
       und gehasht wurden (<literal>read</literal>), wie oft die Symbole einer
       Datei übernommen wurden, ohne die Datei zu lesen, weil dieselbe Anfrage
-      sie sich schon angesehen hatte (<literal>fresh</literal>), wie viele Male
+      sie sich schon angesehen hatte (<literal>fresh</literal>), wie oft
       die Symbole einer Datei nach einer Signatur durchsucht wurden
       (<literal>sigscan</literal>) und wie viele Kilobyte davon
       (<literal>scanKB</literal>).</para>
@@ -164,7 +164,7 @@
 
   <section xml:id="dev-lsp-exchange">
     <title>Ein Austausch</title>
-    <para>Der Server lässt sich von Hand steuern: Eine Nachricht besteht aus
+    <para><indexterm><primary>Language Server Protocol</primary></indexterm>Der Server lässt sich von Hand steuern: Eine Nachricht besteht aus
       einer Kopfzeile <literal>Content-Length:</literal> mit der Anzahl der
       Bytes, einer leeren Zeile, beide mit Wagenrücklauf und Zeilenvorschub
       beendet, und dem JSON. Es folgt, was ein installierter Server einem
@@ -275,7 +275,7 @@
         <listitem>
           <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename></primary></indexterm>Das mit Abstand größte Modul. Hier steht alles,
             was ohne einen Plan aus dem Syntaxbaum oder aus den Bytes des
-            Textes beantwortet wird: Gliederung, Hover-Anzeige, Definition und
+            Texts beantwortet wird: Gliederung, Hover-Anzeige, Definition und
             Typdefinition, Referenzen, Hervorhebungen und Umbenennen,
             Vervollständigung, Signaturhilfe, Bereiche zum Einklappen und zum
             Auswählen, die Aufrufhierarchie, die Tokens für das Einfärben, die
@@ -473,13 +473,13 @@
           <row>
             <entry>Diagnosen (unaufgefordert gesendet)</entry>
             <entry><literal>d</literal></entry>
-            <entry>für den Syntaxfehler: Parsen des Textes; für den Rest: ein Plan – der Wurzeldatei des Pakets, aus den Dateien gelesen, wenn das Dokument ein Modul eines Pakets ist, sonst des Textes (<function>diagnostics.publish_diagnostics</function>)</entry>
+            <entry>für den Syntaxfehler: Parsen des Texts; für den Rest: ein Plan – der Wurzeldatei des Pakets, aus den Dateien gelesen, wenn das Dokument ein Modul eines Pakets ist, sonst des Texts (<function>diagnostics.publish_diagnostics</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
             <entry><literal>textDocument/documentSymbol</literal></entry>
             <entry><literal>s</literal></entry>
-            <entry>Parsen des reparierten Textes (<function>symbols.document_symbols</function>)</entry>
+            <entry>Parsen des reparierten Texts (<function>symbols.document_symbols</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
@@ -491,7 +491,7 @@
           <row>
             <entry><literal>textDocument/definition</literal></entry>
             <entry><literal>g</literal></entry>
-            <entry>Parsen des Textes; dann das Symbolverzeichnis der Dateien unter dem Verzeichnis des Dokuments, dann das der Verzeichnisse der Pakete (<function>symbols.definition_workspace_packed</function>)</entry>
+            <entry>Parsen des Texts; dann das Symbolverzeichnis der Dateien unter dem Verzeichnis des Dokuments, dann das der Verzeichnisse der Pakete (<function>symbols.definition_workspace_packed</function>)</entry>
             <entry>workspace</entry>
           </row>
           <row>
@@ -515,7 +515,7 @@
           <row>
             <entry><literal>textDocument/completion</literal></entry>
             <entry><literal>c</literal></entry>
-            <entry>hinter einem Punkt die Member des Konzepts, zu dem der Empfänger gehört, sonst das, was die Datei deklariert, was an der Schreibmarke im Gültigkeitsbereich liegt, und die Schlüsselwörter; Parsen des reparierten Textes, der unveränderte Text für den Empfänger, der gerade getippt wird, ein Plan, wenn nur der Planner den Typ des Empfängers bestimmen kann (<function>symbols.completion_packed</function>)</entry>
+            <entry>hinter einem Punkt die Member des Konzepts, zu dem der Empfänger gehört, sonst das, was die Datei deklariert, was an der Schreibmarke im Gültigkeitsbereich liegt, und die Schlüsselwörter; Parsen des reparierten Texts, der unveränderte Text für den Empfänger, der gerade getippt wird, ein Plan, wenn nur der Planner den Typ des Empfängers bestimmen kann (<function>symbols.completion_packed</function>)</entry>
             <entry>completion</entry>
           </row>
           <row>
@@ -527,7 +527,7 @@
           <row>
             <entry><literal>textDocument/signatureHelp</literal></entry>
             <entry><literal>f</literal></entry>
-            <entry>Parsen des Textes für den Aufruf, der die Schreibmarke umgibt; die Deklaration der Routine aus dem Text oder dem Symbolverzeichnis (<function>symbols.signature_packed</function>)</entry>
+            <entry>Parsen des Texts für den Aufruf, der die Schreibmarke umgibt; die Deklaration der Routine aus dem Text oder dem Symbolverzeichnis (<function>symbols.signature_packed</function>)</entry>
             <entry>workspace</entry>
           </row>
           <row>
@@ -539,19 +539,19 @@
           <row>
             <entry><literal>textDocument/foldingRange</literal></entry>
             <entry><literal>o</literal></entry>
-            <entry>Parsen des reparierten Textes (<function>symbols.folding_ranges</function>)</entry>
+            <entry>Parsen des reparierten Texts (<function>symbols.folding_ranges</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
             <entry><literal>textDocument/selectionRange</literal></entry>
             <entry><literal>e</literal></entry>
-            <entry>ein Gang durch die Klammern des Textes (<function>symbols.selection_ranges_packed</function>)</entry>
+            <entry>ein Durchlauf durch die Klammern des Texts (<function>symbols.selection_ranges_packed</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
             <entry><literal>textDocument/formatting</literal></entry>
             <entry><literal>m</literal></entry>
-            <entry>ein Scan der Tokens des Textes (<function>format.format_edits</function>)</entry>
+            <entry>ein Scan der Tokens des Texts (<function>format.format_edits</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
@@ -563,7 +563,7 @@
           <row>
             <entry><literal>textDocument/codeLens</literal></entry>
             <entry><literal>z</literal></entry>
-            <entry>der Pfad und Parsen des Textes für vier Familien; ein einziger Plan – der Wurzeldatei des Pakets, aus den Dateien, oder des Textes – für die anderen drei (<function>codelens.lenses</function>)</entry>
+            <entry>der Pfad und Parsen des Texts für vier Familien; ein einziger Plan – der Wurzeldatei des Pakets, aus den Dateien, oder des Texts – für die anderen drei (<function>codelens.lenses</function>)</entry>
             <entry>analyze</entry>
           </row>
           <row>
@@ -611,7 +611,7 @@
       installierter Server setzt <envar>SCALY_HOME</envar> beim Start für
       sich selbst, wenn die Variable nicht gesetzt ist und die Pakete neben
       dem Programm liegen (<function>cli.adopt_home</function>, die Regel
-      des Compilers selbst). Der Gang durch die Verzeichnisse
+      des Compilers selbst). Der Durchlauf durch die Verzeichnisse
       (<function>symbols.list_scaly_files</function>) nimmt jede
       <filename role="made">.scaly</filename>-Datei mit, aber nichts unter
       einem Verzeichnis namens <filename role="made">interface</filename>,
@@ -769,7 +769,7 @@
       <varlistentry>
         <term>Eine Spalte ist eine Anzahl von Bytes</term>
         <listitem>
-          <para><function>symbols.position_to_offset</function> geht zur Zeile
+          <para><indexterm><primary>Spalten, vom Sprachserver in Bytes gezählt</primary></indexterm><function>symbols.position_to_offset</function> geht zur Zeile
             und von dort um <literal>character</literal> Bytes vorwärts, und
             die Positionen in den Antworten entstehen auf dieselbe Weise, mit
             einer Ausnahme: Der Formatierer zählt die Stelle, an der der
@@ -808,7 +808,7 @@
         <listitem>
           <para><indexterm><primary>Diagnosen</primary><secondary>der gespeicherten Dateien</secondary></indexterm>Nur der Syntaxfehler gilt für den Text im Editor. Alle
             anderen kommen aus dem Plan der Wurzeldatei, der die Dateien
-            liest: Ihre Zeilen sind die des gespeicherten Textes und können
+            liest: Ihre Zeilen sind die des gespeicherten Texts und können
             neben der falschen Zeile stehen, bis die Datei gespeichert wird,
             und was getippt und nicht gespeichert ist, wird nicht geprüft. Von
             mehreren Syntaxfehlern wird nur der erste gemeldet.</para>
@@ -981,7 +981,7 @@
         auf „drei Referenzen“ deshalb auch die Deklarationen in den Dateien
         ihrer Nachbarn mit, jede davon zu Recht. Ein solcher Fehlschlag ist
         kein Fehler des Servers; er zeigt sich nur auf einem System, auf dem
-        der Gang durch die Dateien die Nachbarn findet, und weil der erste
+        der Durchlauf durch die Dateien die Nachbarn findet, und weil der erste
         fehlgeschlagene Block den Lauf beendet, verdeckt er jede Prüfung,
         die danach kommt. Ein neuer Block nimmt ein Verzeichnis, das kein
         anderer hat.</para>
@@ -1010,7 +1010,7 @@
         <filename role="made">../dazzle</filename>). Gibt es keine, und ebenso
         unter Windows, wo der Stack beim Linken des Programms festgelegt wird,
         gibt sie eine Zeile <literal>SKIP</literal> aus und zählt als
-        bestanden.</para>
+        gelungen.</para>
     </section>
 
     <section xml:id="dev-lsp-must-root">
@@ -1043,7 +1043,7 @@
       <title>Eine Stelle aus dem Plan einer Wurzeldatei ist eine Stelle in der gespeicherten Datei</title>
       <para>Der Modeler liest die Module einer Wurzeldatei aus den Dateien.
         Jeder Offset in einem solchen Plan zählt also die Bytes des
-        gespeicherten Textes, während die Position einer Anfrage den Text im
+        gespeicherten Texts, während die Position einer Anfrage den Text im
         Editor zählt. Die beiden sind nur gleich, solange nichts ungespeichert
         ist. Wer den Plan einer Wurzeldatei benutzt, muss festlegen, was er
         tut, wenn sie sich unterscheiden, und die drei Antworten, die es
@@ -1090,7 +1090,7 @@
     <section xml:id="dev-lsp-must-repair">
       <title>Eine Anfrage, die nur liest, repariert den Text; eine, die ihn schreibt oder über ihn meldet, tut es nicht</title>
       <para><indexterm significance="preferred"><primary>Reparatur beim Parsen</primary></indexterm>Ein Text mit einer einzigen unfertigen Zeile lässt sich nicht
-        parsen, und das ist der gewöhnliche Zustand eines Textes, der gerade
+        parsen, und das ist der gewöhnliche Zustand eines Texts, der gerade
         getippt wird. Deshalb parst jeder Zweig des Workers, der durch Parsen
         antwortet und nichts ändert, den Text, den
         <function>symbols.repaired_source</function> liefert: Die Zeile, auf die der
@@ -1167,14 +1167,14 @@
         nach einer Definition, wenn nichts den Namen definiert
         (<function>symbols.find_definition_in_dir</function>,
         <function>symbols.def_kind_in_ws_blob</function>). Eine neue Suche,
-        die den ersten Treffer nimmt, liegt auf dem einen System richtig und
+        die die erste Fundstelle nimmt, liegt auf dem einen System richtig und
         auf dem anderen falsch. Die Prüfung <literal>lsp module-vs-define
         definition</literal> sichert dieselbe Regel für ihren anderen Fall:
         Eine Anweisung <literal>module</literal> mit diesem Namen, in einer
         Datei, die vor der Datei mit der Definition aufgelistet wird, ist
         nur dann die Antwort, wenn nichts den Namen definiert. Für die Regel
         über die Variante gibt es in der Suite keine Prüfung. Wegen
-        derselben Art von Fehler folgt der Gang einem symbolischen Link,
+        derselben Art von Fehler folgt der Durchlauf einem symbolischen Link,
         wenn dieser die Wurzel ist, die ihm übergeben wurde – ein
         Arbeitsbereich, der über einen solchen Link geöffnet ist, würde
         sonst keine einzige Datei auflisten, und jede Antwort über mehrere
@@ -1267,7 +1267,7 @@
         den Server gebaut hat, startet den Server deshalb neu, bevor er sich
         eine Antwort ansieht, in Visual Studio Code mit dem Befehl
         <guimenuitem>Scaly: Restart Language Server</guimenuitem>
-        (Sprachserver neu starten).</para>
+        (Sprachserver neu starten; <xref linkend="dev-editors-vscode-server"/>).</para>
       <para>Sonst sind die Antworten die des alten Compilers, und sie sehen
         aus wie jede andere: eine Diagnose, die es nach den Quellen nicht mehr
         gibt, eine Definition, gefunden nach der Regel, die gerade geändert
@@ -1280,7 +1280,7 @@
         erkennen; sie ist die des Pakets
         (<xref linkend="dev-lsp-must-version"/>) und bleibt von einem Build
         zum nächsten gleich. Kein Test sichert das. Hängt eine Entscheidung an
-        einer Antwort des Servers, so wird sie an der Quelle geprüft.</para>
+        einer Antwort des Servers, so wird sie am Quelltext geprüft.</para>
     </section>
   </section>
 
@@ -1340,7 +1340,7 @@
       <listitem>
         <para>Eine Prüfung liest die Standardfehlerausgabe des Servers. Ein
           Abbruch ist eine wohlgeformte leere Antwort, und eine Prüfung auf
-          „keine Diagnosen“ wäre damit bestanden; deshalb schlägt die erste
+          „keine Diagnosen“ gelänge damit; deshalb schlägt die erste
           Prüfung fehl, wenn die Fehlerausgabe meldet, dass eine Anfrage ihr
           Budget überschritten hat, und wenn ein Frame ausbleibt, gibt sie
           Zeilen aus, die mit <literal>STALL</literal> beginnen: wie lange sie
@@ -1369,7 +1369,7 @@
       <envar>SCALYLS_BUDGET_MS</envar>, die Prüfung des Stacks, indem sie den
       Server unter einer kleinen Grenze startet, die Prüfung des Links, indem
       sie einen anlegt. Eine Prüfung für einen neuen Fehler dieser Art wird
-      ebenso gebaut; sonst ist sie auf dem Rechner bestanden, auf dem sie
+      ebenso gebaut; sonst gelingt sie auf dem Rechner, auf dem sie
       geschrieben wurde, und sagt nichts über den nächsten.</para>
   </section>
 </chapter>

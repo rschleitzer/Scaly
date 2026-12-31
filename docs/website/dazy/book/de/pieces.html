@@ -121,7 +121,7 @@
 <td class="entry">Editor, Ansicht</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">words.mjs</code>, <code class="filename">find.mjs</code></td>
-<td class="entry"><code class="code">words</code>: das Menü eines falsch geschriebenen Wortes; <code class="code">finder</code>: die Leiste zum Suchen und Ersetzen</td>
+<td class="entry"><code class="code">words</code>: das Menü eines falsch geschriebenen Worts; <code class="code">finder</code>: die Leiste zum Suchen und Ersetzen</td>
 <td class="entry">Editor, Ansicht</td>
 </tr>
 </tbody>
@@ -143,7 +143,7 @@
       nennt:</p>
 <pre class="screen">
 <kbd class="userinput">web/build.sh <var class="replaceable">directory</var></kbd></pre>
-<p class="para">schreibt <code class="filename">core.wasm</code> und daneben
+<p class="para">schreibt <code class="filename">core.wasm</code> und daneben unter anderem
       <code class="filename">core.mjs</code>, <code class="filename">library.mjs</code>,
       <code class="filename">wasi.mjs</code>, <code class="filename">editor.mjs</code>,
       <code class="filename">geometry.mjs</code>,
@@ -322,7 +322,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 </div>
 <div class="varlistentry">
 <dt class="term">Die Stilvorlage der Seite</dt>
-<dd class="listitem"><p class="para">Die Ansicht erzeugt Elemente mit Klassen und überlässt
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-6" class="indexterm"></span>Die Ansicht erzeugt Elemente mit Klassen und überlässt
             Ihnen deren Aussehen. <code class="literal">dazy<span class="nb">-p</span>age</code> ist der
             Rahmen einer Seite, der positioniert sein muss, weil
             Schreibmarke und Auswahl darin platziert werden;
@@ -489,7 +489,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
           <code class="code">on_refused</code> auf, <em class="emphasis">bevor</em>
           <code class="code">on_change</code> läuft; eine Seite, die beides an einem
           Ort zeigt, merkt sich deshalb für diesen einen Zug den Grund
-          der Ablehnung, wie hier.</p>
+          der Ablehnung, wie hier (<a class="xref" href="view-api.html#view-listen">Abschnitt 24.2</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="code">view.links = true</code> bewirkt, dass ein Klick mit
           der Befehlstaste auf den Verweis des Memos die Schreibmarke zu
@@ -507,7 +507,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
       einem kleinen eigenen Dokumenttyp, die Leiste aus den Griffen, der Pfad,
       der Baum, ein Bedienfeld für Attribute, der Quelltext, in dem das
       Element der Schreibmarke markiert ist, das Suchen, das Menü eines
-      Wortes und Felder, die über eine Eingabezeile gefüllt werden. Sie
+      Worts und Felder, die über eine Eingabezeile gefüllt werden. Sie
       hat etwa zweihundert Zeilen und verwendet nur, was auch eine eigene
       Seite verwenden würde.</p>
 <p class="para"><span id="pieces-larger-indexterm-1" class="indexterm"></span>Die Seite der Anwendung, <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>,

@@ -129,7 +129,7 @@
 <p class="para"><span id="hr-version-indexterm-1" class="indexterm"></span>gibt an, in welcher Version dieses Vokabulars die Hinweise
         geschrieben sind. Die hier beschriebene Version, und die einzige,
         die der Editor liest, ist 1. Eine andere Zahl wird als Fehler
-        gemeldet; die Hinweise werden dann trotzdem gelesen, so weit es
+        gemeldet; die Hinweise werden dann trotzdem gelesen, soweit es
         geht.</p>
 </section>
 </section>
@@ -613,7 +613,7 @@
               Überschrift dieses Elements, und das macht das Element zu
               einem Abschnitt. Die Ebenen werden auf eine von zwei Arten
               angegeben. Abschnitte, die ihre Tiefe im Namen tragen,
-              bekommen jeder eine Zahl:</p>
+              bekommen je eine Zahl:</p>
 <pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"sect1"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span>?&#62;
 <span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"sect2"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"2"</span>?&#62;</code></pre>
@@ -1085,7 +1085,9 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
 <p class="para"><span id="hr-under-indexterm-1" class="indexterm"></span><span id="hr-under-indexterm-2" class="indexterm"></span><span id="hr-under-indexterm-3" class="indexterm"></span>Einem Dokumenttyp, der selbst nichts sagt, können Hinweise aus
       einer Datei untergelegt werden. Die Anwendung tut das für DocBook:
       Jedes DocBook-Dokument, dessen Dokumenttyp keine eigenen Hinweise
-      hat, bekommt die Hinweise, die die Anwendung mitbringt: eine Datei
+      hat, bekommt die Hinweise aus der Kopie der Ausstattung, mit der es
+      gesetzt wird (<a class="xref" href="outfit.html#outfit-copy-used">Abschnitt 13.2.3</a>), und ohne eine
+      Kopie die, die die Anwendung mitbringt: eine Datei
       mit Verarbeitungsanweisungen und nichts sonst. In ihr steht keine
       Deklaration von DocBook, und keine wird geändert.</p>
 <p class="para">Untergelegte Hinweise werden wie alle anderen am Dokumenttyp
@@ -1099,7 +1101,7 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
       <code class="code">name</code> oder <code class="code">align</code> nennt, wenn dieser
       Dokumenttyp es nicht hat: Die Rolle bleibt, nur ohne diese Angabe.
       Jeder andere Fehler wird gemeldet.</p>
-<p class="para">Die Hinweise für DocBook geben Tipps für etwa hundert seiner
+<p class="para">Die Hinweise für DocBook geben Tipps für etwa hundertvierzig seiner
       Elemente und für die Attribute, die ein Autor angibt. Und sie
       geben die Rollen: kursiv und fett (<code class="code">emphasis</code>, fett mit
       seinem <code class="code">role</code>), tiefgestellt, hochgestellt und Code; den
@@ -1163,7 +1165,7 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
 <span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span> <span class="a">tip</span>=<span class="s">"Where the lines of the paragraph stand"</span>?&#62;
 <span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span>
      <span class="a">value</span>=<span class="s">"justify"</span> <span class="a">tip</span>=<span class="s">"Both edges straight"</span>?&#62;</code></pre>
-<p class="para">Aus diesen sechzehn Zeilen erzeugt der Editor, ohne eine
+<p class="para">Aus diesen Zeilen erzeugt der Editor, ohne eine
       Griffdatei: die Auszeichnungen fett (<code class="code">b</code>) und kursiv
       (<code class="code">i</code>) mit ihren Tasten; den Absatz <code class="code">p</code>; die
       Listen <span class="quote">„bullets“</span> (<code class="code">ul</code>) und

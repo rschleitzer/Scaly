@@ -37,8 +37,8 @@
 <li class="section"><a href="dev-overview.html#dev-overview-two-libraries"><span class="label">1.4. </span>Zwei Bibliotheken, die einander nicht kennen</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-key"><span class="label">1.5. </span>Der Weg eines Tastendrucks</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-two-pages"><span class="label">1.6. </span>Ein Host und die Anwendung</a></li>
-<li class="section"><a href="dev-overview.html#dev-overview-scaly"><span class="label">1.7. </span>Das Scaly hier lesen</a></li>
-<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.8. </span>Wohin mit einer Aufgabe</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-scaly"><span class="label">1.7. </span>Scaly in diesem Quelltext lesen</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.8. </span>Welches Kapitel zu welcher Aufgabe</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.9. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-overview.html#dev-overview-no-layout"><span class="label">1.9.1. </span>Nichts im Editor umbricht Text</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-counted-alike"><span class="label">1.9.2. </span>Kern und Satzmaschine zählen ein Dokument gleich</a></li>
@@ -269,7 +269,7 @@
 </section>
 <section id="dev-overview-layers" class="section">
 <h2 class="title"><span class="label">1.3. </span>Das Paket in Schichten</h2>
-<p class="para"><span id="dev-overview-layers-indexterm-1" class="indexterm"></span>Jedes Modul des Pakets steht auf dem vorigen und fügt eine Art
+<p class="para"><span id="dev-overview-layers-indexterm-1" class="indexterm"></span>Jedes Modul des Pakets baut auf dem vorigen auf und fügt eine Art
       von Wissen hinzu.</p>
 <div class="variablelist">
 <dl>
@@ -308,7 +308,7 @@
 <dt class="term"><code class="classname">Session</code></dt>
 <dd class="listitem"><p class="para">Ein Dokument, das für eine Seite offen gehalten wird:
             Befehle, wie eine Hand sie gibt (tippen, löschen, einen Absatz
-            teilen, eine Auszeichnung legen), aus Schritten
+            teilen, Text auszeichnen), aus Schritten
             zusammengesetzt; Stellen, die durch jeden Schritt mitgeführt
             werden; die Angabe, was ein Schritt geändert hat, in einer
             Form, mit der eine Satzmaschine das Geänderte setzen kann,
@@ -496,11 +496,11 @@
       geprüft wird, ob eine Änderung die Regel einhält.</p>
 </section>
 <section id="dev-overview-scaly" class="section">
-<h2 class="title"><span class="label">1.7. </span>Das Scaly hier lesen</h2>
+<h2 class="title"><span class="label">1.7. </span>Scaly in diesem Quelltext lesen</h2>
 <p class="para"><span id="dev-overview-scaly-indexterm-1" class="indexterm"></span>Das Paket, der Kern und das Programm sind in Scaly geschrieben
       (unter <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> finden sich die Sprache
-      und ihr Werkzeug). Wer C oder Rust liest, liest Scaly vom
-      Blatt; es folgt, was anders ist und worauf sich der Code hier
+      und ihr Werkzeug). Wer C oder Rust liest, versteht Scaly
+      auf Anhieb; es folgt, was anders ist und worauf sich der Code hier
       stützt.</p>
 <div class="itemizedlist">
 <ul>
@@ -557,7 +557,7 @@
 </div>
 </section>
 <section id="dev-overview-where" class="section">
-<h2 class="title"><span class="label">1.8. </span>Wohin mit einer Aufgabe</h2>
+<h2 class="title"><span class="label">1.8. </span>Welches Kapitel zu welcher Aufgabe</h2>
 <p class="para"><span id="dev-overview-where-indexterm-1" class="indexterm"></span>Beginnen Sie mit <a class="xref" href="dev-building.html">Kapitel 2</a> und
       <a class="xref" href="dev-testing.html">Kapitel 3</a>: Eine Änderung wird, während sie
       entsteht, an Suiten geprüft, die in Minuten durchlaufen. Dann:</p>

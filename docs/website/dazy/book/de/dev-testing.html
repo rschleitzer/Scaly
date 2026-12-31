@@ -62,7 +62,7 @@
     ein Test ist ein Programm, das eine Zeile ausgibt –
     <code class="literal">PASS</code> mit dem, was es gezählt hat, oder das, was
     fehlgeschlagen ist – und mit Status 0 endet oder nicht. Dieses
-    Kapitel ist die Landkarte: welche Suiten es gibt, was jede sichert
+    Kapitel gibt den Überblick: welche Suiten es gibt, was jede sichert
     und braucht, wie lange sie läuft und was sie überspringt. Danach
     geht es um die Gedanken, die den Tests gemeinsam sind, und darum,
     wie man einen Test für etwas Neues wählt. Die Kapitel über die
@@ -74,8 +74,8 @@
       (<code class="envar">DAZZLE_WEB</code>), die Anwendung für die Beispiele
       ebenfalls (<code class="envar">DAZY_APP</code>) und der Cache des Werkzeugs
       gefüllt war; sie stehen hier, um zu zeigen, was eine Sache von
-      Sekunden ist und was eine von Minuten. Alle zusammen brauchen zehn
-      Minuten.</p>
+      Sekunden ist und was eine von Minuten. Alle zusammen brauchen keine
+      zehn Minuten.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 26%"><col style="width: 12%"></colgroup>
@@ -114,7 +114,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-testing-suites-indexterm-6" class="indexterm"></span></td>
 <td class="entry">ein installiertes dazy, vom Befehl bis zu einem Satz, der in einem Buch gespeichert ist, und zum PDF des Buchs (<a class="xref" href="dev-release.html">Kapitel 24</a>)</td>
-<td class="entry">node und eine installierte oder ausgepackte Anwendung; nichts Gebautes</td>
+<td class="entry">node und eine installierte oder ausgepackte Anwendung; gebaut wird nichts</td>
 <td class="entry">in einem Release</td>
 </tr>
 </tbody>
@@ -130,7 +130,8 @@
 <code class="language-sh">tests/run.sh
 DAZZLE_WEB=~/engine tests/web.sh
 DAZZLE_WEB=~/engine tests/app.sh</code></pre>
-<p class="para">Nach einer Änderung am Paket ist die erste fällig, nach einer
+<p class="para">Nach einer Änderung am Paket ist die erste fällig und, weil der Kern daraus gebaut wird,
+      auch die zweite, nach einer
       Änderung unter <code class="filename">web/</code> die zweite, nach einer
       Änderung unter <code class="filename">app/</code> die dritte; nach einer
       Änderung an der Sitzung sind alle drei fällig, denn alles baut
@@ -528,8 +529,8 @@ dazy-help: PASS (<var class="replaceable">n</var> checks: the table of where one
           weiterarbeiten; die nächste Messung beginnt mit einem neu
           gestarteten Browser. Und wenn ein Befehl langsam ist, kommt
           ein Profil vor einer Vermutung:
-          <code class="literal">Profiler<wbr>.start</code> und
-          <code class="literal">Profiler.stop</code> um zwanzig Tastendrücke herum
+          <code class="literal">Profiler<wbr>.start</code> vor und
+          <code class="literal">Profiler.stop</code> nach zwanzig Tastendrücken
           nennen die Funktion, in der die Zeit bleibt.</p>
 </li>
 </ul>
@@ -564,7 +565,7 @@ dazy-help: PASS (<var class="replaceable">n</var> checks: the table of where one
       Build, kein Browser, kein Schema von DocBook. Eine Suite ohne node
       oder ohne wasi-sdk gibt <code class="literal">SKIP</code> mit dem Grund aus
       und endet mit Status 0. Deshalb liest man die letzten Zeilen eines
-      Laufs, nicht nur seinen Status: Ein Lauf, der bestanden hat, hat
+      Laufs, nicht nur seinen Status: Ein Lauf, der gelungen ist, hat
       vielleicht nur die Hälfte dessen gesichert, was er anderswo
       sichert.</p>
 </section>
@@ -686,8 +687,8 @@ dazy-help: PASS (<var class="replaceable">n</var> checks: the table of where one
         node richtig und in einem Browser falsch. Eine Änderung an der
         Reihenfolge, in der eine Seite fragt – alles in
         <code class="filename">web<span class="nb">/v</span>iew.mjs</code>, ein Bedienfeld, die Seite der
-        Anwendung –, ist deshalb nicht fertig, wenn ihr Test bestanden
-        ist: Man öffnet die Seite damit in einem Browser und benutzt sie
+        Anwendung –, ist deshalb nicht fertig, wenn ihr Test
+        gelingt: Man öffnet die Seite damit in einem Browser und benutzt sie
         (<a class="xref" href="dev-testing.html#dev-testing-browser">Abschnitt 3.7</a>,
         <a class="xref" href="dev-view.html">Kapitel 13</a>). Und an die Regel, die die Seite
         dafür einhält – ein Befehl nach dem anderen durch

@@ -155,7 +155,7 @@
     <para><indexterm><primary>Intel Mac</primary></indexterm>There is none for a Mac with an Intel processor: 0.2.38 was the
       last version that had one, and it stays on the site. The installer
       says so on such a Mac and names the line that installs it.</para>
-    <para>The Linux archives are built on AlmaLinux 9, the oldest
+    <para><indexterm><primary>glibc</primary></indexterm>The Linux archives are built on AlmaLinux 9, the oldest
       system they are meant for, because a Linux program starts on the C
       library it was linked against and on newer ones. So they start on
       RHEL 9 and its rebuilds, on Debian 12, on Ubuntu 22.04, and on
@@ -204,7 +204,7 @@
     <para>To be built from the seed, Scaly needs LLVM 21 and a C
       compiler before the installer is started; that route fetches
       neither (<xref linkend="install-installer-seed"/>).</para>
-    <para><command>git</command> is not needed to install: the
+    <para><indexterm><primary><command>git</command></primary></indexterm><command>git</command> is not needed to install: the
       installers do not call it. The tool calls it for what is fetched
       from a git repository: a package a program declares with its
       source (<xref linkend="mod-package-source"/>), and a program

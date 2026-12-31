@@ -145,7 +145,7 @@
 
     <section xml:id="dev-editors-vscode-server">
       <title>Wie der Server gefunden und gestartet wird</title>
-      <para><indexterm><primary>Sprachserver</primary><secondary>gestartet von der Erweiterung für VS Code</secondary></indexterm><indexterm><primary><function>resolveServerPath</function></primary></indexterm><indexterm><primary>Installationsskript</primary><secondary>wo die Erweiterung für VS Code nach einem Programm sucht</secondary></indexterm><function>activate</function>
+      <para><indexterm><primary>Erweiterung für VS Code</primary><secondary>wie sie den Sprachserver startet</secondary></indexterm><indexterm><primary><function>resolveServerPath</function></primary></indexterm><indexterm><primary>Installationsskript</primary><secondary>wo die Erweiterung für VS Code nach einem Programm sucht</secondary></indexterm><function>activate</function>
         startet den Client und registriert alles Übrige.
         <function>buildClient</function> erzeugt einen
         <classname>LanguageClient</classname>, dessen Server ein Programm
@@ -230,9 +230,9 @@
         </tgroup>
       </informaltable>
       <para>Wie das Programm eines Builds heißt, bestimmt
-        <function>outputOf</function>: wie die Datei ohne ihre Endung, und es
-        liegt neben der Datei, unter Windows mit
-        <filename role="made">.exe</filename>.</para>
+        <function>outputOf</function>: wie die Datei ohne ihre Endung, unter
+        Windows mit <filename role="made">.exe</filename>; es liegt neben
+        der Datei.</para>
     </section>
 
     <section xml:id="dev-editors-vscode-debug">
@@ -375,7 +375,7 @@ npm run package</programlisting>
           </listitem>
         </varlistentry>
       </variablelist>
-      <para><indexterm><primary>Version</primary><secondary>der Erweiterung für VS Code</secondary></indexterm><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>stellt die Erweiterung für VS Code bereit</secondary></indexterm>Das
+      <para><indexterm><primary>Erweiterung für VS Code</primary><secondary>ihre Version</secondary></indexterm><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>stellt die Erweiterung für VS Code bereit</secondary></indexterm>Das
         Archiv, <filename role="made">out/</filename>,
         <filename role="made">node_modules/</filename> und die kopierten
         Formatierer sind nicht im Repository
@@ -543,7 +543,7 @@ npm run package</programlisting>
               aus <filename>editors/visualstudio/LICENSE</filename>. Es
               kompiliert
               <filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename>
-              als eigene Datei mit ein. Die Schnittstellen des Test Explorers
+              als eigene Datei mit. Die Schnittstellen des Test Explorers
               nimmt es beim Kompilieren so, wie sie in dem Visual Studio
               liegen, das baut, und liefert sie nicht mit.</para>
           </listitem>
@@ -551,7 +551,7 @@ npm run package</programlisting>
         <varlistentry>
           <term><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></term>
           <listitem>
-            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></primary></indexterm><indexterm><primary>Version</primary><secondary>der Erweiterung für Visual Studio</secondary></indexterm>Die
+            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></primary></indexterm><indexterm><primary>Erweiterung für Visual Studio</primary><secondary>ihre Version</secondary></indexterm>Die
               Identität <literal>scaly-visualstudio</literal> und die Version
               der Erweiterung – sie steht im Attribut
               <tag class="attribute">Version</tag> von <tag>Identity</tag> und
@@ -642,7 +642,7 @@ npm run package</programlisting>
 
     <section xml:id="dev-editors-vs-server">
       <title>Der Client des Sprachservers</title>
-      <para><indexterm><primary>Sprachserver</primary><secondary>gestartet von der Erweiterung für Visual Studio</secondary></indexterm><indexterm><primary><classname>ScalyLanguageServerProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Language/ScalyLanguageServerProvider.cs</filename>
+      <para><indexterm><primary>Erweiterung für Visual Studio</primary><secondary>wie sie den Sprachserver startet</secondary></indexterm><indexterm><primary><classname>ScalyLanguageServerProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Language/ScalyLanguageServerProvider.cs</filename>
         deklariert den Dokumenttyp <literal>scaly</literal> für
         <filename role="made">.scaly</filename> und einen Provider dafür.
         <methodname>CreateServerConnectionAsync</methodname> findet
@@ -723,8 +723,8 @@ npm run package</programlisting>
         Visual Studio sagt
         <filename>editors/visualstudio/Scaly.VisualStudio/Testing/ScalyTestContainers.cs</filename>,
         welche Dateien Tests enthalten können.
-        <classname>ScalyTestContainerDiscoverer</classname> geht die
-        Scaly-Dateien des Verzeichnisses durch, lässt diejenigen aus, die von
+        <classname>ScalyTestContainerDiscoverer</classname> durchläuft die
+        Scaly-Dateien des Verzeichnisses, lässt diejenigen aus, die von
         einer anderen Datei als Modul geladen werden, und bietet eine Datei als
         Container an, wenn in ihr oder in einem von ihr geladenen Modul eine
         Zeile steht, mit der
@@ -1259,7 +1259,7 @@ npm run package</programlisting>
         die anderen werden als nicht ausgeführt gezeigt. Kann er die Zeile eines
         Tests überhaupt nicht lesen, so bleibt jeder Test ohne Ergebnis, und ein
         Test ohne Ergebnis wird als fehlgeschlagen gezeigt, mit der ganzen
-        Ausgabe als Meldung: rot, obwohl alle bestanden sind.</para>
+        Ausgabe als Meldung: rot, obwohl alle gelungen sind.</para>
       <para>Kein Test sichert das. <filename>tests/tool/run.sh</filename>
         sichert, was das Werkzeug ausgibt (<xref linkend="dev-cli"/>); nichts
         führt den Adapter aus.</para>

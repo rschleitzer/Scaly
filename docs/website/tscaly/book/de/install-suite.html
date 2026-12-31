@@ -42,7 +42,7 @@
 </ol>
 </nav>
 <p class="para"><span id="install-suite-indexterm-1" class="indexterm"></span>Dass der in <a class="xref" href="install-building.html">Kapitel 2</a> gebaute Compiler
-    der TypeScript-Compiler ist, sagt die Suite. Sie nimmt die Testfälle
+    der TypeScript-Compiler ist, sagt die Suite. Sie nimmt die Fälle aus den Tests
     des Originals, lässt das Original und die Portierung je für sich
     ausgeben, was sie aus jeder Datei gemacht haben – Token, Bäume,
     Symbole, Typen, den erzeugten Text –, und vergleicht die beiden
@@ -62,7 +62,7 @@
       die Portierung folgt – <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>
       nennt ihn, und was daraus folgt, sagt <a class="xref" href="dev-upstream.html">Kapitel 11, „Dem Original folgen“ im Buch <cite>Entwicklerhandbuch</cite></a> –, 332 MB an Dateien, die meisten davon
       Testdaten. Mehr braucht Stufe 1 der Suite nicht.</p>
-<p class="para"><span id="install-suite-reference-indexterm-3" class="indexterm"></span>Stufe 2 läuft zusätzlich über die Testfälle von TypeScript
+<p class="para"><span id="install-suite-reference-indexterm-3" class="indexterm"></span>Stufe 2 läuft zusätzlich über die Fälle aus den Tests von TypeScript
       selbst. Sie sind ein Submodul des Submoduls, 603 MB, und auch für sie
       enthält <code class="filename">README.md</code> den Befehl; ein Klon ohne
       Geschichte genügt, weil nichts die Geschichte liest:</p>
@@ -408,7 +408,7 @@ scanner yardstick — 12 units (from 12 cases)
       die dritte Zeile, in der fast nichts verglichen wird.</p>
 <p class="para">Einen Lauf, der zu hängen scheint, bricht das Laufskript nicht
       ab: Es gibt kein Zeitlimit, solange nicht
-      <code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="install-suite-time-indexterm-3" class="indexterm"></span> eines vorgibt: die Zahl der Sekunden, die ein Programm schweigen
+      <code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="install-suite-time-indexterm-3" class="indexterm"></span> eines vorgibt, und zwar als Zahl der Sekunden, die ein Programm schweigen
       darf.</p>
 </section>
 </section>

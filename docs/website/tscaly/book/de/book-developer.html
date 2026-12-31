@@ -81,7 +81,7 @@
 <li class="section"><a href="dev-overview.html#dev-overview-licence"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-tasks"><span class="label">1.10. </span>Wohin sich wendet, wer eine Aufgabe hat</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.11. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeitsystem oder Standardbibliothek von Scaly</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-spdx"><span class="label">1.11.2. </span>Jede Quelldatei beginnt mit der Zeile ihrer Lizenz</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-below"><span class="label">1.11.3. </span>Ein Paket liest nur die Pakete darunter</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-order"><span class="label">1.11.4. </span>Ein Modul hat seinen Platz in der Wurzeldatei, und der Grund steht daneben</a></li>
@@ -106,7 +106,7 @@
 <li class="section"><a href="dev-building.html#dev-building-windows"><span class="label">2.10. </span>Windows</a></li>
 <li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.11. </span>Die Variablen eines Builds</a></li>
 <li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.12. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seinem Laufzeitsystem genannt</a></li>
 <li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.12.2. </span>Ein Build wird in der Wurzel des Repositorys gestartet</a></li>
 <li class="section"><a href="dev-building.html#dev-building-language"><span class="label">2.12.3. </span>Die Quellen folgen der Sprache, und verwendet wird eine Toolchain, die sie liest</a></li>
 <li class="section"><a href="dev-building.html#dev-building-interface-first"><span class="label">2.12.4. </span>Die Schnittstelle eines Pakets wird geschrieben, bevor das Paket darüber kompiliert wird</a></li>
@@ -164,11 +164,11 @@
 <li class="section"><a href="dev-port.html#dev-port-files"><span class="label">4.2. </span>Welchem Paket der Referenz welche Datei entspricht</a></li>
 <li class="section"><a href="dev-port.html#dev-port-must"><span class="label">4.3. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-port.html#dev-port-dispatch"><span class="label">4.3.1. </span>Ein Interface mit vielen Implementierungen ist eine Union, und eine Methode darauf ein choose</a></li>
-<li class="section"><a href="dev-port.html#dev-port-payload"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld eines Zweigs wird geschrieben, indem man den Zweig herauskopiert und zurückschreibt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-payload"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld einer Variante wird geschrieben, indem man die Variante herauskopiert und zurückschreibt</a></li>
 <li class="section"><a href="dev-port.html#dev-port-embedding"><span class="label">4.3.3. </span>Ein eingebettetes Struct ist ein benanntes Feld, und ein hochgereichtes Feld wird gesucht, bevor es als Nullwert gilt</a></li>
-<li class="section"><a href="dev-port.html#dev-port-strings"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziges Slice[char]</a></li>
-<li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Textes ist ein Byte, und hinter dem Ende steht -1</a></li>
-<li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, das wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
+<li class="section"><a href="dev-port.html#dev-port-strings"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziger Slice[char]</a></li>
+<li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Texts ist ein Byte, und hinter dem Ende steht -1</a></li>
+<li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, der wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
 <li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</a></li>
 <li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>Ein Record hat kein init, das seine Felder wiederholt; ganz ohne Werte konstruiert, besteht er aus Nullwerten</a></li>
 <li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Ob ein Kind fehlen darf, wird an der Markierung der Referenz abgelesen, nicht geraten</a></li>
@@ -198,7 +198,7 @@
 <li class="chapter"><a href="dev-memory.html"><span class="label">Kapitel 5. </span>Regionen, Reinheit und was parallel läuft</a><ol>
 <li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Welche Region was enthält</a></li>
-<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage Collector wurde</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>Was eine Signatur sagt</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Was aus den Goroutinen wurde</a></li>
 <li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>Was gelten muss</a><ol>
@@ -264,15 +264,15 @@
 <li class="section"><a href="dev-base.html#dev-base-generated"><span class="label">7.8.1. </span>Eine generierte Tabelle wird in ihrem Generator geändert</a></li>
 <li class="section"><a href="dev-base.html#dev-base-kind-order"><span class="label">7.8.2. </span>Die Arten stehen in der Reihenfolge der Referenz</a></li>
 <li class="section"><a href="dev-base.html#dev-base-go-tables"><span class="label">7.8.3. </span>Die Tabelle von <code class="literal">UnicodeCase</code> stammt von der Go-Toolchain, nicht aus der Referenz</a></li>
-<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach dem ihren deklariert ist</a></li>
+<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach ihrem eigenen deklariert ist</a></li>
 <li class="section"><a href="dev-base.html#dev-base-bytes"><span class="label">7.8.5. </span><code class="methodname">Scanner.char</code> antwortet mit einem Byte, und hinter dem Ende mit -1</a></li>
 <li class="section"><a href="dev-base.html#dev-base-ifs"><span class="label">7.8.6. </span>Ein langes switch ist eine Folge unabhängiger Abfragen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-state"><span class="label">7.8.7. </span>Was ein Scan ändert und ein Parser nach dem Zurücksetzen liest, steht im <code class="classname">ScannerState</code></a></li>
 <li class="section"><a href="dev-base.html#dev-base-shared-list"><span class="label">7.8.8. </span>Scanner und Parser schreiben in eine einzige Diagnoseliste</a></li>
 <li class="section"><a href="dev-base.html#dev-base-dedup"><span class="label">7.8.9. </span>Eine zweite Meldung an derselben Stelle wird verworfen und kennzeichnet den Knoten trotzdem</a></li>
 <li class="section"><a href="dev-base.html#dev-base-walk-order"><span class="label">7.8.10. </span>Die Kinder eines Knotens werden in der Reihenfolge der Referenz durchgegangen, die fehlenden ausgelassen</a></li>
-<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</a></li>
-<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Eine neue Variante kommt ans Ende von <code class="classname">NodeData</code>, und eine große ist eine Referenz</a></li>
+<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf seine Variante und seine Extras zeigen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> schreibt jedes Feld eines Knotens</a></li>
 <li class="section"><a href="dev-base.html#dev-base-finished"><span class="label">7.8.14. </span>Wie ein Knoten abgeschlossen wird, gehört zu dem, was er ist</a></li>
 <li class="section"><a href="dev-base.html#dev-base-emit-only"><span class="label">7.8.15. </span>Was an einem Knoten nur der Emit liest, hebt der Parser trotzdem auf</a></li>
@@ -309,7 +309,7 @@
 <li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.8. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-memo-end"><span class="label">8.10.9. </span>Ein Memo gilt als gefüllt, wo die Referenz es füllt, und das ist meist am Ende</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.10. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben die ganze Variante</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-tuple-target"><span class="label">8.10.12. </span>Woraus ein Tupel besteht, wird sein Ziel gefragt</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-ternary"><span class="label">8.10.13. </span>Der Ternary der Referenz ist hier ein bool, und was nur angenommen wurde, wird gezählt</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-relation-cache"><span class="label">8.10.14. </span>Eine Zeile im Cache der Relation sagt auch, was der Vergleich nebenbei gemeldet hat</a></li>
@@ -439,13 +439,13 @@
 <li class="chapter"><a href="dev-release.html"><span class="label">Kapitel 13. </span>Ein Release herausgeben</a><ol>
 <li class="section"><a href="dev-release.html#dev-release-what"><span class="label">13.1. </span>Was ein Release ist und was es nicht gibt</a></li>
 <li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">13.2. </span>Die Versionen der drei Pakete</a></li>
-<li class="section"><a href="dev-release.html#dev-release-record"><span class="label">13.3. </span>Das Register</a></li>
+<li class="section"><a href="dev-release.html#dev-release-record"><span class="label">13.3. </span>Die Liste der veröffentlichten Versionen</a></li>
 <li class="section"><a href="dev-release.html#dev-release-history"><span class="label">13.4. </span>Woraus die bisherigen Releases bestanden</a></li>
 <li class="section"><a href="dev-release.html#dev-release-next"><span class="label">13.5. </span>Die nächste Version beginnen</a></li>
 <li class="section"><a href="dev-release.html#dev-release-publishing"><span class="label">13.6. </span>Veröffentlichen</a></li>
 <li class="section"><a href="dev-release.html#dev-release-user"><span class="label">13.7. </span>Was eine veröffentlichte Version für jemanden ist, der das Paket verwendet</a></li>
 <li class="section"><a href="dev-release.html#dev-release-must"><span class="label">13.8. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-release.html#dev-release-line-stays"><span class="label">13.8.1. </span>Eine Zeile des Registers ändert sich nicht, und niemand schreibt eine von Hand</a></li>
+<li class="section"><a href="dev-release.html#dev-release-line-stays"><span class="label">13.8.1. </span>Eine Zeile in der Liste der veröffentlichten Versionen ändert sich nicht, und niemand schreibt eine von Hand</a></li>
 <li class="section"><a href="dev-release.html#dev-release-first-change"><span class="label">13.8.2. </span>Die erste Änderung nach einer Veröffentlichung beginnt eine neue Version</a></li>
 <li class="section"><a href="dev-release.html#dev-release-number"><span class="label">13.8.3. </span>Die Nummer sagt, was die Version geändert hat, und das Werkzeug entscheidet darüber</a></li>
 <li class="section"><a href="dev-release.html#dev-release-declared"><span class="label">13.8.4. </span>Geht ein Paket zu einer neuen Linie über, zieht jede Deklaration nach, die es nennt</a></li>

@@ -363,7 +363,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
           <row>
             <entry><filename>tests/cpp/</filename><indexterm><primary><filename>tests/cpp/</filename></primary></indexterm></entry>
             <entry>the C++ emitter against the LLVM one: its own programs, the AOT corpus and what of the regression corpus runs by itself are built both ways and must print and end the same (<xref linkend="dev-emitter"/>)</entry>
-            <entry>a C++ compiler (<envar>CXX</envar>)</entry>
+            <entry>a C++ compiler (<envar>CXX</envar>); perl, for the time limit</entry>
             <entry>no</entry>
           </row>
           <row>

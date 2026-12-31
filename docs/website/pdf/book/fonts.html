@@ -95,7 +95,8 @@ print <span class="s">"`files.count()` font files; regular: `regular_path`, bold
       and answers the number of the font, to be used wherever the
       number of a standard font is. The first font given is 12, the
       next 13. What is no font the package can use answers -1, and so
-      does a file cut off within the tables it needs. That number is no font, and text in
+      does a file cut off within the tables it needs
+      (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Section 12.3</a>). That number is no font, and text in
       it sets nothing: a program looks at the answer before it goes on.
       The rest of the program:</p>
 <pre class="programlisting">
@@ -229,7 +230,8 @@ the underline lies 1200 below the baseline and is 600 thick</pre>
 </div>
 <p class="para">The page shows <span class="quote">“AVA”</span> twice in a line, the first
       narrower than the second. A standard font kerns nothing:
-      <code class="function">kern</code> answers 0 for it.</p>
+      <code class="function">kern</code> answers 0 for it. Where a font has its
+      kerning is said in <a class="xref" href="ref-fonts.html#ref-fonts-kerning">Section 12.5</a>.</p>
 <p class="para"><span id="fonts-kerning-indexterm-5" class="indexterm"></span><span id="fonts-kerning-indexterm-6" class="indexterm"></span><span id="fonts-kerning-indexterm-7" class="indexterm"></span>The second half of the program underlines a word. The package
       has no procedure that underlines; it says where the font wants
       the line -- <code class="function">underline</code>: how far below the

@@ -89,7 +89,7 @@
 <section id="dev-testing-runner" class="section">
 <h2 class="title"><span class="label">3.1. </span>Das Laufskript</h2>
 <p class="para"><span id="dev-testing-runner-indexterm-1" class="indexterm"></span><span id="dev-testing-runner-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> ist die
-      Suite. Das Skript nimmt ein Argument, das fehlen darf, einen
+      Suite. Das Skript nimmt höchstens ein Argument, einen
       Filter, und lässt sich von überall starten; in die Wurzel des
       Repositorys wechselt es selbst:</p>
 <pre class="programlisting">
@@ -160,7 +160,8 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
       nichts gemessen hat
       (<a class="xref" href="dev-testing.html#dev-testing-nothing-measured">Abschnitt 3.16.6</a>).</p>
 <p class="para">Bevor das Laufskript irgendetwas startet, verlangt es einen
-      Stack von 64 Megabyte (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>): Die
+      Stack von 64 Megabyte (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>;
+      <a class="xref" href="dev-building.html#dev-building-stack">Abschnitt 2.6</a>): Die
       Portierung arbeitet rekursiv, wo in der Referenz der Stack von Go
       mitwächst, und eine lange Kette von Operatoren in einem der Fälle
       des Korpus beendet den Prozess, wenn der Stack die vorgegebene
@@ -227,7 +228,7 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
       <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>;
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code> hält dieses
       Verzeichnis aus dem Repository heraus. Dort liegen die Programme
-      des Orakels und die der Portierung, die Protokolle des Bauens, die
+      des Orakels und die der Portierung, die Build-Protokolle, die
       Ablage, der Cache und die Listen des Berichts. Nur an einer
       anderen Stelle schreibt ein Lauf noch etwas, nämlich im Submodul,
       um das Orakel zu bauen
@@ -238,7 +239,7 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
 </section>
 <section id="dev-testing-yardsticks" class="section">
 <h2 class="title"><span class="label">3.2. </span>Die sieben Maßstäbe</h2>
-<p class="para"><span id="dev-testing-yardsticks-indexterm-1" class="indexterm"></span>Ein Maßstab ist eine Sache, die ein Compiler aus einem Text
+<p class="para"><span id="dev-testing-yardsticks-indexterm-1" class="indexterm"></span>Ein Maßstab ist etwas, das ein Compiler aus einem Text
       macht, von beiden Seiten in derselben Form Zeile für Zeile
       ausgeschrieben und Byte für Byte verglichen. Es gibt sieben, in
       der Reihenfolge der Durchgänge des Compilers, und jeden gibt es,
@@ -394,8 +395,8 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
           <b class="command">gi<span class="nb">t s</span>tatu<span class="nb">s --p</span>orcelain</b> gibt dort nichts
           aus). Ist es das nicht, endet der Lauf.</p>
 </li>
-<li class="listitem"><p class="para">Die Zeile <code class="literal"><span class="nb">/o</span>racle/</code> wird, einmal, in die
-          Ausschlüsse des eigenen git-Verzeichnisses des Submoduls
+<li class="listitem"><p class="para">Die Zeile <code class="literal"><span class="nb">/o</span>racle/</code> wird ein einziges Mal in die
+          Ausschlüsse des eigenen Git-Verzeichnisses des Submoduls
           eingetragen, damit eine Kopie, die ein abgebrochener Lauf
           zurückgelassen hat, das Submodul nicht für immer verändert
           aussehen lässt.</p>
@@ -420,8 +421,8 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
 </li>
 <li class="listitem"><p class="para">Das Verzeichnis <code class="filename made">oracle/</code>
           wird wieder aus dem Submodul entfernt, ob das Bauen gelungen
-          ist oder nicht. Ist es misslungen, wird das Protokoll des
-          Bauens gezeigt, und der Lauf endet; ist es gelungen, wird der
+          ist oder nicht. Ist es misslungen, wird das
+          Build-Protokoll gezeigt, und der Lauf endet; ist es gelungen, wird der
           Stempel geschrieben.</p>
 </li>
 <li class="listitem"><p class="para">Das Submodul wird noch einmal gefragt, ob es sauber ist.
@@ -492,7 +493,7 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
       sie kann TypeScript, JavaScript, eine Deklarationsdatei oder eine
       <code class="filename made">tsconfig.json</code> sein. Wer einen
       solchen Fall als Ganzes einem Parser für TypeScript übergibt,
-      misst ein Dokument, das nie ein Compiler liest.</p>
+      misst ein Dokument, das kein Compiler je liest.</p>
 <p class="para">Deshalb zerlegt der eigene Zerleger der Referenz jeden Fall
       (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>split.go</code> ruft
       dieselbe Funktion auf wie das Testprogramm der Referenz), und
@@ -726,7 +727,7 @@ scanner yardstick — 7 units (from 7 cases)
 <code class="language-sh">python3 packages/tscaly/tests/harness.py show <var class="replaceable">key</var> <var class="replaceable">artifact</var> diff</code></pre>
 <p class="para">Die letzte Zeile eines Laufs, der nichts gefunden hat, ist
       <code class="literal">OK</code>, und der Status ist 0. Ein Lauf, dessen
-      einziger Fund ein Eintrag ist, den er nicht gebraucht hat, gibt
+      einziger Befund ein Eintrag ist, den er nicht gebraucht hat, gibt
       diese Liste rot aus und endet mit Status 1, ohne das Wort.</p>
 <p class="para">Was die beiden Seiten ausgeben, lässt sich für jede Einheit
       des letzten Laufs lesen. Die Testvorlage
@@ -800,7 +801,7 @@ python3 packages/tscaly/tests/harness.py show fixtures_binder_class_optional tok
       der Referenz vergleichen, überspringen die Fälle, die die
       Deklarationsdatei brauchen, namentlich, wie das Testprogramm der
       Referenz.)</p>
-<p class="para">Eine dritte Stufe ist genannt und nicht gebaut: Bei jedem
+<p class="para">Eine dritte Stufe wird genannt, ist aber nicht gebaut: Bei jedem
       anderen Wert meldet das Laufskript, dass 3 die Tests in
       <code class="filename made">internal/<wbr>fourslash/</code> der Referenz
       wären. Sie steuern den Sprachdienst, der nicht portiert ist
@@ -1171,7 +1172,7 @@ python3 packages/tscaly/tests/caseerrors.py</code></pre>
       abgelegt. Ohne dieses Programm listet das Skript nur auf, was sich
       nachspielen ließe, und zählt alles als
       <code class="literal">UNPORTED</code>. Alle drei nehmen
-      <code class="option"><span class="nb">--f</span>ilter</code> mit dem Teil eines Namens und
+      <code class="option"><span class="nb">--f</span>ilter</code> mit einem Teil eines Namens und
       <code class="option"><span class="nb">--s</span>how</code> mit einem Fall, um dessen beide Seiten
       oder ihren Unterschied auszugeben.</p>
 <p class="para">Zu ihnen gehört
@@ -1183,8 +1184,8 @@ python3 packages/tscaly/tests/caseerrors.py</code></pre>
       <code class="filename made">tscaly_dump</code> mit
       <code class="option"><span class="nb">--t</span>sconfig=</code>, die andere ein eigenes Orakel,
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>, das
-      den Leser der Referenz aufruft. Gelesen werden jeder Fall der
-      Ablage, der eine solche Datei hat, und neunzehn kleine
+      den Leser der Referenz aufruft. Gelesen werden alle Fälle der
+      zweiten Stufe in der Ablage, die eine solche Datei haben, und neunzehn kleine
       Konfigurationen, die im Skript stehen; die Optionen werden als
       Menge verglichen, die Namen der Dateien in ihrer Reihenfolge. Das
       Skript endet mit Status 1, wenn eine Konfiguration
@@ -1318,8 +1319,8 @@ python3 packages/tscaly/tests/caseerrors.py</code></pre>
             Ablage; und
             <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code> lässt
             sich mit <code class="option"><span class="nb">--o</span>racle</code> auf das Programm der
-            Portierung richten, um von deren Dump dasselbe zu
-            verlangen.</p>
+            Portierung richten, um deren Dump ebenso zu
+            prüfen.</p>
 </dd>
 </div>
 </dl>
@@ -1429,7 +1430,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
       Prüfung der Diagnosen aus
       <a class="xref" href="dev-testing.html#dev-testing-instruments">Abschnitt 3.13</a>; eine Reihe von
       <dfn class="firstterm">Fixpunkten</dfn><span id="dev-testing-controls-indexterm-7" class="indexterm"></span> (pins) – für jede
-      Testvorlage des Satzes das, was eine Betriebsart von
+      Testvorlage des Satzes das, was ein Modus von
       <code class="filename made">tscaly_<wbr>types</code> ausgibt (die
       Diagnosen, die Kennung des ersten Stopps, jeden Stopp, den Dump der
       Typen und je ein Protokoll der Typvergleiche, der aufgelösten
@@ -1537,7 +1538,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
             gibt, gewichtet nach den Zeilen der Referenz. Das Skript
             liest die Quellen des Submoduls und die der Portierung,
             keinen Lauf. Die Zeilen der Portierung werden nicht gezählt,
-            denn ein großer Teil ihres Textes ist Kommentar; und was das
+            denn ein großer Teil ihres Texts ist Kommentar; und was das
             Projekt gar nicht portiert, ist namentlich aus der
             Grundmenge ausgenommen, wobei der Wert für das ganze Paket
             daneben ausgegeben wird. Eine Übereinstimmung von Namen ist
@@ -1595,8 +1596,8 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 </li>
 <li class="listitem"><p class="para">Kein Programm in
             <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> oder
-            <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> hat eine
-            Betriebsart, die eine Erwartung schreibt. Die beiden Listen,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> hat einen
+            Modus, der eine Erwartung schreibt. Die beiden Listen,
             die ein Maßstab liest,
             <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> und
             <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code>, werden
@@ -1725,7 +1726,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Einträge kommen einzeln hinzu, von Hand. Kein Programm
-            hat eine Betriebsart, die einen Eintrag hinzufügt; der Kopf
+            hat einen Modus, der einen Eintrag hinzufügt; der Kopf
             sagt, warum: Ein Schalter, der die Datei neu schreibt, macht
             aus der Disziplin ein bloßes Abstempeln.</p>
 </li>
@@ -1818,14 +1819,14 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
         sich nicht bauen lassen, ein Fehlschlag des Vergleichsprogramms
         selbst –, wird in einem Satz gemeldet, der nennt, was fehlt und
         woher man es bekommt, und beendet das Skript mit Status 2. Das ist
-        weder der Status der Übereinstimmung noch der eines Funds. Ein
+        weder der Status der Übereinstimmung noch der eines Befunds. Ein
         Instrument, das die Ablage eines Laufs liest, meldet, dass es keine
         gibt, und endet; es antwortet nicht über eine ältere.
         (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code> und
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> enden dann mit
         Status 1, der bei ihnen auch für eine Abweichung steht; wer sie
-        aufruft, liest die Meldung. Die beiden Programme aus
+        aufruft, liest die Meldung. Die drei Programme aus
         <a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>, die eine Ablage lesen, fragen
         nicht, ob es eine gibt, und enden ohne sie mit einem
         Python-Fehler.) Ein Skript, das ein anderes aufruft, liest den
@@ -1912,7 +1913,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 </section>
 <section id="dev-testing-control-one" class="section">
 <h3 class="title"><span class="label">3.16.10. </span>Eine Gegenprobe ändert eine einzige Stelle und macht eine einzige Behauptung falsch</h3>
-<p class="para">Der Zahl, die eine Gegenprobe meldet, glaubt man nur, wenn die
+<p class="para"><span id="dev-testing-control-one-indexterm-1" class="indexterm"></span>Der Zahl, die eine Gegenprobe meldet, glaubt man nur, wenn die
         Gegenprobe getan hat, was ihre Bezeichnung sagt. Die mechanische
         Hälfte davon sichert
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code>: Der Text, der
@@ -1929,7 +1930,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
             was sich wie ein starker Beleg für die Behauptung liest und
             von niemandem untersucht wird.</p>
 </li>
-<li class="listitem"><p class="para">Laufen Sie nicht in das hinein, was der Zweig geschützt
+<li class="listitem"><p class="para">Führen Sie nicht den Code aus, den der Zweig abgeschirmt
             hat. Wird eine Prüfung auf null umgekehrt, gerät jede Eingabe,
             die ein null enthält, in den Code, der es liest.</p>
 </li>
@@ -1999,13 +2000,13 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 </section>
 <section id="dev-testing-no-probe" class="section">
 <h3 class="title"><span class="label">3.16.13. </span>Nichts in den portierten Quellen schreibt auf die Standardfehlerausgabe</h3>
-<p class="para">Jeder Maßstab liest, was ein Programm der Portierung auf seine
+<p class="para"><span id="dev-testing-no-probe-indexterm-1" class="indexterm"></span>Jeder Maßstab liest, was ein Programm der Portierung auf seine
         Standardausgabe schreibt, und vergleicht es. Die
         Standardfehlerausgabe wird von nichts gelesen. Eine Zeile zur
         Fehlersuche, die in der Portierung stehen geblieben ist und dorthin
         schreibt, übersteht jeden Vergleich der Suite. Deshalb sucht das
-        Laufskript in den Quellen der drei Pakete nach den Routinen der
-        Laufzeit, die auf die Standardfehlerausgabe schreiben
+        Laufskript in den Quellen der drei Pakete nach den Routinen des
+        Laufzeitsystems, die auf die Standardfehlerausgabe schreiben
         (<code class="literal">scaly_eput</code>), und endet mit Status 2, wenn es
         eine findet. Wird dort eine solche Ausgabe gebraucht, gehört sie
         hinter einen Schalter in der Umgebung, und ihre Datei bekommt in

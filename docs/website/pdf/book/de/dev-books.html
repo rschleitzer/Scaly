@@ -75,7 +75,7 @@
       genannt wird, an der das Kapitel steht. Eine Kapiteldatei besteht
       allein aus dem Element des Kapitels, ohne eigene Deklaration. Neben der Reihe liegt dieselbe
       Reihe auf Deutsch,
-      <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>
+      <code class="filename">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>
       (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 7.7</a>).</p>
 <div class="variablelist">
 <dl>
@@ -285,8 +285,8 @@ book/examples/run.sh --record <span class="n">04</span>-fonts     <span class="c
       liest auch dieses Programm jede Datei, als ein Reader, der nicht
       weiß, wie das Paket schreibt.</p>
 <p class="para"><code class="option"><span class="nb">--r</span>ecord</code> schreibt
-      <code class="filename made">expected/</code> aus dem neu, was die
-      Programme jetzt ergeben. Gedacht ist das dafür, nach einer Änderung
+      <code class="filename made">expected/</code> neu, und zwar mit dem,
+      was die Programme jetzt ergeben. Gedacht ist das dafür, nach einer Änderung
       am Paket mit <b class="command">gi<span class="nb">t d</span>iff</b> zu lesen, was sich geändert
       hat, und nicht dafür, einen Fehlschlag verschwinden zu lassen.
       Danach werden die Kapitel neu gebaut.</p>
@@ -384,7 +384,7 @@ book/examples/run.sh --record <span class="n">04</span>-fonts     <span class="c
       (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 7.7</a>).</p>
 <p class="para">Die Prüfungen, die mehr brauchen, werden vor einem Commit, der
       die Bücher betrifft, von Hand ausgeführt: Die beiden Dokumente
-      müssen gültig sein, die Beispiele müssen bestehen, und die Bücher
+      müssen gültig sein, die Beispiele müssen gelingen, und die Bücher
       müssen sich ohne eine Meldung setzen lassen, die deutschen mit
       <code class="literal">de</code> hinter dem Verzeichnis.</p>
 <pre class="programlisting">
@@ -521,7 +521,7 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
 <h2 class="title"><span class="label">7.7. </span>Eine Reihe in einer anderen Sprache</h2>
 <p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span>Die Bücher gibt es auf Englisch und auf Deutsch. Eine Reihe in
       einer anderen Sprache ist ein zweites Dokument neben dem ersten, für
-      das Deutsche <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>,
+      das Deutsche <code class="filename">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>,
       mit ihren Kapiteln in
       <code class="filename made">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code> und deren
       Vorlagen in <code class="filename made">book<span class="nb">/s</span>rc<span class="nb">/d</span>e/</code>, unter

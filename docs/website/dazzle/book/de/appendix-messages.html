@@ -929,8 +929,8 @@ dazzle:r-attr.dsl:4:2:E: 1st argument for primitive "literal" of wrong type: "#f
 <div class="varlistentry">
 <dt class="term"><samp class="computeroutput">missing argument for function call</samp>
           (beim Aufruf einer Prozedur fehlt ein Argument)</dt>
-<dd class="listitem"><p class="para">Zu wenige Argumente oder zu viele: Hier steht je ein Aufruf
-            von beiden Arten, und der spätere wird zuerst gemeldet. Als
+<dd class="listitem"><p class="para">Zu wenige Argumente oder zu viele: Hier steht von jeder Art
+            ein Aufruf, und der spätere wird zuerst gemeldet. Als
             Stelle ist die des Aufrufs angegeben.</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (shout text)
@@ -1182,7 +1182,8 @@ dazzle:E: unknown output type "postscript"</pre>
             Bindestrich steht, ist keine Option dieses Backends:
             <code class="literal">sgml</code> und <code class="literal">xml</code> haben
             <code class="literal">raw</code> und <code class="literal">html</code>, die anderen
-            haben keine.</p>
+            haben keine. Nur <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code> wird mit anderen Worten abgelehnt
+            (<a class="xref" href="backends.html#backends-choosing">Abschnitt 35.1</a>).</p>
 <pre class="screen">
 dazzle:E: unknown option "htm" of output type "sgml"</pre>
 </dd>

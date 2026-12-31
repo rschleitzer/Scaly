@@ -128,8 +128,8 @@
 <dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code></dt>
 <dd class="listitem"><p class="para">Der Emitter: eine einzige Definition
           <code class="classname">Emitter</code>. Sie enthält die Einstellungen
-          eines Kompiliervorgangs (<code class="classname">EmitterConfig</code>),
-          einige kleine Records für den Gang durch den Plan (darunter
+          einer Kompilierung (<code class="classname">EmitterConfig</code>),
+          einige kleine Records für den Durchlauf durch den Plan (darunter
           <code class="classname">LoopContext</code> für <code class="code">break</code> und
           <code class="code">continue</code> und <code class="classname">RegionInfo</code> für
           die Speicherseiten einer Routine) und den Record
@@ -307,7 +307,7 @@
 </section>
 <section id="dev-emitter-module" class="section">
 <h2 class="title"><span class="label">10.3. </span>Wie ein Modul entsteht</h2>
-<p class="para"><span id="dev-emitter-module-indexterm-1" class="indexterm"></span><span id="dev-emitter-module-indexterm-2" class="indexterm"></span>Ein Kompiliervorgang ergibt ein Modul.
+<p class="para"><span id="dev-emitter-module-indexterm-1" class="indexterm"></span><span id="dev-emitter-module-indexterm-2" class="indexterm"></span>Eine Kompilierung ergibt ein Modul.
       <code class="function">Emitter.emit</code> bekommt den Plan und einen Namen
       und geht den Plan in einer festen Reihenfolge durch:</p>
 <div class="orderedlist">
@@ -351,7 +351,7 @@
 <li class="listitem"><p class="para">Das Modul eines Programms bekommt, was ein Programm
         außer seinem Code hat: Die Argumente des Programms werden dem
         Laufzeitsystem übergeben (<code class="function">hand_over_<wbr>arguments</code>),
-        und hinzu kommen der Stempel seines Builds und dessen Merkmale
+        und hinzu kommen der Stempel seines Builds und dessen Eigenschaften
         (<a class="xref" href="dev-emitter.htm#dev-emitter-stamp">Abschnitt 10.3.4</a>) sowie seine Konstruktoren
         (<code class="function">emit_global_<wbr>ctors</code>).</p>
 </li>
@@ -361,7 +361,7 @@
         durch und entfernt die Frames der Regionen, in denen nichts
         angelegt wird (<a class="xref" href="dev-memory.htm">Kapitel 8</a>).</p>
 </li>
-<li class="listitem"><p class="para">Für WebAssembly geben zwei weitere Durchläufe jeder
+<li class="listitem"><p class="para">Für WebAssembly geben zwei weitere Durchgänge jeder
         Deklaration ihren Typ und dem Einstieg seinen Namen
         (<a class="xref" href="dev-emitter.htm#dev-emitter-wasm">Abschnitt 10.6.2</a>).</p>
 </li>
@@ -515,7 +515,7 @@ declare i32 @abs(i32)</pre>
         erzeugt, das sie benutzt, und beim Linken bleibt von jeder eine
         übrig. Zwei Arten von Routinen sind extern, obwohl sie einen Rumpf
         haben: das <code class="code">main</code> des Programms, das als Anker alles
-        andere vor dem Durchlauf bewahrt, der entfernt, worauf nichts
+        andere vor dem Durchgang bewahrt, der entfernt, worauf nichts
         verweist; und eine exportierte Routine
         (<code class="code">extern</code> mit Rumpf), die von außen unter ihrem C-Namen
         aufgerufen wird. Eine globale Konstante ist in ihrem Modul intern
@@ -571,7 +571,7 @@ declare i32 @abs(i32)</pre>
           (<code class="function">acquire_temp</code>) und wird zurückgegeben, wenn
           die Anweisung endet und nichts ihn mehr hält
           (<code class="function">release_<wbr>statement_<wbr>temps</code>). Ohne den Pool
-          waren die Stackframes der großen Routinen des Compilers selbst
+          waren die Stackrahmen der großen Routinen des Compilers selbst
           zu groß für eine Rekursion.</p>
 </li>
 <li class="listitem"><p class="para">Ein Record wird mit
@@ -588,7 +588,7 @@ declare i32 @abs(i32)</pre>
           Rumpf ihn verlangt
           (<code class="function">get_or_<wbr>create_<wbr>local_page</code>), und seine Seite
           entsteht dort, wo etwas in ihr angelegt wird. Jeder Weg aus der
-          Routine heraus gibt den Frame frei (<a class="xref" href="dev-memory.htm">Kapitel 8</a>,
+          Routine heraus gibt den Frame frei (<a class="xref" href="dev-memory.htm#dev-memory-frames">Abschnitt 8.1.4</a>,
           <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Abschnitt 10.10.18</a>).</p>
 </li>
 <li class="listitem"><p class="para">Aus einem <code class="code">return f(...)</code>, das in
@@ -596,7 +596,7 @@ declare i32 @abs(i32)</pre>
           Rumpfs (<code class="function">tail_loop_<wbr>eligible</code>,
           <code class="function">emit_self_<wbr>tail_jump</code>): Die Parameter sind an
           Phis gebunden, und der Sprung übergibt ihnen die Argumente. LLVM
-          hat einen Durchlauf, der dasselbe tut, aber nur, wenn es
+          hat einen Durchgang, der dasselbe tut, aber nur, wenn es
           optimiert, und die Vorgabe ist, nicht zu optimieren: Eine
           Rekursion in diesem Stil darf keine Option brauchen, um mit
           ihrem Stack auszukommen. Die Schleife behält den einen Frame der
@@ -629,7 +629,7 @@ declare i32 @abs(i32)</pre>
         nur das Laufzeitsystem; in
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
         ist davon nichts bekannt. Die C-Seite ist das Thema von
-        <a class="xref" href="dev-runtime.htm">Kapitel 12</a>.</p>
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-catch">Abschnitt 12.4.4</a>.</p>
 </section>
 <section id="dev-emitter-stamp" class="section">
 <h3 class="title"><span class="label">10.3.4. </span>Der Stempel eines Programms</h3>
@@ -652,8 +652,8 @@ entry:
 <p class="para">Der Stempel ist ein Hash über den Text des Moduls, wie er war,
         bevor der Stempel hineinkam. Zwei Programme, die als Teile einer
         gemeinsamen Berechnung miteinander reden
-        (<a class="xref" href="dev-scaling.htm">Kapitel 9</a>), tauschen ihn zuerst aus und
-        lehnen einander ab, wenn er verschieden ist. Die Merkmale sagen,
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-machines-nodes">Abschnitt 9.9.1</a>), tauschen ihn zuerst aus und
+        lehnen einander ab, wenn er verschieden ist. Die Eigenschaften sagen,
         was der Stempel mit Absicht auslässt: ob der Prozessor, für den
         das Programm gebaut ist, mit einer einzigen Rundung multipliziert
         und addiert (Bit 0), ob das Programm überhaupt
@@ -740,10 +740,10 @@ entry:
         das mit <code class="code">main</code> seinen Anker hat. Falsch ist es für ein
         Modul, das eine Bibliothek ist: Jeder Rumpf darin ist
         <code class="code">linkonce_odr</code>, auf die meisten verweist nichts im Modul,
-        und der Durchlauf, der entfernt, worauf nichts verweist, entfernt
+        und der Durchgang, der entfernt, worauf nichts verweist, entfernt
         sie alle. Für die Objektdatei eines Pakets im Build-Cache wird
         deshalb <code class="property">library_<wbr>linkage</code> eingeschaltet, und
-        <code class="function">write_<wbr>object_<wbr>to_file</code> macht vor den Durchläufen
+        <code class="function">write_<wbr>object_<wbr>to_file</code> macht vor den Durchgängen
         aus jedem <code class="code">linkonce_odr</code> ein <code class="code">weak_odr</code>, das
         stehen bleibt und sich beim Linken trotzdem mit den anderen
         zusammenführen lässt. Wie das Werkzeug Pakete baut, und wie sein
@@ -778,10 +778,10 @@ entry:
         <code class="property">code_parts</code> ein, wenn der Build kein
         Release-Build ist und der Compiler einen Prozess starten kann (der
         für WebAssembly gebaute kann es nicht). Dann ruft
-        <code class="function">write_<wbr>object_<wbr>to_file</code> nach den Durchläufen
+        <code class="function">write_<wbr>object_<wbr>to_file</code> nach den Durchgängen
         <code class="function">Parts<wbr>.part_<wbr>count</code> auf. Die Zahl der Teile ist
         die Zahl der Befehle aller Funktionsdefinitionen, geteilt durch
-        <code class="constant">PART_INSTRUCTIONS</code> (150 000), höchstens
+        <code class="constant">PART_INSTRUCTIONS</code> (150 000), höchstens
         <code class="constant">MAX_PARTS</code> (8), und 1 für ein Modul, das einen
         Alias oder ein ifunc enthält. Sie folgt allein aus dem Modul und nie
         aus dem Rechner oder seinen Prozessoren. Die Umgebungsvariable
@@ -1002,7 +1002,7 @@ Scaly: _Z5ghostv is defined nowhere in this run (a standard library newer than t
       folgt eine dritte von LLVM, die aufzählt, was sich nicht laden ließ.
       <code class="filename">tests/<wbr>tool/<wbr>missing<wbr>.scaly</code> deklariert seine Routine
       unter dem ausgeschriebenen Symbol <code class="code">_Z5ghostv</code>.</p>
-<p class="para">Die Umgebungsvariable <code class="envar">SCALYC_<wbr>JIT_DUMP</code> nennt eine
+<p class="para"><span id="dev-emitter-jit-indexterm-4" class="indexterm"></span>Die Umgebungsvariable <code class="envar">SCALYC_<wbr>JIT_DUMP</code> nennt eine
       Datei, in die das Modul als Text geschrieben wird, unmittelbar bevor
       es verifiziert wird.</p>
 <section id="dev-emitter-wasm-compiler" class="section">
@@ -1032,7 +1032,7 @@ Scaly: _Z5ghostv is defined nowhere in this run (a standard library newer than t
 <section id="dev-emitter-targets" class="section">
 <h2 class="title"><span class="label">10.6. </span>Zielplattformen</h2>
 <p class="para"><span id="dev-emitter-targets-indexterm-1" class="indexterm"></span><span id="dev-emitter-targets-indexterm-2" class="indexterm"></span><span id="dev-emitter-targets-indexterm-3" class="indexterm"></span>Drei Backends von LLVM werden initialisiert: AArch64, X86 und
-      WebAssembly. Die Zielplattform eines Kompiliervorgangs ist ein
+      WebAssembly. Die Zielplattform einer Kompilierung ist ein
       Tripel: das aus <code class="option"><span class="nb">--t</span>arget</code>, sonst das des Hosts.
       <code class="function">apply_<wbr>target_<wbr>layout</code> löst es ein einziges Mal
       auf, bevor etwas erzeugt wird, und hält fest, wonach der Rest des
@@ -1089,7 +1089,7 @@ scalyc: no target for the triple 'no-such-triple' (the backends are AArch64, X86
           (<code class="function">get_setjmp_<wbr>fn_coff</code>). Den Grund nennt der
           Kommentar der Routine: Der Rücksprung der C-Bibliothek wickelt den
           Stack dort über die Ausnahmebehandlung des Systems ab. Die
-          braucht Daten zum Abwickeln für jeden Stackframe, den sie durchquert,
+          braucht Daten zum Abwickeln für jeden Stackrahmen, den sie durchquert,
           und Code, den der JIT erzeugt hat, hat keine.</p>
 </li>
 <li class="listitem"><p class="para">Das Modul eines Programms hat einen Konstruktor,
@@ -1478,7 +1478,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         dasselbe an der Datei <code class="filename made">.pdb</code>
         geprüft, mit <b class="command">llvm<span class="nb">-p</span>dbutil</b> und in den Begriffen
         von CodeView (<code class="filename">tests/<wbr>debuginfo/<wbr>codeview.sh</code>).
-        Die Suite sichert auch, dass ein Kompiliervorgang ohne
+        Die Suite sichert auch, dass eine Kompilierung ohne
         <code class="option"><span class="nb">-g</span></code> keine Debug-Metadaten hinterlässt. Startet ein
         <b class="command">lldb</b>, so liest sie an zwei Haltepunkten Werte
         und lädt die Formatierer; startet ein <b class="command">lldb<span class="nb">-d</span>ap</b>,
@@ -1682,7 +1682,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
 <p class="para">Das sichert <code class="filename">tests/<wbr>target/<wbr>run.sh</code>: Zwei
         Programme, von denen eines <code class="code">mul_add</code> aufruft, werden
         für acht Kombinationen aus Zielplattform und Prozessor erzeugt;
-        der Stempel muss eine einzige Zahl sein, und die Merkmale müssen
+        der Stempel muss eine einzige Zahl sein, und die Eigenschaften müssen
         die erwarteten sein.</p>
 </section>
 <section id="dev-emitter-must-text" class="section">
@@ -1965,7 +1965,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         entsteht, gibt es auf den anderen Pfaden nicht. Wird er trotzdem
         zusammengeführt, so entsteht ungültige IR: Die Code-Erzeugung im
         Prozess baut sie womöglich ohne ein Wort, und der Verifizierer des
-        JIT lehnt sie ab. Die Schutzprüfung des Emitters dagegen darf aber auch
+        JIT lehnt sie ab. Die Schutzprüfung des Emitters darf aber auch
         nicht zu eng sein: Früher nahm sie den Wert eines Zweigs nur aus
         dessen letztem Block an und lieferte für jeden Zweig, der seinen
         Wert früher band, einen undefinierten Wert. Heute stellt die
@@ -1992,20 +1992,20 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         <code class="function">store_<wbr>success</code> schreibt das Ergebnis, am Ende
         eines Rumpfs und bei einem <code class="code">return</code> gleich: Ein Record, der
         als seine Adresse ankommt, wird geladen und ganz kopiert, eine Zahl
-        oder eine Referenz wird gespeichert, wie sie ist, und eine Prozedur,
+        oder eine Referenz wird abgelegt, wie sie ist, und eine Prozedur,
         die nichts liefert, schreibt ihren Status.
         <code class="function">try_success_<wbr>value</code> und die Zusammenführung eines
         <code class="code">choose</code> lesen es mit dem Typ, den der Aufruf im Plan hat,
         nie nach dem, was die Bindung sagt, und nie mit einer angenommenen
         Breite. Das Feld beginnt bei Byte 1: Ein Record wird in einen eigenen
         Platz kopiert, bevor irgendetwas seine Adresse nimmt, und jedes Laden
-        und Speichern dort ist mit der Ausrichtung 1 gekennzeichnet.</p>
+        und Ablegen dort ist mit der Ausrichtung 1 gekennzeichnet.</p>
 <p class="para">Jedes Versehen hier bleibt stumm. Die Adresse eines Records, die
         statt des Records geschrieben wird, zeigt in den Frame, der gerade
         verlassen wird; ein Record, der als 64-Bit-Zahl gelesen wird, hat leere
         Felder; ein Status, den niemand geschrieben hat, ist das, was auf dem
         Stack des Aufrufers lag. Ein Aufruf, der als nicht werfend geplant ist,
-        während die gerufene Routine wirft, bekommt gar keinen Platz. Wer einen
+        während die aufgerufene Routine wirft, bekommt gar keinen Platz. Wer einen
         Weg hinzufügt, einen Aufruf aufzulösen, gibt deshalb den Fehler weiter,
         den die Routine deklariert, bei einem Operator wie bei einer
         Funktion. <code class="filename">tests/<wbr>regress/<wbr>throws_<wbr>success_<wbr>types<wbr>.scaly</code>
@@ -2027,7 +2027,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         der Seite stehen; ist <code class="envar">SCALY_<wbr>POISON</code> gesetzt, so
         überschreibt das Laufzeitsystem eine freigegebene Seite, und der
         Aufrufer bekommt das Füllmuster
-        (<a class="xref" href="dev-memory.htm">Kapitel 8</a>).</p>
+        (<a class="xref" href="dev-memory.htm#dev-memory-poison">Abschnitt 8.2.7</a>).</p>
 <p class="para">Das sichert
         <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>frame_<wbr>var<wbr>.scaly</code>, das
         mit gesetztem <code class="envar">SCALY_<wbr>POISON</code> ausgeführt wird.</p>
@@ -2076,7 +2076,9 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
 <p class="para">Das sichert <code class="filename">tests/<wbr>jit/<wbr>run.sh</code>, dessen
         <code class="filename">tests/<wbr>jit/<wbr>region_<wbr>alloc<wbr>.scaly</code> unter dem JIT
         Speicher anlegt. Kein anderes Skript des Quellbaums ruft diese
-        Suite auf: Sie wird von Hand ausgeführt, mit dem Compiler als
+        Suite auf: Unter Windows führt der Workflow
+        <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code> sie aus,
+        sonst wird sie von Hand ausgeführt, mit dem Compiler als
         Argument. Die Suiten, die Programme mit
         <b class="command">scal<span class="nb">y r</span>un</b> ausführen, wie
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> es tut, sichern dasselbe
@@ -2102,7 +2104,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         dort wird an die nächste Bindung vergeben, während der Debugger ihn
         noch für den Platz der vorigen hält. Und ohne die Dereferenzierung
         liest der Debugger den Stackplatz mit der Adresse, als wäre er das
-        Objekt selbst; er greift damit um einen Schritt zu kurz, und auch
+        Objekt selbst; das liegt um einen Schritt daneben, und auch
         das zeigen die Metadaten nicht.</p>
 <p class="para">Das sichert <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code>: Die
         Parameter und Bindungen müssen in der ausgelesenen Information
@@ -2149,8 +2151,8 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         Tabelle, die das Datenlayout für einen Feldzugriff bestimmt
         (<code class="function">synthesize_<wbr>literal_<wbr>struct</code>).</p>
 <p class="para">Der Seed wird ohne <code class="option"><span class="nb">-g</span></code> erzeugt und Byte für
-        Byte verglichen; gelangte etwas von der Debug-Information in einen
-        gewöhnlichen Kompiliervorgang, so würde es ihn verändern. Und wer
+        Byte verglichen; gelangte etwas von der Debug-Information in eine
+        gewöhnliche Kompilierung, so würde es ihn verändern. Und wer
         mit einem Debug-Build arbeitet, dessen Code von dem des
         gewöhnlichen abweicht, debuggt ein anderes Programm.</p>
 <p class="para">Das sichert <code class="filename">tests/<wbr>debuginfo/<wbr>run.sh</code>: Das

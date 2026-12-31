@@ -323,13 +323,18 @@ First.Second.</pre>
 $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d chars.dsl xml.dcl note.xml</kbd>
 • ∘</pre>
 <p class="para">(The engine knows several hundred characters by name without
-      being told; <a class="xref" href="extensions.html">Chapter 37, “Extensions”</a> says which, and the option
-      <code class="option"><span class="nb">-s</span></code> takes them away.) Of the other declarations,
+      being told, more than the standard gives; the option
+      <code class="option"><span class="nb">-s</span></code> takes them away,
+      <a class="xref" href="conformance.html#conformance-jade">Section 36.8</a>.) Of the other declarations,
       <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code> and
-      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> end in the message
-      <samp class="computeroutput">error in declaration element</samp>, and
-      are not needed: every character beyond ASCII may stand in a name
-      as it is.</p>
+      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> name characters that may
+      stand in a name, or that separate as a space does. They are for a
+      character that has no part in the language yet, as the at sign,
+      <code class="literal">commercial<span class="nb">-a</span>t</code>; for any other they end in the
+      message
+      <samp class="computeroutput">error in declaration element</samp>.
+      Characters beyond ASCII do not need them: every one may stand in a
+      name as it is.</p>
 </section>
 <section id="specifications-choice" class="section">
 <h2 class="title"><span class="label">34.3. </span>Which specification a run takes</h2>
@@ -453,7 +458,7 @@ dazzle:twice.dsl:12:20:E: identifier "who" already defined in same part
 dazzle:twice.dsl:11:1: first definition was here
 first</pre>
 <p class="para">Two rules for one pattern in one part are not noticed
-          until a node matches both (<a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a>).</p>
+          until a node matches both (<a class="xref" href="processing.html#processing-specificity">Section 15.3</a>).</p>
 </li>
 <li class="listitem"><p class="para">A definition from the command line, with
           <code class="option"><span class="nb">-V</span></code>, comes before all parts
@@ -703,7 +708,10 @@ bold
 AT
 done </pre>
 <p class="para">There are four ways to write such characters, and
-      <code class="filename">escaped.dsl</code> uses each:</p>
+      <code class="filename">escaped.dsl</code> uses each (a string has a fifth,
+      the number as the expression language writes it,
+      <code class="literal">\U<span class="nb">-0</span>03C;</code>:
+      <a class="xref" href="language-server.html#language-server-traps-markup">Section 38.3.1</a>):</p>
 <pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
   <span class="d">&#60;!ENTITY</span> lt  CDATA <span class="s">"&#60;"</span>&#62;

@@ -435,7 +435,7 @@ declare i32 @abs(i32)</screen>
           (<function>get_or_create_local_page</function>), and its
           page is made where something is allocated on it; every
           way out of the routine releases it
-          (<xref linkend="dev-memory"/>,
+          (<xref linkend="dev-memory-frames"/>,
           <xref linkend="dev-emitter-must-release"/>).</para></listitem>
         <listitem><para>A <code>return f(...)</code> written inside
           <code>f</code> becomes a jump to the head of the body
@@ -473,7 +473,7 @@ declare i32 @abs(i32)</screen>
         the arms. The layout of the buffer is the runtime's, in
         <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>
         nothing knows it; the C side is the subject of
-        <xref linkend="dev-runtime"/>.</para>
+        <xref linkend="dev-runtime-failure-catch"/>.</para>
     </section>
 
     <section xml:id="dev-emitter-stamp">
@@ -496,7 +496,7 @@ entry:
       <para>The stamp is a hash of the module's own text as it was
         before the stamp went in. Two programs that talk to each
         other as parts of one computation
-        (<xref linkend="dev-scaling"/>) exchange it first and
+        (<xref linkend="dev-scaling-machines-nodes"/>) exchange it first and
         refuse each other when it differs. The traits say what the
         stamp leaves out on purpose: whether the processor the
         program is built for multiplies and adds with one rounding
@@ -833,7 +833,7 @@ Scaly: _Z5ghostv is defined nowhere in this run (a standard library newer than t
       <filename>tests/tool/missing.scaly</filename> declares its
       routine under the symbol <code>_Z5ghostv</code>, written
       out.</para>
-    <para>The environment variable
+    <para><indexterm><primary><envar>SCALYC_JIT_DUMP</envar></primary></indexterm>The environment variable
       <envar>SCALYC_JIT_DUMP</envar> names a file the module is
       written to as text just before it is verified.</para>
 
@@ -1810,7 +1810,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
 
     <section xml:id="dev-emitter-must-wrapper">
       <title>What a Throwing Routine Answers Has the Type of the Routine on Both Sides</title>
-      <para><indexterm><primary><code>throws</code></primary><secondary>how the answer travels</secondary></indexterm><indexterm><primary><function>store_success</function></primary></indexterm><indexterm><primary><function>try_success_value</function></primary></indexterm>The slot of a throwing routine is a status byte and a field
+      <para><indexterm><primary><code>throws</code></primary></indexterm><indexterm><primary><function>store_success</function></primary></indexterm><indexterm><primary><function>try_success_value</function></primary></indexterm>The slot of a throwing routine is a status byte and a field
         of bytes, and nothing in the module says what lies in the field.
         So both sides ask the plan. <function>store_success</function>
         writes the answer, at the end of a body and at a
@@ -1850,7 +1850,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
         because the page still holds the bytes; with
         <envar>SCALY_POISON</envar> set, the runtime overwrites a
         released page and the caller receives the filler
-        (<xref linkend="dev-memory"/>).</para>
+        (<xref linkend="dev-memory-poison"/>).</para>
       <para>Held by
         <filename>tests/regress/return_frame_var.scaly</filename>,
         which is run under <envar>SCALY_POISON</envar>.</para>
@@ -1902,7 +1902,9 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</screen>
       <para>Held by <filename>tests/jit/run.sh</filename>, whose
         <filename>tests/jit/region_alloc.scaly</filename>
         allocates under the JIT. No other script of the tree
-        calls that suite: it is run by hand, with the compiler as
+        calls that suite: the workflow
+        <filename>.github/workflows/windows-check.yml</filename>
+        runs it on Windows, and elsewhere it is run by hand, with the compiler as
         its argument. The suites that run programs through
         <command>scaly run</command>, as
         <filename>tests/tool/run.sh</filename> does, hold the

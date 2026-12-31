@@ -69,7 +69,8 @@
     the port is built with, Scaly 0.2.38: a file of a few lines, built with
     <b class="command">scal<span class="nb">y b</span>uild</b>, and the message or the output it
     gave is the one quoted. What is said here of the compiler is said
-    of that version. The files lie in
+    of that version, but for <a class="xref" href="dev-traps.html#dev-traps-bare-function">Section 6.2.6</a>, which
+    quotes 0.2.39. The files lie in
     <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/</code>, each with the
     command that builds it and what the compiler answered, and
     <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-t</span>raps</b> builds them all
@@ -120,7 +121,8 @@
       met a fault of the port on that unit, not one of the harness;
       the line it wrote before it ended says which. The driver has statuses of its own
       -- 2 for a wrong command line, 1 for a scenarios file that is
-      not there, 3 for one it cannot read as scenarios -- which are
+      not there, 3 for one it cannot read as scenarios
+      (<a class="xref" href="user-command-line.html#user-command-line-program">Section 2.1, “The Program's Own Arguments” in <cite>User's Guide</cite></a>) -- which are
       <code class="filename made">tscaly_exec</code>'s and not the
       runtime's.</p>
 </section>
@@ -435,7 +437,9 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         widest set of callers reaches and the other becomes a call of
         it, as <code class="methodname">Parser<wbr>.is_<wbr>import_call</code> is one
         line that calls
-        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code>.</p>
+        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code>. The names one
+        record has twice a script lists
+        (<a class="xref" href="dev-base.html#dev-base-dup">Section 7.8.21</a>).</p>
 </section>
 <section id="dev-traps-door" class="section">
 <h3 class="title"><span class="label">6.2.12. </span>A table is read through the routine the reference reads it through</h3>

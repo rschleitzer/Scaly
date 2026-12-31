@@ -57,8 +57,8 @@
       <varlistentry>
         <term>Operatoren sind Bezeichner</term>
         <listitem><para><indexterm><primary>Operatoren</primary><secondary>als Bezeichner</secondary></indexterm><indexterm><primary>ML und Haskell</primary></indexterm>Dass ein Operator ein gewöhnlicher Name aus Operatorzeichen
-          ist und seine Bedeutung eine gewöhnliche Definition, ist die Art von
-          ML und Haskell und der binären Nachrichten von Smalltalk; Scala hat
+          ist und seine Bedeutung eine gewöhnliche Definition, kennt man von
+          ML und Haskell und von den binären Nachrichten von Smalltalk; Scala hat
           gezeigt, dass dieser Gedanke eine ganze Sprache trägt, ohne dass ein
           einziger Operator in die Grammatik eingebaut ist. Die Wörter
           <literal>and</literal>, <literal>or</literal> und
@@ -130,7 +130,7 @@
         <term>Zuerst der Name, dann ein Doppelpunkt, dann der Typ: <literal>count: int</literal></term>
         <listitem><para><indexterm><primary sortas=":"><code>:</code> (Doppelpunkt)</primary></indexterm><indexterm><primary>Pascal</primary></indexterm>Parameter, Felder, Bindungen mit Typ und die Varianten einer
           Union werden alle so deklariert, und unter den Programmiersprachen
-          ist das die Art von Pascal (Niklaus Wirth, 1970). Vor Pascal
+          ist das die Schreibweise von Pascal (Niklaus Wirth, 1970). Vor Pascal
           stellten ALGOL 60 und Wirths eigenes ALGOL W den Typ voran,
           <literal>integer n</literal>, und C folgte ihnen. In älteren Sprachen
           stand der Name vorn – COBOL (1959) und PL/I (1964) schreiben einen
@@ -272,7 +272,7 @@
           zurück – eine Union aus dem Wert und dem Fehler –, und nichts wird
           abgewickelt: Das <literal>Result</literal> von Rust gab diesem
           Typ seinen Namen und machte ihn zu dem einen Weg, auf dem eine
-          Systemsprache Fehlschläge meldet, nachdem das
+          Systemsprache Fehler meldet, nachdem das
           <literal>Either</literal> von Haskell gezeigt hatte, dass ein Fehler
           ein gewöhnlicher Wert sein kann. Und <literal>try</literal> stammt
           vom Makro <literal>try!</literal> in Rust ab, dem Vorgänger des
@@ -378,15 +378,15 @@
     <para>Mit dem Muster <literal>0xDD</literal>, das
       <literal>SCALY_POISON</literal>
       <indexterm><primary><envar>SCALY_POISON</envar></primary></indexterm>über freigegebenen Speicher schreibt, überschreibt auch der
-      Debug-Heap von Microsoft freigegebene Blöcke.</para>
+      Debug-Heap von Microsoft freigegebene Blöcke (<xref linkend="dev-memory-poison"/>).</para>
   </section>
 
   <section xml:id="heritage-scaling">
     <title>Skalieren von selbst</title>
 
     <para><indexterm><primary>Skalieren von selbst</primary></indexterm>Dass eine einfache Schleife parallel läuft, wenn der Compiler
-      beweisen kann, dass das sicher ist, und ohne eine Syntax, die darum
-      bittet, war das Versprechen der automatisch parallelisierenden
+      beweisen kann, dass das sicher ist, und dass es dafür keine eigene
+      Syntax braucht, war das Versprechen der automatisch parallelisierenden
       Fortran-Compiler der 1980er Jahre; Fortress (Guy Steele, Sun, 2006)
       machte die parallele Schleife zur Vorgabe einer Sprache, und ParaSail
       (Tucker Taft, 2009) baute eine ganze Sprache um implizite Parallelität
@@ -450,7 +450,7 @@
   </section>
 
   <section xml:id="heritage-cql">
-    <title>Ein unerwarteter Vorfahr</title>
+    <title>Ein unerwarteter Vorläufer</title>
 
     <para><indexterm><primary>Clinical Quality Language</primary></indexterm>Die Clinical Quality Language ist eine Sprache von HL7, einer
       Normungsorganisation im Gesundheitswesen, in der klinische Regeln und
@@ -567,7 +567,7 @@
     <para><indexterm><primary>Lebensdauer-Suffixe</primary></indexterm>Was wirklich Scalys Eigenes zu sein scheint, liegt anderswo. Die
       Lebensdauer-Suffixe an einer Konstruktion – <literal>#</literal> für die
       Region des Aufrufers, <literal>^name</literal> für eine benannte,
-      <literal>!</literal> für einen geworfenen Wert – sind eine Notation, die
+      <literal>!</literal> für einen geworfenen Wert (<xref linkend="types-lifetime-explicit"/>) – sind eine Notation, die
       sich nirgends sonst findet, so klein sie ist. Dasselbe gilt für die
       Verbindung, die der Sprache ihren Namen gibt: Regionen, die der Compiler
       ableitet, Funktionen, deren Reinheit der Compiler prüft, und ein

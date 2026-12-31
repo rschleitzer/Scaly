@@ -105,7 +105,8 @@ print <span class="s">"`files.count()` font files; regular: `regular_path`, bold
       steht. Die erste übergebene Schrift hat die Nummer 12, die nächste
       13. Für alles, was keine für das Paket brauchbare Schrift ist,
       liefert die Funktion -1, ebenso für eine Datei, die innerhalb der
-      benötigten Tabellen abgeschnitten ist. Zu dieser Nummer gibt es
+      benötigten Tabellen abgeschnitten ist
+      (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Abschnitt 12.3</a>). Zu dieser Nummer gibt es
       keine Schrift, und ein Text, der mit ihr gesetzt werden soll,
       erscheint nicht: Ein Programm prüft die Antwort, bevor es
       weitermacht. Der Rest des Programms:</p>
@@ -243,7 +244,9 @@ the underline lies 1200 below the baseline and is 600 thick</pre>
 </div>
 <p class="para">Die Seite zeigt <span class="quote">„AVA“</span> zweimal in einer Zeile, das
       erste schmaler als das zweite. In einer Standardschrift wird nichts
-      unterschnitten: <code class="function">kern</code> liefert für sie 0.</p>
+      unterschnitten: <code class="function">kern</code> liefert für sie 0. Wo eine
+      Schrift ihre Unterschneidung angibt, steht in
+      <a class="xref" href="ref-fonts.html#ref-fonts-kerning">Abschnitt 12.5</a>.</p>
 <p class="para"><span id="fonts-kerning-indexterm-5" class="indexterm"></span><span id="fonts-kerning-indexterm-6" class="indexterm"></span><span id="fonts-kerning-indexterm-7" class="indexterm"></span>Die zweite Hälfte des Programms unterstreicht ein Wort. Eine
       Prozedur dafür hat das Paket nicht; es gibt an, wo die Schrift die
       Linie haben will – <code class="function">underline</code>: wie weit unter
@@ -255,9 +258,9 @@ the underline lies 1200 below the baseline and is 600 thick</pre>
 </section>
 <section id="fonts-line" class="section">
 <h2 class="title"><span class="label">3.4. </span>Die Zeilenmaße einer Schrift</h2>
-<p class="para"><span id="fonts-line-indexterm-1" class="indexterm"></span><span id="fonts-line-indexterm-2" class="indexterm"></span><span id="fonts-line-indexterm-3" class="indexterm"></span>Das erste Programm ist mit
+<p class="para"><span id="fonts-line-indexterm-1" class="indexterm"></span><span id="fonts-line-indexterm-2" class="indexterm"></span><span id="fonts-line-indexterm-3" class="indexterm"></span>Das erste Programm rückt mit
       <code class="function">line_height</code> von einer Zeile zur nächsten
-      gegangen. Bei einer übergebenen Schrift ergibt sich dieser Wert
+      vor. Bei einer übergebenen Schrift ergibt sich dieser Wert
       aus der Schriftdatei: wie weit ihre Buchstaben über die Grundlinie
       hinausragen, wie weit sie darunter reichen und welchen
       Zwischenraum die Schrift zwischen zwei Zeilen haben will.

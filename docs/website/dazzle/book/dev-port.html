@@ -231,8 +231,7 @@
 <h2 class="title"><span class="label">4.4. </span>The Tables Nobody Wrote</h2>
 <p class="para"><span id="dev-port-generated-indexterm-1" class="indexterm"></span>Four scripts under <code class="filename">tools/</code> write
       modules of the packages from other files. Their output is
-      checked in, so a build needs no python; the scripts are run
-      when their source changes.</p>
+      checked in, so a build needs no python.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 38%"></colgroup>
@@ -329,7 +328,8 @@ tools/dssslgen.py --check</code></pre>
 <dd class="listitem"><p class="para">A stylesheet is many SGML documents, and the parse of
             each is given back when the loader has walked it and
             copied out what it keeps
-            (<code class="envar">DZ_SPEC_<wbr>ARENA</code><code class="literal">=0</code>
+            (<a class="xref" href="dev-rules.html#dev-rules-pinned">Section 9.11.3</a>;
+            <code class="envar">DZ_SPEC_<wbr>ARENA</code><code class="literal">=0</code>
             switches that off;
             <code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code> holds
             both ways).</p>
@@ -585,7 +585,8 @@ tools/dssslgen.py --check</code></pre>
         <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>programs/<wbr>dazzle<wbr>.scaly</code>
         and of <code class="methodname">Cli.run</code>. A new cell is
         added to each of these lists up the chain, and to those of
-        the five routines a page calls in the engine's library
+        the four routines a page starts a run with in the engine's
+        library, and of <code class="function">run_with</code> behind them
         (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>); the compiler names
         the routine that lacks it. The libraries for a page have two cells that are
         <code class="literal">mutable</code> on purpose: what they keep

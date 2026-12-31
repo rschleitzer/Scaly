@@ -71,7 +71,7 @@
       built (<code class="envar">DAZZLE_WEB</code>), the application for the
       examples already built (<code class="envar">DAZY_APP</code>) and the tool's
       cache warm; they are here to say what is a matter of seconds and
-      what of minutes. All of them together are ten minutes.</p>
+      what of minutes. All of them together are under ten minutes.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 26%"><col style="width: 12%"></colgroup>
@@ -126,7 +126,8 @@
 <code class="language-sh">tests/run.sh
 DAZZLE_WEB=~/engine tests/web.sh
 DAZZLE_WEB=~/engine tests/app.sh</code></pre>
-<p class="para">A change to the package owes the first, a change under
+<p class="para">A change to the package owes the first and, since the core is built from it,
+      the second; a change under
       <code class="filename">web/</code> the second, a change under
       <code class="filename">app/</code> the third; a change to the session
       owes all three, since everything stands on it. What a change to

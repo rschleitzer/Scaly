@@ -156,7 +156,8 @@ TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
       something; 2 is a run that measured nothing
       (<a class="xref" href="dev-testing.html#dev-testing-nothing-measured">Section 3.16.6</a>).</p>
 <p class="para">The runner asks for a stack of 64 megabytes before it starts
-      anything (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>): the port recurses
+      anything (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>;
+      <a class="xref" href="dev-building.html#dev-building-stack">Section 2.6</a>): the port recurses
       where the reference's Go stack grows, and a long chain of
       operators in one of the corpus's cases ends the process on the
       default stack. A crash of that kind is not a difference; it
@@ -1094,7 +1095,7 @@ python3 packages/tscaly/tests/caseerrors.py</code></pre>
       <code class="option"><span class="nb">--t</span>sconfig=</code> against an oracle of its own,
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>,
       which calls the reference's reader. It reads every case of
-      the store that has such a file and nineteen small
+      the second stage in the store that has such a file and nineteen small
       configurations written in the script; the options are
       compared as a set, the names of the files in their order. It
       ends with status 1 where a configuration differs.</p>
@@ -1691,7 +1692,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> end
         with status 1 there, which is also their status for a
         disagreement; whoever calls them reads the message. The
-        two programs of <a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a> that
+        three programs of <a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a> that
         read a store do not ask whether there is one, and end with
         an error of Python where there is none.) A script that calls
         another reads the status before it reads any number.</p>
@@ -1769,7 +1770,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 </section>
 <section id="dev-testing-control-one" class="section">
 <h3 class="title"><span class="label">3.16.10. </span>A control patches one place and breaks one claim</h3>
-<p class="para">The number a control reports is believed only if the
+<p class="para"><span id="dev-testing-control-one-indexterm-1" class="indexterm"></span>The number a control reports is believed only if the
         control did what its label says.
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> holds the
         mechanical half: the text to replace must occur exactly once
@@ -1850,7 +1851,7 @@ RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
 </section>
 <section id="dev-testing-no-probe" class="section">
 <h3 class="title"><span class="label">3.16.13. </span>Nothing in the ported sources writes to the standard error</h3>
-<p class="para">Every yardstick reads what a program of the port writes
+<p class="para"><span id="dev-testing-no-probe-indexterm-1" class="indexterm"></span>Every yardstick reads what a program of the port writes
         to its standard output and compares it. Nothing reads the
         standard error. A line of debugging left in the port and
         written there passes every comparison of the suite. So the

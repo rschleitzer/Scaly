@@ -108,7 +108,7 @@
     of which hands its arguments to one method here
     (<a class="xref" href="dev-core.html">Chapter 9</a>); the tests of the package call them
     directly.</p>
-<p class="para">The file is long, some 360 routines, because the session is where
+<p class="para">The file is long, some 310 routines, because the session is where
     the editor's rules about text live: what a step of the caret crosses,
     where a typed character comes to stand, how a mark is laid over a
     selection that reaches into three elements, what the Enter key makes
@@ -178,8 +178,9 @@
       tree's <code class="constant">NONE</code> into it). A text that says several
       things is lines, with tabs between the fields of a line; the comment
       over each routine says the fields.</p>
-<p class="para">The sources are in the order of the following table. The
-      headings are those of the comments that part the file
+<p class="para">The sources are in the order of the following table, but for
+      the part on tables, which comes behind the one between elements. The headings
+      are those of the comments that part the file
       (<code class="literal">; <span class="nb">----</span> places <span class="nb">----</span></code>), so a search for one finds
       it.</p>
 <div class="informaltable">
@@ -309,7 +310,7 @@
 </table>
 </div>
 </div>
-<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span>The selection has no direction for most commands, and comparing
+<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span><span id="dev-session-places-indexterm-5" class="indexterm"></span>The selection has no direction for most commands, and comparing
       two places costs a walk up the tree
       (<code class="methodname">Session<wbr>.common</code>,
       <code class="methodname">Session.rank</code>,
@@ -323,7 +324,7 @@
       up slots 5 to 7. Because the ends are kept places, the steps of the
       command carry them: after a mark was split at both ends, slots 6 and
       7 say where the selection is now.</p>
-<p class="para"><span id="dev-session-places-indexterm-5" class="indexterm"></span>One correction follows a group taken back or again. A place of
+<p class="para"><span id="dev-session-places-indexterm-6" class="indexterm"></span>One correction follows a group taken back or again. A place of
       the selection may come to stand between paragraphs, because what it
       stood in was taken back or was made again under another name.
       <code class="methodname">Session<wbr>.into_<wbr>block</code> moves such a place into
@@ -621,7 +622,7 @@
         <code class="methodname">Session<wbr>.arrive</code>, which tightens the
         document again (<code class="methodname">Document<wbr>.tighten</code>) and
         gives up where a step was refused or what was arrived at is not
-        valid. <a class="xref" href="dev-document.html">Chapter 5</a> explains the mechanism. The
+        valid. <a class="xref" href="dev-document.html#dev-document-loose">Section 5.6</a> explains the mechanism. The
         commands themselves read as what they do to the tree:
         <code class="methodname">Session<wbr>.list_on</code> and
         <code class="methodname">Session<wbr>.list_off</code> for lists whose items
@@ -879,7 +880,7 @@
 <section id="dev-session-undo" class="section">
 <h2 class="title"><span class="label">7.8. </span>Groups, Back and Again</h2>
 <p class="para"><span id="dev-session-undo-indexterm-1" class="indexterm"></span><span id="dev-session-undo-indexterm-2" class="indexterm"></span>The history is the document's
-      (<a class="xref" href="dev-tree.html">Chapter 4</a>): steps in groups, and a group is what
+      (<a class="xref" href="dev-document.html#dev-document-history">Section 5.8</a>): steps in groups, and a group is what
       one undo takes back. The session decides nothing about where a
       group ends. Its caller says <code class="methodname">Session<wbr>.group</code>
       before a command, and everything up to the next such call is one
@@ -1243,7 +1244,7 @@
 <section id="dev-session-constructor" class="section">
 <h3 class="title"><span class="label">7.13.1. </span>A new field goes to the end of the definition, and to the end of the one call in open</h3>
 <p class="para"><span id="dev-session-constructor-indexterm-1" class="indexterm"></span><span id="dev-session-constructor-indexterm-2" class="indexterm"></span>A type of Scaly is made by giving its fields in the order of
-        its definition. <code class="classname">Session</code> has some eighty,
+        its definition. <code class="classname">Session</code> has some seventy,
         and they are given in one line at the end of
         <code class="methodname">Session.open</code>:
         <code class="literal">Session^home(page, d, t, 0, 0, NONE, ...)</code>.
@@ -1664,7 +1665,8 @@ touch_any()</code></pre>
         file of the document is not known as one. Whatever asks "is this a file of the document" compares names
         from where the document lies, with
         <code class="methodname">Session<wbr>.file_<wbr>named</code>; the three commands
-        that take a name do, beside the comparison of paths.</p>
+        that take a name do, a split and a renaming
+        beside the comparison of paths.</p>
 </section>
 <section id="dev-session-rename" class="section">
 <h3 class="title"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</h3>
@@ -1731,7 +1733,7 @@ touch_any()</code></pre>
 <td class="entry">A session opened, used and closed leaves no memory behind.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">test_long_<wbr>session</code></td>
-<td class="entry">Thousands of groups with <code class="methodname">Session<wbr>.compact</code> between them: the copy is the document, memory and node numbers stop growing.</td>
+<td class="entry">Thousands of groups with <code class="methodname">Document<wbr>.copy_to</code> between them: the copy is the document, memory and node numbers stop growing.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">test_moves</code><span id="dev-session-tests-indexterm-2" class="indexterm"></span></td>
 <td class="entry">A caret's steps by character, word and paragraph; resting at tags; where typed text stands with and without <code class="property">exact</code>; the element laid empty, dropped, typed into, taken back, revoked.</td>

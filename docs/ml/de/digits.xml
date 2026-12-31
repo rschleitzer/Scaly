@@ -13,8 +13,8 @@
       Corinna Cortes und Christopher Burges aus Ziffern zusammengestellt
       haben, die Schüler und Mitarbeiter der amerikanischen
       Volkszählungsbehörde geschrieben hatten. Jede Ziffer ist ein Bild aus
-      28 mal 28 Punkten mit Grauwerten von 0 bis 255; 60 000 Bilder sind
-      zum Lernen da, 10 000 weitere zum Testen. Die ersten vierzig zum
+      28 mal 28 Punkten mit Grauwerten von 0 bis 255; 60&#160;000 Bilder sind
+      zum Lernen da, 10&#160;000 weitere zum Testen. Die ersten vierzig zum
       Lernen:</para>
     <informalfigure>
       <mediaobject>
@@ -59,8 +59,8 @@ $ cd ..</screen>
       Grauwerte durch 255 geteilt, also von 0 bis 1. Die Datei mit den
       Ziffern dazu ist ebenso gebaut, mit der Kennung 2049 und einem Byte
       je Bild. <literal>labels</literal> schreibt jede Ziffer als Zeile mit
-      zehn Stellen: eine 1 an der Stelle der Ziffer, sonst 0. <indexterm><primary>Kommazahlen</primary></indexterm>Als
-      Kommazahlen belegen die 60 000 Bilder 376 MB, achtmal so viel wie in
+      zehn Stellen: eine 1 an der Stelle der Ziffer, sonst 0. <indexterm><primary>Gleitkommazahlen</primary></indexterm>Als
+      Gleitkommazahlen belegen die 60&#160;000 Bilder 376 MB, achtmal so viel wie in
       der Datei; dafür rechnet das Programm mit ihnen wie mit jeder anderen
       Matrix.</para>
   </section>
@@ -125,7 +125,7 @@ $ cd ..</screen>
 
   <section xml:id="digits-batches">
     <title>In kleinen Portionen</title>
-    <para>Ein Lernschritt über alle 60 000 Bilder kostet viel und bewegt die
+    <para>Ein Lernschritt über alle 60&#160;000 Bilder kostet viel und bewegt die
       Gewichte doch nur einmal. <indexterm><primary>Batch</primary></indexterm><indexterm><primary>Epoche</primary></indexterm>Wir nehmen deshalb für jeden Schritt nur 100
       Bilder, einen <emphasis>Batch</emphasis>, und kommen so in 600
       Schritten einmal durch alle, eine <emphasis>Epoche</emphasis>. Die
@@ -165,7 +165,7 @@ $ cd ..</screen>
       <literal>learn</literal> <indexterm><primary><literal>learn</literal> (Prozedur)</primary></indexterm><indexterm><primary>Speicherseiten</primary></indexterm>holt die Zeilen eines Batches heraus und macht
       mit ihnen einen Schritt. Es ist eine Prozedur für sich, damit der
       Batch und die Einträge des Schritts mit ihrer Seite gehen, wie die
-      Ausgabe in Kapitel 3. <indexterm><primary><literal>step</literal> (Prozedur)</primary></indexterm><indexterm><primary>Lernschritt</primary></indexterm>Der Schritt selbst ist der aus Kapitel 4, mit
+      Ausgabe in Kapitel 3 (<xref linkend="matrices-memory"/>). <indexterm><primary><literal>step</literal> (Prozedur)</primary></indexterm><indexterm><primary>Lernschritt</primary></indexterm>Der Schritt selbst ist der aus Kapitel 4, mit
       einer verborgenen Schicht aus 128 Neuronen und zehn Ausgaben:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, Y: Matrix, rate: f64) returns f64
 {
@@ -223,14 +223,14 @@ $ cd ..</screen>
       eine neue Matrix füllt, und <literal>add_to</literal> zählt sie zum
       Eintrag dazu. So sieht Scaly, dass jede Runde ihrer Schleifen eine
       eigene Zeile füllt, und verteilt sie auf die Kerne. Geschrieben wie in
-      Kapitel 4, durch den Verweis hindurch, liefen sie der Reihe
+      Kapitel 4 (<xref linkend="tape-back"/>), durch die Referenz hindurch, liefen sie der Reihe
       nach.</para>
   </section>
 
   <section xml:id="digits-learned">
     <title>Was das Netz gelernt hat</title>
     <para>Mit dem Verzeichnis <filename>mnist</filename> neben dem Programm
-      lernt das Netz fünf Epochen lang und liest danach jeweils die 10 000
+      lernt das Netz fünf Epochen lang und liest danach jeweils die 10&#160;000
       Testbilder:</para>
     <screen>$ scaly build --release digits.scaly
 $ ./digits mnist

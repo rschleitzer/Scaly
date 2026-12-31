@@ -169,7 +169,7 @@ tides is on page 1, counted from 0</pre>
 </section>
 <section id="navigation-labels" class="section">
 <h2 class="title"><span class="label">6.4. </span>Seitenbezeichnungen</h2>
-<p class="para"><span id="navigation-labels-indexterm-1" class="indexterm"></span><span id="navigation-labels-indexterm-2" class="indexterm"></span>Ein Reader nummeriert die Seiten einer Datei mit 1, 2, 3, wenn
+<p class="para"><span id="navigation-labels-indexterm-1" class="indexterm"></span><span id="navigation-labels-indexterm-2" class="indexterm"></span><span id="navigation-labels-indexterm-3" class="indexterm"></span>Ein Reader nummeriert die Seiten einer Datei mit 1, 2, 3, wenn
       die Datei nichts anderes sagt. Ein Buch, dessen Inhaltsverzeichnis
       römische Seitenzahlen hat und dessen Text bei 1 beginnt, sagt das
       mit Seitenbezeichnungen. <code class="function">add_page_<wbr>label</code>
@@ -188,7 +188,9 @@ tides is on page 1, counted from 0</pre>
       und 2. Die Bezeichnungen sind für das Seitenfeld eines Readers
       bestimmt: Ein Reader, der sie kennt, zeigt sie dort anstelle der
       einfachen Zählung. Auf der Seite stehen sie nicht; sie dort mit
-      <code class="function">text</code> zu setzen, ist Sache des Programms.</p>
+      <code class="function">text</code> zu setzen, ist Sache des Programms. Wie
+      sich all diese Aufrufe in Grenzfällen verhalten, steht in
+      <a class="xref" href="ref-document.html#ref-document-navigation">Abschnitt 9.8</a>.</p>
 </section>
 <section id="navigation-file" class="section">
 <h2 class="title"><span class="label">6.5. </span>Was in der Datei steht</h2>

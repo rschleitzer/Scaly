@@ -390,7 +390,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         its page to a list
         (<function>scaly_region_adopt_push</function>), and the thread
         that waited takes the list in
-        (<function>scaly_region_adopt_drain</function>).</para>
+        (<function>scaly_region_adopt_drain</function>,
+        <xref linkend="dev-memory-leaving"/>).</para>
       <para>A loop over a range whose body has a static weight of at most
         <constant>PARFOR_LIGHT</constant> runs its stretch in blocks of
         <constant>PARFOR_BLOCK</constant> rounds, with the test for the
@@ -486,7 +487,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         on the thread that waits, inside the <code>try</code> it came
         from. If it did not, nothing is installed and the fault ends
         the program with the message and the status it always
-        had.</para>
+        had (<xref linkend="dev-runtime-failure-loop"/>).</para>
     </section>
   </section>
 
@@ -760,7 +761,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         every program, <function>scaly_build_stamp</function>: a hash
         of the module's text as LLVM prints it, taken before the stamp
         itself is added and without the lines that name the target, so
-        that one source gives one stamp on every 64-bit system.
+        that one source gives one stamp on every 64-bit system
+        (<xref linkend="dev-emitter-must-stamp"/>).
         <function>scaly_build_traits</function> beside it says how wide
         a pointer is, the byte order, whether the build's processor
         fuses a multiplication with an addition, and whether the
@@ -1035,7 +1037,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
 
     <section xml:id="dev-scaling-must-poll">
       <title>The Cancel Word Is Read With a Load LLVM May Not Move</title>
-      <para>A stretch tests the wave's cancel word so that it stops
+      <para><indexterm><primary>cancel word of a parallel loop</primary></indexterm>A stretch tests the wave's cancel word so that it stops
         once another stretch has recorded a fault. The address of the
         word does not change during the stretch, and to LLVM a plain
         load from an unchanging address inside a loop is the same value
@@ -1111,7 +1113,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
 
     <section xml:id="dev-scaling-must-mangled">
       <title>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</title>
-      <para><indexterm><primary>mangled names in the emitter</primary></indexterm>The driver calls the run time by strings in the emitter,
+      <para><indexterm><primary>mangled names written out in the Emitter</primary></indexterm>The driver calls the run time by strings in the emitter,
         among them
         <methodname>TaskPool.default_pool</methodname>,
         <methodname>TaskPool.submit</methodname>,
@@ -1137,7 +1139,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <filename>packages/scaly/0.2.1/scaly/fiber.scaly</filename> or
         <filename>packages/scaly/0.2.1/scaly/cluster.scaly</filename>
         is changed, the emitter is searched for the routine's name.
-        Every fixture that forks holds it.</para>
+        Every fixture that forks holds it
+        (<xref linkend="dev-emitter-must-symbols"/>).</para>
     </section>
 
     <section xml:id="dev-scaling-must-tls-internal">

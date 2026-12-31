@@ -24,7 +24,7 @@
           <row>
             <entry>keiner, ein Präfix oder einer, der auf seinen Operanden wartet</entry>
             <entry>ein Operatorname</entry>
-            <entry><indexterm zone="tests-PREFIX-FUNCTIONS"><primary>Operatoren</primary><secondary>als Präfix</secondary></indexterm>ein Präfix: es nimmt den nächsten Wert (<literal>-x</literal>, <literal>a - -2</literal>, <literal>not not a</literal>)</entry>
+            <entry><indexterm zone="tests-PREFIX-FUNCTIONS"><primary>Operatoren</primary><secondary>als Präfix</secondary></indexterm>ein Präfix: Es nimmt den nächsten Wert (<literal>-x</literal>, <literal>a - -2</literal>, <literal>not not a</literal>)</entry>
           </row>
           <row>
             <entry>ein Wert</entry>
@@ -94,7 +94,7 @@
           Klammern:<indexterm><primary>Aufrufe</primary><secondary>ohne runde Klammern</secondary></indexterm><indexterm zone="tests-IDENTIFIER-SHAPES"><primary>Bezeichner</primary></indexterm><indexterm zone="tests-LET-BINDINGS"><primary>Bindungen</primary></indexterm><indexterm significance="preferred" zone="tests-LET-BINDINGS"><primary><code>let</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-TUPLES"><primary>Tupel</primary></indexterm><indexterm zone="tests-TUPLE-APPLICATION"><primary>Tupel</primary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>Funktionen</primary><secondary>als Werte</secondary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>Methoden</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="="><code>=</code> (Gleichheit)</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="&lt;&gt;"><code>&lt;&gt;</code> (Ungleichheit)</primary></indexterm><indexterm zone="tests-RELATIONAL"><primary sortas="&lt;"><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> (Vergleich)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary><code>not</code> (Operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary sortas="~"><filename>~</filename> (Komplement)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>and</code> (Operator)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>or</code> (Operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;&amp;"><code>&amp;&amp;</code> <code>||</code> (<code>and</code>, <code>or</code>)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;"><code>&amp;</code> <code>|</code> (bitweise)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary><code>xor</code> (Operator)</primary></indexterm><indexterm zone="tests-BIT-SHIFTS"><primary sortas="&lt;&lt;"><code>&lt;&lt;</code> <code>&gt;&gt;</code> (Verschiebungen)</primary></indexterm><indexterm zone="category-LAMBDAS"><primary>Lambdas</primary></indexterm><indexterm zone="tests-LAMBDA-CAPTURES"><primary>Closures</primary></indexterm><indexterm zone="tests-LAMBDA-DELEGATES"><primary><code>delegate</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-CHOOSE-EXPRESSIONS"><primary><code>choose</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-CHOOSE-MULTIPLE-WHEN"><primary><code>when</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary>optionale Werte</primary><secondary>Nulltests</secondary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary><code>null</code></primary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary>optionale Werte</primary><secondary>geschrieben als <code>T?</code></secondary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary sortas="?"><code>?</code> (optionaler Typ)</primary></indexterm><indexterm zone="category-VARIANT-CONSTRUCTION"><primary>Unions</primary></indexterm><indexterm significance="preferred" zone="tests-VARIANT-IS"><primary><code>is</code> (Schlüsselwort)</primary></indexterm> <literal>print(f(x))</literal>.</para>
       </listitem>
     </itemizedlist>
-    <para><indexterm><primary>Division</primary><secondary>ganzer Zahlen</secondary></indexterm>Zwei ganze Zahlen ergeben geteilt eine ganze Zahl:
+    <para><indexterm><primary>Division</primary><secondary>ganzer Zahlen</secondary></indexterm>Die Division zweier ganzer Zahlen ergibt eine ganze Zahl:
       <literal>/</literal> und <literal>div</literal> schneiden den Rest ab,
       zur Null hin, und <literal>%</literal> und <literal>mod</literal>
       liefern ihn, mit dem Vorzeichen der linken Seite
@@ -105,7 +105,8 @@
       dasteht, lehnt der Compiler ab. Die kleinste Zahl eines Typs, geteilt
       durch <literal>-1</literal>, hat im Typ keinen Platz und springt auf
       sich selbst zurück, ihr Rest ist 0. Dasselbe gilt für jede Spur (Lane)
-      eines Vektors, und es gilt auf jeder Zielplattform.</para>
+      eines Vektors (<xref linkend="scaling-lanes"/>), und es gilt auf jeder
+      Zielplattform.</para>
   </section>
 
   &generated-expressions;

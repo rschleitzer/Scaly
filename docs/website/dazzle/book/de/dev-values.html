@@ -226,8 +226,8 @@
       <code class="methodname">ELObj<wbr>.make_<wbr>node_<wbr>singleton</code> und so weiter
       erzeugt, und jede von ihnen nimmt als erstes Argument die
       Speicherseite, auf der der Wert liegen soll. Von hier aus gesehen
-      besteht die ganze Speicherverwaltung der Satzmaschine aus diesem Argument: Eine
-      Speicherbereinigung gibt es nicht, und welche Speicherseite der
+      besteht die ganze Speicherverwaltung der Satzmaschine aus diesem Argument: Einen
+      Garbage Collector gibt es nicht, und welche Speicherseite der
       Aufrufer nennt, entscheidet darüber, wie lange der Wert lebt
       (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Von da an ist der Wert an
       seiner Adresse zu erkennen. Die Identität im Sinne von
@@ -239,7 +239,7 @@
 <p class="para"><span id="dev-values-union-indexterm-2" class="indexterm"></span>Eine Union ist so breit wie ihre breiteste Variante, und diesen
       Preis zahlt jeder Wert eines Laufs, auch die kleinen ganzen Zahlen. Die
       breiteste Variante ist <code class="classname">NodeListObj</code> mit fünf
-      Wörtern; ein Wert hat also mit seiner Typkennung sechs Wörter. Im
+      Wörtern; ein Wert hat also mit seiner Kennung sechs Wörter. Im
       Modul ist manches nur deshalb so gebaut, damit es dabei bleibt: Eine
       Closure und ein Primitiv halten ihre
       <code class="classname">Signature</code> hinter einem Zeiger, eine Adresse
@@ -310,7 +310,7 @@
       Zeichenketten, Ebene für Ebene, und am Ende ist die ganze Datei eine
       einzige Zeichenkette. Würde jede Ebene sofort zusammengesetzt, so
       hielte sie eine Kopie von allem, was unter ihr liegt, bis ihre Region
-      verschwindet; im Original gibt die Speicherbereinigung diese Kopien
+      verschwindet; im Original gibt der Garbage Collector diese Kopien
       gleich wieder frei. Deshalb liefert
       <code class="literal">string-<wbr>append</code> ein
       <code class="classname">StrCatObj</code>, wenn das Ergebnis länger als 256
@@ -360,7 +360,7 @@
       <code class="classname">RealObj</code> nicht exakt und ohne Dimension.
       <code class="classname">LengthObj</code> ist eine exakte Länge in den
       Einheiten des Laufs
-      (<code class="methodname">Interpreter<wbr>.get_<wbr>units_<wbr>per_inch</code>: 72 000 je
+      (<code class="methodname">Interpreter<wbr>.get_<wbr>units_<wbr>per_inch</code>: 72 000 je
       Zoll bei den meisten Backends), und
       <code class="classname">QuantityObj</code> ist eine reelle Zahl mit einer
       beliebigen Dimension, zum Beispiel das Produkt zweier Längen.
@@ -401,7 +401,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="classname">ClosureObj</code></dt>
 <dd class="listitem"><p class="para">Ein <code class="literal">lambda</code>, das ausgewertet wurde: sein
-            Code und die Werte, die es mitgenommen hat
+            Code und die Werte, die es eingefangen hat
             (<code class="property">display</code>).
             <code class="methodname">ELObj.call</code> legt einen Stackrahmen der
             virtuellen Maschine an und liefert den Code;
@@ -461,7 +461,7 @@
             <code class="property">prefix</code> und <code class="property">gen</code> sind
             null. <code class="literal">current<span class="nb">-n</span>ode</code> wird für fast jeden
             Ausdruck einer Regel aufgerufen und kostet in dieser Gestalt
-            nur eine einzige Speicheranforderung. Ist auch das Feld
+            nur eine einzige Allokation. Ist auch das Feld
             für den Knoten null, so ist es die leere Liste.</p>
 </dd>
 </div>
@@ -711,11 +711,11 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
 </section>
 <section id="dev-values-memory" class="section">
 <h2 class="title"><span class="label">8.9. </span>Wo ein Wert liegt, und wann sein Speicher zurückgegeben wird</h2>
-<p class="para"><span id="dev-values-memory-indexterm-1" class="indexterm"></span>Das Original gibt einen Wert frei, wenn seine Speicherbereinigung
+<p class="para"><span id="dev-values-memory-indexterm-1" class="indexterm"></span>Das Original gibt einen Wert frei, wenn sein Garbage Collector
       feststellt, dass ihn nichts mehr erreicht. Diese Satzmaschine hat
-      keine Speicherbereinigung. Sie belegt Speicher in Regionen, und eine
+      keinen Garbage Collector. Sie belegt Speicher in Regionen, und eine
       Region wird als Ganzes zurückgegeben (was das für das ganze Programm
-      bedeutet, steht in <a class="xref" href="dev-port.html">Kapitel 4</a>). Die Frage, wann ein
+      bedeutet, steht in <a class="xref" href="dev-port.html#dev-port-memory">Abschnitt 4.5</a>). Die Frage, wann ein
       Wert freigegeben wird, ist deshalb die Frage, in welcher Region er
       erzeugt wurde. Darauf gibt es sechs Antworten und eine siebte, die
       nur eine Strecke in einer dieser Regionen meint.</p>
@@ -772,10 +772,10 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
       überleben muss: ein Name in der Namenstabelle, der Wert einer
       Definition, ein Memo (<a class="xref" href="dev-values.html#dev-values-permanent">Abschnitt 8.14.2</a>).</p>
 <p class="para">Die Regionen sind ineinander geschachtelt wie die Verarbeitung.
-      Die Klammer eines Knotens ist eine exklusive Speicherseite der
+      Die Klammer eines Knotens ist eine exklusive Seite der
       Region, die gerade die aktuelle war, und verschwindet deshalb
       spätestens mit dieser. Ihre Memo-Region und ihre Sichtenregion sind
-      exklusive Speicherseiten der Klammer. Ein Wert in einer inneren
+      exklusive Seiten der Klammer. Ein Wert in einer inneren
       Region darf auf einen Wert in einer äußeren Region und in die Arena
       des Laufs verweisen, nie umgekehrt. Woraus die Klammer aus Sicht der
       Verarbeitung besteht – wann sie über ihren Knoten hinaus aufbewahrt
@@ -840,7 +840,7 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
             die Marke liegt, gehört noch zur Region, und die
             Speicherseiten, die der Stackrahmen dahinter angehängt hat,
             werden mit ihm zurückgegeben. Die Methode
-            <code class="methodname">Page.rewind</code> der Laufzeitbibliothek
+            <code class="methodname">Page.rewind</code> des Laufzeitsystems
             prüft das und ändert nichts, wenn es nicht gilt.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Exklusiv.</em> Innerhalb der Spanne wurde
@@ -1121,7 +1121,7 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
         falsche Datei und ohne sie die richtige, so steht fest, an welchem
         Mechanismus es liegt; das ist das Erste, was man versuchen
         sollte.</p>
-<p class="para">Zwei weitere Variablen schalten Teile davon:
+<p class="para"><span id="dev-values-switches-indexterm-3" class="indexterm"></span><span id="dev-values-switches-indexterm-4" class="indexterm"></span>Zwei weitere Variablen schalten Teile davon:
         <code class="envar">DAZZLE_<wbr>EVACUATE</code> gibt an, über wie viele
         Speicherseiten sich eine Spanne erstrecken darf, damit ihr
         Ergebnis hinausgetragen wird; 0 heißt nie.
@@ -1841,10 +1841,10 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
       Rahmenmarke nichts erfahren hat, ein Zeiger, der länger aufbewahrt wird
       als seine Region: In jedem dieser Fälle wird Speicher gelesen, der
       schon zurückgegeben ist. Meist steht darin noch, was vorher darin
-      stand; der Lauf ist also richtig, bis eine andere Speicheranforderung
+      stand; der Lauf ist also richtig, bis eine andere Allokation
       den Platz einnimmt. Aus diesem Grund laufen die Suiten mit
       <code class="envar">SCALY_<wbr>POISON</code>
-      (<a class="xref" href="dev-testing.html">Kapitel 3</a>), und bei jeder Regel unten steht, was
+      (<a class="xref" href="dev-testing.html#dev-testing-poison">Abschnitt 3.11.3</a>), und bei jeder Regel unten steht, was
       sie sichert.</p>
 <section id="dev-values-host" class="section">
 <h3 class="title"><span class="label">8.14.1. </span>Was ein Wert enthält, liegt auf einer Speicherseite, die so lange lebt wie der Wert</h3>
@@ -2102,7 +2102,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         <code class="methodname">GroveNode<wbr>.make_decl</code>, und zwar auf dem
         <code class="literal">host</code> des Primitivs, das gefragt wurde
         (warum sie erst auf Anfrage erzeugt werden, steht in
-        <a class="xref" href="dev-grove.html">Kapitel 6</a>). Während einer Regel ist das die
+        <a class="xref" href="dev-grove.html#dev-grove-node">Abschnitt 6.1</a>). Während einer Regel ist das die
         Auswertungsregion und innerhalb eines Stackrahmens dessen
         Spanne.</p>
 <p class="para">Von einem Knoten, der aus einer Knotenliste stammt, ist also
@@ -2306,7 +2306,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         Kommt in einem der beiden Records ein Feld hinzu, wird es dort
         ergänzt und in derselben Änderung bei jedem Aufruf des einen
         Konstruktors. Die Regel für die ganze Portierung steht in
-        <a class="xref" href="dev-port.html">Kapitel 4</a>.</p>
+        <a class="xref" href="dev-port.html#dev-port-positional">Abschnitt 4.7.4</a>.</p>
 </section>
 <section id="dev-values-shapes" class="section">
 <h3 class="title"><span class="label">8.14.11. </span>Eine Knotenliste wird über ihre Zugriffsfunktionen gelesen, und eine Liste, in der <code class="property">single</code> belegt ist, enthält sonst nichts</h3>
@@ -2372,7 +2372,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         Dokument erneut gelesen wird, oder eine, die etwas anderes zählt –,
         führt neben dem Grove eine eigene Tabelle und lässt das Feld
         unangetastet (die Regel aus der Sicht des Groves steht in
-        <a class="xref" href="dev-grove.html">Kapitel 6</a>, was eine Sitzung tut, in
+        <a class="xref" href="dev-grove.html#dev-grove-element-index">Abschnitt 6.8.1</a>, was eine Sitzung tut, in
         <a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>). Würde das Feld neu
         nummeriert, während ein Cache Positionen enthält, so zählte
         <code class="literal">element-<wbr>number</code> vom falschen Element aus weiter
@@ -2514,8 +2514,8 @@ tools/chartablegen.py Sdata upstream/style/sdata.h &#62; packages/dazzle/<span c
             sich selbst, gleichgültig, was sein zweites Argument
             ist;</p>
 </li>
-<li class="listitem"><p class="para">Verhalten, das im Original nur von der Speicherbereinigung
-            oder der Locale kommt; die Portierung bildet es nicht nach und
+<li class="listitem"><p class="para">Verhalten, das im Original nur vom Garbage Collector
+            oder von der Locale kommt; die Portierung bildet es nicht nach und
             vermerkt das: ein als schreibgeschützt gekennzeichneter
             Wert, die externe Prozedur <code class="literal">language</code>;</p>
 </li>

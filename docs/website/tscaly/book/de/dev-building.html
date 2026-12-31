@@ -43,7 +43,7 @@
 <li class="section"><a href="dev-building.html#dev-building-windows"><span class="label">2.10. </span>Windows</a></li>
 <li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.11. </span>Die Variablen eines Builds</a></li>
 <li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.12. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seinem Laufzeitsystem genannt</a></li>
 <li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.12.2. </span>Ein Build wird in der Wurzel des Repositorys gestartet</a></li>
 <li class="section"><a href="dev-building.html#dev-building-language"><span class="label">2.12.3. </span>Die Quellen folgen der Sprache, und verwendet wird eine Toolchain, die sie liest</a></li>
 <li class="section"><a href="dev-building.html#dev-building-interface-first"><span class="label">2.12.4. </span>Die Schnittstelle eines Pakets wird geschrieben, bevor das Paket darüber kompiliert wird</a></li>
@@ -83,7 +83,7 @@
             Standardbibliothek mitbringt und die Sprache so liest, wie
             die Quellen sie schreiben
             (<a class="xref" href="dev-building.html#dev-building-language">Abschnitt 2.12.3</a>). Eine Installation
-            bringt die Laufzeit mit, mit der die Programme gelinkt
+            bringt das Laufzeitsystem mit, mit dem die Programme gelinkt
             werden, <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, und
             verwendet zum Linken den C-Compiler des Rechners.</p>
 </dd>
@@ -103,7 +103,8 @@
             linken die Skripte die Programme der Portierung selbst
             (<a class="xref" href="dev-building.html#dev-building-yardsticks">Abschnitt 2.4</a>). Auch die
             Generatoren in <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code>
-            sind Python-Skripte, und sie lesen das Submodul – alle außer
+            sind Python-Skripte (<a class="xref" href="dev-upstream.html#dev-upstream-generators">Abschnitt 11.4</a>),
+            und sie lesen das Submodul – alle außer
             <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>,
             das laut seinem Kopf stattdessen die Go-Toolchain
             fragt.</p>
@@ -187,7 +188,7 @@ error: package not found: tscaly 0.2.0: <var class="replaceable">installation</v
 <code class="language-sh">scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --release -o tscaly_exec</code></pre>
 <p class="para">Das Werkzeug kompiliert die drei Pakete, jedes einmal, und das
       Programm und linkt. Mit <code class="option"><span class="nb">--r</span>elease</code> werden das
-      Programm, die Pakete und die Laufzeit gemeinsam als ein einziges
+      Programm, die Pakete und das Laufzeitsystem gemeinsam als ein einziges
       Modul optimiert; das ist der Build für den Gebrauch und für jede
       Messung. Ohne diese Option entfällt der Schritt. Das README der
       Messung, <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>,
@@ -219,9 +220,9 @@ error: package not found: tscaly 0.2.0: <var class="replaceable">installation</v
       geht, sagen zwei Dateien, die jedes dieser Skripte zuerst
       liest.</p>
 <p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> sagt,
-      welcher Compiler und welche Laufzeit verwendet werden:
-      <code class="envar">SCALYC</code>, ohne Angabe der <b class="command">scalyc</b> im
-      <code class="envar">PATH</code>, und <code class="envar">LIBSCALY</code>, ohne Angabe
+      welcher Compiler und welches Laufzeitsystem verwendet werden:
+      <code class="envar">SCALYC</code><span id="dev-building-yardsticks-indexterm-6" class="indexterm"></span>, ohne Angabe der <b class="command">scalyc</b> im
+      <code class="envar">PATH</code>, und <code class="envar">LIBSCALY</code><span id="dev-building-yardsticks-indexterm-7" class="indexterm"></span>, ohne Angabe
       <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> aus der
       Installation, zu der dieser Compiler gehört. Gefunden wird sie,
       indem das Skript dem Link im <code class="envar">PATH</code> bis zum Compiler
@@ -381,7 +382,7 @@ clang -o <span class="s">"$OUT/$prog$EXE"</span> <span class="s">"$OUT/$prog.o"<
       kostet, sagt <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>: Ein
       Ausdruck des Korpus mit 6452 Gliedern braucht im Printer etwa
       zehn Stackrahmen je Glied, und bei den üblichen 8 MB endet das
-      Programm mit einem Speicherfehler – einem Absturz, den die Suite
+      Programm mit einem Speicherzugriffsfehler – einem Absturz, den die Suite
       dann jedem Maßstab dieser Datei anlastet. Deshalb erhöhen die
       Skripte die Grenze, bevor sie etwas starten:</p>
 <pre class="programlisting">
@@ -467,7 +468,8 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
       die Toolchain aufbaut – das README nennt die Version 21, unter macOS
       <code class="literal">llvm@21</code> von Homebrew. Das README sagt auch, wie
       lange die drei Schritte auf seinem Rechner dauerten und dass der
-      Trainingslauf einen einzigen Checker verwendet. Für dieses Handbuch
+      Trainingslauf einen einzigen Checker verwendet, was der Befehl, wie er
+      dasteht, nicht tut (<a class="xref" href="user-performance.html#user-performance-pgo">Abschnitt 7.7, „Mit einem Profil bauen“ im Buch <cite>Benutzerhandbuch</cite></a>). Für dieses Handbuch
       wurde das Rezept nicht ausgeführt.</p>
 </section>
 <section id="dev-building-windows" class="section">
@@ -477,14 +479,14 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
       sie darüber sagen, weiß dieses Handbuch nicht, und nichts davon
       wurde für diese Bücher ausgeführt.
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> nimmt als
-      Laufzeit dort
+      Laufzeitsystem dort
       <code class="filename made">lib<span class="nb">/l</span>ibscaly.lib</code>. Wenn
       <b class="command">unam<span class="nb">e -s</span></b> mit <code class="literal">MINGW</code>,
       <code class="literal">MSYS</code> oder <code class="literal">CYGWIN</code> antwortet,
       gibt <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> den
       Programmen die Endung <code class="filename made">.exe</code> und
-      linkt sie mit der Socket-Bibliothek, die die Laufzeit nach sich
-      zieht, und ohne die Mathematikbibliothek, die dort zur C-Laufzeit
+      linkt sie mit der Socket-Bibliothek, die das Laufzeitsystem nach sich
+      zieht, und ohne die Mathematikbibliothek, die dort zur C-Laufzeitbibliothek
       gehört. Ein Skript, das <code class="envar">TSCALY_<wbr>WIN_ENV</code> nennt, wird
       zuerst gelesen: Es setzt die Variablen, die eine
       Entwickler-Eingabeaufforderung setzt, damit
@@ -522,7 +524,7 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
 </tr>
 <tr class="row"><td class="entry"><code class="envar">LIBSCALY</code></td>
 <td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code></td>
-<td class="entry">Die Laufzeit, mit der die Skripte linken; sonst die aus der Installation des Compilers</td>
+<td class="entry">Das Laufzeitsystem, mit dem die Skripte linken; sonst das aus der Installation des Compilers</td>
 </tr>
 <tr class="row"><td class="entry"><code class="envar">SCALY</code></td>
 <td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code></td>
@@ -551,9 +553,9 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
 <section id="dev-building-must" class="section">
 <h2 class="title"><span class="label">2.12. </span>Was gelten muss</h2>
 <section id="dev-building-installed" class="section">
-<h3 class="title"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</h3>
+<h3 class="title"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seinem Laufzeitsystem genannt</h3>
 <p class="para"><span id="dev-building-installed-indexterm-1" class="indexterm"></span>Wer Scaly installiert hat, muss nichts setzen: Das Werkzeug ist im
-        <code class="envar">PATH</code>, und die Skripte finden die Laufzeit ausgehend
+        <code class="envar">PATH</code>, und die Skripte finden das Laufzeitsystem ausgehend
         vom Ort des Compilers. Soll ein Compiler von anderswo bauen, werden
         <code class="envar">SCALYC</code> und <code class="envar">LIBSCALY</code> beide gesetzt, wie
         es der Kopf von
@@ -564,8 +566,8 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
         liegt, gibt es dort keine solche Datei, und
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> endet mit „runtime
         archive missing“ (das Laufzeitarchiv fehlt). Findet das Skript doch
-        eine, dann ist es die Laufzeit, die an diesen Ort gehört, und ein
-        Programm, das nicht mit der Laufzeit des Compilers gelinkt ist, der
+        eine, dann ist es das Laufzeitsystem, das an diesen Ort gehört, und ein
+        Programm, das nicht mit dem Laufzeitsystem des Compilers gelinkt ist, der
         es kompiliert hat, hat niemand getestet.
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> fragt nach beidem,
         bevor es baut: „no compiler at“ (kein Compiler unter) und „runtime
@@ -586,7 +588,7 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
         mit „package not found“ (Paket nicht gefunden) für jedes Paket der
         Portierung (die Zeilen stehen in
         <a class="xref" href="dev-building.html#dev-building-packages">Abschnitt 2.2</a>). Falsch gebaut wird
-        dabei nichts; der einzige Schaden ist das Rätsel einer Meldung,
+        dabei nichts; der einzige Schaden ist eine rätselhafte Meldung,
         die die Installation nennt.</p>
 </section>
 <section id="dev-building-language" class="section">
@@ -645,7 +647,7 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
         <code class="function">stack_<wbr>wrapper</code> in
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> tut. Ohne das
         antwortet die Portierung bei jeder kleinen Datei richtig und endet
-        bei einer tief verschachtelten mit einem Speicherfehler. Dass es
+        bei einer tief verschachtelten mit einem Speicherzugriffsfehler. Dass es
         daran liegt, ist nicht zu sehen: Das Laufskript zählt ein
         abgestürztes Programm als eine Antwort, die sich nicht erklären
         lässt, und zwar für jeden Maßstab dieser Datei, und wer das liest,
@@ -757,7 +759,7 @@ scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<s
       dieses Kapitel zeigt, sind Beispiele (<a class="xref" href="dev-books.html">Kapitel 14</a>).
       Kein Test sichert den Build mit einem Profil, den Build unter Windows
       und die Regeln über den Speicher und über ein laufendes Programm; das
-      sind Regeln für den, der tippt.</p>
+      sind Regeln für den, der die Befehle eingibt.</p>
 </section>
 </section>
 </main>

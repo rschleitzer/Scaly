@@ -209,7 +209,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
       aufgelistet wurden (<code class="literal">find</code>), wie viele Dateien gelesen
       und gehasht wurden (<code class="literal">read</code>), wie oft die Symbole einer
       Datei übernommen wurden, ohne die Datei zu lesen, weil dieselbe Anfrage
-      sie sich schon angesehen hatte (<code class="literal">fresh</code>), wie viele Male
+      sie sich schon angesehen hatte (<code class="literal">fresh</code>), wie oft
       die Symbole einer Datei nach einer Signatur durchsucht wurden
       (<code class="literal">sigscan</code>) und wie viele Kilobyte davon
       (<code class="literal">scanKB</code>).</p>
@@ -228,7 +228,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </section>
 <section id="dev-lsp-exchange" class="section">
 <h2 class="title"><span class="label">14.2. </span>Ein Austausch</h2>
-<p class="para">Der Server lässt sich von Hand steuern: Eine Nachricht besteht aus
+<p class="para"><span id="dev-lsp-exchange-indexterm-1" class="indexterm"></span>Der Server lässt sich von Hand steuern: Eine Nachricht besteht aus
       einer Kopfzeile <code class="literal">Content-<wbr>Length:</code> mit der Anzahl der
       Bytes, einer leeren Zeile, beide mit Wagenrücklauf und Zeilenvorschub
       beendet, und dem JSON. Es folgt, was ein installierter Server einem
@@ -334,7 +334,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <dt class="term"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symbols<wbr>.scaly</code></dt>
 <dd class="listitem"><p class="para"><span id="dev-lsp-modules-indexterm-5" class="indexterm"></span>Das mit Abstand größte Modul. Hier steht alles,
             was ohne einen Plan aus dem Syntaxbaum oder aus den Bytes des
-            Textes beantwortet wird: Gliederung, Hover-Anzeige, Definition und
+            Texts beantwortet wird: Gliederung, Hover-Anzeige, Definition und
             Typdefinition, Referenzen, Hervorhebungen und Umbenennen,
             Vervollständigung, Signaturhilfe, Bereiche zum Einklappen und zum
             Auswählen, die Aufrufhierarchie, die Tokens für das Einfärben, die
@@ -516,12 +516,12 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <tbody class="tbody">
 <tr class="row"><td class="entry">Diagnosen (unaufgefordert gesendet)</td>
 <td class="entry"><code class="literal">d</code></td>
-<td class="entry">für den Syntaxfehler: Parsen des Textes; für den Rest: ein Plan – der Wurzeldatei des Pakets, aus den Dateien gelesen, wenn das Dokument ein Modul eines Pakets ist, sonst des Textes (<code class="function">diagnostics<wbr>.publish_<wbr>diagnostics</code>)</td>
+<td class="entry">für den Syntaxfehler: Parsen des Texts; für den Rest: ein Plan – der Wurzeldatei des Pakets, aus den Dateien gelesen, wenn das Dokument ein Modul eines Pakets ist, sonst des Texts (<code class="function">diagnostics<wbr>.publish_<wbr>diagnostics</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>documentSymbol</code></td>
 <td class="entry"><code class="literal">s</code></td>
-<td class="entry">Parsen des reparierten Textes (<code class="function">symbols<wbr>.document_<wbr>symbols</code>)</td>
+<td class="entry">Parsen des reparierten Texts (<code class="function">symbols<wbr>.document_<wbr>symbols</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>hover</code></td>
@@ -531,7 +531,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>definition</code></td>
 <td class="entry"><code class="literal">g</code></td>
-<td class="entry">Parsen des Textes; dann das Symbolverzeichnis der Dateien unter dem Verzeichnis des Dokuments, dann das der Verzeichnisse der Pakete (<code class="function">symbols<wbr>.definition_<wbr>workspace_<wbr>packed</code>)</td>
+<td class="entry">Parsen des Texts; dann das Symbolverzeichnis der Dateien unter dem Verzeichnis des Dokuments, dann das der Verzeichnisse der Pakete (<code class="function">symbols<wbr>.definition_<wbr>workspace_<wbr>packed</code>)</td>
 <td class="entry">workspace</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>typeDefinition</code></td>
@@ -551,7 +551,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>completion</code></td>
 <td class="entry"><code class="literal">c</code></td>
-<td class="entry">hinter einem Punkt die Member des Konzepts, zu dem der Empfänger gehört, sonst das, was die Datei deklariert, was an der Schreibmarke im Gültigkeitsbereich liegt, und die Schlüsselwörter; Parsen des reparierten Textes, der unveränderte Text für den Empfänger, der gerade getippt wird, ein Plan, wenn nur der Planner den Typ des Empfängers bestimmen kann (<code class="function">symbols<wbr>.completion_<wbr>packed</code>)</td>
+<td class="entry">hinter einem Punkt die Member des Konzepts, zu dem der Empfänger gehört, sonst das, was die Datei deklariert, was an der Schreibmarke im Gültigkeitsbereich liegt, und die Schlüsselwörter; Parsen des reparierten Texts, der unveränderte Text für den Empfänger, der gerade getippt wird, ein Plan, wenn nur der Planner den Typ des Empfängers bestimmen kann (<code class="function">symbols<wbr>.completion_<wbr>packed</code>)</td>
 <td class="entry">completion</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">completionItem/<wbr>resolve</code></td>
@@ -561,7 +561,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>signatureHelp</code></td>
 <td class="entry"><code class="literal">f</code></td>
-<td class="entry">Parsen des Textes für den Aufruf, der die Schreibmarke umgibt; die Deklaration der Routine aus dem Text oder dem Symbolverzeichnis (<code class="function">symbols<wbr>.signature_<wbr>packed</code>)</td>
+<td class="entry">Parsen des Texts für den Aufruf, der die Schreibmarke umgibt; die Deklaration der Routine aus dem Text oder dem Symbolverzeichnis (<code class="function">symbols<wbr>.signature_<wbr>packed</code>)</td>
 <td class="entry">workspace</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>semanticTokens<span class="nb">/f</span>ull</code></td>
@@ -571,17 +571,17 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>foldingRange</code></td>
 <td class="entry"><code class="literal">o</code></td>
-<td class="entry">Parsen des reparierten Textes (<code class="function">symbols<wbr>.folding_<wbr>ranges</code>)</td>
+<td class="entry">Parsen des reparierten Texts (<code class="function">symbols<wbr>.folding_<wbr>ranges</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>selectionRange</code></td>
 <td class="entry"><code class="literal">e</code></td>
-<td class="entry">ein Gang durch die Klammern des Textes (<code class="function">symbols<wbr>.selection_<wbr>ranges_<wbr>packed</code>)</td>
+<td class="entry">ein Durchlauf durch die Klammern des Texts (<code class="function">symbols<wbr>.selection_<wbr>ranges_<wbr>packed</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>formatting</code></td>
 <td class="entry"><code class="literal">m</code></td>
-<td class="entry">ein Scan der Tokens des Textes (<code class="function">format<wbr>.format_<wbr>edits</code>)</td>
+<td class="entry">ein Scan der Tokens des Texts (<code class="function">format<wbr>.format_<wbr>edits</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>codeAction</code></td>
@@ -591,7 +591,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>codeLens</code></td>
 <td class="entry"><code class="literal">z</code></td>
-<td class="entry">der Pfad und Parsen des Textes für vier Familien; ein einziger Plan – der Wurzeldatei des Pakets, aus den Dateien, oder des Textes – für die anderen drei (<code class="function">codelens<wbr>.lenses</code>)</td>
+<td class="entry">der Pfad und Parsen des Texts für vier Familien; ein einziger Plan – der Wurzeldatei des Pakets, aus den Dateien, oder des Texts – für die anderen drei (<code class="function">codelens<wbr>.lenses</code>)</td>
 <td class="entry">analyze</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">textDocument/<wbr>prepareCallHierarchy</code>, <code class="literal">callHierarchy/<wbr>incomingCalls</code>, <code class="literal">callHierarchy/<wbr>outgoingCalls</code></td>
@@ -638,7 +638,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
       installierter Server setzt <code class="envar">SCALY_HOME</code> beim Start für
       sich selbst, wenn die Variable nicht gesetzt ist und die Pakete neben
       dem Programm liegen (<code class="function">cli.adopt_home</code>, die Regel
-      des Compilers selbst). Der Gang durch die Verzeichnisse
+      des Compilers selbst). Der Durchlauf durch die Verzeichnisse
       (<code class="function">symbols<wbr>.list_<wbr>scaly_<wbr>files</code>) nimmt jede
       <code class="filename made">.scaly</code>-Datei mit, aber nichts unter
       einem Verzeichnis namens <code class="filename made">interface</code>,
@@ -786,7 +786,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <dl>
 <div class="varlistentry">
 <dt class="term">Eine Spalte ist eine Anzahl von Bytes</dt>
-<dd class="listitem"><p class="para"><code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code> geht zur Zeile
+<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-2" class="indexterm"></span><code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code> geht zur Zeile
             und von dort um <code class="literal">character</code> Bytes vorwärts, und
             die Positionen in den Antworten entstehen auf dieselbe Weise, mit
             einer Ausnahme: Der Formatierer zählt die Stelle, an der der
@@ -821,9 +821,9 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </div>
 <div class="varlistentry">
 <dt class="term">Die Diagnosen eines Moduls eines Pakets beschreiben die gespeicherten Dateien</dt>
-<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-2" class="indexterm"></span>Nur der Syntaxfehler gilt für den Text im Editor. Alle
+<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-3" class="indexterm"></span>Nur der Syntaxfehler gilt für den Text im Editor. Alle
             anderen kommen aus dem Plan der Wurzeldatei, der die Dateien
-            liest: Ihre Zeilen sind die des gespeicherten Textes und können
+            liest: Ihre Zeilen sind die des gespeicherten Texts und können
             neben der falschen Zeile stehen, bis die Datei gespeichert wird,
             und was getippt und nicht gespeichert ist, wird nicht geprüft. Von
             mehreren Syntaxfehlern wird nur der erste gemeldet.</p>
@@ -985,7 +985,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         auf „drei Referenzen“ deshalb auch die Deklarationen in den Dateien
         ihrer Nachbarn mit, jede davon zu Recht. Ein solcher Fehlschlag ist
         kein Fehler des Servers; er zeigt sich nur auf einem System, auf dem
-        der Gang durch die Dateien die Nachbarn findet, und weil der erste
+        der Durchlauf durch die Dateien die Nachbarn findet, und weil der erste
         fehlgeschlagene Block den Lauf beendet, verdeckt er jede Prüfung,
         die danach kommt. Ein neuer Block nimmt ein Verzeichnis, das kein
         anderer hat.</p>
@@ -1013,7 +1013,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         <code class="filename made">..<span class="nb">/d</span>azzle</code>). Gibt es keine, und ebenso
         unter Windows, wo der Stack beim Linken des Programms festgelegt wird,
         gibt sie eine Zeile <code class="literal">SKIP</code> aus und zählt als
-        bestanden.</p>
+        gelungen.</p>
 </section>
 <section id="dev-lsp-must-root" class="section">
 <h3 class="title"><span class="label">14.8.6. </span>Ein Modul eines Pakets wird über dessen Wurzeldatei geplant, unter deren Namen</h3>
@@ -1044,7 +1044,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <h3 class="title"><span class="label">14.8.7. </span>Eine Stelle aus dem Plan einer Wurzeldatei ist eine Stelle in der gespeicherten Datei</h3>
 <p class="para">Der Modeler liest die Module einer Wurzeldatei aus den Dateien.
         Jeder Offset in einem solchen Plan zählt also die Bytes des
-        gespeicherten Textes, während die Position einer Anfrage den Text im
+        gespeicherten Texts, während die Position einer Anfrage den Text im
         Editor zählt. Die beiden sind nur gleich, solange nichts ungespeichert
         ist. Wer den Plan einer Wurzeldatei benutzt, muss festlegen, was er
         tut, wenn sie sich unterscheiden, und die drei Antworten, die es
@@ -1089,7 +1089,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <section id="dev-lsp-must-repair" class="section">
 <h3 class="title"><span class="label">14.8.9. </span>Eine Anfrage, die nur liest, repariert den Text; eine, die ihn schreibt oder über ihn meldet, tut es nicht</h3>
 <p class="para"><span id="dev-lsp-must-repair-indexterm-1" class="indexterm"></span>Ein Text mit einer einzigen unfertigen Zeile lässt sich nicht
-        parsen, und das ist der gewöhnliche Zustand eines Textes, der gerade
+        parsen, und das ist der gewöhnliche Zustand eines Texts, der gerade
         getippt wird. Deshalb parst jeder Zweig des Workers, der durch Parsen
         antwortet und nichts ändert, den Text, den
         <code class="function">symbols<wbr>.repaired_<wbr>source</code> liefert: Die Zeile, auf die der
@@ -1162,14 +1162,14 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         nach einer Definition, wenn nichts den Namen definiert
         (<code class="function">symbols<wbr>.find_<wbr>definition_<wbr>in_dir</code>,
         <code class="function">symbols<wbr>.def_<wbr>kind_<wbr>in_<wbr>ws_blob</code>). Eine neue Suche,
-        die den ersten Treffer nimmt, liegt auf dem einen System richtig und
+        die die erste Fundstelle nimmt, liegt auf dem einen System richtig und
         auf dem anderen falsch. Die Prüfung <code class="literal">lsp module-<wbr>vs-<wbr>define
         definition</code> sichert dieselbe Regel für ihren anderen Fall:
         Eine Anweisung <code class="literal">module</code> mit diesem Namen, in einer
         Datei, die vor der Datei mit der Definition aufgelistet wird, ist
         nur dann die Antwort, wenn nichts den Namen definiert. Für die Regel
         über die Variante gibt es in der Suite keine Prüfung. Wegen
-        derselben Art von Fehler folgt der Gang einem symbolischen Link,
+        derselben Art von Fehler folgt der Durchlauf einem symbolischen Link,
         wenn dieser die Wurzel ist, die ihm übergeben wurde – ein
         Arbeitsbereich, der über einen solchen Link geöffnet ist, würde
         sonst keine einzige Datei auflisten, und jede Antwort über mehrere
@@ -1257,7 +1257,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         den Server gebaut hat, startet den Server deshalb neu, bevor er sich
         eine Antwort ansieht, in Visual Studio Code mit dem Befehl
         <span class="guimenuitem">Scaly: Restart Language Server</span>
-        (Sprachserver neu starten).</p>
+        (Sprachserver neu starten; <a class="xref" href="dev-editors.htm#dev-editors-vscode-server">Abschnitt 15.1.2</a>).</p>
 <p class="para">Sonst sind die Antworten die des alten Compilers, und sie sehen
         aus wie jede andere: eine Diagnose, die es nach den Quellen nicht mehr
         gibt, eine Definition, gefunden nach der Regel, die gerade geändert
@@ -1270,7 +1270,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         erkennen; sie ist die des Pakets
         (<a class="xref" href="dev-lsp.htm#dev-lsp-must-version">Abschnitt 14.8.15</a>) und bleibt von einem Build
         zum nächsten gleich. Kein Test sichert das. Hängt eine Entscheidung an
-        einer Antwort des Servers, so wird sie an der Quelle geprüft.</p>
+        einer Antwort des Servers, so wird sie am Quelltext geprüft.</p>
 </section>
 </section>
 <section id="dev-lsp-tests" class="section">
@@ -1329,7 +1329,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </li>
 <li class="listitem"><p class="para">Eine Prüfung liest die Standardfehlerausgabe des Servers. Ein
           Abbruch ist eine wohlgeformte leere Antwort, und eine Prüfung auf
-          „keine Diagnosen“ wäre damit bestanden; deshalb schlägt die erste
+          „keine Diagnosen“ gelänge damit; deshalb schlägt die erste
           Prüfung fehl, wenn die Fehlerausgabe meldet, dass eine Anfrage ihr
           Budget überschritten hat, und wenn ein Frame ausbleibt, gibt sie
           Zeilen aus, die mit <code class="literal">STALL</code> beginnen: wie lange sie
@@ -1358,7 +1358,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
       <code class="envar">SCALYLS_<wbr>BUDGET_MS</code>, die Prüfung des Stacks, indem sie den
       Server unter einer kleinen Grenze startet, die Prüfung des Links, indem
       sie einen anlegt. Eine Prüfung für einen neuen Fehler dieser Art wird
-      ebenso gebaut; sonst ist sie auf dem Rechner bestanden, auf dem sie
+      ebenso gebaut; sonst gelingt sie auf dem Rechner, auf dem sie
       geschrieben wurde, und sagt nichts über den nächsten.</p>
 </section>
 </section>

@@ -128,7 +128,7 @@
               <code class="function">known_type</code></td>
 <td class="entry">the resource types the server stores, separated by
               blanks, in the model's order: the routes, an entry of a
-              Bundle, the history of the server, the upkeep routes</td>
+              Bundle, the history of the server, the maintenance routes</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">=:unversioned</code></td>
 <td class="entry"><code class="function">type_versioned</code></td>
@@ -600,7 +600,7 @@
         answers a <code class="varname">scope</code>, a number that stands for the
         transaction, and every call of the repository an entry makes is
         given it; a batch gives 0, with which each call is a transaction of
-        its own (<a class="xref" href="dev-storage.html">Chapter 9</a>).</p>
+        its own (<a class="xref" href="dev-storage.html#dev-storage-transactions">Section 9.6.2</a>).</p>
 <p class="para">Third, the first entry answered with a status that begins with
         4 or 5 ends everything. The transaction is rolled back
         (<code class="literal">transaction_<wbr>end(scope, false)</code>), and the request
@@ -762,7 +762,8 @@
 <section id="dev-interactions-binary" class="section">
 <h2 class="title"><span class="label">8.5. </span>Binary</h2>
 <p class="para"><span id="dev-interactions-binary-indexterm-1" class="indexterm"></span><span id="dev-interactions-binary-indexterm-2" class="indexterm"></span><code class="literal">Binary</code>
-      is the one resource type the runtime knows by its name, for two
+      is one of the two resource types the runtime knows by their names
+      (<a class="xref" href="dev-runtime.html#dev-runtime-no-type">Section 7.12.1</a>), and it does so for two
       things. <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Binary<wbr>.scaly</code>
       has a procedure for each.</p>
 <div class="variablelist">
@@ -788,7 +789,7 @@
             that in its way (<a class="xref" href="dev-interactions.html#dev-interactions-words">Section 8.10.5</a>). On
             SQLite and SQL Server the data stays in the content as it was
             sent, and is not decoded when it is written.
-            <a class="xref" href="dev-storage.html">Chapter 9</a> has the table and the
+            <a class="xref" href="dev-storage.html#dev-storage-binary">Section 9.6.4</a> has the table and the
             statements.</p>
 </dd>
 </div>
@@ -1024,8 +1025,8 @@ hello</pre>
 </div>
 <p class="para"><span id="dev-interactions-admin-indexterm-4" class="indexterm"></span>To
       whom: to everybody who reaches the server. The server authenticates
-      nobody (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>), and these routes ask
-      for nothing but one. <code class="function">reseed</code> answers only where
+      nobody (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>), and of these routes
+      only one asks for anything. <code class="function">reseed</code> answers only where
       the environment names a <code class="envar">ReseedSecret</code> and the address
       has it; without the setting, and for a wrong secret, the route
       answers status 404 without a body, as if it were not there.</p>
@@ -1120,7 +1121,7 @@ hello</pre>
         the two a resource of another type, one without a type and one
         with another id, and asks afterwards that nothing was
         stored.</p>
-<p class="para">Every handler that reaches a statement begins with the same
+<p class="para"><span id="dev-interactions-address-indexterm-4" class="indexterm"></span>Every handler that reaches a statement begins with the same
         two lines: <code class="function">nul_in_<wbr>request</code>
         (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>)
         looks for a NUL character, U+0000, in the target of the request,
@@ -1634,18 +1635,18 @@ hello</pre>
 <dd class="listitem"><p class="para"><code class="filename">tools/<wbr>turns/<wbr>refused/</code>: resources the
             validator must refuse, each posted to both servers, status 400
             and the same bytes. <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>:
-            the nine Bundles of <code class="filename">tools/<wbr>turns/<wbr>bundles/</code>
+            the twelve Bundles of <code class="filename">tools/<wbr>turns/<wbr>bundles/</code>
             (<code class="literal">BUNDLE</code> lines: a batch of every method and
             of entries that fail, one of searches with chains and
             composites, one of entries that are refused, three
-            transactions that are refused, a
-            batch without entries, a Bundle of a type that is not carried
+            transactions that are refused, three Bundles with a NUL
+            character in them, a batch without entries, a Bundle of a type that is not carried
             out, and a body that is no Bundle), the history of
             the server, <code class="literal">metadata</code>,
             <code class="literal">SearchParameter</code>, <code class="literal">healthz</code>
             and <code class="literal">readyz</code>, and the seed data as the start
             loaded it. <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>: the
-            patches, the upkeep routes, <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
+            patches, the maintenance routes, <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
             and a Binary patched, deleted, brought back and rolled back.
             <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>:
             <code class="function">reseed</code>. And the script's own function

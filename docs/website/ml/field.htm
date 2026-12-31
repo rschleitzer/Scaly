@@ -51,14 +51,14 @@
 <section id="field-points" class="section">
 <h2 class="title"><span class="label">2.1. </span>Two Kinds of Points</h2>
 <p class="para">Let there be a plane with the coordinates <span class="inlineequation"><math><mi>x</mi></math></span>
-      and <span class="inlineequation"><math><mi>y</mi></math></span>, each from -6 to +6. Into this plane we put
+      and <span class="inlineequation"><math><mi>y</mi></math></span>, each from −6 to +6. Into this plane we put
       points of two kinds: orange and blue. In the programs the kind of a
       point is represented by a number: <code class="literal">1</code> for orange and
       <code class="literal"><span class="nb">-1</span></code> for blue.</p>
 <p class="para"><span id="field-points-indexterm-1" class="indexterm"></span>A <em class="emphasis">model</em> is a function that computes, from the
       coordinates <span class="inlineequation"><math><mi>x</mi></math></span> and <span class="inlineequation"><math><mi>y</mi></math></span> of a place
       in this plane, a guess of the kind of a point at that place: a value
-      between -1 and +1. At -1 the model is sure that a blue point lies
+      between −1 and +1. At −1 the model is sure that a blue point lies
       there; at +1 it predicts an orange one with certainty. Values in
       between express uncertainty: the sign says which kind the model
       leans to, and the nearer the value is to 0, the less sure it is; at
@@ -70,7 +70,7 @@
 </figure>
 <div class="mediaobject"><img src="fig/model-linear.png" alt="The plane coloured by f(x, y) = x / 6: blue on the left, orange on the right, pale in the middle."></div>
 </figure>
-<p class="para">It is +1 at the right edge, -1 at the left and 0 on the upright
+<p class="para">It is +1 at the right edge, −1 at the left and 0 on the upright
       axis: on the right it guesses orange, on the left blue, and the
       nearer the middle, the less sure it is. Or</p>
 <figure class="informalfigure beside">
@@ -164,7 +164,7 @@
 <div class="mediaobject"><img src="fig/tanh.png" alt="The curve of tanh: near −1 on the left, rising through the origin and coming ever closer to 1 on the right; dashed, the lines at 1 and −1."></div>
 </figure>
 <p class="para">With this function the model can answer as the beginning of the
-      chapter asked: near +1 or -1 where it is sure, near 0 where it is not. <span id="field-loss-indexterm-3" class="indexterm"></span>Such a function we shall call the neuron's
+      chapter asked: near +1 or −1 where it is sure, near 0 where it is not. <span id="field-loss-indexterm-3" class="indexterm"></span>Such a function we shall call the neuron's
       <em class="emphasis">activation function</em>, and <span class="inlineequation"><math><mi>a</mi></math></span> its answer for a
       particular point of the plane.
       Now the answer can be compared with the kind
@@ -405,7 +405,7 @@
 <p class="para">First everything is computed forward, as before: each hidden
       neuron's answer <span class="inlineequation"><math><msub><mi>h</mi><mi>j</mi></msub></math></span>, then the output's sum and its
       answer <span class="inlineequation"><math><mi>a</mi></math></span>. Then backward. <span id="field-backprop-indexterm-2" class="indexterm"></span>The output neuron's
-      share of the error, the loss by its sum, is the familiar</p>
+      share of the error, the derivative of the loss by its sum, is the familiar</p>
 <figure class="informalequation">
 <div class="math"><math display="block"><mi>d</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></div>
 </figure>
@@ -606,9 +606,9 @@
       test loss then stops falling and rises again. That is
       <em class="emphasis">overfitting</em>. <span id="field-test-indexterm-7" class="indexterm"></span>One remedy is
       <em class="emphasis">regularization</em>: for every weight <span class="inlineequation"><math><mi>w</mi></math></span> a
-      penalty <span class="inlineequation"><math><mi>λ</mi><msup><mi>w</mi><mn>2</mn></msup></math></span> is added to the loss. <span class="inlineequation"><math><mi>λ</mi></math></span> is a small
+      penalty <span class="inlineequation"><math><mfrac><mi>λ</mi><mn>2</mn></mfrac><msup><mi>w</mi><mn>2</mn></msup></math></span> is added to the loss. <span class="inlineequation"><math><mi>λ</mi></math></span> is a small
       number we choose. Large weights become expensive. The penalty's
-      derivative is <span class="inlineequation"><math><mn>2</mn><mi>λ</mi><mi>w</mi></math></span>, so every step of gradient descent pulls
+      derivative is <span class="inlineequation"><math><mi>λ</mi><mi>w</mi></math></span>, so every step of gradient descent pulls
       every weight a little towards zero. Smaller weights give smoother
       borders, because a neuron with small weights goes over from −1 to +1
       only slowly. Because the penalty is the square of the weights, this

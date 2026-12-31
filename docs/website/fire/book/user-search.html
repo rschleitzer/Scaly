@@ -111,7 +111,7 @@
       its number; a JSON reader gives back the characters. For the answer
       as XML or as a page of HTML send an <code class="literal">Accept</code> header
       or the parameter <code class="literal">_format</code>
-      (<a class="xref" href="user-overview.html">Chapter 1</a>). It says how the answer is
+      (<a class="xref" href="user-overview.html#user-overview-asking">Section 1.3.2</a>). It says how the answer is
       written and is no condition; <code class="literal">_pretty</code> is taken as
       well and changes nothing: the JSON stays one line.</p>
 <p class="para">Nothing found is a Bundle too, with status 200:</p>
@@ -242,12 +242,15 @@ Patient?name=brownl,taylor =&#62; 2: Patient/p3 Patient/p2
 Patient?name=brown&#38;name=taylor =&#62; 1: Patient/p3
 Patient?name=brown&#38;gender=male =&#62; 2: Patient/p3 Patient/p2
 Patient?name= =&#62; 4: Patient/p4 Patient/p3 Patient/p2 Patient/p1</pre>
-<p class="para">A parameter without a value is no condition, with three
+<p class="para">A parameter without a value is no condition, with four
       exceptions: <code class="literal">_id=</code> finds nothing;
+      <code class="literal">:missing</code> without a value finds the resources that
+      have a value for the parameter;
       <code class="literal">:not</code> without a value finds, on a string, the
       resources that have no value for the parameter, and is refused on a
       boolean. A comma
-      always separates: there is no way to write a value that has a comma
+      always separates, but with <code class="literal">:not</code>
+      (<a class="xref" href="user-search.html#user-search-modifiers">Section 3.4</a>): there is no way to search for a value that has a comma
       in it. In a query a plus sign is a blank, so a plus sign of a value
       is written <code class="literal">%2B</code>.</p>
 </section>
@@ -255,7 +258,7 @@ Patient?name= =&#62; 4: Patient/p4 Patient/p3 Patient/p2 Patient/p1</pre>
 <h2 class="title"><span class="label">3.3. </span>What Each Type of Parameter Matches</h2>
 <section id="user-search-string" class="section">
 <h3 class="title"><span class="label">3.3.1. </span>String</h3>
-<p class="para"><span id="user-search-string-indexterm-1" class="indexterm"></span><span id="user-search-string-indexterm-2" class="indexterm"></span><span id="user-search-string-indexterm-3" class="indexterm"></span>A
+<p class="para"><span id="user-search-string-indexterm-1" class="indexterm"></span><span id="user-search-string-indexterm-2" class="indexterm"></span><span id="user-search-string-indexterm-3" class="indexterm"></span><span id="user-search-string-indexterm-4" class="indexterm"></span>A
         string parameter matches a value that <em class="emphasis">begins</em>
         with what is searched for, without regard to case. With
         <code class="literal">:exact</code> the whole value must be the same, case
@@ -289,7 +292,7 @@ Patient?address-city=ber =&#62; 1: Patient/p1</pre>
 Patient?name=b_own =&#62; 0: 
 Patient?name=%25ylo =&#62; 0: 
 Patient?name:contains=%25 =&#62; 0: </pre>
-<p class="para"><span id="user-search-string-indexterm-4" class="indexterm"></span>With
+<p class="para"><span id="user-search-string-indexterm-5" class="indexterm"></span>With
         SQLite, <span class="quote">“without regard to case”</span> holds for the
         letters of ASCII only. A letter beyond them is compared as it is
         written, also with <code class="literal">:contains</code> and
@@ -340,7 +343,7 @@ Observation?combo-code=8480-6 =&#62; 1: Observation/o3</pre>
         <code class="literal">gender</code>, <code class="literal">active</code>,
         <code class="literal">intent</code>, <code class="literal">priority</code> and a few
         more. The server keeps them as a column beside the resource
-        (<a class="xref" href="user-databases.html">Chapter 6</a>) and compares the value as a
+        (<a class="xref" href="user-databases.html#user-databases-holds">Section 6.1</a>) and compares the value as a
         whole: the code alone is found, <code class="literal">system|code</code> and
         <code class="literal">|code</code> are not. A boolean is <code class="literal">true</code> or
         <code class="literal">false</code> in any case; another word is refused
@@ -357,7 +360,7 @@ Patient?active=yes =&#62; 400 Invalid value 'yes' for boolean search parameter '
 </section>
 <section id="user-search-date" class="section">
 <h3 class="title"><span class="label">3.3.3. </span>Date</h3>
-<p class="para"><span id="user-search-date-indexterm-1" class="indexterm"></span><span id="user-search-date-indexterm-2" class="indexterm"></span>A
+<p class="para"><span id="user-search-date-indexterm-1" class="indexterm"></span><span id="user-search-date-indexterm-2" class="indexterm"></span><span id="user-search-date-indexterm-3" class="indexterm"></span>A
         date, in a resource and in a search, is a span of time: a year, a
         month or a day from its first instant to its last, or the one
         instant of a value with a time. A day is a day of UTC, and a time
@@ -484,7 +487,8 @@ Observation?value-quantity=72|/min =&#62; 400 Invalid value '72|/min' for quanti
 Observation?value-quantity=abc =&#62; 400 Invalid value 'abc' for quantity search parameter
 Observation?value-quantity=sa72 =&#62; 400 Unsupported prefix 'sa' for quantity search parameter</pre>
 <p class="para">The model has four parameters of the type number
-        (<code class="literal">probability</code> of a RiskAssessment is one). They
+        (<code class="literal">probability</code> of a RiskAssessment is one), and none
+        of them finds anything (<a class="xref" href="user-not-here.html#user-not-here-search">Section A.3</a>). They
         take the same six prefixes and not <code class="literal">ap</code>:</p>
 <pre class="screen">
 RiskAssessment?probability=gt0.5 =&#62; 0: 
@@ -641,7 +645,7 @@ Patient?nonsense.family=x =&#62; 0: </pre>
       finds the one Observation that has members, whatever they are:</p>
 <pre class="screen">
 Observation?has-member.code-value-quantity=8867-4$gt80 =&#62; 1: Observation/o6</pre>
-<p class="para">The server answers a chain by searching the target type first
+<p class="para"><span id="user-search-chains-indexterm-3" class="indexterm"></span>The server answers a chain by searching the target type first
       and then looking for references to what it found. Of the target type
       it takes ten thousand matches at most: a chain whose condition holds
       for more resources than that looks at the ten thousand that were

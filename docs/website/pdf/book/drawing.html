@@ -146,7 +146,7 @@ doc.write(String(<span class="s">"drawing.pdf"</span>))</code></pre>
 </section>
 <section id="drawing-turned" class="section">
 <h2 class="title"><span class="label">4.2. </span>Text Up the Page</h2>
-<p class="para"><span id="drawing-turned-indexterm-1" class="indexterm"></span><span id="drawing-turned-indexterm-2" class="indexterm"></span><span id="drawing-turned-indexterm-3" class="indexterm"></span><span id="drawing-turned-indexterm-4" class="indexterm"></span>The label of the upright axis is ordinary text, placed while
+<p class="para"><span id="drawing-turned-indexterm-1" class="indexterm"></span><span id="drawing-turned-indexterm-2" class="indexterm"></span><span id="drawing-turned-indexterm-3" class="indexterm"></span><span id="drawing-turned-indexterm-4" class="indexterm"></span><span id="drawing-turned-indexterm-5" class="indexterm"></span>The label of the upright axis is ordinary text, placed while
       the page is turned. <code class="function">turn</code> takes a point, an
       angle and two scales: whatever is drawn after it is scaled about
       the point, across and down, in thousandths -- 1000 is as it is
@@ -234,7 +234,7 @@ doc.write(String(<span class="s">"drawing-paths.pdf"</span>))</code></pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="function">end_path</code></dt>
-<dd class="listitem"><p class="para">paints it: whether it is filled, whether its line is
+<dd class="listitem"><p class="para"><span id="drawing-paths-indexterm-8" class="indexterm"></span>paints it: whether it is filled, whether its line is
             drawn, and by which rule the inside is told from the
             outside. With the last argument true it is the even-odd
             rule, by which a piece inside another piece is a hole,
@@ -250,7 +250,8 @@ doc.write(String(<span class="s">"drawing-paths.pdf"</span>))</code></pre>
       place of both colours of the path, and ends with it as well: the
       program sets it again for what comes after. The points and
       <code class="function">end_path</code> belong to a path that was begun;
-      without one they do nothing.</p>
+      without one they do nothing. <a class="xref" href="ref-document.html#ref-document-paths">Section 9.5</a>
+      says what holds for a path in full.</p>
 </section>
 <section id="drawing-clip" class="section">
 <h2 class="title"><span class="label">4.4. </span>Drawing Inside a Rectangle Only</h2>

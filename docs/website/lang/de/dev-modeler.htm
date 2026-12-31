@@ -88,7 +88,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Modeler<wbr>.scaly</code></dt>
-<dd class="listitem"><p class="para">Der Namensraum <code class="classname">Modeler</code>: der Gang durch
+<dd class="listitem"><p class="para">Der Namensraum <code class="classname">Modeler</code>: der Durchlauf durch
           die Syntax, das Laden von Modulen und Paketen, die Wahl von
           Version und Verzeichnis eines Pakets und das Lesen der
           Schnittstelle eines Pakets aus dem Cache.</p>
@@ -308,7 +308,7 @@
       den Plan und lehnt eine private Routine ab, die zugleich nach C
       exportiert wird; der Emitter gibt einer privaten Funktion interne
       Linkage (<a class="xref" href="dev-emitter.htm">Kapitel 10</a>).</p>
-<p class="para">Meistens ist der Gang durch die Syntax eine bloße Übertragung. An
+<p class="para">Meistens ist der Durchlauf durch die Syntax eine bloße Übertragung. An
       einigen Stellen schreibt der Modeler aber etwas, das in dieser Form
       nicht im Quelltext stand, und wer ein Modell liest, sollte sie
       kennen:</p>
@@ -718,7 +718,7 @@ shapes/Box.scaly
       steht, mit einem Glob importiert. Eine <code class="code">use</code>-Zeile aus
       einem einzelnen Namen, ohne Pfad davor, macht ein Konzept dieses
       Namens sichtbar, wo immer es definiert ist. Auch ein Konzept, das der
-      Planner außerhalb des Gangs durch ein Modul registriert hat und
+      Planner außerhalb des Durchlaufs durch ein Modul registriert hat und
       dessen Herkunft er nicht kennt, ist sichtbar. Ein Konzept, das nicht
       sichtbar ist, gilt als <em class="emphasis">nicht gefunden</em>, und es
       folgt die gewöhnliche Meldung, an die ein Hinweis angehängt ist
@@ -836,7 +836,7 @@ nomodule.scaly:1:1: error: no module file nosuch.scaly for module nosuch</pre>
 <h3 class="title"><span class="label">6.9.1. </span>Eine Datei, die fehlt oder sich nicht parsen lässt, ist ein Fehler an ihrer eigenen Stelle, nie ein leeres Modul</h3>
 <p class="para"><span id="dev-modeler-errors-indexterm-1" class="indexterm"></span><span id="dev-modeler-errors-indexterm-2" class="indexterm"></span><code class="function">build_<wbr>referenced_<wbr>module</code> liefert ein leeres
         Modul, wenn es seine Datei nicht lesen oder nicht parsen kann,
-        damit der Gang durch die Syntax weitergehen kann. Ein leeres Modul
+        damit der Durchlauf durch die Syntax weitergehen kann. Ein leeres Modul
         ist ein gültiges Modell. Bliebe es dabei, so würde ein Programm,
         dessen Modul oder Paket fehlt, bis zum Planner kompiliert und
         scheiterte dort mit „function not found“ (Funktion nicht gefunden)
@@ -849,7 +849,8 @@ nomodule.scaly:1:1: error: no module file nosuch.scaly for module nosuch</pre>
         enthält; <code class="function">report_<wbr>load_<wbr>error</code> meldet ein Paket oder
         ein Prelude, das nicht gefunden wurde;
         <code class="function">handle_<wbr>module_decl</code> meldet eine
-        <code class="code">module</code>-Zeile ohne ihre Datei an dieser Zeile. Jede
+        <code class="code">module</code>-Zeile ohne ihre Datei an dieser Zeile (eine in
+        einem <code class="code">define</code> nur mit den Namen, ohne Stelle). Jede
         dieser Routinen erhöht <code class="varname">modeler_<wbr>error_<wbr>count</code>, und
         der Compiler ruft unmittelbar nach dem Bau des Modells
         <code class="methodname">Modeler<wbr>.had_<wbr>errors</code> auf und endet mit
@@ -878,7 +879,7 @@ nomodule.scaly:1:1: error: no module file nosuch.scaly for module nosuch</pre>
         geht bis <code class="property">length</code>: Ungekürzt würde das Ende der
         Initialisierer als Initialisierer ohne Argumente geplant, und jeder
         Record ohne einen eigenen bekäme einen. Eine neue Liste, die im
-        selben Durchlauf gefüllt wird, wird ebenso gekürzt. Die Regel steht
+        selben Durchgang gefüllt wird, wird ebenso gekürzt. Die Regel steht
         im Code an den drei Stellen; ein Test ist dort nicht
         genannt.</p>
 </section>
@@ -1099,7 +1100,7 @@ wrong.scaly:2:1: error: unknown use path: wrong.nowhere.Box</pre>
 <section id="dev-modeler-use-strict" class="section">
 <h3 class="title"><span class="label">6.9.10. </span>Ein Konzept, das nicht sichtbar ist, wird nicht gefunden, und die Meldung sagt, welche Zeile fehlt</h3>
 <p class="para"><span id="dev-modeler-use-strict-indexterm-1" class="indexterm"></span>Die Prüfung sitzt im Nachschlagen selbst und nicht in einem
-        eigenen Durchlauf: Bei einem Konzept, das die Datei nicht nennen
+        eigenen Durchgang: Bei einem Konzept, das die Datei nicht nennen
         darf, liefert <code class="methodname">Planner<wbr>.lookup_<wbr>concept</code>
         nichts, genau wie bei einem Namen, den niemand definiert hat.
         Folgen muss darauf die Meldung mit ihrem Hinweis. Der Planner hat
@@ -1163,7 +1164,11 @@ wrong.scaly:2:1: error: unknown use path: wrong.nowhere.Box</pre>
         die den ersten Eintrag eines Namens braucht, verwendet
         <code class="methodname">ConceptIndex<wbr>.insert_<wbr>if_<wbr>absent</code>; wer die
         beiden vertauscht, ändert stillschweigend, welche Definition ein
-        Name bedeutet.</p>
+        Name bedeutet. In drei Fällen entscheidet
+        <code class="methodname">Planner<wbr>.lookup_<wbr>concept</code> nach der Stelle, die
+        fragt, und nicht nach der Reihenfolge: bei einem Namen, der in zwei
+        Namensräumen vorkommt, bei einem, den zwei Pakete deklarieren, und bei
+        einem, den ein ausdrückliches <code class="code">use</code> nennt.</p>
 </section>
 </section>
 <section id="dev-modeler-suites" class="section">

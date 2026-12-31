@@ -285,7 +285,7 @@ python3 book/tools/build.py --check    <span class="c"># nothing written: what w
 <section id="dev-books-examples" class="section">
 <h2 class="title"><span class="label">25.3. </span>Beispiele, die noch einmal ausgeführt werden</h2>
 <p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span><span id="dev-books-examples-indexterm-2" class="indexterm"></span>Was ein Buch als Ausgabe eines Befehls zeigt, muss wahr
-      bleiben, während sich der Editor darunter ändert. Deshalb wird
+      bleiben, auch wenn sich der Editor ändert. Deshalb wird
       jedes Beispiel so aufbewahrt, wie es ausgeführt wurde, und
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt sie alle noch
       einmal aus und vergleicht:</p>
@@ -419,7 +419,7 @@ book/examples/run.sh --record <span class="n">29</span>-books       <span class=
         zusammen mit der Änderung einen Commit anlegen. Eine neue Rolle
         der Hinweise ist eine solche Änderung: Die Meldung zu einem
         Hinweis, der keine Rolle nennt, zählt die Rollen auf, und zwei
-        Kapitel drucken sie ab
+        Beispiele geben sie aus
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>hints/</code>,
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>25-<wbr>hints-<wbr>reference/</code>). Für
         einen neuen Parameter der Stylesheets gilt dasselbe: Das
@@ -746,7 +746,7 @@ set: OK -&#62; /somewhere/out/html (77 pages of 3 books)</pre>
         <code class="function">link<span class="nb">-t</span>o<span class="nb">-n</span>ode</code> aus
         <code class="filename">docbook/<wbr>dsssl/<wbr>links.dsl</code> fragt
         <code class="function">not<span class="nb">-o</span>n-<wbr>a<span class="nb">-p</span>age?</code> und setzt den Text ohne
-        Link, in der Farbe des Textes ringsum. Ein Verweis, der die
+        Link, in der Farbe des Texts ringsum. Ein Verweis, der die
         Seite seines Ziels verlangt, nennt dort keine.</p>
 </section>
 <section id="dev-books-html" class="section">
@@ -1131,7 +1131,7 @@ src/de/install-working.xml: does not take what src/install-working.xml takes, in
         Dateien mit Parametern und
         <code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>readme.txt</code> für das
         README.</p>
-<p class="para">Eine solche Datei besteht aus Einheiten. Eine Einheit ist
+<p class="para"><span id="dev-books-languages-units-indexterm-2" class="indexterm"></span>Eine solche Datei besteht aus Einheiten. Eine Einheit ist
         ein Element Prosa, also ein Absatz eines Kommentars, der Titel
         einer Gruppe, ein Listenpunkt oder eine Zelle einer Tabelle, und
         sie steht dort zweimal: der englische Text, wie die Stylesheets
@@ -1155,7 +1155,7 @@ Der linke Rand einer Seite.</pre>
         jede mit der Übersetzung, die sie hatte. Eine neue Einheit ist
         mit <code class="literal">???</code> markiert, und hat sich ein Kommentar
         nur wenig geändert, steht unter dieser Markierung die
-        Übersetzung seines früheren Textes, damit sie berichtigt wird;
+        Übersetzung seines früheren Texts, damit sie berichtigt wird;
         die Einheiten, deren englischen Text es nicht mehr gibt, sind am
         Ende der Datei aufgeführt. Jemand übersetzt, was markiert ist,
         und die Kapitel der Sprache werden neu erzeugt. Von Hand

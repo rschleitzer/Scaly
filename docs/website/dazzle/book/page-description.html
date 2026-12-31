@@ -389,8 +389,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o note-origin
   &#60;<span class="t">p</span>&#62;&#60;/<span class="t">p</span>&#62;
 &#60;/<span class="t">draft</span>&#62;</code></pre>
 <p class="para"><code class="filename">draft.dsl</code> makes a paragraph of each, the
-        title in 16 points bold on lines of 20, the others in 10 on
-        12, with 4 points after each:</p>
+        title in 16 points bold on lines of 20, with 6 points after it,
+        the others in 10 on 12, with 4 points after each:</p>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o draft.json -d draft.dsl xml.dcl draft.xml &#38;&#38; sh fold.sh draft.json | sed -n '/"lines"/,/"by"/p' </kbd>
 "lines":[
@@ -425,9 +425,10 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o draft.json 
 <p class="para">The <code class="literal">y</code> of such a mark is on the page the
         line would be on. Where it would be the first of the next page,
         the mark is on that page and not under the last line of this
-        one. Only what sets nothing at the very end of a page sequence
-        is marked on the last page the sequence has, since there is no
-        further page of it.</p>
+        one. Where that line has no room and no page is made for it, at
+        the very end of a page sequence or before something lower than
+        a line, the mark is on the page there is, and has an eleventh
+        number, 1 (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7, “Marks” in <cite>Developer's Guide</cite></a>).</p>
 </section>
 <section id="page-description-shown" class="section">
 <h3 class="title"><span class="label">24.3.3. </span>Text the document does not have, and text shown twice</h3>
@@ -778,7 +779,7 @@ page 1, line 2: Check the gauge.
             <code class="literal">heading</code>. The paragraph around it is the
             section's; the page names the rule taken for the element
             that fills it, and the section's rule, line 16, as the one
-            it was come to from. Above that stand the rule of the
+            it was come to from. After that come the rule of the
             report and, last, <span class="quote">“none”</span>: no rule matched the
             root of the document, and the engine processed its
             children (<a class="xref" href="processing.html#processing-builtin">Section 15.7</a>).</p>
@@ -949,7 +950,8 @@ description = json.load(open(sys.argv[<span class="n">1</span>]))
       run gives the left edge and the width of a stretch of text; the
       places of the single characters in it follow from the advances of
       the operation that draws it, exactly as they do for drawing. A run
-      of white space has no operation and is taken as one place.</p>
+      of white space, or of a formula or a graphic in the line, has no
+      operation and is taken as one place.</p>
 <p class="para">The point 75 points from the left and 30 from the top of the
       note's page lies in the second line, in the word in italics:</p>
 <pre class="screen">
@@ -1071,7 +1073,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o log-whole.j
 2   44.607  [day][ ][before].</pre>
 <p class="para">The characters of a run are those of its operation from
       <code class="literal">first</code> on, one for one, so the text is cut out of
-      the operation. A run without an operation is white space and is
+      the operation. A run without an operation is white space, or a
+      formula or a graphic in the line, and is
       printed as one space, however many characters of the document it
       stands for.</p>
 <p class="para">3. From the mark of the element on the page where it begins,

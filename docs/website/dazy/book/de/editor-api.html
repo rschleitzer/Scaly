@@ -170,8 +170,12 @@ refused: true {"how":"element","name":"em","takes":["text"]}
       <code class="code">lists</code>, <code class="code">sections</code>, <code class="code">entries</code>,
       <code class="code">table</code>, <code class="code">references</code>,
       <code class="code">spelling</code>, <code class="code">islands</code>,
-      <code class="code">dissolving</code> und die drei Schalter <code class="code">stops</code>,
-      <code class="code">exact</code> und <code class="code">written</code>. Ein Editor, der ohne
+      <code class="code">dissolving</code> und die Schalter: <code class="code">stops</code>,
+      <code class="code">exact</code> und <code class="code">written</code> (siehe unten), <code class="code">flowed</code> und
+      <code class="code">carries</code> mit seinem <code class="code">address</code> (<a class="xref" href="editor-api.html#editor-api-text">Abschnitt 23.5</a>) und <code class="code">onward</code><span id="editor-api-make-indexterm-3" class="indexterm"></span>;
+      mit ihm geht <kbd class="keycap">Eingabe</kbd> in einer Überschrift, hinter
+      der kein Absatz stehen darf, zur nächsten Stelle für Text weiter.
+      Ein Editor, der ohne
       einen einzigen von ihnen erzeugt wird, ist der aus
       <a class="xref" href="setup.html#setup-alone">Abschnitt 18.3</a>.</p>
 <p class="para">Die Einträge <code class="literal">locked</code>, <code class="literal">atomic</code>,
@@ -343,7 +347,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <p class="para"><span id="editor-api-caret-indexterm-1" class="indexterm"></span>Die Auswahl besteht aus zwei Stellen, dem Anker und der Schreibmarke.
       Eine Stelle ist <code class="literal">{ holder, at }</code>: ein Knoten des
       Kerns und ein Offset in den Einheiten seines Inhalts, wobei jedes
-      Zeichen seines eigenen Textes und jedes Kindelement als eins
+      Zeichen seines eigenen Texts und jedes Kindelement als eins
       zählt. Jede Bewegung nimmt <code class="code">extend</code> entgegen: Fehlt
       es, geht der Anker dorthin, wohin die Schreibmarke geht; ist es
       angegeben (die Taste <kbd class="keycap">Umschalt</kbd>), bleibt der Anker
@@ -363,10 +367,10 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">Das Wort, der Absatz an einem Punkt: der zweite und der dritte Klick.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">step(direction, { word, extend })</code><span id="editor-api-caret-indexterm-5" class="indexterm"></span></td>
-<td class="entry">Ein Zeichen vor (1) oder zurück (−1), oder an den Anfang des nächsten Wortes oder des Wortes davor. Bei einer Auswahl geht die Schreibmarke ohne <code class="code">extend</code> an das Ende der Auswahl, das in dieser Richtung liegt.</td>
+<td class="entry">Ein Zeichen vor (1) oder zurück (−1), oder an den Anfang des nächsten Worts oder des Worts davor. Bei einer Auswahl geht die Schreibmarke ohne <code class="code">extend</code> an das Ende der Auswahl, das in dieser Richtung liegt.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">line(direction, { extend, lines })</code><span id="editor-api-caret-indexterm-6" class="indexterm"></span></td>
-<td class="entry">Eine Zeile nach oben (−1) oder nach unten (1), wobei das x bleibt, bei dem die Folge solcher Schritte begann; <code class="code">lines</code> Zeilen auf einmal, für den Schritt um eine Seite.</td>
+<td class="entry">Eine Zeile nach oben (−1) oder nach unten (1), wobei die Schreibmarke das x behält, bei dem die Folge solcher Schritte begann; <code class="code">lines</code> Zeilen auf einmal, für den Schritt um eine Seite.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">paragraph(direction, { extend })</code><span id="editor-api-caret-indexterm-7" class="indexterm"></span></td>
 <td class="entry">An den Anfang des Absatzes, von dort an den des Absatzes davor; oder an den des nächsten. Zwischen Elementen: über ein ganzes Element hinweg.</td>
@@ -470,8 +474,8 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </div>
 <p class="para">Als HTML kopiert, lautet das <span class="quote">„nothing can be saved“</span>
       des Memos <code class="literal">&#60;p&#62;&#60;b&#62;nothing can be saved&#60;<span class="nb">/b</span>&#62;&#60;<span class="nb">/p</span>&#62;</code>:
-      Die Zwischenablage transportiert, was die Griffe fett, kursiv und
-      unterstrichen nennen, Aufzählungszeichen und Nummern; vom
+      Die Zwischenablage transportiert, was bei den Griffen fett, kursiv,
+      unterstrichen, Aufzählungszeichen und Nummern heißt; vom
       Dokumenttyp weiß sie nichts.</p>
 <p class="para"><span id="editor-api-text-indexterm-14" class="indexterm"></span>Zwei Schalter des Editors ändern, was die Zwischenablage
       enthält, und die Anwendung schaltet beide ein. Mit <code class="code">flowed</code><span id="editor-api-text-indexterm-15" class="indexterm"></span>
@@ -803,7 +807,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <span class="k">let</span> path = [];
 <span class="k">await</span> view.run(<span class="k">async</span> () =&#62; { path = <span class="k">await</span> editor.path(); });</code></pre>
 <p class="para"><code class="code">view.run</code> führt die Befehle nacheinander aus,
-      bringt nach dem letzten den Bildschirm auf den neuesten Stand und
+      bringt nach jedem den Bildschirm auf den neuesten Stand (mit
+      <code class="code">patience</code> der Ansicht nach dem letzten einer Folge:
+      <a class="xref" href="view-api.html#view-make">Abschnitt 24.1</a>) und
       ruft <code class="code">on_change</code> auf. Was es zurückgibt, ist ein
       Promise für das Ende dieses Zugs, nicht die Antwort des Befehls;
       eine Frage legt ihre Antwort in einer Variablen ab, wie in der
@@ -819,7 +825,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
       <code class="code">file_join(node)</code>, <code class="code">file_rename(node, name)</code>
       und <code class="code">file_proposed(node)</code> machen ein Element zu einer
       eigenen Datei, heben das wieder auf, benennen die Datei um und
-      schlagen einen Namen vor. Sie antworten mit 0 oder mit einer Zahl,
+      schlagen einen Namen vor. Die ersten drei antworten mit 0 oder mit einer Zahl,
       die <code class="code">FILE_WHY</code> aus <code class="filename">editor.mjs</code> in
       Worte fasst, und rufen <code class="code">on_files</code> auf, wenn eine Seite es
       belegt hat; so erfährt die Seite, dass das Dokument nun aus anderen

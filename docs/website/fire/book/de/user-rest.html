@@ -64,7 +64,7 @@
     Ressource oder die Ressourcen eines Typs betreffen: was gesendet wird,
     was der Server antwortet und was er in den Grenzfällen tut – bei einer
     ID, die es nicht gibt, einer gelöschten Ressource, einer anderen
-    Version, als der Client erwartet, einer ungültigen Ressource. Um die
+    Version als der, die der Client erwartet, einer ungültigen Ressource. Um die
     Suche geht es in <a class="xref" href="user-search.html">Kapitel 3</a>, um Bundles in
     <a class="xref" href="user-bundles.html">Kapitel 4</a>. Die Formen einer Antwort und ihre
     Kopfzeilen sind an einer einzigen Stelle beschrieben, in
@@ -641,7 +641,7 @@ Content-Length: 125
 <p class="para"><span id="user-rest-delete-indexterm-5" class="indexterm"></span>Ihre Versionen werden aufbewahrt. Jede ist weiterhin unter ihrer
       Adresse zu lesen – auf
       <code class="literal">$BASE<span class="nb">/P</span>atient/<wbr>pat1/<wbr>_history<span class="nb">/2</span></code> antwortet der Server
-      mit Status 200 und der letzten –, und die Historie der Ressource
+      mit Status 200 und der letzten Version –, und die Historie der Ressource
       (<a class="xref" href="user-rest.html#user-rest-history">Abschnitt 2.8</a>) führt sie hinter einem Eintrag
       für die Löschung auf:</p>
 <pre class="programlisting">
@@ -690,8 +690,7 @@ Content-Length: 131
       gelöschte Ressource wiederherstellen, wie sie war, eine Version
       zurücknehmen und endgültig entfernen, was Löschungen übrig lassen: Das
       sind Anfragen, die über FHIR hinausgehen. Sie stehen in
-      <a class="xref" href="user-bundles.html">Kapitel 4</a> und in
-      <a class="xref" href="user-databases.html">Kapitel 6</a>.</p>
+      <a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>.</p>
 </section>
 <section id="user-rest-conditional" class="section">
 <h2 class="title"><span class="label">2.7. </span>Die bedingten Formen</h2>
@@ -924,9 +923,9 @@ HTTP/1.1 410 Unknown
         Kriterien; und ein Kriterium, das sich nicht anwenden lässt, beendet
         die Interaktion mit Status 400</em>.</p>
 <p class="para"><em class="emphasis">Was die Suche findet.</em><span id="user-rest-criteria-indexterm-3" class="indexterm"></span><span id="user-rest-criteria-indexterm-4" class="indexterm"></span><span id="user-rest-criteria-indexterm-5" class="indexterm"></span> Ein verketteter Parameter
-        (<code class="literal">subject.name=</code>...), eine umgekehrte Kette
-        (<code class="literal">_has:</code>...) und ein zusammengesetzter Parameter
-        (<code class="literal">code<span class="nb">-v</span>alue-<wbr>quantity=</code>...) werden aufgelöst wie in
+        (<code class="literal">subject.name=</code>…), eine umgekehrte Kette
+        (<code class="literal">_has:</code>…) und ein zusammengesetzter Parameter
+        (<code class="literal">code<span class="nb">-v</span>alue-<wbr>quantity=</code>…) werden aufgelöst wie in
         einer Suche. In <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>criteria.sh</code>
         sind drei Observations gespeichert, zwei davon zu einem Patienten
         namens Windsor. Eine Anfrage, die die Observations eines Patienten
@@ -1524,7 +1523,7 @@ curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"O
       hat: Was in einem Coding oder einem CodeableConcept steht, wird nicht
       geprüft. Die Ressource, die ein Patch hinterlässt, wird überhaupt
       nicht geprüft (<a class="xref" href="user-rest.html#user-rest-patch">Abschnitt 2.5</a>).</p>
-<p class="para">Eines wird in jeder Anfrage abgelehnt, bei einer Suche und beim
+<p class="para"><span id="user-rest-validation-indexterm-4" class="indexterm"></span>Eines wird in jeder Anfrage abgelehnt, bei einer Suche und beim
       Lesen ebenso wie beim Schreiben, noch bevor die Datenbank gefragt
       wird: ein NUL-Zeichen, U+0000. Als <code class="literal">%00</code> in einer
       Adresse oder einem Formular, als Escape-Sequenz

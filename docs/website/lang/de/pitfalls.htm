@@ -80,7 +80,7 @@
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-star"><span class="label">13.3.3. </span>Eine Referenz liest und schreibt man wie das, worauf sie verweist</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-number"><span class="label">13.3.4. </span>Manche Stellen nehmen die Adresse einer Referenz und nicht ihren Wert</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-let"><span class="label">13.3.5. </span>Eine Zuweisung an eine <code class="code">let</code>-Referenz ändert das Objekt</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-ref-null"><span class="label">13.3.6. </span>Nur eine <code class="code">ref[T]?</code> darf nichts sein – und sie wird geprüft, bevor sie gelesen wird</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-ref-null"><span class="label">13.3.6. </span>Nur eine <code class="code">ref[T]?</code> darf auch nichts sein – und sie wird geprüft, bevor sie gelesen wird</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-null-value"><span class="label">13.3.7. </span>Ein bloßes <code class="code">null</code> wird abgelehnt, wo ein Wert gemeint ist</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-slot"><span class="label">13.3.8. </span>Ein Platz für eine Referenz wird in zwei Schritten gelesen</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-address-number"><span class="label">13.3.9. </span>Die Adresse einer Zahl, die kein <code class="code">var</code> ist, ist die einer Kopie</a></li>
@@ -331,7 +331,7 @@ exit status 4</pre>
 </section>
 <section id="pitfalls-narrowed" class="section">
 <h3 class="title"><span class="label">13.1.8. </span>Eine Zahl passt an ihre Stelle oder wird abgelehnt, wo immer sie geschrieben wird</h3>
-<p class="para"><span id="pitfalls-narrowed-indexterm-1" class="indexterm"></span>Eine Zahl wird mit dem Typ der Stelle verglichen, an die sie
+<p class="para"><span id="pitfalls-narrowed-indexterm-1" class="indexterm"></span>Eine Zahl wird am Typ der Stelle geprüft, an die sie
         kommt, und das gilt nicht nur für eine Bindung oder ein Argument:
         Auch ein Feld einer Konstruktion, der Vorgabewert eines Felds, die
         Variante einer Union, der Wert einer Konstante und jedes Element
@@ -359,7 +359,7 @@ exit status 4</pre>
         Verschiebung arbeitet, bestimmt allein, was links von
         <code class="code">&#60;&#60;</code> steht; die Breite der Anzahl spielt keine
         Rolle, und der Typ, in den das Ergebnis kommt, auch nicht.
-        <code class="code">1 &#60;&#60; n</code> verschiebt auf 64 Bits, denn
+        <code class="code">1 &#60;&#60; n</code> arbeitet auf 64 Bits, denn
         <code class="code">1</code> ist ein <code class="code">int</code>. Ein <code class="code">i32</code>, der
         um 32 oder mehr verschoben wird, ist eine Zahl ohne Bedeutung, auch
         wenn er an einen <code class="code">int</code> gebunden wird. Verbreitern Sie
@@ -888,7 +888,7 @@ done</pre>
 <p class="para"><span id="pitfalls-closure-record-indexterm-1" class="indexterm"></span>Ein Lambda darf unter den Werten
         einer Konstruktion stehen. Um die Closure aufzurufen, die dann im
         Feld liegt, binden Sie sie zuerst an einen Namen mit ihrem
-        Delegate-Typ:</p>
+        Delegate-Typ (<a class="xref" href="types.htm#types-closures-delegates">Abschnitt 16.10.2</a>):</p>
 <pre class="programlisting">
 <code>define Op delegate(int) returns int
 define Step(name: String, act: Op)
@@ -1308,7 +1308,7 @@ $ scaly run star.scaly || echo "exit status $?"
 star.scaly:4:7: error: dereferencing a reference: a ref already reads and writes as its pointee, so drop the star. A nullable ref[T]? is an Option and still needs one
 exit status 4</pre>
 <p class="para"><code class="code">p.x</code> genügt. Mit der optionalen Form ist es anders,
-        wie die Meldung sagt: Eine <code class="code">ref[T]?</code> ist eine Option, und
+        wie die Meldung sagt: Eine <code class="code">ref[T]?</code> ist ein optionaler Wert, und
         <code class="code">*r</code> liest durch eine Referenz, die geprüft wurde
         (<a class="xref" href="pitfalls.htm#pitfalls-get">Abschnitt 13.5.2</a> zeigt es).</p>
 </section>
@@ -1396,9 +1396,14 @@ p.x is 2, q.x is 9</pre>
         <code class="code">ref[Point]</code> verhält sich wie <code class="code">fixed</code>. Ein
         Wert auf der rechten Seite, <code class="code">moving := Point(5)</code>, wird
         in beiden Fällen im Objekt abgelegt.</p>
+<p class="para"><span id="pitfalls-ref-let-indexterm-2" class="indexterm"></span>Eine Bindung ohne Typ, die aus einer Referenz entsteht, ist diese
+        Referenz: Nach <code class="code">let before r</code> macht der Name
+        <code class="code">before</code> jede spätere Änderung des Objekts mit. Mit dem
+        Typ des Werts, <code class="code">let before: int r</code>, ist es eine
+        Kopie.</p>
 </section>
 <section id="pitfalls-ref-null" class="section">
-<h3 class="title"><span class="label">13.3.6. </span>Nur eine <code class="code">ref[T]?</code> darf nichts sein – und sie wird geprüft, bevor sie gelesen wird</h3>
+<h3 class="title"><span class="label">13.3.6. </span>Nur eine <code class="code">ref[T]?</code> darf auch nichts sein – und sie wird geprüft, bevor sie gelesen wird</h3>
 <p class="para"><span id="pitfalls-ref-null-indexterm-1" class="indexterm"></span>Eine <code class="code">ref[T]</code> verweist immer auf etwas, deshalb wird
         ihr <code class="code">null</code> nicht zugewiesen, und sie wird auch nicht
         damit verglichen:</p>
@@ -1829,7 +1834,7 @@ print "`v[0]`"</code></pre>
         <code class="code">Vector</code> oder eines <code class="code">Slice</code> beendet das
         Programm (<a class="xref" href="failures.htm">Kapitel 14</a>): <code class="code">a[i]</code> sagt, dass
         das Element da ist. Ist das nicht sicher, fragen Sie mit
-        <code class="code">get</code>, das eine Referenz liefert, die nichts sein
+        <code class="code">get</code>, das eine Referenz liefert, die auch nichts sein
         darf:</p>
 <pre class="programlisting">
 <code>var a Array[int]()
@@ -1844,10 +1849,10 @@ if miss = null
 slot 0 holds 7
 slot 2 is not there</pre>
 <p class="para">Der Stern liest durch die geprüfte Referenz. Ohne ihn bekämen
-        die Backticks etwas, das nichts sein kann, und das lehnt der
+        die Backticks etwas, das auch nichts sein kann, und das lehnt der
         Compiler ab: <code class="literal">optional reference where a number is
-        wanted</code>. Eine Methode, die eine Zahl nimmt, lehnt es
-        ebenso ab.</p>
+        wanted</code> (optionale Referenz, wo eine Zahl verlangt ist).
+        Eine Methode, die eine Zahl nimmt, lehnt es ebenso ab.</p>
 </section>
 <section id="pitfalls-vector" class="section">
 <h3 class="title"><span class="label">13.5.3. </span>Ein <code class="code">Vector</code> wächst nicht</h3>
@@ -1887,7 +1892,7 @@ notags.scaly:2:9: error: method not found: add in type HashMap
 exit status 4</pre>
 <p class="para">Die Einträge kommen in einen <code class="code">HashMapBuilder</code>, und aus
         ihm wird die Zuordnung erzeugt. Die Indizierung einer Zuordnung
-        liefert eine Referenz, die nichts sein darf – ein fehlender
+        liefert eine Referenz, die auch nichts sein darf – ein fehlender
         Schlüssel ist ein gewöhnliches Ergebnis, anders als ein Index
         außerhalb eines Arrays:</p>
 <pre class="programlisting">

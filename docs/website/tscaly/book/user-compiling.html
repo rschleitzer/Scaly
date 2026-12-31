@@ -281,8 +281,9 @@ $ python3 ../lib/scenario.py run js -p .
 == scenario, step 0
 exit status: DiagnosticsPresent_OutputsSkipped
 error TS5081: Cannot find a tsconfig.json file at the current directory: /home/src/workspaces/project/tsconfig.json.</pre>
-<p class="para"><span id="user-compiling-config-indexterm-3" class="indexterm"></span>The reading of a configuration file can stop instead of
-      answering. The driver has three tags for that:
+<p class="para"><span id="user-compiling-config-indexterm-3" class="indexterm"></span><span id="user-compiling-config-indexterm-4" class="indexterm"></span><span id="user-compiling-config-indexterm-5" class="indexterm"></span>The reading of a configuration file can stop instead of
+      answering (<a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Section 4.7</a>).
+      The driver has three tags for that:
       <code class="literal">tsconfig-<wbr>json-<wbr>parse</code> where the port's parser
       meets something in the file it does not do,
       <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code> where the file
@@ -921,7 +922,7 @@ src/stock.ts(9,40): error TS2339: Property 'sort' does not exist on type 'readon
 <p class="para"><span id="user-compiling-libraries-indexterm-5" class="indexterm"></span>The real libraries are not in the repository of the
       port. They are files of the original,
       <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs</code> in the reference,
-      which is there once its submodule is fetched (<a class="xref" href="install-suite.html">Chapter 4, “Running the Suite” in <cite>Installation</cite></a>). A scenario brings them in with a
+      which is there once its submodule is fetched (<a class="xref" href="install-suite.html#install-suite-reference">Section 4.1, “The Reference” in <cite>Installation</cite></a>). A scenario brings them in with a
       <code class="literal">file<span class="nb">-a</span>s</code> line for each, under the path of the
       library directory; <code class="option"><span class="nb">--b</span>undled</code> of the book's
       script writes these lines. With them the same program has one
@@ -1459,7 +1460,7 @@ $ python3 ../lib/scenario.py run modules main.ts --traceResolution --noEmit | gr
 Module resolution kind is not specified, using 'Bundler'.
 Resolving in CJS mode with conditions 'import', 'types'.
 ...</pre>
-<p class="para"><code class="option"><span class="nb">--g</span>enerateTrace</code> with a directory writes
+<p class="para"><span id="user-compiling-statistics-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--g</span>enerateTrace</code> with a directory writes
       three files of events and types into the tree. In an
       incremental compilation, in a watching one and in a build it
       stops, with the tag <code class="literal">generate-<wbr>trace</code>; each of

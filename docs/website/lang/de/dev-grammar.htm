@@ -451,7 +451,7 @@ cmp packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span clas
       dem der Lexer steht, ein Token ein und überspringt dann, was auf das
       Token folgt: Leerzeichen, Tabulatoren, Wagenrückläufe, Kommentare und
       einen umgekehrten Schrägstrich samt dem Zeilenende dahinter, der eine
-      Zeile fortsetzt. Ein Zeilenvorschub wird nur am Anfang des Textes
+      Zeile fortsetzt. Ein Zeilenvorschub wird nur am Anfang des Texts
       übersprungen und hinter <code class="literal">{</code>, <code class="literal">(</code>,
       <code class="literal">[</code>, einem Komma und <code class="literal">:=</code>, wo ein
       Konstrukt offensichtlich weitergeht. Überall sonst ist ein
@@ -695,7 +695,7 @@ cmp packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span clas
       <code class="option"><span class="nb">--l</span>ex</code> führt nur den Lexer aus und gibt unter einer
       Zeile <samp class="computeroutput">Tokens:</samp> für jedes Token eine
       Zeile aus, ohne zu sagen, für welches, und keine für das Token, das bis
-      zum Ende des Textes reicht; man erfährt also ungefähr, wie viele Tokens
+      zum Ende des Texts reicht; man erfährt also ungefähr, wie viele Tokens
       ein Text hat, und sonst nichts. Mit einer Datei
       <code class="filename made">sum.scaly</code> aus zwei Zeilen,
       <code class="code">let a 1 + 2 * 3</code> und <code class="code">print(a)</code>:</p>
@@ -763,8 +763,8 @@ private.scaly:1:9: expected Export</pre>
 <p class="para">Das sichert <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>: Es
         erzeugt die Dateien in einem temporären Verzeichnis und vergleicht sie
         mit dem Quellbaum. Eine von Hand bearbeitete Ausgabe und ein Generator,
-        der ohne seine Ausgabe geändert wurde, fallen also beide dort auf – bei
-        den Ausgaben, die das Skript aufführt, und das sind nicht alle
+        der ohne seine Ausgabe geändert wurde, fallen also beide dort auf –
+        wenn die Ausgabe in der Liste des Skripts steht
         (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Abschnitt 5.9.2</a>).</p>
 </section>
 <section id="dev-grammar-outputs" class="section">
@@ -785,10 +785,10 @@ private.scaly:1:9: expected Export</pre>
         die Farben eines Editors, eine Seite des Buchs –, fällt keinem Compiler
         und keiner anderen Suite auf, wenn sie falsch ist, und braucht den
         Vergleich deshalb am meisten. Beim heutigen Stand der Listen
-        vergleicht der Fall für <code class="filename">codegen/<wbr>scaly.dsl</code> sechs
-        der acht Ausgaben dieses Stylesheets:
+        vergleicht der Fall für <code class="filename">codegen/<wbr>scaly.dsl</code> alle
+        acht Ausgaben dieses Stylesheets, darunter
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code> und
-        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> fehlen darin.
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>.
         <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> wird zwar verglichen, steht
         aber nicht in der Liste von <code class="filename">mkp</code>, und ebenso wenig
         stehen dort die Programme unter
@@ -929,9 +929,9 @@ private.scaly:1:9: expected Export</pre>
         <code class="literal">Invalid</code>, ein Fehler des Programms. Eine Syntax wird
         deshalb so geschrieben, dass ihr erster Inhalt sie von allem anderen
         unterscheidet, was an derselben Stelle stehen darf – meistens ist das
-        ihr Schlüsselwort. Für eine abstrakte Syntax, deren Alternativen in der
-        Reihenfolge versucht werden, in der sie geschrieben sind, folgt daraus
-        zweierlei:</p>
+        ihr Schlüsselwort. Daraus folgt dreierlei, das erste für eine abstrakte
+        Syntax, deren Alternativen in der Reihenfolge versucht werden, in der sie
+        geschrieben sind:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Wenn zwei Alternativen gleich beginnen, legt sich die frühere
@@ -1094,7 +1094,7 @@ private.scaly:1:9: expected Export</pre>
         <code class="filename">codegen/<wbr>parser.scm</code> schreibt deshalb etwas in
         <code class="function">parse_<wbr>program</code>, das es in keine andere Prozedur
         schreibt: Hinter der letzten Anweisung überspringt die Prozedur
-        Trennzeichen und verlangt das Ende des Textes, oder sie wirft
+        Trennzeichen und verlangt das Ende des Texts, oder sie wirft
         <code class="literal">unexpected trailing input - the construct before this
         point did not parse</code> (unerwartete überzählige Eingabe: Das
         Konstrukt vor dieser Stelle ließ sich nicht parsen).</p>

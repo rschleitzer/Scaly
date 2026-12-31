@@ -339,7 +339,7 @@
       wants to end up behind its own text; the beginning of a selection
       wants to stay before text put in at it. The session keeps that
       choice with every place it carries
-      (<a class="xref" href="dev-session.html">Chapter 7</a>).</p>
+      (<a class="xref" href="dev-session.html#dev-session-places">Section 7.2</a>).</p>
 <p class="para">The inverse is needed because a step does not say all that
       happened: how many units came in with a replace is in the answer
       (<code class="literal">inverse.to - inverse.from</code>), and so is the
@@ -420,20 +420,20 @@
       by the one replace <code class="methodname">Load.fill</code> takes, on the
       tree alone: nothing of the reading is in any history. It answers
       false for a parse without a document element.</p>
-<p class="para">Two things about what it reads are decisions. Only the
+<p class="para"><span id="dev-tree-load-indexterm-5" class="indexterm"></span>Two things about what it reads are decisions. Only the
       attributes the document <em class="emphasis">specifies</em> become
       attributes of the tree, not those the DTD defaults: what is written
       again must not have grown attributes nobody wrote. And they are
       added as the parser lists them, which is the order of their
       declaration and not the order of the start tag
       (<a class="xref" href="dev-document.html#dev-document-declared-order">Section 5.10.15</a>).</p>
-<p class="para"><span id="dev-tree-load-indexterm-5" class="indexterm"></span>What a document has beside elements and text is not in the
+<p class="para"><span id="dev-tree-load-indexterm-6" class="indexterm"></span>What a document has beside elements and text is not in the
       tree: comments, processing instructions, the marked sections and
       entity references its text came from, the white space between a
       tag and its attributes. It is in the files, which
       <code class="classname">Source</code> keeps beside the tree. One kind of
       processing instruction is read here all the same:
-      <code class="methodname">Load.hints</code><span id="dev-tree-load-indexterm-6" class="indexterm"></span>
+      <code class="methodname">Load.hints</code><span id="dev-tree-load-indexterm-7" class="indexterm"></span>
       gathers those of the prolog whose target is <code class="literal">ed</code>
       or begins with <code class="literal">ed-</code>, a line each, up to the
       first start tag. They are what a document type says to whoever

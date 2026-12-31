@@ -56,7 +56,7 @@
     ist als Erstes zu sagen.</p>
 <section id="user-diagnostics-formats" class="section">
 <h2 class="title"><span class="label">4.1. </span>Die beiden Formate</h2>
-<p class="para"><span id="user-diagnostics-formats-indexterm-1" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-2" class="indexterm"></span>Zwei Zeilen mit zwei Fehlern:</p>
+<p class="para"><span id="user-diagnostics-formats-indexterm-1" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-2" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-3" class="indexterm"></span>Zwei Zeilen mit zwei Fehlern:</p>
 <pre class="programlisting">
 <code class="language-typescript"><span class="k">let</span> metres: number = <span class="s">"three"</span>;
 unknownName;</code></pre>
@@ -118,7 +118,7 @@ Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
           angegeben ist: mit <code class="literal">true</code>, mit
           <code class="literal">false</code> oder allein.</p>
 </li>
-<li class="listitem"><p class="para">Steht <code class="envar">NO_COLOR</code><span id="user-diagnostics-formats-indexterm-3" class="indexterm"></span> in der Umgebung des Szenarios, gleich mit welchem nicht leeren Wert,
+<li class="listitem"><p class="para">Steht <code class="envar">NO_COLOR</code><span id="user-diagnostics-formats-indexterm-4" class="indexterm"></span> in der Umgebung des Szenarios, gleich mit welchem nicht leeren Wert,
           gilt das einfache Format.</p>
 </li>
 <li class="listitem"><p class="para">Sonst gilt das aufbereitete Format. Das Original fragt an
@@ -128,7 +128,7 @@ Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
           System der Portierung ist, bejaht das immer
           (<code class="code">WriteOutputIsTTY</code> in
           <code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>).
-          Deshalb ändert hier auch <code class="envar">FORCE_<wbr>COLOR</code> nichts; nach
+          Deshalb ändert hier auch <code class="envar">FORCE_<wbr>COLOR</code><span id="user-diagnostics-formats-indexterm-5" class="indexterm"></span> nichts; nach
           dieser Variablen wird zwischen den beiden Punkten gefragt.</p>
 </li>
 </ol>
@@ -157,7 +157,7 @@ units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.</
 <h2 class="title"><span class="label">4.2. </span>Was eine Diagnose enthält</h2>
 <p class="para"><span id="user-diagnostics-parts-indexterm-1" class="indexterm"></span>Die Stelle besteht aus einer Datei, einer Zeile und einer
       Spalte; Zeilen und Spalten werden ab 1 gezählt. Die Spalte wird so
-      gezählt, wie JavaScript die Zeichen eines Textes zählt: in
+      gezählt, wie JavaScript die Zeichen eines Texts zählt: in
       UTF-16-Einheiten.
       Eine Diagnose, die die Kommandozeile oder das Programm als Ganzes
       betrifft, hat keine Stelle:</p>
@@ -505,7 +505,7 @@ UNPORTED: locale-messages</pre>
       ein Szenario mit einer übersetzten Locale und setzt die Variable
       nicht. Dieses Szenario stimmt daher nur überein, wenn der Maßstab in
       einem dieser beiden Verzeichnisse gestartet wird; in einem dritten
-      gestartet, hält es mit der Kennung an, die unten aufgeführt ist. Alle
+      gestartet, hält es mit der Kennung an, die oben zu sehen ist. Alle
       drei Möglichkeiten wurden ausprobiert.</p>
 <p class="para">Die folgenden Beispiele liegen in
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>diagnostics-<wbr>reference/</code> und

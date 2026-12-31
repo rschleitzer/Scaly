@@ -537,12 +537,10 @@ python3 docs/tools/build.py</programlisting>
         <filename>tests/*.sgm</filename>, a production in
         <filename>scaly.sgm</filename>, the way either is written as
         DocBook in <filename>codegen/</filename>.
-        <filename>tests/dazzle/codegen/run.sh</filename> generates the
-        four <filename>docs/scaly/generated-*.xml</filename> and
-        <filename>docs/book/words.js</filename> in a scratch directory
+        <filename>tests/dazzle/codegen/run.sh</filename> generates all
+        of these files in a scratch directory
         and fails where a committed file is not what the generators
-        give; <filename>docs/scaly/grammar.xml</filename> is not among
-        the files it compares. A text changed there owes its German
+        give. A text changed in one of the chapters owes its German
         unit (<xref linkend="dev-books-units"/>).</para>
     </section>
 
@@ -729,7 +727,7 @@ python3 docs/tools/build.py</programlisting>
           </row>
           <row>
             <entry><filename>tests/dazzle/codegen/run.sh</filename></entry>
-            <entry>that the generated chapters, but for the grammar's,
+            <entry>that the generated chapters
               are what the generators give</entry>
           </row>
         </tbody>

@@ -79,7 +79,8 @@ $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
 <aside class="note" role="note">
 <p class="title">Anmerkung</p>
 <p class="para"><span id="first-transformation-backend-indexterm-2" class="indexterm"></span>Die Norm definiert neben der Formatierungssprache eine eigene
-        Transformationssprache. dazzle implementiert sie nicht, und auch
+        Transformationssprache (<a class="xref" href="conformance.html#conformance-transformation">Abschnitt 36.6</a>).
+        dazzle implementiert sie nicht, und auch
         seine Vorläufer taten es nicht. Transformationen schreibt man in der
         Formatierungssprache, mit den hier beschriebenen
         Flow-Objekt-Klassen, die James Clark zu diesem Zweck hinzugefügt
@@ -302,7 +303,7 @@ $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
 
 (<span class="k">element</span> item
   (line <span class="s">"  [ ] "</span> (ingredient (current-node))))</code></pre>
-<p class="para"><span id="first-transformation-text-indexterm-7" class="indexterm"></span>Zwei Definitionen tragen jedes Stylesheet dieser Art.
+<p class="para"><span id="first-transformation-text-indexterm-7" class="indexterm"></span>Auf zwei Definitionen beruht jedes Stylesheet dieser Art.
       <code class="literal">newline</code> ist eine Zeichenkette, die ein Zeilenende
       enthält; geschrieben wird sie als das, was sie ist: eine Zeichenkette,
       die in einer Zeile beginnt und in der nächsten endet.

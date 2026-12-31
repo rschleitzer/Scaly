@@ -354,7 +354,7 @@ python3 book/tools/build.py --check       <span class="c"># nothing written: wha
         und die Werte aus den aufgezeichneten Meldungen, stellt sie
         nebeneinander (<code class="function">bench</code> in
         <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code>) und scheitert, wenn
-        ihre Anzahlen verschieden sind. Drei kleine Werkzeuge helfen
+        es nicht gleich viele sind. Drei kleine Werkzeuge helfen
         dem, der ein solches Kapitel schreibt:</p>
 <div class="variablelist">
 <dl>
@@ -524,7 +524,7 @@ DAZZLE=<var class="replaceable">dazzle</var> book/examples/run.sh --record <span
         Systemen, darunter zwei mit Windows, von
         <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code>, mit den
         installierten Programmen und ohne Shell
-        (<a class="xref" href="dev-release.html">Kapitel 19</a>). Ein Befehl, der nur aus einem
+        (<a class="xref" href="dev-release.html#dev-release-proof">Abschnitt 19.11</a>). Ein Befehl, der nur aus einem
         der drei Programme und einfachen Wörtern besteht, wird an seinen
         Leerzeichen zerlegt und gestartet. Braucht ein Befehl eine
         Shell, für eine Pipe, eine Variable oder ein Leerzeichen in
@@ -1122,7 +1122,8 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
       (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>). Ihre Seiten
       unterscheiden sich deshalb von denen derselben Bücher, wenn diese
       auf einem Mac gesetzt werden: Eine Zeile wird woanders umbrochen,
-      und ein Buch kann eine Seite mehr oder weniger haben.</p>
+      und ein Buch kann eine Seite mehr oder weniger haben
+      (<a class="xref" href="dev-release.html#dev-release-fonts">Abschnitt 19.12.15</a>).</p>
 <p class="para">Die Falle ist ein Rechner, auf dem die Schriften nicht
       angekommen sind. Die Satzmaschine setzt dann mit den vierzehn
       Standardschriften eines PDF und meldet nichts, und das Buch sieht
@@ -1200,7 +1201,7 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
 </li>
 <li class="listitem"><p class="para">Seine Zeilen in <code class="filename">book<span class="nb">/s</span>rc/<wbr>index.txt</code>
           oder, für dieses Buch, seine Stichwörter im Text; die
-          Kennzahlen seines Buchs müssen sauber sein.</p>
+          Kennzahlen seines Buchs müssen in Ordnung sein.</p>
 </li>
 <li class="listitem"><p class="para">Dasselbe Kapitel in jeder anderen Sprache der Bücher: seine
           Vorlage oder seine Datei, seine Entität, seine Zeilen in den
@@ -1462,7 +1463,7 @@ chapters/de/expressions.xml: is not there, and chapters/expressions.xml is</pre>
 </div>
 <p class="para">Die Regel: Eine Zeile, ein Stichwort oder ein Wort, das auf
         Englisch hinzukommt, kommt in jeder Sprache hinzu. Ein Kapitel,
-        das etwas davon braucht, was seine Sprache nicht hat, wird nicht
+        das etwas davon braucht und dessen Sprache es nicht hat, wird nicht
         erzeugt, und <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> nennt die
         Datei und das, was ihr fehlt. Sonst hätte eine deutsche Tabelle
         eine Zeile auf Englisch und ein Stichwortverzeichnis ein

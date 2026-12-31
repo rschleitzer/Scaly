@@ -231,8 +231,8 @@
         (<xref linkend="dev-memory-must-lifo"/>).</para>
       <para><indexterm><primary><methodname>Emitter.force_frame</methodname></primary></indexterm>Im Emitter ist der Frame
         <methodname>Emitter.frame_struct_type</methodname>.
-        <methodname>Emitter.force_frame</methodname> erzeugt die
-        Prüfung, ob schon eine Seite angelegt ist, inline und den Aufruf
+        <methodname>Emitter.force_frame</methodname> erzeugt inline
+        die Prüfung, ob schon eine Seite angelegt ist, und den Aufruf
         nur für einen Frame, dessen Seite noch nicht erzwungen ist;
         <methodname>Emitter.get_or_create_local_page</methodname> wird
         überall aufgerufen, wo eine Routine etwas in ihrer eigenen Region
@@ -478,9 +478,9 @@
           sagt darüber nichts: Eine Routine mit
           <literal>returns int throws E</literal> gibt den Text in
           <literal>E</literal> trotzdem heraus. Auch eine Routine, die einen
-          gefangenen Fehler weiterwirft, braucht die Seite, und
+          behandelten Fehler weiterwirft, braucht die Seite, und
           <methodname>Planner.promote_caught_call</methodname> übergibt sie
-          dem Aufruf, dessen Fehler gefangen wird
+          dem Aufruf, dessen Fehler behandelt wird
           (<filename>tests/regress/thrown_built_value.scaly</filename>).</para></listitem>
       </orderedlist>
       <para>Auf eine Routine eines anderen Pakets werden die Regeln nicht
@@ -572,7 +572,7 @@ page R8 note</screen>
         auf dem Maschinenstack und dort auch den Puffer, in einem Platz von
         <constant>SV_MAX_BYTES</constant>, 256 Bytes, wenn die Elemente
         hineinpassen; sonst kommt der Puffer wie bisher auf die Seite des
-        Frames. Die Region einer Routine und ihr Stackframe sterben
+        Frames. Die Region einer Routine und ihr Stackrahmen sterben
         gemeinsam, und deshalb ist das zulässig. Die Liste der erlaubten
         Verwendungen ist so eng, weil beim Überführen die eine Stelle
         ersetzt wird, an der ein Vektor nach der Seite seiner eigenen
@@ -598,7 +598,7 @@ page R8 note</screen>
 
     <section xml:id="dev-memory-residence">
       <title>Wo das Ergebnis eines Aufrufs lebt</title>
-      <para><indexterm significance="preferred"><primary>Wohnort eines Ergebnisses</primary></indexterm><indexterm><primary><methodname>Planner.build_return_residence_set</methodname></primary></indexterm>Ein Aufruf, der der aufgerufenen Routine eine Seite übergibt,
+      <para><indexterm significance="preferred"><primary>Wohnort eines Ergebnisses</primary></indexterm><indexterm><primary><methodname>Planner.build_return_residence_set</methodname></primary></indexterm><indexterm><primary><envar>SCALYC_RR_PROBE</envar></primary></indexterm>Ein Aufruf, der der aufgerufenen Routine eine Seite übergibt,
         bekommt ein Ergebnis, das auf dieser Seite liegen kann. Jedes solche
         Ergebnis mit <literal>Local</literal> zu stempeln ist sicher, aber
         viel zu grob: Ein Ergebnis, das auf einer vom Aufrufer genannten
@@ -707,7 +707,7 @@ page R8 note</screen>
         </varlistentry>
       </variablelist>
       <para><indexterm><primary><classname>EscapeRecord</classname></primary></indexterm>Dieser Durchgang läuft mehrmals über die geplanten Routinen. Der
-        erste Lauf stellt die Zusammenfassung auf: Ein
+        erste Durchlauf stellt die Zusammenfassung auf: Ein
         <classname>EscapeRecord</classname> besagt, dass eine Routine ihren
         Parameter an einer bestimmten Position – als Ganzes oder ein Feld
         davon, bis zu zwei Felder tief verfolgt – in einem Feld eines
@@ -715,14 +715,14 @@ page R8 note</screen>
         Frames. Dann wird die Zusammenfassung über die Aufrufe
         abgeschlossen: Eine Routine, die einen Parameter nur an eine
         ablegende Routine weiterreicht, bekommt einen eigenen Record, und
-        der Gang wird wiederholt, bis kein Record mehr hinzukommt. Der
-        letzte Gang prüft jeden Aufruf an den Records der aufgerufenen
+        der Durchlauf wird wiederholt, bis kein Record mehr hinzukommt. Der
+        letzte Durchlauf prüft jeden Aufruf an den Records der aufgerufenen
         Routine (<methodname>Planner.escape_check_call_record</methodname>).
         Bei einem Aufruf über einen Funktionswert gibt es keine Routine, die
         man befragen könnte; er wird Argument für Argument beurteilt, als
         würde er jedes ablegen
         (<methodname>Planner.escape_check_indirect_call</methodname>).</para>
-      <para><indexterm><primary>Escape-Prüfung</primary><secondary>die tiefe Schranke</secondary></indexterm>Im selben Gang wird ein zweites, schärferes Urteil gefällt:
+      <para><indexterm><primary>Escape-Prüfung</primary><secondary>die tiefe Schranke</secondary></indexterm><indexterm><primary><envar>SCALYC_DEEP_GATE_OFF</envar></primary></indexterm>Im selben Durchlauf wird ein zweites, schärferes Urteil gefällt:
         <methodname>Planner.escape_check_deep</methodname>, mit der Meldung,
         dass die aufgerufene Routine dieses Argument über ihren Frame hinaus
         behält (<literal>keeps this argument beyond its frame</literal>). Es
@@ -964,14 +964,14 @@ PASS</screen>
         kodiert die Typen der Parameter, einen Zeiger als
         <literal>P</literal> und eine Referenz als <literal>R</literal>. Eine
         Änderung an einem Parameter einer dieser Routinen – aus einem Zeiger
-        eine Referenz zu machen genügt – lässt sich kompilieren und schlägt
-        erst fehl, wenn ein Programm gelinkt wird, mit einem undefinierten
+        eine Referenz zu machen genügt – lässt sich kompilieren und scheitert
+        erst, wenn ein Programm gelinkt wird, mit einem undefinierten
         Symbol und ohne Zeile. Der Rückgabetyp steht nicht im Namen und darf
         sich ändern. Bevor eine dieser Routinen eine andere Signatur bekommt,
         sucht man ihr Symbol in
         <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>
         und ändert es dort im selben Commit; das sichert jede Suite, die ein
-        Programm linkt.</para>
+        Programm linkt (<xref linkend="dev-emitter-must-symbols"/>).</para>
     </section>
 
     <section xml:id="dev-memory-must-layout">
@@ -995,7 +995,7 @@ PASS</screen>
         einen neuen Seed brauchen (<xref linkend="dev-seed"/>).
         <filename>tests/regress/page_field_user.scaly</filename> liest die
         Felder einer Seite und eines Knotens ihrer Liste von einem Programm
-        aus und sichert ihre Werte.</para>
+        aus und sichert ihre Werte (<xref linkend="dev-emitter-must-layouts"/>).</para>
     </section>
 
     <section xml:id="dev-memory-must-oversized">
@@ -1077,7 +1077,7 @@ PASS</screen>
         Wurzelseiten gehen nicht durch
         <function>Page.release_page</function> und müssen eigens
         überschrieben werden; ein
-        zurückgespultes Stück wird gar nicht freigegeben und muss ebenfalls
+        zurückgesetztes Stück wird gar nicht freigegeben und muss ebenfalls
         überschrieben werden; und ein Vorrat, der freigegebenen Speicher zur
         Wiederverwendung aufbewahrt, ohne ihn zu überschreiben – die
         übergroßen Blöcke, die Stack-Buckets der Fibers –, bewahrt nichts
@@ -1097,7 +1097,7 @@ PASS</screen>
         <envar>SCALY_POISON</envar> beweist nichts über einen Zugriff nach
         der Freigabe. Ein Testprogramm für einen solchen Fehler hat in
         seinem Kopf die Zeile
-        <literal>; run-env: SCALY_POISON=1</literal> – das Testskript
+        <literal>; run-env: SCALY_POISON=1</literal> – das Laufskript
         <filename>tests/regress/run.py</filename> setzt für den Lauf des
         Programms, was diese Zeile nennt –, und bevor man ihm glaubt, lässt
         man es mit dem Compiler aus der Zeit vor der Korrektur laufen, und
@@ -1180,13 +1180,13 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         Aufrufers zu Unrecht fehlt, baut ihr Ergebnis in ihrer eigenen
         Region, und die wird freigegeben, wenn sie zurückkehrt; viele solche
         Programme lehnt die Escape-Prüfung mit einer Zeile ab, aber nicht
-        alle, und die übrigen sind Speicherfehler zur Laufzeit. Eine Seite zu
+        alle, und die übrigen sind Speicherzugriffsfehler zur Laufzeit. Eine Seite zu
         viel kostet einen Frame, den
         <methodname>Emitter.elide_unused_pages</methodname> oft wieder
         entfernt. Eine Regel wird deshalb nur verschärft, wenn die Anzahl der
         Seiten vorher und nachher gemessen ist und die Suiten im Poison-Modus
         gelaufen sind, und Regel 2 hat zwei Testprogramme, die fehlschlagen,
-        wenn ihr Gang durch den Rumpf einen Fall verliert:
+        wenn ihr Durchlauf durch den Rumpf einen Fall verliert:
         <filename>tests/regress/nonvoid_store_into_ref_param.scaly</filename>
         für eine Routine, die einen Wert zurückgibt und ablegt, was sie baut,
         und
@@ -1222,12 +1222,12 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         <filename>tests/escape/posp_view_of_host_array.scaly</filename>).</para>
       <para><indexterm><primary><methodname>Planner.view_points_here</methodname></primary></indexterm>Hinter einem Aufruf wird nichts verlegt:
         <literal>wrap(&amp;buf[0], 1)</literal> gibt die Adresse zurück, die
-        es bekommen hat, und was dort liegt, liegt auf diesem Frame.
-        <methodname>Planner.view_points_here</methodname> weist ein solches
+        es bekommen hat, und was es bekommen hat, liegt auf diesem Frame.
+        <methodname>Planner.view_points_here</methodname> lehnt ein solches
         Ergebnis ab, wenn alle Rümpfe geplant sind: wo es zurückgegeben wird,
         auch wenn es vorher an einen Namen gebunden wurde, und wo es durch
-        einen Parameter gespeichert wird. Die Methode erkennt die gerufene
-        Routine an ihrer Residenzklasse, 3 oder 5, und beurteilt nur ein
+        einen Parameter abgelegt wird. Die Methode erkennt die aufgerufene
+        Routine an der Klasse ihres Wohnorts, 3 oder 5, und beurteilt nur ein
         Argument, das nirgendwo anders hinführen kann: die Adresse von Zahlen
         oder einfachen Records, oder eine Zeichenkette oder einen Container
         aus solchen, deren Puffer zu diesem Frame gehört. Ein lokaler Record,
@@ -1249,8 +1249,8 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         sein Kopf kopiert, und der Puffer bleibt auf der Seite, auf der er
         gebaut wurde. Eine Konstruktion, die aus einer Routine hinauskopiert
         wird, wird deshalb nach ihren Teilen beurteilt. In
-        <literal>out := Holder("a`n`")</literal>, wo <literal>out</literal>
-        ein <literal>ref[Holder]</literal> ist, ist der Record ein einfacher
+        <literal>out := Holder("a`n`")</literal>, mit <literal>out</literal>
+        als <literal>ref[Holder]</literal>, ist der Record ein einfacher
         Wert, und die Zeichenkette darin liegt auf der eigenen Seite der
         Routine; <methodname>Planner.operand_carries_local_guts</methodname>
         durchläuft die Komponenten, und das Ablegen wird abgelehnt mit
@@ -1269,32 +1269,33 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         (<filename>tests/regress/xfail_box_frame_buffer_this.scaly</filename>,
         <filename>tests/regress/xfail_box_frame_buffer_host.scaly</filename>).
         Was auf der Seite liegen soll, wird im selben Ausdruck gebaut,
-        <literal>&amp;^this filled(3, 5.0)</literal>, denn dann bekommt der
-        Aufruf diese Seite übergeben, und nicht vorher in einem lokalen
+        <literal>&amp;^this filled(3, 5.0)</literal>, wo der
+        Aufruf diese Seite übergeben bekommt, und nicht vorher in einem lokalen
         Namen. Allein für die Seite des Aufrufers wirkt es auch rückwärts:
         Was in ein <literal>&amp;#</literal> eingeht, wird von Anfang an
         dort gebaut
         (<filename>tests/regress/box_caller_page_flow.scaly</filename>).
         Eine neue Art, einen Wert aus einer Routine hinauszukopieren, stellt
         beide Fragen, die nach dem Wert und die nach seinen Teilen.</para>
-      <para><indexterm><primary><methodname>Planner.escape_check_value_store</methodname></primary></indexterm>Ein lokaler Container, der unter seinem Namen gespeichert wird,
-        <literal>out := a</literal>, wo <literal>out</literal> ein
-        <literal>ref[Array[int]]</literal> ist, wird behandelt wie ein
+      <para><indexterm><primary><methodname>Planner.escape_check_value_store</methodname></primary></indexterm>Ein lokaler Container, der unter seinem Namen abgelegt wird,
+        <literal>out := a</literal> mit <literal>out</literal> als
+        <literal>ref[Array[int]]</literal>, wird behandelt wie ein
         zurückgegebener: Er wird auf der Seite des Aufrufers gebaut. Regel 8
+        (<xref linkend="dev-memory-caller-page"/>)
         gibt der Routine diese Seite, und dafür muss sie den Container als
         hier gebaut zählen. Ein <literal>Array[int]()</literal>, das an
         einen Namen gebunden ist, enthält noch nichts, aber es soll gefüllt
         werden, und was es beim Wachsen braucht, nimmt es von der Seite, auf
         der sein Record liegt; deshalb gibt
-        <methodname>Planner.rr_walk_stmt</methodname> dem Namen die Klasse 1
+        <methodname>Planner.rr_walk_stmt</methodname> dem Namen für den Wohnort die Klasse 1
         und nicht 4, die Klasse derselben Konstruktion, wenn sie leer
-        gespeichert wird
+        abgelegt wird
         (<filename>tests/regress/store_local_container_by_name.scaly</filename>).
         Hinter den Regeln für die Seiten steht
         <methodname>Planner.escape_check_value_store</methodname>: Sind alle
-        Rümpfe geplant, so weist es eine Zuweisung in ein Feld eines
+        Rümpfe geplant, so lehnt diese Methode ein Ablegen in einem Feld eines
         Parameters oder durch einen Parameter ab, wenn der Wert, ein Teil
-        davon oder der Inhalt einer Variante ein lokaler Name ist, dessen
+        davon oder die Nutzdaten einer Variante ein lokaler Wert ist, dessen
         Puffer noch auf diesem Frame liegt
         (<filename>tests/regress/xfail_store_local_variant.scaly</filename>,
         dagegen
@@ -1434,7 +1435,7 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         noch ein Feld ist, ist ein Fehler und keine Konstruktion, die
         stillschweigend wegfällt
         (<filename>tests/regress/xfail_unknown_page_name.scaly</filename>).</para>
-      <para>Auch ein Name, der bekannt ist, muss eine Speicherseite
+      <para>Auch ein Name, der im Gültigkeitsbereich liegt, muss eine Speicherseite
         enthalten: Der Emitter reicht seinen Inhalt unverändert an
         <code>Page.allocate</code> weiter, und die Bytes eines Containers
         oder einer Zahl würden beschrieben, als wären sie der Kopf einer
@@ -1480,7 +1481,7 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         <filename>tests/regress/stack_vector.scaly</filename> und
         <filename>tests/regress/stack_vector_ir.scaly</filename>.</para>
       <para><indexterm><primary><methodname>Emitter.resident_binding_slot</methodname></primary></indexterm>Ein Record eines solchen Typs kommt auch ohne Konstruktion zu einem
-        Namen: als Kopie, <literal>var m l</literal>, oder als Antwort eines
+        Namen: als Kopie, <literal>var m l</literal>, oder als Ergebnis eines
         Aufrufs. Seinen Platz legt dann
         <methodname>Emitter.resident_binding_slot</methodname> auf der Seite
         des Frames an, und die Variable enthält die Adresse, wie bei einem
@@ -1500,7 +1501,7 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         (<filename>tests/regress/xfail_when_binding_grows.scaly</filename>,
         dagegen
         <filename>tests/regress/when_binding_procedure_ok.scaly</filename>).
-        Wer einen Record nach seinem Typ kopiert, muss dessen Aufbau sehen:
+        Wer einen Record nach seinem Typ kopiert, muss dessen Datenlayout sehen:
         Ein <classname>StringBuilder</classname> war für
         <methodname>Emitter.map_type</methodname> außerhalb des
         Standardpakets ein bloßer Zeiger, und seine Adresse wurde dorthin

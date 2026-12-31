@@ -391,7 +391,7 @@ submodule_compiler_pathMappingBasedModuleResolution_rootImport_aliasWithRoot_dif
       entry says where.</p>
 <p class="para">The fourth is the one accepted deviation of the checker
       yardstick, and it can be looked at. Every run keeps both
-      printings of every unit in a store, and
+      printings of every unit in a store (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8, “The Store, and the Cache of Reference Answers” in <cite>Developer's Guide</cite></a>), and
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>, started
       from the repository's root after a run, shows them. The case is three lines of the reference's corpus,
       <code class="filename made">circularDestructuring.ts</code>:</p>
@@ -705,7 +705,7 @@ driver yardstick — 483 scenarios
 <li class="listitem"><p class="para">Which of a file's diagnostics a program reports -- the
           rules for JavaScript files, for
           <code class="option">skipLibCheck</code>, for the comments that
-          silence a line -- is applied by the script in the
+          silence a line -- is decided by the script in the
           comparison of whole cases, and so is measured of the port
           itself only by the scenarios of the command line.</p>
 </li>

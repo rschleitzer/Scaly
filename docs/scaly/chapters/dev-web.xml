@@ -706,7 +706,7 @@ console.log(answer.value, answer.status);</programlisting>
     <section xml:id="dev-web-compiler-side">
       <title>No JIT: An Entry Is a Side Module</title>
       <para><indexterm significance="preferred"><primary><methodname>Emitter.wasm_run</methodname></primary></indexterm><indexterm significance="preferred"><primary>side module</primary></indexterm><indexterm significance="preferred"><primary><classname>SideModules</classname></primary></indexterm>Natively <command>scaly run</command> and every entry of the
-        REPL go through LLVM's JIT. A WebAssembly module cannot make
+        REPL go through LLVM's JIT (<xref linkend="dev-emitter-jit"/>). A WebAssembly module cannot make
         code and jump into it, so the compiler built for this target has
         none. The Scaly sources are the same for both and ask by a
         call: <function>scalyc_has_jit</function> answers 0 there. Where it
@@ -1264,7 +1264,7 @@ node web/repl/serve.mjs play 8791</programlisting>
 
     <section xml:id="dev-web-must-memory">
       <title>A Page That Runs a Program Again Keeps Its Memory</title>
-      <para>A browser sets the whole maximum of a shared memory aside
+      <para><indexterm><primary>shared memory of a page</primary></indexterm>A browser sets the whole maximum of a shared memory aside
         when it is made, and gives the address space back late. A page
         that makes a new memory for every run has none left after some
         runs: the next is made smaller, and the program runs out of

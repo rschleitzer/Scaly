@@ -37,7 +37,7 @@
 <ol>
 <li class="section"><a href="dev-cli.htm#dev-cli-roots"><span class="label">11.1. </span>Drei Programme, drei Wurzeldateien</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-options"><span class="label">11.2. </span>Die Optionen</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>Ein Kompiliervorgang</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>Eine Kompilierung</a><ol>
 <li class="section"><a href="dev-cli.htm#dev-cli-link"><span class="label">11.3.1. </span>Das Linken</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-home"><span class="label">11.3.2. </span>Wo ein Programm seine Installation findet</a></li>
 </ol>
@@ -59,14 +59,14 @@
 </li>
 <li class="section"><a href="dev-cli.htm#dev-cli-env"><span class="label">11.6. </span>Die Variablen, die die Frontends lesen</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-must"><span class="label">11.7. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-cli.htm#dev-cli-one-door"><span class="label">11.7.1. </span>Jeder Kompiliervorgang geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-door"><span class="label">11.7.1. </span>Jede Kompilierung geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-build-options"><span class="label">11.7.2. </span>Eine Option von <b class="command">scalyc</b> ist eine Option von <b class="command">scal<span class="nb">y b</span>uild</b></a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-key-all"><span class="label">11.7.3. </span>Alles, was das kompilierte Paket verändert, geht in seinen Schlüssel im Cache ein</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-moved-whole"><span class="label">11.7.4. </span>Eine Datei des Caches wird neben ihrer Stelle geschrieben und als Ganzes dorthin verschoben</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-definitions"><span class="label">11.7.5. </span>Zwei Pakete, die dasselbe Symbol definieren, werden auf jedem Weg abgelehnt</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-no-network"><span class="label">11.7.6. </span>Der Compiler sieht nur nach; geholt wird von den Befehlen des Werkzeugs</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-source-safe"><span class="label">11.7.7. </span>Eine Quelle kommt nur als Adresse in einen Shell-Befehl</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-fetched-same"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe git-Tree wie zuvor</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-fetched-same"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe Git-Tree wie zuvor</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-clean-only"><span class="label">11.7.9. </span><b class="command">scal<span class="nb">y c</span>lean</b> entfernt nur, was ein Cache sein kann</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-uninstall-record"><span class="label">11.7.10. </span><b class="command">scal<span class="nb">y u</span>ninstall</b> richtet sich nach seiner eigenen Liste</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-next-frozen"><span class="label">11.7.11. </span><b class="command">scal<span class="nb">y n</span>ext</b> schreibt keine Liste veröffentlichter Versionen um und kein veröffentlichtes Verzeichnis eines anderen Pakets</a></li>
@@ -86,7 +86,7 @@
     Eintrittspunkten. Zwischen der Kommandozeile und dem Compiler stehen vier
     Module dieses Pakets:
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code> liest die
-    Optionen und steuert einen Kompiliervorgang;
+    Optionen und steuert eine Kompilierung;
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code> ist alles,
     was <b class="command">scaly</b> um das Kompilieren herum tut – der
     Build-Cache, das Holen, das Installieren, das Veröffentlichen –;
@@ -149,7 +149,8 @@
       ihre Argumente ansehen. <code class="function">Parts<wbr>.run_<wbr>if_<wbr>worker</code> prüft,
       ob dieser Prozess als Worker gestartet wurde, der den Code für einen Teil
       eines großen Moduls erzeugt (dafür startet das Programm sich selbst noch
-      einmal, mit dem Wort <code class="literal"><span class="nb">--s</span>calyc<span class="nb">-p</span>art</code>); wenn ja, erledigt
+      einmal, mit dem Wort <code class="literal"><span class="nb">--s</span>calyc<span class="nb">-p</span>art</code>;
+      <a class="xref" href="dev-emitter.htm#dev-emitter-output-parts">Abschnitt 10.4.2</a>); wenn ja, erledigt
       der Prozess diese Arbeit und endet mit ihrem Status. Danach findet
       <code class="function">cli.adopt_home</code> die Installation, zu der das Programm
       gehört (<a class="xref" href="dev-cli.htm#dev-cli-home">Abschnitt 11.3.2</a>). Anschließend übergibt
@@ -161,7 +162,7 @@
 </section>
 <section id="dev-cli-options" class="section">
 <h2 class="title"><span class="label">11.2. </span>Die Optionen</h2>
-<p class="para"><span id="dev-cli-options-indexterm-1" class="indexterm"></span><span id="dev-cli-options-indexterm-2" class="indexterm"></span><span id="dev-cli-options-indexterm-3" class="indexterm"></span>Einen Kompiliervorgang beschreibt ein einziger Record,
+<p class="para"><span id="dev-cli-options-indexterm-1" class="indexterm"></span><span id="dev-cli-options-indexterm-2" class="indexterm"></span><span id="dev-cli-options-indexterm-3" class="indexterm"></span>Eine Kompilierung beschreibt ein einziger Record,
       <code class="classname">Options</code>, am Kopf von
       <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>: ein Feld für
       jede Option, meist mit einem Kommentar, der sagt, für welche, und ein
@@ -176,11 +177,11 @@
       Pakets, die das nicht tun).</p>
 <p class="para">Die Schleife von <code class="function">cli.parse_args</code> ist eine Kette
       von Vergleichen. Ein Argument, das mit einem Bindestrich beginnt, ist
-      eine Option oder der Fehler <code class="literal">Unknown option</code>
+      eine Option oder ergibt den Fehler <code class="literal">Unknown option</code>
       (unbekannte Option); eine Option, die einen Wert braucht
       (<code class="option"><span class="nb">-o</span></code>, <code class="option"><span class="nb">--r</span>un</code>,
       <code class="option"><span class="nb">--t</span>arget</code>, <code class="option"><span class="nb">--p</span>go</code>), nimmt das nächste
-      Argument und ist ohne eines ein Fehler; bei <code class="option"><span class="nb">-L</span></code>,
+      Argument, und fehlt es, so ist das ein Fehler; bei <code class="option"><span class="nb">-L</span></code>,
       <code class="option"><span class="nb">-l</span></code> und <code class="option"><span class="nb">-m</span>cpu=</code> steht der Wert im
       selben Argument. Ein Argument ohne Bindestrich, das auf
       <code class="literal">.a</code> oder <code class="literal">.o</code> endet, wird
@@ -235,7 +236,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--h</span>ost<span class="nb">-r</span>eport</code>, <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>, <code class="option"><span class="nb">--w</span>rite-<wbr>report</code>, <code class="option"><span class="nb">--p</span>urity-<wbr>check</code></td>
 <td class="entry"><code class="property">host_report</code>, <code class="property">pointer_<wbr>report</code>, <code class="property">write_<wbr>report</code>, <code class="property">purity_<wbr>check</code></td>
-<td class="entry">Berichte aus dem Plan, ausgegeben, bevor die Diagnosen des Planners den Kompiliervorgang beenden: Auch ein Quellbaum, der sich noch nicht kompilieren lässt, wird so vermessen. Mit einer der beiden letzten läuft die Reinheitsprüfung, die ein Programm ablehnt, nicht, und es wird keine Schnittstelle geschrieben</td>
+<td class="entry">Berichte aus dem Plan (<a class="xref" href="dev-memory.htm#dev-memory-reports">Abschnitt 8.2.6</a>), ausgegeben, bevor die Diagnosen des Planners die Kompilierung beenden: Auch ein Quellbaum, der sich noch nicht kompilieren lässt, wird so vermessen. Mit einer der beiden letzten läuft die Reinheitsprüfung, die ein Programm ablehnt, nicht, und es wird keine Schnittstelle geschrieben</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--e</span>mit<span class="nb">-i</span>nterface</code>, <code class="option"><span class="nb">--e</span>mit<span class="nb">-s</span>urface</code></td>
 <td class="entry"><code class="property">emit_interface</code>, <code class="property">emit_surface</code></td>
@@ -243,7 +244,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code></td>
 <td class="entry"><code class="property">task_plan</code>, <code class="property">loop_census</code>, <code class="property">gpu_plan</code>, <code class="property">gpu_msl</code>, <code class="property">gpu_wgsl</code></td>
-<td class="entry">Berichte, die nach der Reinheitsprüfung ausgegeben werden; ist sonst nichts verlangt, endet <code class="function">cli.run</code> dort mit Status 0</td>
+<td class="entry">Berichte, die nach der Reinheitsprüfung ausgegeben werden (<a class="xref" href="dev-scaling.htm#dev-scaling-reports">Abschnitt 9.3</a>); ist sonst nichts verlangt, endet <code class="function">cli.run</code> dort mit Status 0</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--r</span>un</code> <var class="replaceable">Funktion</var>, <code class="option"><span class="nb">--j</span>it</code></td>
 <td class="entry"><code class="property">run_mode</code> mit <code class="property">run_function</code>, <code class="property">jit_program</code></td>
@@ -359,14 +360,14 @@
 </div>
 </section>
 <section id="dev-cli-run" class="section">
-<h2 class="title"><span class="label">11.3. </span>Ein Kompiliervorgang</h2>
+<h2 class="title"><span class="label">11.3. </span>Eine Kompilierung</h2>
 <p class="para"><span id="dev-cli-run-indexterm-1" class="indexterm"></span><span id="dev-cli-run-indexterm-2" class="indexterm"></span><code class="function">cli.run</code> ist eine einzige lange Prozedur, die die
       Stufen der Reihe nach durchläuft und beim Ersten aufhört, was verlangt
       ist oder schiefgeht. Sie liest die Datei, parst sie, lässt den
       <code class="literal">Modeler</code>, der dabei die Pakete lädt, das Modell bauen,
       legt einen Planner an, registriert bei ihm die Pakete des Modells und
-      lässt ihn planen; sie gibt die Berichte aus, die auch bei einem
-      gescheiterten Kompiliervorgang erscheinen sollen, dann die Diagnosen des
+      lässt ihn planen; sie gibt die Berichte aus, die auch bei einer
+      gescheiterten Kompilierung erscheinen sollen, dann die Diagnosen des
       Planners; sie lässt die Reinheitsprüfung laufen, schreibt eine
       Schnittstelle, wenn eine verlangt ist, und gibt die Berichte über
       Schleifen aus. Danach nimmt sie einen von fünf Ausgängen: die Tests von
@@ -377,13 +378,13 @@
       (<code class="option"><span class="nb">-c</span></code>) oder als Objektdatei, die gelinkt wird. Die Stufen
       selbst sind das Thema von <a class="xref" href="dev-modeler.htm">Kapitel 6</a>,
       <a class="xref" href="dev-planner.htm">Kapitel 7</a> und <a class="xref" href="dev-emitter.htm">Kapitel 10</a>.</p>
-<p class="para">Der Status sagt, wie weit der Kompiliervorgang gekommen ist:</p>
+<p class="para">Der Status sagt, wie weit die Kompilierung gekommen ist:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 10%"><col style="width: 90%"></colgroup>
 <thead class="thead">
 <tr class="row"><th class="entry" scope="col">Status</th>
-<th class="entry" scope="col">was den Kompiliervorgang beendet hat</th>
+<th class="entry" scope="col">was die Kompilierung beendet hat</th>
 </tr>
 </thead>
 <tbody class="tbody">
@@ -421,8 +422,8 @@
 </table>
 </div>
 </div>
-<p class="para">Bei <code class="option"><span class="nb">--j</span>it</code> und <code class="option"><span class="nb">--r</span>un</code> endet ein
-      gelungener Kompiliervorgang mit dem, was das Programm oder die Funktion
+<p class="para">Bei <code class="option"><span class="nb">--j</span>it</code> und <code class="option"><span class="nb">--r</span>un</code> endet eine
+      gelungene Kompilierung mit dem, was das Programm oder die Funktion
       zurückgegeben hat; ein Status aus dieser Tabelle kann dort also auch der
       des Programms selbst sein.</p>
 <section id="dev-cli-link" class="section">
@@ -449,9 +450,9 @@
         (<code class="function">cli.runtime_<wbr>archive_path</code>:
         <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> in dem Verzeichnis, das
         <code class="envar">SCALY_HOME</code> nennt, sonst
-        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>, und
-        <code class="filename made">libscaly.lib</code> bei einer
-        Windows-Zielplattform; wie dieses Archiv entsteht, steht in
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>; bei einer Windows-Zielplattform
+        <code class="filename made">libscaly.lib</code>, ohne die Variable
+        im Verzeichnis der temporären Datei; wie dieses Archiv entsteht, steht in
         <a class="xref" href="dev-building.htm">Kapitel 2</a>). Bei <b class="command">scal<span class="nb">y b</span>uild</b>
         (<code class="property">Options<wbr>.tool_<wbr>build</code>) gibt es kein Archiv: Die
         Kommandozeile nennt die Objektdateien aller Pakete, die das Programm
@@ -631,7 +632,7 @@ the language server scalyls.</pre>
           <code class="function">Modeler<wbr>.project_base</code> – dem Verzeichnis, in dem
           das Programm läuft, sofern nicht <code class="envar">SCALY_<wbr>PROJECT</code> ein
           anderes nennt; das tut nur <b class="command">scal<span class="nb">y p</span>ublish</b>, für die
-          Dauer eines Kompiliervorgangs
+          Dauer einer Kompilierung
           (<a class="xref" href="dev-cli.htm#dev-cli-publish">Abschnitt 11.4.8</a>);</p>
 </li>
 <li class="listitem"><p class="para">bei einer Deklaration, die eine Quelle nennt, das, was
@@ -661,8 +662,8 @@ the language server scalyls.</pre>
         vorher <code class="function">Modeler<wbr>.select_<wbr>versions</code>: Die Routine liest
         jede Deklaration, die von der Wurzeldatei aus zu erreichen ist, und von
         jedem Paket bleibt je Versionslinie die höchste Version. Das Werkzeug
-        lässt sich diese Auswahl für ein Programm geben und reicht sie an jeden
-        Kompiliervorgang weiter, den es für ein Paket startet
+        lässt sich diese Auswahl für ein Programm geben und reicht sie an jede
+        Kompilierung weiter, die es für ein Paket startet
         (<code class="property">Options<wbr>.selected_<wbr>versions</code>). Wie der Lader ein
         gefundenes Paket liest – über seine Schnittstelle im Cache oder aus
         seinen Quellen –, ist das Thema von
@@ -684,7 +685,7 @@ the language server scalyls.</pre>
         Pakete liegt und keine Wurzeldatei enthält, ruft sie
         <code class="function">tool.fetch_<wbr>package</code> auf; danach macht sie mit der
         Wurzeldatei dieses Pakets weiter. Eine Liste der schon gelesenen
-        Wurzeldateien sorgt dafür, dass der Gang ein Ende hat.</p>
+        Wurzeldateien sorgt dafür, dass der Durchlauf ein Ende hat.</p>
 <p class="para"><code class="function">tool.fetch_<wbr>package</code> legt ein Paket allein
         mit <b class="command">git</b> ab. Ein Aufruf, der aus einem
         benennbaren Grund scheitern kann, geht über
@@ -707,14 +708,14 @@ the language server scalyls.</pre>
           nicht in ihr steht, wird von der Spitze
           genommen.</p>
 </li>
-<li class="listitem"><p class="para">Der git-Tree von
+<li class="listitem"><p class="para">Der Git-Tree von
           <code class="filename made">packages/<wbr><var class="replaceable">Name</var>/<wbr><var class="replaceable">Version</var></code>
           in diesem Commit wird abgefragt. Eine veröffentlichte Version,
-          deren git-Tree nicht der ist, den ihre Zeile nennt, wird
+          deren Git-Tree nicht der ist, den ihre Zeile nennt, wird
           abgelehnt. Ebenso eine Version, die hier schon einmal mit einem
-          anderen git-Tree geholt wurde: Die Datei
+          anderen Git-Tree geholt wurde: Die Datei
           <code class="filename made"><var class="replaceable">Version</var><wbr>.fetched</code>
-          neben dem Verzeichnis enthält den Commit, den git-Tree, die Quelle
+          neben dem Verzeichnis enthält den Commit, den Git-Tree, die Quelle
           und die Angabe, ob die Version veröffentlicht war.</p>
 </li>
 <li class="listitem"><p class="para">Das eine Verzeichnis wird in eine eigens dafür
@@ -751,7 +752,7 @@ the language server scalyls.</pre>
         mit einer Endung, und der Schlüssel besteht aus sechzehn
         hexadezimalen Ziffern. Nach <b class="command">scal<span class="nb">y b</span>uild</b> für ein
         Programm, das nur die Standardbibliothek benutzt, enthält der Cache
-        auf einem Mac mit Apple Silicon:</p>
+        auf einem Mac mit Apple-Chip:</p>
 <pre class="screen">
 scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-eio.c.o
 scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-fcontext_arm64.S.o
@@ -1002,7 +1003,7 @@ test test_greeting ... ok
 <p class="para"><span id="dev-cli-next-indexterm-1" class="indexterm"></span><code class="function">tool.next_<wbr>version</code> beginnt die nächste Version eines
         Pakets in dem Repository, in dem es läuft (wann sie fällig ist,
         steht in <a class="xref" href="dev-packages.htm#dev-packages-versions">Abschnitt 13.3</a>). Mit Status 2
-        lehnt es ein Verzeichnis ab, das in keinem git-Repository liegt oder
+        lehnt es ein Verzeichnis ab, das in keinem Git-Repository liegt oder
         nicht dessen Wurzel mit
         <code class="filename made">packages/<wbr><var class="replaceable">Paket</var></code>
         darin ist; und mit Status 1 einen Paketnamen, der kein einfacher
@@ -1064,11 +1065,11 @@ test test_greeting ... ok
 <li class="listitem"><p class="para"><em class="emphasis">Nichts Veröffentlichtes hat sich
           geändert.</em> Für jedes Paket wird die Liste an der Spitze des
           Remotes mit <b class="command">gi<span class="nb">t s</span>how</b> gelesen, und jede ihrer
-          Zeilen muss mit demselben Commit und demselben git-Tree in der
+          Zeilen muss mit demselben Commit und demselben Git-Tree in der
           hiesigen Liste stehen
           (<code class="function">tool.published_<wbr>field</code>). Und jede Version, die
           die hiesige Liste nennt und deren Verzeichnis noch im Quellbaum
-          liegt, muss in einem Commit stehen, der git-Tree sein, den ihre Zeile
+          liegt, muss in einem Commit stehen, der Git-Tree sein, den ihre Zeile
           nennt (<b class="command">gi<span class="nb">t r</span>ev<span class="nb">-p</span>arse</b>), und darf keine Änderung
           enthalten, die in keinem Commit steht. Jeder Verstoß ergibt eine
           Zeile; schon einer beendet den Befehl mit
@@ -1112,7 +1113,7 @@ test test_greeting ... ok
 <li class="listitem"><p class="para">Die Version davor kann den Quellbaum verlassen haben.
           Dann wird ihr Commit aus ihrer Zeile genommen, mit
           <b class="command">gi<span class="nb">t w</span>orktre<span class="nb">e a</span>dd</b> daneben ausgecheckt und
-          anschließend wieder entfernt; und für diesen einen Kompiliervorgang
+          anschließend wieder entfernt; und für diese eine Kompilierung
           nennt <code class="envar">SCALY_<wbr>PROJECT</code> diese Arbeitskopie, damit die
           Pakete, die die alte Version deklariert, im Quellbaum ihrer Zeit
           gesucht werden und nicht in einem, der inzwischen weiter
@@ -1134,7 +1135,7 @@ test test_greeting ... ok
         <code class="function">tool.publish_<wbr>write</code>, dass unter
         <code class="filename">packages/</code> nichts liegt, was in keinem Commit
         steht, hängt an jede Liste die Zeile aus Version, aktuellem Commit und
-        git-Tree des Verzeichnisses an, legt für die Listen einen Commit an und
+        Git-Tree des Verzeichnisses an, legt für die Listen einen Commit an und
         lädt ihn zum Remote hoch. Scheitert das Hochladen, so ist die Liste hier
         in einem Commit festgehalten, und die Meldung sagt das.</p>
 </section>
@@ -1146,7 +1147,7 @@ test test_greeting ... ok
       Zeile und so viele weitere, wie es braucht, um ihre geschweiften, runden
       und eckigen Klammern zu schließen (<code class="function">repl.read_<wbr>entry</code>,
       <code class="function">repl.open_<wbr>count</code>), und dann so viele weitere, wie nötig
-      sind, bis der Parser nicht mehr ganz am Ende des Textes stehen bleibt
+      sind, bis der Parser nicht mehr ganz am Ende des Texts stehen bleibt
       (<code class="function">repl.incomplete</code>) – der Kopf einer Funktion wartet
       also auf ihren Rumpf. Eine Eingabe, die mit einem Doppelpunkt beginnt,
       ist ein Befehl (<code class="function">repl.command</code>); keine Anweisung in
@@ -1235,7 +1236,10 @@ test test_greeting ... ok
       und den Cache sucht. Der <code class="literal">Modeler</code> liest noch eine
       weitere, wenn er ein Paket lädt,
       <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>; <a class="xref" href="dev-packages.htm">Kapitel 13</a>
-      erklärt sie. Die übrigen Module des Compilers lesen eigene Schalter, mit
+      erklärt sie. In einer anderen,
+      <code class="envar">SCALY_<wbr>INTERFACE_<wbr>ORIGINS</code>, hält er für den eigenen Prozess
+      fest, für welches Verzeichnis eine Schnittstelle steht. Die übrigen
+      Module des Compilers lesen eigene Schalter, mit
       denen sich etwas ausprobieren oder verfolgen lässt.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -1290,7 +1294,7 @@ test test_greeting ... ok
 <section id="dev-cli-must" class="section">
 <h2 class="title"><span class="label">11.7. </span>Was gelten muss</h2>
 <section id="dev-cli-one-door" class="section">
-<h3 class="title"><span class="label">11.7.1. </span>Jeder Kompiliervorgang geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></h3>
+<h3 class="title"><span class="label">11.7.1. </span>Jede Kompilierung geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></h3>
 <p class="para">Ein Befehl des Werkzeugs, der den Compiler braucht, legt ein
         <code class="classname">Options</code> an, belegt die Felder, auf die es ihm
         ankommt, und ruft <code class="function">cli.run</code> auf; den Planner oder
@@ -1332,7 +1336,7 @@ test test_greeting ... ok
 </section>
 <section id="dev-cli-key-all" class="section">
 <h3 class="title"><span class="label">11.7.3. </span>Alles, was das kompilierte Paket verändert, geht in seinen Schlüssel im Cache ein</h3>
-<p class="para">Ist der Name eines Eintrags im Cache gefunden, wird der Eintrag nie
+<p class="para"><span id="dev-cli-key-all-indexterm-1" class="indexterm"></span>Ist der Name eines Eintrags im Cache gefunden, wird der Eintrag nie
         mehr angesehen: Es gibt keinen Zeitstempel und keine Prüfung seines
         Inhalts. In den Schlüssel muss deshalb alles eingehen, wovon die
         Objektdatei abhängt – der Compiler, die Zielplattform, die
@@ -1384,7 +1388,7 @@ test test_greeting ... ok
         seinen Namen und seine Versionslinie; bei Scaly-Code, den diese
         Kennzeichnung erfasst, kommt das deshalb nicht vor.
         <code class="function">tool.check_<wbr>definitions</code> ist das Netz darunter.
-        Es liest die Liste, die jeder Kompiliervorgang eines Pakets neben
+        Es liest die Liste, die jede Kompilierung eines Pakets neben
         die Objektdatei schreibt (<code class="property">Options<wbr>.defs_file</code>:
         Zeilen, die mit <code class="literal">g</code> beginnen, nennen die
         generischen Funktionen, die anderen die definierten Symbole), lässt
@@ -1440,8 +1444,8 @@ test test_greeting ... ok
         ist.</p>
 </section>
 <section id="dev-cli-fetched-same" class="section">
-<h3 class="title"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe git-Tree wie zuvor</h3>
-<p class="para">In den Angaben neben einem geholten Verzeichnis steht der git-Tree,
+<h3 class="title"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe Git-Tree wie zuvor</h3>
+<p class="para">In den Angaben neben einem geholten Verzeichnis steht der Git-Tree,
         der geholt wurde, und <code class="function">tool.fetch_<wbr>package</code> lehnt es
         ab, wenn ein zweites Holen einen anderen bringt, und nennt beide
         Commits. Sonst käme eine veröffentlichte Version, die jemand doch noch
@@ -1487,7 +1491,7 @@ test test_greeting ... ok
         Pfad ausschreibt. Zwei Arten von Dateien enthalten einen solchen Pfad
         und müssen ihn behalten: eine Liste veröffentlichter Versionen, deren
         Zeilen sich nicht ändern, und eine Datei in einer veröffentlichten
-        Version eines anderen Pakets, deren git-Tree sonst nicht mehr der wäre,
+        Version eines anderen Pakets, deren Git-Tree sonst nicht mehr der wäre,
         den ihre Zeile nennt (<a class="xref" href="dev-packages.htm#dev-packages-published">Abschnitt 13.2</a>).
         <code class="function">tool.is_<wbr>frozen_file</code> nennt beide. Ein Pfad, den der
         Befehl nicht umschreiben kann – einer, der mit einer Variablen gebildet
@@ -1529,7 +1533,7 @@ test test_greeting ... ok
 </section>
 <section id="dev-cli-windows-line" class="section">
 <h3 class="title"><span class="label">11.7.14. </span>Ein Flag der Linkzeile wird zweimal geschrieben, und eine Zeile mit Anführungszeichen bekommt auf einem Host mit Windows ein weiteres Paar</h3>
-<p class="para">Die Kommandozeile, mit der <code class="function">cli.run</code> linkt, wird
+<p class="para"><span id="dev-cli-windows-line-indexterm-1" class="indexterm"></span>Die Kommandozeile, mit der <code class="function">cli.run</code> linkt, wird
         für zwei Linker gebaut, und jedes Flag hat neben seiner Schreibweise
         für <b class="command">clang</b> eine für den Linker der Build Tools: Ein
         Flag, das für den einen hinzukommt, ist auch für den anderen fällig
@@ -1617,7 +1621,7 @@ SCALY_CC=<span class="e">$PWD</span>/cc scaly build program.scaly</code></pre>
         Sitzung endet. Der Teil <code class="literal">repl</code> von
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> sichert die ersten beiden: In
         <code class="filename">tests/<wbr>tool/<wbr>repl<wbr>.session</code>, ausgeführt mit gesetztem
-        <code class="envar">SCALY_<wbr>POISON</code>, füllt eine spätere Eingabe ein
+        <code class="envar">SCALY_<wbr>POISON</code> (<a class="xref" href="dev-memory.htm#dev-memory-poison">Abschnitt 8.2.7</a>), füllt eine spätere Eingabe ein
         <code class="classname">Array</code>, das eine frühere gebunden hat, und ein
         <code class="classname">String</code> wird nach der Eingabe gezeigt, die ihn
         angelegt hat. Das dritte sichert kein Test.</p>
@@ -1669,11 +1673,11 @@ SCALY_CC=<span class="e">$PWD</span>/cc scaly build program.scaly</code></pre>
       <b class="command">clang</b> und <b class="command">llvm<span class="nb">-p</span>rofdata</b> von LLVM
       und dessen Laufzeitsystem für Profile für <code class="literal">pgo</code>;
       <b class="command">python3</b> und ein Pseudoterminal für
-      <code class="literal">repl<span class="nb">-p</span>ty</code>; einen Mac mit Apple Silicon und Rosetta,
+      <code class="literal">repl<span class="nb">-p</span>ty</code>; einen Mac mit Apple-Chip und Rosetta,
       oder Windows, für <code class="literal">target</code>; Windows für
       <code class="literal">bare</code> und <code class="literal">spaced-<wbr>scratch</code>;
       <code class="literal">export</code> wird unter Windows übersprungen. Am Ende steht
-      eine Zeile, die zählt, was bestanden und was fehlgeschlagen ist, und
+      eine Zeile, die zählt, was gelungen und was fehlgeschlagen ist, und
       darunter wird jeder Fehlschlag genannt. Wie die Suiten zusammen
       laufen, steht in <a class="xref" href="dev-testing.htm">Kapitel 4</a>.</p>
 </section>

@@ -112,17 +112,11 @@
       <filename>tests/dazzle/codegen/run.sh</filename>, ein Schritt der
       Messlatte. Die Suite lässt die Generatoren in einem temporären
       Verzeichnis noch einmal laufen und vergleicht, was sie schreiben,
-      Byte für Byte mit den Dateien im Repository: den Parser, den
-      Syntaxbaum, die Grammatik des Sprachservers, die beiden Dateien für
-      den Editor, die Wörter, die erzeugten Kapitel der literaten Tests
-      und jedes Programm in <filename>tests/selfhosted/</filename>. Bei
+      Byte für Byte mit den Dateien im Repository: alles, was
+      die ersten beiden Tabellenzeilen nennen. Bei
       einer erzeugten Datei, die von Hand geändert wurde, schlägt sie fehl,
       und ebenso bei einem Generator, der geändert wurde, ohne dass seine
-      Ausgabe eingecheckt wurde. Zwei Dateien der ersten Tabellenzeile sind bei dem
-      Vergleich nicht dabei,
-      <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename> und
-      <filename>docs/scaly/grammar.xml</filename>: Nach einer Änderung an
-      dem, woraus sie erzeugt werden, liest man das Diff der beiden. Die
+      Ausgabe eingecheckt wurde. Die
       Suite braucht die Arbeitskopie von dazzle und wird ohne sie
       namentlich übersprungen.</para>
     <para>Der Seed und das C++ werden nie zusammengeführt und nie von Hand
@@ -141,7 +135,7 @@
       <filename>packages/json/0.2.0/</filename>, und die Datei
       <filename>packages/json/published</filename> daneben nennt die
       veröffentlichten Versionen: die Version, den Commit und den
-      git-Tree des Verzeichnisses in diesem Commit. Der Quellbaum enthält
+      Git-Tree des Verzeichnisses in diesem Commit. Der Quellbaum enthält
       für jedes Paket ein Verzeichnis. Solange dieses Verzeichnis das
       einer veröffentlichten Version ist, lässt jede Änderung an einer
       Datei darin die Messlatte scheitern; die erste Änderung nach einer
@@ -201,7 +195,7 @@
       Zusammenfassung, in der die Zeiten stehen, endet mit
       <literal>PASS</literal> (bestanden) oder <literal>FAIL</literal>
       (nicht bestanden), und sein Status ist nur dann 0, wenn jeder
-      Schritt bestanden ist. Scheitert ein Schritt der ersten Phase, so
+      Schritt gelungen ist. Scheitert ein Schritt der ersten Phase, so
       läuft keine Suite. Was jede Suite sichert, steht in
       <xref linkend="dev-testing"/>. Eine Änderung an irgendetwas, das die
       Messlatte baut oder ausführt, ist erst fertig, wenn die Messlatte
@@ -369,10 +363,10 @@
         Zeitbudget in Sekunden auf einem langsameren Rechner, ein Werkzeug
         des Systems, dessen Ausgabe anders aussieht, eine Datei, die noch
         in Benutzung ist. Aber eine rote Suite wird nicht so lange
-        wiederholt, bis sie bestanden ist, und ein Test kommt nicht auf eine
+        wiederholt, bis sie gelingt, und ein Test kommt nicht auf eine
         Liste derer, die fehlschlagen dürfen: Beides verdeckt genau das,
         wofür man das zweite System laufen lässt. Ein Testprogramm, das
-        auf einer Zielplattform nicht bestanden werden kann, wird
+        auf einer Zielplattform nicht gelingen kann, wird
         namentlich und mit seinem Grund ausgelassen, wie
         <filename>tests/wasm/skip</filename> es für die
         32-Bit-Zielplattform tut.</para>
@@ -439,7 +433,7 @@
         guten Commit, baut ihn
         <filename>tools/build-from-seed.sh</filename> aus dem Seed, der
         dort liegt.</para>
-      <para>Eine Änderung, die ohne Einfluss auf das Erzeugte sein soll,
+      <para><indexterm><primary><filename>tools/opcheck.py</filename></primary></indexterm>Eine Änderung, die ohne Einfluss auf das Erzeugte sein soll,
         ergibt gleiche Dateien, und darüber entscheidet
         <command>cmp</command>. Eine Änderung, die Symbole umbenennt, wie
         jede, die aus einem Parameter mit <code>pointer</code> einen mit
@@ -465,12 +459,12 @@
         abweicht, jede Umbenennung erwartet ist und nichts übrig bleibt. Kein
         Schritt der Messlatte stellt diesen Vergleich an; sie lässt die
         Suiten jener Programme laufen, wenn sie neben dem Quellbaum
-        liegen, und dass diese bestanden sind, sagt weniger als gleiche
+        liegen, und dass diese gelingen, sagt weniger als gleiche
         Dateien.</para>
     </section>
 
     <section xml:id="dev-change-skipped">
-      <title>Eine übersprungene Suite ist keine bestandene Suite</title>
+      <title>Eine übersprungene Suite ist keine gelungene Suite</title>
       <para><indexterm><primary>namentliches Überspringen</primary></indexterm>Viele Schritte der Messlatte brauchen etwas, das ein Rechner
         vielleicht nicht hat: die Arbeitskopie eines anderen Projekts
         neben dieser, einen Datenbankserver, eine Bibliothek, node, eine
@@ -509,7 +503,7 @@
     <title>Ein <code>pointer[T]</code> steht an der Grenze zu C und in einem Puffer, alles andere ist eine Referenz</title>
     <para><indexterm><primary>Zeiger</primary></indexterm>Ein <code>pointer[T]</code> darf immer null sein, lässt sich
       weiterrücken und sagt über beides nichts; eine <code>ref[T]</code>
-      verweist sicher auf etwas, und der Compiler hält jeden dazu an. In
+      verweist sicher auf etwas, und der Compiler besteht darauf. In
       den Quellen des Quellbaums gehört ein Zeiger deshalb nur an drei
       Stellen: in einer Deklaration mit <code>extern</code>; bei einem
       Wert, der zu einer solchen unterwegs ist oder von ihr kommt, wie das,
@@ -536,7 +530,7 @@
       </listitem>
     </itemizedlist>
     <para>Ob eine Referenz null sein darf, richtet sich nach dem, was sie
-      füllt. Ein Parameter, der in einem Feld gespeichert wird, ist
+      füllt. Ein Parameter, der in einem Feld abgelegt wird, ist
       optional, wenn das Feld es ist, und das Feld ist es, wenn irgendetwas,
       das hineinkommt, null sein kann. Ein Parameter, der nur an einen
       optionalen weitergegeben wird, ist selbst optional. Die Typumwandlung

@@ -181,6 +181,7 @@ a line of the contents: "1.1. Tide Tables ... 1"</pre>
 <p class="para"><span id="parameters-where-indexterm-1" class="indexterm"></span>A parameter is never changed in <code class="filename">param.dsl</code>.
       That file is the outfit's, and a copy of the outfit that was
       changed takes no newer one (<a class="xref" href="outfit.html#outfit-changed">Section 13.4</a>). It is changed in a stylesheet of your own
+      (<a class="xref" href="adapting.html">Chapter 16</a>)
       that uses the dazy stylesheets and says again what it wants
       otherwise. Such a stylesheet can be very small. This is
       <code class="filename">house.dsl</code>, beside the guide:</p>
@@ -213,7 +214,7 @@ a line of the contents: "1.1. Tide Tables ... 1"</pre>
 <p class="para">The first six lines and the last four are always the same.
       They name the main file of the dazy stylesheets, say that this
       stylesheet uses its specification, and say where that
-      specification is. Between them stands what is yours: here nine
+      specification is. Between them stands what is yours: here eight
       parameters, each defined again with
       <code class="code">(define <var class="replaceable">name</var> <var class="replaceable">value</var>)</code>.
       A line that begins with a semicolon is a comment.</p>
@@ -247,14 +248,14 @@ a line of the contents: "Tide Tables ... 1"</pre>
           lines are all given in sizes of the text and became smaller
           with it.</p>
 </li>
-<li class="listitem"><p class="para">A length is written with its unit and without a space:
+<li class="listitem"><p class="para"><span id="parameters-where-indexterm-2" class="indexterm"></span>A length is written with its unit and without a space:
           <code class="code">18mm</code>, <code class="code">9.5pt</code>, <code class="code">2em</code>,
           <code class="code">8.5in</code>. A name of a font or of a paper is a string
           between double quotes. <code class="code">#t</code> is yes and
           <code class="code">#f</code> is no. A word with a quote before it, as
           <code class="code">'start</code>, is one of a few fixed values.</p>
 </li>
-<li class="listitem"><p class="para"><span id="parameters-where-indexterm-2" class="indexterm"></span>The engine says nothing about a parameter it does not know.
+<li class="listitem"><p class="para"><span id="parameters-where-indexterm-3" class="indexterm"></span>The engine says nothing about a parameter it does not know.
           A name written wrong, <code class="code">%bf<span class="nb">-s</span>ise%</code>, is simply a name
           of your own that nothing uses, and the pages stay as they
           were. The stylesheet beside its pages says so where it shows
@@ -292,7 +293,8 @@ a line of the contents: "Tide Tables ... 1"</pre>
       group: the name of a parameter, what the file says of it, and the
       line that defines it, with its default. To change one, copy its
       line into your own stylesheet and give it another value.</p>
-<p class="para">The list is whole. An example reads
+<p class="para">The list is whole; the parameters HTML alone has are in a list
+      of their own (<a class="xref" href="html.html#html-param">Section 17.8</a>). An example reads
       <code class="filename">param.dsl</code> where the stylesheets lie and this
       chapter as it was made, and says how many parameters the file
       defines and whether each has its entry here:</p>
@@ -2762,7 +2764,7 @@ the console of the pages: nothing but the hints no command is made of</pre>
 <h2 class="title"><span class="label">15.12. </span>For Those Who Know the DocBook DSSSL Stylesheets</h2>
 <p class="para"><span id="parameters-179-indexterm-1" class="indexterm"></span><span id="parameters-179-indexterm-2" class="indexterm"></span>The parameters have the names they had in the DocBook DSSSL
       Stylesheets 1.79 wherever they mean the same, so that a
-      customization written for those is mostly read as it was. The rest
+      customisation written for those is mostly read as it was. The rest
       of this section is what the dazy stylesheets say about it in their
       own <code class="filename">README.md</code>, taken from there as the list
       above is taken from <code class="filename">param.dsl</code>: which names are

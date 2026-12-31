@@ -138,7 +138,7 @@
       the source of dazy they are built with the tools named in <a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>:</p>
 <pre class="screen">
 <kbd class="userinput">web/build.sh <var class="replaceable">directory</var></kbd></pre>
-<p class="para">writes <code class="filename">core.wasm</code> and beside it
+<p class="para">writes <code class="filename">core.wasm</code> and beside it, among others,
       <code class="filename">core.mjs</code>, <code class="filename">library.mjs</code>,
       <code class="filename">wasi.mjs</code>, <code class="filename">editor.mjs</code>,
       <code class="filename">geometry.mjs</code>,
@@ -308,7 +308,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 </div>
 <div class="varlistentry">
 <dt class="term">The style sheet of the page</dt>
-<dd class="listitem"><p class="para">The view makes elements with classes and leaves their
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-6" class="indexterm"></span>The view makes elements with classes and leaves their
             looks to you. <code class="literal">dazy<span class="nb">-p</span>age</code> is the frame of a
             page, which must be positioned, since caret and selection are
             placed in it; <code class="literal">dazy<span class="nb">-c</span>aret</code> the caret, which
@@ -463,7 +463,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 <li class="listitem"><p class="para">A refusal is said by the view to
           <code class="code">on_refused</code> <em class="emphasis">before</em>
           <code class="code">on_change</code> runs, so a page that shows both in one
-          place keeps the reason for that one turn, as here.</p>
+          place keeps the reason for that one turn, as here (<a class="xref" href="view-api.html#view-listen">Section 24.2</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="code">view.links = true</code> makes a click with the
           command key on the memo's reference take the caret to the

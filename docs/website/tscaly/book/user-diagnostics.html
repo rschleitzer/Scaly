@@ -55,7 +55,7 @@
     from that is the first thing to say.</p>
 <section id="user-diagnostics-formats" class="section">
 <h2 class="title"><span class="label">4.1. </span>The Two Formats</h2>
-<p class="para"><span id="user-diagnostics-formats-indexterm-1" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-2" class="indexterm"></span>Two lines with two errors:</p>
+<p class="para"><span id="user-diagnostics-formats-indexterm-1" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-2" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-3" class="indexterm"></span>Two lines with two errors:</p>
 <pre class="programlisting">
 <code class="language-typescript"><span class="k">let</span> metres: number = <span class="s">"three"</span>;
 unknownName;</code></pre>
@@ -116,7 +116,7 @@ Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
           with <code class="literal">true</code> or <code class="literal">false</code> or
           alone.</p>
 </li>
-<li class="listitem"><p class="para"><code class="envar">NO_COLOR</code><span id="user-diagnostics-formats-indexterm-3" class="indexterm"></span> in the environment of the scenario, with any
+<li class="listitem"><p class="para"><code class="envar">NO_COLOR</code><span id="user-diagnostics-formats-indexterm-4" class="indexterm"></span> in the environment of the scenario, with any
           value that is not empty: plain.</p>
 </li>
 <li class="listitem"><p class="para">Otherwise pretty. The original asks at this point
@@ -126,7 +126,7 @@ Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
           harness, which is the port's system, always says yes
           (<code class="code">WriteOutputIsTTY</code> in
           <code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>). That
-          is also why <code class="envar">FORCE_<wbr>COLOR</code>, which is asked for
+          is also why <code class="envar">FORCE_<wbr>COLOR</code><span id="user-diagnostics-formats-indexterm-5" class="indexterm"></span>, which is asked for
           between the two, changes nothing here.</p>
 </li>
 </ol>
@@ -493,7 +493,7 @@ UNPORTED: locale-messages</pre>
       one scenario with a translated locale and does not set the
       variable, so that scenario matches only when the yardstick is
       started from one of these two directories; started from a third
-      it stops with the tag below. Each of the three was
+      it stops with the tag above. Each of the three was
       tried.</p>
 <p class="para">The examples that follow lie in
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>diagnostics-<wbr>reference/</code>

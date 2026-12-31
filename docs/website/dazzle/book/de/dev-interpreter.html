@@ -56,14 +56,14 @@
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-walk"><span class="label">7.6. </span>Eine Definition und eine Regel, Schritt für Schritt</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-messages"><span class="label">7.7. </span>Meldungen</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-hold"><span class="label">7.8. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-leaf"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und die Zweige darin gelten den Varianten mit den ersten Tags der Union</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-leaf"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und seine Zweige behandeln die ersten Varianten der Union</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-width"><span class="label">7.8.2. </span>Jede Instruktion ist so breit wie die breiteste Variante, also kommt Großes hinter eine Referenz</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-fail"><span class="label">7.8.3. </span>Nur <code class="methodname">VM.fail</code> macht <code class="property">sp</code> negativ, und wer einen Fehler auslöst, gibt zurück, was diese Prozedur liefert</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-report"><span class="label">7.8.4. </span>Ein Zweig, der etwas meldet, tut das in einer eigenen Prozedur</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-null"><span class="label">7.8.5. </span>Null ist das Ende einer Kette; in einem Baum steht Null nur für das, was in der Form fehlen darf</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-counted"><span class="label">7.8.6. </span>Eine Instruktion findet ihre Operanden dort, wo der Compiler sie gezählt hat</a></li>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-tail"><span class="label">7.8.7. </span>Was ein Rahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</a></li>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-mark"><span class="label">7.8.8. </span>Mit jedem neuen Rahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-tail"><span class="label">7.8.7. </span>Was ein Stackrahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-mark"><span class="label">7.8.8. </span>Mit jedem neuen Stackrahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-arena"><span class="label">7.8.9. </span>Was eine Kompilierung behält, entsteht in der Arena des Laufs</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-early"><span class="label">7.8.10. </span>Was der Compiler weiß, prüft er sofort: Der Aufruf eines bekannten Werts, der keine Prozedur ist, ist ein Fehler, auch wenn er nie ausgeführt wird</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-late"><span class="label">7.8.11. </span>Die Klasse eines make wird nachgeschlagen, wenn es kompiliert wird, nicht wenn es gelesen wird</a></li>
@@ -757,7 +757,7 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
         auf das Lesen eine <code class="classname">UnboxInsn</code>. (Das Original
         gibt nur einer Variablen eine Box, auf die beides zutrifft. Hier
         genügt eines der beiden Flags, und deshalb kostet jede Variable,
-        die eine Closure mitnimmt, eine Box; die Werte sind dieselben. Die
+        die eine Closure einfängt, eine Box; die Werte sind dieselben. Die
         Bedingung des Originals lässt sich nicht mit einer Zeile
         übernehmen: Was sie ohne Box lässt, ist hier nie kompiliert
         worden, und mit ihr stürzen die eigenen Tests der Satzmaschine in
@@ -837,7 +837,7 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
         <code class="classname">ReturnInsn</code>, die die Argumente vom Stack
         nimmt. Das äußere Stück steht dort, wo das
         <code class="literal">lambda</code> steht: Es legt den Wert jeder
-        mitgenommenen Variablen auf den Stack
+        eingefangenen Variablen auf den Stack
         (<code class="methodname">Expression<wbr>.compile_<wbr>push_vars</code>; hat die
         Variable eine Box, so ist es die Box) und endet mit einer
         <code class="classname">ClosureInsn</code>. Diese verschiebt die Werte in
@@ -946,7 +946,8 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
 <dd class="listitem"><p class="para">Eine <code class="classname">PushModeInsn</code>, der Inhalt,
               eine <code class="classname">PopModeInsn</code>: Der Modus ist ein
               Feld der virtuellen Maschine, das die Primitive lesen, die
-              Sosofos erzeugen. Ein Modus, den niemand definiert hat,
+              Sosofos erzeugen (<a class="xref" href="dev-processing.html#dev-processing-modes">Abschnitt 10.2.2</a>).
+              Ein Modus, den niemand definiert hat,
               wird hier gemeldet
               (<code class="methodname">Interpreter<wbr>.check_<wbr>mode_<wbr>defined</code>)
               und trotzdem kompiliert.</p>
@@ -957,8 +958,8 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
 </section>
 <section id="dev-interpreter-make" class="section">
 <h3 class="title"><span class="label">7.3.5. </span>make und style: Welche Klasse welches Schlüsselwort zulässt</h3>
-<p class="para"><span id="dev-interpreter-make-indexterm-1" class="indexterm"></span><span id="dev-interpreter-make-indexterm-2" class="indexterm"></span>Der Leser weiß nichts von Flow-Objekt-Klassen. Er speichert
-        den Bezeichner der Klasse, die Schlüsselwörter in ihrer
+<p class="para"><span id="dev-interpreter-make-indexterm-1" class="indexterm"></span><span id="dev-interpreter-make-indexterm-2" class="indexterm"></span>Der Leser weiß nichts von Flow-Objekt-Klassen. Er legt
+        den Bezeichner der Klasse ab, die Schlüsselwörter in ihrer
         Reihenfolge mit den Ausdrücken für ihre Werte und die Ausdrücke
         des Inhalts (<code class="classname">MakeExpr</code>; ein Schlüsselwort
         hinter dem ersten Ausdruck des Inhalts ist Inhalt, und von zwei
@@ -1120,13 +1121,13 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
         Wert von <code class="literal">use:</code>, falls es einen gibt, die
         Sosofos des Inhalts (jedes von einer
         <code class="classname">CheckSosofoInsn</code> geprüft), der Wert von
-        <code class="literal">content<span class="nb">-m</span>ap:</code> und die mitgenommenen Variablen.
+        <code class="literal">content<span class="nb">-m</span>ap:</code> und die eingefangenen Variablen.
         <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code> erzeugt
         das Flow-Objekt: eine Kopie jedes Prototyps, die Kette der
         aufgeschobenen Werte, einen Stil aus den beiden Arrays der
         Merkmale (<code class="property">specs</code> und, für die Merkmale mit
         <code class="literal">force!</code>, <code class="property">force_<wbr>specs</code>) mit
-        den mitgenommenen Variablen und dem aktuellen Knoten, dazu den
+        den eingefangenen Variablen und dem aktuellen Knoten, dazu den
         Inhalt. Bei einer Klasse, die Inhalt aufnimmt und keinen bekommen
         hat, steht an dessen Stelle ein Sosofo, das die Kinder im
         aktuellen Modus verarbeitet. Zuletzt legt die Prozedur das
@@ -1387,7 +1388,8 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
             <code class="property">spec_level</code> und
             <code class="property">actual_deps</code>. Der Verarbeitungskontext
             belegt diese Felder für die Dauer einer Auswertung
-            (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>).</p>
+            (<a class="xref" href="dev-processing.html#dev-processing-node">Abschnitt 10.2</a>,
+            <a class="xref" href="dev-processing.html#dev-processing-asking">Abschnitt 10.5.3</a>).</p>
 </dd>
 </div>
 </dl>
@@ -1471,7 +1473,10 @@ dazzle:trace.dsl:2:18:E: 1st argument for primitive "car" of wrong type: "5" not
 dazzle:trace.dsl:3:38:I: called from here
 dazzle:trace.dsl:4:37:I: called from here
 dazzle:trace.dsl:5:15:I: called from here</pre>
-<p class="para">Ohne die Option wird nur die erste Zeile ausgegeben. Dieser
+<p class="para"><span id="dev-interpreter-machine-indexterm-7" class="indexterm"></span>Ohne die Option wird nur die erste Zeile ausgegeben. In einer
+      langen Liste fehlt die Mitte: Auf vier Zeilen folgt eine, die sagt,
+      wie viele fehlen („called from here...(11 calls omitted)“, 11 Aufrufe ausgelassen), und danach
+      kommen die letzten fünf. Dieser
       Liste wegen macht die Option auch aus Endaufrufen gewöhnliche
       Aufrufe: Ein Aufrufer, dessen Stackrahmen durch einen Endaufruf
       aufgegeben wurde, würde in der Liste fehlen.</p>
@@ -1485,8 +1490,8 @@ dazzle:trace.dsl:5:15:I: called from here</pre>
       ausgeführt, bevor die äußere weiterläuft; gemeinsam haben die
       Maschinen nur den Interpreter. Die Rahmenmarke kennt die Stackrahmen
       aller Maschinen; sie wird bei jedem
-      <code class="methodname">VM.push_<wbr>frame</code> genommen und bei jeder
-      Rückkehr angesehen. Was die Marke ist und was sie freigibt,
+      <code class="methodname">VM.push_<wbr>frame</code> festgehalten und bei jeder
+      Rückkehr geprüft. Was die Marke ist und was sie freigibt,
       steht in <a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>; was die virtuelle
       Maschine ihr schuldet, steht in
       <a class="xref" href="dev-interpreter.html#dev-interpreter-mark">Abschnitt 7.8.8</a>.</p>
@@ -1674,7 +1679,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
       <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code> aus dem, was der
       Sprachserver über die Satzmaschine angibt; Meldungen gehören nicht
       dazu.</p>
-<p class="para">Eine neue Meldung braucht dreierlei: eine Zeile am ENDE
+<p class="para"><span id="dev-interpreter-messages-indexterm-5" class="indexterm"></span>Eine neue Meldung braucht dreierlei: eine Zeile am ENDE
       des Katalogs (oder, für etwas, was das Original nicht hat, eine
       Funktion in einer eigenen Definition mit einer Nummer weit weg von
       denen des Katalogs), einen Lauf des Generators, dessen Ausgabe das
@@ -1686,7 +1691,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
 <section id="dev-interpreter-hold" class="section">
 <h2 class="title"><span class="label">7.8. </span>Was gelten muss</h2>
 <section id="dev-interpreter-leaf" class="section">
-<h3 class="title"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und die Zweige darin gelten den Varianten mit den ersten Tags der Union</h3>
+<h3 class="title"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und seine Zweige behandeln die ersten Varianten der Union</h3>
 <p class="para"><span id="dev-interpreter-leaf-indexterm-1" class="indexterm"></span>Die Schleife der virtuellen Maschine führt
         <code class="methodname">Insn.execute</code> für jeden Schritt jedes
         Ausdrucks aus. Drei Eigenschaften dieser Prozedur sind mehr
@@ -1706,7 +1711,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         <code class="classname">Signature</code> als Wert), steht noch eine
         Stufe weiter, in <code class="methodname">Insn.execute_cold</code>.
         Denn was ein Zweig für einen Aufruf bereitstellt, bestimmt
-        die Größe des Rahmens der ganzen Prozedur. Jeder Zweig steht
+        die Größe des Stackrahmens der ganzen Prozedur. Jeder Zweig steht
         in genau einer der drei Prozeduren. Die vier Zweige, die
         einen Wert auf den Stack legen, bräuchten einen Aufruf für den
         seltenen Fall, dass der Stack voll ist. Sie fragen
@@ -1718,8 +1723,8 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         <code class="classname">ConstantInsn</code> oder
         <code class="classname">FrameRefInsn</code> ändert, ändert den Zweig
         an beiden Stellen.</p>
-<p class="para">Zweitens gelten die Zweige darin den ersten Varianten der
-        Union, und diese stehen beisammen. Das Tag einer Variante ist
+<p class="para">Zweitens behandeln ihre Zweige die ersten Varianten der
+        Union, und diese stehen beisammen. Die Kennung einer Variante ist
         ihr Platz in der Deklaration von <code class="classname">Insn</code>,
         und ein Compiler erzeugt aus einer Folge von Fällen nur dann
         eine Sprungtabelle, wenn die Fälle unmittelbar aufeinanderfolgen
@@ -1727,7 +1732,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         64 Bit). Sind dieselben Varianten über die Deklaration
         verstreut, wird die Verteilung zu einer Kette von Vergleichen,
         und der Gewinn ist dahin. Deshalb hat die Deklaration eine
-        Reihenfolge, die kein Leser wählen würde. Deshalb steht
+        Reihenfolge, die niemand wählen würde, der sie nur liest. Deshalb steht
         <code class="classname">ErrorInsn</code> zwischen den häufig
         ausgeführten Varianten (sie braucht keinen Aufruf und füllt die
         Folge auf). Und deshalb ist <code class="classname">CaseInsn</code>,
@@ -1772,7 +1777,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
 <p class="para">Die Verteilung liest die Union über die Referenz, die sie
         hat (<code class="literal">choose this</code>). Wird die Referenz vorher
         dereferenziert, so wird bei jedem Schritt die ganze Union auf
-        den Stack kopiert, bevor das Tag überhaupt angesehen
+        den Stack kopiert, bevor die Kennung überhaupt angesehen
         wird.</p>
 </section>
 <section id="dev-interpreter-fail" class="section">
@@ -1784,8 +1789,8 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         die Kette endet, und weil in jeder Instruktion, die einen Fehler
         auslöst, <code class="literal">return vm.fail()</code> steht. Ein
         Zweig, der <code class="property">sp</code> auf -1 stellt und zu einem
-        Nachfolger weitergeht, ließe die nächste Instruktion unterhalb
-        des Stacks speichern. Eine Suche nach
+        Nachfolger weitergeht, ließe die nächste Instruktion ihren Wert
+        unterhalb des Stacks ablegen. Eine Suche nach
         <code class="literal">set_sp(0 - 1)</code> im Paket findet nur den
         Kommentar, der das verbietet, und dabei muss es bleiben. An
         einer Stelle nimmt die Null den Weg
@@ -1810,14 +1815,14 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         für einen ausgegebenen Wert. Eine Prozedur, die Speicher belegt,
         richtet dafür beim Eintritt eine Region ein, und zwar auf jedem
         Weg, auch auf den tausend Wegen, die nichts melden. Wird eine
-        solche Prozedur in die Verteilung eingebettet, bezahlt das jeder
+        solche Prozedur inline in die Verteilung eingesetzt, bezahlt das jeder
         Schritt, der die Stufe betritt. Deshalb enthalten die Zweige der
         zweiten Stufe, die etwas melden können –
-        <code class="classname">CheckInitInsn</code>, die beiden Zuweisungen,
-        <code class="classname">AppendInsn</code> –, nur die Prüfung, und das
-        Melden steht in
-        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code>,
-        <code class="methodname">Insn.read_<wbr>only_fail</code> und
+        <code class="classname">CheckInitInsn</code> und die beiden Zuweisungen –,
+        nur die Prüfung, und das Melden steht in
+        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code> und
+        <code class="methodname">Insn.read_<wbr>only_fail</code>. Die
+        <code class="classname">AppendInsn</code> in der dritten Stufe meldet in
         <code class="methodname">Insn.splice_<wbr>not_<wbr>list_fail</code>. Die
         Verteilung der Primitive hält dieselbe Regel ein
         (<a class="xref" href="dev-values.html#dev-values-primitive">Abschnitt 8.10.1</a>). Eine neue Prüfung in
@@ -1867,12 +1872,12 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Anzahl der Werte, die vor ihm auf den Stack gelegt wurden.
         <code class="methodname">Expression<wbr>.compile_make</code> zeigt, was dazu
         gehört: erst die Plätze, dann der Inhalt, dann die Zuordnung,
-        dann die mitgenommenen Variablen, jeweils kompiliert mit der
+        dann die eingefangenen Variablen, jeweils kompiliert mit der
         Summe dessen, was darunter liegt. Und die Vorgaben der
         Schlüsselwortargumente zeigen, was ein Versehen kostet: Ihre
         Umgebung ist auf die Argumente im Gültigkeitsbereich gekürzt,
         aus ihrer Größe werden die Offsets abgeleitet, und mit einer
-        Variablen zu viel darin wird ein Platz unterhalb des Rahmens
+        Variablen zu viel darin wird ein Platz unterhalb des Stackrahmens
         gelesen. Darauf folgt keine Meldung und kein Absturz, nur ein
         falscher Wert. Legt ein Zweig einen Wert auf den Stack, den
         der Compiler nicht gezählt hat, oder hinterlässt eine
@@ -1887,8 +1892,8 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Platz, wenn es nichts vom Stack genommen hat.</p>
 </section>
 <section id="dev-interpreter-tail" class="section">
-<h3 class="title"><span class="label">7.8.7. </span>Was ein Rahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</h3>
-<p class="para">Ein Endaufruf wirft den Rahmen des Aufrufers weg, indem er
+<h3 class="title"><span class="label">7.8.7. </span>Was ein Stackrahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</h3>
+<p class="para">Ein Endaufruf wirft den Stackrahmen des Aufrufers weg, indem er
         seine eigenen Argumente um
         <code class="property">n_caller_args</code> Plätze nach unten schiebt.
         Diese Zahl wird nicht noch einmal gezählt. Sie wird an der
@@ -1906,7 +1911,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Kontrollstack mit jeder Runde wachsen. Zweitens muss alles,
         was eine neue Form während ihres Rumpfs auf dem Stack behält,
         von einer Instruktion verworfen werden, die dieses Einrechnen
-        kennt. Sonst lässt der Endaufruf es unter dem neuen Rahmen
+        kennt. Sonst lässt der Endaufruf es unter dem neuen Stackrahmen
         liegen.</p>
 <p class="para">Mit <code class="option"><span class="nb">-G</span></code> erzeugt der Compiler keinen
         Endaufruf (<code class="methodname">Interpreter<wbr>.get_<wbr>debug_mode</code>
@@ -1915,43 +1920,43 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         weit mehr Speicher; das ist der Preis der Option und kein
         Mangel. <code class="methodname">SchemeParser<wbr>.eval_test</code> sichert
         die flache Schleife mit einem benannten <code class="literal">let</code>
-        von 100 000 Runden.</p>
+        von 100 000 Runden.</p>
 </section>
 <section id="dev-interpreter-mark" class="section">
-<h3 class="title"><span class="label">7.8.8. </span>Mit jedem neuen Rahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</h3>
+<h3 class="title"><span class="label">7.8.8. </span>Mit jedem neuen Stackrahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</h3>
 <p class="para"><span id="dev-interpreter-mark-indexterm-1" class="indexterm"></span><span id="dev-interpreter-mark-indexterm-2" class="indexterm"></span>Die Rahmenmarke gibt den Speicher eines Prozeduraufrufs
         frei, wenn der Aufruf zurückkehrt, sofern nichts mehr erreichbar
         ist, was während des Aufrufs entstanden ist
         (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Von der virtuellen
-        Maschine erfährt sie, wann ein Aufruf geschieht und wann eine
-        Speicherung etwas erreichbar macht. Eine Änderung an der
+        Maschine erfährt sie, wann ein Aufruf geschieht und wann das
+        Ablegen eines Werts etwas erreichbar macht. Eine Änderung an der
         virtuellen Maschine erhält die folgenden Regeln:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><code class="methodname">VM.push_<wbr>frame</code> endet mit
             <code class="methodname">FrameMark.push</code>, und wer einen
-            Rahmen abbaut, teilt es der Marke mit, bevor er
+            Stackrahmen abbaut, teilt es der Marke mit, bevor er
             <code class="methodname">VM.pop_<wbr>frame</code> aufruft. Drei Stellen
-            bauen Rahmen ab. Zwei davon kennen den Wert, den der Rahmen
+            bauen Stackrahmen ab. Zwei davon kennen den Wert, den der Stackrahmen
             ergibt, und fragen damit
             <code class="methodname">FrameMark.pop</code>: die
             <code class="classname">ReturnInsn</code> und der Endaufruf eines
             Primitivs (<code class="methodname">ELObj<wbr>.prim_<wbr>tail_call</code>).
-            Ist die Antwort wahr, so wird der Rahmen nur noch von seinem
+            Ist die Antwort wahr, so wird der Stackrahmen nur noch von seinem
             Ergebnis gehalten und wurde nicht zurückgesetzt. Beide
             Stellen übergeben das Ergebnis dann an
             <code class="methodname">ELObj<wbr>.evacuate</code> und arbeiten mit dem
             weiter, was diese Prozedur liefert. Die dritte Stelle, der
             Aufruf einer Continuation
             (<code class="methodname">ELObj<wbr>.continuation_call</code>), hat kein
-            Ergebnis eines einzelnen Rahmens und ruft
+            Ergebnis eines einzelnen Stackrahmens und ruft
             <code class="methodname">FrameMark<wbr>.pop_<wbr>unknown</code> auf, und das
-            ist eine Bekanntgabe. Eine vierte Stelle, die einen Rahmen
+            ist eine Bekanntgabe. Eine vierte Stelle, die einen Stackrahmen
             abbaut, verhält sich wie eine dieser drei. Sie darf eine
             wahre Antwort von <code class="methodname">FrameMark.pop</code> auf
-            sich beruhen lassen: Der Rahmen wird dann nicht
+            sich beruhen lassen: Der Stackrahmen wird dann nicht
             zurückgesetzt, und sein Speicher bleibt bestehen, bis ein
-            umgebender Rahmen freigegeben wird. Das ist zulässig
+            umgebender Stackrahmen freigegeben wird. Das ist zulässig
             (<a class="xref" href="dev-values.html#dev-values-evacuation">Abschnitt 8.9.2</a>). Ihr
             bisheriges Ergebnis aber darf sie nicht mehr verwenden,
             nachdem sie es an <code class="methodname">ELObj<wbr>.evacuate</code>
@@ -1962,21 +1967,21 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
             Maschine über Aufrufe hinweg behält. Wo sie wachsen, in
             <code class="methodname">VM.grow_<wbr>stack</code> und in
             <code class="methodname">VM.push_<wbr>frame</code>, entsteht das neue
-            Array, während irgendein Rahmen läuft, und die virtuelle
+            Array, während irgendein Stackrahmen läuft, und die virtuelle
             Maschine teilt das der Marke mit
             (<code class="methodname">FrameMark<wbr>.store</code> mit der virtuellen
-            Maschine als dem Objekt, in das gespeichert wird). Ohne
-            diese Mitteilung gibt die Rückkehr dieses Rahmens den neuen
+            Maschine als dem Objekt, in dem etwas abgelegt wird). Ohne
+            diese Mitteilung gibt die Rückkehr dieses Stackrahmens den neuen
             Stack frei, während die virtuelle Maschine ihn noch benutzt:
             Ein Ausdruck, der im Wert eines Merkmals vierzig Aufrufe
             tief geht, verliert das Merkmal und meldet nichts. Aus
             demselben Grund belegt <code class="methodname">VM.make</code>
             beide Stacks gleich in ihrer ersten Größe. Ein Stack, der
             erst entsteht, wenn der erste Wert darauf gelegt wird, wäre
-            für jede virtuelle Maschine eine solche Speicherung.</p>
+            für jede virtuelle Maschine ein solcher Fall.</p>
 </li>
-<li class="listitem"><p class="para">Eine Instruktion, die in einen schon vorhandenen Wert
-            speichert, teilt das vorher mit:
+<li class="listitem"><p class="para">Eine Instruktion, die in einem schon vorhandenen Wert etwas
+            ablegt, teilt das vorher mit:
             <code class="classname">SetBoxInsn</code> mit
             <code class="methodname">FrameMark<wbr>.store</code> und der Box, die
             beiden Zuweisungen mit
@@ -1989,7 +1994,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
             Stellen steht in <a class="xref" href="dev-values.html#dev-values-store">Abschnitt 8.14.3</a>.</p>
 </li>
 <li class="listitem"><p class="para"><code class="methodname">VM.unwind_<wbr>control_<wbr>stack</code> macht
-            eine Bekanntgabe, bevor es Rahmen verwirft, denn Rahmen, die
+            eine Bekanntgabe, bevor es Stackrahmen verwirft, denn Stackrahmen, die
             ohne Rückkehr enden, sind nicht geprüft worden.</p>
 </li>
 <li class="listitem"><p class="para">Eine Auswertung in einer anderen läuft in einer eigenen virtuellen Maschine und zählt deren Stackrahmen
@@ -2115,7 +2120,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
 </section>
 <section id="dev-interpreter-late" class="section">
 <h3 class="title"><span class="label">7.8.11. </span>Die Klasse eines make wird nachgeschlagen, wenn es kompiliert wird, nicht wenn es gelesen wird</h3>
-<p class="para">Der Leser speichert den Bezeichner der Klasse und sonst
+<p class="para">Der Leser legt den Bezeichner der Klasse ab und sonst
         nichts. Ein Stylesheet darf deshalb eine Klasse in einer Regel
         verwenden und sie erst weiter unten deklarieren oder in einer
         Entität, die als letzte hereingeholt wird; wirkliche Stylesheets
@@ -2142,7 +2147,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         werden gestellt, wenn ein <code class="literal">make</code> kompiliert
         wird (<code class="methodname">Expression<wbr>.compile_make</code>). Sie
         werden ein zweites Mal gestellt, wenn ein Wert, der keine
-        Konstante war, im Flow-Objekt gespeichert wird
+        Konstante war, im Flow-Objekt abgelegt wird
         (<code class="methodname">Insn.exec_<wbr>set_nic</code>, das zu demselben
         Record kommen muss, den der Compiler gewählt hat). Ein
         drittes Mal stellt sie der Sprachserver, außerhalb der
@@ -2177,7 +2182,8 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         (<code class="methodname">TableNIC.copy</code> und seine
         Entsprechungen, <code class="methodname">FlowObj<wbr>.macro_copy</code> für
         ein Makro), und die Werte, die später berechnet werden, werden
-        in die Kopie geschrieben. Ein Record, den sich das
+        in die Kopie geschrieben (<a class="xref" href="dev-processing.html#dev-processing-nic">Abschnitt 10.10.14</a>).
+        Ein Record, den sich das
         Flow-Objekt mit der Instruktion teilte, trüge den Wert, der für
         einen Knoten berechnet wurde, in den nächsten. Eine neue Art von
         Record bekommt ihre Kopie an dieser Stelle und ihren Zweig
@@ -2195,7 +2201,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         <code class="literal">make</code>, so wird eine Variable eines
         <code class="literal">let</code>, die nur in einem
         <code class="literal">make</code> innerhalb eines
-        <code class="literal">lambda</code> verwendet wird, nicht mitgenommen, und
+        <code class="literal">lambda</code> verwendet wird, nicht eingefangen, und
         dem Stylesheet wird ein Bezug auf eine undefinierte Variable
         gemeldet, die offensichtlich gebunden ist. Eine neue Variante
         von <code class="classname">Expression</code>, die Teile hat, geht durch
@@ -2262,7 +2268,7 @@ defined all the same</pre>
 <section id="dev-interpreter-keys" class="section">
 <h3 class="title"><span class="label">7.8.17. </span>Eine Form wird an ihrem Schlüssel erkannt, und die Schlüssel der Ausdrücke sind eine lückenlose Folge von Zahlen</h3>
 <p class="para">Ein Wort der Sprache, das als Variable verwendet wird, ist
-        ein Fehler („syntactic keyword ... used as variable“,
+        ein Fehler („syntactic keyword … used as variable“,
         syntaktisches Schlüsselwort als Variable verwendet), aber nur
         bei den Wörtern der Ausdrücke: <code class="literal">element</code>,
         <code class="literal">mode</code> und jedes Schlüsselwort eines

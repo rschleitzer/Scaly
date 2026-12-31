@@ -18,7 +18,7 @@
       Das Warten wird Teil ihres Typs, und das Programm zerfällt in zwei
       Arten von Code.</para>
     <para><indexterm significance="preferred"><primary>Tasks</primary></indexterm><indexterm significance="preferred"><primary>Scheduler</primary></indexterm>Scaly tut weder das eine noch das andere. Eine Verbindung ist ein
-      <firstterm>Task</firstterm>: Er hat einen kleinen eigenen Stack (128 KB,
+      <firstterm>Task</firstterm>: Er hat einen kleinen eigenen Stack <indexterm><primary>Stack eines Tasks</primary></indexterm>(128 KB,
       von denen nur das Speicher kostet, was berührt wird) und eine eigene
       Region. Ausgeführt wird er von einem <firstterm>Scheduler</firstterm>,
       der im Userspace zwischen den Tasks wechselt. Liest ein Task aus einem
@@ -30,7 +30,7 @@
 
   <section xml:id="scaling-connections-server">
     <title>Ein Server</title>
-    <para>Das Paket <code>http</code> <indexterm><primary>Server</primary></indexterm><indexterm><primary><code>http</code> (Paket)</primary></indexterm>der Standardbibliothek ist ein Server, der
+    <para>Das Paket <code>http</code> <indexterm><primary>Server</primary></indexterm><indexterm><primary><code>http</code> (Paket)</primary></indexterm>kommt mit der Toolchain (<xref linkend="stdlib-packages"/>) und ist ein Server, der
       so gebaut ist. Ein Handler bekommt die Anfrage und die Antwort
       übergeben, ein Router ordnet Pfaden ihre Handler zu, und
       <code>serve</code> lässt den Server laufen:</para>
@@ -131,7 +131,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       würde; <code>shutdown</code> und <code>wait</code> beenden den Server.
       Der Router und der Scheduler der Clients bekommen je eine Speicherseite,
       auf der sie leben. <code>&amp;delay</code> und <code>&amp;client</code> <indexterm><primary sortas="&amp;"><code>&amp;</code> (Adresse von)</primary></indexterm>übergeben
-      dem Router und dem Scheduler die Prozeduren selbst.</para>
+      dem Router und dem Scheduler die Prozeduren selbst (<xref linkend="types-closures-delegates"/>).</para>
     <para>Alle hundert Clients haben gleichzeitig gewartet, mit allen Kernen
       wie mit einem: Hundert Anfragen, von denen jede eine Zehntelsekunde
       dauert, waren nach 0,11 Sekunden beantwortet, wenn das Programm mit
@@ -156,7 +156,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       <listitem><para>Manche Aufrufe kann das Betriebssystem nur blockierend
         ausführen: <code>connect</code>, das einen Namen auflöst und den
         Handshake ausführt, und das Lesen aus einer Datei. Ein solcher Aufruf
-        geht an einen Pool von Hilfsthreads, und der Task ist geparkt, bis der
+        geht an einen Pool von Hilfs-Threads, und der Task ist geparkt, bis der
         Aufruf erledigt ist.</para></listitem>
     </itemizedlist>
     <para>Es gibt also nur eine Art von Funktion. Eine Prozedur, die eine
@@ -173,7 +173,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
     <para><indexterm><primary>Scheduler</primary></indexterm><indexterm><primary>Kerne</primary><secondary>ein Scheduler auf jedem</secondary></indexterm><indexterm><primary><code>serve</code> und <code>start</code> (eines Servers)</primary></indexterm>Ein Scheduler läuft in einem Thread, und ein Thread nutzt einen
       Kern. <code>serve</code> und <code>start</code> starten deshalb einen
       Scheduler je Kern – so viele, wie <envar>SCALY_WORKERS</envar>
-      zulässt –, und die Verbindungen werden auf sie verteilt. Unter Linux
+      zulässt (<xref linkend="scaling-why-same"/>) –, und die Verbindungen werden auf sie verteilt. Unter Linux
       hat jeder Scheduler einen eigenen Listener am selben Port, und der
       Kernel des Systems übergibt jede neue Verbindung einem von ihnen; unter
       macOS und Windows nimmt ein Scheduler die Verbindungen an und reicht sie

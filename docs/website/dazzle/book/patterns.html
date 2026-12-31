@@ -286,7 +286,8 @@ src-gen/shop.ts</pre>
       read by the stylesheet. The engine has a procedure for that,
       <span id="patterns-fixed-indexterm-2" class="indexterm"></span><code class="literal">read<span class="nb">-e</span>ntity</code>, an addition it has from Jade; it has
       to be asked for by its public identifier, as
-      <code class="literal">debug</code> had to be. It takes the name of a file,
+      <code class="literal">debug</code> had to be
+      (<a class="xref" href="extensions.html#extensions-procedures">Section 37.2</a>). It takes the name of a file,
       relative to the directory the program runs in, and gives the
       content as a string. The file
       <code class="filename">prelude.txt</code>:</p>
@@ -486,7 +487,7 @@ $ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml 
 </table>
 </div>
 </div>
-<p class="para">The first column grows with the square of the model: ten times
+<p class="para">The first of the two times grows with the square of the model: ten times
       the records, a hundred times the time. So does the second, in
       truth, since each record still goes through the whole list of
       references; but the list is thirty times cheaper to go through than

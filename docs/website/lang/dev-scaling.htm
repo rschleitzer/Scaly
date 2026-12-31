@@ -476,7 +476,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         its page to a list
         (<code class="function">scaly_<wbr>region_<wbr>adopt_push</code>), and the thread
         that waited takes the list in
-        (<code class="function">scaly_<wbr>region_<wbr>adopt_<wbr>drain</code>).</p>
+        (<code class="function">scaly_<wbr>region_<wbr>adopt_<wbr>drain</code>,
+        <a class="xref" href="dev-memory.htm#dev-memory-leaving">Section 8.1.5</a>).</p>
 <p class="para">A loop over a range whose body has a static weight of at most
         <code class="constant">PARFOR_<wbr>LIGHT</code> runs its stretch in blocks of
         <code class="constant">PARFOR_<wbr>BLOCK</code> rounds, with the test for the
@@ -584,7 +585,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         on the thread that waits, inside the <code class="code">try</code> it came
         from. If it did not, nothing is installed and the fault ends
         the program with the message and the status it always
-        had.</p>
+        had (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-loop">Section 12.4.7</a>).</p>
 </section>
 </section>
 <section id="dev-scaling-pool" class="section">
@@ -852,7 +853,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         every program, <code class="function">scaly_<wbr>build_<wbr>stamp</code>: a hash
         of the module's text as LLVM prints it, taken before the stamp
         itself is added and without the lines that name the target, so
-        that one source gives one stamp on every 64-bit system.
+        that one source gives one stamp on every 64-bit system
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-stamp">Section 10.10.4</a>).
         <code class="function">scaly_<wbr>build_<wbr>traits</code> beside it says how wide
         a pointer is, the byte order, whether the build's processor
         fuses a multiplication with an addition, and whether the
@@ -1163,7 +1165,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
 </section>
 <section id="dev-scaling-must-poll" class="section">
 <h3 class="title"><span class="label">9.11.7. </span>The Cancel Word Is Read With a Load LLVM May Not Move</h3>
-<p class="para">A stretch tests the wave's cancel word so that it stops
+<p class="para"><span id="dev-scaling-must-poll-indexterm-1" class="indexterm"></span>A stretch tests the wave's cancel word so that it stops
         once another stretch has recorded a fault. The address of the
         word does not change during the stretch, and to LLVM a plain
         load from an unchanging address inside a loop is the same value
@@ -1261,7 +1263,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> or
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>
         is changed, the emitter is searched for the routine's name.
-        Every fixture that forks holds it.</p>
+        Every fixture that forks holds it
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-symbols">Section 10.10.10</a>).</p>
 </section>
 <section id="dev-scaling-must-tls-internal" class="section">
 <h3 class="title"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</h3>

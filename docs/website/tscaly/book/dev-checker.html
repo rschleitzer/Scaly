@@ -415,7 +415,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </section>
 <section id="dev-checker-program" class="section">
 <h2 class="title"><span class="label">8.3. </span>The Program: a Table of Files and a Resolver</h2>
-<p class="para"><span id="dev-checker-program-indexterm-1" class="indexterm"></span><span id="dev-checker-program-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
+<p class="para"><span id="dev-checker-program-indexterm-1" class="indexterm"></span><span id="dev-checker-program-indexterm-2" class="indexterm"></span><span id="dev-checker-program-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
       has two records and what they need.</p>
 <p class="para"><code class="classname">ProgramFiles</code> is the table of the files
       of a compilation, and it is also the file system the resolver
@@ -474,7 +474,7 @@ f 79 107 109 3 -1 -1 -1</pre>
       asks its program for a resolved module, and keeps each answer in a
       <code class="classname">ResolutionMemo</code>, keyed by the importing
       file, the name and the mode, so that a name is resolved once.</p>
-<p class="para"><span id="dev-checker-program-indexterm-3" class="indexterm"></span>What
+<p class="para"><span id="dev-checker-program-indexterm-4" class="indexterm"></span>What
       this file does not hold is the program as a
       <b class="command">tsc</b> knows it. Which files belong to a
       compilation -- the root names, what they import, the default
@@ -492,7 +492,7 @@ f 79 107 109 3 -1 -1 -1</pre>
       <code class="literal">tscaly</code> therefore compiles without knowing a
       command line, and a dump program can check one file with no
       table at all.</p>
-<p class="para"><span id="dev-checker-program-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
+<p class="para"><span id="dev-checker-program-indexterm-5" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
       goes the other way: from a file to the name another file would
       import it by. It ports the reference's package
       <code class="code">modulespecifiers</code> as far as one caller reaches it,
@@ -723,7 +723,7 @@ f 79 107 109 3 -1 -1 -1</pre>
       Most methods are <code class="code">procedure</code>s, because they change the
       checker they are called on; one declared a <code class="code">function</code>
       is one the compiler has checked to be pure
-      (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
+      (<a class="xref" href="dev-memory.html#dev-memory-purity">Section 5.4</a>).</p>
 <p class="para">The comments are long, and many are written against an earlier
       state of the file: a comment may say what a piece did not do when
       it was first ported and, a paragraph further down, that it does
@@ -925,7 +925,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </section>
 <section id="dev-checker-diagnostics" class="section">
 <h2 class="title"><span class="label">8.6. </span>How a Diagnostic Is Made</h2>
-<p class="para"><span id="dev-checker-diagnostics-indexterm-1" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-2" class="indexterm"></span>A
+<p class="para"><span id="dev-checker-diagnostics-indexterm-1" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-2" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-3" class="indexterm"></span>A
       diagnostic is a position, an end and a code, with a few things
       that may hang on it. The record is <code class="classname">Diagnostic</code>
       in <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>:
@@ -1082,7 +1082,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       sets them from the options of a compilation, and everything
       between it and the program's entry carry a list of
       <code class="code">mutable</code> names a paragraph long
-      (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
+      (<a class="xref" href="dev-memory.html#dev-memory-clause">Section 5.6.8</a>).</p>
 <p class="para">The options that differ in kind from a switch -- the module
       kind, the language version, the module resolution, the JSX
       settings, what decides how a class field is emitted -- are fields
@@ -1123,7 +1123,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       variable <code class="envar">TSCALY_<wbr>CHECKERS</code> sets the number whether
       the pool is on or not, and there are never more checkers than
       files (<code class="methodname">DriverProgram<wbr>.pool_size</code>). How memory is divided among them, and what makes
-      it safe, is in <a class="xref" href="dev-memory.html">Chapter 5</a>; the rules the
+      it safe, is in <a class="xref" href="dev-memory.html#dev-memory-parallel">Section 5.5</a>; the rules the
       checker's own code keeps for it are
       <a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.15</a>,
       <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.17</a> and
@@ -1623,7 +1623,8 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         Each of these is done between
         <code class="function">enter_<wbr>shared</code> and
         <code class="function">leave_<wbr>shared</code>, one spin lock for all of
-        them. Nothing that runs under the lock may enter it again: a
+        them (<a class="xref" href="dev-memory.html#dev-memory-locks">Section 5.6.9</a>). Nothing that runs
+        under the lock may enter it again: a
         procedure that takes the lock and is then called from another
         that holds it spins for ever. What is read often and built
         lazily -- the index of a file's node lists, a file's line

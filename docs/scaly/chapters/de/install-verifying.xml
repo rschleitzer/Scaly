@@ -67,7 +67,7 @@
       Toolchain muss ein Programm ausführen und, wenn sie es kann, eines
       bauen, bevor sie ersetzt, was installiert war
       (<xref linkend="install-installer-steps"/>).</para>
-    <para>Was diese Prüfungen wert sind, offen gesagt: Die Prüfsummen kommen
+    <para><indexterm><primary>Signaturen, keine</primary></indexterm>Was diese Prüfungen wert sind, offen gesagt: Die Prüfsummen kommen
       von derselben Stelle wie die Archive, über dasselbe HTTPS. Sie decken
       einen Download auf, der abgebrochen oder beschädigt wurde, und ein
       Archiv, das für sich allein ausgetauscht wurde. Sie sagen Ihnen nicht,
@@ -147,7 +147,7 @@ $ ./hello
 Hello, World!</screen>
     <para>Findet <userinput>scaly build</userinput> den Cache leer vor,
       kompiliert es die Standardbibliothek und braucht um so viel länger: beim
-      ersten Mal nach <userinput>scaly clean</userinput>, und unter Windows
+      ersten Mal nach <userinput>scaly clean</userinput> und
       beim ersten Mal nach einer Installation, deren eigene Prüfung einen
       eigenen Cache benutzt. Ein Build, der gelingt, gibt nichts aus.
       Funktioniert <userinput>scaly run</userinput>, aber

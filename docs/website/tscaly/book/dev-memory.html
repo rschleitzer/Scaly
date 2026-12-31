@@ -414,7 +414,8 @@ main thread: own 7, one 7; worker: own 1, one 7</pre>
         <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>:
         checker 0 on the calling thread, the others each on a worker,
         and the diagnostics collected afterwards in the order of the
-        files, each file's from the checker that checked it.</p>
+        files, each file's from the checker that checked it
+        (<a class="xref" href="dev-checker.html#dev-checker-pool">Section 8.9</a>).</p>
 </li>
 </ul>
 </div>
@@ -546,7 +547,7 @@ Page.allocate: this page is OVERSIZED (next_object == null)
         suffix where it is needed, the value goes with the routine's
         call and the record would keep a reference to memory that is
         given back. Where that reference is one the compiler follows,
-        its escape check refuses the program:</p>
+        its <span id="dev-memory-outlives-indexterm-2" class="indexterm"></span>escape check refuses the program:</p>
 <pre class="screen">
 keep.scaly:13:12: error: reference into a local page escapes via store -
 allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</pre>
@@ -569,8 +570,9 @@ allocate the target with '#' (caller page) or '^name' (region) so it outlives th
         <code class="function">combine_<wbr>paths</code>,
         <code class="methodname">Parser<wbr>.parse_ex</code>). The driver turns
         the standard library's poison mode on when the environment
-        variable <code class="envar">SCALY_<wbr>POISON</code> is set
-        (<code class="methodname">DriverProgram.load</code>): a page that goes
+        variable <span id="dev-memory-outlives-indexterm-3" class="indexterm"></span><code class="envar">SCALY_<wbr>POISON</code> is set
+        (<code class="methodname">DriverProgram.load</code>,
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Section 10.13</a>): a page that goes
         back is overwritten first, so that a read through a reference
         that outlived its page meets that pattern, and faults where it
         follows a pointer read there, instead of working by
@@ -817,7 +819,8 @@ reads no global that can change - pass the value in, or make it a procedure</pre
         submitting thread for a group. So a parse task that discovers
         more files does not submit them: it puts them on the loader's
         frontier, and the walk's own thread hands them to the pool,
-        holding no lock while it does. A task that submits under the
+        holding no lock while it does
+        (<a class="xref" href="dev-driver.html#dev-driver-never-submits">Section 10.15.8</a>). A task that submits under the
         loader's lock can block in the submit with the lock held, while
         the workers that should drain the queue wait for the
         lock.</p>

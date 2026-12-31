@@ -74,8 +74,8 @@
 <dt class="term">Scaly, installiert</dt>
 <dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>Das Werkzeug <b class="command">scaly</b>, Version 0.2.38 oder
             neuer, von <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>. Jedes Skript
-            nimmt es aus dem <code class="envar">PATH</code>, aus der Variablen
-            <code class="envar">SCALY</code> oder als sein letztes Argument. Das
+            nimmt es aus dem <code class="envar">PATH</code> oder aus der Variablen
+            <code class="envar">SCALY</code>, alle außer dem für ein Release auch als letztes Argument. Das
             Programm der Anwendung hat ein paar Zeilen C
             (<code class="filename">packages/<wbr>dazyhost/</code>); der C-Compiler,
             den das Werkzeug verwendet, muss deshalb vorhanden
@@ -592,7 +592,8 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
         <b class="command">scalyc</b>, das sie dem Build von dazzle
         übergeben. Ein
         Skript, das einen Compiler bekommt, der allein liegt, bricht
-        mit „no web/library.mjs in the standard library“ ab. Die
+        mit „no web/library.mjs in the standard library“ (kein
+        web/library.mjs in der Standardbibliothek) ab. Die
         Version, die der Quelltext braucht, steht mit der Begründung in
         <code class="filename">README.md</code> und wird dort angehoben, sobald
         der Quelltext etwas Neueres zu verwenden beginnt.</p>
@@ -605,7 +606,7 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
         <code class="filename made">packages<span class="nb">/p</span>df</code>, die jemand, der
         zugleich an dazy und dazzle arbeitet, auf dieselbe Weise
         verlinken kann. Keiner dieser Links kommt in einen Commit: Ein
-        Link in das Verzeichnis eines Nachbarn stimmt nur auf einem
+        Link in ein Nachbarverzeichnis stimmt nur auf einem
         einzigen Rechner. Die Workflows, die ein Release und die Seiten zum
         Ausprobieren des Editors bauen, klonen dazzle neben dazy und
         legen den Link selbst an. Wird der Link mit

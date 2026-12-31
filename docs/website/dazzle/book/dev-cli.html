@@ -369,7 +369,7 @@
 <dt class="term"><code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code></dt>
 <dd class="listitem"><p class="para">has <code class="function">load_stylesheet</code> report what the
             parse of the specification took and gave back
-            (<a class="xref" href="dev-rules.html">Chapter 9</a>).</p>
+            (<a class="xref" href="dev-rules.html#dev-rules-pinned">Section 9.11.3</a>).</p>
 </dd>
 </div>
 </dl>
@@ -624,7 +624,7 @@
 <li class="listitem"><p class="para"><code class="methodname">DssslSpecEventHandler.load</code> walks
           the events and answers the parts to read: the specification
           asked for and what it uses
-          (<a class="xref" href="dev-rules.html">Chapter 9</a>). The arena is given back. No
+          (<a class="xref" href="dev-rules.html#dev-rules-document">Section 9.3</a>). The arena is given back. No
           parts, or a document that does not have the DSSSL
           architecture as a base, answers false: nothing was
           loaded.</p>
@@ -1107,7 +1107,7 @@ status 0</pre>
         <code class="methodname">TransformFOTBuilder<wbr>.failed</code>: a file
         that was asked for and not written is an error of the run that
         no parser and no interpreter counted. The arm of the page
-        backends does not call <code class="function">status_of</code>; it
+        backends does not end in <code class="function">status_of</code>; it
         answers 1 for <code class="property">errors</code> of the builder, 1
         for a file <code class="methodname">PdfFOTBuilder<wbr>.finish</code> could
         not write or, for a PDF without a page
@@ -1458,7 +1458,8 @@ status 0</pre>
         <code class="envar">SCALY_<wbr>POISON</code> set, which
         <code class="function">run</code> and <code class="function">run_kept</code> turn
         into <code class="methodname">Page.enable_<wbr>poison</code>: every page
-        given back is overwritten first, so a read of a frame that is
+        given back is overwritten first
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Section 3.11.3</a>), so a read of a frame that is
         gone fails at once instead of passing by luck.
         <code class="filename">tests/<wbr>run.sh</code> sets the variable for the
         native suites too.</p>
@@ -1685,7 +1686,7 @@ status 0</pre>
         is not a substitute: it is not set where the declaration is
         read from a file, which is the case of every XML document, and
         an entry then matches no name written small. The lookup is the
-        parser's (<a class="xref" href="dev-parser.html">Chapter 5</a>); the rule stands here
+        parser's (<a class="xref" href="dev-parser.html#dev-parser-catalog-names">Section 5.13.2</a>); the rule stands here
         because the case that holds it is the command line's: a catalog
         named with <code class="option"><span class="nb">-c</span></code>, a document type named in it, an
         XML document with a small name, and the element's text as the

@@ -46,7 +46,7 @@
 <li class="section"><a href="dev-grove.html#dev-grove-identity"><span class="label">6.8.5. </span>Ob zwei Knoten ein und derselbe sind, entscheidet, wofür sie stehen</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-two-parents"><span class="label">6.8.6. </span>Ein neuer Weg nach oben wählt zwischen den beiden Elternknoten</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-per-grove"><span class="label">6.8.7. </span>Was zu einem Grove gehört, hängt an seinem Dokumentknoten</a></li>
-<li class="section"><a href="dev-grove.html#dev-grove-copies"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und borgt, was der Parser aufbewahrt</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-copies"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und leiht sich aus, was der Parser aufbewahrt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-grove.html#dev-grove-tests"><span class="label">6.9. </span>Was den Grove sichert</a></li>
@@ -248,8 +248,8 @@
       Dokumentelement, während <code class="literal">origin</code>,
       <code class="literal">grove<span class="nb">-r</span>oot</code> und die Geschwister noch sehen, was
       darüber liegt. So hält es das Original, und zwar mit Absicht;
-      <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> enthält zehn solche Werte
-      für vier Knoten (die Testvorlage <code class="literal">axis1</code>).</p>
+      <code class="filename">tests/<wbr>dazzle/<wbr>grove/</code> enthält zwölf solche Werte
+      für jeden von vier Knoten (die Testvorlage <code class="literal">axis1</code>).</p>
 <p class="para">Für die Geschwister gilt wieder eine eigene Regel: Das
       Dokumentelement hat keine, und die Verarbeitungsanweisungen des
       Prologs sind untereinander Geschwister, nicht aber Geschwister
@@ -462,8 +462,8 @@
         Text in einer anderen Entität weitergeht, wenn ein gelesener
         Block zu Ende war – und wenn der Speicherblock voll ist, in dem es
         das Stück hält. Die Portierung hat keine solchen Blöcke. Damit ihre
-        Stücke bei denselben Zeichen enden, spielt der Builder die
-        Speicherzuteilung des Originals in Zahlen nach: die Größe jeder Art
+        Stücke bei denselben Zeichen enden, spielt der Builder den
+        Allokator des Originals in Zahlen nach: die Größe jeder Art
         von Chunk, wie der Build des Originals sie hat, Blöcke, deren Größe
         bei 8192 Byte beginnt und sich nach jeweils zwanzig Blöcken
         verdoppelt, den Vermerk eines Ursprungs, der alle hundert Chunks kommt
@@ -481,7 +481,8 @@
         (<code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code>: 41
         Stücke, wo das Original 52 hat). Dort stammen die Schnitte des
         Originals aus der Art, wie es liest, und das ahmt der Parser der
-        Portierung nicht Zeichen für Zeichen nach. Der Test fügt auf beiden
+        Portierung nicht Zeichen für Zeichen nach
+        (<a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>). Der Test fügt auf beiden
         Seiten benachbarte Stücke zusammen und verlangt dann dieselben
         Bytes, sodass sich nichts als die Schnitte unterscheiden darf. Und
         er schlägt fehl, falls die beiden Ausgaben je gleich ausfallen,
@@ -565,7 +566,7 @@
         Dokumente.</p>
 </section>
 <section id="dev-grove-copies" class="section">
-<h3 class="title"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und borgt, was der Parser aufbewahrt</h3>
+<h3 class="title"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und leiht sich aus, was der Parser aufbewahrt</h3>
 <p class="para">Ein Ereignis ist fort, sobald <code class="methodname">feed</code>
         zurückkehrt (<a class="xref" href="dev-parser.html#dev-parser-drained">Abschnitt 5.13.7</a>). Der Name eines
         Elements und die Zeichen der Daten werden auf die Speicherseite des
@@ -577,7 +578,8 @@
         Ursprung, auf den ein Fundort zeigt, liegt auf der Speicherseite
         des Laufs. Die Suiten laufen mit <code class="envar">SCALY_<wbr>POISON</code>; damit
         ergibt eine Zeichenkette, die nicht kopiert wurde, schon bei ihrer
-        ersten Verwendung sinnlose Zeichen.</p>
+        ersten Verwendung sinnlose Zeichen
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Abschnitt 3.11.3</a>).</p>
 </section>
 </section>
 <section id="dev-grove-tests" class="section">

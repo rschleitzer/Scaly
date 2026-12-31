@@ -344,7 +344,7 @@
       So folgt der Schreiber dem Dokument in die Datei eines Kapitels
       hinein und wieder heraus, ohne einen Stack: Die Fragmente selbst
       sagen, wem sie gehören. Ein Buch aus fünfzig Dateien bedeutet
-      fünfzig solche Gänge; welcher von ihnen nach einem Tastendruck
+      fünfzig solche Durchläufe; welcher von ihnen nach einem Tastendruck
       nötig ist, ist das Thema von
       <a class="xref" href="dev-source.html#dev-source-touched">Abschnitt 6.7</a>.</p>
 <p class="para"><code class="methodname">Source<wbr>.node_out</code> muss neben dem Knoten
@@ -620,7 +620,7 @@
 <td class="entry">was eine Aufteilung vom Namen verlangt; und die Datei ist in der eigenen Datei des Dokuments deklariert, wo sich der Name ändern lässt (<code class="constant">FS_DECLARED</code>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_<wbr>include</code></td>
-<td class="entry">die Stelle liegt zwischen Elementen (<code class="constant">FS_NOT</code>); die Datei ist nicht schon ein Teil des Dokuments (<code class="constant">FS_IS</code>); sie liegt dort (<code class="constant">FS_MISSING</code>)</td>
+<td class="entry">die Stelle liegt zwischen Elementen (<code class="constant">FS_NOT</code>); der Name liegt unterhalb des Verzeichnisses des Dokuments (<code class="constant">FS_NAME</code>); die Datei ist nicht schon ein Teil des Dokuments (<code class="constant">FS_IS</code>); sie liegt dort (<code class="constant">FS_MISSING</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -651,8 +651,8 @@
       sind, wie sie im Verzeichnis liegen, müssten alle geschrieben
       werden, wegen eines Zeichens in einer von ihnen. Deshalb sagt ein
       Schritt, in welche Datei er geschrieben wird
-      (<code class="methodname">Session<wbr>.touches</code>, erklärt bei den
-      Schritten in <a class="xref" href="dev-session.html">Kapitel 7</a>), und die Quelle
+      (<code class="methodname">Session<wbr>.touches</code>, erklärt unter
+      <a class="xref" href="dev-session.html#dev-session-touched">Abschnitt 7.9.3</a>), und die Quelle
       beantwortet die drei Fragen, die dafür nötig sind:</p>
 <div class="variablelist">
 <dl>
@@ -958,7 +958,7 @@
 </section>
 <section id="dev-source-target" class="section">
 <h3 class="title"><span class="label">6.10.6. </span>Nichts wird angehängt, bevor gefragt ist, welche Datei gerade geschrieben wird</h3>
-<p class="para">Ein einziger Gang durch den Baum bedient jede Datei, deshalb
+<p class="para">Ein einziger Durchlauf durch den Baum bedient jede Datei, deshalb
         vergleicht jede Stelle, die an die Ausgabe anhängt, zuerst
         <code class="property">target</code> mit <code class="property">want</code>:
         <code class="methodname">Source.put</code>,
@@ -974,14 +974,14 @@
         eine Kopie wird <code class="methodname">Source.aim</code> nicht aufgerufen): Ein
         Absatz, der aus der Datei eines Kapitels in die des Buchs
         verschoben wurde, darf den Schreiber nicht in die Datei des
-        Kapitels ziehen. Aus demselben Grund stellt
+        Kapitels ziehen. Aus demselben Grund gibt
         <code class="methodname">Source<wbr>.module_out</code>
-        <code class="property">target</code> zurück, wenn es fertig ist.
+        <code class="property">target</code> den vorigen Wert zurück, wenn es fertig ist.
         <code class="function">test_source_<wbr>files</code> tippt ein Zeichen in die
         dritte von drei Dateien und sichert, dass die beiden anderen
         nicht geändert sind; <code class="filename">tests/<wbr>web/<wbr>files.mjs</code>
-        tut das für hundert Texte („one line of one file“: eine Zeile
-        einer Datei).</p>
+        tut das für jeden Text seiner drei Dokumente („one line of one file“:
+        eine Zeile einer Datei).</p>
 </section>
 <section id="dev-source-whole" class="section">
 <h3 class="title"><span class="label">6.10.7. </span>Was als ein Ganzes geschrieben war, wird ganz erhalten oder gar nicht</h3>
@@ -1031,7 +1031,7 @@
         <code class="constant">FS_FAILED</code> und lässt die Quelle, wie sie war;
         sie führt nicht zu einer falschen Datei auf der Platte. Lassen
         Sie es dabei: Eine Abkürzung, die <code class="property">m_root</code> oder die
-        Fragmente direkt bearbeitet, hat keinen solchen Richter.</p>
+        Fragmente direkt bearbeitet, prüft niemand auf diese Weise.</p>
 <p class="para">Drei Dinge folgen daraus und werden leicht vergessen.</p>
 <div class="itemizedlist">
 <ul>
@@ -1115,8 +1115,8 @@
         <code class="methodname">Session<wbr>.file_<wbr>named</code>, das
         <code class="methodname">Session<wbr>.file_name</code> jeder Datei
         vergleicht – ihren Pfad ohne das Verzeichnis des Dokuments
-        (<code class="methodname">Session<wbr>.from_here</code>). Die Befehle fragen
-        beide. Die Tests unter node sehen den Unterschied nicht: Dort
+        (<code class="methodname">Session<wbr>.from_here</code>). Aufteilung und Umbenennung
+        fragen beide. Die Tests unter node sehen den Unterschied nicht: Dort
         sind die beiden gleich geschrieben. In einer Seite müssen sie es
         nicht sein, und <code class="methodname">Source<wbr>.has_file</code> allein
         sagt dann von einer Datei des Dokuments, sie sei keine.</p>
@@ -1147,7 +1147,7 @@
 </section>
 <section id="dev-source-live" class="section">
 <h3 class="title"><span class="label">6.10.13. </span>Eine Datei, deren Element mit der Referenz auf sie gegangen ist, wird nicht geschrieben</h3>
-<p class="para">Das Löschen eines Kapitels, das eine Datei ist, darf die
+<p class="para"><span id="dev-source-live-indexterm-1" class="indexterm"></span>Das Löschen eines Kapitels, das eine Datei ist, darf die
         Datei auf der Platte nicht leeren: Der Schritt kann
         zurückgenommen werden, und bis dahin ist die Datei einfach kein
         Teil des Dokuments. Deshalb lässt

@@ -151,7 +151,7 @@
       <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>. A chapter has the
       same number on paper and on a screen because one procedure counts
       it; a reference says the same words, an index is filed in the same
-      order.</p>
+      order (<a class="xref" href="dev-index.html#dev-index-order">Section 16.6.1</a>).</p>
 <p class="para">Where the two sides differ in the middle of something shared,
       the shared file calls a procedure that each side defines for
       itself. There are few:</p>
@@ -303,7 +303,7 @@
 </section>
 <section id="dev-html-search" class="section">
 <h2 class="title"><span class="label">22.5. </span>The File of the Search</h2>
-<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>The box searches a file the stylesheets write beside the
+<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>The box (<a class="xref" href="html.html#html-search">Section 17.6.1, “The Box on Every Page” in <cite>User's Guide</cite></a>) searches a file the stylesheets write beside the
       pages (<code class="code">%html<span class="nb">-s</span>earch<span class="nb">-d</span>ata%</code>,
       <code class="filename made">dazy<span class="nb">-i</span>ndex.js</code>). It is written by
       <code class="function">search<span class="nb">-d</span>ata</code> in
@@ -331,10 +331,17 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">index</code>, <code class="literal">books</code></dt>
+<dt class="term"><code class="literal">index</code>, <code class="literal">title</code>,
+          <code class="literal">books</code>, <code class="literal">bookPages</code></dt>
 <dd class="listitem"><p class="para">the address of the index page with the beginning of the
-            names of its entries, and the titles of the books of a
-            set;</p>
+            names of its entries, the title of the document, and the titles
+            of the books of a set with the addresses of their first pages;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">most</code>, <code class="literal">wrap</code></dt>
+<dd class="listitem"><p class="para">how much the box shows at once, and what the script needs to
+            break a long name (<a class="xref" href="dev-html.html#dev-html-plan-thrice">Section 22.8.5</a>);</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -363,8 +370,8 @@
       compared) and <code class="classname">Index</code> (the file read, what is
       found for a text, the pieces of an entry for the eye), and behind
       them the part that makes the box of the link a page has without
-      scripts. Where there is no <code class="literal">document</code> it makes no
-      box and sets <code class="literal">dazySearch</code> with the two classes:
+      scripts. It sets <code class="literal">dazySearch</code> with the two classes,
+      and where there is no <code class="literal">document</code> it makes no box:
       that is how the test runs it under node.</p>
 </section>
 <section id="dev-html-code" class="section">
@@ -378,7 +385,8 @@
       keyword, <code class="literal">n</code> a number or a constant, and for
       markup <code class="literal">t</code>, <code class="literal">a</code>,
       <code class="literal">e</code> and <code class="literal">d</code>. The style sheet
-      gives each class a colour, light and dark.</p>
+      gives each class a colour, light and dark
+      (<a class="xref" href="html.html#html-colours">Section 17.4.2, “The Words of a Listing in Colours” in <cite>User's Guide</cite></a>).</p>
 <p class="para">Of markup, <code class="literal">t</code> is the name of a tag,
       <code class="literal">a</code> the name of an attribute,
       <code class="literal">e</code> a reference, and <code class="literal">d</code> what
@@ -394,7 +402,7 @@
       That is why a listing of hints and a listing of a DTD are not one
       flat colour; <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
       holds a listing of each kind piece by piece.</p>
-<p class="para">The reader knows no grammar. A language is one line of the
+<p class="para"><span id="dev-html-code-indexterm-2" class="indexterm"></span>The reader knows no grammar. A language is one line of the
       table <code class="code">%html<span class="nb">-c</span>ode-<wbr>languages%</code>: its names, what begins a
       comment that ends with its line, pairs that open and close a
       comment, the characters that quote a string, the characters that
@@ -811,7 +819,7 @@
         the text of a page with colours against the same page set with
         <code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code> off. The pages of this book are
         the larger test, since every listing in it says its language
-        (<a class="xref" href="dev-books.html">Chapter 25</a>); a listing without one has no
+        (<a class="xref" href="dev-books.html#dev-books-listings">Section 25.3.5</a>); a listing without one has no
         colours on the site, and nothing fails.</p>
 </section>
 </section>

@@ -122,7 +122,7 @@
 <p class="para">Nicht alles auf einer Seite ist eine Stelle, und nicht jedes
       Zeichen hat eine. Text, den das Dokument nicht hat (die Nummer
       eines Listenpunkts, eine Seitenzahl, der Trennstrich eines
-      getrennten Wortes, das Zeichen, das ein Stylesheet dort setzt, wo
+      getrennten Worts, das Zeichen, das ein Stylesheet dort setzt, wo
       es eine Zeile eines Listings umbricht), steht in
       <code class="property">others</code> einer Zeile, und darin liegt nie eine
       Kante. Ein Zeichen, das kein Textlauf setzt (der Leerraum, an dem
@@ -170,9 +170,9 @@
 <p class="para">Die zweite Schicht ist das, was sich nur über Seiten hinweg
       sagen lässt, und sie wird jedes Mal aus den Teilen neu
       entschieden: die Zeilen in einem einzigen Array, die
-      Tabellenzeilen einer Tabelle, welche Zeile ein leeres Element
+      Tabellenzeilen, welche Zeile ein leeres Element
       hält, wenn mehrere es könnten, und vor allem, welches Vorkommen
-      eines Textes seine Stelle ist.</p>
+      eines Texts seine Stelle ist.</p>
 <p class="para"><span id="dev-geometry-making-indexterm-2" class="indexterm"></span>Ein Titel steht in seiner Überschrift, im Inhaltsverzeichnis, in
       einem Kolumnentitel und in einem Verweis auf ihn, und die
       Satzmaschine meldet für jedes davon einen Textlauf. Das Dokument
@@ -418,7 +418,7 @@
             gemeint ist die Seite, wie man sie sieht.
             <code class="methodname">Geometry<wbr>.line_<wbr>vertical</code> geht über
             <code class="methodname">Geometry.#beyond</code>: von der letzten
-            Zeile des Textes einer Seite zur ersten des Textes der
+            Zeile des Texts einer Seite zur ersten des Texts der
             nächsten Seite, nicht in die Fußnoten darunter, und aus
             einer Fußnote heraus so, wie das Dokument weitergeht.</p>
 </li>
@@ -491,10 +491,10 @@
 <td class="entry">ist so hoch wie die Zeile neben ihr, und das kann die einer Überschrift sein; der Editor sucht dann nach einer Zeile eines gleichartigen Absatzes (<a class="xref" href="dev-editor.html#dev-editor-caret">Abschnitt 12.3</a>)</td>
 </tr>
 <tr class="row"><td class="entry">zehn: Größe, Grundlinie, wie gesetzt wird, und die Höhe der Zeile</td>
-<td class="entry">hat diese Höhe und Grundlinie, in <code class="property">sized</code> wahr und in <code class="property">shape</code> <code class="literal">{ size, baseline, how }</code> für den Strich der Schreibmarke</td>
+<td class="entry">hat diese Höhe und Grundlinie; <code class="property">sized</code> ist wahr, und <code class="property">shape</code> ist <code class="literal">{ size, baseline, how }</code> für den Strich der Schreibmarke</td>
 </tr>
 <tr class="row"><td class="entry">eine elfte, 1</td>
-<td class="entry">hat in <code class="property">over</code> wahr: Die Zeile hat auf dieser Seite keinen Raum, und ein getipptes Zeichen beginnt die nächste Seite. Die Satzmaschine meldet das, wenn der Absatz ohne Inhalt eine Seitenfolge auf einer vollen Seite beendet und wenn er vor etwas steht, das niedriger als eine Zeile ist und für das die Seite noch Raum hat; sie erzeugt für den Absatz keine Seite</td>
+<td class="entry">bei ihr ist <code class="property">over</code> wahr: Die Zeile hat auf dieser Seite keinen Raum, und ein getipptes Zeichen beginnt die nächste Seite. Die Satzmaschine meldet das, wenn der Absatz ohne Inhalt eine Seitenfolge auf einer vollen Seite beendet und wenn er vor etwas steht, das niedriger als eine Zeile ist und für das die Seite noch Raum hat; sie erzeugt für den Absatz keine Seite</td>
 </tr>
 </tbody>
 </table>
@@ -662,7 +662,7 @@
         (<code class="literal">{ file, line, character, mode, kind, within }</code>),
         bevor sie vergleichen oder antworten. Die Datei ist so
         angegeben, wie der Parser der Satzmaschine die Entität
-        aufgelöst hat, und die Zeile ist eine Zeile des Textes, den die
+        aufgelöst hat, und die Zeile ist eine Zeile des Texts, den die
         Satzmaschine bekommen hat; was ein Bedienfeld neben den Seiten
         daraus macht, steht in <a class="xref" href="dev-sheet.html">Kapitel 17</a>.
         <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> sichert beide

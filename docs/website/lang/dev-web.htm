@@ -773,7 +773,7 @@ console.log(answer.value, answer.status);</code></pre>
 <section id="dev-web-compiler-side" class="section">
 <h3 class="title"><span class="label">16.4.1. </span>No JIT: An Entry Is a Side Module</h3>
 <p class="para"><span id="dev-web-compiler-side-indexterm-1" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-2" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-3" class="indexterm"></span>Natively <b class="command">scal<span class="nb">y r</span>un</b> and every entry of the
-        REPL go through LLVM's JIT. A WebAssembly module cannot make
+        REPL go through LLVM's JIT (<a class="xref" href="dev-emitter.htm#dev-emitter-jit">Section 10.5</a>). A WebAssembly module cannot make
         code and jump into it, so the compiler built for this target has
         none. The Scaly sources are the same for both and ask by a
         call: <code class="function">scalyc_<wbr>has_jit</code> answers 0 there. Where it
@@ -1307,7 +1307,7 @@ http://localhost:8791/</pre>
 </section>
 <section id="dev-web-must-memory" class="section">
 <h3 class="title"><span class="label">16.8.7. </span>A Page That Runs a Program Again Keeps Its Memory</h3>
-<p class="para">A browser sets the whole maximum of a shared memory aside
+<p class="para"><span id="dev-web-must-memory-indexterm-1" class="indexterm"></span>A browser sets the whole maximum of a shared memory aside
         when it is made, and gives the address space back late. A page
         that makes a new memory for every run has none left after some
         runs: the next is made smaller, and the program runs out of

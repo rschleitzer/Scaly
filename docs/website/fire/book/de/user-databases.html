@@ -315,7 +315,7 @@ p1|2|275|DELETE
       Lesen der Ressource beantwortet er mit 410, ihre Versionen lassen
       sich weiterhin lesen, und wenn unter der ID wieder geschrieben wird,
       geht es mit der nächsten Versionsnummer weiter
-      (<a class="xref" href="user-rest.html">Kapitel 2</a>). Jede der drei Anfragen war eine
+      (<a class="xref" href="user-rest.html#user-rest-delete">Abschnitt 2.6</a>). Jede der drei Anfragen war eine
       Transaktion der Datenbank: Die Zeile der Ressource, die Kopie in der
       Historie und die Suchzeilen werden zusammen geschrieben oder gar
       nicht.</p>
@@ -593,7 +593,8 @@ b1|1|Hello, fire!</pre>
       <code class="uri"><span class="nb">/a</span>dmin</code> und <code class="uri"><span class="nb">/p</span>urgeschema</code>, und der Server
       beantwortet sie, wenn die Arbeit getan ist, mit einem
       OperationOutcome vom Schweregrad
-      <code class="literal">information</code>.</p>
+      <code class="literal">information</code> (<code class="literal">warning</code>, wenn beim
+      Neuladen der Anfangsdaten etwas gescheitert ist).</p>
 <aside class="warning" role="alert">
 <p class="title">Warnung</p>
 <p class="para"><span id="user-databases-upkeep-indexterm-3" class="indexterm"></span>Bei
@@ -603,7 +604,7 @@ b1|1|Hello, fire!</pre>
         entfernen, ihre gelöschten Daten endgültig löschen oder eine
         Version zurücknehmen. Der Server ist dafür gedacht, hinter etwas
         zu stehen, das entscheidet, wer anfragen darf
-        (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>). Sorgen Sie dafür, dass
+        (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>). Sorgen Sie dafür, dass
         das, was davor steht, <code class="uri"><span class="nb">/a</span>dmin</code> und
         <code class="uri"><span class="nb">/p</span>urgeschema</code> denen vorbehält, die die Datenbank
         pflegen.</p>
@@ -643,7 +644,7 @@ b1|1|Hello, fire!</pre>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
               <code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
-<td class="entry">lädt die Anfangsdaten: <a class="xref" href="user-loading.html">Kapitel 7</a></td>
+<td class="entry">lädt die Anfangsdaten: <a class="xref" href="user-loading.html#user-loading-seed">Abschnitt 7.5</a></td>
 </tr>
 </tbody>
 </table>
@@ -843,7 +844,7 @@ sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type =
         Server wie zuvor, doch eine Suche liest dann ganze Tabellen.
         Gedacht ist das deshalb für das Laden in eine Datenbank, in der
         währenddessen niemand sucht; was es in einem kleinen Versuch
-        gespart hat, steht in <a class="xref" href="user-loading.html">Kapitel 7</a>. Beide
+        gespart hat, steht in <a class="xref" href="user-loading.html#user-loading-long">Abschnitt 7.7</a>. Beide
         Anfragen nehmen die Namen der Indizes aus dem Schema, das der
         Server in sich trägt: Einen von Hand angelegten Index lassen sie
         unangetastet.</p>

@@ -435,7 +435,8 @@
         (<command>scaly build</command>),
         which files a target takes is decided in one place,
         <methodname>tool.select_native</methodname> in
-        <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>,
+        <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>
+        (<xref linkend="dev-packages-native-files"/>),
         and by the files' <emphasis>names</emphasis>: a file ending in
         <filename role="made">.c</filename>, <filename role="made">.S</filename> or
         <filename role="made">.s</filename> is a native file of its package; the
@@ -526,7 +527,7 @@
         emitter writes,
         which calls the same <function>scaly_panic_oob</function> the
         containers call.</para>
-      <para><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>The other three stand where the operation itself has no
+      <para><indexterm><primary>division by zero</primary></indexterm><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>The other three stand where the operation itself has no
         answer. <methodname>Emitter.emit_divisor_check</methodname> asks a
         divisor whether it is zero, the lanes of a vector all at once:
         arm64 answers 0
@@ -582,7 +583,7 @@
         returns 0 where no catch point stands and does not return at all
         where one does. Only then does it write its message and call
         <function>exit</function> with the status. A helper therefore
-        never returns to its caller, whichever way it leaves. An eighth
+        never returns to its caller, whichever way it leaves. A ninth
         helper in the same file, <function>scaly_panic_string</function>,
         is for a failure that is not caught
         (<xref linkend="dev-runtime-failure-kinds"/>): it counts, writes
@@ -609,7 +610,7 @@
 
     <section xml:id="dev-runtime-failure-kinds">
       <title>The Kinds, Their Statuses and What Stays Deadly</title>
-      <para><indexterm significance="preferred"><primary>exit status</primary><secondary>of a failure at run time</secondary></indexterm><indexterm significance="preferred"><primary><classname>RuntimeFault</classname></primary></indexterm>Seven kinds can be caught. Each is a variant of the union
+      <para><indexterm significance="preferred"><primary>exit status</primary><secondary>of a failure at run time</secondary></indexterm><indexterm significance="preferred"><primary><classname>RuntimeFault</classname></primary></indexterm>Eight kinds can be caught. Each is a variant of the union
         <classname>RuntimeFault</classname> in
         <filename>packages/scaly/0.2.1/scaly/memory/runtime.scaly</filename>,
         with a record that says what the check saw.</para>
@@ -784,7 +785,7 @@
         failure carries — a kind, a status, a static string and two
         numbers. The head of the chain, <code>scaly_catch_top</code>, is
         thread-local there. A helper's jump function
-        (<function>scaly_panic_jump</function> and its six siblings,
+        (<function>scaly_panic_jump</function> and its seven siblings,
         one a kind) looks at the head: none, and it returns 0; one, and
         it writes the kind, the status and the words into the frame and
         jumps.</para>
@@ -1620,9 +1621,11 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <listitem>
           <para>The fixtures named <filename role="made">trap_…</filename>: each
             check ending the process with its status and message. Those
-            named <filename role="made">try_…</filename>: six of the eight kinds
+            named <filename role="made">try_…</filename>: five of the eight kinds
             caught (a refused resource and a deadlock are with the
-            fibers), by an arm and by an <code>else</code>, with the
+            fibers, a division by zero is in
+            <filename>tests/regress/division_ok.scaly</filename>), by an
+            arm and by an <code>else</code>, with the
             record's fields, the catcher's locals and the regions
             afterwards.
             <filename>tests/regress/panic_caught.scaly</filename> and

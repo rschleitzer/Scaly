@@ -143,7 +143,7 @@
       <code class="function">open_page</code>, <code class="function">make_room</code>,
       <code class="function">new_page</code>, <code class="function">settle_<wbr>notes</code>
       -- and leaves what happens inside them to
-      <a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-flow">Section 13.5</a>, <a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>,
       <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a> and
       <a class="xref" href="dev-layout.html#dev-layout-notes">Section 13.9</a>.</p>
 </section>
@@ -498,7 +498,7 @@
         <code class="constant">PN_PARAGRAPH</code>, gives it the display
         characteristics of its call (<code class="function">display</code>:
         space before and after, the keeps, the breaks -- all of them
-        <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a>) and opens it. Its
+        <a class="xref" href="dev-layout.html#dev-layout-tree">Section 13.1</a>) and opens it. Its
         <code class="property">element</code> is the element whose rule is being
         carried out in the initial mode, the top of
         <code class="property">node_elements</code>; for one processed in
@@ -1253,7 +1253,7 @@
       <code class="property">past</code>. That call adds the space pending before the
       line to <code class="property">y</code>, puts the marks that waited and
       notes what must stay with the next block
-      (<a class="xref" href="dev-layout.html#dev-layout-areas">Section 13.6</a>); when it returns,
+      (<a class="xref" href="dev-layout.html#dev-layout-flow">Section 13.5</a>); when it returns,
       <code class="property">y</code> is the top of the line. Then the line is placed within its room:</p>
 <div class="itemizedlist">
 <ul>
@@ -1294,7 +1294,7 @@
       line once more with an <code class="property">x</code> that grows, and
       writes operations into <code class="property">ops</code>
       (<code class="function">op</code>: a kind, x, y and six operands;
-      <a class="xref" href="dev-layout.html">Chapter 13</a> has the operations as a whole):</p>
+      <a class="xref" href="dev-layout.html#dev-layout-ops">Section 13.2</a> has the operations as a whole):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -1938,8 +1938,8 @@
         to choose. <code class="function">ends_in_word</code> therefore repeats
         the search of <code class="function">part_word</code>: the same walk
         from the start of the line, stopped by the same atoms, to the
-        first one that runs over. The two loops are written twice and
-        must stay alike. Where they differ, a line is given room for a
+        first one that runs over. The loop is written twice, and the
+        two must stay alike. Where they differ, a line is given room for a
         sign and then ends elsewhere, or is parted with no room left
         for the sign it then gets, and that sign stands in the margin.
         In <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> every line of

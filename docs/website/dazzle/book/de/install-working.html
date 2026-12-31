@@ -104,8 +104,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf -o hello.pdf -d hello.dsl x
 <p class="para">(<code class="literal">DAZZLE_<wbr>FONTS=</code> am Anfang hält die Schriften
       des Rechners aus diesem Lauf heraus, damit er auf jedem Rechner
       gleich ausfällt; davon handelt
-      <a class="xref" href="install-working.html#install-working-fonts">Abschnitt 3.3</a>.) An dieser Stelle beginnt
-      der Lehrgang im <cite class="citetitle">Benutzerhandbuch</cite>
+      <a class="xref" href="install-working.html#install-working-fonts">Abschnitt 3.3</a>.) Hier setzt
+      der Lehrgang im <cite class="citetitle">Benutzerhandbuch</cite> an
       (<a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </section>
 <section id="install-working-kept" class="section">
@@ -173,7 +173,7 @@ $ <kbd class="userinput">HOME="$PWD/home" dazzle -t sgml -d count.dsl xml.dcl ca
       Serif, und entsprechend für die serifenlosen Schriften und die
       Schreibmaschinenschriften (<a class="xref" href="fonts.html#fonts-fallback">Abschnitt 19.3, „Wenn die Familie fehlt“ im Buch <cite>Benutzerhandbuch</cite></a>). Und
       wenn auch davon keine vorhanden ist, setzt sie in den
-      Standardschriften, die jedes Leseprogramm für PDF hat, Times,
+      Standardschriften, die jeder PDF-Reader hat, Times,
       Helvetica und Courier, ohne etwas einzubetten und ohne ein Wort
       darüber. Ein macOS oder ein Windows hat aus jeder Reihe die erste
       Familie. Ein Linux, wie es auf einem Server installiert wird, hat
@@ -300,8 +300,8 @@ A card: 6 characters</pre>
 <p class="para"><span id="ix.install-working-encodings.1" class="indexterm"></span>Ohne andere Angabe liest der Parser eine Datei als Folge
       einzelner Bytes. Ein Dokument in UTF-8, das sich auf ASCII
       beschränkt, übersteht das unbeschadet. Das erste Zeichen jenseits
-      von ASCII übersteht es nicht: Es besteht aus zwei oder drei Bytes
-      und wird als zwei oder drei Zeichen gelesen, von denen manche in
+      von ASCII übersteht es nicht: Es besteht aus zwei bis vier Bytes
+      und wird als ebenso viele Zeichen gelesen, von denen manche in
       einem Dokument gar nicht vorkommen dürfen. Der Gruß hat drei solche
       Zeichen:</p>
 <pre class="programlisting">
@@ -318,7 +318,7 @@ dazzle:greeting.xml:5:20:E: non SGML character number 147
 Grüße – the engine is installed: 35 characters
 status 1</pre>
 <p class="para">In einem Terminal sieht der Text richtig aus, weil die Bytes
-      hinausgegangen sind, wie sie hereinkamen, und trotzdem ist er
+      so hinausgegangen sind, wie sie hereinkamen, und trotzdem ist er
       falsch: Die Satzmaschine hat 35 Zeichen gezählt, der Text hat aber 31,
       und ein Backend, das Seiten setzt, hätte jedes Byte als ein Zeichen
       gesetzt. Die Variable <span id="install-working-encodings-indexterm-2" class="indexterm"></span><code class="literal">SP_ENCODING</code> nennt die

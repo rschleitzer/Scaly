@@ -189,8 +189,9 @@ Content-Length: 0</pre>
       definiert: Sie holen Werte, die eine Eingabe vervollständigen, stellen
       eine gelöschte Ressource wieder her, nehmen eine Version zurück,
       übernehmen eine Version unverändert oder nennen die Suchparameter
-      eines Typs. <a class="xref" href="user-bundles.html">Kapitel 4</a> und
-      <a class="xref" href="user-search.html">Kapitel 3</a> beschreiben sie. Außerhalb von
+      eines Typs. <a class="xref" href="user-bundles.html">Kapitel 4</a>,
+      <a class="xref" href="user-search.html">Kapitel 3</a> und
+      <a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a> beschreiben sie. Außerhalb von
       <code class="literal"><span class="nb">/f</span>ire</code> gibt es Seiten für einen Browser
       (<a class="xref" href="user-pages.html">Kapitel 5</a>) und Anfragen für alle, die die
       Datenbank pflegen (<a class="xref" href="user-databases.html">Kapitel 6</a>).</p>
@@ -203,7 +204,7 @@ Content-Length: 0</pre>
 </section>
 <section id="user-overview-formats" class="section">
 <h2 class="title"><span class="label">1.3. </span>Formate</h2>
-<p class="para"><span id="user-overview-formats-indexterm-1" class="indexterm"></span><span id="user-overview-formats-indexterm-2" class="indexterm"></span>Der Server <em class="emphasis">liest</em> JSON und nichts anderes. Der
+<p class="para"><span id="user-overview-formats-indexterm-1" class="indexterm"></span><span id="user-overview-formats-indexterm-2" class="indexterm"></span><span id="user-overview-formats-indexterm-3" class="indexterm"></span>Der Server <em class="emphasis">liest</em> JSON und nichts anderes. Der
       Rumpf einer Anfrage gilt als JSON, gleich, was ihr
       <code class="literal">Content<span class="nb">-T</span>ype</code> angibt – die Kopfzeile wird nicht
       beachtet –, und eine Ressource in XML wird mit
@@ -651,7 +652,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">400<span id="user-overview-errors-indexterm-3" class="indexterm"></span></td>
 <td class="entry"><code class="literal">invalid</code>, <code class="literal">structure</code>, <code class="literal">required</code></td>
-<td class="entry">die Anfrage kann so, wie sie ist, nicht ausgeführt werden: kein JSON, ein anderer Typ oder eine andere ID als in der Adresse, eine Ressource, die nicht gültig ist, eine Suche, die der Server nicht versteht, eine bedingte Anfrage ohne Kriterium oder mit einem, das sich nicht anwenden lässt, ein Patch, der sich nicht anwenden lässt. (<code class="literal">required</code>: eine Transaktion mit einer Ressource, der ein erforderlicher Member fehlt, und eine Anfrage nach Werten zum Vervollständigen, die keinen Parameter nennt – <a class="xref" href="user-bundles.html">Kapitel 4</a>. Zwei weitere Codes kommen mit diesem Status: <code class="literal">not<span class="nb">-s</span>upported</code>, wenn gelöschte Ressourcen eines unbekannten Typs wiederhergestellt werden sollen, und <code class="literal">exception</code>, mit PostgreSQL, bei einem Binary, dessen Daten kein base64 sind.)</td>
+<td class="entry">die Anfrage kann so, wie sie ist, nicht ausgeführt werden: kein JSON, ein anderer Typ oder eine andere ID als in der Adresse, eine Ressource, die nicht gültig ist, eine Suche, die der Server nicht versteht, eine bedingte Anfrage ohne Kriterium oder mit einem, das sich nicht anwenden lässt, ein Patch, der sich nicht anwenden lässt. (<code class="literal">required</code>: eine Transaktion mit einer Ressource, der ein erforderlicher Member fehlt, und eine Anfrage nach Werten zum Vervollständigen, die keinen Parameter nennt – <a class="xref" href="user-bundles.html">Kapitel 4</a>. Ein weiterer Code kommt mit diesem Status: <code class="literal">not<span class="nb">-s</span>upported</code>, wenn gelöschte Ressourcen eines unbekannten Typs wiederhergestellt werden sollen.)</td>
 </tr>
 <tr class="row"><td class="entry">403</td>
 <td class="entry"><code class="literal">forbidden</code></td>
@@ -677,9 +678,13 @@ Content-Length: 239
 <td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code>, <code class="literal">conflict</code></td>
 <td class="entry">ein bedingtes Anlegen oder Aktualisieren, dessen Suche mehr als eine Ressource findet; <code class="literal">conflict</code>: eine Aktualisierung mit <code class="literal">If<span class="nb">-M</span>atch</code> unter einer ID, die es nicht gibt, oder eine bedingte, deren Suche nichts findet</td>
 </tr>
+<tr class="row"><td class="entry">413</td>
+<td class="entry">–</td>
+<td class="entry">der Rumpf der Anfrage ist größer als 16 MiB; die Antwort hat keinen Rumpf (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry">500<span id="user-overview-errors-indexterm-8" class="indexterm"></span></td>
 <td class="entry"><code class="literal">exception</code></td>
-<td class="entry"><code class="literal">An unexpected internal error occurred.</code> (Ein unerwarteter interner Fehler ist aufgetreten.) – im Server ist etwas schiefgegangen, wofür er keine bessere Antwort hat</td>
+<td class="entry"><code class="literal">An unexpected internal error occurred.</code> (Ein unerwarteter interner Fehler ist aufgetreten.) – im Server ist etwas schiefgegangen, wofür er keine bessere Antwort hat. (Mit PostgreSQL auch ein Binary, das importiert wird und dessen Daten kein base64 sind, mit eigenem Wortlaut: <a class="xref" href="user-bundles.html#user-bundles-import">Abschnitt 4.11</a>.)</td>
 </tr>
 <tr class="row"><td class="entry">503<span id="user-overview-errors-indexterm-9" class="indexterm"></span></td>
 <td class="entry"><code class="literal">transient</code></td>
@@ -719,7 +724,7 @@ Content-Length: 162
 </section>
 <section id="user-overview-metadata" class="section">
 <h2 class="title"><span class="label">1.6. </span>Das CapabilityStatement</h2>
-<p class="para"><span id="user-overview-metadata-indexterm-1" class="indexterm"></span><span id="user-overview-metadata-indexterm-2" class="indexterm"></span><span id="user-overview-metadata-indexterm-3" class="indexterm"></span><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> wird mit einem
+<p class="para"><span id="user-overview-metadata-indexterm-1" class="indexterm"></span><span id="user-overview-metadata-indexterm-2" class="indexterm"></span><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> wird mit einem
       CapabilityStatement beantwortet: mit dem, was der Server über sich
       selbst sagt. Es entsteht aus dem Modell, wenn der Server erzeugt wird,
       und ist bei jeder Anfrage derselbe Text – etwa 124 kB JSON in einer

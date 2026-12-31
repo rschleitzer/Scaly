@@ -51,7 +51,7 @@
 <li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.8. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-memo-end"><span class="label">8.10.9. </span>Ein Memo gilt als gefüllt, wo die Referenz es füllt, und das ist meist am Ende</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.10. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben die ganze Variante</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-tuple-target"><span class="label">8.10.12. </span>Woraus ein Tupel besteht, wird sein Ziel gefragt</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-ternary"><span class="label">8.10.13. </span>Der Ternary der Referenz ist hier ein bool, und was nur angenommen wurde, wird gezählt</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-relation-cache"><span class="label">8.10.14. </span>Eine Zeile im Cache der Relation sagt auch, was der Vergleich nebenbei gemeldet hat</a></li>
@@ -96,7 +96,7 @@
 <p class="para">Niemand liest die dritte Datei von der ersten bis zur letzten Zeile.
     Dieses Kapitel sagt, was der Binder am Baum hinterlässt, was der
     Flussgraph ist und welche Fragen die Tabelle des Programms beantwortet.
-    Dann gibt es eine Karte des Checkers: wie die Datei geordnet ist, welche
+    Danach folgt eine Karte des Checkers: wie die Datei geordnet ist, welche
     Records der Checker führt und wie diese abgelegt sind, wie eine Diagnose
     entsteht und wie sich ein Konstrukt meldet, das nicht portiert ist. Der
     Baum selbst, seine Knoten und der Durchlauf durch die Kinder eines
@@ -130,7 +130,7 @@
             Name, den der Binder erfindet (<code class="literal">__type</code>, der
             Name eines privaten Members), beginnt mit dem Byte 0xFE, das
             kein gültiges UTF-8 ist, sodass kein Quelltext ihn schreiben
-            kann. Die Bytes sind geborgt: Sie liegen im Quelltext oder in
+            kann. Die Bytes sind ausgeliehen: Sie liegen im Quelltext oder in
             einem Puffer, den der Binder auf seiner eigenen Speicherseite
             gebaut hat. Die erste Deklaration ist das Feld
             <code class="property">declaration</code>;
@@ -157,7 +157,7 @@
             und ein Symbol) stehen in der Reihenfolge, in der sie
             hinzugekommen sind; eine Tabelle mit bis zu
             <code class="constant">SymbolTableSmallMax</code> Einträgen wird in
-            dieser Reihenfolge durchsucht, eine größere über einen Index mit
+            dieser Reihenfolge durchsucht, eine größere mithilfe eines Index mit
             offener Adressierung über den Hashes der Namen
             (<code class="function">hash_name</code>). Eine Tabelle wächst in Blöcken
             (<code class="classname">SymbolChunk</code>); sobald ein Eintrag in der
@@ -439,7 +439,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </section>
 <section id="dev-checker-program" class="section">
 <h2 class="title"><span class="label">8.3. </span>Das Programm: eine Tabelle von Dateien und ein Resolver</h2>
-<p class="para"><span id="dev-checker-program-indexterm-1" class="indexterm"></span><span id="dev-checker-program-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
+<p class="para"><span id="dev-checker-program-indexterm-1" class="indexterm"></span><span id="dev-checker-program-indexterm-2" class="indexterm"></span><span id="dev-checker-program-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
       enthält zwei Records und was diese brauchen.</p>
 <p class="para"><code class="classname">ProgramFiles</code> ist die Tabelle der Dateien
       einer Kompilierung und zugleich das Dateisystem, das der Resolver
@@ -503,7 +503,7 @@ f 79 107 109 3 -1 -1 -1</pre>
       Antwort in einem <code class="classname">ResolutionMemo</code> auf, dessen
       Schlüssel die importierende Datei, der Name und der Modus sind; so
       wird ein Name nur einmal aufgelöst.</p>
-<p class="para"><span id="dev-checker-program-indexterm-3" class="indexterm"></span>Was
+<p class="para"><span id="dev-checker-program-indexterm-4" class="indexterm"></span>Was
       diese Datei nicht enthält, ist das Programm, wie es ein
       <b class="command">tsc</b> kennt. Welche Dateien zu einer Kompilierung
       gehören – die Ausgangsdateien, was sie importieren, die
@@ -521,7 +521,7 @@ f 79 107 109 3 -1 -1 -1</pre>
       lässt sich daher kompilieren, ohne dass es eine Kommandozeile kennt,
       und ein Dump-Programm kann eine einzelne Datei ganz ohne Tabelle
       prüfen.</p>
-<p class="para"><span id="dev-checker-program-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
+<p class="para"><span id="dev-checker-program-indexterm-5" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
       geht den umgekehrten Weg: von einer Datei zu dem Namen, unter dem eine
       andere Datei sie importieren würde. Portiert ist das Paket
       <code class="code">modulespecifiers</code> der Referenz, soweit ein einziger
@@ -756,9 +756,9 @@ f 79 107 109 3 -1 -1 -1</pre>
       Verteiler –, nennt der Kommentar über den Stücken die Funktion der
       Referenz; eine Suche nach dem Go-Namen in den Kommentaren findet sie
       also. Die meisten Methoden sind <code class="code">procedure</code>s, weil sie den
-      Checker ändern, an dem sie aufgerufen werden; bei einer, die als
+      Checker ändern, für den sie aufgerufen werden; bei einer, die als
       <code class="code">function</code> deklariert ist, hat der Compiler geprüft, dass
-      sie rein ist (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+      sie rein ist (<a class="xref" href="dev-memory.html#dev-memory-purity">Abschnitt 5.4</a>).</p>
 <p class="para">Die Kommentare sind lang, und viele beziehen sich auf einen
       früheren Stand der Datei: Ein Kommentar kann sagen, was ein Stück
       nicht tat, als es portiert wurde, und einen Absatz weiter unten, dass
@@ -792,7 +792,7 @@ f 79 107 109 3 -1 -1 -1</pre>
             <code class="property">alias_<wbr>type_<wbr>arguments</code>) und seine Nutzdaten
             <code class="property">data</code>. In der Referenz sind die Nutzdaten
             ein Interface mit einem Struct für jede Art von Typ; hier sind
-            sie die Union <code class="classname">TypeData</code> mit einem Zweig je
+            sie die Union <code class="classname">TypeData</code> mit einer Variante je
             Art: <code class="literal">None</code> für einen intrinsischen Typ, der
             nur seinen Namen trägt, dann <code class="literal">Interface</code>,
             <code class="literal">Reference</code>, <code class="literal">TypeParameter</code>,
@@ -801,7 +801,7 @@ f 79 107 109 3 -1 -1 -1</pre>
             <code class="literal">Intersection</code>, <code class="literal">Index</code>,
             <code class="literal">IndexedAccess</code>,
             <code class="literal">Conditional</code> und die übrigen. Eine Union ist
-            so breit wie ihr breitester Zweig; deshalb werden die großen
+            so breit wie ihre breiteste Variante; deshalb werden die großen
             Nutzdaten (<code class="classname">InterfaceTypeData</code>,
             <code class="classname">UnionTypeData</code>,
             <code class="classname">ConditionalTypeData</code> und drei weitere) als
@@ -816,8 +816,8 @@ f 79 107 109 3 -1 -1 -1</pre>
             Record <code class="classname">TypeAlias</code> mit einem Symbol und
             dessen Typargumenten, wie es die Routinen der Referenz tun; am
             Typ sind es die zwei Fächer, und
-            <code class="methodname">Checker<wbr>.set_<wbr>type_<wbr>alias</code> schreibt das
-            eine in das andere, wo die Referenz
+            <code class="methodname">Checker<wbr>.set_<wbr>type_<wbr>alias</code> überträgt die
+            eine Form in die andere, wo die Referenz
             <code class="code">t.alias = alias</code> zuweist. Der Alias gehört zum
             Schlüssel der Tabellen für Unions, Intersections und
             Indexed-Access-Typen
@@ -834,7 +834,7 @@ f 79 107 109 3 -1 -1 -1</pre>
             Literaltyp gibt es für seinen Wert nur einmal: Die
             String-Literaltypen stehen im Array
             <code class="property">string_<wbr>literal_<wbr>types</code>, zu dem ein Index mit
-            offener Adressierung über dem Hash des Textes gehört
+            offener Adressierung über dem Hash des Texts gehört
             (<code class="function">get_string_<wbr>literal_type</code>), die
             Zahl-Literaltypen ebenso über den Bits der Zahl. Eine Union gibt
             es für ihre Bestandteile nur einmal:
@@ -928,13 +928,13 @@ f 79 107 109 3 -1 -1 -1</pre>
             <code class="code">TypeMapper</code> der Referenz ist ein Interface mit einer
             Implementierung für jede Art, Typparameter auf Typen abzubilden.
             Hier ist er die Union <code class="classname">TypeMapperData</code> mit
-            einem Zweig für jede davon (<code class="literal">Simple</code>,
+            einer Variante für jede davon (<code class="literal">Simple</code>,
             <code class="literal">Array</code>, <code class="literal">Deferred</code>,
             <code class="literal">Merged</code>, <code class="literal">Composite</code>,
             <code class="literal">Inference</code> und drei weitere), eingehüllt in
             den Record <code class="classname">TypeMapper</code>, damit man ihn als
             Referenz halten kann; einen Mapper anzuwenden ist ein
-            <code class="code">choose</code> über die Zweige.
+            <code class="code">choose</code> über die Varianten.
             <code class="function">instantiate_type</code> nimmt einen Typ und einen
             Mapper.</p>
 </dd>
@@ -964,7 +964,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </section>
 <section id="dev-checker-diagnostics" class="section">
 <h2 class="title"><span class="label">8.6. </span>Wie eine Diagnose entsteht</h2>
-<p class="para"><span id="dev-checker-diagnostics-indexterm-1" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-2" class="indexterm"></span>Eine
+<p class="para"><span id="dev-checker-diagnostics-indexterm-1" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-2" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-3" class="indexterm"></span>Eine
       Diagnose besteht aus einer Position, einem Ende und einem Code, und
       einiges Weitere kann an ihr hängen. Der Record ist <code class="classname">Diagnostic</code>
       in <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>:
@@ -1130,7 +1130,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       die Speicherzellen nach den Optionen einer Kompilierung belegt, und
       alles, was zwischen dieser Methode und dem Einstieg des Programms
       liegt, eine Liste von <code class="code">mutable</code>-Namen, die so lang ist wie
-      ein Absatz (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+      ein Absatz (<a class="xref" href="dev-memory.html#dev-memory-clause">Abschnitt 5.6.8</a>).</p>
 <p class="para">Die Optionen, die mehr sind als ein Schalter – das Modulformat,
       die Sprachversion, die Modulauflösung, die Einstellungen für JSX und
       was darüber entscheidet, wie ein Klassenfeld erzeugt wird –, sind
@@ -1173,7 +1173,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       ob der Pool eingeschaltet ist oder nicht, und es gibt nie mehr Checker
       als Dateien (<code class="methodname">DriverProgram<wbr>.pool_size</code>). Wie
       der Speicher unter ihnen aufgeteilt ist und was das Ganze sicher
-      macht, steht in <a class="xref" href="dev-memory.html">Kapitel 5</a>; die Regeln, die der Code
+      macht, steht in <a class="xref" href="dev-memory.html#dev-memory-parallel">Abschnitt 5.5</a>; die Regeln, die der Code
       des Checkers selbst dafür einhält, sind
       <a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.15</a>,
       <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Abschnitt 8.10.17</a> und
@@ -1473,13 +1473,13 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         selbst.</p>
 </section>
 <section id="dev-checker-write-back" class="section">
-<h3 class="title"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</h3>
+<h3 class="title"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben die ganze Variante</h3>
 <p class="para"><span id="dev-checker-write-back-indexterm-1" class="indexterm"></span>Die
         Referenz hält einen Zeiger auf die Nutzdaten eines Typs und weist
         einem Feld darin etwas zu. Hier bindet ein <code class="code">when</code>, das
-        einen Zweig von <code class="classname">TypeData</code> bindet, eine Kopie.
+        eine Variante von <code class="classname">TypeData</code> bindet, eine Kopie.
         Ein Fach der Nutzdaten wird deshalb in drei Schritten geschrieben –
-        den Zweig kopieren, die Kopie ändern, den ganzen Zweig
+        die Variante kopieren, die Kopie ändern, die ganze Variante
         zurückschreiben:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">choose</span> t.data
@@ -1498,7 +1498,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         Setter dieser Gestalt
         (<code class="function">set_literal_<wbr>regular_type</code>,
         <code class="function">set_literal_<wbr>fresh_type</code>), und ein neues Fach
-        bekommt ebenfalls einen. Die Zweige, die als Referenz gehalten
+        bekommt ebenfalls einen. Die Varianten, die als Referenz gehalten
         werden, sind die Ausnahme, die aus derselben Tatsache folgt: Wird
         eine solche Referenz kopiert, so wird nicht kopiert, worauf sie
         zeigt; ein Feld von <code class="classname">InterfaceTypeData</code> oder
@@ -1613,7 +1613,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         getroffen, wird keiner von ihnen geschrieben. Ein
         Fehlschlag aus dem Cache wird nicht verwendet, während eine
         Meldung zusammengestellt wird, denn das tut der Vergleich selbst;
-        ausgenommen ist ein Fehlschlag, weil der Vergleich zu tief oder zu
+        ausgenommen ist ein Fehlschlag, der daher rührt, dass der Vergleich zu tief oder zu
         umfangreich war: Dessen Meldung wird aus der Zeile noch einmal
         ausgegeben.
         Der Cache gilt wie in der Referenz auch, während Varianzen
@@ -1672,7 +1672,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         beantwortet, ob die Datei ein Modul und ob sie eine
         Deklarationsdatei ist, und er liest ihren Text: wo ein Token
         beginnt, welche Spanne ein Fehler bekommt, was ein Stück des
-        Quelltextes sagt. Der eigene Binder des Checkers, das Feld
+        Quelltexts sagt. Der eigene Binder des Checkers, das Feld
         <code class="property">b</code>, ist der der Datei, die er gerade prüft,
         und ein Knoten, den er ansieht, kann in einer anderen Datei oder
         in einer Bibliothek liegen. Die Frage geht dann an
@@ -1704,7 +1704,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         zweiten Thread läse den Anfangswert und nicht die Option des
         Programms und prüfte unter einer anderen Konfiguration als sein
         Nachbar, ohne jedes Zeichen dafür. Geschrieben werden die
-        Speicherzellen im Hauptthread, in
+        Speicherzellen im Haupt-Thread, in
         <code class="methodname">DriverProgram.load</code> und in den
         Dump-Programmen, bevor ein Checker prüft; von da an werden sie nur
         noch gelesen. Eine neue Option, die der prüfende Code liest, ist
@@ -1726,7 +1726,8 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         geparst; ein Binder, der allen Checkern gemeinsam ist, vermerkt
         einen Stopp. All das geschieht zwischen <code class="function">enter_<wbr>shared</code> und
         <code class="function">leave_<wbr>shared</code>, mit einem einzigen Spinlock für
-        alle diese Stellen. Nichts, was unter der Sperre läuft, darf sie
+        alle diese Stellen (<a class="xref" href="dev-memory.html#dev-memory-locks">Abschnitt 5.6.9</a>). Nichts,
+        was unter der Sperre läuft, darf sie
         noch einmal nehmen: Eine Prozedur, die die Sperre nimmt und aus
         einer anderen aufgerufen wird, die sie schon hält, wartet ewig. Was
         oft gelesen und erst bei Bedarf aufgebaut wird – der Index der
@@ -1818,7 +1819,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
 <h3 class="title"><span class="label">8.10.22. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</h3>
 <p class="para">Der Name eines Symbols und der Text eines Literaltyps sind
         Slices: ein Zeiger und eine Länge, die nichts darüber sagen, wie
-        lange die Bytes leben. Der Binder darf sie borgen, weil der
+        lange die Bytes leben. Der Binder darf sie ausleihen, weil der
         Quelltext so lange lebt wie der Baum. Auch der Checker bildet Namen
         – den einer Zahl, die als Name einer Eigenschaft dient, den eines
         spät gebundenen Members –, und einige seiner Aufrufer schreiben
@@ -1826,7 +1827,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         <code class="function">get_string_<wbr>literal_type</code> kopiert deshalb den
         Text jedes String-Literaltyps, den die Prozedur anlegt
         (<code class="function">copy_name_<wbr>to_page</code>), und nur beim Anlegen,
-        einmal für jedes verschiedene Literal. Eine Tabelle, die das Slice
+        einmal für jedes verschiedene Literal. Eine Tabelle, die den Slice
         des Aufrufers behielte, enthielte einen Namen, der sich ändert,
         sobald der Stack wieder benutzt wird. Der Kommentar an der Funktion
         beschreibt den Fehler: Ein Typ wird bei einer ganzen Einheit mit
@@ -1837,7 +1838,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         auf der Speicherseite der Tabelle angelegt und nicht auf der
         Speicherseite dessen, der einen Eintrag hinzufügt. Liegt ein Block
         nämlich auf einer Speicherseite, die kürzer lebt als die Tabelle, so
-        zeigt die Tabelle danach ins Nichts.</p>
+        zeigt die Tabelle danach ins Leere.</p>
 </section>
 </section>
 <section id="dev-checker-tests" class="section">

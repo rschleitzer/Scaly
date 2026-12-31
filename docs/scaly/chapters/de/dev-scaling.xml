@@ -91,11 +91,11 @@
 
   <section xml:id="dev-scaling-planner">
     <title>Das Urteil: <classname>TaskPlanner</classname></title>
-    <para><indexterm significance="preferred"><primary><classname>TaskPlanner</classname></primary></indexterm><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/TaskPlanner.scaly</filename></primary></indexterm><indexterm><primary>Einstufung einer Schleife</primary></indexterm>Der <classname>TaskPlanner</classname> ist ein Durchlauf durch den
+    <para><indexterm significance="preferred"><primary><classname>TaskPlanner</classname></primary></indexterm><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/TaskPlanner.scaly</filename></primary></indexterm><indexterm><primary>Einstufung einer Schleife</primary></indexterm>Der <classname>TaskPlanner</classname> ist ein Durchgang über den
       Plan, zwischen dem Planner und dem Emitter. Was eine Runde tun darf,
       steht für den Benutzer in <xref linkend="scaling-loops-round"/> und
       <xref linkend="scaling-loops-order"/>; hier geht es darum, wie der
-      Durchlauf zu seinem Ergebnis kommt.</para>
+      Durchgang zu seinem Ergebnis kommt.</para>
     <para>Er hat zwei Zugänge und eine einzige Einstufung.
       <function>analyze</function> durchläuft jede geplante Funktion und die
       Anweisungen auf oberster Ebene, stuft jedes <code>for</code> ein, auf
@@ -169,8 +169,8 @@
         <term><function>callee_verdict</function>, <function>declared_mask</function>, <function>masked_args_local</function></term>
         <listitem>
           <para>Ein einzelner Aufruf, beurteilt. Die aufgerufene Routine muss
-            frei von Wirkungen sein, und jedes Argument an einer Position, die
-            sie schreiben darf, muss der Runde gehören; ein Argument, das nur
+            frei von Wirkungen sein, und jedes Argument an einer Position, in
+            die sie schreiben darf, muss der Runde gehören; ein Argument, das nur
             gelesen wird, darf von außerhalb der Schleife kommen. So kann eine
             Runde einen Container lesen, der vor der Schleife angelegt wurde,
             während eine Routine, die ihren Empfänger verändert, einen
@@ -208,7 +208,7 @@
           <para>Der eine Schreibzugriff auf etwas, das die Runde nicht angelegt
             hat, der erlaubt ist, ohne eine Reduktion zu sein: ein
             <code>put</code> in einen Vektor an einem Index, von dem der
-            Durchlauf zeigen kann, dass keine zwei Runden denselben berechnen.
+            Durchgang zeigen kann, dass keine zwei Runden denselben berechnen.
             Der Index wird in eine Form zerlegt – der Zähler; der Zähler und
             ein Wert, der gleich bleibt; eine Zeile einer Tabelle mit einem
             inneren Zähler, der unter der Breite der Zeile bleibt –, und danach
@@ -231,7 +231,7 @@
       der Emitter anders behandelt
       (<xref linkend="dev-scaling-must-fp-order"/>). Für ein Produkt ganzer
       Zahlen gibt es keine Zahl: Eine solche Schleife wird blockiert wie eine,
-      die eine Variable schreibt, die sie nicht angelegt hat. Danach zählt
+      die in eine Variable schreibt, die sie nicht angelegt hat. Danach zählt
       <function>check_reductions</function> jedes Vorkommen der Variablen im
       Rumpf und blockiert die Schleife, wenn eines davon nicht zu ihrer
       Aktualisierung gehört.</para>
@@ -242,8 +242,8 @@
       auf Speicherseiten laufen, die der umgebende Code übernimmt. Bildet der
       Rumpf außerdem mit <code>&amp;</code> eine Adresse, wird er blockiert
       (<function>check_kept_values</function>): Der behaltene Wert könnte in
-      den Stackframe des Threads zeigen, der die Runde ausgeführt hat.</para>
-    <para>Der Durchlauf hat eine zweite, kleinere Aufgabe. Wird es verlangt
+      den Stackrahmen des Threads zeigen, der die Runde ausgeführt hat.</para>
+    <para>Der Durchgang hat eine zweite, kleinere Aufgabe. Wird es verlangt
       (<property>census_while</property>), sieht er sich auch jedes
       <code>while</code> an: Ist es eine gezählte Schleife – ein Vergleich
       einer einfachen Variablen, ein Schritt dieser Variablen unter den
@@ -266,7 +266,7 @@
       <function>analyze</function> läuft einmal, mit eingeschaltetem
       <property>census_while</property> für <option>--loop-census</option> und
       eingeschaltetem <property>keep_fors</property>, wenn ein späterer
-      Durchlauf die Schleifen selbst braucht. Ist keine Ausgabedatei verlangt,
+      Durchgang die Schleifen selbst braucht. Ist keine Ausgabedatei verlangt,
       endet der Compiler nach den Berichten mit Status 0.</para>
     <para>Das Programm, das im Folgenden benutzt wird, hat eine Schleife von
       jeder Art:</para>
@@ -404,7 +404,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         gelaufen wäre: Eine Portion übergibt ihre Seite an eine Liste
         (<function>scaly_region_adopt_push</function>), und der Thread, der
         gewartet hat, übernimmt die Liste
-        (<function>scaly_region_adopt_drain</function>).</para>
+        (<function>scaly_region_adopt_drain</function>,
+        <xref linkend="dev-memory-leaving"/>).</para>
       <para>Eine Schleife über einen Bereich, deren Rumpf ein statisches Gewicht
         von höchstens <constant>PARFOR_LIGHT</constant> hat, führt ihre Portion
         in Blöcken von <constant>PARFOR_BLOCK</constant> Runden aus. Das
@@ -434,11 +435,11 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
           </thead>
           <tbody>
             <row><entry>eine Messung zählt</entry><entry>seit ihrem Ausgangspunkt sind 4096 ns vergangen</entry></row>
-            <row><entry>eine Schleife über einen Bereich wird weitergegeben (die Weiche zur Gabelung)</entry><entry>die restlichen Runden ergeben bei den gemessenen Kosten 131 072 ns oder mehr</entry></row>
-            <row><entry>eine Schleife über eine Sequenz wird weitergegeben</entry><entry>65 536 ns sind vergangen (wie viele Runden übrig sind, ist nicht bekannt)</entry></row>
+            <row><entry>eine Schleife über einen Bereich wird weitergegeben (die Weiche zur Gabelung)</entry><entry>die restlichen Runden ergeben bei den gemessenen Kosten 131&#160;072 ns oder mehr</entry></row>
+            <row><entry>eine Schleife über eine Sequenz wird weitergegeben</entry><entry>65&#160;536 ns sind vergangen (wie viele Runden übrig sind, ist nicht bekannt)</entry></row>
             <row><entry>ein einziges Fenster genügt</entry><entry>eine Runde, die mit 50 ms oder mehr gemessen wurde</entry></row>
-            <row><entry>eine Portion umfasst mindestens</entry><entry>16 384 ns Arbeit und mindestens ein Viertel dessen, was jeder Worker von den restlichen Runden bekäme</entry></row>
-            <row><entry>die Kosten einer Schleifenstelle werden ohne Gabelung veröffentlicht</entry><entry>16 384 ns, gemessen über 512 Runden oder mehr</entry></row>
+            <row><entry>eine Portion umfasst mindestens</entry><entry>16&#160;384 ns Arbeit und mindestens ein Viertel dessen, was jeder Worker von den restlichen Runden bekäme</entry></row>
+            <row><entry>die Kosten einer Schleifenstelle werden ohne Gabelung veröffentlicht</entry><entry>16&#160;384 ns, gemessen über 512 Runden oder mehr</entry></row>
           </tbody>
         </tgroup>
       </informaltable>
@@ -505,7 +506,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         Thread, der wartet, noch einmal aus, innerhalb des <code>try</code>, aus
         dem er kam. Wenn nicht, wird nichts eingerichtet, und der Fehler
         beendet das Programm mit der Meldung und dem Status, die er immer
-        hatte.</para>
+        hatte (<xref linkend="dev-runtime-failure-loop"/>).</para>
     </section>
   </section>
 
@@ -791,7 +792,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <function>scaly_build_stamp</function>: ein Hash über den Text des
         Moduls, wie LLVM ihn ausgibt, genommen, bevor der Stempel selbst
         hinzukommt, und ohne die Zeilen, die die Zielplattform nennen. So
-        ergibt ein Quelltext auf jedem 64-Bit-System denselben Stempel.
+        ergibt ein Quelltext auf jedem 64-Bit-System denselben Stempel
+        (<xref linkend="dev-emitter-must-stamp"/>).
         <function>scaly_build_traits</function> daneben gibt an, wie breit ein
         Zeiger ist, die Bytereihenfolge, ob der Prozessor des Builds eine
         Multiplikation mit einer Addition verschmilzt und ob das Programm
@@ -1077,7 +1079,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
 
     <section xml:id="dev-scaling-must-poll">
       <title>Das Abbruchwort wird mit einem Ladebefehl gelesen, den LLVM nicht verschieben darf</title>
-      <para>Eine Portion prüft das Abbruchwort der Welle, damit sie anhält,
+      <para><indexterm><primary>Abbruchwort einer parallelen Schleife</primary></indexterm>Eine Portion prüft das Abbruchwort der Welle, damit sie anhält,
         sobald eine andere Portion einen Fehler aufgezeichnet hat. Die Adresse
         des Worts ändert sich während der Portion nicht, und für LLVM liefert
         ein einfacher Ladebefehl von einer gleichbleibenden Adresse in einer
@@ -1127,7 +1129,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         letzten zusammen. Das Ergebnis ist Bit für Bit das der Schleife, die der
         Reihe nach läuft, bei jeder Anzahl von Workern. Die Karte folgt
         derselben Regel: Ein Kernel liefert eine Zahl für jede Runde und nie
-        eine Summe. Eine Schleife, von der noch mehr als 33 554 432 Runden übrig
+        eine Summe. Eine Schleife, von der noch mehr als 33&#160;554&#160;432 Runden übrig
         sind, läuft an Ort und Stelle weiter, statt diesen Puffer anzulegen.
         <filename>tests/fiber/parallel_reduce_fp.scaly</filename> prüft das an
         einer <code>while</code>-Schleife, mit Summanden, die über zwölf
@@ -1181,7 +1183,8 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         in <filename>packages/scaly/0.2.1/scaly/fiber.scaly</filename> oder
         <filename>packages/scaly/0.2.1/scaly/cluster.scaly</filename> geändert
         wird, wird der Emitter nach dem Namen der Routine durchsucht. Das
-        sichert jedes Testprogramm, das sich gabelt.</para>
+        sichert jedes Testprogramm, das sich gabelt
+        (<xref linkend="dev-emitter-must-symbols"/>).</para>
     </section>
 
     <section xml:id="dev-scaling-must-tls-internal">
@@ -1276,7 +1279,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         einen Streifen unter der Schutzseite, den das
         <function>mmap</function> aus
         <filename>packages/scaly/0.2.1/scaly/win32/posixcompat_windows.c</filename>
-        unter jeder Zuordnung reserviert; dort liegt der Streifen und nicht
+        unter jedem eingeblendeten Speicherbereich reserviert; dort liegt der Streifen und nicht
         in <function>scaly_stack_guard</function>, damit sich keine Adresse
         ändert, die Scaly berechnet. Die Kommentare an beiden Stellen werden
         gelesen, bevor eine davon angerührt wird.

@@ -39,7 +39,7 @@
 
     <section xml:id="tools-install-ready">
       <title>Fertig zum Ausführen, oder auf Ihrem Rechner gebaut</title>
-      <para>Für macOS auf Apple Silicon, für Linux auf arm64 und
+      <para>Für macOS auf einem Mac mit Apple-Chip, für Linux auf arm64 und
         x86-64 und für Windows auf x64 und arm64 lädt das Installationsskript
         die Programme fertig zum Ausführen herunter;
         <xref linkend="install-what"/> nennt die Versionen jedes Systems, auf
@@ -145,10 +145,10 @@
         <term><userinput>scaly test <replaceable>Datei</replaceable> [--list] [<replaceable>Filter</replaceable>]</userinput></term>
         <listitem><para><indexterm significance="preferred"><primary><command>scaly test</command></primary></indexterm><indexterm><primary>Tests</primary></indexterm>Führt die Tests der Datei aus: jede Funktion oder
           Prozedur mit dem Namen <literal>test</literal> oder
-          <literal>test_</literal>…, die keine Parameter hat und einen
-          <code>int</code> liefert, wobei 0 „bestanden“ bedeutet; mit
+          <literal>test_</literal>…, die keine Parameter hat und ein
+          <code>int</code> liefert, wobei 0 heißt, dass der Test gelungen ist; mit
           einem Filter nur diejenigen, deren Name ihn enthält. Der Exit-Status
-          ist 0, wenn alle bestanden sind, und 1, wenn einer fehlgeschlagen
+          ist 0, wenn alle gelungen sind, und 1, wenn einer fehlgeschlagen
           ist. <option>--list</option> nennt die Tests und führt keinen aus.
           <xref linkend="testing"/> ist das Kapitel darüber.</para></listitem>
       </varlistentry>
@@ -166,7 +166,7 @@
       <varlistentry>
         <term><userinput>scaly install [<replaceable>Quelle</replaceable> <replaceable>Paket</replaceable> <replaceable>Version</replaceable> [<replaceable>Programm</replaceable>]]</userinput>, <userinput>scaly uninstall <replaceable>Programm</replaceable></userinput></term>
         <listitem><para><indexterm><primary><command>scaly install</command></primary></indexterm><indexterm><primary><command>scaly uninstall</command></primary></indexterm>Installieren die Programme, die ein Paket in einem
-          git-Repository anbietet, listen sie auf oder entfernen eines
+          Git-Repository anbietet, listen sie auf oder entfernen eines
           (<xref linkend="tut-install-program"/>).</para></listitem>
       </varlistentry>
       <varlistentry>
@@ -239,7 +239,7 @@ scaly build server.scaly --pgo default.profraw -mcpu=native -o server</programli
       <section xml:id="tut-install-program">
         <title>Ein Programm installieren</title>
         <para><indexterm><primary>Installieren</primary><secondary>Programme eines Pakets</secondary></indexterm>Ein Programm, das jemand in Scaly geschrieben hat und in einem
-          git-Repository pflegt, ist nur einen Befehl entfernt.
+          Git-Repository pflegt, ist nur einen Befehl entfernt.
           <command>dazzle</command> zum Beispiel – ein DSSSL-Prozessor, der aus
           einem DocBook-Buch HTML oder ein gesetztes PDF erzeugt, und das
           Programm, mit dem diese Dokumentation gebaut wird:</para>
@@ -426,7 +426,9 @@ scaly uninstall dazzle      ; remove one of them</programlisting>
         <term><envar>SCALY_CC</envar>, <envar>CC</envar></term>
         <listitem><para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm><indexterm><primary>C-Compiler</primary></indexterm>Der C-Compiler, der ein Programm linkt und die C-Dateien
           kompiliert, die ein Paket mitbringt: <envar>SCALY_CC</envar>, wenn
-          die Variable gesetzt ist, sonst <envar>CC</envar>, sonst
+          die Variable gesetzt ist, sonst der, den das Installationsskript
+          vermerkt hat (<filename>toolchain/CC</filename>,
+          <xref linkend="install-installer-layout"/>), sonst <envar>CC</envar>, sonst
           <command>clang</command>. Unter Windows linken die Visual Studio Build
           Tools ein Programm, sofern nicht eine der beiden Variablen einen
           Compiler nennt; die C-Dateien, die ein Paket mitbringt, kompiliert

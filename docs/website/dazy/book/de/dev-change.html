@@ -142,7 +142,7 @@
             <code class="methodname">View.run</code>;</p>
 </li>
 <li class="listitem"><p class="para">die aus den Griffen erzeugte Leiste, den Pfad, den Baum,
-            die Suchleiste und das Menü eines Wortes, wie die
+            die Suchleiste und das Menü eines Worts, wie die
             Beispielseite sie verwendet;</p>
 </li>
 <li class="listitem"><p class="para">die Dateien des Web-Archivs unter ihren Namen
@@ -179,7 +179,7 @@
 <li class="listitem"><p class="para"><em class="emphasis">Was die Ansicht auf dem Bildschirm
             erzeugt.</em> Das sind die Klassennamen des Rahmens einer
             Seite, der Schreibmarke, der Auswahl und eines falsch
-            geschriebenen Wortes sowie die Felder der Geometrie, die
+            geschriebenen Worts sowie die Felder der Geometrie, die
             eine Seite liest, um etwas Eigenes über die Seiten zu legen.
             Das Benutzerhandbuch nennt sie „keine Schnittstelle“, und
             das ist für einen Leser das ehrliche Wort; wer an der
@@ -236,7 +236,7 @@
         und wird in einem Browser angesehen.</p>
 <p class="para">Was sonst schiefgeht, ist die schlimmste Art von Fehler:
         einer, der hier unsichtbar ist. Jeder Test dieses Repositorys
-        besteht, die Anwendung ist besser, und eine Seite irgendwo
+        gelingt, die Anwendung ist besser, und eine Seite irgendwo
         anders hat nach ihrer nächsten Aktualisierung eine Schreibmarke,
         die andere Schritte macht, einen Klick, der etwas auswählt, eine
         Taste, die verschluckt wird. Die Regel kostet einen kleinen
@@ -304,7 +304,8 @@
           manche dieser Lizenzen vertragen sich nicht damit, die Datei
           unter der hiesigen weiterzugeben. Das Schema von DocBook liegt
           als Daten auf dem Rechner, der den Vergleich ausführt. Die
-          Schriften der Testvorlagen sind synthetisch. Ein Test, der
+          Schriften der Testvorlagen sind synthetisch
+          (<a class="xref" href="dev-testing.html#dev-testing-fixtures">Abschnitt 3.3</a>). Ein Test, der
           eine solche Datei braucht, schreibt sich eine winzige eigene
           oder nennt, wo die echte erwartet wird, und wird ohne sie
           namentlich übersprungen.</p>
@@ -344,7 +345,7 @@ A release is built with the dazzle that writes HTML with -t sgml-html, breaks a 
 <li class="listitem"><p class="para">Was jemand später braucht, der die Geschichte des
           Repositorys liest, steht darin: die Version, die die
           Ausstattung jetzt hat, der Commit, der nun festgelegt
-          ist.</p>
+          ist (<a class="xref" href="dev-release.html#dev-release-pins">Abschnitt 24.3</a>).</p>
 </li>
 <li class="listitem"><p class="para">Wie es gemacht wurde, steht nicht darin. Das steht im Diff
           und, wenn es nicht offensichtlich ist, in einem
@@ -382,7 +383,7 @@ A release is built with the dazzle that writes HTML with -t sgml-html, breaks a 
 <tr class="row"><td class="entry">das Paket, <code class="filename">packages<span class="nb">/d</span>azy/</code></td>
 <td class="entry"><code class="filename">tests/<wbr>run.sh</code>; danach
               <code class="filename">tests/<wbr>web.sh</code>, weil der Kern aus dem
-              Paket gebaut wird</td>
+              Paket gebaut wird, und für die Sitzung <code class="filename">tests/<wbr>app.sh</code></td>
 <td class="entry">eine neue Art von Schritt oder Regel bekommt ihre
               Runde in den Tests, die Schritte zufällig ziehen
               (<a class="xref" href="dev-testing.html">Kapitel 3</a>)</td>
@@ -480,7 +481,7 @@ A release is built with the dazzle that writes HTML with -t sgml-html, breaks a 
 <dl>
 <div id="dev-change-skipped" class="varlistentry">
 <dt class="term">Eine Suite, die etwas übersprungen hat, ist keine Suite,
-          die bestanden hat</dt>
+          die gelungen ist</dt>
 <dd class="listitem"><p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Jedes Skript der Tests meldet namentlich, was es auf diesem
             Rechner nicht ausführen konnte: kein Schema, keine
             Satzmaschine, kein Sprachserver, kein Browser, keine

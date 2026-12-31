@@ -128,7 +128,10 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/d</span>azy/</code>,
               <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/p</span>df/</code>,
-              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/</code></td>
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>tscaly/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/f</span>ire/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">-n</span>et/</code></td>
 <td class="entry">a project's pages: <code class="filename made">index.html</code>
               with the place for the cards of its handbooks, and where a
               project has them a page below it for
@@ -154,7 +157,10 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy<span class="nb">/b</span>ook/</code>,
               <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>pdf<span class="nb">/b</span>ook/</code>,
-              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">/b</span>ook/</code></td>
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>tscaly<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fire<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle-<wbr>net<span class="nb">/b</span>ook/</code></td>
 <td class="entry">the books of a project from another repository: the
               pages of all its books in one directory, the PDFs beside
               them</td>
@@ -796,7 +802,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
 </section>
 <section id="dev-portal-committed" class="section">
 <h3 class="title"><span class="label">18.6.2. </span>The Books of Another Repository Are Set From What Is Committed There</h3>
-<p class="para"><span id="dev-portal-committed-indexterm-1" class="indexterm"></span>The books of dazy and dazzle are written in their own
+<p class="para"><span id="dev-portal-committed-indexterm-1" class="indexterm"></span>The books of dazy, dazzle and the other projects are written in their own
         repositories, and somebody may be writing on a chapter while the
         site is set. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> therefore does
         not read the checkout of a project. It exports the commit the
@@ -852,7 +858,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
         the same, a run of <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> first. The
         PDFs of this repository's own books are not kept out: they are
         committed with their pages and are found in any
-        checkout -- all but those of the German handbooks in
+        checkout — all but those of the German handbooks in
         <code class="filename made">website/<wbr>lang<span class="nb">/d</span>e</code>, which are
         left out like those of the other repositories.</p>
 </section>

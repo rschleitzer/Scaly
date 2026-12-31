@@ -158,12 +158,13 @@ a dessert: pears</pre>
 </section>
 <section id="processing-patterns-qualifiers" class="section">
 <h3 class="title"><span class="label">15.2.3. </span>Position, and the rest of the qualifiers</h3>
-<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>The standard gives patterns more qualifiers, written as
-        keywords after the name. dazzle accepts them only when it is
+<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>There are more qualifiers for patterns, written as
+        keywords after the name. They are not in the standard, and dazzle
+        accepts them only when it is
         called with the option <span id="processing-patterns-qualifiers-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-2</span></code>, which turns on the
-        parts of the language that go beyond what the first DSSSL engines
-        implemented. The stylesheet <code class="filename">position.dsl</code> uses
-        three of them:</p>
+        extensions that OpenJade's documentation calls experimental.
+        The stylesheet <code class="filename">position.dsl</code> uses
+        three of them (<a class="xref" href="conformance.html#conformance-style-rules">Section 36.7.1</a> names others):</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (place)
   (string-append (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">" "</span>
@@ -618,7 +619,7 @@ $ <kbd class="userinput">dazzle -t sgml -d trim.dsl xml.dcl memo.xml</kbd>
 </section>
 <section id="processing-missing" class="section">
 <h2 class="title"><span class="label">15.9. </span>What is not there</h2>
-<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>The standard has a fourth kind of rule, the
+<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>The standard has a fifth kind of rule, the
       <code class="literal">query</code> rule, whose pattern is an expression that
       gives a node list. dazzle does not have it, with or without
       <code class="option"><span class="nb">-2</span></code>:</p>

@@ -348,7 +348,7 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
           Der Server erkennt, worin der Fehler besteht, und sagt, was
           stattdessen zu schreiben ist.</p>
 </li>
-<li class="listitem"><p class="para">Der Server kennt vier Stufen, die Satzmaschine nur eine. Ein
+<li class="listitem"><p class="para">Der Server kennt vier Stufen, die Liste der Satzmaschine nur eine. Ein
           <em class="emphasis">Fehler</em> (error) ist, was die Satzmaschine beim
           Laden des Stylesheets meldet, gleich für welches Dokument: Der
           Lauf bliebe nicht ohne Meldung. Eine <em class="emphasis">Warnung</em>
@@ -818,10 +818,11 @@ beyond.dsl:12:9: hint: nothing in this specification uses this definition
 beyond.dsl:12:17: warning: the engine has this procedure only when it is started with the option -2
 beyond.dsl:23:7: warning: "placement:" is no characteristic of the flow object class "page-footnote"</pre>
 <p class="para">Den Bezeichner in Zeile 7 kennt niemand. Das ist kein Fehler
-        (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a>), und der Server vermerkt es
-        nur, weil ein falsch geschriebener Bezeichner genauso aussieht.
+        (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a>), und der Server vermerkt es nur
+        als Information, denn ein falsch geschriebener Bezeichner sieht genauso aus.
         <code class="literal">vector</code> ist eine Prozedur der vollen Sprache und
-        nur mit der Option <code class="option"><span class="nb">-2</span></code> vorhanden. Und
+        nur mit der Option <code class="option"><span class="nb">-2</span></code> vorhanden
+        (<a class="xref" href="conformance.html#conformance-expressions-two">Abschnitt 36.3.1</a>). Und
         <span id="language-server-traps-beyond-indexterm-1" class="indexterm"></span><code class="literal">placement:</code> ist ein Schlüsselwort der anderen
         Klasse dieses Eigentümers, <code class="literal">page<span class="nb">-f</span>loat</code>; die
         Satzmaschine lehnt es ab, wenn sie das Stylesheet liest:</p>
@@ -1070,7 +1071,7 @@ element b</pre>
 </section>
 <section id="language-server-rename" class="section">
 <h2 class="title"><span class="label">38.8. </span>Umbenennen</h2>
-<p class="para"><span id="language-server-rename-indexterm-1" class="indexterm"></span>Wer einer Definition einen anderen Namen gibt, muss jede Stelle
+<p class="para"><span id="language-server-rename-indexterm-1" class="indexterm"></span><span id="language-server-rename-indexterm-2" class="indexterm"></span>Wer einer Definition einen anderen Namen gibt, muss jede Stelle
       ändern, die sie verwendet, in jeder Datei, und sonst nichts. Der
       Server antwortet mit der Liste der Änderungen, und der Editor führt
       sie aus:</p>
@@ -1079,8 +1080,8 @@ $ <kbd class="userinput">python3 ask.py rename sizes.scm "(define half-li" half-
 memo.dsl:9:12: half-leading
 memo.dsl:20:24: half-leading
 sizes.scm:5:9: half-leading</pre>
-<p class="para">Der Server lehnt ab, wenn die Änderung die Bedeutung eines
-      Namens verändern würde. Ein Name, den die Spezifikation schon
+<p class="para">Der Server lehnt es ab, wenn sich dadurch die Bedeutung eines
+      Namens ändern würde. Ein Name, den die Spezifikation schon
       hat:</p>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py rename sizes.scm "(define half-li" body-size</kbd>

@@ -143,7 +143,7 @@
       <guimenuitem>Folder</guimenuitem> (Datei, Öffnen, Verzeichnis) öffnen; eine
       Projektdatei gibt es nicht. Sie findet die Programme, wie oben gesagt;
       <guimenu>Tools</guimenu> &gt; <guimenuitem>Options</guimenuitem> &gt;
-      <guimenuitem>Scaly</guimenuitem> (Werkzeuge, Optionen) nennt sie
+      <guimenuitem>Scaly</guimenuitem> (Extras, Optionen) nennt sie
       unmittelbar, und mit ihnen ein <envar>SCALY_HOME</envar>.</para>
     <para><xref linkend="tut-windows-vs-install"/> zeigt jeden Schritt am
       Bildschirm, auch den für einen PC mit einem Arm-Prozessor.</para>

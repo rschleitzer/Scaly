@@ -194,9 +194,10 @@ scaly&#62; :quit</pre>
         <span class="guimenuitem">Install from VSIX…</span>, and pick the downloaded
         file.</p>
 <p class="para">The extension launches <b class="command">scalyls</b> from your
-        <code class="envar">PATH</code>, so install the toolchain first
-        (<a class="xref" href="tutorial.htm#tut-install">Section 2.1.1</a>). If VS Code was already running when
-        you installed the toolchain, restart it (not just the window) so its
+        <code class="envar">PATH</code>, or from where the installer puts it, so install
+        the toolchain first (<a class="xref" href="tutorial.htm#tut-install">Section 2.1.1</a>). If VS Code was already
+        running when you installed the toolchain and does not find it,
+        restart it (not just the window) so its
         process picks up the updated <code class="envar">PATH</code>. <span id="tut-vscode-extension-indexterm-2" class="indexterm"></span><span id="tut-vscode-extension-indexterm-3" class="indexterm"></span>Should the server
         binary live somewhere unusual, point the
         <code class="code">scaly<wbr>.server.path</code> setting at it.</p>
@@ -234,7 +235,8 @@ if d = 42
             appear as you type.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Rename</em> (<kbd class="keycap">F2</kbd>) — renames a
-            symbol everywhere it is used, shadow-aware.</p>
+            symbol everywhere it is used, shadow-aware
+            (<a class="xref" href="editors.htm#editors-server-navigation">Section 11.1.3</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Outline and symbols</em> — the Outline view
             and <kbd class="keycap">Cmd</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">O</kbd>
@@ -608,7 +610,8 @@ Hi, Grace!</pre>
 </ol>
 </div>
 <p class="para"><span id="tut-windows-vscode-extension-indexterm-4" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-5" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-6" class="indexterm"></span>The Scaly extension launches <b class="command">scalyls</b> and
-          <b class="command">scaly</b> from your <code class="envar">PATH</code>; should they
+          <b class="command">scaly</b> from your <code class="envar">PATH</code>, or from where the
+          installer puts them; should they
           live somewhere unusual, point the <code class="code">scaly<wbr>.server.path</code> and
           <code class="code">scaly<wbr>.tool.path</code> settings at them.</p>
 </section>
@@ -1331,7 +1334,7 @@ function test_wrong() returns int
 <h2 class="title"><span class="label">2.4. </span>A Tour of Scaly</h2>
 <p class="para">This section sweeps quickly across the language using small, complete
       programs. If something is not fully explained here, do not worry —
-      every feature is covered in detail in the rest of this specification, and
+      every feature is covered in detail in the rest of this book, and
       each part of the tour points you to the relevant chapter. Each program
       prints what it computes; <code class="code">print</code> <span id="tut-tour-indexterm-1" class="indexterm"></span>writes a line:</p>
 <pre class="programlisting">
@@ -1580,7 +1583,7 @@ choose result
 <p class="para">Change the call to <code class="code">safe_divide(7, 0)</code> and the same program
       prints <samp class="computeroutput">cannot divide by zero</samp> — the union
       makes the failure a value you must handle, not a crash you can forget.</p>
-<p class="para">From here, the rest of this specification fills in the details: the
+<p class="para">From here, the rest of this book fills in the details: the
       <a class="xref" href="lexical.htm">Chapter 15</a> rules, the full <a class="xref" href="expressions.htm">Chapter 19</a>
       model, and the <a class="xref" href="types.htm">Chapter 16</a> system including generics and the
       inferred region-based memory management.</p>

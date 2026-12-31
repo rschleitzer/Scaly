@@ -235,7 +235,7 @@
 </div>
 </div>
 <p class="para">A resource in an entry is checked as one that is sent by itself
-      (<a class="xref" href="user-rest.html">Chapter 2</a>). Its
+      (<a class="xref" href="user-rest.html#user-rest-validation">Section 2.10</a>). Its
       <code class="literal">resourceType</code> must be the type of the
       <code class="literal">url</code> (400,
       <samp class="computeroutput">Resource type mismatch: expected Patient, got
@@ -623,7 +623,7 @@ curl -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
       search with more answers than a page is posted back page by page.
       The files of seed data the server loads at its first start are
       Bundles that are read in this way
-      (<a class="xref" href="user-databases.html">Chapter 6</a>).</p>
+      (<a class="xref" href="user-loading.html#user-loading-seed">Section 7.5</a>).</p>
 </section>
 <section id="user-bundles-history" class="section">
 <h2 class="title"><span class="label">4.7. </span>The History of Everything</h2>
@@ -633,7 +633,7 @@ curl -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
       page has (20 when it is not given, at most 1000),
       <code class="literal">_offset</code> how many are skipped. An entry is what
       it is in the history of one resource
-      (<a class="xref" href="user-rest.html">Chapter 2</a>): the version with a
+      (<a class="xref" href="user-rest.html#user-rest-history">Section 2.8</a>): the version with a
       <code class="literal">request</code> that says <code class="literal">PUT</code> and a
       <code class="literal">response</code> with the status 200, also for the
       version that created the resource; a deletion is an entry without
@@ -781,7 +781,7 @@ Content-Length: 748
         which brings a deleted resource back. The latter and
         <code class="literal">POST <span class="nb">/f</span>ire/<var class="replaceable">Type</var>/<wbr><var class="replaceable">id</var>/<wbr>_rollback/<wbr><var class="replaceable">version</var></code>,
         which takes the current version back, belong to the upkeep of a
-        database: <a class="xref" href="user-databases.html">Chapter 6</a>.</p>
+        database: <a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a>.</p>
 </section>
 </section>
 <section id="user-bundles-binary" class="section">

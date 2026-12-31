@@ -156,7 +156,7 @@
             compiler itself, and the scripts that build a compiler
             from that C++ and compare the seed it emits with the one
             in <filename>seed/</filename>
-            (<xref linkend="dev-seed"/>).</para>
+            (<xref linkend="dev-seed-trust"/>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -537,12 +537,9 @@
         builds with an engine at hand, and until then the file and
         its source say two things.</para>
       <para>The suite <filename>tests/dazzle/codegen/run.sh</filename>
-        holds it for the files it names: it generates them again, in a
+        holds it for every file of the table: it generates them again, in a
         directory of its own, and compares each with what is
-        committed, byte for byte. Two files of the table are not
-        among them,
-        <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>
-        and <filename>docs/scaly/grammar.xml</filename>
+        committed, byte for byte
         (<xref linkend="dev-grammar-outputs"/>). The suite needs a
         checkout of the engine and says
         <computeroutput>SKIP</computeroutput> with the reason where

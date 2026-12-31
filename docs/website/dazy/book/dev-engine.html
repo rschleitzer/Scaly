@@ -290,12 +290,13 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
             nothing; where the run of the key ended the instance, the
             answer says so beside that status, in
             <code class="property">failed</code> what the run ended with and in
-            <code class="property">said</code> what it wrote. And one case
-            answers a number: for a document the engine runs twice
+            <code class="property">said</code> what it wrote. For a
+            document the engine runs twice
             because a page says what only the pages decide (how many
             pages there are, in a footer) it keeps nothing to set a key
-            from, and the status of a key is -1
-            (<a class="xref" href="dev-engine.html#dev-engine-not-zero">Section 10.4.10</a>). The answer of a key
+            from and answers every key with <code class="literal">'whole'</code>; an
+            older engine answers with a number there,
+            -1 (<a class="xref" href="dev-engine.html#dev-engine-not-zero">Section 10.4.10</a>). The answer of a key
             has no <code class="property">stdout</code>.</p>
 </dd>
 </div>
@@ -329,7 +330,7 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
       change could be laid out there by itself, a multiple of the
       document's pages where the document was laid out. It is a measure
       for tests and profiles; the editor does not read it.</p>
-<p class="para">Between a key and the next whole setting the pages are
+<p class="para"><span id="dev-engine-keeps-indexterm-2" class="indexterm"></span>Between a key and the next whole setting the pages are
       <em class="emphasis">provisional</em>: they are what the pages would be
       if every rule elsewhere made of the changed text what it made
       before (<a class="xref" href="stylesheet.html#stylesheet-keys">Section 21.14, “What the Page Shows Between Two Keys” in <cite>User's Guide</cite></a>). The editor says so in
@@ -500,8 +501,9 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
         then, so a font or a pattern file laid into the
         <code class="classname">MemoryFiles</code> later is found by the next
         run -- as long as the directory it lies in was named when the
-        engine was made. With the variable empty, or not there, nothing
-        laid later is looked at. The application does not use this. It
+        engine was made. With the variable empty nothing
+        laid later is looked at; without <code class="envar">DAZZLE_<wbr>FONTS</code> the
+        engine looks where the systems keep their fonts. The application does not use this. It
         asks the stylesheets which fonts and patterns they want, lays
         those among the files, and only then makes its engine, naming a
         directory only where something was fetched
@@ -560,11 +562,12 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
         (<a class="xref" href="dev-engine.html#dev-engine-refuses">Section 10.4.9</a>).</p>
 <p class="para">The rule is the engine's, and reading the status as a list
         of known values breaks on the first one that is not in the
-        list. One is easy to meet. A stylesheet that says in a footer
+        list. One was easy to meet. A stylesheet that says in a footer
         how many pages the document has asks the engine for something
         only the pages decide; the engine runs such a document twice
         and keeps no tree of the second run, so it has nothing to set a
-        key from and answers every key with -1. An editor that threw
+        key from. It answers every key with <code class="literal">'whole'</code> now; an
+        older one answered with -1. An editor that threw
         for a status it did not know could not be typed into in any
         such document: every key was an error, and a page that takes a
         command back when the stylesheet did not set it took back every

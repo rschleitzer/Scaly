@@ -204,8 +204,9 @@
           copies of the outfit. Where no stylesheet is named and the
           directory has none outside a copy, the copy's
           <code class="filename made">dsssl/<wbr>dazy.dsl</code> is the
-          stylesheet, and its <code class="filename made">xml.dcl</code>
-          the declaration (<a class="xref" href="dev-app-page.html#dev-app-page-outfit">Section 19.11</a>).</p>
+          stylesheet; where no declaration is named, its
+          <code class="filename made">xml.dcl</code> is the declaration
+          (<a class="xref" href="dev-app-page.html#dev-app-page-outfit">Section 19.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">Still no stylesheet, and no file
           <code class="filename made">.dsl</code> in the directory: one
@@ -225,7 +226,7 @@
           later that asks <span class="quote">“what do I have of this file”</span>
           asks it.</p>
 </li>
-<li class="listitem"><p class="para">The SGML declaration is settled: the one named, else
+<li class="listitem"><p class="para">The SGML declaration is settled: the one named, else, for an XML document,
           <code class="filename made">xml.dcl</code> beside the document
           or at the top, else the page's own, laid among the files as
           <code class="filename made">.dazy<span class="nb">-x</span>ml.dcl</code>
@@ -280,7 +281,7 @@
   ...handles, spelling, arguments: terms_on ? [...TERMS_SHOWN] : [] });
 <span class="k">new</span> View(editor, pages, { roles, tab_stays: <span class="n">true</span>, near: <span class="n">true</span>, leaves: <span class="n">true</span>,
   patience: <span class="n">1500</span>, bytes_of });</code></pre>
-<p class="para">Each of the six switches and of the four options of the view
+<p class="para"><span id="dev-app-page-begin-indexterm-2" class="indexterm"></span>Each of the six switches and of the four options of the view
       is something a host does not have; what they do is in
       <a class="xref" href="dev-editor.html">Chapter 12</a> and <a class="xref" href="dev-view.html">Chapter 13</a>. For a
       look from a browser's console, and for a browser that is driven
@@ -524,7 +525,8 @@
 <h2 class="title"><span class="label">19.6. </span>A File That Changed Under the Page</h2>
 <p class="para"><span id="dev-app-page-watch-indexterm-1" class="indexterm"></span><span id="dev-app-page-watch-indexterm-2" class="indexterm"></span><code class="function">look</code> runs when the window gets the keys,
       when it is seen again, and every two seconds while it is seen;
-      never while a save is on its way, and never twice at once. It asks
+      never while a save is on its way, and never twice at once
+      (<a class="xref" href="files.html#files-outside">Section 10.4, “A File Changes Under the Editor” in <cite>User's Guide</cite></a> says what a writer sees of it). It asks
       the <code class="classname">Watch</code>, drops paths the page would not
       have read, and hands the rest to
       <code class="methodname">Texts<wbr>.take_in</code> inside the view's turn, so
@@ -605,6 +607,7 @@
 <p class="para"><span id="dev-app-page-engine-indexterm-3" class="indexterm"></span><span id="dev-app-page-engine-indexterm-4" class="indexterm"></span><span id="dev-app-page-engine-indexterm-5" class="indexterm"></span><span id="dev-app-page-engine-indexterm-6" class="indexterm"></span>The engine has no file system but the files it is given, so
       the page gives it fonts. A machine has hundreds;
       <code class="function">fonts_<wbr>wanted</code> picks from the program's list
+      (<a class="xref" href="dev-server.html#dev-server-machine">Section 18.8</a>)
       by name alone, without reading a file: the name without its ending
       and its style (<code class="constant">STYLE</code>) is taken for the
       family, and a file is wanted if a stylesheet of the directory
@@ -686,10 +689,10 @@
       take, the core also says what the declaration would take at that
       place, up to ninety-six names. That is too many for a line of the
       bar and in no helpful order, so <code class="function">likely</code> ranks
-      them: text first; then what the handles call a paragraph, a
-      block, a section, a list; then what holds a paragraph; then what
-      takes text itself; and within each, what the document uses
-      already before what it does not. The line names eight of them and
+      them: text first; then what the document uses already, before
+      what it does not; and within each of these two, what the handles
+      call a paragraph, a block, a section, a list; then what holds a
+      paragraph; then what takes text itself. The line names eight of them and
       says how many more there are, and the whole list is its tooltip.
       The view awaits this listener, because it asks the core for the
       declared elements.</p>
@@ -920,7 +923,7 @@
 <h2 class="title"><span class="label">19.14. </span>The Parts Beside the Pages, and How Shown Is Known</h2>
 <p class="para"><span id="dev-app-page-parts-indexterm-1" class="indexterm"></span>Four elements of
       <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> are the parts of the
-      page that are not the bar and not the pages. Their ids are what
+      page that are not the bar and not the pages. Their IDs are what
       the rest of the page knows them by, the handbooks included
       (<a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>):</p>
 <div class="informaltable">
@@ -977,7 +980,7 @@
       <code class="literal">index_<wbr>root<wbr>.hidden</code>,
       <code class="literal">sheet_<wbr>root<wbr>.hidden</code>) and
       <code class="function">help_here</code>, which asks the three elements
-      by their ids. No variable says it a second time, so none can
+      by their IDs. No variable says it a second time, so none can
       say another thing than the page shows.</p>
 <p class="para">The three functions do more than write the attribute. Each
       sets a class of <code class="literal">body</code>
@@ -1283,8 +1286,10 @@
         <code class="methodname">Texts<wbr>.changed</code> may name a file that is
         what it lies there as. That is right for a word in the bar that
         is corrected when the hand rests, and wrong for anything that
-        acts on the answer: <code class="function">save</code>, the question
-        before leaving, and a test ask without it.
+        acts on the answer: <code class="function">save</code> compares the bytes
+        of every file itself, and a test asks without it. The question
+        before leaving goes by what the bar last found; it may be asked
+        for nothing, and is never left out.
         <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> counts the files the
         core is asked to write for a key in a book of fifty: none for a
         key in a chapter that is changed already, one when the answer

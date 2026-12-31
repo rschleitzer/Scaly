@@ -377,7 +377,7 @@
         <property>instantiating_structures</property>, binds each
         parameter to its argument, plans the definition with
         <function>plan_structure</function> or
-        <function>plan_union</function> — the members with it —, and
+        <function>plan_union</function> — the members with it — and
         takes the bindings and the note back. An instantiation that
         reaches itself while it is under way, as a list whose node
         names the list, finds its symbol in
@@ -1137,9 +1137,9 @@ missing.scaly:5:7: error: function not found: shwo</screen>
 
     <section xml:id="dev-planner-must-cover">
       <title>Arms Without an <code>else</code> Are Held Against the Union</title>
-      <para><indexterm><primary><code>choose</code></primary><secondary>arms that name every variant</secondary></indexterm>The emitter writes a switch over the tag, and where no
+      <para><indexterm><primary><code>choose</code></primary></indexterm>The Emitter writes a switch over the tag, and where no
         <code>else</code> was written it has nothing to put behind the
-        tags no arm names. So the planner makes sure that there are none
+        tags no arm names. So the Planner makes sure that there are none
         where it matters: <methodname>Planner.report_try_left_open</methodname>
         for a <code>try</code> over a call that throws,
         <methodname>Planner.report_open_choose</methodname> for a
@@ -1959,7 +1959,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         with two such packages is refused.</para>
       <para>Held by
         <filename>tests/regress/generic_two_namespaces.scaly</filename>
-        and by the part <literal>instances</literal> of
+        and by the leg <emphasis>instances</emphasis> of
         <filename>tests/tool/run.sh</filename>.</para>
     </section>
 
@@ -1975,14 +1975,15 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         not counted, its operators are not found, and nothing says so.
         The question of the name is left where only a type as written
         is at hand. <function>needs_implicit_return_page</function> is
-        such a place, and it is a gap: a routine that returns a record
-        of one letter gets no caller page.</para>
+        such a place; <function>returns_into_caller_page</function> asks
+        behind it whether the program defines a record or a union of that
+        name, so that a routine that returns one gets the caller's page.</para>
       <para>Held by
         <filename>tests/regress/one_letter_type.scaly</filename>,
+        <filename>tests/regress/one_letter_result.scaly</filename>,
         <filename>tests/regress/xfail_one_letter_count.scaly</filename>
         and
-        <filename>tests/regress/xfail_one_letter_component.scaly</filename>.
-        No test holds the gap.</para>
+        <filename>tests/regress/xfail_one_letter_component.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-template">
@@ -2052,7 +2053,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_symbol_collision.scaly</filename>
         and
         <filename>tests/regress/xfail_record_layout_collision.scaly</filename>;
-        that two packages keep their names apart, by the part of
+        that two packages keep their names apart, by the leg of
         <filename>tests/tool/run.sh</filename> that builds two packages
         with a function and a record of one name.</para>
     </section>
@@ -2119,7 +2120,7 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <filename>tests/regress/xfail_qualified_global_path.scaly</filename>,
         <filename>tests/regress/xfail_dangling_path.scaly</filename> and
         <filename>tests/regress/xfail_dangling_in_module.scaly</filename>;
-        for two packages by the part <literal>pkgglobals</literal> of
+        for two packages by the leg <emphasis>pkgglobals</emphasis> of
         <filename>tests/tool/run.sh</filename>, which runs its program
         from memory, built and built for release.</para>
     </section>
@@ -2187,8 +2188,9 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <code>X[i]</code> reads an element and <code>X</code> is handed
         to a parameter of type <code>pointer[T]</code> as the address of
         the first one. The length is not in that type, and neither is
-        that it is constant: <code>X[1] := 5</code> compiles, and the
-        built program is ended by the system at the store.</para>
+        that it is constant: the store <code>X[1] := 5</code> is refused
+        by the global it goes to
+        (<xref linkend="dev-planner-must-target"/>).</para>
       <para>Held by
         <filename>tests/regress/global_init_exact.scaly</filename>,
         <filename>tests/regress/const_array_folded_elements.scaly</filename>,
@@ -2202,8 +2204,9 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         and
         <filename>tests/regress/xfail_const_array_single_width.scaly</filename>,
         what stays legal by
-        <filename>tests/regress/global_literal_width.scaly</filename>.
-        No test holds the store into a constant array.</para>
+        <filename>tests/regress/global_literal_width.scaly</filename>;
+        for the store into a constant array by
+        <filename>tests/regress/xfail_store_constant_array.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-members">

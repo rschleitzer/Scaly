@@ -205,7 +205,7 @@
             ausgeschrieben, und die Skripte, die aus diesem C++ einen
             Compiler bauen und den Seed, den er erzeugt, mit dem in
             <code class="filename">seed/</code> vergleichen
-            (<a class="xref" href="dev-seed.htm">Kapitel 3</a>).</p>
+            (<a class="xref" href="dev-seed.htm#dev-seed-trust">Abschnitt 3.6</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -319,7 +319,7 @@
             <code class="filename">.gitignore</code> hält aus dem Repository
             heraus, was ein Build erzeugt, darunter
             <code class="filename made">scalyc/<wbr>build/</code>.
-            <code class="filename">.vscode/</code> enthält Tasks und eine
+            <code class="filename">.vscode/</code> enthält Aufgaben und eine
             Startkonfiguration für alle, die die Arbeitskopie in VS Code
             öffnen: Damit wird die geöffnete Datei mit
             <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> und
@@ -393,7 +393,7 @@
 <p class="para">Zwei Dateien in diesem Verzeichnis sind nicht in Scaly
       geschrieben:
       <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>,
-      die einzige C++-Datei, aus der die drei Programme gebaut werden
+      die einzige C++-Datei unter den Quellen der drei Programme
       (<a class="xref" href="dev-building.htm#dev-building-needs">Abschnitt 2.1</a>), und
       <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>stubs_<wbr>wasm.c</code>.
       Diese steht für das ein, was ein für WebAssembly gebauter Compiler
@@ -402,7 +402,7 @@
 </section>
 <section id="dev-overview-pipeline" class="section">
 <h2 class="title"><span class="label">1.4. </span>Der Weg eines Programms vom Quelltext zur Binärdatei</h2>
-<p class="para"><span id="dev-overview-pipeline-indexterm-1" class="indexterm"></span><span id="dev-overview-pipeline-indexterm-2" class="indexterm"></span>Eine einzige Prozedur steuert das Kompilieren vom ersten bis
+<p class="para"><span id="dev-overview-pipeline-indexterm-1" class="indexterm"></span><span id="dev-overview-pipeline-indexterm-2" class="indexterm"></span>Eine einzige Prozedur steuert die Kompilierung vom ersten bis
       zum letzten Schritt: <code class="methodname">cli.run</code> in
       <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code>. Sie
       bekommt die Optionen der Kommandozeile übergeben, und mit der einen
@@ -433,7 +433,7 @@
           bekommt den Namen, den der Linker sehen wird. Was am Programm
           falsch ist, wird in Form von Diagnosen gesammelt; sie werden
           nach diesem Schritt ausgegeben, und wenn es welche gibt, endet
-          das Kompilieren dort
+          die Kompilierung dort
           (<a class="xref" href="dev-planner.htm#dev-planner-diagnostics">Abschnitt 7.10</a>).</p>
 </li>
 <li class="listitem"><p class="para">Die Analysen lesen den Plan. Einige sind zum Berichten da:
@@ -558,13 +558,10 @@
         verschwunden, sobald das nächste Mal jemand baut, der eine
         Satzmaschine zur Hand hat, und bis dahin widersprechen sich die
         Datei und ihre Quelle.</p>
-<p class="para">Das sichert für die Dateien, die sie nennt, die Suite
+<p class="para">Das sichert für jede Datei der Tabelle die Suite
         <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>: Sie erzeugt die
         Dateien in einem eigenen Verzeichnis noch einmal und vergleicht
-        jede Byte für Byte mit der eingecheckten. Zwei Dateien der
-        Tabelle sind nicht dabei,
-        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
-        und <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>
+        jede Byte für Byte mit der eingecheckten
         (<a class="xref" href="dev-grammar.htm#dev-grammar-outputs">Abschnitt 5.9.2</a>). Die Suite braucht eine
         Arbeitskopie der Satzmaschine; fehlt sie, so meldet die Suite
         <samp class="computeroutput">SKIP</samp> und den Grund.</p>
@@ -586,7 +583,7 @@ tools/scaly-of.sh bin/compiler</code></pre>
 scalyc/build/scaly
 /tmp/scaly_stage2
 bin/compiler</pre>
-<p class="para">Wer einen Compiler baut, baut also das Werkzeug unter diesem
+<p class="para">Was immer einen Compiler baut, baut also das Werkzeug unter diesem
         Namen daneben, und ein Compiler wird nicht allein kopiert oder
         umbenannt. Ein Compiler, dessen Name nicht mit
         <code class="literal">scalyc</code> beginnt, hat nach dieser Regel kein

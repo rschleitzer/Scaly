@@ -143,7 +143,8 @@
       their arguments. <code class="function">Parts<wbr>.run_<wbr>if_<wbr>worker</code> asks
       whether this process was started as a worker that code-generates
       one part of a large module (the program starts itself again for
-      that, with the word <code class="literal"><span class="nb">--s</span>calyc<span class="nb">-p</span>art</code>); if so the process does that work and ends with its
+      that, with the word <code class="literal"><span class="nb">--s</span>calyc<span class="nb">-p</span>art</code>;
+      <a class="xref" href="dev-emitter.htm#dev-emitter-output-parts">Section 10.4.2</a>); if so the process does that work and ends with its
       status. Then <code class="function">cli.adopt_home</code> finds the
       installation the program belongs to
       (<a class="xref" href="dev-cli.htm#dev-cli-home">Section 11.3.2</a>). After that
@@ -227,7 +228,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--h</span>ost<span class="nb">-r</span>eport</code>, <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>, <code class="option"><span class="nb">--w</span>rite-<wbr>report</code>, <code class="option"><span class="nb">--p</span>urity-<wbr>check</code></td>
 <td class="entry"><code class="property">host_report</code>, <code class="property">pointer_<wbr>report</code>, <code class="property">write_<wbr>report</code>, <code class="property">purity_<wbr>check</code></td>
-<td class="entry">reports printed off the plan, before the planner's diagnostics end the compilation: a tree that does not compile yet is measured all the same. With either of the last two, the purity check that refuses is not run, and no interface is written</td>
+<td class="entry">reports printed off the plan (<a class="xref" href="dev-memory.htm#dev-memory-reports">Section 8.2.6</a>), before the planner's diagnostics end the compilation: a tree that does not compile yet is measured all the same. With either of the last two, the purity check that refuses is not run, and no interface is written</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--e</span>mit<span class="nb">-i</span>nterface</code>, <code class="option"><span class="nb">--e</span>mit<span class="nb">-s</span>urface</code></td>
 <td class="entry"><code class="property">emit_interface</code>, <code class="property">emit_surface</code></td>
@@ -235,7 +236,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code>, <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code></td>
 <td class="entry"><code class="property">task_plan</code>, <code class="property">loop_census</code>, <code class="property">gpu_plan</code>, <code class="property">gpu_msl</code>, <code class="property">gpu_wgsl</code></td>
-<td class="entry">reports printed behind the purity check; with nothing else asked for, <code class="function">cli.run</code> ends there with status 0</td>
+<td class="entry">reports printed behind the purity check (<a class="xref" href="dev-scaling.htm#dev-scaling-reports">Section 9.3</a>); with nothing else asked for, <code class="function">cli.run</code> ends there with status 0</td>
 </tr>
 <tr class="row"><td class="entry"><code class="option"><span class="nb">--r</span>un</code> <var class="replaceable">function</var>, <code class="option"><span class="nb">--j</span>it</code></td>
 <td class="entry"><code class="property">run_mode</code> with <code class="property">run_function</code>, <code class="property">jit_program</code></td>
@@ -444,9 +445,9 @@
         (<code class="function">cli.runtime_<wbr>archive_path</code>:
         <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> under the
         directory <code class="envar">SCALY_HOME</code> names, else
-        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>, and
-        <code class="filename made">libscaly.lib</code> for a Windows
-        target; how that
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>; for a Windows target
+        <code class="filename made">libscaly.lib</code>, without the variable
+        in the directory of the scratch file; how that
         archive is made is in <a class="xref" href="dev-building.htm">Chapter 2</a>). Under
         <b class="command">scal<span class="nb">y b</span>uild</b>
         (<code class="property">Options<wbr>.tool_<wbr>build</code>) there is no archive:
@@ -1223,7 +1224,9 @@ test test_greeting ... ok
       ask for, and those the <code class="literal">Modeler</code> asks for where
       it finds packages and the cache. The <code class="literal">Modeler</code> reads one more where it loads a
       package, <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>, which
-      <a class="xref" href="dev-packages.htm">Chapter 13</a> explains. The compiler's other
+      <a class="xref" href="dev-packages.htm">Chapter 13</a> explains, and keeps in another,
+      <code class="envar">SCALY_<wbr>INTERFACE_<wbr>ORIGINS</code>, for its own process which
+      directory an interface stands for. The compiler's other
       modules read switches of their own for probing and tracing.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -1318,7 +1321,7 @@ test test_greeting ... ok
 </section>
 <section id="dev-cli-key-all" class="section">
 <h3 class="title"><span class="label">11.7.3. </span>Whatever changes what a package compiles to is in its cache key</h3>
-<p class="para">An entry of the cache is never looked at again once its
+<p class="para"><span id="dev-cli-key-all-indexterm-1" class="indexterm"></span>An entry of the cache is never looked at again once its
         name is found: there is no time stamp and no check of its
         contents. So the key must hold everything the object depends
         on — the compiler, the target, the flavour, the package's
@@ -1510,7 +1513,7 @@ test test_greeting ... ok
 </section>
 <section id="dev-cli-windows-line" class="section">
 <h3 class="title"><span class="label">11.7.14. </span>A flag of the link line is written twice, and a quoted line takes a pair of quotes on a Windows host</h3>
-<p class="para">The link of <code class="function">cli.run</code> is built for two
+<p class="para"><span id="dev-cli-windows-line-indexterm-1" class="indexterm"></span>The link of <code class="function">cli.run</code> is built for two
         linkers, and every flag has its spelling for the Build Tools'
         linker beside the one for <b class="command">clang</b>: a flag
         added to one is owed to the other
@@ -1597,7 +1600,7 @@ SCALY_CC=<span class="e">$PWD</span>/cc scaly build program.scaly</code></pre>
         session ends. Leg <code class="literal">repl</code> of
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> holds the first two: in
         <code class="filename">tests/<wbr>tool/<wbr>repl<wbr>.session</code>, run with
-        <code class="envar">SCALY_<wbr>POISON</code> set, a later entry fills an
+        <code class="envar">SCALY_<wbr>POISON</code> set (<a class="xref" href="dev-memory.htm#dev-memory-poison">Section 8.2.7</a>), a later entry fills an
         <code class="classname">Array</code> an earlier one bound, and a
         <code class="classname">String</code> is shown after the entry that
         built it. No test holds the third.</p>

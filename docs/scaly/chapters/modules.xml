@@ -72,7 +72,7 @@ if b.area() = 12
       <envar>SCALY_HOME</envar> only the current directory is searched. A
       declared package that is nowhere fails the compile with an error naming
       the places.</para>
-    <para><indexterm><primary>package versions</primary></indexterm>The version in a declaration is a <emphasis>minimum</emphasis>. One
+    <para><indexterm><primary>package versions</primary></indexterm><indexterm><primary>line of a package</primary></indexterm>The version in a declaration is a <emphasis>minimum</emphasis>. One
       compilation takes one version of a package, and where a program reaches
       the same package through several declarations — its own and those of
       the packages it uses — it takes the highest version any of them names:
@@ -150,7 +150,7 @@ if b.area() = 12
         that reaches it through two different sources is refused, while two
         spellings of one address are one source.</para>
       <para>A package may bring C or assembly files, which are compiled on the
-        machine that builds it; the tool says so when it fetches one.</para>
+        machine that builds it (<xref linkend="tools-environment"/>); the tool says so when it fetches one.</para>
       <para><indexterm><primary>packages</primary><secondary>names of, its own</secondary></indexterm>What a package defines is the package's own: two packages may
         each define a function, a record with its methods or a mutable global
         of one name, and each keeps its own. A record of one package is

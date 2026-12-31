@@ -689,7 +689,8 @@ done</screen>
       <title>A Closure in a Field Gets a Name Before It Is Called</title>
       <para><indexterm><primary>closures</primary></indexterm>A lambda may stand among the
         values of a construction. To call the closure that then lies in
-        the field, bind it to a name of its delegate type first:</para>
+        the field, bind it to a name of its delegate type first
+        (<xref linkend="types-closures-delegates"/>):</para>
       <programlisting>define Op delegate(int) returns int
 define Step(name: String, act: Op)
 {
@@ -1144,6 +1145,11 @@ p.x is 2, q.x is 9</screen>
         <code>ref[Point]</code> behaves as <code>fixed</code> does. A
         value on the right, <code>moving := Point(5)</code>, is stored
         into the object in both cases.</para>
+      <para><indexterm><primary>alias, a binding made from a reference</primary></indexterm>A binding without a type that is made from a reference is that
+        reference: after <code>let before r</code> the name
+        <code>before</code> follows every later change of the object.
+        With the type of the value, <code>let before: int r</code>, it is
+        a copy.</para>
     </section>
 
     <section xml:id="pitfalls-ref-null">

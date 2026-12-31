@@ -288,7 +288,7 @@
       With the seventy-five files of the DocBook print stylesheets
       open, that was twelve milliseconds for a key in the largest of
       them on the machine this chapter was written on.</p>
-<p class="para">What a problem is, and how grave, follows the engine
+<p class="para"><span id="dev-lsp-message-indexterm-2" class="indexterm"></span>What a problem is, and how grave, follows the engine
       (<a class="xref" href="dev-lsp.html#dev-lsp-no-false-error">Section 18.8.6</a>). The severities are
       the protocol's: 1 an error, 2 a warning, 3 a note, 4 a hint. Each
       has a
@@ -296,7 +296,7 @@
       <code class="literal">unknown-<wbr>class</code> or
       <code class="literal">markup-<wbr>in-<wbr>string</code>, by which the fixes and the
       tests know it.</p>
-<p class="para">Two requests are the server's own, of the program as of the
+<p class="para"><span id="dev-lsp-message-indexterm-3" class="indexterm"></span>Two requests are the server's own, of the program as of the
       module: <code class="literal">dsssl/<wbr>files</code> answers the files of the
       specification a file belongs to, the main file first, and
       <code class="literal">dsssl/<wbr>rules</code> the places of the rules written
@@ -785,7 +785,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
 <h3 class="title"><span class="label">18.8.8. </span>What Is Held of a File Lives on That File's Page</h3>
 <p class="para"><span id="dev-lsp-file-page-indexterm-1" class="indexterm"></span>The server runs for as long as the editor does, and every key
         makes a new reading of a file. In Scaly memory is given back by
-        the region, and the server's regions are laid out for that:
+        the region (<a class="xref" href="dev-port.html#dev-port-memory">Section 4.5</a>), and the server's regions are laid out for that:
         <code class="methodname">study.file</code> makes a page of its own for
         one reading of one file, and everything of that reading, the
         text, the tokens, the definitions, the uses, lies on it.
@@ -852,7 +852,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         <code class="literal">dsssl/<wbr>files</code> and
         <code class="literal">dsssl/<wbr>rules</code> did, and the program answers it
         too. Held by <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, which
-        gives the module the suites of the program, through the same
+        gives the module four suites of the program, through the same
         client: <code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code> speaks to a
         program whose name ends in
         <code class="filename made">.wasm</code> through
@@ -1113,7 +1113,8 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <section id="dev-lsp-left" class="section">
 <h2 class="title"><span class="label">18.9. </span>What Is Left</h2>
 <p class="para">The README says under "In an editor" what the server does
-      not do, and that list is the record. Four things from it and
+      not do, and that list is the record; the user's book has its own
+      (<a class="xref" href="language-server.html#language-server-limits">Section 38.12, “What it does not do” in <cite>User's Guide</cite></a>). Four things from it and
       beside it that a developer meets first. The server does not know
       which backend a stylesheet is written for: what is an extension
       under one backend and not under another it says in words, as a

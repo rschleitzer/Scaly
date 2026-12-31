@@ -126,7 +126,7 @@
 <td class="entry">das Lesen einer Verbindungszeichenfolge und die Arbeit für die jeweilige Datenbank beim Start des Servers</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Db<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-2" class="indexterm"></span></td>
-<td class="entry"><code class="classname">DbConn</code>; das Umschreiben des SQL des Laufzeitsystems für SQLite und für SQL Server; die Verbindung einer Operation (<code class="function">connection</code>, <code class="function">release_<wbr>connection</code>); das Anlegen des Schemas und den Blick auf seine Version (<code class="function">prepare_<wbr>schema</code>)</td>
+<td class="entry"><code class="classname">DbConn</code>; das Umschreiben des SQL des Laufzeitsystems für SQLite und für SQL Server; die Verbindung einer Operation (<code class="function">connection</code>, <code class="function">release_<wbr>connection</code>); das Anlegen des Schemas und die Prüfung seiner Version (<code class="function">prepare_<wbr>schema</code>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-3" class="indexterm"></span></td>
 <td class="entry">was die Handler aufrufen; eine Transaktion über mehrere Operationen (<code class="function">transaction_<wbr>begin</code>, <code class="function">transaction_end</code>)</td>
@@ -484,7 +484,7 @@
 <li class="listitem"><p class="para">Ist das Schema bei diesem Start angelegt worden
           (<code class="function">database_<wbr>is_<wbr>fresh</code>), werden die Anfangsdaten
           geladen (<code class="function">seed_load</code>,
-          <a class="xref" href="dev-interactions.html">Kapitel 8</a>).</p>
+          <a class="xref" href="dev-interactions.html#dev-interactions-seed">Abschnitt 8.9</a>).</p>
 </li>
 </ol>
 </div>
@@ -781,7 +781,8 @@ Database version 5.0.2 is newer than software version 5.0.0</pre>
       <code class="constant">REFUSED</code> und <code class="constant">BROKEN</code> (eine
       Suche, die upstream ablehnt oder an der es scheitert;
       <code class="constant">REFUSED</code> auch bei einem Suchparameter, den der
-      Typ nicht hat).</p>
+      Typ nicht hat, und bei einer Grenze des endgültigen Löschens, die
+      nicht lesbar ist).</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1463,7 +1464,7 @@ Now listening on: http://localhost:<var class="replaceable">port</var></pre>
 </section>
 <section id="dev-storage-locked" class="section">
 <h3 class="title"><span class="label">9.9.7. </span>Aktualisieren und Löschen sehen die aktuelle Version bei gesperrter Zeile an</h3>
-<p class="para"><code class="function">lock_current</code> ist die erste Anweisung beim
+<p class="para"><span id="dev-storage-locked-indexterm-1" class="indexterm"></span><code class="function">lock_current</code> ist die erste Anweisung beim
         Aktualisieren, beim Löschen und beim Rollback, innerhalb der
         Transaktion. Die nächste Version ist um eins höher als die dabei
         gelesene, und <code class="literal">If<span class="nb">-M</span>atch</code> wird mit der gelesenen
@@ -1616,7 +1617,7 @@ Now listening on: http://localhost:<var class="replaceable">port</var></pre>
 </section>
 <section id="dev-storage-unbuilt-actions" class="section">
 <h3 class="title"><span class="label">9.9.13. </span>Eine Upgrade-Aktion, die der Server nicht kann, lässt den Schritt scheitern und wird beim Namen genannt</h3>
-<p class="para">Der Generator schreibt <code class="literal">applybundle</code> und
+<p class="para"><span id="dev-storage-unbuilt-actions-indexterm-1" class="indexterm"></span>Der Generator schreibt <code class="literal">applybundle</code> und
         <code class="literal">datamigration</code> in den Datensatz eines Schritts,
         obwohl das Laufzeitsystem keine der beiden ausführt, und
         <code class="function">upgrade_step</code> gibt aus, auf welche Aktion es
@@ -1667,7 +1668,7 @@ Now listening on: http://localhost:<var class="replaceable">port</var></pre>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code><span id="dev-storage-tests-indexterm-3" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">eine Datenbank, die zwei Upgrade-Schritte anheben:
+<dd class="listitem"><p class="para">eine Datenbank, von zwei Upgrade-Schritten angehoben:
             Version, Schema, Zeilen und die ausgegebenen Meldungen.</p>
 </dd>
 </div>

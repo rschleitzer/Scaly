@@ -97,7 +97,7 @@
 <dd class="listitem"><p class="para">The reading of a configuration file:
           <code class="filename made">internal/<wbr>tsoptions/<wbr>tsconfigparsing.go</code>,
           and the matcher of wildcards of
-          <code class="filename made">vfs<span class="nb">/v</span>fsmatch/</code>. Its records
+          <code class="filename made">internal/<wbr>vfs/<wbr>vfsmatch/</code>. Its records
           are <code class="classname">TsOptions</code>,
           <code class="classname">TsConfigParser</code>,
           <code class="classname">TsParsedCommandLine</code>,
@@ -151,7 +151,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code><span id="dev-driver-modules-indexterm-7" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The directory
-          <code class="filename made">execute/<wbr>incremental/</code>: the
+          <code class="filename made">internal/<wbr>execute/<wbr>incremental/</code>: the
           incremental program, its snapshot, the handlers of affected
           files and of files to emit, and the build info in both
           directions. Its records are
@@ -176,7 +176,7 @@
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code><span id="dev-driver-modules-indexterm-9" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The command itself,
           <code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code> with the
-          directory <code class="filename made">execute<span class="nb">/t</span>sc/</code>:
+          directory <code class="filename made">internal/<wbr>execute<span class="nb">/t</span>sc/</code>:
           <code class="classname">Execute</code> and
           <code class="classname">Reporter</code>.</p>
 </dd>
@@ -185,7 +185,7 @@
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code><span id="dev-driver-modules-indexterm-10" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>watcher.go</code>
           and the watch manager of
-          <code class="filename made">execute/<wbr>watchmanager/</code>, over
+          <code class="filename made">internal/<wbr>execute/<wbr>watchmanager/</code>, over
           the backend of the reference's tests
           (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>mock_<wbr>watch_<wbr>backend.go</code>):
           <code class="classname">Watcher</code> and
@@ -195,7 +195,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code><span id="dev-driver-modules-indexterm-11" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The directory
-          <code class="filename made">execute/<wbr>build/</code>: the
+          <code class="filename made">internal/<wbr>execute/<wbr>build/</code>: the
           orchestrator of <b class="command">ts<span class="nb">c -b</span></b>, its tasks and
           their up-to-date status.
           <code class="classname">Orchestrator</code>,
@@ -861,9 +861,11 @@ TSFILE: /home/src/workspaces/project/area.js
       driver turned the pool on
       (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>,
       which <b class="command">tscaly_exec</b> calls under
-      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>); then four, one under the option
-      <code class="literal">singleThreaded</code>, or what the option
-      <code class="literal">checkers</code> says.
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>); then four, or one under the option
+      <code class="literal">singleThreaded</code>. The routine asks for the option
+      <code class="literal">checkers</code> too, but as the program runs that
+      option does not change the number
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9, “The Environment” in <cite>User's Guide</cite></a>).
       <code class="envar">TSCALY_<wbr>CHECKERS</code> takes the place of that number,
       for a measurement, whether a driver turned the pool on or not.
       In every case there are never more checkers than positions, and
@@ -1202,7 +1204,7 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
           (<code class="methodname">Page.enable_<wbr>poison</code>): a page that
           goes back is overwritten first, so that a read through a
           reference into it fails at its first use
-          (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
+          (<a class="xref" href="dev-memory.html#dev-memory-outlives">Section 5.6.2</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">

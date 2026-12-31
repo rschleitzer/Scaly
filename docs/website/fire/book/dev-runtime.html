@@ -284,7 +284,7 @@
       line feed. The kind is one character. The head of the generated
       <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> lists every kind, and it is written
       by <code class="filename">codegen/<wbr>model.scm</code>, where a new kind is
-      added:</p>
+      added (<a class="xref" href="dev-generator.html#dev-generator-record">Section 6.11.13</a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 8%"><col style="width: 58%"><col style="width: 33%"></colgroup>
@@ -488,7 +488,7 @@ status 4</pre>
       the list <code class="envar">Origins</code> is read elsewhere, by
       <code class="function">origin_<wbr>setting</code> of
       <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code>, an entry
-      at a time. There are eight:</p>
+      at a time. There are eight (<a class="xref" href="install-configuring.html#install-configuring-settings">Section 4.1, “The Settings” in <cite>Installation</cite></a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 36%"><col style="width: 21%"><col style="width: 43%"></colgroup>
@@ -828,10 +828,13 @@ Content-Length: 0</pre>
       <code class="literal">expect</code>, is read before any handler, by the
       connection: <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Section 7.12.6</a>; and
       <code class="literal">origin</code> and <code class="literal">sec<span class="nb">-f</span>etch<span class="nb">-s</span>ite</code> by
-      the gate: <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a>.) None asks for
-      <code class="literal">content<span class="nb">-t</span>ype</code>: a body is read as JSON whatever
+      the gate: <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a>.) None reads a
+      body by its <code class="literal">content<span class="nb">-t</span>ype</code>: it is JSON whatever
       the request calls it, and a resource sent as XML is refused as
-      <code class="literal">Invalid JSON</code>. A value is compared as it came,
+      <code class="literal">Invalid JSON</code>. Only the look for a NUL character
+      with which every handler begins that reaches a statement asks for
+      that field, to know a form
+      (<a class="xref" href="dev-interactions.html#dev-interactions-address">Section 8.10.1</a>). A value is compared as it came,
       but for blanks around it (<code class="function">trim</code>):
       <code class="literal">Prefer</code> must be exactly
       <code class="literal">return=minimal</code> or
@@ -869,12 +872,13 @@ Content-Length: 0</pre>
 <p class="para"><span id="dev-runtime-reading-indexterm-5" class="indexterm"></span>The order in which a handler tests a request is part of what it
       answers, because a request can be wrong in two ways and both
       servers must name the same one. <code class="function">resource_post</code>
-      tests in this order: the body is a JSON object
+      looks for a NUL character and then tests in this order: the body is a JSON object
       (<code class="literal">Invalid JSON</code>); it has a
       <code class="literal">resourceType</code> that is a text; that is the type
       of the path; the validator accepts it
       (<code class="function">acceptable</code>, which writes the outcome
-      itself); and only then is <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> looked
+      itself: <a class="xref" href="dev-interactions.html#dev-interactions-validator">Section 8.2</a>); and
+      only then is <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> looked
       at. <code class="function">resource_put</code> tests the id of the path
       before it parses the body (<code class="function">valid_id</code>: letters,
       digits, hyphen and point, at most 64), then the JSON, the type,
@@ -1023,7 +1027,7 @@ Content-Length: 298
 <tbody class="tbody">
 <tr class="row"><td class="entry">400</td>
 <td class="entry"><code class="literal">invalid</code></td>
-<td class="entry">a body that is no JSON object, a type or an id that does not fit the path, an id or a version of the wrong form, a search the repository refuses, a conditional create, update or delete without criteria or with one that cannot be applied, a create or an update whose data is no base64 where the type keeps its data apart (the words are .NET's sentence about that)</td>
+<td class="entry">a NUL character in the request, a body that is no JSON object, a type or an id that does not fit the path, an id or a version of the wrong form, a search the repository refuses, a conditional create, update or delete without criteria or with one that cannot be applied, a create or an update whose data is no base64 where the type keeps its data apart (the words are .NET's sentence about that)</td>
 </tr>
 <tr class="row"><td class="entry">400</td>
 <td class="entry">the validator's</td>
@@ -1419,7 +1423,7 @@ Content-Length: 447
         <code class="literal">meta</code> and <code class="literal">text</code>;
         <code class="literal">_summary=data</code> drops <code class="literal">text</code>;
         <code class="literal">_summary=true</code> drops nothing; and
-        <code class="literal">_elements</code> keeps the three and the members of
+        <code class="literal">_elements</code> keeps the first three and the members of
         the top level its first value names, separated by commas
         (<code class="function">only_members</code>,
         <code class="function">listed</code>). In every case
@@ -1452,13 +1456,15 @@ Content-Length: 447
         is served as well: <code class="literal">Binary</code> is only compared
         with the type a request or a resource names, and what is done
         with a Provenance asks <code class="function">known_type</code>
-        first. Three more names of FHIR stand between
+        first. Four more names of FHIR stand between
         quotes and are no types the server stores:
         <code class="literal">OperationOutcome</code> is written into answers;
         <code class="literal">Bundle</code> is written into answers and is what a
         posted Bundle, a file of seed data and the page of the HTML
         form are known by; <code class="literal">SearchParameter</code> is the
-        last segment of a fixed route. To check after a
+        last segment of a fixed route; <code class="literal">Resource</code> stands
+        in the page of the HTML form for a type that is not written in
+        letters alone. To check after a
         change, look for the types' names between quotes; of the model
         as it is only those two are found -- and, when all of its names
         are looked for, <code class="literal">"Location"</code>, which is the
@@ -1616,7 +1622,7 @@ Content-Length: 447
 <p class="para"><span id="dev-runtime-escaped-indexterm-1" class="indexterm"></span><span id="dev-runtime-escaped-indexterm-2" class="indexterm"></span>Whoever
         can write a resource chooses its names, its texts, its links
         and its ids. A page shows them to somebody else, in a browser
-        that may ask the server for anything, administrative routes
+        that may ask the server for anything, maintenance routes
         included. A value that got into a page as markup could bring a
         script along, and the script would act as whoever looks at the
         page. So a value is written for the place it stands in, always,

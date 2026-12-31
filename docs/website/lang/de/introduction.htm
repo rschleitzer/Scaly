@@ -52,13 +52,14 @@
         verlangen, gibt es nicht. Der Beweis beruht auf dem Unterschied
         zwischen einer <code class="code">function</code>, die ihre Argumente nur liest und
         einen Wert zurückgibt, und einer <code class="code">procedure</code>, die etwas
-        verändern darf.</p>
+        verändern darf (<a class="xref" href="scaling-why.htm">Kapitel 3</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Speicher ohne Umstände</em> – Der Speicher wird
         in Regionen verwaltet, die der Compiler ableitet: kein Garbage
         Collector, keine Referenzzählung, kein Freigeben von Hand und in
         gewöhnlichem Code keine Annotationen. Eine Escape-Prüfung beweist beim
-        Kompilieren, dass keine Referenz ihren Speicher überlebt.</p>
+        Kompilieren, dass keine Referenz ihren Speicher überlebt
+        (<a class="xref" href="types.htm#types-lifetimes">Abschnitt 16.14</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Eine einheitliche Grammatik</em> – Operatoren
         sind gewöhnliche Bezeichner und keine fest in die Grammatik eingebauten
@@ -66,7 +67,7 @@
         gemeinsame kleine, regelmäßige Syntax. Eine Operation wird von links
         nach rechts gelesen, und der Typ des Werts, der gerade vorliegt,
         bestimmt, was als Nächstes kommt; wie stark Operatoren binden, legt die
-        Standardbibliothek fest, nicht der Compiler.</p>
+        Standardbibliothek fest, nicht der Compiler (<a class="xref" href="expressions.htm">Kapitel 19</a>).</p>
 </li>
 </ul>
 </div>

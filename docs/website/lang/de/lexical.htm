@@ -94,7 +94,8 @@
 <section id="lex-integers" class="section">
 <h3 class="title"><span class="label">15.4.1. </span>Ganzzahlige Literale</h3>
 <p class="para"><span id="ix.literals" class="indexterm"></span>Ganzzahlige Literale stehen für ganze Zahlen. Sie können dezimal
-        oder hexadezimal geschrieben werden.</p>
+        oder hexadezimal geschrieben werden. Welchen Typ ein solches Literal
+        hat, ergibt sich aus dem Kontext (<a class="xref" href="types.htm#types-literals">Abschnitt 16.5</a>).</p>
 <pre class="programlisting">
 <code>
 42        ; decimal
@@ -158,7 +159,7 @@ let x 0.1
         Zeichenkette maskiert, denn ein unmaskiertes würde die umgebende
         Zeichenkette beenden:
         <code class="literal">"a `twice(\"ab\")` b"</code>.</p>
-<p class="para"><span id="lex-strings-indexterm-5" class="indexterm"></span><span id="lex-strings-indexterm-6" class="indexterm"></span>Ein Parameter, der die Bytes eines Textes aufnimmt, ist ein
+<p class="para"><span id="lex-strings-indexterm-5" class="indexterm"></span><span id="lex-strings-indexterm-6" class="indexterm"></span>Ein Parameter, der die Bytes eines Texts aufnimmt, ist ein
         <code class="literal">Slice[u8]</code>, eine Sicht, die nichts besitzt. Eine
         Zeichenkette wird ihm als ihre Sicht übergeben: Ein Literal ist von
         Anfang an diese Sicht, und ein <code class="literal">String</code> – eine
@@ -270,7 +271,7 @@ calculate_total   ; with underscore
       <code class="literal">++</code> kann eine gewöhnliche Funktion benennen, und ein
       Zeichenkettenbezeichner wie <code class="literal">'divided by'</code> einen
       Operator. Was ein Name bezeichnet, legt seine Deklaration fest und nicht
-      seine Schreibweise (siehe das Kapitel über Definitionen).</p>
+      seine Schreibweise (siehe <a class="xref" href="definitions.htm#def-functions-operators">Abschnitt 18.2</a>).</p>
 </section>
 </section>
 </main>

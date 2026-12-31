@@ -260,7 +260,7 @@
 <dl>
 <div class="varlistentry">
 <dt class="term">the root, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code></dt>
-<dd class="listitem"><p class="para"><span id="dev-seed-stages-indexterm-3" class="indexterm"></span>The compiler of the committed seed, made by
+<dd class="listitem"><p class="para"><span id="dev-seed-stages-indexterm-3" class="indexterm"></span><span id="dev-seed-stages-indexterm-4" class="indexterm"></span>The compiler of the committed seed, made by
             <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> without the
             tool and the language server. It is a function of the seed
             and of the script that builds it, so it is kept: the
@@ -296,7 +296,7 @@
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-seed-stages-indexterm-4" class="indexterm"></span>Every stage is two programs over one archive of the package,
+<p class="para"><span id="dev-seed-stages-indexterm-5" class="indexterm"></span>Every stage is two programs over one archive of the package,
       the compiler and beside it the tool
       (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage1</code>,
       <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage2</code>):
@@ -309,7 +309,7 @@
 <pre class="programlisting">
 <code class="language-sh">tools/bootstrap.sh            <span class="c"># the root, stage 1, stage 2</span>
 tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is REMOVED</span></code></pre>
-<p class="para"><span id="dev-seed-stages-indexterm-5" class="indexterm"></span>With <code class="option"><span class="nb">--s</span>tage1</code> the script stops when stage 1
+<p class="para"><span id="dev-seed-stages-indexterm-6" class="indexterm"></span>With <code class="option"><span class="nb">--s</span>tage1</code> the script stops when stage 1
       and the runtime archive it builds are there. Stage 1 is already the
       new compiler, so a single suite can be run with it, handed over by
       name (<b class="command">tests/<wbr>regress/<wbr>run.s<span class="nb">h /t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</b>).
@@ -826,7 +826,9 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         first four are also members of the runtime archive beside the
         standard library, in <code class="filename">tools/<wbr>bootstrap.sh</code>,
         <code class="filename">tools/<wbr>cycle.sh</code>,
-        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> and the
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>,
+        <code class="filename">tools/<wbr>install.sh</code>, on Windows
+        <code class="filename">tools/<wbr>win-<wbr>archive.sh</code>, and the
         installer; the scripts of the tree add what
         <code class="filename">tools/<wbr>gpu.sh</code> makes, on macOS the host of
         the graphics card.</p>

@@ -19,7 +19,7 @@
       writes it in the second language, in C++ or CUDA, and connects the
       two. Then you work in two languages, and what is actually computed is
       written in the one you do not have in front of you.</para>
-    <para><indexterm><primary>measurements</primary><secondary>against Python and NumPy</secondary></indexterm><indexterm><primary>programs of the book</primary><secondary>the circle, with matrices</secondary></indexterm>How big the difference is shows in the program from chapter 3
+    <para><indexterm><primary>measurements</primary><secondary>against Python and NumPy</secondary></indexterm><indexterm><primary>programs of the book</primary><secondary>the circle, with matrices</secondary></indexterm>How big the difference is shows in the program from chapter 3 (<xref linkend="matrices-backprop"/>)
       that learns a circle: once in Python, loop by loop as in Scaly, once
       with NumPy, where each layer is one line, and once in Scaly. All three
       learn the same network on the same points from the same starting
@@ -64,7 +64,7 @@
       and onto the graphics card where that pays, without anything about it
       in the program. <indexterm><primary>garbage collector</primary></indexterm>No garbage collector clears the memory: every call
       frees what it made when it returns. We look at both more closely in
-      chapter 3. <indexterm><primary>WebAssembly</primary></indexterm><indexterm><primary>pages beside the book</primary></indexterm>And the same programs also run in the browser: the pages
+      chapter 3 (<xref linkend="matrices-memory"/>, <xref linkend="matrices-fast"/>). <indexterm><primary>WebAssembly</primary></indexterm><indexterm><primary>pages beside the book</primary></indexterm>And the same programs also run in the browser: the pages
       beside this book compute with Scaly programs built for
       WebAssembly.</para>
   </section>

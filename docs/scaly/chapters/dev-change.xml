@@ -106,16 +106,9 @@
       <filename>tests/dazzle/codegen/run.sh</filename>, a step of the
       bar. It runs the generators again in a scratch directory and
       compares what they write with the committed files, byte for byte:
-      the parser, the syntax tree, the language server's grammar, the
-      two files of the editor, the words, the generated chapters of the
-      literate tests and every program of
-      <filename>tests/selfhosted/</filename>. A generated file that was
+      everything the first two rows of the table name. A generated file that was
       edited by hand fails there, and so does a generator that was
-      changed without its output being committed. Two files of the
-      first row are not among those it compares,
-      <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>
-      and <filename>docs/scaly/grammar.xml</filename>: after a change to
-      what they are generated from, the diff of the two is read. The
+      changed without its output being committed. The
       suite needs the dazzle checkout and is skipped by name without
       it.</para>
     <para>The seed and the C++ are never merged and never mended by
@@ -400,7 +393,7 @@
         first, before a line is changed: in a second work tree of git at
         the last good commit, <filename>tools/build-from-seed.sh</filename>
         builds it from the seed that lies there.</para>
-      <para>A change that is meant to be emission-neutral gives equal
+      <para><indexterm><primary><filename>tools/opcheck.py</filename></primary></indexterm>A change that is meant to be emission-neutral gives equal
         files, and <command>cmp</command> decides. A change that renames
         symbols, as every change of a <code>pointer</code> parameter to
         a <code>ref</code> does, cannot, and there
@@ -427,7 +420,7 @@
 
     <section xml:id="dev-change-skipped">
       <title>A Suite That Skipped Is Not a Suite That Passed</title>
-      <para><indexterm><primary>skipped by name</primary></indexterm>Many steps of the bar need something a machine may not have:
+      <para><indexterm><primary>skipping by name</primary></indexterm>Many steps of the bar need something a machine may not have:
         the checkout of another project beside this one, a database
         server, a library, node, a graphics card. Each says so by name
         in a line with the word <literal>SKIP</literal> and does not fail,

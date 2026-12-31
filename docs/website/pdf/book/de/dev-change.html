@@ -158,7 +158,7 @@
         wird in den Dateien einer veröffentlichten Version nie etwas
         geändert, nicht einmal ein Kommentar.</p>
 <p class="para">Der Quellbaum enthält ein einziges Verzeichnis. Solange dessen
-        Version keine Zeile im Register hat, ist sie die Version, an der
+        Version keine Zeile in dieser Liste hat, ist sie die Version, an der
         gearbeitet wird, und Änderungen kommen hinein. Ist sie
         veröffentlicht, beginnt mit der ersten Änderung danach die nächste
         Version:</p>
@@ -180,7 +180,7 @@
         sich verlangen: Ein Build nimmt sie von der Spitze des
         Hauptbranches und behält, was er geholt hat, bis sein Benutzer
         eine Aktualisierung verlangt. Jeder hochgeladene Commit ist also
-        einer, mit dem jemand bauen kann, und bei jedem von ihnen bestehen
+        einer, mit dem jemand bauen kann, und bei jedem von ihnen gelingen
         die Tests.</p>
 </section>
 <section id="dev-change-number" class="section">
@@ -276,14 +276,13 @@
 <p class="para">die das Remote-Repository, <code class="literal">origin</code>, wenn
           kein anderes genannt ist, danach fragt, was dort veröffentlicht
           ist. Sie meldet, ob ein veröffentlichtes Verzeichnis oder eine
-          Zeile des Registers nicht mehr so ist, wie sie war, und ob die
-          Nummer der neuen Version die Änderungen an ihren Deklarationen
-          zu gering angibt. Jeder dieser Befunde lässt die Tests
-          fehlschlagen (<a class="xref" href="dev-testing.html#dev-testing-skip">Abschnitt 5.5.5</a>). Geben die
-          Tests eine Zeile aus, die mit <code class="literal">SKIP publish
-          <span class="nb">--c</span>heck</code> beginnt, ist die Prüfung nicht gelaufen und
-          wird vor dem Veröffentlichen dort nachgeholt, wo sie fragen
-          kann.</p>
+          Zeile der Liste nicht mehr so ist, wie sie war, und ob die Nummer
+          der neuen Version die Änderungen an ihren Deklarationen zu gering
+          angibt. Jeder dieser Befunde lässt die Tests fehlschlagen
+          (<a class="xref" href="dev-testing.html#dev-testing-skip">Abschnitt 5.5.5</a>). Geben die Tests eine Zeile
+          aus, die mit <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> beginnt, ist
+          die Prüfung nicht gelaufen und wird vor dem Veröffentlichen dort
+          nachgeholt, wo sie fragen kann.</p>
 </li>
 <li class="listitem"><p class="para"><code class="filename">README.md</code> und die Bücher sagen, was die
           Version enthält. Auf den Titelseiten nennen die Bücher die
@@ -291,25 +290,24 @@
           <code class="tag">releaseinfo</code> in
           <code class="filename">book<span class="nb">/p</span>df-<wbr>book.xml</code>, eine für die Reihe und
           eine für jedes Buch, und dieselben vier in der deutschen Reihe,
-          <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>.</p>
+          <code class="filename">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>.</p>
 </li>
 <li class="listitem"><p class="para">In der Wurzel des Repositorys:</p>
 <pre class="programlisting">
 <code class="language-sh">scaly publish</code></pre>
 <p class="para">Das Scaly-Werkzeug schreibt die Zeile der neuen Version in
           <code class="filename">packages/<wbr>pdf/<wbr>published</code> – die Version, den
-          Commit an der Spitze, den Git-Tree des Verzeichnisses –, legt
-          für das Register einen Commit an und lädt beide Commits
-          hoch.</p>
+          Commit an der Spitze, den Git-Tree des Verzeichnisses –, legt für
+          die Liste einen Commit an und lädt beide Commits hoch.</p>
 </li>
 </ol>
 </div>
 <p class="para">Es ist kein Archiv zu bauen und keine Datei hochzuladen: Ein
-      Paket wird mit git aus seinem Repository geholt, und erst durch das
-      Register wird aus einer Version eine, die bleibt. Das Verzeichnis
-      einer veröffentlichten Version darf aus dem Quellbaum verschwinden,
-      wenn die nächste beginnt; der Commit, den das Register nennt,
-      enthält es weiterhin.</p>
+      Paket wird mit git aus seinem Repository geholt, und erst durch diese
+      Liste wird aus einer Version eine, die bleibt. Das Verzeichnis einer
+      veröffentlichten Version darf aus dem Quellbaum verschwinden, wenn die
+      nächste beginnt; der Commit, den die Liste nennt, enthält es
+      weiterhin.</p>
 <p class="para">Die Handbücher auf der Website von Scaly setzt ein Skript des
       Scaly-Repositorys aus dem, was in diesem Repository in Commits
       festgehalten ist. Ist eine Version veröffentlicht, werden sie neu

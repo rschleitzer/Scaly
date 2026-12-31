@@ -57,7 +57,7 @@
     Satzmaschine tut, also 7 bis 12, und gibt zu jedem Teil an, ob er hier
     vorhanden ist. Jeder Eintrag der Tabellen wurde mit der Satzmaschine
     ausprobiert; wenn in einer Tabelle <span class="quote">„nein“</span> steht, zeigt das
-    Beispiel daneben, was die Satzmaschine antwortet. Die Listen der
+    Beispiel dazu, was die Satzmaschine antwortet. Die Listen der
     Prozeduren und der Flow-Objekt-Klassen selbst stehen in
     <a class="xref" href="appendix-procedures.html">Anhang A, „Die Prozeduren der Ausdruckssprache“</a> und
     <a class="xref" href="appendix-flow-objects.html">Anhang B, „Flow-Objekt-Klassen und Merkmale“</a>; was die Satzmaschine
@@ -938,7 +938,7 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
               <code class="literal">default</code>, <code class="literal">id</code>, und alle auch
               in einem <code class="literal">mode</code>. Keine
               <code class="literal">query</code>-Regel. Ein Muster ist ein Pfad aus
-              Namen mit Attributen; für seine übrigen Zusätze ist
+              Namen mit Attributen; für die Zusätze über die Norm hinaus ist
               <code class="option"><span class="nb">-2</span></code> nötig
               (<a class="xref" href="processing.html#processing-patterns">Abschnitt 15.2</a>).</td>
 </tr>
@@ -1313,9 +1313,9 @@ $ <kbd class="userinput">dazzle -2 -t fot -o lenient.fot -d lenient.dsl xml.dcl 
           Stelle eines Flow-Objekts meist überhaupt nicht
           (<a class="xref" href="conformance.html#conformance-style-checks">Abschnitt 36.7.2</a>).</p>
 </li>
-<li class="listitem"><p class="para">Ein Fehler in einem Stylesheet beendet den Lauf nicht, und mit
-          den Backends, die aus Jade stammen, ändert er auch den Exit-Status
-          nicht (<a class="xref" href="models.html#models-check">Abschnitt 30.5</a>).</p>
+<li class="listitem"><p class="para">Ein Fehler in einem Stylesheet beendet den Lauf nicht
+          (<a class="xref" href="models.html#models-check">Abschnitt 30.5</a>). Nur der Exit-Status ist nicht mehr
+          der von Jade: Er ist 1 (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>).</p>
 </li>
 <li class="listitem"><p class="para">Die Prozeduren des Prologs sind so definiert, wie sie nach dem
           Vorschlag der Norm <span class="quote">„definiert werden könnten“</span>, nicht so

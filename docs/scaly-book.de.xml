@@ -183,7 +183,7 @@
       <subtitle>Wie Scaly gemacht ist, für alle, die es ändern</subtitle>
       <abstract>
         <para>Wie Scaly gebaut ist, und warum so: der Compiler und seine
-          Durchläufe, der Seed, aus dem er sich selbst baut, der Speicher
+          Durchgänge, der Seed, aus dem er sich selbst baut, der Speicher
           in Regionen, das Laufzeitsystem und die Standardpakete, der
           Sprachserver, die Erweiterungen der Editoren, Scaly im Browser,
           ein Release, die Website und diese Bücher. Jedes Kapitel sagt,

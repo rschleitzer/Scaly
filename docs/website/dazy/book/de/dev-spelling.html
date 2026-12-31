@@ -46,7 +46,7 @@
 <li class="section"><a href="dev-spelling.html#dev-spelling-stem"><span class="label">8.7.6. </span>Eine Frage an ein Wörterbuch hinterlässt dessen Schalter, wie sie waren, und zwischen strip und listed steht nichts</a></li>
 <li class="section"><a href="dev-spelling.html#dev-spelling-unknown"><span class="label">8.7.7. </span>Was eine Datei verlangt und der Leser nicht tut, wird genannt, nie übergangen</a></li>
 <li class="section"><a href="dev-spelling.html#dev-spelling-apart"><span class="label">8.7.8. </span>Die Namen, die ein Ganzes sind, solange die Seiten sie auslassen, teilen Wörter</a></li>
-<li class="section"><a href="dev-spelling.html#dev-spelling-held"><span class="label">8.7.9. </span>Der Leser wird an Wörtern geprüft, deren Antwort bekannt ist, und nach einer Änderung an den Listen eines wirklichen Wörterbuchs</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-held"><span class="label">8.7.9. </span>Der Leser wird an Wörtern geprüft, deren Antwort bekannt ist, und eine Änderung am Leser an den Listen eines wirklichen Wörterbuchs</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-spelling.html#dev-spelling-tests"><span class="label">8.8. </span>Die Tests, die es sichern</a></li>
@@ -283,7 +283,7 @@
 <dd class="listitem"><p class="para">ob ein Wort der Liste mit dem in
             <code class="property">stem</code> übereinstimmt und ob es mit diesen
             Regeln und in dieser Rolle ein Wort ist: Hier werden alle
-            Flags abgefragt – die des Wortes und die der Regeln, die
+            Flags abgefragt – die des Worts und die der Regeln, die
             dieselben Flags tragen können wie ein Wort.</p>
 </dd>
 </div>
@@ -412,7 +412,7 @@
 </li>
 </ul>
 </div>
-<p class="para">Das Wörterbuch eines Wortes ist das der Sprache, in der sein
+<p class="para">Das Wörterbuch eines Worts ist das der Sprache, in der sein
       erstes Zeichen steht: <code class="methodname">Session<wbr>.language_at</code>
       sucht von dort aufwärts das nächste Element mit einem der
       Attribute, die eine Sprache nennen, und nimmt sonst die Sprache
@@ -499,7 +499,7 @@
       Wörtern. Durch ein Buch von einem Megabyte zu gehen dauert rund
       dreißig Millisekunden, und das ist mehr, als ein Tastendruck
       kosten darf. Deshalb werden die neun Zahlen jedes gefundenen
-      Wortes aufbewahrt (<code class="property">spell_<wbr>words</code>, auf
+      Worts aufbewahrt (<code class="property">spell_<wbr>words</code>, auf
       <code class="property">spell_page</code>, einer Speicherseite, die mit
       ihnen neu angelegt wird), und
       <code class="methodname">Session<wbr>.spell_look</code> entscheidet, wie viel
@@ -745,7 +745,7 @@
         wird, wenn er nichts daran ändern kann, ob ein Wort richtig ist.
         Und nummerierte Mengen von Flags werden rundweg abgelehnt
         (<code class="constant">L_ALIAS</code>): Mit ihnen würde jedes Flag jedes
-        Wortes als ein anderes gelesen, und keine Liste von Namen sagt,
+        Worts als ein anderes gelesen, und keine Liste von Namen sagt,
         wie falsch das ist. <code class="function">test_spell</code> sichert,
         dass zwei erfundene Namen genannt werden, jeder einmal.</p>
 </section>
@@ -777,7 +777,7 @@
         markiert, mit ihnen eines.</p>
 </section>
 <section id="dev-spelling-held" class="section">
-<h3 class="title"><span class="label">8.7.9. </span>Der Leser wird an Wörtern geprüft, deren Antwort bekannt ist, und nach einer Änderung an den Listen eines wirklichen Wörterbuchs</h3>
+<h3 class="title"><span class="label">8.7.9. </span>Der Leser wird an Wörtern geprüft, deren Antwort bekannt ist, und eine Änderung am Leser an den Listen eines wirklichen Wörterbuchs</h3>
 <p class="para"><span id="dev-spelling-held-indexterm-1" class="indexterm"></span>Die Tests des Pakets prüfen den Leser an einem Wörterbuch von
         rund dreißig Wörtern, das so angelegt ist, dass jede Regel
         einmal vorkommt. Das zeigt, dass jede Regel funktioniert, nicht
@@ -865,7 +865,7 @@ node tests/web/spell.mjs &#60;core-dir&#62; sets &#60;dir&#62; [name ...]</code>
       Beispielbriefs wird in <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code>
       geladen (die falsch geschriebenen Wörter mit ihren Rechtecken auf
       der Seite), in <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> (das
-      Menü eines Wortes ohne Zeiger, und was einem Screenreader angesagt
+      Menü eines Worts ohne Zeiger, und was einem Screenreader angesagt
       wird) und in <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> (zwei
       Wörterbücher, für zwei Sprachen, an einem Dokument in der
       Gestalt von DocBook); diese Tests gehören zu

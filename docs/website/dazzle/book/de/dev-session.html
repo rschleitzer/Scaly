@@ -77,7 +77,7 @@
 <li class="section"><a href="dev-session.html#dev-session-through-ids"><span class="label">15.13.3. </span>Ein Index aus dem Grove wird durch <code class="methodname">id_of</code> zu einer Nummer, eine Nummer geht durch <code class="methodname">says</code> hinaus, und der Index im Grove wird nie geändert</a></li>
 <li class="section"><a href="dev-session.html#dev-session-pool-place"><span class="label">15.13.4. </span>Eine Stelle im Pool sagt nicht, was ein Text ist</a></li>
 <li class="section"><a href="dev-session.html#dev-session-refuse-first"><span class="label">15.13.5. </span>Ein Tastendruck wird abgelehnt, bevor etwas geändert ist, und er nennt ein ganzes Stück Text</a></li>
-<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, den ein Geschwisterelement an das nächste weitergibt, ist ein Grund, abzulehnen</a></li>
 <li class="section"><a href="dev-session.html#dev-session-captured"><span class="label">15.13.7. </span>Was der Kontext oder der Builder in ein Element hinein mitnimmt, steht in der Erfassung oder in der Aufzeichnung, und was eine Wiederaufnahme geändert hat, wird wiederhergestellt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-stamped"><span class="label">15.13.8. </span>Inhalt, der den Builder verspätet erreicht, wird gestempelt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-mark-only"><span class="label">15.13.9. </span>Nur ein Element, dessen Aufzeichnung nichts als seine Marke ist, wird von dem Element aus verarbeitet, das es zeigt</a></li>
@@ -241,8 +241,8 @@
 <td class="entry">die Zahl der Seiten, die der Umbruch seit der letzten Abfrage gesetzt hat</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">dazzle_<wbr>reserve</code></td>
-<td class="entry">fordert von der Speicherzuteilung die angegebene Zahl von Bytes an und gibt sie zurück</td>
-<td class="entry">wo sie lagen: Was von jetzt an belegt wird, liegt hinter allem, was in Gebrauch ist; 0, wenn sie nicht zu haben sind</td>
+<td class="entry">fordert vom Allokator die angegebene Zahl von Bytes an und gibt sie zurück</td>
+<td class="entry">wo sie lagen: Was von jetzt an angelegt wird, liegt hinter allem, was in Gebrauch ist; 0, wenn sie nicht zu haben sind</td>
 </tr>
 </tbody>
 </table>
@@ -261,9 +261,9 @@
       Zeile, die nach <code class="literal">kept &#60;&#62; null</code> fragt. Es
       sind nur wenige, und die unter ihnen, die Optionen betreffen, führt
       <a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a> auf. Hier kommt es auf vier an. Die
-      Region, auf der ein Lauf seinen Speicher belegt, ist die vom
+      Region, in der ein Lauf seine Daten anlegt, ist die vom
       Aufrufer übergebene (<code class="property">page</code> des
-      <code class="classname">Kept</code>) und nicht der eigene Rahmen des Laufs.
+      <code class="classname">Kept</code>) und nicht der eigene Stackrahmen des Laufs.
       Wird ein Interpreter übergeben, so wird er übernommen, und es wird
       kein Stylesheet gelesen. Der Parser wird angewiesen, seinen Dokumenttyp
       zu hinterlassen, und bei einer Änderung wird ihm der vorige
@@ -307,7 +307,7 @@
         <code class="classname">Interpreter</code>, dessen Definitionen
         kompiliert sind (<a class="xref" href="dev-rules.html">Kapitel 9</a>). Es läge nahe,
         dieses Objekt aufzubewahren und dem nächsten Lauf zu übergeben.
-        Das wäre nicht zuverlässig. Ein Interpreter, der ein Dokument
+        Das wäre nicht sicher. Ein Interpreter, der ein Dokument
         formatiert hat, behält zurück, was er dafür ausgerechnet hat: die
         Werte der Definitionen, die er dabei berechnen musste, die
         Nummern, die er gezählt hat, und die Memos, die er für die Knoten
@@ -330,9 +330,9 @@
         Anfang bis kurz hinter diese Stelle
         (<code class="property">bytes</code>). Vor jedem späteren
         <code class="function">dazzle_set</code> mit denselben Argumenten schreibt
-        es diese Bytes zurück. Auch die Tabellen der Speicherzuteilung
+        es diese Bytes zurück. Auch die Tabellen des Allokators
         selbst gehören dazu. Darum ist auf einen Schlag vergessen, was
-        ein früherer Lauf dahinter belegt hat, ohne dass irgendetwas
+        ein früherer Lauf dahinter angelegt hat, ohne dass irgendetwas
         davon einzeln freigegeben würde: der Grove, der Builder, die
         Seiten, die seither gelesenen geänderten Dokumente.</p>
 <p class="para">Alles andere wird abgelehnt.
@@ -354,7 +354,7 @@
 <section id="dev-session-kept-record" class="section">
 <h3 class="title"><span class="label">15.2.2. </span>Der <code class="classname">Kept</code>: was ein Lauf dem nächsten übergibt</h3>
 <p class="para"><span id="dev-session-kept-record-indexterm-1" class="indexterm"></span>Alles andere ist von einem einzigen Record aus zu
-        erreichen. <code class="function">dazzle_<wbr>prepare</code> erzeugt ihn auf
+        erreichen. <code class="function">dazzle_<wbr>prepare</code> erzeugt ihn in
         einer eigenen Region, und die globale Variable
         <code class="property">kept</code> von
         <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> zeigt auf ihn:</p>
@@ -381,12 +381,12 @@
         von Lauf sie verlangt, und gibt dem Lauf eine frische Region:
         <code class="function">dazzle_set</code> setzt <code class="property">pdf</code>,
         <code class="property">again</code> und <code class="property">dtd</code> zurück, legt
-        eine Region an und erzeugt darauf das Array der Erfassungen;
+        eine Region an und erzeugt darin das Array der Erfassungen;
         <code class="function">dazzle_<wbr>change</code> belegt
         <code class="property">again</code> und die vier Zahlen und legt eine
         weitere Region an. Keine dieser Regionen wird je freigegeben. Was
-        ein Gesamtsatz belegt hat, verschwindet, wenn die Bytes
-        zurückgeschrieben werden; was eine Änderung belegt hat, bleibt
+        ein Gesamtsatz angelegt hat, verschwindet, wenn die Bytes
+        zurückgeschrieben werden; was eine Änderung angelegt hat, bleibt
         bis dahin bestehen, und davon handelt
         <a class="xref" href="dev-session.html#dev-session-memory">Abschnitt 15.11</a>.</p>
 </section>
@@ -408,7 +408,7 @@
 <ul>
 <li class="listitem"><p class="para">den <code class="property">pool</code>, den Text aller Knoten, und
             die <code class="property">sources</code>, die zu jeder Strecke des
-            Pools angeben, von welchem Element seine Zeichen stammen
+            Pools angeben, von welchem Element ihre Zeichen stammen
             (<a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>); und für den Weg von
             einer Stelle im Pool zurück zu ihrem Knoten
             <code class="property">text_nodes</code> (die Textknoten in der
@@ -440,9 +440,10 @@
 </li>
 </ul>
 </div>
-<p class="para">Ein Builder wird nur aufbewahrt, wenn das Dokument ein
+<p class="para"><span id="dev-session-kept-builder-indexterm-2" class="indexterm"></span>Ein Builder wird nur aufbewahrt, wenn das Dokument ein
         einziges Mal verarbeitet wurde. Bei einem Stylesheet mit einem indirekten
-        Sosofo wird das Dokument zweimal verarbeitet, beim zweiten Mal in
+        Sosofo (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>)
+        wird das Dokument zweimal verarbeitet, beim zweiten Mal in
         einen zweiten Builder, der die Seiten des ersten kennt. Dieser
         zweite wird nicht aufbewahrt, und bei einem solchen Dokument führt jeder
         Tastendruck und jede Änderung zu einem Gesamtsatz.</p>
@@ -458,7 +459,7 @@
         (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>) in
         <code class="property">captures</code> des <code class="classname">Kept</code>,
         unter der Nummer, an der der Builder das Element erkennt. Die
-        Erfassungen liegen auf <code class="property">capture_page</code>, der
+        Erfassungen liegen in <code class="property">capture_page</code>, der
         Region des Laufs, der das Dokument ganz gesetzt hat, und die
         Regionen der Regelauswertungen, in die sie zeigen, bleiben mit
         ihnen bestehen.</p>
@@ -674,7 +675,7 @@
         der Eintrag dahinter, so wird sein Knoten ebenfalls vermerkt, weil
         dessen Offsets verschoben werden müssen. Überlappt er das Stück,
         ohne darin zu liegen, so sind die angegebenen Zeichen kein ganzes Stück,
-        und die Antwort ist 1. Die Knoten kommen nach
+        und die Antwort ist 1. Die Knoten kommen in
         <code class="property">retype_<wbr>nodes</code>, mit je vier Zahlen: der Knoten,
         die eigenen Zeichen des Stücks, die er zeigt (von, bis), und ob in
         demselben Text hinter dem Stück noch etwas anderes kam. Ein Text
@@ -1064,8 +1065,8 @@
 <p class="para">Deshalb vermerkt der Builder, wer wen zeigt. Soll ein Element
         in einem anderen als dem Anfangsmodus verarbeitet werden, so sucht
         <code class="methodname">note_shown</code> die nächstgelegene Klammer, die
-        im Anfangsmodus offen ist. Gehört sie zu einem Element, <em class="emphasis">in</em>
-        dem der Knoten steht, und wird sie aufgezeichnet, so wird die
+        im Anfangsmodus offen ist und aufgezeichnet wird. Gehört sie zu einem Element,
+        <em class="emphasis">in</em> dem der Knoten steht, so wird die
         Nummer dieses Elements beim Element des Knotens in
         <code class="property">shown_by</code> eingetragen; von mehreren bleibt das
         innerste stehen. Und <code class="methodname">resume_at</code> befragt zu
@@ -1170,7 +1171,7 @@
         <code class="property">bounding</code> ein, und
         <code class="methodname">flow_sequence</code> vermerkt eine Seitenfolge,
         wenn dieses Flag eingeschaltet ist und um sie herum keine andere
-        offen ist. Der Knoten kommt nach
+        offen ist. Der Knoten kommt in
         <code class="property">bound_<wbr>nodes</code>, und
         <code class="property">bounds</code> bekommt
         <code class="constant">PBR_SIZE</code> Zahlen: ob am Anfang und am Ende
@@ -1192,7 +1193,7 @@
         aus den einzelnen Werten, die der Umbruch mitführt
         (<code class="property">page_no</code>, <code class="property">seq_base</code>,
         <code class="property">pending_cond</code>, <code class="property">y</code>, der
-        Rahmen, der Fuß für die Fußnoten, die Geometrie eines
+        Satzrahmen, der Fuß für die Fußnoten, die Geometrie eines
         Spaltensatzes). Es gibt zwei Arten von Zahlen, und nach ihnen
         richtet sich die Reihenfolge:</p>
 <div class="variablelist">
@@ -1333,7 +1334,7 @@
         Seitenfolgen mit dem verglichen, was sie waren
         (<code class="methodname">same_ops</code>, anhand einer Kopie der
         Records der Seiten in <code class="property">prev_pages</code>), und die
-        veränderten kommen nach <code class="property">changed</code>.
+        veränderten kommen in <code class="property">changed</code>.
         <code class="methodname">splice_part</code> bringt die Operationen aus
         <code class="property">part_ops</code> dorthin, wo in
         <code class="property">page_ops</code> die Operationen der Seitenfolge
@@ -1457,7 +1458,8 @@
             trotzdem weitergemacht hat: bei einer Änderung, die sie
             daraufhin mit einem Gesamtsatz in einer neuen Instanz
             beantwortet hat, und bei einem Tastendruck, den sie mit
-            <code class="literal">'whole'</code> beantwortet hat.</p>
+            <code class="literal">'whole'</code> beantwortet hat. Bei einem Tastendruck stehen
+            daneben in <code class="property">said</code> die Meldungen dieses Laufs.</p>
 </dd>
 </div>
 </dl>
@@ -1476,7 +1478,7 @@
       der Lauf die Instanz beendet hat und wenn die Satzmaschine nach einem
       gelungenen Gesamtsatz keinen Builder aufbewahrt hat. Das Letzte
       geschieht bei einem Dokument, das wegen eines indirekten Sosofos
-      zweimal durchlaufen wird; <code class="function">dazzle_type</code> antwortet
+      zweimal verarbeitet wird; <code class="function">dazzle_type</code> antwortet
       dann mit -1. Eine Änderung in einem solchen Dokument wird aus
       demselben Grund mit <code class="literal">'whole'</code> beantwortet. Die 1 und
       die -1 von <code class="function">dazzle_type</code> sind also nie ein Status.
@@ -1582,9 +1584,9 @@
       Zeitpunkt war, das Reservierte eingeschlossen.
       <code class="property">set_top</code> ist die Stelle, an der der belegte
       Speicher endete, als der letzte Gesamtsatz fertig war, und
-      <code class="property">top</code> die, an der er jetzt endet. Beide werden von
-      der Speicherzuteilung erfragt, indem ein Megabyte reserviert wird
-      (<code class="methodname">Session.#top</code>: wohin sie ein weiteres
+      <code class="property">top</code> die, an der er jetzt endet. Beide werden vom
+      Allokator erfragt, indem ein Megabyte reserviert wird
+      (<code class="methodname">Session.#top</code>: wohin er ein weiteres
       Megabyte legen würde). Sie können deshalb weniger angeben, als belegt
       ist, aber nie mehr.
       <code class="methodname">Session<wbr>.left_<wbr>behind</code> ist die Differenz der
@@ -1633,8 +1635,8 @@
         Eineinviertelfache davon. In beiden Fällen wird das Stylesheet noch
         einmal gelesen, in einer neuen Instanz, und zwar beim nächsten
         Gesamtsatz eines Dokuments, das mehr als das Reservierte gebraucht
-        hat, oder schon bei seiner ersten Änderung, die auf einen
-        gewachsenen Speicher trifft und mit einem Gesamtsatz beantwortet
+        hat, oder, wenn der Speicher gewachsen ist, schon bei seiner ersten
+        Änderung, die dann mit einem Gesamtsatz beantwortet
         wird. Von da an wird das Stylesheet nicht mehr gelesen. Aus
         diesem Grund setzen die Tests ein Dokument dreimal, bevor sie etwas
         messen, und ein Aufrufer, der sein Dokument kennt, übergibt dem
@@ -1729,7 +1731,7 @@
 <h2 class="title"><span class="label">15.13. </span>Was gelten muss</h2>
 <section id="dev-session-own-region" class="section">
 <h3 class="title"><span class="label">15.13.1. </span>Was ein Lauf für eine Sitzung erzeugt, liegt in der Region, die er bekommen hat, und was der Builder aufbewahrt, liegt in der Region des Builders</h3>
-<p class="para"><span id="dev-session-own-region-indexterm-1" class="indexterm"></span>Ein Lauf des Programms legt alles in seinem eigenen Rahmen an, und
+<p class="para"><span id="dev-session-own-region-indexterm-1" class="indexterm"></span>Ein Lauf des Programms legt alles in seinem eigenen Stackrahmen an, und
         alles davon ist weg, wenn der Lauf zurückkehrt; nach dieser Regel
         ist die Satzmaschine geschrieben. Ein Lauf für eine Sitzung legt
         an, was er braucht, in <code class="property">page</code> des
@@ -1737,21 +1739,22 @@
         diese Region statt der eigenen), und was er dort hinterlässt, ist
         beim nächsten Aufruf noch da. Eine Routine weiter unten weiß aber
         nicht, welcher Art von Lauf sie dient, und ein Wert, den sie in
-        ihrem Rahmen erzeugt oder aus dem Rahmen ihres Aufrufers nimmt, ist
+        ihrem Stackrahmen erzeugt oder aus dem ihres Aufrufers nimmt, ist
         so kurzlebig wie eh und je. Was ein bleibender Builder festhält,
         muss in der eigenen Region des Builders
         (<code class="property">host</code>) erzeugt sein. Deshalb kopiert der
         Konstruktor den Namen seiner Ausgabe dorthin.</p>
 <p class="para">Sonst geht es unbemerkt schief, und erst spät. Ein Beispiel ist
-        der Name der Ausgabe, wenn er als Zeichenkette im Rahmen des Laufs
-        bliebe: Der Lauf kehrt zurück, der Rahmen wird freigegeben, der
+        der Name der Ausgabe, wenn er als Zeichenkette im Stackrahmen des Laufs
+        bliebe: Der Lauf kehrt zurück, der Stackrahmen wird freigegeben, der
         nächste Aufruf legt seine Argumente dorthin, wo die Zeichenkette
         war, und die Seiten eines Tastendrucks werden in eine Datei
         geschrieben, deren Name diese Argumente sind. In dem Aufruf, der
         den Fehler begeht, schlägt nichts fehl.
         <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> führt seine
         Tastendrücke, seine Änderungen und seine Fußnoten deshalb ein
-        zweites Mal aus und setzt dabei <code class="envar">SCALY_<wbr>POISON</code>. Damit
+        zweites Mal aus und setzt dabei <code class="envar">SCALY_<wbr>POISON</code>
+        (<a class="xref" href="dev-port.html#dev-port-regions">Abschnitt 4.7.7</a>). Damit
         wird jede freigegebene Region zuerst überschrieben, und was in
         einer solchen Region lag, liest sich sofort als Unsinn.</p>
 </section>
@@ -1761,7 +1764,7 @@
         übergeben, wenn der Speicher wieder so hergestellt ist, wie er nach
         dem Laden des Stylesheets war. Dafür sorgt
         <code class="property">used</code>: <code class="function">dazzle_set</code>
-        antwortet mit -2, wenn das Flag gesetzt ist, und gelöscht wird es
+        antwortet mit -2, wenn das Flag eingeschaltet ist, und ausgeschaltet wird es
         nur dadurch, dass die Bytes zurückgeschrieben werden. Wer
         <code class="classname">Session</code> so umbaut, dass das Zurückschreiben
         aus einem guten Grund entfällt (weil ein Gesamtsatz „nur“ auf einen
@@ -1880,7 +1883,7 @@
         ist.</p>
 </section>
 <section id="dev-session-recorded" class="section">
-<h3 class="title"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</h3>
+<h3 class="title"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, den ein Geschwisterelement an das nächste weitergibt, ist ein Grund, abzulehnen</h3>
 <p class="para">Ein Element, das übernommen wird, wird zweimal übersprungen: Der
         Verarbeitungskontext wertet nichts dafür aus, und der Builder
         bekommt keinen der Aufrufe, die es sonst auslöst. Was einer von
@@ -2221,8 +2224,8 @@
 <p class="para">Die aufbewahrten Bytes wissen nichts von Speicher, der
         hinzukam, nachdem sie kopiert worden waren. Werden sie in einen
         gewachsenen Speicher zurückgeschrieben, so beschreiben sie einen
-        kleineren, und was darüber hinausgeht, ist für die
-        Speicherzuteilung endgültig verloren. Ein Speicher, der größer
+        kleineren, und was darüber hinausgeht, ist für den
+        Allokator endgültig verloren. Ein Speicher, der größer
         ist als <code class="property">size</code>, wird deshalb beim nächsten
         Gesamtsatz aufgegeben, und das Stylesheet wird in einer neuen
         Instanz gelesen.</p>
@@ -2428,10 +2431,10 @@ node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span clas
 <dt class="term">Ein indirektes Sosofo</dt>
 <dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>indirect.dsl</code>,
               dessen Seitenmodell am Kopf jeder Seite angibt, wie viele
-              Seiten es gibt: Das Dokument wird zweimal durchlaufen, kein
+              Seiten es gibt: Das Dokument wird zweimal verarbeitet, kein
               Builder wird aufbewahrt, und ein Tastendruck und eine
               Änderung werden mit <code class="literal">'whole'</code> beantwortet
-              (<a class="xref" href="dev-session.html#dev-session-type">Abschnitt 15.5</a>).</p>
+              (<a class="xref" href="dev-session.html#dev-session-answer">Abschnitt 15.9</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -2569,19 +2572,19 @@ dazzle (long): PASS (a book of 125 pages in 30 page sequences with an index in b
         Speicher ist nach der letzten Runde auf das Byte so groß wie nach
         der zehnten. Die Regel, die der Test sichert, steht in
         <a class="xref" href="dev-web.html#dev-web-memory">Abschnitt 17.7.7</a>.</p>
-<p class="para">„Auf das Byte“ gilt für eine Instanz, in der die
-        Laufzeitbibliothek nichts behält. Von den Blöcken, die größer als
+<p class="para">„Auf das Byte“ gilt für eine Instanz, in der das
+        Laufzeitsystem nichts behält. Von den Blöcken, die größer als
         eine Speicherseite sind und die ein Lauf freigegeben hat, behält
-        die Laufzeitbibliothek von Scaly bis zu vier, zusammen zwei
+        das Laufzeitsystem von Scaly bis zu vier, zusammen zwei
         Megabyte, für die nächste Anforderung. Welche vier das sind,
         hängt davon ab, in welcher Reihenfolge sie freigegeben wurden.
-        Behält sie Blöcke, so kommt der Speicher einer Instanz erst spät
+        Behält es Blöcke, so kommt der Speicher einer Instanz erst spät
         und in Stufen zur Ruhe, jeweils um einige Speicherseiten des
         Moduls. In welcher Runde das geschieht, verschiebt sich
         mit allem, was vorher angefordert wurde: mit dem Build, der Länge
         des Verzeichnisnamens, der Umgebung, die die Instanz kopiert. Mit
-        <code class="envar">SCALY_<wbr>POISON</code> in der Umgebung der Instanz gibt die
-        Laufzeitbibliothek jeden Block sofort zurück. Der Test nimmt diese
+        <code class="envar">SCALY_<wbr>POISON</code> in der Umgebung der Instanz gibt das
+        Laufzeitsystem jeden Block sofort zurück. Der Test nimmt diese
         Variable deshalb aus der Umgebung heraus, die er erbt, und gibt
         sie den Instanzen, die er misst, selbst. Sein Urteil ist so in
         jeder Shell dasselbe, ob er für sich allein oder unter
@@ -2590,7 +2593,7 @@ dazzle (long): PASS (a book of 125 pages in 30 page sequences with an index in b
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> gesetzt werden, wird
         noch einmal unter den Bedingungen einer Webseite gesetzt, ohne die
         Variable und mit einer zusätzlichen von fünftausend Zeichen. Dort
-        verlangt der Test die Schranke der Laufzeitbibliothek, also nicht
+        verlangt der Test die Schranke des Laufzeitsystems, also nicht
         mehr als die zwei Megabyte (<code class="constant">MAY_KEEP</code>) über
         dem Speicher nach der zehnten Runde, und dieselben Seiten. Mit
         der Satzmaschine, die dieses Kapitel beschreibt, und wie oben
@@ -2603,8 +2606,8 @@ dazzle (resident): PASS (14 documents, 1709 runs in 7 instances, no memory grown
         wächst im selben Verhältnis mit. Eine neue Speichermessung in
         einem Test dieses Kapitels hält es wie eine der beiden hier: Sie
         schaltet das Behalten für die gemessene Instanz aus, oder sie
-        gibt eine Schranke an, die Platz für das lässt, was die
-        Laufzeitbibliothek behalten darf. Eine Messung, die von einer
+        gibt eine Schranke an, die Platz für das lässt, was das
+        Laufzeitsystem behalten darf. Eine Messung, die von einer
         Instanz mit der Umgebung der Shell „kein Wachstum“ verlangt,
         schlägt in der einen oder anderen Runde fehl, ohne dass Speicher
         verloren geht.</p>

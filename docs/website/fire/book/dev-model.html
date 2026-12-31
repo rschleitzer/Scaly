@@ -160,7 +160,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
 </li>
 </ul>
 </div>
-<p class="para">Any validating XML parser says whether a model is valid:
+<p class="para"><span id="dev-model-files-indexterm-5" class="indexterm"></span>Any
+      validating XML parser says whether a model is valid:
       <b class="command">xmllin<span class="nb">t --n</span>oou<span class="nb">t --v</span>ali<span class="nb">d m</span>odel/<wbr>fhir.xml</b> prints
       nothing for the kept one.</p>
 </section>
@@ -337,7 +338,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
         default is <code class="literal">true</code>: the versions of a resource
         are kept. A resource that says
         <code class="literal">history="false"</code> keeps the current version
-        alone. On the Scaly side its name goes into the record
+        alone (<a class="xref" href="dev-interactions.html#dev-interactions-unversioned-types">Section 8.1.1</a>).
+        On the Scaly side its name goes into the record
         <code class="literal">unversioned</code> of the generated model, the schema
         has no history table for it, and the CapabilityStatement
         announces it as <code class="literal">no<span class="nb">-v</span>ersion</code>, without the
@@ -419,7 +421,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
 <dt class="term"><code class="tag">iscollection</code>,
           <code class="tag">notnull</code></dt>
 <dd class="listitem"><p class="para">The member may occur more than once; the member must be
-            there. Both are what the validation of a resource goes by,
+            there. Both are what the validation of a resource goes by
+            (<a class="xref" href="dev-interactions.html#dev-interactions-validator">Section 8.2</a>),
             and <code class="tag">iscollection</code> also decides
             how a search parameter over the member is stored.</p>
 </dd>
@@ -946,9 +949,9 @@ record(out, "@@U:5.0.2\nnewsearch Practitioner qualification-period\n\n")</pre>
 scaly build tools/fhir-to-xml/fhir-to-xml.scaly \
     -o server/build/fhir-to-xml --release
 server/build/fhir-to-xml upstream/fhir-r5 model/fhir.xml</code></pre>
-<p class="para">Called with fewer arguments it says how it is called and ends
-      with status 2; where a file of the four is not read or the output
-      is not written, it says so and ends with status 1:</p>
+<p class="para">Where a file of the four is not read or the output is not
+      written, it says so and ends with status 1; called with fewer
+      arguments it says how it is called and ends with status 2:</p>
 <pre class="screen">
 usage: fhir-to-xml DEFINITIONS OUTPUT -- HL7's FHIR R5 definitions (the directory of definitions.json.zip, unpacked) as the model in XML</pre>
 <p class="para">Built with the installed toolchain and run for this book on a

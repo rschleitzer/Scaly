@@ -346,11 +346,11 @@
       are inferred, ordinary code names none, and what the programmer sees is
       a refusal when a value would outlive its region. That check is escape
       analysis — the analysis Java and Go compilers use to decide what may
-      live on the stack — turned from an optimization into a rule.</para>
+      live on the stack — turned from an optimisation into a rule.</para>
 
     <para>The pattern <literal>0xDD</literal> that <literal>SCALY_POISON</literal>
       <indexterm><primary><envar>SCALY_POISON</envar></primary></indexterm>writes over released memory is the one Microsoft's debug heap writes
-      over freed blocks.</para>
+      over freed blocks (<xref linkend="dev-memory-poison"/>).</para>
   </section>
 
   <section xml:id="heritage-scaling">
@@ -525,7 +525,7 @@
     <para><indexterm><primary>lifetime suffixes</primary></indexterm>What does seem to be Scaly's own lies elsewhere. The lifetime
       suffixes on a construction — <literal>#</literal> for the caller's
       region, <literal>^name</literal> for a named one, <literal>!</literal>
-      for a thrown value — are a notation found nowhere else, small as it
+      for a thrown value (<xref linkend="types-lifetime-explicit"/>) — are a notation found nowhere else, small as it
       is. So is the pairing that gives the language its name: regions the
       compiler infers, functions the compiler checks to be pure, and a plain
       <literal>for</literal> that runs in parallel because of both. Each
@@ -549,7 +549,7 @@
       </varlistentry>
       <varlistentry>
         <term>LLVM</term>
-        <listitem><para><indexterm><primary>LLVM</primary></indexterm>Everything behind the emitter — optimization, code
+        <listitem><para><indexterm><primary>LLVM</primary></indexterm>Everything behind the emitter — optimisation, code
           generation for every target, the in-process JIT — is LLVM, begun
           by Chris Lattner and Vikram Adve at the University of Illinois in
           2000. Debug information is DWARF.</para></listitem>

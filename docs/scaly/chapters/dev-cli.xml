@@ -59,7 +59,8 @@
       their arguments. <function>Parts.run_if_worker</function> asks
       whether this process was started as a worker that code-generates
       one part of a large module (the program starts itself again for
-      that, with the word <literal>--scalyc-part</literal>); if so the process does that work and ends with its
+      that, with the word <literal>--scalyc-part</literal>;
+      <xref linkend="dev-emitter-output-parts"/>); if so the process does that work and ends with its
       status. Then <function>cli.adopt_home</function> finds the
       installation the program belongs to
       (<xref linkend="dev-cli-home"/>). After that
@@ -124,9 +125,9 @@
           <row><entry><option>--lex</option>, <option>--parse</option>, <option>--model</option>, <option>--plan</option></entry><entry><property>lex_only</property>, <property>parse_only</property>, <property>model_only</property>, <property>plan_only</property></entry><entry><function>cli.run</function> stops behind that stage with status 0</entry></row>
           <row><entry><option>--no-prelude</option></entry><entry><property>no_prelude</property></entry><entry>handed to <function>Modeler.build_program_selected</function>: the prelude is not loaded</entry></row>
           <row><entry><option>--use-vis</option>, <option>--no-use-vis</option></entry><entry><property>use_vis</property>, <property>no_use_vis</property></entry><entry>set on the planner before it plans; the first also prints its report behind the plan</entry></row>
-          <row><entry><option>--host-report</option>, <option>--pointer-report</option>, <option>--write-report</option>, <option>--purity-check</option></entry><entry><property>host_report</property>, <property>pointer_report</property>, <property>write_report</property>, <property>purity_check</property></entry><entry>reports printed off the plan, before the planner's diagnostics end the compilation: a tree that does not compile yet is measured all the same. With either of the last two, the purity check that refuses is not run, and no interface is written</entry></row>
+          <row><entry><option>--host-report</option>, <option>--pointer-report</option>, <option>--write-report</option>, <option>--purity-check</option></entry><entry><property>host_report</property>, <property>pointer_report</property>, <property>write_report</property>, <property>purity_check</property></entry><entry>reports printed off the plan (<xref linkend="dev-memory-reports"/>), before the planner's diagnostics end the compilation: a tree that does not compile yet is measured all the same. With either of the last two, the purity check that refuses is not run, and no interface is written</entry></row>
           <row><entry><option>--emit-interface</option>, <option>--emit-surface</option></entry><entry><property>emit_interface</property>, <property>emit_surface</property></entry><entry><function>cli.emit_interface</function>, behind the purity check; the second sets both fields</entry></row>
-          <row><entry><option>--task-plan</option>, <option>--loop-census</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></entry><entry><property>task_plan</property>, <property>loop_census</property>, <property>gpu_plan</property>, <property>gpu_msl</property>, <property>gpu_wgsl</property></entry><entry>reports printed behind the purity check; with nothing else asked for, <function>cli.run</function> ends there with status 0</entry></row>
+          <row><entry><option>--task-plan</option>, <option>--loop-census</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></entry><entry><property>task_plan</property>, <property>loop_census</property>, <property>gpu_plan</property>, <property>gpu_msl</property>, <property>gpu_wgsl</property></entry><entry>reports printed behind the purity check (<xref linkend="dev-scaling-reports"/>); with nothing else asked for, <function>cli.run</function> ends there with status 0</entry></row>
           <row><entry><option>--run</option> <replaceable>function</replaceable>, <option>--jit</option></entry><entry><property>run_mode</property> with <property>run_function</property>, <property>jit_program</property></entry><entry>the plan is run in the compiler's own process; the status is what the function or the program answers</entry></row>
           <row><entry><option>--emit-cpp</option></entry><entry><property>emit_cpp</property></entry><entry>the plan is written as C++ by <classname>CppEmitter</classname> into the file <option>-o</option> names</entry></row>
           <row><entry><option>--no-tests</option></entry><entry><property>no_tests</property></entry><entry>the emitter's <property>skip_tests</property>: test functions are left out</entry></row>
@@ -269,9 +270,9 @@
         (<function>cli.runtime_archive_path</function>:
         <filename role="made">lib/libscaly.a</filename> under the
         directory <envar>SCALY_HOME</envar> names, else
-        <filename role="made">/tmp/libscaly.a</filename>, and
-        <filename role="made">libscaly.lib</filename> for a Windows
-        target; how that
+        <filename role="made">/tmp/libscaly.a</filename>; for a Windows target
+        <filename role="made">libscaly.lib</filename>, without the variable
+        in the directory of the scratch file; how that
         archive is made is in <xref linkend="dev-building"/>). Under
         <command>scaly build</command>
         (<property>Options.tool_build</property>) there is no archive:
@@ -993,7 +994,9 @@ test test_greeting ... ok
       ask for, and those the <literal>Modeler</literal> asks for where
       it finds packages and the cache. The <literal>Modeler</literal> reads one more where it loads a
       package, <envar>SCALY_REQUIRE_INTERFACES</envar>, which
-      <xref linkend="dev-packages"/> explains. The compiler's other
+      <xref linkend="dev-packages"/> explains, and keeps in another,
+      <envar>SCALY_INTERFACE_ORIGINS</envar>, for its own process which
+      directory an interface stands for. The compiler's other
       modules read switches of their own for probing and tracing.</para>
     <informaltable>
       <tgroup cols="2">
@@ -1065,7 +1068,7 @@ test test_greeting ... ok
 
     <section xml:id="dev-cli-key-all">
       <title>Whatever changes what a package compiles to is in its cache key</title>
-      <para>An entry of the cache is never looked at again once its
+      <para><indexterm><primary>keys of the build cache</primary></indexterm>An entry of the cache is never looked at again once its
         name is found: there is no time stamp and no check of its
         contents. So the key must hold everything the object depends
         on — the compiler, the target, the flavour, the package's
@@ -1268,7 +1271,7 @@ test test_greeting ... ok
 
     <section xml:id="dev-cli-windows-line">
       <title>A flag of the link line is written twice, and a quoted line takes a pair of quotes on a Windows host</title>
-      <para>The link of <function>cli.run</function> is built for two
+      <para><indexterm><primary>quotes on a command line of Windows</primary></indexterm>The link of <function>cli.run</function> is built for two
         linkers, and every flag has its spelling for the Build Tools'
         linker beside the one for <command>clang</command>: a flag
         added to one is owed to the other
@@ -1351,7 +1354,7 @@ SCALY_CC=$PWD/cc scaly build program.scaly</programlisting>
         session ends. Leg <literal>repl</literal> of
         <filename>tests/tool/run.sh</filename> holds the first two: in
         <filename>tests/tool/repl.session</filename>, run with
-        <envar>SCALY_POISON</envar> set, a later entry fills an
+        <envar>SCALY_POISON</envar> set (<xref linkend="dev-memory-poison"/>), a later entry fills an
         <classname>Array</classname> an earlier one bound, and a
         <classname>String</classname> is shown after the entry that
         built it. No test holds the third.</para>

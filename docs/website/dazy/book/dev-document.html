@@ -419,8 +419,8 @@
       looked at, all of it. The steps taken in between stay taken; who
       began the command takes them back if it did not arrive at a
       document.</p>
-<p class="para"><span id="dev-document-loose-indexterm-4" class="indexterm"></span><span id="dev-document-loose-indexterm-5" class="indexterm"></span>Every command of the session that goes this way has the
-      same frame:</p>
+<p class="para"><span id="dev-document-loose-indexterm-4" class="indexterm"></span><span id="dev-document-loose-indexterm-5" class="indexterm"></span>Every command of the session that goes this way
+      (<a class="xref" href="dev-session.html#dev-session-commands">Section 7.5.1</a>) has the same frame:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">let</span> mark document.done_count()
 document.loosen()
@@ -613,8 +613,8 @@ document.loosen()
         and what is found wrong is undone by the step's own inverse, so
         that "as it was" needs no code of its own.</p>
 <p class="para"><code class="function">test_valid</code><span id="dev-document-after-step-indexterm-2" class="indexterm"></span>
-        takes one step of every kind the DTD allows and one it does not,
-        with the reason of each refusal.
+        takes steps of every kind but the join, some the DTD allows and some it
+        does not, with the reason of each refusal.
         <code class="function">test_random_<wbr>valid</code><span id="dev-document-after-step-indexterm-3" class="indexterm"></span>
         draws steps by chance against a DTD, ten seeds of six hundred
         rounds: what is taken leaves the whole document valid, by
@@ -925,13 +925,13 @@ document.loosen()
         without it makes an element, after
         <code class="methodname">Session<wbr>.compact</code>, with whatever its
         model names first, and nothing says so: the page said its
-        paragraph once, when the document was opened, and a session
-        compacts by itself. A field added to
+        paragraph once, when the document was opened, and a host compacts
+        the session whenever it sees fit. A field added to
         <code class="classname">Document</code> is looked at here: found again
         when asked, or carried.
         <code class="methodname">Check<wbr>.test_<wbr>preferred_kept</code> makes a
-        section before and behind a compaction and holds that both
-        have the paragraph that was preferred.</p>
+        list before and behind a compaction and holds that in both the
+        item has the block that was preferred.</p>
 <p class="para">What the copy must not lose is what an undo will need: a
         node named by a kept step, with the tree it hangs in
         (<a class="xref" href="dev-tree.html#dev-tree-free">Section 4.10.8</a>). And it is made between two

@@ -187,7 +187,7 @@
 <h2 class="title"><span class="label">4.3. </span>Eine Stelle ist ein Behälter und ein Offset in Einheiten</h2>
 <p class="para"><span id="dev-tree-places-indexterm-1" class="indexterm"></span><span id="dev-tree-places-indexterm-2" class="indexterm"></span>Eine Stelle in einem Dokument ist ein Behälter und ein Offset im
       Inhalt dieses Behälters, gezählt in
-      <dfn class="firstterm">Einheiten</dfn>: Jedes Zeichen eines Textes, der
+      <dfn class="firstterm">Einheiten</dfn>: Jedes Zeichen eines Texts, der
       dem Behälter selbst gehört, zählt als eine Einheit, jedes
       Kindelement ebenso. Offset 0 liegt vor dem ganzen Inhalt, der Offset
       <code class="methodname">Tree.units</code> des Behälters dahinter, und
@@ -369,7 +369,7 @@
       Text landen; der Anfang einer Auswahl will vor Text bleiben, der
       dort eingesetzt wird. Die Sitzung bewahrt diese Wahl mit jeder
       Stelle auf, die sie mitführt
-      (<a class="xref" href="dev-session.html">Kapitel 7</a>).</p>
+      (<a class="xref" href="dev-session.html#dev-session-places">Abschnitt 7.2</a>).</p>
 <p class="para">Die Umkehrung wird gebraucht, weil ein Schritt nicht alles
       sagt, was geschah: Wie viele Einheiten mit einem Ersetzen
       hereinkamen, steht in der Antwort
@@ -459,7 +459,7 @@
       <code class="methodname">Load.fill</code> ausführt, und zwar nur am Baum:
       Vom Lesen steht nichts in irgendeinem Verlauf. Bei einem Parserlauf
       ohne Dokumentelement antwortet die Methode mit falsch.</p>
-<p class="para">Zweierlei am Gelesenen beruht auf einer Entscheidung. Nur die
+<p class="para"><span id="dev-tree-load-indexterm-5" class="indexterm"></span>Zweierlei am Gelesenen beruht auf einer Entscheidung. Nur die
       Attribute, die das Dokument <em class="emphasis">angibt</em>, werden zu
       Attributen des Baums, nicht die von der DTD vorgegebenen: Was wieder
       geschrieben wird, darf keine Attribute bekommen haben, die niemand
@@ -467,14 +467,14 @@
       auflistet, also in der Reihenfolge ihrer Deklaration und nicht in
       der des Start-Tags
       (<a class="xref" href="dev-document.html#dev-document-declared-order">Abschnitt 5.10.15</a>).</p>
-<p class="para"><span id="dev-tree-load-indexterm-5" class="indexterm"></span>Was ein Dokument neben Elementen und Text hat, steht nicht im
+<p class="para"><span id="dev-tree-load-indexterm-6" class="indexterm"></span>Was ein Dokument neben Elementen und Text hat, steht nicht im
       Baum: Kommentare, Verarbeitungsanweisungen, die markierten
       Abschnitte und Entitätsreferenzen, aus denen sein Text kam, der
       Leerraum zwischen einem Tag und seinen Attributen. All das steht in
       den Dateien, die <code class="classname">Source</code> neben dem Baum
       aufbewahrt. Eine Art von Verarbeitungsanweisung wird hier trotzdem
       gelesen:
-      <code class="methodname">Load.hints</code><span id="dev-tree-load-indexterm-6" class="indexterm"></span>
+      <code class="methodname">Load.hints</code><span id="dev-tree-load-indexterm-7" class="indexterm"></span>
       sammelt die Anweisungen des Prologs, deren Ziel <code class="literal">ed</code>
       ist oder mit <code class="literal">ed-</code> beginnt, jede als eine Zeile, bis
       zum ersten Start-Tag. Sie sind das, was ein Dokumenttyp denen sagt,
@@ -538,15 +538,15 @@
         oder wiederhergestellt werden kann. Die Sitzung, die Seite und
         die Antworten der Satzmaschine nennen allesamt Elemente über
         Schritte hinweg und verlassen sich darauf. Die Nummer eines
-        <em class="emphasis">Textes</em> taugt über den Augenblick hinaus zu
-        nichts: Ein Schnitt macht aus dem hinteren Stück eines Textes
+        <em class="emphasis">Texts</em> taugt über den Augenblick hinaus zu
+        nichts: Ein Schnitt macht aus dem hinteren Stück eines Texts
         einen neuen Knoten, ein Vernähen lässt einen Knoten fallen, und
         ein Text, den eine Umkehrung zurückbringt, kann danach ein
         anderer Knoten sein als vorher. Deshalb ist eine Stelle ein
         Behälter und ein Offset in Einheiten und nie ein Textknoten und
         ein Index in dessen Text (<a class="xref" href="dev-tree.html#dev-tree-places">Abschnitt 4.3</a>), und
         deshalb bewahrt nichts außerhalb der Quelldatei des Baums die
-        Nummer eines Textes auf.</p>
+        Nummer eines Texts auf.</p>
 <p class="para">Ein Schritt, der Elemente neu aufbaute, statt sie zu
         verschieben, bräche die erste Hälfte der Regel, ohne dass ein
         Test des XML es bemerkte; an den Stellen und an den
@@ -603,14 +603,14 @@
 <h3 class="title"><span class="label">4.10.6. </span>Kein Text ist leer, und keine zwei Texte stehen nebeneinander</h3>
 <p class="para"><span id="dev-tree-normal-indexterm-1" class="indexterm"></span>Nur wenn das gilt, gibt es in einem Behälter für jede Stelle
         genau einen Offset. Zwei Texte nebeneinander würden als dasselbe XML
-        geschrieben und wären doch zwei Kinder, und ein Gang von Kind zu
+        geschrieben und wären doch zwei Kinder, und ein Durchlauf von Kind zu
         Kind (so wird der Automat eines Inhaltsmodells durchlaufen, so
         werden Einheiten gezählt, so werden die Dateien geschrieben)
         träfe zweimal auf Text, während der Parser, der das Dokument erneut
         liest, einmal auf ihn trifft. Jeder Schritt, der zwei Texte
         zusammenbringen kann, vernäht beide Nahtstellen, die er erzeugt
         hat, und ein Schritt, der einen Text leert, lässt keinen Knoten
-        dieses Textes in der Kette.
+        dieses Texts in der Kette.
         <code class="methodname">Tree.check</code> antwortet mit -2 für einen
         leeren Text, der gehalten wird, und mit -6 für zwei Texte, die
         sich berühren.</p>
@@ -620,7 +620,7 @@
 <p class="para"><span id="dev-tree-line-ends-indexterm-1" class="indexterm"></span>Ein Text, der aus einer Datei gelesen wurde, in der
         <code class="literal">one</code>, ein Zeilenende und <code class="literal">two</code>
         stehen, enthält <code class="literal">0x0D 0x0A</code> zwischen den beiden
-        Wörtern. Ein Offset zählt beide. Wer Zeichen eines Textes
+        Wörtern. Ein Offset zählt beide. Wer Zeichen eines Texts
         außerhalb des Baums zählt, im XML oder auf einer Seite, zählt
         eines, wo der Baum zwei zählt: Die Sitzung berücksichtigt das bei
         den Schritten der Schreibmarke, bei der Suche nach einem Text und

@@ -88,7 +88,7 @@
       was einem Leser dieses Buchs bei der Arbeit begegnet.</p>
 <section id="tools-install-ready" class="section">
 <h3 class="title"><span class="label">A.1.1. </span>Fertig zum Ausführen, oder auf Ihrem Rechner gebaut</h3>
-<p class="para">Für macOS auf Apple Silicon, für Linux auf arm64 und
+<p class="para">Für macOS auf einem Mac mit Apple-Chip, für Linux auf arm64 und
         x86-64 und für Windows auf x64 und arm64 lädt das Installationsskript
         die Programme fertig zum Ausführen herunter;
         <a class="xref" href="install-what.htm">Kapitel 1, „Was es zu installieren gibt“ im Buch <cite>Installation</cite></a> nennt die Versionen jedes Systems, auf
@@ -196,10 +196,10 @@
 <dt class="term"><kbd class="userinput">scaly test <var class="replaceable">Datei</var> [<span class="nb">--l</span>ist] [<var class="replaceable">Filter</var>]</kbd></dt>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-15" class="indexterm"></span><span id="tools-scaly-indexterm-16" class="indexterm"></span>Führt die Tests der Datei aus: jede Funktion oder
           Prozedur mit dem Namen <code class="literal">test</code> oder
-          <code class="literal">test_</code>…, die keine Parameter hat und einen
-          <code class="code">int</code> liefert, wobei 0 „bestanden“ bedeutet; mit
+          <code class="literal">test_</code>…, die keine Parameter hat und ein
+          <code class="code">int</code> liefert, wobei 0 heißt, dass der Test gelungen ist; mit
           einem Filter nur diejenigen, deren Name ihn enthält. Der Exit-Status
-          ist 0, wenn alle bestanden sind, und 1, wenn einer fehlgeschlagen
+          ist 0, wenn alle gelungen sind, und 1, wenn einer fehlgeschlagen
           ist. <code class="option"><span class="nb">--l</span>ist</code> nennt die Tests und führt keinen aus.
           <a class="xref" href="testing.htm">Kapitel 10</a> ist das Kapitel darüber.</p>
 </dd>
@@ -219,7 +219,7 @@
 <div class="varlistentry">
 <dt class="term"><kbd class="userinput">scaly install [<var class="replaceable">Quelle</var> <var class="replaceable">Paket</var> <var class="replaceable">Version</var> [<var class="replaceable">Programm</var>]]</kbd>, <kbd class="userinput">scaly uninstall <var class="replaceable">Programm</var></kbd></dt>
 <dd class="listitem"><p class="para"><span id="tools-scaly-indexterm-19" class="indexterm"></span><span id="tools-scaly-indexterm-20" class="indexterm"></span>Installieren die Programme, die ein Paket in einem
-          git-Repository anbietet, listen sie auf oder entfernen eines
+          Git-Repository anbietet, listen sie auf oder entfernen eines
           (<a class="xref" href="tools.htm#tut-install-program">Abschnitt A.2.2</a>).</p>
 </dd>
 </div>
@@ -298,7 +298,7 @@ scaly build server.scaly --pgo default.profraw -mcpu=native -o server</code></pr
 <section id="tut-install-program" class="section">
 <h3 class="title"><span class="label">A.2.2. </span>Ein Programm installieren</h3>
 <p class="para"><span id="tut-install-program-indexterm-1" class="indexterm"></span>Ein Programm, das jemand in Scaly geschrieben hat und in einem
-          git-Repository pflegt, ist nur einen Befehl entfernt.
+          Git-Repository pflegt, ist nur einen Befehl entfernt.
           <b class="command">dazzle</b> zum Beispiel – ein DSSSL-Prozessor, der aus
           einem DocBook-Buch HTML oder ein gesetztes PDF erzeugt, und das
           Programm, mit dem diese Dokumentation gebaut wird:</p>
@@ -507,7 +507,9 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
 <dt class="term"><code class="envar">SCALY_CC</code>, <code class="envar">CC</code></dt>
 <dd class="listitem"><p class="para"><span id="tools-environment-indexterm-6" class="indexterm"></span><span id="tools-environment-indexterm-7" class="indexterm"></span>Der C-Compiler, der ein Programm linkt und die C-Dateien
           kompiliert, die ein Paket mitbringt: <code class="envar">SCALY_CC</code>, wenn
-          die Variable gesetzt ist, sonst <code class="envar">CC</code>, sonst
+          die Variable gesetzt ist, sonst der, den das Installationsskript
+          vermerkt hat (<code class="filename">toolchain<span class="nb">/C</span>C</code>,
+          <a class="xref" href="install-installer.htm#install-installer-layout">Abschnitt 2.4, „Was wo landet“ im Buch <cite>Installation</cite></a>), sonst <code class="envar">CC</code>, sonst
           <b class="command">clang</b>. Unter Windows linken die Visual Studio Build
           Tools ein Programm, sofern nicht eine der beiden Variablen einen
           Compiler nennt; die C-Dateien, die ein Paket mitbringt, kompiliert

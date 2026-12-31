@@ -97,7 +97,7 @@
 <dd class="listitem"><p class="para">Er beantwortet, was ein Editor fragt, während ein
             Stylesheet geschrieben wird: was falsch ist, was ein Name
             bedeutet, wo er definiert ist, was an dieser Stelle stehen
-            könnte. Die Satzmaschine ist mit hineingelinkt, und er
+            könnte. Die Satzmaschine ist in ihn gelinkt, und er
             fragt sie; deshalb können die beiden über die Sprache
             nicht verschiedener Meinung sein. Etwa 10 000 Zeilen, in
             <code class="filename">packages/<wbr>dssslls/</code>
@@ -382,7 +382,7 @@
 </table>
 </div>
 </div>
-<p class="para">Zwei Dateien namens <code class="filename made">DESIGN.md</code>,
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Zwei Dateien namens <code class="filename made">DESIGN.md</code>,
       eine im Versionsverzeichnis des Parsers und eine in dem der
       Satzmaschine, sind das Protokoll der Portierung: die
       Entscheidungen in der Reihenfolge, in der sie getroffen wurden.
@@ -508,8 +508,8 @@
 </section>
 <section id="dev-overview-one-source" class="section">
 <h3 class="title"><span class="label">1.6.3. </span>Ein Quelltext für jedes System und für eine Webseite</h3>
-<p class="para">Dieselben Dateien werden für macOS, Linux und Windows
-        kompiliert, für je zwei Prozessoren, und für WebAssembly. Es
+<p class="para">Dieselben Dateien werden für macOS kompiliert, für Linux und
+        Windows auf je zwei Prozessoren und für WebAssembly. Es
         gibt keine Datei für ein einzelnes System und keine Zeile, die
         nur für eines kompiliert wird: Was sich unterscheidet, wird
         erfragt, wenn das Programm läuft

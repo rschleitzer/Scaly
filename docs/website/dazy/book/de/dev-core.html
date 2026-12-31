@@ -209,7 +209,7 @@
       gilt für die Seiten, von denen es gelesen wurde; alles, was von
       einem Befehl zum nächsten aufbewahrt wird, ist ein Knoten oder eine
       Stelle in einem Fach.</p>
-<p class="para">Eine Stelle ist ein Behälter (ein Knoten: das Dokument oder ein
+<p class="para"><span id="dev-core-class-indexterm-4" class="indexterm"></span>Eine Stelle ist ein Behälter (ein Knoten: das Dokument oder ein
       Element) und ein Offset in den Einheiten seines Inhalts, wobei ein
       Zeichen der eigenen Texte des Behälters als eins zählt und ein
       Kindelement als eins. Daneben zählen die Herkunftsangaben die
@@ -407,7 +407,7 @@
 </tr>
 <tr class="row"><td class="entry">6, 7</td>
 <td class="entry"><code class="constant">FROM</code>, <code class="constant">TO</code></td>
-<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: die Enden eines Bereichs, während seine Stichwörter hereinkommen (<a class="xref" href="dev-index.html">Kapitel 16</a>) – und der Sitzung, während einer ihrer Befehle über die Auswahl läuft: die beiden Enden der Auswahl in ihrer Reihenfolge</td>
+<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: das Ende eines Bereichs, in 7, während seine Stichwörter hereinkommen; 6 wird dort benannt und nicht verwendet (<a class="xref" href="dev-index.html">Kapitel 16</a>) – und der Sitzung, während einer ihrer Befehle über die Auswahl läuft: die beiden Enden der Auswahl in ihrer Reihenfolge</td>
 </tr>
 </tbody>
 </table>
@@ -462,7 +462,8 @@
         Datei sind für den Parser zwei Zeichen (ein Datensatzende und ein
         Datensatzanfang, 0x0D 0x0A im Baum); ein Absatz,
         der über drei Zeilen geschrieben ist, hat deshalb vier eigene
-        Zeichen mehr, als sein Text auf der Seite hat. Der Editor reicht
+        Zeichen für seine zwei Zeilenenden, wo die Seite zwei Leerzeichen
+        setzt. Der Editor reicht
         die Antwort an die Satzmaschine weiter, wie sie ist
         (<a class="xref" href="dev-editor.html#dev-editor-paths">Abschnitt 12.5.2</a>), und darf sie nicht aus einer
         JavaScript-Zeichenkette neu auszählen.</p>
@@ -531,7 +532,7 @@
         <code class="methodname">Core.spell_<wbr>apart</code>), teilt sie ihm erneut
         mit, nachdem ein Dokument neu geöffnet wurde. Wird das vergessen,
         zeigt es sich erst, wenn ein Dokument zum ersten Mal neu geladen
-        wird, zum Beispiel weil sich seine Dateien unter dem Editor
+        wird, zum Beispiel weil sich seine Dateien während der Bearbeitung
         geändert haben.</p>
 </section>
 </section>

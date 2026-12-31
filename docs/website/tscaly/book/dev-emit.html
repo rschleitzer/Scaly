@@ -414,11 +414,13 @@ exports.side = side;
       <a class="xref" href="dev-emit.html#dev-emit-factory">Section 9.2</a> asks for, and
       <code class="methodname">Transformer<wbr>.visit_sub</code> dispatches on the
       transformer's tag and then on the sub tag. A transformer makes
-      such a visitor the first time it needs it. Six transformers have
-      sub tags, the constants that begin with
+      such a visitor the first time it needs it. The sub tags are the
+      constants that begin with
       <code class="literal">EsdSub</code>, <code class="literal">CjsSub</code>,
       <code class="literal">EsSub</code>, <code class="literal">LdSub</code>,
-      <code class="literal">CfSub</code> and <code class="literal">DtSub</code>.</p>
+      <code class="literal">CfSub</code> and <code class="literal">DtSub</code>, a family
+      for each transformer that has them; only the third is shared, by
+      the transformers for the newer syntax.</p>
 <p class="para">Beside the transformers the file has the records they share:
       <code class="classname">Flattener</code>, which takes a destructuring
       pattern apart into single assignments or declarations;
@@ -548,7 +550,7 @@ exports.side = side;
 </section>
 <section id="dev-emit-order" class="section">
 <h2 class="title"><span class="label">9.6. </span>The Order for a File</h2>
-<p class="para"><span id="dev-emit-order-indexterm-1" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> emits nothing for a
+<p class="para"><span id="dev-emit-order-indexterm-1" class="indexterm"></span><span id="dev-emit-order-indexterm-2" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> emits nothing for a
       declaration file, for a JSON file without
       <code class="literal">outDir</code>, and for a JavaScript file without
       <code class="literal">allowJs</code>. For every other file it runs the
@@ -1302,7 +1304,7 @@ record_unported("transform-system"</pre>
         the parameter and not a copy of its value, the comparison of
         "before" and "after" compares the position with itself, and
         the routine that recognizes a triple-slash directive never
-        recognized one (<a class="xref" href="dev-traps.html">Chapter 6</a>).</p>
+        recognized one.</p>
 <p class="para">Held by the cases with reference directives in
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>.</p>
 </section>

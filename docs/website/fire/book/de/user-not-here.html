@@ -47,7 +47,7 @@
     Sätzen; das Kapitel, das dabei genannt ist, behandelt die Sache
     ausführlich. Jeder Eintrag wurde an einem Server beobachtet, der aus
     diesem Repository gebaut war, mit SQLite als Datenbank, es sei denn,
-    der Eintrag sagt, dass er aus dem Code gelesen ist.</p>
+    der Eintrag sagt, dass er aus dem Quelltext gelesen ist.</p>
 <p class="para">Hinter vielen Einträgen steht eine einzige Regel. Der
     Scaly-Server beantwortet dieselben Anfragen mit denselben Bytes wie
     der C#-Server und speichert dieselben Zeilen. Deshalb gilt, wie
@@ -82,7 +82,7 @@
           gefragt, wer sie sendet, auch nicht bei den Wartungsrouten
           unter <code class="literal"><span class="nb">/a</span>dmin</code> und
           <code class="literal"><span class="nb">/p</span>urgeschema</code>
-          (<a class="xref" href="user-databases.html">Kapitel 6</a>). Nur die Route
+          (<a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>). Nur die Route
           zum Neuladen der Anfangsdaten verlangt etwas, nämlich das
           Geheimnis aus <code class="envar">ReseedSecret</code> in ihrem
           Pfad.</p>
@@ -343,8 +343,9 @@
           <code class="literal">:not</code> dahintersteht.</p>
 </li>
 <li class="listitem"><p class="para">Ein Parameter ohne Wert, <code class="literal">family=</code>, ist
-          keine Bedingung. Die Ausnahme ist
-          <code class="literal">_id=</code>: Damit wird nichts gefunden.</p>
+          keine Bedingung. Eine Ausnahme ist
+          <code class="literal">_id=</code>: Damit wird nichts gefunden. Die übrigen stehen in
+          <a class="xref" href="user-search.html#user-search-parameters">Abschnitt 3.2</a>.</p>
 </li>
 <li class="listitem"><p class="para">Mit 400 abgelehnt, weil sie nicht implementiert
           sind, werden <code class="literal">_text</code>,
@@ -461,7 +462,7 @@
 <li class="listitem"><p class="para"><code class="literal">phonetic</code> sucht nicht nach dem Klang. Es
           wird wie <code class="literal">name</code> beantwortet.</p>
 </li>
-<li class="listitem"><p class="para">Ein Komma trennt immer Alternativen. Ein
+<li class="listitem"><p class="para">Außer bei <code class="literal">:not</code> trennt ein Komma immer Alternativen. Ein
           <code class="literal">\,</code> gibt es nicht, deshalb lässt sich nach
           einem Wert mit einem Komma nicht suchen. Im Wert eines
           zusammengesetzten Parameters trennt ein Komma nichts:
@@ -774,7 +775,7 @@
           abgelehnt.</p>
 </li>
 <li class="listitem"><p class="para">Die drei Datenbanken beantworten nicht jede Anfrage gleich.
-          Was eine Suche findet und wie sie sortiert, hängt in vier
+          Was eine Suche findet und wie sie sortiert, hängt in fünf
           Punkten von der Datenbank ab; einer davon ist die Groß- und
           Kleinschreibung eines Buchstabens außerhalb von ASCII
           (<a class="xref" href="user-search.html#user-search-databases">Abschnitt 3.13</a>). Und sind die Daten
@@ -830,7 +831,7 @@
           Upgrade-Schritt für sie hat. Von den Schritten, die ein Modell
           haben kann, brechen diejenigen, die ein Bundle anwenden oder eine
           Datenmigration ausführen, den Start mit Status 3 ab (aus dem
-          Code gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.5, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
+          Quelltext gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.5, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
 </li>
 </ul>
 </div>

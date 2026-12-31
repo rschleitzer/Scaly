@@ -38,7 +38,7 @@
 <div class="titlepage-more">
 <div class="abstract">
 <p class="para">Wie Scaly gebaut ist, und warum so: der Compiler und seine
-          Durchläufe, der Seed, aus dem er sich selbst baut, der Speicher
+          Durchgänge, der Seed, aus dem er sich selbst baut, der Speicher
           in Regionen, das Laufzeitsystem und die Standardpakete, der
           Sprachserver, die Erweiterungen der Editoren, Scaly im Browser,
           ein Release, die Website und diese Bücher. Jedes Kapitel sagt,
@@ -166,7 +166,7 @@
 <li class="section"><a href="dev-testing.htm#dev-testing-must-tree"><span class="label">4.16.3. </span>Eine Suite schreibt nicht in den Quellbaum</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-skip"><span class="label">4.16.4. </span>Was nicht laufen kann, wird namentlich übersprungen und nie stillschweigend als bestanden gewertet</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>Ein Testprogramm trägt seine Wahrheit in sich</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>Der Status eines Testskripts ist sein Ergebnis</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>Der Status eines Laufskripts ist sein Ergebnis</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>Die Ausgabe eines Programms wird erst aufgefangen, dann gefiltert</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-bytes"><span class="label">4.16.8. </span>Eine Prüfung von Bytes liest Zahlen, und vor ihr wird nichts gefiltert</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.9. </span>Jedes Testprogramm hat eigene Dateien</a></li>
@@ -179,7 +179,7 @@
 <li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.16. </span>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.17. </span>Ein literater Test wird in seinem Dokument geändert</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.18. </span>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.19. </span>Ein großer Kompiliervorgang bekommt einen großen Stack</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.19. </span>Eine große Kompilierung bekommt einen großen Stack</a></li>
 </ol>
 </li>
 </ol>
@@ -254,7 +254,7 @@
 <li class="section"><a href="dev-planner.htm#dev-planner-place"><span class="label">7.1. </span>Wo der Durchgang steht und wie er ausgeführt wird</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-given"><span class="label">7.2. </span>Was der Planner bekommt</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-gives"><span class="label">7.3. </span>Was der Planner liefert: der Plan</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>Der Gang durch das Modell</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>Der Durchlauf durch das Modell</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-types"><span class="label">7.5. </span>Typen, und was abgeleitet wird</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-generics"><span class="label">7.6. </span>Generics, instanziiert</a><ol>
 <li class="section"><a href="dev-planner.htm#dev-planner-generics-types"><span class="label">7.6.1. </span>Ein generischer Typ</a></li>
@@ -496,7 +496,7 @@
 <li class="chapter"><a href="dev-cli.htm"><span class="label">Kapitel 11. </span>Die Frontends</a><ol>
 <li class="section"><a href="dev-cli.htm#dev-cli-roots"><span class="label">11.1. </span>Drei Programme, drei Wurzeldateien</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-options"><span class="label">11.2. </span>Die Optionen</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>Ein Kompiliervorgang</a><ol>
+<li class="section"><a href="dev-cli.htm#dev-cli-run"><span class="label">11.3. </span>Eine Kompilierung</a><ol>
 <li class="section"><a href="dev-cli.htm#dev-cli-link"><span class="label">11.3.1. </span>Das Linken</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-home"><span class="label">11.3.2. </span>Wo ein Programm seine Installation findet</a></li>
 </ol>
@@ -518,14 +518,14 @@
 </li>
 <li class="section"><a href="dev-cli.htm#dev-cli-env"><span class="label">11.6. </span>Die Variablen, die die Frontends lesen</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-must"><span class="label">11.7. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-cli.htm#dev-cli-one-door"><span class="label">11.7.1. </span>Jeder Kompiliervorgang geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-door"><span class="label">11.7.1. </span>Jede Kompilierung geht durch <code class="function">cli.run</code>, mit einem <code class="classname">Options</code></a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-build-options"><span class="label">11.7.2. </span>Eine Option von <b class="command">scalyc</b> ist eine Option von <b class="command">scal<span class="nb">y b</span>uild</b></a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-key-all"><span class="label">11.7.3. </span>Alles, was das kompilierte Paket verändert, geht in seinen Schlüssel im Cache ein</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-moved-whole"><span class="label">11.7.4. </span>Eine Datei des Caches wird neben ihrer Stelle geschrieben und als Ganzes dorthin verschoben</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-definitions"><span class="label">11.7.5. </span>Zwei Pakete, die dasselbe Symbol definieren, werden auf jedem Weg abgelehnt</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-no-network"><span class="label">11.7.6. </span>Der Compiler sieht nur nach; geholt wird von den Befehlen des Werkzeugs</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-source-safe"><span class="label">11.7.7. </span>Eine Quelle kommt nur als Adresse in einen Shell-Befehl</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-fetched-same"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe git-Tree wie zuvor</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-fetched-same"><span class="label">11.7.8. </span>Eine noch einmal geholte Version ist derselbe Git-Tree wie zuvor</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-clean-only"><span class="label">11.7.9. </span><b class="command">scal<span class="nb">y c</span>lean</b> entfernt nur, was ein Cache sein kann</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-uninstall-record"><span class="label">11.7.10. </span><b class="command">scal<span class="nb">y u</span>ninstall</b> richtet sich nach seiner eigenen Liste</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-next-frozen"><span class="label">11.7.11. </span><b class="command">scal<span class="nb">y n</span>ext</b> schreibt keine Liste veröffentlichter Versionen um und kein veröffentlichtes Verzeichnis eines anderen Pakets</a></li>
@@ -572,11 +572,11 @@
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-size"><span class="label">12.5.8. </span>Eine Größe wird mit <code class="function">scaly_<wbr>eputu</code> ausgegeben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-length"><span class="label">12.5.9. </span>Die Schleife, die die Länge einer Zeichenkette liest, bleibt in jeder lesenden Routine ausgeschrieben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.10. </span>Ein Sprung gibt Wurzelseiten zurück und sonst nichts</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackrahmen dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.12. </span><code class="filename">panic.c</code> wird in den Compiler selbst gelinkt</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.13. </span>Zwischen Scaly und C wird kein <code class="code">long</code> übergeben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.14. </span>Eine Scaly-Datei des Pakets nennt nichts, was nur ein einziges System hat</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-twin"><span class="label">12.5.15. </span>Ein Zwilling für Windows schuldet das Verhalten, nicht nur den Namen</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-twin"><span class="label">12.5.15. </span>Ein Zwilling für Windows muss sich auch gleich verhalten, nicht nur gleich heißen</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-errno"><span class="label">12.5.16. </span><code class="function">scaly_<wbr>eio_<wbr>errno</code> liefert auf jedem System <code class="code">errno</code></a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.17. </span>Eine Bedingung hat einen Status, und eine neue nimmt einen, den sonst nichts hat</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.18. </span>Die Kette der Auffangpunkte geht bei jedem Übergang mit dem Fiber mit</a></li>
@@ -817,7 +817,7 @@
 <li class="section"><a href="dev-portal.htm#dev-portal-leaves"><span class="label">18.6.5. </span>Der Abgleich lässt aus, was ein anderes Skript veröffentlicht</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-engine"><span class="label">18.6.6. </span>Die Satzmaschine wird nach ihrer Ausgabeoption gefragt, bevor sie ein Buch setzt</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-outfit"><span class="label">18.6.7. </span>Die Kopie der Ausstattung wird nicht hier bearbeitet</a></li>
-<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Textes</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Texts</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-media"><span class="label">18.6.9. </span>Die Satzmaschine kopiert kein Bild dieser Bücher</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-host"><span class="label">18.6.10. </span>Keine Seite fragt bei einem anderen Host an</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-twice"><span class="label">18.6.11. </span>Das Aussehen des Portals steht in einer einzigen Datei, und eine Kopie davon muss gleich sein</a></li>
@@ -870,7 +870,7 @@
 <li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>Die Messlatte ist überall dort fällig, wo eine Änderung schiefgehen kann</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>Eine Änderung am Compiler ist fertig, wenn ihr Seed eingecheckt ist</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-emission"><span class="label">20.3.4. </span>Eine Änderung am Compiler wird an dem geprüft, was er vorher erzeugt hat, und an mehr Programmen als dem Seed</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.5. </span>Eine übersprungene Suite ist keine bestandene Suite</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.5. </span>Eine übersprungene Suite ist keine gelungene Suite</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.6. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</a></li>
 </ol>
 </li>

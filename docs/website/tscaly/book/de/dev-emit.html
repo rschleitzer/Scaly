@@ -234,11 +234,11 @@ exports.side = side;
       auf.</p>
 <p class="para">Ein neuer Knoten ist roher Speicher.
       <code class="methodname">NodeFactory<wbr>.new_node</code> belegt jedes seiner
-      Fächer, die Position an beiden Enden mit -1, und ruft dann den Hook
+      Fächer, die Position an beiden Enden mit -1, und ruft dann den Einhängepunkt
       des Kontexts auf (<a class="xref" href="dev-emit.html#dev-emit-every-slot">Abschnitt 9.15.2</a>).</p>
 <p class="para"><span id="dev-emit-factory-indexterm-4" class="indexterm"></span>Eine Fabrik wird für einen einzigen Emit angelegt und kennt
       zweierlei von ihm: den <code class="classname">EmitContext</code>, dessen
-      Hooks laufen, wenn ein Knoten angelegt, aktualisiert oder geklont
+      Einhängepunkte aufgerufen werden, wenn ein Knoten angelegt, aktualisiert oder geklont
       wird, und die Tabelle der Listenbereiche der Quelldatei. In der
       Portierung hat eine Liste von Knoten keine eigene Position; der
       Parser hält die Bereiche der Listen einer Datei in einer Tabelle
@@ -315,7 +315,7 @@ exports.side = side;
       Parsers. Die Nummer verhindert, dass ein Emit die Zeile eines
       anderen liest (<a class="xref" href="dev-emit.html#dev-emit-row-context">Abschnitt 9.15.8</a>).</p>
 <p class="para"><span id="dev-emit-context-indexterm-4" class="indexterm"></span>Das <dfn class="firstterm">Original</dfn> eines Knotens ist der
-      Knoten, aus dem er entstanden ist. Die Hooks der Fabrik tragen es
+      Knoten, aus dem er entstanden ist. Die Einhängepunkte der Fabrik tragen es
       ein: <code class="methodname">EmitContext<wbr>.on_<wbr>create</code> kennzeichnet
       einen Knoten als synthetisch,
       <code class="methodname">EmitContext<wbr>.on_<wbr>update</code> und
@@ -330,9 +330,9 @@ exports.side = side;
       Source-Map.</p>
 <p class="para">Der Kontext bewahrt auch auf, was ein Transformer nach oben zieht. Ein
       Transformer, der eine temporäre Variable braucht oder eine Funktion
-      an den Anfang eines Geltungsbereichs verschiebt, baut die
+      an den Anfang eines Gültigkeitsbereichs verschiebt, baut die
       Anweisung nicht sofort. Er meldet die Deklaration beim innersten
-      Bereich eines Stacks von Geltungsbereichen an
+      Bereich eines Stacks von Gültigkeitsbereichen an
       (<code class="methodname">EmitContext<wbr>.add_<wbr>variable_<wbr>declaration</code>,
       <code class="methodname">EmitContext<wbr>.add_<wbr>hoisted_<wbr>function_<wbr>declaration</code>).
       Endet der Bereich
@@ -430,11 +430,12 @@ exports.side = side;
       <code class="methodname">Transformer<wbr>.visit_sub</code> verzweigt erst nach
       der Kennung des Transformers und dann nach der Unterkennung. Ein
       Transformer legt einen solchen Visitor an, wenn er ihn zum ersten
-      Mal braucht. Sechs Transformer haben Unterkennungen, die Konstanten,
+      Mal braucht. Die Unterkennungen sind die Konstanten,
       die mit <code class="literal">EsdSub</code>, <code class="literal">CjsSub</code>,
       <code class="literal">EsSub</code>, <code class="literal">LdSub</code>,
       <code class="literal">CfSub</code> und <code class="literal">DtSub</code>
-      beginnen.</p>
+      beginnen, eine Familie für jeden Transformer, der welche hat; nur die
+      dritte teilen sich die Transformer für die neuere Syntax.</p>
 <p class="para">Neben den Transformern enthält die Datei die Records, die sie
       gemeinsam verwenden: <code class="classname">Flattener</code>, der ein
       Destrukturierungsmuster in einzelne Zuweisungen oder Deklarationen
@@ -474,7 +475,7 @@ exports.side = side;
 <td class="entry"><code class="filename made">tstransforms/<wbr>importelision.go</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">RuntimeSyntax</code></td>
-<td class="entry"><code class="filename made">tstransforms/<wbr>runtimesyntax.go</code>: Enums, Namespaces, Parameter-Eigenschaften</td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>runtimesyntax.go</code>: Enums, Namensräume, Parameter-Eigenschaften</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">LegacyDecorators</code></td>
 <td class="entry"><code class="filename made">tstransforms/<wbr>legacydecorators.go</code></td>
@@ -565,7 +566,7 @@ exports.side = side;
 </section>
 <section id="dev-emit-order" class="section">
 <h2 class="title"><span class="label">9.6. </span>Die Reihenfolge für eine Datei</h2>
-<p class="para"><span id="dev-emit-order-indexterm-1" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> erzeugt nichts für
+<p class="para"><span id="dev-emit-order-indexterm-1" class="indexterm"></span><span id="dev-emit-order-indexterm-2" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> erzeugt nichts für
       eine Deklarationsdatei, für eine JSON-Datei ohne
       <code class="literal">outDir</code> und für eine JavaScript-Datei ohne
       <code class="literal">allowJs</code>. Für jede andere Datei lässt die Routine
@@ -699,7 +700,7 @@ record_unported("transform-system"</pre>
 <p class="para"><span id="dev-emit-printer-indexterm-1" class="indexterm"></span><span id="dev-emit-printer-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>
       portiert das Verzeichnis
       <code class="filename made">internal/<wbr>printer/</code> der Referenz: den
-      Schreiber des Textes, den eigentlichen Printer
+      Schreiber des Texts, den eigentlichen Printer
       (<code class="filename made">printer.go</code>), die Hilfsfunktionen,
       den Emit-Kontext und den Namensgenerator, dazu aus
       <code class="filename made">internal/<wbr>sourcemap/</code> den Generator
@@ -738,7 +739,7 @@ record_unported("transform-system"</pre>
       <code class="function">emit_expression_<wbr>by_kind</code> und
       <code class="function">emit_type_<wbr>node_<wbr>by_kind</code> noch einmal. Eine
       Quelldatei geht an <code class="function">emit_source_file</code>. Diese
-      Routine generiert die Namen für den Geltungsbereich der Datei,
+      Routine generiert die Namen für den Gültigkeitsbereich der Datei,
       schreibt die Direktiven an ihrem Kopf, die Hilfsfunktionen und bei
       einer Deklarationsdatei die Triple-Slash-Direktiven, und danach die
       Anweisungen als Liste.</p>
@@ -778,13 +779,13 @@ record_unported("transform-system"</pre>
       Schleifenvariable, einen eindeutigen Namen auf der Grundlage eines
       gegebenen, einen Namen für einen Knoten –, und der
       <code class="classname">NameGenerator</code> bildet den Text, wenn der
-      Printer zu dem Geltungsbereich kommt: für temporäre Namen
+      Printer zu dem Gültigkeitsbereich kommt: für temporäre Namen
       <code class="literal">_a</code> bis <code class="literal">_z</code> ohne
       <code class="literal">_i</code> und <code class="literal">_n</code> und danach
       nummerierte; für eindeutige den Grundnamen mit
       <code class="literal">_1</code>, <code class="literal">_2</code>; und nie einen Namen,
-      den die Datei oder der Geltungsbereich schon verwendet. Bevor der
-      Printer einen Geltungsbereich schreibt, geht er ihn nach den
+      den die Datei oder der Gültigkeitsbereich schon verwendet. Bevor der
+      Printer einen Gültigkeitsbereich schreibt, geht er ihn nach den
       Namen durch, die er brauchen wird
       (<code class="function">generate_<wbr>names</code>); so ist ein Name bei seiner
       Deklaration und bei jeder Verwendung derselbe.</p>
@@ -804,7 +805,7 @@ record_unported("transform-system"</pre>
       Hilfsfunktionen eines Knotens an dessen Kopf, nach der Priorität
       sortiert (<code class="function">emit_helpers</code>). Unter
       <code class="literal">noEmitHelpers</code> schreibt er keine außer denen,
-      deren Record sie als an einen Geltungsbereich gebunden (scoped)
+      deren Record sie als an einen Gültigkeitsbereich gebunden (scoped)
       kennzeichnet. Unter <code class="literal">importHelpers</code> fügen die
       Modul-Transformer stattdessen einen Import von
       <code class="literal">tslib</code> hinzu, und der Printer schreibt einen
@@ -1281,7 +1282,7 @@ record_unported("transform-system"</pre>
         hängen an einen Builder an, der dem Aufrufer gehört. Der Grund liegt
         darin, wo eine Zeichenkette lebt. Die Zeichenkette, die
         <code class="function">to_string</code> eines Builders anlegt, gehört zur
-        Region der aufrufenden Routine, und ein Slice, das in die
+        Region der aufrufenden Routine, und ein Slice, der in die
         Zeichenkette hineinsieht, zeigt ins Leere, sobald diese Routine zurückkehrt
         (<a class="xref" href="dev-memory.html">Kapitel 5</a>). Dasselbe gilt innerhalb des
         Printers: <code class="methodname">Printer<wbr>.slice_of</code> ist eine Sicht
@@ -1289,7 +1290,7 @@ record_unported("transform-system"</pre>
         <code class="methodname">Printer<wbr>.slice_on</code> kopiert die Bytes auf
         eine Speicherseite, die man der Routine nennt, und durch diese
         Routine geht jeder Text, der abgelegt oder zurückgegeben wird. Eine Sicht, die
-        aufbewahrt wurde, liefert bis zu den nächsten Speicheranforderungen
+        aufbewahrt wurde, liefert bis zu den nächsten Allokationen
         den richtigen Text und danach fremde Bytes.</p>
 <p class="para">Das sichern die Emit-Maßstäbe, die den ganzen Text vergleichen,
         und ein Lauf unter <code class="envar">SCALY_<wbr>POISON</code>.</p>
@@ -1365,8 +1366,7 @@ record_unported("transform-system"</pre>
         lokale Variable nur ein anderer Name für den Parameter und keine
         Kopie seines Werts; der Vergleich von „vorher“ und „nachher“
         vergleicht dann die Position mit sich selbst, und die Routine, die
-        eine Triple-Slash-Direktive erkennen soll, erkennt nie eine
-        (<a class="xref" href="dev-traps.html">Kapitel 6</a>).</p>
+        eine Triple-Slash-Direktive erkennen soll, erkennt nie eine.</p>
 <p class="para">Das sichern die Fälle mit Referenzdirektiven in
         <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>.</p>
 </section>

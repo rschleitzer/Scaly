@@ -364,7 +364,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 <li class="listitem"><p class="para"><em class="emphasis">What the parser looks for beside a file must be
           there or be known not to be.</em> It asks for a file
           <code class="filename made">catalog</code> beside every file it
-          reads (<a class="xref" href="dev-parser.html">Chapter 5</a>). In a
+          reads (<a class="xref" href="dev-parser.html#dev-parser-catalog-beside">Section 5.13.1</a>). In a
           <code class="classname">MemoryFiles</code> without a fallback a path
           that is not there is simply not there, which is right; a
           fallback that fetches must answer such a question quickly and
@@ -375,7 +375,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
           stylesheet, and lays them out at its first run under the
           directory <code class="envar">HOME</code> names, in
           <code class="filename made">.cache/<wbr>dazzle</code>
-          (<a class="xref" href="dev-cli.html">Chapter 16</a>). In a page they go into the
+          (<a class="xref" href="dev-rules.html#dev-rules-data">Section 9.2</a>). In a page they go into the
           memory. The page of the engine gives every run a home for it,
           <code class="literal">HOME: '<span class="nb">/h</span>ome'</code>, and makes that directory in
           its files; an engine that is kept writes them once and finds
@@ -546,7 +546,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 </section>
 <section id="dev-web-no-wait" class="section">
 <h3 class="title"><span class="label">17.7.4. </span>A Module Never Waits</h3>
-<p class="para">Every call of WASI is answered at once: the host has no
+<p class="para"><span id="dev-web-no-wait-indexterm-1" class="indexterm"></span>Every call of WASI is answered at once: the host has no
         way to let a module sleep on the main thread of a page, and a
         module cannot be left in the middle of a call. Three things
         follow.</p>
@@ -599,7 +599,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         document whole (<a class="xref" href="dev-session.html">Chapter 15</a>), and the server
         of a page is told again what the instance before it was told
         (<a class="xref" href="dev-lsp.html#dev-lsp-kept-messages">Section 18.8.14</a>).</p>
-<p class="para">A memory of WebAssembly grows and never shrinks. A page
+<p class="para"><span id="dev-web-ended-indexterm-2" class="indexterm"></span>A memory of WebAssembly grows and never shrinks. A page
         that set one very large document keeps its memory for good
         unless it says otherwise:
         <code class="property">recycle_<wbr>above</code>, in bytes, drops an

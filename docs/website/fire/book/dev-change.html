@@ -179,8 +179,9 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
         the policy for what the C# server does and should not is in
         <a class="xref" href="dev-upstream.html">Chapter 5</a>. Either way the C# side is
         generated and built with <code class="filename">upstream/<wbr>fire.sh</code>
-        and <b class="command">dotne<span class="nb">t b</span>uild</b>, and the subject of the
-        commit begins with <code class="literal">C#:</code>
+        and <b class="command">dotne<span class="nb">t b</span>uild</b>. The subject of the commit
+        begins with <code class="literal">C#:</code> for the first kind and says
+        "both servers" for the second
         (<a class="xref" href="dev-change.html#dev-change-commit">Section 12.5</a>).</p>
 </section>
 <section id="dev-change-kinds-model" class="section">
@@ -222,7 +223,7 @@ tools/pin-model.sh --check</code></pre>
         tree. It is a variant: a directory of
         <code class="filename">tools/<wbr>variants/</code> with a script that makes a
         model of the tree's, and the steps both servers are asked
-        (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+        (<a class="xref" href="dev-testing.html#dev-testing-variant">Section 3.7</a>).</p>
 </section>
 <section id="dev-change-kinds-tool" class="section">
 <h3 class="title"><span class="label">12.1.6. </span>A Tool, the Documentation, These Books</h3>
@@ -554,7 +555,7 @@ C#: one repository for the three databases</pre>
         statement about the whole server. So the change that brings the
         behaviour brings the lines, with the fixtures they need, and the
         count in the README moves
-        (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+        (<a class="xref" href="dev-testing.html#dev-testing-adding">Section 3.4.3</a>).</p>
 </section>
 <section id="dev-change-both-sides" class="section">
 <h3 class="title"><span class="label">12.7.3. </span>What the two servers say alike is changed on both sides at once</h3>
@@ -663,8 +664,9 @@ C#: one repository for the three databases</pre>
         -- in <code class="filename">codegen/<wbr>client.scm</code>. The others are in
         <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>,
         <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>,
-        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> and
-        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code>. The
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>,
+        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code> and
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client<wbr>.scaly</code>. The
         same holds for the lines that ask for the installation's
         packages, when a newer toolchain is to be the least one. A place
         that was left out shows at the next build -- of that program, so

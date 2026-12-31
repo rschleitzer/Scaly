@@ -374,10 +374,10 @@ scaly build client.scaly -o client</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="methodname">search</code>(Abfrage),
+<dt class="term"><code class="methodname">search</code>(Suche),
           <code class="methodname">search_text</code>(Typ, Text),
           <code class="methodname">next_page</code>(),
-          <code class="methodname">autocomplete</code>(Abfrage, Parameter)</dt>
+          <code class="methodname">autocomplete</code>(Suche, Parameter)</dt>
 <dd class="listitem"><p class="para">Eine gebaute Suche
             (<a class="xref" href="user-clients.html#user-clients-search">Abschnitt 8.3</a>); eine Suche mit einem
             Query-String, den das Programm selbst geschrieben hat; die
@@ -619,7 +619,7 @@ patient_last_updated()                 <span class="c">; Patient, _lastUpdated</
         wirkt beim Server: Ein Datum mit dem Präfix
         <code class="literal">ap</code> etwa ist dort keine Bedingung und findet
         jede Ressource, die einen Wert für den Parameter hat
-        (<a class="xref" href="user-not-here.html">Anhang A</a>).</p>
+        (<a class="xref" href="user-search.html#user-search-date">Abschnitt 3.3.3</a>).</p>
 <p class="para">Ein Kriterium kopiert die Texte nicht, aus denen es besteht.
         Ein Wert, der kein Literal ist, muss leben, bis
         <code class="methodname">where</code> das Kriterium hinzugefügt hat;
@@ -687,7 +687,7 @@ q.revinclude(observation_subject())
             <code class="literal">near</code> von Location und
             <code class="literal">section<span class="nb">-t</span>ext</code> von Composition, haben keine
             Funktion, und der Server lehnt sie ab
-            (<a class="xref" href="user-not-here.html">Anhang A</a>);</p>
+            (<a class="xref" href="user-not-here.html#user-not-here-search">Abschnitt A.3</a>);</p>
 </li>
 <li class="listitem"><p class="para">ein Modifikator, den die Typen nicht haben, hinter den
             Namen geschrieben: <code class="literal">q.param("birthdate:<wbr>missing",
@@ -740,7 +740,7 @@ q.count(<span class="n">50</span>)
 }</code></pre>
 <p class="para"><span id="user-clients-pages-indexterm-2" class="indexterm"></span><code class="methodname">FhirClient<wbr>.autocomplete</code> nimmt eine Suche
         und den Namen eines Parameters und fragt die Autovervollständigung
-        des Servers (<a class="xref" href="user-bundles.html">Kapitel 4</a>): Die Antwort ist ein
+        des Servers (<a class="xref" href="user-bundles.html#user-bundles-autocomplete">Abschnitt 4.10</a>): Die Antwort ist ein
         JSON-Array der Werte, die dieser Parameter in den Ressourcen hat,
         die die Suche findet. Von den Bedingungen der Suche beachtet der
         Server nur die erste.</p>
@@ -786,7 +786,7 @@ client: FAILED -- conditional create (status 200) {"resourceType":"Patient","ide
 <ul>
 <li class="listitem"><p class="para"><span id="user-clients-not-indexterm-1" class="indexterm"></span>Er spricht HTTP ohne TLS und sendet keine Zugangsdaten. Das
           passt zum Server, wie er ist
-          (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>); es passt nicht zu
+          (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>); es passt nicht zu
           einem Server, der hinter etwas steht, das eines von beidem
           verlangt.</p>
 </li>

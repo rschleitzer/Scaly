@@ -411,7 +411,7 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">posix</code></dt>
-<dd class="listitem"><p class="para">Vier Stränge, einer je System, und keiner hält an, weil ein
+<dd class="listitem"><p class="para">Drei Stränge, einer je System, und keiner hält an, weil ein
             anderer scheitert. Unter macOS installiert ein Strang LLVM und
             Zstandard mit Homebrew und lässt
             <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code> laufen; unter Linux
@@ -556,7 +556,10 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
           Archiv, starten dessen Programme nicht oder ist
           <code class="envar">SCALY_<wbr>FROM_SEED</code> auf 1 gesetzt, baut es die drei
           Programme und das Laufzeitarchiv aus dem Seed, mit dem LLVM und
-          dem C-Compiler des Rechners. Dieser Weg ist das Rezept aus
+          dem C-Compiler des Rechners; auf einem Mac mit Intel-Prozessor
+          endet es stattdessen, sofern keine Version genannt und diese
+          Variable nicht gesetzt ist (<a class="xref" href="install-what.htm#install-what-systems">Abschnitt 1.3, „Die Systeme, und was jedes bekommt“ im Buch <cite>Installation</cite></a>).
+          Dieser Weg ist das Rezept aus
           <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, ein zweites Mal
           geschrieben (<a class="xref" href="dev-release.htm#dev-release-must-route">Abschnitt 17.12.10</a>).
           <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> kennt keinen
@@ -583,7 +586,7 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
       Verzeichnis und tut dort, was ein Neuling tut, von einem Verzeichnis
       außerhalb des Quellbaums aus und ohne gesetztes
       <code class="envar">SCALY_HOME</code>. Sein Bericht zählt die Teile, die
-      bestanden sind, und nennt jeden, der fehlgeschlagen ist:</p>
+      gelungen sind, und nennt jeden, der fehlgeschlagen ist:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -868,7 +871,7 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
         <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code> ab, welche glibc
         die Programme verlangen; der Workflow lässt den Compiler für x86-64
         auf einem emulierten Prozessor der niedrigsten versprochenen Stufe
-        laufen; die Stränge für den Mac laufen auf den Runnern, die die
+        laufen; der Strang für den Mac läuft auf dem Runner, den die
         Tabelle in <a class="xref" href="dev-release.htm#dev-release-what">Abschnitt 17.1</a> nennt.</p>
 <p class="para">Baut man ein Archiv auf einem neueren System, entsteht es ohne
         jede Meldung, und seine Programme starten auf keinem älteren; das
@@ -939,8 +942,8 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
 <h3 class="title"><span class="label">17.12.7. </span>Alle fünf Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</h3>
 <p class="para">Ein Installationsskript liest
         <code class="filename made">latest</code> und holt dann, was dort
-        steht. Rückte dieser Zeiger weiter, bevor die Archive da sind oder
-        während das Archiv eines Systems fehlt, so bekäme ein Benutzer
+        steht. Rückte dieser Zeiger weiter, bevor die Archive da wären oder
+        während das Archiv eines Systems fehlte, so bekäme ein Benutzer
         dieses Systems einen misslungenen Download oder unter macOS und
         Linux einen Build aus dem Seed, wo ein fertiges Programm
         versprochen war, und unter Windows, das keinen anderen Weg hat,
@@ -978,8 +981,8 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
         geholt wird, geht durch dieselbe Prüfung.
         <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> sichert das für das
         Installationsskript der Shell,
-        <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> für das
-        andere.</p>
+        <code class="filename">tests/<wbr>install/<wbr>checks-<wbr>windows.sh</code> und
+        <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> für das andere.</p>
 </section>
 <section id="dev-release-must-commit" class="section">
 <h3 class="title"><span class="label">17.12.9. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</h3>
@@ -1050,8 +1053,8 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
         und ein Programm, das es deklariert, lässt sich auf dem Rechner
         eines Benutzers nicht bauen, im Quellbaum dagegen schon. Der Teil
         <code class="literal">payload</code> von
-        <code class="filename">tests/<wbr>install/<wbr>run.sh</code> geht die Verzeichnisse
-        unter <code class="filename">packages/</code> durch und verlangt jedes im
+        <code class="filename">tests/<wbr>install/<wbr>run.sh</code> durchläuft die Verzeichnisse
+        unter <code class="filename">packages/</code> und verlangt jedes im
         Archiv, außer dreien, die er nennt: dem des Compilers, dem des
         Sprachservers und <code class="filename">packages/<wbr>scalygpu/</code>. Derselbe
         Teil schlägt bei einem Eintrag aus den Quellen des Compilers oder

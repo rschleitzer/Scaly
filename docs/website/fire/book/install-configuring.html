@@ -272,7 +272,7 @@ Cannot listen on port 5821</pre>
       PostgreSQL, opened when a request first needs one and kept
       afterwards. <code class="envar scaly">DATABASE_<wbr>MAX_CONN</code> is the
       bound for all of them together: a thread opens that number
-      divided by the number of processors, but never fewer than one
+      divided by the number of threads, but never fewer than one
       and never more than four. Without the variable, or where it is
       no number above 0, the bound is 32.<span id="install-configuring-connections-indexterm-4" class="indexterm"></span>
       The number of threads is the toolchain's to say as well: where
@@ -379,7 +379,7 @@ status 4
       ones under <code class="uri"><span class="nb">/a</span>dmin/</code> and <code class="uri"><span class="nb">/p</span>urgeschema/</code>, which
       drop and create indexes and search tables, load seed data,
       bring deleted resources back, and remove the history of deleted
-      resources for good (<a class="xref" href="user-databases.html">Chapter 6, “The Database: What It Holds and How It Is Looked After” in <cite>User's Guide</cite></a>). Only the reseed route is closed to
+      resources for good (<a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6, “Looking After a Database” in <cite>User's Guide</cite></a>). Only the reseed route is closed to
       whoever does not know a secret, and closed to everybody where
       none is set.</p>
 <p class="para">A server that others are to reach therefore stands behind a

@@ -184,14 +184,14 @@
 <p class="para"><span id="install-what-systems-indexterm-3" class="indexterm"></span>There is none for a Mac with an Intel processor: 0.2.38 was the
       last version that had one, and it stays on the site. The installer
       says so on such a Mac and names the line that installs it.</p>
-<p class="para">The Linux archives are built on AlmaLinux 9, the oldest
+<p class="para"><span id="install-what-systems-indexterm-4" class="indexterm"></span>The Linux archives are built on AlmaLinux 9, the oldest
       system they are meant for, because a Linux program starts on the C
       library it was linked against and on newer ones. So they start on
       RHEL 9 and its rebuilds, on Debian 12, on Ubuntu 22.04, and on
       what is newer than these. RHEL 9 is in that list although its C
       library is called 2.34: it carries the function of 2.35 that the
       programs ask for.</p>
-<p class="para"><span id="install-what-systems-indexterm-4" class="indexterm"></span>The installer for macOS and Linux does not go by the name of a
+<p class="para"><span id="install-what-systems-indexterm-5" class="indexterm"></span>The installer for macOS and Linux does not go by the name of a
       system. It asks for the archive of the system and the processor
       the machine reports, unpacks it, and lets the compiler in it
       compile a program of one line. If that works, the programs are
@@ -232,7 +232,7 @@
 <p class="para">To be built from the seed, Scaly needs LLVM 21 and a C
       compiler before the installer is started; that route fetches
       neither (<a class="xref" href="install-installer.htm#install-installer-seed">Section 2.7</a>).</p>
-<p class="para"><b class="command">git</b> is not needed to install: the
+<p class="para"><span id="install-what-needs-indexterm-3" class="indexterm"></span><b class="command">git</b> is not needed to install: the
       installers do not call it. The tool calls it for what is fetched
       from a git repository: a package a program declares with its
       source (<a class="xref" href="modules.htm#mod-package-source">Section 21.3.1, “Packages from a git repository” in <cite>User's Guide</cite></a>), and a program

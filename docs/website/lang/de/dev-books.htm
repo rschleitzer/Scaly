@@ -281,7 +281,7 @@
 <p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span>Die Kapitel, die mit der Reihe geschrieben wurden, zeigen
         mehr, als die drei Suiten von sich aus erfassen, und
         <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt es noch einmal
-        aus. Das Skript bekommt wie die Suiten einen Compiler angegeben
+        aus. Das Skript bekommt wie die Suiten einen Compiler übergeben
         und hat drei Teile, jeden mit einer eigenen Zeile:</p>
 <pre class="programlisting">
 <code class="language-sh">docs/examples/run.sh ~/.scaly/bin/scalyc</code></pre>
@@ -493,7 +493,7 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
       der Seiten (<code class="literal">.htm</code>, die Adressen, die die Website
       schon gehabt hat), das Aussehen und die Skripte aus
       <code class="filename">docs<span class="nb">/b</span>ook/</code>, die Links, die aus einer Seite
-      hinausführen, die Schrift des Textes und, im Druck, die fortlaufend
+      hinausführen, die Schrift des Texts und, im Druck, die fortlaufend
       gesetzten Kapitel.</p>
 </section>
 <section id="dev-books-adding" class="section">
@@ -650,14 +650,11 @@ python3 docs/tools/build.py</code></pre>
         <code class="filename">tests<span class="nb">/*</span>.sgm</code> geändert, eine Produktion in
         <code class="filename">scaly.sgm</code> und die Art, wie beides als DocBook
         geschrieben wird, in <code class="filename">codegen/</code>.
-        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> erzeugt die vier
-        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> und
-        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> in einem temporären
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> erzeugt alle diese Dateien in einem
+        temporären
         Verzeichnis und schlägt fehl, wenn eine Datei im Repository nicht
-        mit dem übereinstimmt, was die Generatoren ergeben;
-        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> ist nicht unter den
-        Dateien, die die Suite vergleicht. Nach einer Änderung an einem
-        solchen Text ist seine deutsche Einheit fällig
+        mit dem übereinstimmt, was die Generatoren ergeben. Nach einer Änderung am Text
+        eines dieser Kapitel ist seine deutsche Einheit fällig
         (<a class="xref" href="dev-books.htm#dev-books-units">Abschnitt 19.8.1</a>).</p>
 </section>
 <section id="dev-books-listings" class="section">
@@ -742,8 +739,8 @@ python3 docs/tools/build.py</code></pre>
         Dateien, in denen die alte Nummer in einem Pfad steht, dem der
         Befehl nicht gefolgt ist, nennt er die ersten zwölf; und
         <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> meldet ein
-        <code class="tag">filename</code> des Entwicklerhandbuchs, das jetzt nichts
-        Vorhandenes mehr nennt. Für die beiden anderen Bücher gibt es keine solche
+        <code class="tag">filename</code> des Entwicklerhandbuchs, das jetzt ins
+        Leere zeigt. Für die beiden anderen Bücher gibt es keine solche
         Prüfung.</p>
 </section>
 <section id="dev-books-sgml" class="section">
@@ -845,7 +842,7 @@ python3 docs/tools/build.py</code></pre>
               in beiden Sprachen</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code></td>
-<td class="entry">dass die erzeugten Kapitel, bis auf das der Grammatik,
+<td class="entry">dass die erzeugten Kapitel
               mit dem übereinstimmen, was die Generatoren ergeben</td>
 </tr>
 </tbody>

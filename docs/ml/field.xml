@@ -8,14 +8,14 @@
   <section xml:id="field-points">
     <title>Two Kinds of Points</title>
     <para>Let there be a plane with the coordinates <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation>
-      and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>, each from -6 to +6. Into this plane we put
+      and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>, each from −6 to +6. Into this plane we put
       points of two kinds: orange and blue. In the programs the kind of a
       point is represented by a number: <literal>1</literal> for orange and
       <literal>-1</literal> for blue.</para>
     <para><indexterm significance="preferred"><primary>model</primary></indexterm>A <emphasis>model</emphasis> is a function that computes, from the
       coordinates <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation> of a place
       in this plane, a guess of the kind of a point at that place: a value
-      between -1 and +1. At -1 the model is sure that a blue point lies
+      between −1 and +1. At −1 the model is sure that a blue point lies
       there; at +1 it predicts an orange one with certainty. Values in
       between express uncertainty: the sign says which kind the model
       leans to, and the nearer the value is to 0, the less sure it is; at
@@ -28,7 +28,7 @@
         <imageobject><imagedata fileref="fig/model-linear.png"/></imageobject>
       </mediaobject>
     </informalfigure>
-    <para>It is +1 at the right edge, -1 at the left and 0 on the upright
+    <para>It is +1 at the right edge, −1 at the left and 0 on the upright
       axis: on the right it guesses orange, on the left blue, and the
       nearer the middle, the less sure it is. Or</para>
     <informalfigure role="beside">
@@ -126,7 +126,7 @@
       </mediaobject>
     </informalfigure>
     <para>With this function the model can answer as the beginning of the
-      chapter asked: near +1 or -1 where it is sure, near 0 where it is not. <indexterm significance="preferred"><primary>activation function</primary></indexterm>Such a function we shall call the neuron's
+      chapter asked: near +1 or −1 where it is sure, near 0 where it is not. <indexterm significance="preferred"><primary>activation function</primary></indexterm>Such a function we shall call the neuron's
       <emphasis>activation function</emphasis>, and <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation> its answer for a
       particular point of the plane.
       Now the answer can be compared with the kind
@@ -364,7 +364,7 @@
     <para>First everything is computed forward, as before: each hidden
       neuron's answer <inlineequation><mml:math><mml:msub><mml:mi>h</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation>, then the output's sum and its
       answer <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation>. Then backward. <indexterm><primary>share of the error</primary></indexterm>The output neuron's
-      share of the error, the loss by its sum, is the familiar</para>
+      share of the error, the derivative of the loss by its sum, is the familiar</para>
     <informalequation><mml:math><mml:mi>d</mml:mi><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>a</mml:mi><mml:mo>−</mml:mo><mml:mi>t</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>a</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
     <para>and its weights' derivatives follow from it as for a single
       neuron: <inlineequation><mml:math><mml:mi>d</mml:mi><mml:msub><mml:mi>h</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> for the weight
@@ -568,9 +568,9 @@
       test loss then stops falling and rises again. That is
       <emphasis>overfitting</emphasis>. <indexterm><primary>regularization (L2)</primary></indexterm>One remedy is
       <emphasis>regularization</emphasis>: for every weight <inlineequation><mml:math><mml:mi>w</mml:mi></mml:math></inlineequation> a
-      penalty <inlineequation><mml:math><mml:mi>λ</mml:mi><mml:msup><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:math></inlineequation> is added to the loss. <inlineequation><mml:math><mml:mi>λ</mml:mi></mml:math></inlineequation> is a small
+      penalty <inlineequation><mml:math><mml:mfrac><mml:mi>λ</mml:mi><mml:mn>2</mml:mn></mml:mfrac><mml:msup><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:math></inlineequation> is added to the loss. <inlineequation><mml:math><mml:mi>λ</mml:mi></mml:math></inlineequation> is a small
       number we choose. Large weights become expensive. The penalty's
-      derivative is <inlineequation><mml:math><mml:mn>2</mml:mn><mml:mi>λ</mml:mi><mml:mi>w</mml:mi></mml:math></inlineequation>, so every step of gradient descent pulls
+      derivative is <inlineequation><mml:math><mml:mi>λ</mml:mi><mml:mi>w</mml:mi></mml:math></inlineequation>, so every step of gradient descent pulls
       every weight a little towards zero. Smaller weights give smoother
       borders, because a neuron with small weights goes over from −1 to +1
       only slowly. Because the penalty is the square of the weights, this

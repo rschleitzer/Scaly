@@ -40,7 +40,7 @@
 <li class="section"><a href="find-spell.html#spell-dictionaries"><span class="label">9.3.1. </span>Wörterbücher</a></li>
 <li class="section"><a href="find-spell.html#spell-marks"><span class="label">9.3.2. </span>Was markiert wird</a></li>
 <li class="section"><a href="find-spell.html#spell-languages"><span class="label">9.3.3. </span>Sprachen</a></li>
-<li class="section"><a href="find-spell.html#spell-menu"><span class="label">9.3.4. </span>Das Menü eines Wortes</a></li>
+<li class="section"><a href="find-spell.html#spell-menu"><span class="label">9.3.4. </span>Das Menü eines Worts</a></li>
 <li class="section"><a href="find-spell.html#spell-own"><span class="label">9.3.5. </span>Ihre eigenen Wörter</a></li>
 <li class="section"><a href="find-spell.html#spell-not"><span class="label">9.3.6. </span>Was die Prüfung nicht leistet</a></li>
 </ol>
@@ -80,7 +80,7 @@
         Schritt durchliefe:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">Elemente, die innerhalb des Textes beginnen und enden,
+<li class="listitem"><p class="para">Elemente, die innerhalb des Texts beginnen und enden,
             stehen nicht im Weg. Eine Suche nach <kbd class="userinput">H2O</kbd>
             findet H<sub class="subscript">2</sub>O, obwohl die 2 in einem
             <code class="code">subscript</code> steht, und eine Suche nach einer
@@ -116,7 +116,7 @@
       an die Stelle des Gefundenen und geht zur nächsten Stelle
       weiter.</p>
 <p class="para">Der neue Text kommt in das Element, in dem das erste Zeichen des
-      alten Textes stand. Was in einem <code class="code">emphasis</code> gefunden
+      alten Texts stand. Was in einem <code class="code">emphasis</code> gefunden
       wurde, wird im <code class="code">emphasis</code> ersetzt; was ein
       <code class="code">filename</code> war, bleibt eines. Reichte der ersetzte
       Text über das Ende einer Zeile der Datei hinaus, verschwindet dieses
@@ -146,12 +146,13 @@
         beiden Endungen:</p>
 <pre class="screen">
 <kbd class="userinput">dazy --dictionary en=/usr/share/hunspell/en_US --dictionary de=/usr/share/hunspell/de_DE manual</kbd></pre>
-<p class="para"><span id="spell-dictionaries-indexterm-2" class="indexterm"></span><span id="spell-dictionaries-indexterm-3" class="indexterm"></span>Sollen sie bei jedem Start gelten, schreiben Sie sie in Ihre eigenen
-        Einstellungen, die Datei <code class="filename">settings.json</code> im Verzeichnis
+<p class="para"><span id="spell-dictionaries-indexterm-2" class="indexterm"></span><span id="spell-dictionaries-indexterm-3" class="indexterm"></span>Sollen
+        sie bei jedem Start gelten, schreiben Sie sie in Ihre eigenen
+        Einstellungen (<a class="xref" href="install-working.html#install-settings">Abschnitt 3.3, „Ihre eigenen Einstellungen“ im Buch <cite>Installation</cite></a>), die Datei
+        <code class="filename">settings.json</code> im Verzeichnis
         <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code> (oder in
-        <code class="filename">dazy</code> unter
-        <code class="code">XDG_CONFIG_HOME</code>, wenn diese Variable gesetzt
-        ist):</p>
+        <code class="filename">dazy</code> unter <code class="code">XDG_CONFIG_HOME</code>, wenn
+        diese Variable gesetzt ist):</p>
 <pre class="programlisting">
 <code class="language-json">{
   <span class="s">"dictionaries"</span>: {
@@ -203,7 +204,7 @@
 </ul>
 </div>
 <p class="para">Ein Apostroph vor oder hinter einem Wort gilt als
-        Anführungszeichen und nicht als Teil des Wortes, und eine
+        Anführungszeichen und nicht als Teil des Worts, und eine
         Besitzform ist richtig, wenn der Name es ist.</p>
 </section>
 <section id="spell-languages" class="section">
@@ -233,7 +234,7 @@ means typesetting.&#60;/<span class="t">para</span>&#62;</code></pre>
 </div>
 </section>
 <section id="spell-menu" class="section">
-<h3 class="title"><span class="label">9.3.4. </span>Das Menü eines Wortes</h3>
+<h3 class="title"><span class="label">9.3.4. </span>Das Menü eines Worts</h3>
 <p class="para"><span id="spell-menu-indexterm-1" class="indexterm"></span>Klicken Sie ein markiertes Wort mit der anderen Taste des
         Zeigers an. Ein Menü öffnet sich und enthält:</p>
 <div class="itemizedlist">
@@ -241,7 +242,7 @@ means typesetting.&#60;/<span class="t">para</span>&#62;</code></pre>
 <li class="listitem"><p class="para">das, was gemeint sein könnte: Vorschläge aus dem
             Wörterbuch oder <span class="guimenuitem">no suggestion</span> (kein
             Vorschlag). Wählen Sie einen, und er tritt an die Stelle des
-            Wortes; das wird als eines rückgängig gemacht;</p>
+            Worts; das wird als eines rückgängig gemacht;</p>
 </li>
 <li class="listitem"><p class="para"><span class="guimenuitem">"…" is right</span> („…“ ist
             richtig), mit dem Wort zwischen den Anführungszeichen; damit

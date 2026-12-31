@@ -127,7 +127,7 @@
       hält: Eine Prozedur, deren Ergebnis ein Teil einer Zeile ist, liefert
       eine Zeichenkette. Eine Prozedur, deren Ergebnis aus einer oder
       mehreren ganzen Zeilen besteht, liefert ein Sosofo. Regeln liefern
-      Sosofos, wie sie es müssen.</p>
+      Sosofos, wie es sein muss.</p>
 </section>
 <section id="generators-types" class="section">
 <h2 class="title"><span class="label">31.2. </span>Von den Wörtern des Modells zu denen der Zielsprache</h2>
@@ -216,11 +216,11 @@ dazzle:E: no current language</pre>
            (<span class="n">#\Y</span> <span class="n">#\y</span>) (<span class="n">#\Z</span> <span class="n">#\z</span>)))
 
 (<span class="k">declare-default-language</span> latin)</code></pre>
-<p class="para">Die Klausel <code class="literal">toupper</code> zählt Paare aus einem
+<p class="para">Die Klausel <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">toupper</code> zählt Paare aus einem
       Zeichen und seinem Großbuchstaben auf, <code class="literal">tolower</code> die
       Paare für die andere Richtung, und keine der beiden Klauseln wird aus
-      der anderen abgeleitet. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> schlägt sein
-      Argument in der ersten Liste nach, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in
+      der anderen abgeleitet. <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> schlägt sein
+      Argument in der ersten Liste nach, <span id="generators-language-indexterm-6" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in
       der zweiten. Ein Zeichen, das nicht in der Liste steht, ist sein
       eigener Großbuchstabe: Ziffern und der Unterstrich bleiben, wie sie
       sind, und ebenso jeder Buchstabe, an den Sie nicht gedacht haben.
@@ -939,7 +939,7 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
       Prozedur, die sortiert, und ihr Vergleich
       <code class="literal">string&#60;?</code> braucht eine Sprache, wie vorhin die
       Großbuchstaben. Diesmal muss die Sprache die Ordnung ihrer
-      Zeichen angeben, in einer Klausel <code class="literal">collate</code>. Aus dem
+      Zeichen angeben, in einer Klausel <span id="generators-sorted-indexterm-5" class="indexterm"></span><code class="literal">collate</code>. Aus dem
       Stylesheet <code class="filename">sorted.dsl</code>:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define-language</span> sorting
@@ -975,7 +975,7 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
                        (node-list-&#62;list
                          (select-elements (descendants (current-node))
                                           <span class="s">"field"</span>))))))))</code></pre>
-<p class="para"><span id="generators-sorted-indexterm-5" class="indexterm"></span>Die Zeichen sind so geordnet, wie sie in der Klausel aufgezählt
+<p class="para"><span id="generators-sorted-indexterm-6" class="indexterm"></span>Die Zeichen sind so geordnet, wie sie in der Klausel aufgezählt
       sind: hier zuerst der Unterstrich, dann die Buchstaben. Sortiert wird
       durch Einfügen, das einfachste Verfahren, das es gibt: Man sortiert
       eine Liste, indem man ihren Rest sortiert und ihr erstes Glied dort

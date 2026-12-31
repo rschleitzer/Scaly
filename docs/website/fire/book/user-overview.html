@@ -182,8 +182,9 @@ Content-Length: 0</pre>
 <p class="para">Beside these the server has requests FHIR does not define --
       values to complete what somebody types, a deleted resource brought
       back, a version undone, a version taken in as it comes, the search
-      parameters of a type -- which <a class="xref" href="user-bundles.html">Chapter 4</a>
-      and <a class="xref" href="user-search.html">Chapter 3</a> describe, and, outside
+      parameters of a type -- which <a class="xref" href="user-bundles.html">Chapter 4</a>,
+      <a class="xref" href="user-search.html">Chapter 3</a> and
+      <a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a> describe, and, outside
       <code class="literal"><span class="nb">/f</span>ire</code>, pages for a browser
       (<a class="xref" href="user-pages.html">Chapter 5</a>) and requests for whoever keeps the
       database (<a class="xref" href="user-databases.html">Chapter 6</a>).</p>
@@ -196,7 +197,7 @@ Content-Length: 0</pre>
 </section>
 <section id="user-overview-formats" class="section">
 <h2 class="title"><span class="label">1.3. </span>Formats</h2>
-<p class="para"><span id="user-overview-formats-indexterm-1" class="indexterm"></span><span id="user-overview-formats-indexterm-2" class="indexterm"></span>The server <em class="emphasis">reads</em> JSON and nothing else. The
+<p class="para"><span id="user-overview-formats-indexterm-1" class="indexterm"></span><span id="user-overview-formats-indexterm-2" class="indexterm"></span><span id="user-overview-formats-indexterm-3" class="indexterm"></span>The server <em class="emphasis">reads</em> JSON and nothing else. The
       body of a request is taken as JSON whatever its
       <code class="literal">Content<span class="nb">-T</span>ype</code> says -- the field is not looked
       at --, and a resource in XML is refused as
@@ -640,7 +641,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">400<span id="user-overview-errors-indexterm-3" class="indexterm"></span></td>
 <td class="entry"><code class="literal">invalid</code>, <code class="literal">structure</code>, <code class="literal">required</code></td>
-<td class="entry">the request cannot be carried out as it is: no JSON, another type or id than the address says, a resource that is not valid, a search the server does not understand, a conditional request with no criterion or with one that cannot be applied, a patch that cannot be applied. (<code class="literal">required</code>: a transaction with a resource that lacks a member it must have, and a request for values to complete that names no parameter -- <a class="xref" href="user-bundles.html">Chapter 4</a>. Two more codes come with this status: <code class="literal">not<span class="nb">-s</span>upported</code>, deleted resources of an unknown type to be brought back, and <code class="literal">exception</code>, a Binary whose data is no base64, with PostgreSQL.)</td>
+<td class="entry">the request cannot be carried out as it is: no JSON, another type or id than the address says, a resource that is not valid, a search the server does not understand, a conditional request with no criterion or with one that cannot be applied, a patch that cannot be applied. (<code class="literal">required</code>: a transaction with a resource that lacks a member it must have, and a request for values to complete that names no parameter -- <a class="xref" href="user-bundles.html">Chapter 4</a>. One more code comes with this status: <code class="literal">not<span class="nb">-s</span>upported</code>, deleted resources of an unknown type to be brought back.)</td>
 </tr>
 <tr class="row"><td class="entry">403</td>
 <td class="entry"><code class="literal">forbidden</code></td>
@@ -666,9 +667,13 @@ Content-Length: 239
 <td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code>, <code class="literal">conflict</code></td>
 <td class="entry">a conditional create or update whose search finds more than one resource; <code class="literal">conflict</code>: an update with <code class="literal">If<span class="nb">-M</span>atch</code> to an id that is not there, or a conditional one whose search finds nothing</td>
 </tr>
+<tr class="row"><td class="entry">413</td>
+<td class="entry">--</td>
+<td class="entry">the body of the request is larger than 16 MiB; the answer has no body (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry">500<span id="user-overview-errors-indexterm-8" class="indexterm"></span></td>
 <td class="entry"><code class="literal">exception</code></td>
-<td class="entry"><code class="literal">An unexpected internal error occurred.</code> -- something went wrong inside the server that it has no better answer for</td>
+<td class="entry"><code class="literal">An unexpected internal error occurred.</code> -- something went wrong inside the server that it has no better answer for. (With PostgreSQL also a Binary that is imported and whose data is no base64, with words of its own: <a class="xref" href="user-bundles.html#user-bundles-import">Section 4.11</a>.)</td>
 </tr>
 <tr class="row"><td class="entry">503<span id="user-overview-errors-indexterm-9" class="indexterm"></span></td>
 <td class="entry"><code class="literal">transient</code></td>
@@ -706,7 +711,7 @@ Content-Length: 162
 </section>
 <section id="user-overview-metadata" class="section">
 <h2 class="title"><span class="label">1.6. </span>The Capability Statement</h2>
-<p class="para"><span id="user-overview-metadata-indexterm-1" class="indexterm"></span><span id="user-overview-metadata-indexterm-2" class="indexterm"></span><span id="user-overview-metadata-indexterm-3" class="indexterm"></span><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> answers a
+<p class="para"><span id="user-overview-metadata-indexterm-1" class="indexterm"></span><span id="user-overview-metadata-indexterm-2" class="indexterm"></span><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> answers a
       CapabilityStatement: what the server says about itself. It is made
       when the server is generated, out of the model, and is the same
       text at every request -- about 124 kB of JSON on one line, more

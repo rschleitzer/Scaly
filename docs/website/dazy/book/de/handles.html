@@ -188,8 +188,8 @@
             (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">I</kbd>) und
             <code class="literal">underline</code>
             (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">U</kbd>); diese drei
-            sind es auch, die die Zwischenablage herein- und
-            hinausträgt.</p>
+            sind es auch, die die Zwischenablage in beide Richtungen
+            transportiert.</p>
 <p class="para"><span id="handles-marks-indexterm-3" class="indexterm"></span>Eine Auszeichnung kann an einem Wert eines Attributs festgemacht
             werden:</p>
 <pre class="programlisting">
@@ -242,8 +242,8 @@
 <dd class="listitem"><p class="para"><span id="handles-marks-indexterm-7" class="indexterm"></span>Attribute eines Absatzes, die ein Autor setzt, jedes unter
             dem Namen, den er ihm gibt. Mit <code class="literal">values</code> hat
             die Leiste eine Schaltfläche für jeden Wert; mit
-            <code class="literal">steps</code> hat sie zwei: eine weiter hinein und
-            eine weiter hinaus.</p>
+            <code class="literal">steps</code> hat sie zwei: eine für weiter hinein und
+            eine für weiter hinaus.</p>
 <pre class="programlisting">
 <code class="language-json"><span class="s">"attributes"</span>: {
   <span class="s">"align"</span>: { <span class="s">"attribute"</span>: <span class="s">"align"</span>, <span class="s">"values"</span>: [<span class="s">"left"</span>, <span class="s">"center"</span>, <span class="s">"right"</span>] },
@@ -307,8 +307,9 @@
             Abschnitt endet vor dem Absatz, und was auf den Absatz folgte,
             gehört zum neuen Abschnitt. Bliebe der Abschnitt, in dem die
             Schreibmarke steht, mit seiner Überschrift allein zurück, oder
-            steht die Schreibmarke in keinem, wird der neue Abschnitt in ihm
-            angelegt. Der Editor prüft das selbst und überlässt es nicht
+            steht die Schreibmarke in keinem, wird der neue Abschnitt in dem
+            Element angelegt, in dem der Absatz steht. Der Editor prüft
+            das selbst und überlässt es nicht
             dem Dokumenttyp: Die Abschnitte des Memos dürfen aus einem
             Titel allein bestehen, und dennoch wird der erste Absatz des
             Abschnitts <span class="quote">„Before the move“</span> zu einem Abschnitt
@@ -470,7 +471,7 @@
 <dt class="term"><code class="literal">language</code></dt>
 <dd class="listitem"><p class="para"><span id="handles-spelling-indexterm-1" class="indexterm"></span>Die Attribute, die sagen, in welcher Sprache ein Teil des
             Dokuments steht. Für ein Wort gilt das nächstgelegene Attribut
-            an den Elementen, die es umgeben.</p>
+            an den Elementen, die es umgeben (<a class="xref" href="find-spell.html#spell-languages">Abschnitt 9.3.3</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -485,7 +486,8 @@
 <dd class="listitem"><p class="para">Was seiner Schreibung nach kein Wort ist:
             <code class="literal">capitals</code> für Wörter ganz in Großbuchstaben,
             <code class="literal">mixed</code> für Wörter mit einem Großbuchstaben
-            hinter einem Kleinbuchstaben.</p>
+            hinter einem Kleinbuchstaben, <code class="literal">addresses</code> für
+            ausgeschriebene Adressen, die die Anwendung nie prüft.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -564,7 +566,9 @@
 <h2 class="title"><span class="label">20.9. </span>Einträge für eine eigene Seite</h2>
 <p class="para">Zwei Einträge sind Optionen des Editors, die die Griffe der
       Anwendung für DocBook nicht verwenden. Erklärt werden sie zusammen
-      mit der Seite, für die sie gedacht sind, in <a class="xref" href="host.html">Kapitel 25</a>.</p>
+      mit der Seite, für die sie gedacht sind, in <a class="xref" href="host.html">Kapitel 25</a>. Ein dritter, <code class="literal">address</code>, nennt das
+      Element, zu dem ein Link wird, der über die Zwischenablage
+      hereinkommt (<a class="xref" href="editor-api.html#editor-api-text">Abschnitt 23.5</a>).</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">

@@ -165,7 +165,7 @@
               <code class="filename">VERSION</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>darwin-<wbr>arm64<wbr>.tar.gz</code></td>
-<td class="entry">macOS 26 und neuer auf Apple Silicon</td>
+<td class="entry">macOS 26 und neuer auf einem Mac mit Apple-Chip</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
 <td class="entry">Linux mit glibc 2.35 oder neuer auf x86-64, auf einem
@@ -189,7 +189,7 @@
       letzte Version, die eines hatte, und sie bleibt auf der Website. Das
       Installationsskript sagt das auf einem solchen Mac und nennt die
       Zeile, mit der sie installiert wird.</p>
-<p class="para">Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
+<p class="para"><span id="install-what-systems-indexterm-4" class="indexterm"></span>Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
       System, für das sie gedacht sind; denn ein Linux-Programm startet
       mit der C-Bibliothek, gegen die es gelinkt wurde, und mit neueren.
       Deshalb starten ihre Programme unter RHEL 9 und den daraus
@@ -197,7 +197,7 @@
       allem, was neuer ist. RHEL 9 steht in dieser Aufzählung, obwohl seine
       C-Bibliothek die Nummer 2.34 trägt: Sie enthält die Funktion aus
       2.35, die die Programme verlangen.</p>
-<p class="para"><span id="install-what-systems-indexterm-4" class="indexterm"></span>Das Installationsskript für macOS und Linux richtet sich nicht
+<p class="para"><span id="install-what-systems-indexterm-5" class="indexterm"></span>Das Installationsskript für macOS und Linux richtet sich nicht
       nach dem Namen eines Systems. Es fragt nach dem Archiv für das System
       und den Prozessor, die der Rechner meldet, packt es aus und lässt den
       Compiler darin ein Programm von einer Zeile kompilieren. Gelingt
@@ -241,15 +241,15 @@
       C-Compiler da sein, bevor das Installationsskript gestartet wird;
       auf diesem Weg holt es keines von beiden
       (<a class="xref" href="install-installer.htm#install-installer-seed">Abschnitt 2.7</a>).</p>
-<p class="para"><b class="command">git</b> ist zum Installieren nicht nötig: Die
+<p class="para"><span id="install-what-needs-indexterm-3" class="indexterm"></span><b class="command">git</b> ist zum Installieren nicht nötig: Die
       Installationsskripte rufen es nicht auf. Das Werkzeug ruft es für
-      alles auf, was aus einem git-Repository geholt wird: für ein Paket,
+      alles auf, was aus einem Git-Repository geholt wird: für ein Paket,
       das ein Programm mit seiner Herkunft deklariert
-      (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1, „Pakete aus einem git-Repository“ im Buch <cite>Benutzerhandbuch</cite></a>), und für ein Programm, das
+      (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1, „Pakete aus einem Git-Repository“ im Buch <cite>Benutzerhandbuch</cite></a>), und für ein Programm, das
       mit <kbd class="userinput">scaly install</kbd> gebaut wird
       (<a class="xref" href="tools.htm#tut-install-program">Abschnitt A.2.2, „Ein Programm installieren“ im Buch <cite>Benutzerhandbuch</cite></a>). Auch für
       <kbd class="userinput">scaly next</kbd> und
-      <kbd class="userinput">scaly publish</kbd>, die in einem git-Repository mit
+      <kbd class="userinput">scaly publish</kbd>, die in einem Git-Repository mit
       Paketen arbeiten, ruft das Werkzeug es auf.</p>
 </section>
 <section id="install-what-where" class="section">

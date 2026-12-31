@@ -4,7 +4,7 @@
   <para>Unser Netz rechnet bisher Punkt für Punkt. In diesem Kapitel
     schreiben wir dieselbe Rechnung für alle Punkte auf einmal, mit
     Matrizen, und sehen, wie Scaly die vielen Zahlen hält und schnell
-    verrechnet.</para>
+    mit ihnen rechnet.</para>
 
   <section xml:id="matrices-rows">
     <title>Eine Zeile je Punkt</title>
@@ -33,7 +33,7 @@
       <emphasis>Matrixprodukt</emphasis> und wird geschrieben wie eine
       Multiplikation:</para>
     <informalequation><mml:math><mml:mi>Z</mml:mi><mml:mo>=</mml:mo><mml:mi>X</mml:mi><mml:mi>W</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi><mml:mspace width="2em"/><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
-    <para><indexterm><primary>Bias</primary></indexterm>Den Bias zählen wir dabei zu jeder Zeile, und tanh wirkt auf jede
+    <para><indexterm><primary>Bias</primary></indexterm>Den Bias addieren wir dabei zu jeder Zeile, und tanh wirkt auf jede
       Zahl für sich. Jede weitere Schicht ist dieselbe Zeile noch einmal,
       mit <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation> statt <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> als Eingabe. Die ganze
       Vorwärtsrechnung unseres Netzes sind drei solche Zeilen.</para>
@@ -64,7 +64,7 @@
   <section xml:id="matrices-backprop">
     <title>Backpropagation mit Matrizen</title>
     <para><indexterm><primary>Backpropagation</primary></indexterm>Rückwärts geht es genauso. <indexterm><primary>Anteil am Fehler</primary></indexterm>In Kapitel 2 hatte jedes Neuron für
-      jeden Punkt seinen Anteil am Fehler, den Fehler nach seiner Summe.
+      jeden Punkt seinen Anteil am Fehler, die Ableitung des Fehlers nach seiner Summe.
       Schreiben wir auch diese Anteile untereinander, eine Zeile je Punkt
       und eine Spalte je Neuron, entsteht eine Matrix <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>, so groß
       wie <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation>: <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> ist der Anteil von Neuron <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> am

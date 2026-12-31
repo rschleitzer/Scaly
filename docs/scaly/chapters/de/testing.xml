@@ -4,8 +4,8 @@
     testet, in derselben Datei, und <command>scaly test</command> führt ihn aus.
     Es ist nichts zu deklarieren und nichts einzurichten: kein Testprojekt, kein
     Attribut, keine eigene Datei. Dieses Kapitel sagt, welche Funktionen Tests
-    sind, was <command>scaly test</command> ausgibt, wenn sie bestanden
-    sind, fehlschlagen oder das Programm beenden, und wie ein Paket getestet
+    sind, was <command>scaly test</command> ausgibt, wenn sie
+    gelingen, fehlschlagen oder das Programm beenden, und wie ein Paket getestet
     wird.</para>
 
   <section xml:id="testing-functions">
@@ -13,8 +13,8 @@
     <para><indexterm><primary>Tests</primary></indexterm><indexterm significance="preferred"><primary>Testfunktionen</primary></indexterm><indexterm><primary><command>scaly test</command></primary></indexterm>Eine Funktion oder eine Prozedur ist ein Test, wenn dreierlei gilt:
       Ihr Name ist <code>test</code> oder beginnt mit <code>test_</code>, sie hat
       keine Parameter, und sie gibt ein <code>int</code> zurück. Das Ergebnis 0
-      heißt, dass der Test bestanden ist; jede andere Zahl heißt, dass er
-      fehlgeschlagen ist. Das folgende Programm zählt die Wörter eines Textes
+      heißt, dass der Test gelungen ist; jede andere Zahl heißt, dass er
+      fehlgeschlagen ist. Das folgende Programm zählt die Wörter eines Texts
       und bringt zwei Tests dieser Funktion mit:</para>
     <programlisting>function count_words(text: String) returns int
 {
@@ -65,8 +65,8 @@ test test_two ... ok
       wenn er 0 zurückgegeben hat. In der letzten Zeile steht die Zählung.</para>
     <para>Was ein Test zurückgibt, wenn er fehlschlägt, bestimmt er selbst.
       <code>test_two</code> gibt bei seiner ersten Prüfung 1 zurück und bei
-      seiner zweiten 2; die Zahl sagt also, welche von beiden nicht bestanden
-      ist.</para>
+      seiner zweiten 2; die Zahl sagt also, welche von beiden
+      fehlgeschlagen ist.</para>
     <para>Eine Funktion, die wie ein Test aussieht und keiner ist, wird ohne ein
       Wort übergangen: eine, die ein Argument nimmt
       (<code>test_with(n: int)</code>), eine, die etwas anderes als ein
@@ -152,7 +152,7 @@ status 1</screen>
     <para>Ein fehlgeschlagener Test beendet den Lauf nicht: Die Tests nach ihm
       laufen ebenfalls, und die letzte Zeile sagt, wie viele von wie vielen
       fehlgeschlagen sind. <command>scaly test</command> endet nur dann mit dem
-      Status 0, wenn jeder Test bestanden ist, und mit 1, wenn einer
+      Status 0, wenn jeder Test gelungen ist, und mit 1, wenn einer
       fehlgeschlagen ist – ein Skript oder ein Build-Server kann sich also allein
       nach dem Status richten. Was ein Test ausgibt, erscheint dort, wo er
       läuft, zwischen seinem Namen und seinem Ergebnis, wie hier die Ausgabe von

@@ -576,7 +576,7 @@ declare i32 @abs(i32)</pre>
           (<code class="function">get_or_<wbr>create_<wbr>local_page</code>), and its
           page is made where something is allocated on it; every
           way out of the routine releases it
-          (<a class="xref" href="dev-memory.htm">Chapter 8</a>,
+          (<a class="xref" href="dev-memory.htm#dev-memory-frames">Section 8.1.4</a>,
           <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.18</a>).</p>
 </li>
 <li class="listitem"><p class="para">A <code class="code">return f(...)</code> written inside
@@ -617,7 +617,7 @@ declare i32 @abs(i32)</pre>
         the arms. The layout of the buffer is the runtime's, in
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
         nothing knows it; the C side is the subject of
-        <a class="xref" href="dev-runtime.htm">Chapter 12</a>.</p>
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-catch">Section 12.4.4</a>.</p>
 </section>
 <section id="dev-emitter-stamp" class="section">
 <h3 class="title"><span class="label">10.3.4. </span>The Stamp of a Program</h3>
@@ -640,7 +640,7 @@ entry:
 <p class="para">The stamp is a hash of the module's own text as it was
         before the stamp went in. Two programs that talk to each
         other as parts of one computation
-        (<a class="xref" href="dev-scaling.htm">Chapter 9</a>) exchange it first and
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-machines-nodes">Section 9.9.1</a>) exchange it first and
         refuse each other when it differs. The traits say what the
         stamp leaves out on purpose: whether the processor the
         program is built for multiplies and adds with one rounding
@@ -992,7 +992,7 @@ Scaly: _Z5ghostv is defined nowhere in this run (a standard library newer than t
       <code class="filename">tests/<wbr>tool/<wbr>missing<wbr>.scaly</code> declares its
       routine under the symbol <code class="code">_Z5ghostv</code>, written
       out.</p>
-<p class="para">The environment variable
+<p class="para"><span id="dev-emitter-jit-indexterm-4" class="indexterm"></span>The environment variable
       <code class="envar">SCALYC_<wbr>JIT_DUMP</code> names a file the module is
       written to as text just before it is verified.</p>
 <section id="dev-emitter-wasm-compiler" class="section">
@@ -2024,7 +2024,7 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
         because the page still holds the bytes; with
         <code class="envar">SCALY_<wbr>POISON</code> set, the runtime overwrites a
         released page and the caller receives the filler
-        (<a class="xref" href="dev-memory.htm">Chapter 8</a>).</p>
+        (<a class="xref" href="dev-memory.htm#dev-memory-poison">Section 8.2.7</a>).</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>frame_<wbr>var<wbr>.scaly</code>,
         which is run under <code class="envar">SCALY_<wbr>POISON</code>.</p>
@@ -2074,7 +2074,9 @@ records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
 <p class="para">Held by <code class="filename">tests/<wbr>jit/<wbr>run.sh</code>, whose
         <code class="filename">tests/<wbr>jit/<wbr>region_<wbr>alloc<wbr>.scaly</code>
         allocates under the JIT. No other script of the tree
-        calls that suite: it is run by hand, with the compiler as
+        calls that suite: the workflow
+        <code class="filename">.github/<wbr>workflows/<wbr>windows-<wbr>check.yml</code>
+        runs it on Windows, and elsewhere it is run by hand, with the compiler as
         its argument. The suites that run programs through
         <b class="command">scal<span class="nb">y r</span>un</b>, as
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> does, hold the

@@ -63,11 +63,11 @@
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-size"><span class="label">12.5.8. </span>Eine Größe wird mit <code class="function">scaly_<wbr>eputu</code> ausgegeben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-length"><span class="label">12.5.9. </span>Die Schleife, die die Länge einer Zeichenkette liest, bleibt in jeder lesenden Routine ausgeschrieben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.10. </span>Ein Sprung gibt Wurzelseiten zurück und sonst nichts</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackrahmen dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.12. </span><code class="filename">panic.c</code> wird in den Compiler selbst gelinkt</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.13. </span>Zwischen Scaly und C wird kein <code class="code">long</code> übergeben</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.14. </span>Eine Scaly-Datei des Pakets nennt nichts, was nur ein einziges System hat</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-twin"><span class="label">12.5.15. </span>Ein Zwilling für Windows schuldet das Verhalten, nicht nur den Namen</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-twin"><span class="label">12.5.15. </span>Ein Zwilling für Windows muss sich auch gleich verhalten, nicht nur gleich heißen</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-errno"><span class="label">12.5.16. </span><code class="function">scaly_<wbr>eio_<wbr>errno</code> liefert auf jedem System <code class="code">errno</code></a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.17. </span>Eine Bedingung hat einen Status, und eine neue nimmt einen, den sonst nichts hat</a></li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.18. </span>Die Kette der Auffangpunkte geht bei jedem Übergang mit dem Fiber mit</a></li>
@@ -517,7 +517,8 @@
         einzigen Stelle entschieden,
         <code class="methodname">tool.select_<wbr>native</code> in
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>, und
-        zwar anhand der <em class="emphasis">Namen</em> der Dateien. Eine Datei,
+        zwar anhand der <em class="emphasis">Namen</em> der Dateien
+        (<a class="xref" href="dev-packages.htm#dev-packages-native-files">Abschnitt 13.5.1</a>). Eine Datei,
         die auf <code class="filename made">.c</code>, <code class="filename made">.S</code> oder
         <code class="filename made">.s</code> endet, ist eine native Datei ihres
         Pakets. Die Kennungen <code class="code">_windows</code>, <code class="code">_linux</code>,
@@ -596,7 +597,7 @@
         Container, der Test auf eine übergelaufene Summe in
         <code class="methodname">Array.add</code> und
         <code class="methodname">Array<wbr>.extend</code>, der Test des Längenpräfixes
-        einer Zeichenkette in den Routinen, die sie lesen, der Gang durch eine
+        einer Zeichenkette in den Routinen, die sie lesen, der Durchlauf durch eine
         Region, die von einem anderen Rechner empfangen wurde, der Allokator,
         der keinen Speicher findet, der Scheduler, der nichts findet, was
         laufen kann. Jede ruft einen Helfer auf und tut sonst nichts.</p>
@@ -613,28 +614,28 @@
         Speichern eines SIMD-Werts in einem Container: Sie stehen in Code, den
         der Emitter schreibt und der dasselbe
         <code class="function">scaly_<wbr>panic_oob</code> aufruft wie die Container.</p>
-<p class="para"><span id="dev-runtime-failure-checks-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-4" class="indexterm"></span>Die übrigen drei stehen dort, wo die Operation selbst keine Antwort
-        hat. <code class="methodname">Emitter<wbr>.emit_<wbr>divisor_<wbr>check</code> fragt einen
-        Divisor, ob er null ist, die Spuren eines Vektors alle auf einmal:
-        arm64 antwortet dort 0, x86_64 beendet den Prozess, WebAssembly das Modul, und für LLVM
-        ist das Ergebnis undefiniert. (Ebenso undefiniert ist für LLVM die
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-4" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-5" class="indexterm"></span>Die übrigen drei stehen dort, wo die Operation selbst keine Antwort
+        hat. <code class="methodname">Emitter<wbr>.emit_<wbr>divisor_<wbr>check</code> prüft, ob ein
+        Divisor null ist, bei einem Vektor alle Spuren auf einmal:
+        arm64 liefert in diesem Fall 0, x86_64 beendet den Prozess, WebAssembly das Modul,
+        und für LLVM ist das Ergebnis undefiniert. (Ebenso undefiniert ist für LLVM die
         kleinste Zahl, geteilt durch <code class="code"><span class="nb">-1</span></code>;
-        <code class="methodname">Emitter<wbr>.emit_<wbr>signed_<wbr>division</code> lässt sie ans
-        andere Ende des Wertebereichs springen, ohne anzuhalten.) Weiß LLVM,
-        dass ein Divisor nicht null ist, fällt die Frage weg, sodass
+        <code class="methodname">Emitter<wbr>.emit_<wbr>signed_<wbr>division</code> lässt sie
+        umlaufen, ohne anzuhalten.) Weiß LLVM,
+        dass ein Divisor nicht null ist, fällt die Prüfung weg, sodass
         <code class="code">n / 10</code> im Modul keine hat; eine Null, die als Divisor
         dasteht, lehnt der Planner ab
         (<code class="methodname">Planner<wbr>.report_<wbr>zero_<wbr>divisor</code>).
-        <code class="code">unwrap()</code> einer Option fragt wie die Typumwandlung, nach
-        null oder nach der Kennung der Union
+        <code class="code">unwrap()</code> eines optionalen Werts prüft wie die
+        Typumwandlung, entweder auf null oder anhand der Kennung der Union
         (<code class="methodname">Emitter<wbr>.emit_<wbr>none_trap</code>). Und
-        <code class="methodname">Emitter<wbr>.emit_<wbr>array_<wbr>address</code> fragt nach dem
-        Index eines Arrays fester Größe, das es an seinem eigenen Namen
-        erkennt: Ein Pointer, der von dem Array genommen ist, hat keine Länge
-        und wird nicht gefragt. Ein Kernel für eine Grafikkarte fragt seinen
-        Divisor dasselbe und setzt sein Flag (<a class="xref" href="scaling-gpu.htm">Kapitel 8, „Die Grafikkarte“ im Buch <cite>Benutzerhandbuch</cite></a>).
+        <code class="methodname">Emitter<wbr>.emit_<wbr>array_<wbr>address</code> prüft den
+        Index bei einem Array fester Größe, das unter seinem eigenen Namen
+        bekannt ist: Ein Zeiger, der aus dem Array gewonnen wurde, hat keine Länge
+        und wird nicht geprüft. Ein Kernel für eine Grafikkarte prüft einen
+        Divisor ebenso und schaltet sein Flag ein (<a class="xref" href="scaling-gpu.htm">Kapitel 8, „Die Grafikkarte“ im Buch <cite>Benutzerhandbuch</cite></a>).
         Der C++-Emitter schreibt diese letzten drei, mit Templates, die
-        dieselben Helfer aufrufen, und die ersten drei nicht.</p>
+        dieselben Helfer aufrufen, die ersten drei nicht.</p>
 <p class="para">Dass eine Prüfung wenig kostet, beruht auf zwei Attributen, die
         der Emitter einem Helfer überall gibt, wo ein Modul ihn deklariert
         (<code class="methodname">Emitter<wbr>.mark_<wbr>noreturn_<wbr>callee</code>). Das eine ist
@@ -672,7 +673,7 @@
         zurück, wenn einer besteht. Erst dann schreibt der Helfer seine
         Meldung und ruft <code class="function">exit</code> mit dem Status auf. Zu
         seinem Aufrufer kehrt ein Helfer also nie zurück, welchen Weg er auch
-        nimmt. Ein achter Helfer in derselben Datei,
+        nimmt. Ein neunter Helfer in derselben Datei,
         <code class="function">scaly_<wbr>panic_<wbr>string</code>, ist für einen Laufzeitfehler
         da, der nicht abgefangen wird
         (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Abschnitt 12.4.3</a>): Er zählt, schreibt und
@@ -700,7 +701,7 @@
 </section>
 <section id="dev-runtime-failure-kinds" class="section">
 <h3 class="title"><span class="label">12.4.3. </span>Die Arten, ihre Status, und was tödlich bleibt</h3>
-<p class="para"><span id="dev-runtime-failure-kinds-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-kinds-indexterm-2" class="indexterm"></span>Sieben Arten lassen sich abfangen. Jede ist eine Variante der Union
+<p class="para"><span id="dev-runtime-failure-kinds-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-kinds-indexterm-2" class="indexterm"></span>Acht Arten lassen sich abfangen. Jede ist eine Variante der Union
         <code class="classname">RuntimeFault</code> in
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>runtime<wbr>.scaly</code>,
         mit einem Record, der sagt, was die Prüfung gesehen hat.</p>
@@ -754,13 +755,13 @@
 <tr class="row"><td class="entry"><code class="code">DivisionByZero</code>: <code class="property">where</code></td>
 <td class="entry">26</td>
 <td class="entry"><code class="function">scaly_<wbr>panic_<wbr>division</code></td>
-<td class="entry">eine ganzzahlige Division oder deren Rest, wenn der Divisor null ist; <code class="property">where</code> ist der Symbolname der Routine</td>
+<td class="entry">einer Division ganzer Zahlen, auch der Berechnung des Rests, deren Divisor null ist; <code class="property">where</code> ist der kodierte Name der Routine</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para">Sechs haben je einen Status, der im Helfer steht. Die Helfer
+<p class="para">Sechs von ihnen haben je einen einzigen Status, der im Helfer steht. Die Helfer
         einer verweigerten Ressource und eines Deadlocks nehmen den Status als Parameter. Hinter den
         Stellen, an denen eine Ressource verweigert wird, stehen verschiedene
         Bedingungen, und nur der Status sagt, welche es war; die drei Stellen
@@ -854,7 +855,7 @@
         Zeichenkette und zwei Zahlen. Der Kopf der Kette,
         <code class="code">scaly_<wbr>catch_top</code>, ist dort für jeden Thread ein eigener.
         Die Sprungfunktion eines Helfers
-        (<code class="function">scaly_<wbr>panic_jump</code> und ihre sechs Schwestern, für
+        (<code class="function">scaly_<wbr>panic_jump</code> und ihre sieben Schwestern, für
         jede Art eine) sieht sich den Kopf an: Ist keiner da, liefert sie 0;
         ist einer da, schreibt sie die Art, den Status und die Wörter in den
         Frame und springt.</p>
@@ -993,7 +994,7 @@ declare i32 @setjmp(ptr) #2
 attributes #2 = { returns_twice }</pre>
 <p class="para">Aufgerufen wird das <code class="code">setjmp</code> vom erzeugten Code und nicht
         in der C-Datei, denn der gesicherte Zustand einer Funktion, die schon
-        zurückgekehrt ist, ist tot: Der Aufruf muss im Stackframe der Routine
+        zurückgekehrt ist, ist tot: Der Aufruf muss im Stackrahmen der Routine
         stehen, die abfängt. Außerdem steht er vor dem Code der Bedingung.
         Deshalb zweigt <code class="methodname">Emitter<wbr>.emit_try</code> gleich zu
         Beginn zu der Methode ab, die den Auffangpunkt erzeugt – sonst würden
@@ -1122,7 +1123,7 @@ the program goes on
         Windows nicht, und die Notizen bei dem Paar sagen, warum: Das
         <code class="code">longjmp</code> der dortigen C-Bibliothek wickelt den Stack über
         die Ausnahmebehandlung des Systems ab, und diese verlangt für jeden
-        Stackframe zwischen dem Sprung und seinem Ziel registrierte Daten zum
+        Stackrahmen zwischen dem Sprung und seinem Ziel registrierte Daten zum
         Abwickeln. Code, den der Compiler für ein <code class="option"><span class="nb">--r</span>un</code> im
         Speicher erzeugt hat, hat keine, und auf arm64 kann ein Aufrufer
         keinen Sprung ohne das Abwickeln verlangen. Für eine
@@ -1326,7 +1327,7 @@ the program goes on
 <h3 class="title"><span class="label">12.5.8. </span>Eine Größe wird mit <code class="function">scaly_<wbr>eputu</code> ausgegeben</h3>
 <p class="para"><span id="dev-runtime-must-size-indexterm-1" class="indexterm"></span><code class="function">scaly_<wbr>eputi</code> nimmt ein <code class="literal">i64</code>. Eine
         Größe, die aus einer Subtraktion unter null hervorging, oder eine
-        Summe, die gleich umläuft, ist eine Zahl in der oberen Hälfte eines
+        Summe, die kurz davor ist umzulaufen, ist eine Zahl in der oberen Hälfte eines
         <code class="literal">size_t</code>, und gerade dafür ist eine Meldung über
         Größen da; als <code class="literal">i64</code> liest sie sich als
         <code class="literal"><span class="nb">-1</span></code>. <code class="function">scaly_<wbr>eputu</code> nimmt ein
@@ -1355,7 +1356,7 @@ the program goes on
         jeder Vergleich und jedes Nachschlagen, eine Länge unter 128 ist ein
         einziges Byte, und danach ist die Schleife zu Ende;
         <code class="methodname">String<wbr>.equals</code> für zwei Zeichenketten
-        entschlüsselt die zweite Länge nicht einmal, sondern vergleicht die
+        dekodiert die zweite Länge nicht einmal, sondern vergleicht die
         beiden Byte für Byte. Gemeinsam haben die acht den Zweig, der
         scheitert, <code class="function">scaly_<wbr>panic_<wbr>string</code>; diese Routine
         kehrt nie zurück und wird nicht inline eingesetzt.</p>
@@ -1384,7 +1385,7 @@ the program goes on
         <code class="function">scaly_<wbr>panic_oom</code> auf, während sie die zuvor
         angelegten Seiten noch in Händen hält, und ein abgefangener
         Laufzeitfehler lässt sie zurück. Wird der Laufzeitfehler erst später
-        ausgelöst, bei einem Gang durch eine vollständige Region, so gehört
+        ausgelöst, bei einem Durchlauf durch eine vollständige Region, so gehört
         die Region dem Aufrufer, und sein Zweig ruft
         <code class="methodname">ReceivedRegion<wbr>.release</code> auf.
         <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arm_<wbr>catches_<wbr>region<wbr>.scaly</code> fängt
@@ -1392,7 +1393,7 @@ the program goes on
         Leck solcher Seiten nicht sehen kann.</p>
 </section>
 <section id="dev-runtime-must-setjmp" class="section">
-<h3 class="title"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</h3>
+<h3 class="title"><span class="label">12.5.11. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackrahmen dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</h3>
 <p class="para">Drei Dinge zu einem einzigen Aufruf. Er wird in die Routine hinein
         erzeugt, die das <code class="code">try</code> enthält, und nie in eine Funktion
         eingehüllt, die zurückkehrt. Er wird vor der Bedingung erzeugt. Und
@@ -1477,7 +1478,7 @@ the program goes on
         falsche Deklaration mit ihm auf jede Zielplattform.</p>
 </section>
 <section id="dev-runtime-must-twin" class="section">
-<h3 class="title"><span class="label">12.5.15. </span>Ein Zwilling für Windows schuldet das Verhalten, nicht nur den Namen</h3>
+<h3 class="title"><span class="label">12.5.15. </span>Ein Zwilling für Windows muss sich auch gleich verhalten, nicht nur gleich heißen</h3>
 <p class="para"><span id="dev-runtime-must-twin-indexterm-1" class="indexterm"></span>Dass ein Symbol unter Windows aufgelöst wird, sagt nicht, dass es dort tut,
         was der Aufrufer meint. Bekommt das <code class="function">close</code> der
         dortigen C-Bibliothek einen Socket oder ihr
@@ -1496,12 +1497,12 @@ the program goes on
         kann beides sein. Eine Funktion, die beides nimmt, fragt zuerst:
         <code class="code">getsockopt</code> mit <code class="code">SO_TYPE</code> gelingt nur bei
         einem Socket und verändert nichts, sobald Winsock gestartet ist
-        (<code class="function">sc_is_socket</code>). <code class="code">send</code> aufzurufen
-        und nach dem Fehler zu urteilen ist geraten; bevor Winsock gestartet
+        (<code class="function">sc_is_socket</code>). Wer <code class="code">send</code> aufruft
+        und nach dem Fehler urteilt, rät nur; bevor Winsock gestartet
         ist, ist es ein anderer Fehler, und die Ausgabe geht
         verloren.</p>
-<p class="para">Der Zwilling schuldet auch den Zustand, den die POSIX-Funktion
-        hinterlässt. Ein lauschender Socket wird in beiden Dateien auf nicht
+<p class="para">Der Zwilling muss auch denselben Zustand hinterlassen wie die
+        POSIX-Funktion. Ein lauschender Socket wird in beiden Dateien auf nicht
         blockierend gestellt, denn <code class="methodname">Io.accept</code> fragt
         zuerst nach einer Verbindung und parkt seinen Task erst, wenn es
         erfährt, dass keine da ist; ein lauschender Socket, der blockiert,
@@ -1555,7 +1556,7 @@ the program goes on
         eines von beiden darf jemals abgefangen werden. Deshalb hat eine
         übergelaufene Größe 22 und nicht 14, und eine ungültige Region hat 18
         und nicht 17. Vollständig ist die Trennung nicht: Drei
-        Schutzprüfungen des Emitters, für einen Gang durch eine Region über
+        Schutzprüfungen des Emitters, für den Durchlauf durch eine Region bei
         einem Typ ohne Layout, beenden das Kompilieren mit 18; lehnt der
         Emitter eine Zielplattform ab, so endet es mit 2, das auch
         <code class="methodname">Page.deallocate_<wbr>exclusive_page</code> verwendet; und
@@ -1599,7 +1600,7 @@ the program goes on
 <h3 class="title"><span class="label">12.5.19. </span>Zu einer Prüfung gehört ein Testprogramm, das sie nicht besteht</h3>
 <p class="para"><span id="dev-runtime-must-fired-indexterm-1" class="indexterm"></span>Eine Prüfung, die kein Test auslöst, wirkt vielleicht längst nicht
         mehr, und ein Testprogramm, das den Prozess beendet, kann nicht mehr
-        ausgeben, dass es bestanden ist. Deshalb hat die Regressionssuite dafür
+        ausgeben, dass es gelungen ist. Deshalb hat die Regressionssuite dafür
         eine Markierung (<a class="xref" href="dev-testing.htm">Kapitel 4</a>):
         <code class="code">; expect<span class="nb">-r</span>c:</code> mit dem Status und
         <code class="code">; expect<span class="nb">-o</span>ut:</code> mit einem Stück der Meldung, damit ein
@@ -1611,7 +1612,7 @@ the program goes on
         seine Geschwister mit Namen <code class="filename made">trap_…</code>), und
         <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>boundary_<wbr>ok<wbr>.scaly</code> ist die
         Gegenprobe beim letzten zulässigen Index; ohne sie könnten alle
-        bestanden sein, weil das Muster immer scheitert. Die Suite der Fibers
+        gelingen, weil das Muster immer scheitert. Die Suite der Fibers
         hat dasselbe in <code class="code">; ExpectedExit:</code> und
         <code class="code">; ExpectedErr:</code>. Eine neue Prüfung kommt mit ihrem
         Testprogramm; lässt sich die Bedingung nicht herbeiführen, so wird ein
@@ -1671,8 +1672,8 @@ Vector[]: index out of bounds (index 2, length 2)
         dieses <code class="code">try</code> nicht da: Gibt es einen Auffangpunkt weiter
         außen, springt <code class="function">scaly_<wbr>panic_<wbr>reraise</code> dorthin, mit
         allem, was der Laufzeitfehler mitbrachte, und er wird nicht ein
-        zweites Mal gezählt; gibt es keinen, spricht die Hilfsroutine der Art
-        und beendet den Prozess, sodass Worte und Status die eines
+        zweites Mal gezählt; gibt es keinen, meldet sich der Helfer der Art
+        und beendet den Prozess, sodass Wortlaut und Status die eines
         Laufzeitfehlers sind, den niemand geschützt hat. Ein Block, der
         stattdessen hinter dem <code class="code">try</code> weiterliefe, gäbe dem Programm
         eine Bindung, die niemand geschrieben hat, und der Laufzeitfehler
@@ -1683,7 +1684,7 @@ Vector[]: index out of bounds (index 2, length 2)
         Laufzeitfehler als Index außerhalb der Grenzen.
         <code class="methodname">Region<wbr>.panic_<wbr>again</code> tut dasselbe für ein
         Programm, das <code class="methodname">Region<wbr>.run_<wbr>guarded</code> benutzt, und
-        hält die Routine im Abbild des Compilers, wo ein Programm, das aus dem
+        hält die Routine im Image des Compilers, wo ein Programm, das aus dem
         Speicher läuft, sie findet
         (<a class="xref" href="dev-runtime.htm#dev-runtime-must-jit">Abschnitt 12.5.12</a>).
         <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>unnamed_<wbr>fault_<wbr>goes_<wbr>on<wbr>.scaly</code>
@@ -1718,9 +1719,10 @@ Vector[]: index out of bounds (index 2, length 2)
 <dt class="term"><code class="filename">tests/<wbr>regress/</code></dt>
 <dd class="listitem"><p class="para">Die Testprogramme mit Namen <code class="filename made">trap_…</code>:
             Jede Prüfung beendet den Prozess mit ihrem Status und ihrer
-            Meldung. Die mit Namen <code class="filename made">try_…</code>: Sechs der
+            Meldung. Die mit Namen <code class="filename made">try_…</code>: Fünf der
             acht Arten werden abgefangen (eine verweigerte Ressource und ein
-            Deadlock stehen bei den Fibers), von einem Zweig und von einem
+            Deadlock stehen bei den Fibers, eine Division durch null in
+            <code class="filename">tests/<wbr>regress/<wbr>division_<wbr>ok<wbr>.scaly</code>), von einem Zweig und von einem
             <code class="code">else</code>, mit den Feldern des Records, den lokalen
             Variablen der abfangenden Routine und den Regionen danach.
             <code class="filename">tests/<wbr>regress/<wbr>panic_<wbr>caught<wbr>.scaly</code> und

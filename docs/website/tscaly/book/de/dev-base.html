@@ -49,15 +49,15 @@
 <li class="section"><a href="dev-base.html#dev-base-generated"><span class="label">7.8.1. </span>Eine generierte Tabelle wird in ihrem Generator geändert</a></li>
 <li class="section"><a href="dev-base.html#dev-base-kind-order"><span class="label">7.8.2. </span>Die Arten stehen in der Reihenfolge der Referenz</a></li>
 <li class="section"><a href="dev-base.html#dev-base-go-tables"><span class="label">7.8.3. </span>Die Tabelle von <code class="literal">UnicodeCase</code> stammt von der Go-Toolchain, nicht aus der Referenz</a></li>
-<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach dem ihren deklariert ist</a></li>
+<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach ihrem eigenen deklariert ist</a></li>
 <li class="section"><a href="dev-base.html#dev-base-bytes"><span class="label">7.8.5. </span><code class="methodname">Scanner.char</code> antwortet mit einem Byte, und hinter dem Ende mit -1</a></li>
 <li class="section"><a href="dev-base.html#dev-base-ifs"><span class="label">7.8.6. </span>Ein langes switch ist eine Folge unabhängiger Abfragen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-state"><span class="label">7.8.7. </span>Was ein Scan ändert und ein Parser nach dem Zurücksetzen liest, steht im <code class="classname">ScannerState</code></a></li>
 <li class="section"><a href="dev-base.html#dev-base-shared-list"><span class="label">7.8.8. </span>Scanner und Parser schreiben in eine einzige Diagnoseliste</a></li>
 <li class="section"><a href="dev-base.html#dev-base-dedup"><span class="label">7.8.9. </span>Eine zweite Meldung an derselben Stelle wird verworfen und kennzeichnet den Knoten trotzdem</a></li>
 <li class="section"><a href="dev-base.html#dev-base-walk-order"><span class="label">7.8.10. </span>Die Kinder eines Knotens werden in der Reihenfolge der Referenz durchgegangen, die fehlenden ausgelassen</a></li>
-<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</a></li>
-<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Eine neue Variante kommt ans Ende von <code class="classname">NodeData</code>, und eine große ist eine Referenz</a></li>
+<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf seine Variante und seine Extras zeigen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> schreibt jedes Feld eines Knotens</a></li>
 <li class="section"><a href="dev-base.html#dev-base-finished"><span class="label">7.8.14. </span>Wie ein Knoten abgeschlossen wird, gehört zu dem, was er ist</a></li>
 <li class="section"><a href="dev-base.html#dev-base-emit-only"><span class="label">7.8.15. </span>Was an einem Knoten nur der Emit liest, hebt der Parser trotzdem auf</a></li>
@@ -86,7 +86,8 @@
     den Binder, den Checker oder den Treiber; das Paket wird für sich
     kompiliert, in eine eigene Objektdatei, vor den beiden Paketen
     darüber (<code class="function">build_<wbr>packages</code> in
-    <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>). In der
+    <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>;
+    <a class="xref" href="dev-building.html#dev-building-packages">Abschnitt 2.2</a>). In der
     Referenz verteilt sich das meiste davon auf die Go-Pakete
     <code class="filename made">internal/<wbr>scanner/</code>, <code class="filename made">internal<span class="nb">/a</span>st/</code>,
     <code class="filename made">internal/<wbr>parser/</code>, <code class="filename made">internal/<wbr>jsnum/</code>,
@@ -535,27 +536,27 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
 <dd class="listitem"><p class="para">Die Art steht neben den Nutzdaten und geht nicht in der
             Kennung der Union auf, weil viele Arten dieselben Nutzdaten
             haben: Jedes Satzzeichen und jedes Schlüsselwort ist ein
-            Knoten mit dem Zweig <code class="literal">Token</code>, dessen Record
+            Knoten mit der Variante <code class="literal">Token</code>, deren Record
             keine Felder hat (<code class="classname">TokenData</code>), und nur
             die Art unterscheidet sie. Dasselbe gilt für
             <code class="constant">KindOmittedExpression</code>,
             <code class="constant">KindSemicolonClassElement</code> und
-            <code class="constant">KindDebuggerStatement</code>. Ein Zweig von
+            <code class="constant">KindDebuggerStatement</code>. Eine Variante von
             <code class="classname">NodeData</code> ist nach dem Record der
-            Referenz benannt, seine Nutzdaten ebenso:
+            Referenz benannt, ihre Nutzdaten ebenso:
             <code class="classname">IfStatementData</code> für
             <code class="code">IfStatement</code>. Arten, deren Nutzdaten dieselben
             Felder haben, teilen sich hier einen Record, und jede hat
-            ihren eigenen Zweig: <code class="classname">ClassLikeData</code>
+            ihre eigene Variante: <code class="classname">ClassLikeData</code>
             dient einer Klassendeklaration, einem Klassenausdruck und
             einem Interface als Nutzdaten;
             <code class="classname">LiteralData</code> (der Text und die
             Token-Flags) dient jedem Literal und den Stücken eines
             Templates; <code class="classname">WrappedTypeData</code>, ein
             einzelner Knoten, dient vielen Arten, vom geklammerten
-            Ausdruck bis zum Array-Typ. Ein Zweig, dessen Record groß ist, enthält
+            Ausdruck bis zum Array-Typ. Eine Variante, deren Record groß ist, enthält
             nicht den Record, sondern eine Referenz darauf, damit ein
-            Knoten nur so groß ist, wie seine kleinen Zweige es
+            Knoten nur so groß ist, wie seine kleinen Varianten es
             verlangen; den Record legt
             <code class="function">box_node_data</code> neben dem Knoten
             ab.</p>
@@ -628,7 +629,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
       <code class="methodname">Parser<wbr>.list_<wbr>range</code>. Für eine Liste, deren
       Bereich nie verzeichnet wurde, lautet die Antwort „falsch“, und der
       Aufrufer meldet lieber nichts als einen erfundenen Bereich.</p>
-<p class="para">Der Knoten der Datei selbst ist der Zweig
+<p class="para">Der Knoten der Datei selbst ist die Variante
       <code class="literal">SourceFile</code> mit einem
       <code class="classname">SourceFileData</code>: Es enthält die Anweisungen
       und das Token für das Ende der Datei, die seine Kinder sind, und
@@ -649,7 +650,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
       <code class="methodname">AstNode<wbr>.modifiers_of</code>,
       <code class="methodname">AstNode<wbr>.parameters_of</code> und rund dreihundert
       weitere. Jede entspricht einer Methode des Interface der Referenz:
-      ein <code class="code">choose</code> über die Zweige, die ein solches Fach
+      ein <code class="code">choose</code> über die Varianten, die ein solches Fach
       haben, und null für die übrigen. Auch die Prädikate aus
       <code class="filename made">internal/<wbr>ast/<wbr>utilities.go</code>, die
       Parser, Binder und Checker gemeinsam verwenden
@@ -678,9 +679,9 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
 <p class="para"><span id="dev-base-walk-indexterm-1" class="indexterm"></span><span id="dev-base-walk-indexterm-2" class="indexterm"></span><span id="dev-base-walk-indexterm-3" class="indexterm"></span>Die Referenz geht die Kinder eines Knotens mit
         <code class="code">ForEachChild</code> durch, das eine Funktion bekommt und
         sie für jedes Kind aufruft. Die Portierung übergibt keine
-        Funktion: Nach dem Kommentar an dieser Stelle weist die Prüfung
-        von Scaly, die entweichende Closures findet, genau das zurück:
-        einen rekursiven Durchlauf, der auf jeder Ebene eine Closure bildet
+        Funktion: Nach dem Kommentar an dieser Stelle weist die
+        Escape-Prüfung von Scaly einen rekursiven Durchlauf zurück,
+        der auf jeder Ebene eine Closure bildet
         (<a class="xref" href="dev-port.html">Kapitel 4</a>). Stattdessen wird nach den Kindern
         über ihren Index gefragt, mit zwei statischen Funktionen,</p>
 <pre class="programlisting">
@@ -698,7 +699,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
     i := i + <span class="n">1</span>
 }</code></pre>
 <p class="para"><code class="methodname">AstNode<wbr>.child_at</code> ist ein einziges
-        <code class="code">choose</code> über die Zweige. Ein Zweig nennt seine Fächer
+        <code class="code">choose</code> über die Varianten. Ein Zweig nennt seine Fächer
         in der Reihenfolge, die <code class="code">ForEachChild</code> der Referenz
         für diesen Record hat; ein Fach ist ein einzelner Knoten
         (<code class="methodname">AstNode<wbr>.child_slot</code>,
@@ -1248,7 +1249,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         aus der Referenz.</p>
 </section>
 <section id="dev-base-module-order" class="section">
-<h3 class="title"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach dem ihren deklariert ist</h3>
+<h3 class="title"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach ihrem eigenen deklariert ist</h3>
 <p class="para"><span id="dev-base-module-order-indexterm-1" class="indexterm"></span>Ein neues Tabellenmodul wird in
         <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code> vor jedem
         Modul deklariert, das seine Konstanten liest, und eine neue
@@ -1369,7 +1370,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         Position die der letzten in der Liste ist, wird nicht angehängt,
         und <code class="property">has_error</code> wird eingeschaltet, gleich ob
         sie angehängt wurde oder nicht. Beide Hälften werden verglichen: Ohne
-        die erste ergibt die Wiederaufnahme, die an einem Token oft
+        die erste ergibt das Wiederaufsetzen, das an einem Token oft
         zweimal meldet, Diagnosen, die die Referenz nicht hat; ohne die
         zweite verliert ein Knoten
         <code class="constant">NodeFlagsThisNodeHasError</code>.
@@ -1396,9 +1397,9 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         <code class="code">ForEachChild</code> des betreffenden Records in
         <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>
         sie besucht; die Reihenfolge wird von dort abgeschrieben, nicht
-        ausgedacht. Ein Fach, das null ist, ergibt kein Kind. Ein neuer
-        Zweig von <code class="classname">NodeData</code> bekommt in derselben
-        Änderung seinen Zweig in
+        ausgedacht. Ein Fach, das null ist, ergibt kein Kind. Eine neue
+        Variante von <code class="classname">NodeData</code> bekommt in derselben
+        Änderung ihren Zweig in
         <code class="methodname">AstNode<wbr>.child_at</code>: Das Zählen, das
         Eintragen der Elternknoten und der Durchlauf jedes Dumps gehen
         über diese eine Funktion.
@@ -1416,25 +1417,25 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         Art, die in einer Einheit des Korpus vorkommt.</p>
 </section>
 <section id="dev-base-arms" class="section">
-<h3 class="title"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</h3>
-<p class="para"><span id="dev-base-arms-indexterm-1" class="indexterm"></span>Der Kopf des Baummoduls verlangt, dass ein Zweig am Ende der
-        Union angefügt wird und nicht dort, wo ihn das Alphabet hätte, und
-        dass Zweige nicht der Ordnung halber verschoben werden: Die
-        Kennung eines Zweigs ist der Index in eine Sprungtabelle, und die
-        Zweige, die ein häufig durchlaufenes <code class="code">choose</code>
+<h3 class="title"><span class="label">7.8.11. </span>Eine neue Variante kommt ans Ende von <code class="classname">NodeData</code>, und eine große ist eine Referenz</h3>
+<p class="para"><span id="dev-base-arms-indexterm-1" class="indexterm"></span>Der Kopf des Baummoduls verlangt, dass eine Variante am Ende der
+        Union angefügt wird und nicht dort, wo sie alphabetisch stünde, und
+        dass Varianten nicht der Ordnung halber verschoben werden: Die
+        Kennung einer Variante ist der Index in eine Sprungtabelle, und die
+        Varianten, die ein häufig durchlaufenes <code class="code">choose</code>
         unterscheidet, sollen beieinander bleiben. Die Union ist so breit
-        wie ihr breitester Zweig, und jeder Knoten jeder Art zahlt für
-        diese Breite. Ein Zweig, dessen Record groß ist, enthält deshalb
+        wie ihre breiteste Variante, und jeder Knoten jeder Art zahlt für
+        diese Breite. Eine Variante, deren Record groß ist, enthält deshalb
         eine Referenz darauf und wird mit
         <code class="function">box_node_data</code> angelegt; der Kommentar dort
-        nennt das Maß. Der Zweig der Datei ist ein solcher
+        nennt das Maß. Die Variante der Datei ist eine solche
         (<code class="methodname">AstNode<wbr>.box_<wbr>source_file</code>).</p>
 </section>
 <section id="dev-base-copy" class="section">
-<h3 class="title"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</h3>
+<h3 class="title"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf seine Variante und seine Extras zeigen</h3>
 <p class="para"><span id="dev-base-copy-indexterm-1" class="indexterm"></span><span id="dev-base-copy-indexterm-2" class="indexterm"></span><span id="dev-base-copy-indexterm-3" class="indexterm"></span>An einigen Stellen kopiert die Portierung einen Knoten als
         ganzen Record. Eine solche Kopie hat ihre eigenen kleinen
-        Nutzdaten; bei einem Zweig, der eine Referenz enthält, hat sie
+        Nutzdaten; bei einer Variante, die eine Referenz enthält, hat sie
         aber denselben Record wie das Original, und ebenso dasselbe
         <code class="classname">NodeExtras</code>. Eine Kopie, die geändert werden
         soll, bekommt deshalb zuerst einen eigenen Record, mit
@@ -1512,7 +1513,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         von <code class="literal">++</code> und <code class="literal"><span class="nb">--</span></code> hinter einem
         Operanden steht (<code class="property">operator_kind</code> von
         <code class="classname">PostfixUnaryExpressionData</code>) und wie der
-        Scanner den Text eines JSX-Textes gelesen hat
+        Scanner den Text eines JSX-Texts gelesen hat
         (<code class="property">text</code> von
         <code class="classname">JsxTextData</code>). Die Transformer und der
         Printer lesen es, und dann lässt es sich nicht mehr am Quelltext
@@ -1743,8 +1744,8 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
             <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>jsdoc.go</code>).
             Dieser Maßstab ist kein Teil des zweiten: JSDoc steht nicht in
             dem Baum, den der Dump des Parsers durchläuft; eine
-            Portierung, die gar keines anlegte, und eine, die es falsch
-            anlegte, würden dort beide bestehen.</p>
+            Portierung, die gar keines anlegte, fiele dort so wenig auf
+            wie eine, die es falsch anlegte.</p>
 </dd>
 </div>
 </dl>

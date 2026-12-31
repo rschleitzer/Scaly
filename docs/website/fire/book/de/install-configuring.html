@@ -270,7 +270,7 @@ Cannot listen on port 5821</pre>
       und das Teil einer Adresse wird:
       <code class="uri"><span class="nb">/a</span>dmin/<wbr><var class="replaceable">Geheimnis</var>/<wbr>reseed/<var class="replaceable">Typ</var></code>
       entfernt alles, was es von einem Ressourcentyp gibt, und lädt seine
-      Anfangsdaten neu, wenn sie mit POST gefragt wird. Ohne die
+      Anfangsdaten neu, wenn sie mit POST aufgerufen wird. Ohne die
       Variable antwortet diese Adresse mit
       404, und ebenso jedem, der mit einem anderen Wort fragt.</p>
 <p class="para"><code class="envar">externalUrl</code> gilt als Anfang der Adressen in den
@@ -289,7 +289,7 @@ Cannot listen on port 5821</pre>
       zum ersten Mal braucht, und bleibt danach offen.
       <code class="envar scaly">DATABASE_<wbr>MAX_CONN</code> ist die Obergrenze
       für alle Threads zusammen: Ein Thread öffnet so viele
-      Verbindungen, wie diese Zahl geteilt durch die Zahl der Prozessoren
+      Verbindungen, wie diese Zahl geteilt durch die Zahl der Threads
       ergibt, aber nie weniger als eine und nie mehr als vier. Ohne die
       Variable, oder wenn sie keine Zahl über 0 ist, liegt die Obergrenze
       bei 32.<span id="install-configuring-connections-indexterm-4" class="indexterm"></span>
@@ -391,14 +391,14 @@ status 4
       einem dieser drei Punkte. So, wie er gestartet wird, ist er vom
       eigenen Rechner aus zu erreichen und von nirgends sonst, und wer
       ihn erreichen kann, kann alles tun. Nur eine Seite einer anderen
-      Website kann nicht über den Browser eines anderen Daten ändern
+      Website wird daran gehindert, über den Browser eines Benutzers Daten zu ändern
       (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9</a>).</p>
-<p class="para"><span id="install-configuring-front-indexterm-4" class="indexterm"></span>Dazu
-      gehören auch die Routen, die kein Teil der FHIR-Schnittstelle
+<p class="para"><span id="install-configuring-front-indexterm-4" class="indexterm"></span>„Alles“
+      schließt auch die Routen ein, die kein Teil der FHIR-Schnittstelle
       sind: die unter <code class="uri"><span class="nb">/a</span>dmin/</code> und <code class="uri"><span class="nb">/p</span>urgeschema/</code>.
       Sie entfernen Indizes und Suchtabellen und legen sie an, laden
       Anfangsdaten, stellen gelöschte Ressourcen wieder her und löschen
-      die Historie gelöschter Ressourcen endgültig (<a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>). Nur die Route zum Neuladen der
+      die Historie gelöschter Ressourcen endgültig (<a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6, „Eine Datenbank pflegen“ im Buch <cite>Benutzerhandbuch</cite></a>). Nur die Route zum Neuladen der
       Anfangsdaten ist jedem verschlossen, der ein Geheimnis nicht kennt,
       und allen, wenn keines gesetzt ist.</p>
 <p class="para">Ein Server, den andere erreichen sollen, steht deshalb hinter
@@ -451,7 +451,7 @@ status 4
 <p class="para"><span id="install-configuring-origins-indexterm-1" class="indexterm"></span><span id="install-configuring-origins-indexterm-2" class="indexterm"></span><span id="install-configuring-origins-indexterm-3" class="indexterm"></span>Ein
       Browser sendet eine Anfrage dorthin, wohin eine Seite ihn schickt,
       und er erreicht, was sein Rechner erreicht: Eine Seite irgendeiner
-      Website, die neben Ihrer Arbeit offen ist, könnte ihn in einen
+      Website, die neben Ihrer Arbeit offen ist, könnte ihn auf einen
       Server schreiben lassen, der nur für diesen Rechner lauscht oder den
       ein Proxy für Ihr Netz öffnet. Der Server fragt niemanden, wer er
       ist; aber ein Browser sagt bei einer solchen Anfrage, von welchem
@@ -528,13 +528,13 @@ Now listening on: http://localhost:&#60;port&#62;</pre>
 <p class="para"><span id="install-configuring-origins-indexterm-4" class="indexterm"></span>Ein
       Proxy gibt den <code class="literal">Host</code> weiter, den der Client
       angefragt hat; dann haben die Seiten, die er weitergibt, den Ursprung
-      des Servers. Das Schema der Adresse wird nicht verglichen, ein Proxy,
+      des Servers. Das Schema der Adresse wird nicht verglichen; ein Proxy,
       der TLS terminiert, ändert also nichts. Kann ein Proxy diesen Namen
       nicht weitergeben, so nennen Sie seine öffentliche Adresse in
       <code class="envar">Origins</code>. <code class="literal">X<span class="nb">-F</span>orwarded<span class="nb">-H</span>ost</code> wird
       nicht gelesen.</p>
-<p class="para"><span id="install-configuring-origins-indexterm-5" class="indexterm"></span>Das ist
-      keine Anmeldung. Es hindert eine fremde Seite daran, Ihren Browser zu
+<p class="para"><span id="install-configuring-origins-indexterm-5" class="indexterm"></span>Diese Prüfung ist
+      keine Anmeldung. Sie hindert eine fremde Seite daran, Ihren Browser zu
       benutzen, und sonst nichts: Wer den Port erreicht, darf alles, mit
       jedem Programm. Ein Browser, der so alt ist, dass er keine der beiden
       Kopfzeilen sendet, wird nicht erkannt. Und eine Seite, deren eigener
@@ -542,7 +542,7 @@ Now listening on: http://localhost:&#60;port&#62;</pre>
       eine Seite vom Ursprung dieses Namens, die ihren eigenen Server
       fragt, und nichts hier unterscheidet sie davon. Der Server steht
       weiterhin hinter etwas, das fragt, wer jemand ist.</p>
-<p class="para">Die Anfragen dieses Abschnitts sind das Beispiel
+<p class="para">Die Anfragen dieses Abschnitts bilden das Beispiel
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>configuring/<wbr>origins.sh</code>, in
       dem <b class="command">curl</b> sagt, was ein Browser sagen
       würde.</p>

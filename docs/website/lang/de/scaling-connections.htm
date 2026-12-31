@@ -59,7 +59,7 @@
       Das Warten wird Teil ihres Typs, und das Programm zerfällt in zwei
       Arten von Code.</p>
 <p class="para"><span id="scaling-connections-overview-indexterm-3" class="indexterm"></span><span id="scaling-connections-overview-indexterm-4" class="indexterm"></span>Scaly tut weder das eine noch das andere. Eine Verbindung ist ein
-      <dfn class="firstterm">Task</dfn>: Er hat einen kleinen eigenen Stack (128 KB,
+      <dfn class="firstterm">Task</dfn>: Er hat einen kleinen eigenen Stack <span id="scaling-connections-overview-indexterm-5" class="indexterm"></span>(128 KB,
       von denen nur das Speicher kostet, was berührt wird) und eine eigene
       Region. Ausgeführt wird er von einem <dfn class="firstterm">Scheduler</dfn>,
       der im Userspace zwischen den Tasks wechselt. Liest ein Task aus einem
@@ -70,7 +70,7 @@
 </section>
 <section id="scaling-connections-server" class="section">
 <h2 class="title"><span class="label">7.2. </span>Ein Server</h2>
-<p class="para">Das Paket <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>der Standardbibliothek ist ein Server, der
+<p class="para">Das Paket <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>kommt mit der Toolchain (<a class="xref" href="stdlib.htm#stdlib-packages">Abschnitt B.2</a>) und ist ein Server, der
       so gebaut ist. Ein Handler bekommt die Anfrage und die Antwort
       übergeben, ein Router ordnet Pfaden ihre Handler zu, und
       <code class="code">serve</code> lässt den Server laufen:</p>
@@ -174,7 +174,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       würde; <code class="code">shutdown</code> und <code class="code">wait</code> beenden den Server.
       Der Router und der Scheduler der Clients bekommen je eine Speicherseite,
       auf der sie leben. <code class="code">&#38;delay</code> und <code class="code">&#38;client</code> <span id="scaling-connections-server-indexterm-6" class="indexterm"></span>übergeben
-      dem Router und dem Scheduler die Prozeduren selbst.</p>
+      dem Router und dem Scheduler die Prozeduren selbst (<a class="xref" href="types.htm#types-closures-delegates">Abschnitt 16.10.2</a>).</p>
 <p class="para">Alle hundert Clients haben gleichzeitig gewartet, mit allen Kernen
       wie mit einem: Hundert Anfragen, von denen jede eine Zehntelsekunde
       dauert, waren nach 0,11 Sekunden beantwortet, wenn das Programm mit
@@ -201,7 +201,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 <li class="listitem"><p class="para">Manche Aufrufe kann das Betriebssystem nur blockierend
         ausführen: <code class="code">connect</code>, das einen Namen auflöst und den
         Handshake ausführt, und das Lesen aus einer Datei. Ein solcher Aufruf
-        geht an einen Pool von Hilfsthreads, und der Task ist geparkt, bis der
+        geht an einen Pool von Hilfs-Threads, und der Task ist geparkt, bis der
         Aufruf erledigt ist.</p>
 </li>
 </ul>
@@ -219,7 +219,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 <p class="para"><span id="scaling-connections-cores-indexterm-1" class="indexterm"></span><span id="scaling-connections-cores-indexterm-2" class="indexterm"></span><span id="scaling-connections-cores-indexterm-3" class="indexterm"></span>Ein Scheduler läuft in einem Thread, und ein Thread nutzt einen
       Kern. <code class="code">serve</code> und <code class="code">start</code> starten deshalb einen
       Scheduler je Kern – so viele, wie <code class="envar">SCALY_<wbr>WORKERS</code>
-      zulässt –, und die Verbindungen werden auf sie verteilt. Unter Linux
+      zulässt (<a class="xref" href="scaling-why.htm#scaling-why-same">Abschnitt 3.5</a>) –, und die Verbindungen werden auf sie verteilt. Unter Linux
       hat jeder Scheduler einen eigenen Listener am selben Port, und der
       Kernel des Systems übergibt jede neue Verbindung einem von ihnen; unter
       macOS und Windows nimmt ein Scheduler die Verbindungen an und reicht sie

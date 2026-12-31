@@ -183,7 +183,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang      # Ubuntu</programlisting>
 
   <section xml:id="dev-building-from-seed">
     <title>From the Seed to Three Programs</title>
-    <para><indexterm><primary><filename>tools/build-from-seed.sh</filename></primary></indexterm><indexterm><primary>building</primary><secondary>from the seed</secondary></indexterm><indexterm><primary><command>scalyc</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scalyls</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scaly</command></primary><secondary>built from the seed</secondary></indexterm><filename>tools/build-from-seed.sh</filename> takes the place
+    <para><indexterm><primary><filename>tools/build-from-seed.sh</filename></primary></indexterm><indexterm><primary>building</primary><secondary>from the seed</secondary></indexterm><indexterm><primary><command>scalyc</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scalyls</command></primary><secondary>built from the seed</secondary></indexterm><indexterm><primary><command>scaly</command></primary><secondary>built from the seed</secondary></indexterm><filename>tools/build-from-seed.sh</filename> takes the path
       of the compiler as its one argument, by default
       <filename role="made">scalyc/build/scalyc</filename>, and puts
       the tool and the language server beside it. Each program is its
@@ -489,7 +489,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang      # Ubuntu</programlisting>
       </tgroup>
     </informaltable>
     <para><filename>tools/cycle.sh</filename>
-      (<xref linkend="dev-seed"/>) makes one more at the place and in
+      (<xref linkend="dev-seed-fixpoint"/>) makes one more at the place and in
       the way of the bootstrap, and the installer
       <filename>docs/website/install.sh</filename>, where it builds
       from the seed, an optimised one in the installation's
@@ -679,14 +679,14 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       package that declares one behind it in the list is refused,
       and a new package is given its place there. The status is 1
       if a package failed.
-      <filename>build.sh</filename>, <filename>tools/bar.sh</filename>
-      and <filename>tools/seed.sh</filename> run it.</para>
+      <filename>build.sh</filename>, <filename>tools/bar.sh</filename>,
+      <filename>tools/seed.sh</filename> and <filename>trust/check.sh</filename> run it.</para>
     <para>Without the interfaces everything compiles all the same,
-      each package read from its sources. The one place that insists
-      on them is the making of the seed
+      each package read from its sources. The one thing that insists
+      on them is the emission of the seed
       (<envar>SCALY_REQUIRE_INTERFACES</envar> in
-      <filename>tools/seed.sh</filename>,
-      <xref linkend="dev-seed"/>).</para>
+      <filename>tools/seed.sh</filename> and <filename>trust/check.sh</filename>,
+      <xref linkend="dev-seed-must-interfaces"/>).</para>
   </section>
 
   <section xml:id="dev-building-windows">
@@ -1209,11 +1209,12 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
     <title>What Holds the Build</title>
     <para>A build has no suite of its own; it is held by what is done
       with its products. The run of all suites,
-      <filename>tools/bar.sh</filename>, begins with four of the
+      <filename>tools/bar.sh</filename>, begins with five of the
       scripts in a row — <filename>mkp</filename>,
       <filename>tools/bootstrap.sh</filename>,
       <filename>tools/seed.sh</filename>,
-      <filename>tools/build-from-seed.sh</filename> — before
+      <filename>tools/build-from-seed.sh</filename>,
+      <filename>tools/interfaces.sh</filename> — before
       any suite runs
       (<xref linkend="dev-testing"/>, <xref linkend="dev-seed"/>): a
       script of this chapter that is broken stops it there. Beyond

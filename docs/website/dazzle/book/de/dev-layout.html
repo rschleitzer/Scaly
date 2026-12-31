@@ -63,7 +63,7 @@
 <li class="section"><a href="dev-layout.html#dev-layout-alone"><span class="label">13.16.1. </span>Der Umbruch fragt das Dokument nach nichts außer den Schriften und Bildern, mit denen er misst</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-carried"><span class="label">13.16.2. </span>Ein Feld, das der Fluss mitführt, wird in <code class="function">layout</code> zurückgesetzt, überall gesichert, wo der Fluss beiseitegelegt wird, und <code class="function">bound_<wbr>state</code> mitgeteilt</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-leaving"><span class="label">13.16.3. </span>Wer eine Fläche verlässt, teilt immer die Kästen, legt die Marken fest und gibt an, was er gebraucht hätte</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-recount"><span class="label">13.16.4. </span>Was eine Fläche ihrem Fuß schuldet, wird aus ihren Operationen gezählt: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-recount"><span class="label">13.16.4. </span>Wie viel Raum eine Fläche ihrem Fuß lassen muss, wird aus ihren Operationen errechnet: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-fits"><span class="label">13.16.5. </span>Wer fragt, ob etwas passt, rechnet hinzu, was dessen Fußnoten brauchen</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-stays"><span class="label">13.16.6. </span>Ob eine Fläche hinter einem Block enden darf, beantwortet allein <code class="function">stays</code></a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">13.16.7. </span>„Außer wenn das eine halbe Fläche ist“ misst, was mitgeht, nie den Block, der ohnehin weitergeht</a></li>
@@ -491,7 +491,8 @@
       beschreibt <a class="xref" href="dev-session.html#dev-session-sequence">Abschnitt 15.8</a>.</p>
 <p class="para"><code class="property">laid</code> zählt die Seiten, die
       <code class="function">emit_page</code> abschließt, über alle Durchgänge. So
-      gibt eine aufbewahrte Satzmaschine die Arbeit des Umbruchs an: als
+      gibt eine aufbewahrte Satzmaschine die Arbeit des Umbruchs an
+      (<a class="xref" href="dev-session.html#dev-session-answer">Abschnitt 15.9</a>): als
       eine Zahl, die auf jedem Rechner dieselbe ist.</p>
 </section>
 <section id="dev-layout-sequences" class="section">
@@ -1167,7 +1168,7 @@
       <code class="property">column_<wbr>set_here</code>, und
       <code class="function">open</code> löscht dieses Feld für das, was ein Behälter
       enthält.</p>
-<p class="para"><span id="dev-layout-columns-indexterm-3" class="indexterm"></span>Der Umbruch arbeitet immer nur an einem Spaltensatz zugleich.
+<p class="para"><span id="dev-layout-columns-indexterm-3" class="indexterm"></span>Der Umbruch arbeitet immer nur an einem Spaltensatz.
       <code class="function">flow_block</code> setzt eine Gruppe mit Spalten wie eine
       gewöhnliche Gruppe, wenn schon ein Spaltensatz aktiv ist, wenn keine
       Fläche enden darf (in einer Zelle, einer Kopfzeile) oder wenn die
@@ -1275,7 +1276,7 @@
 </section>
 <section id="dev-layout-columns-balance" class="section">
 <h3 class="title"><span class="label">13.8.2. </span>Der Spaltenausgleich: eine Höhe, die durch erneutes Umbrechen gefunden wird</h3>
-<p class="para"><span id="dev-layout-columns-balance-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-2" class="indexterm"></span>Auf der letzten Seite eines ausgeglichenen Spaltensatzes enden alle Spalten
+<p class="para"><span id="dev-layout-columns-balance-indexterm-1" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-2" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-3" class="indexterm"></span>Auf der letzten Seite eines ausgeglichenen Spaltensatzes enden alle Spalten
         außer der letzten auf einer Höhe über dem Fuß, sodass alle ungefähr
         gleich lang sind, die ersten eher etwas länger.
         <code class="property">balance</code> enthält für jeden Spaltensatz, unter seiner
@@ -1342,7 +1343,7 @@
 </li>
 </ol>
 </div>
-<p class="para"><span id="dev-layout-columns-balance-indexterm-3" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-4" class="indexterm"></span>Die zweite Bedingung des fünften Schritts verhindert, dass der
+<p class="para"><span id="dev-layout-columns-balance-indexterm-4" class="indexterm"></span><span id="dev-layout-columns-balance-indexterm-5" class="indexterm"></span>Die zweite Bedingung des fünften Schritts verhindert, dass der
         Ausgleich auseinanderreißt, was zusammenbleiben soll. Eine Spalte,
         die der Ausgleich verkürzt hat, ist eine Fläche wie jede andere, und
         oben in einer Fläche wird ein Block, der mit dem nächsten zusammengehalten wird,
@@ -1456,7 +1457,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term">Was eine Fläche ihrem Fuß schuldet, wird aus ihren Operationen gezählt</dt>
+<dt class="term">Wie viel Raum eine Fläche ihrem Fuß lassen muss, wird aus ihren Operationen errechnet</dt>
 <dd class="listitem"><p class="para">Neben der Seite gibt es keine Liste „der Fußnoten dieser
             Seite“. <code class="function">settle_<wbr>notes</code> geht
             die Operationen der Fläche von deren Beginn an durch
@@ -1479,7 +1480,7 @@
       abzüglich des bisher gezählten Raums und, wenn es die erste Fußnote
       der Fläche ist, abzüglich der Trennlinie. So viele Teile, wie
       dort hineinpassen, stehen hier, und der Rest wird in der nächsten
- Fläche fortgesetzt (<code class="property">note_over</code>). Eine
+      Fläche fortgesetzt (<code class="property">note_over</code>). Eine
       Fußnote, die geteilt wird, lässt dem Text den Raum der Zeilen, die
       wegen <code class="literal">orphan-<wbr>count:</code> bei der aufrufenden Zeile
       bleiben müssen (<code class="property">note_spare</code>, von
@@ -1542,7 +1543,7 @@
 </section>
 <section id="dev-layout-tables" class="section">
 <h2 class="title"><span class="label">13.10. </span>Tabellen, und eine Tabellenzeile in Teilen</h2>
-<p class="para"><span id="dev-layout-tables-indexterm-1" class="indexterm"></span><span id="dev-layout-tables-indexterm-2" class="indexterm"></span>Eine Tabelle wird in drei Schichten gesetzt (was ein Stylesheet
+<p class="para"><span id="dev-layout-tables-indexterm-1" class="indexterm"></span><span id="dev-layout-tables-indexterm-2" class="indexterm"></span><span id="dev-layout-tables-indexterm-3" class="indexterm"></span>Eine Tabelle wird in drei Schichten gesetzt (was ein Stylesheet
       dazu angibt, steht in <a class="xref" href="tables.html">Kapitel 20, „Tabellen“ im Buch <cite>Benutzerhandbuch</cite></a>).
       <code class="function">flow_table</code> ermittelt die Breiten der Spalten:
       Eine Spalte, die eine Länge angibt, bekommt diese. Was von der Breite
@@ -1618,7 +1619,7 @@
       eine Gruppe, die nicht passt, auf die nächste Seite und nicht in die
       nächste Spalte. Das ist eine Grenze des Umbruchs, wie er heute ist,
       und ein Grund, lange Tabellen nicht in Spalten zu setzen.</p>
-<p class="para"><span id="dev-layout-tables-indexterm-3" class="indexterm"></span><span id="dev-layout-tables-indexterm-4" class="indexterm"></span>Für eine Tabellenzeile in Teilen muss der Umbruch wissen, wo jede
+<p class="para"><span id="dev-layout-tables-indexterm-4" class="indexterm"></span><span id="dev-layout-tables-indexterm-5" class="indexterm"></span>Für eine Tabellenzeile in Teilen muss der Umbruch wissen, wo jede
       Zelle geteilt werden kann, und er erfährt es auf demselben Weg wie
       bei einer Fußnote. Während die Zellen einer Gruppe aus einer einzigen
       Tabellenzeile gesetzt werden, enthält
@@ -1705,7 +1706,7 @@
       Rechteck und die Rahmenlinie als vier Linien. Die obere Linie fehlt,
       wenn der Kasten aus der Fläche davor kommt, und die untere, wenn er
       weitergeht, sofern <code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code> das verlangt.
-      Die Linien sind an jedem Ende um ihre halbe Dicke länger, damit sie
+      Diese beiden sind an jedem Ende um ihre halbe Dicke länger, damit sie
       sich in den Ecken treffen. Von einem Rahmen ohne Höhe wird nichts
       geschrieben. Solange ein Kasten offen ist, der seinen Rahmen mit
       einer Farbe füllt, enthält <code class="property">box_back</code> diese Farbe,
@@ -1764,7 +1765,7 @@
 <p class="para"><span id="dev-layout-marks-indexterm-1" class="indexterm"></span>Der Umbruch muss von jedem Element sagen können, wo auf den Seiten
       es beginnt. Vier Dinge lesen das: die Zahl, die
       <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> zeigt; die Datei,
-      die <code class="option"><span class="nb">--l</span>ocations</code> schreibt; die Ziele, zu denen im PDF
+      die <code class="option"><span class="nb">--l</span>ocations</code> schreibt; die Sprungziele, zu denen im PDF
       ein Link und ein Eintrag der Gliederung führen; und, mit den
       Herkunftsangaben, die Marken einer Seitenbeschreibung, an denen ein
       Editor ein Element findet, das kein Zeichen hat
@@ -1852,19 +1853,19 @@
       Ende einer Seitenfolge folgt nichts, was die Marken mitnehmen könnte.
       Dort schreibt <code class="function">leave_<wbr>marks</code> sie alle an die
       Stelle, an der die Seitenfolge endet.</p>
-<p class="para">Wird eine Seite geschlossen, so ruft
+<p class="para">Wird eine Seite abgeschlossen, so ruft
       <code class="function">emit_page</code> für jede Marke darauf
       <code class="function">note_element</code> auf
       (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>). Zwei Arten von Marken benennen
-      ein Ziel im PDF: die Marke eines Elements, zu dem ein Link führt
-      (<code class="property">link_targets</code>; der Name des Ziels ist die ID des
+      ein Sprungziel im PDF: die Marke eines Elements, zu dem ein Link führt
+      (<code class="property">link_targets</code>; der Name des Sprungziels ist die ID des
       Elements oder <code class="literal">e:</code> und dessen Nummer), und die
       Marke, die <code class="function">start_<wbr>paragraph</code> vor der ersten Zeile
       eines Absatzes mit einem <code class="literal">heading-<wbr>level:</code> über 0
       erzeugt. Die Elementnummer dieser zweiten Art liegt unter -1, und ihr
-      Ziel heißt
+      Sprungziel heißt
       <code class="literal">h:</code> und die Nummer der Überschrift
-      (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7, „Die Gliederung und benannte Ziele“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+      (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7, „Die Gliederung und benannte Sprungziele“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </section>
 <section id="dev-layout-written" class="section">
 <h2 class="title"><span class="label">13.14. </span>Die geschriebene Datei</h2>
@@ -1895,9 +1896,9 @@
       und einen Pfad die Methoden dieses Namens. Aus einem
       <code class="constant">POP_LINK</code> wird eine Link-Annotation
       (<code class="methodname">PdfDocument<wbr>.add_goto</code> für eine Adresse, die
-      mit <code class="literal">#</code> beginnt, also ein Ziel in diesem Dokument;
+      mit <code class="literal">#</code> beginnt, also ein Sprungziel in diesem Dokument;
       <code class="methodname">PdfDocument<wbr>.add_link</code> für jede andere) und
-      aus einer Marke, die ein Ziel benennt, ein Aufruf von
+      aus einer Marke, die ein Sprungziel benennt, ein Aufruf von
       <code class="methodname">PdfDocument<wbr>.add_<wbr>destination</code>. Die Operationen
       der Herkunftsangaben und alle anderen Marken werden übergangen.
       <code class="function">write_<wbr>outline</code> fügt die Einträge der Gliederung
@@ -1917,7 +1918,7 @@
 </section>
 <section id="dev-layout-fonts" class="section">
 <h2 class="title"><span class="label">13.15. </span>Schriften und Bilder</h2>
-<p class="para"><span id="dev-layout-fonts-indexterm-1" class="indexterm"></span><span id="dev-layout-fonts-indexterm-2" class="indexterm"></span><span id="dev-layout-fonts-indexterm-3" class="indexterm"></span>Eine Momentaufnahme der Merkmale nennt ihre Schriftfamilie mit
+<p class="para"><span id="dev-layout-fonts-indexterm-1" class="indexterm"></span><span id="dev-layout-fonts-indexterm-2" class="indexterm"></span><span id="dev-layout-fonts-indexterm-3" class="indexterm"></span><span id="dev-layout-fonts-indexterm-4" class="indexterm"></span>Eine Momentaufnahme der Merkmale nennt ihre Schriftfamilie mit
       einer Nummer. Diese verweist auf <code class="property">families</code>, und
       dort stehen für jede genannte Familie ihr Name und vier Schriften des
       Dokuments, normal, fett, kursiv und fett kursiv, jede -1, bis sie
@@ -1986,7 +1987,7 @@
       Durchgang gefüllt hat, wird zwischen den Durchgängen von seinen
       Seiten geleert und behält seine Schriften, und ein aufbewahrter
       Builder behält sie für jedes spätere Setzen.</p>
-<p class="para"><span id="dev-layout-fonts-indexterm-4" class="indexterm"></span><code class="function">image_of</code> liest ein Bild, wenn in einem
+<p class="para"><span id="dev-layout-fonts-indexterm-5" class="indexterm"></span><code class="function">image_of</code> liest ein Bild, wenn in einem
       Durchgang zum ersten Mal die Größe seiner Grafik bestimmt wird: Der
       Datei werden ihre Größe in Pixeln und die Auflösung entnommen, die
       sie angibt (einem PDF die Größe seiner Seite), und acht Zahlen
@@ -2195,11 +2196,11 @@
         Fläche beginnt.</p>
 </section>
 <section id="dev-layout-recount" class="section">
-<h3 class="title"><span class="label">13.16.4. </span>Was eine Fläche ihrem Fuß schuldet, wird aus ihren Operationen gezählt: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</h3>
+<h3 class="title"><span class="label">13.16.4. </span>Wie viel Raum eine Fläche ihrem Fuß lassen muss, wird aus ihren Operationen errechnet: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</h3>
 <p class="para"><span id="dev-layout-recount-indexterm-1" class="indexterm"></span>Der Raum, den die Fußnoten einnehmen, wird nie neben den
         Zeilen festgehalten, die sie aufrufen. Er wird aus den
-        <code class="constant">POP_NOTE</code>-Operationen gezählt, die gerade auf
-        der Seite sind, und die Zählung ist nur so gut wie ihr letzter
+        <code class="constant">POP_NOTE</code>-Operationen errechnet, die gerade auf
+        der Seite sind, und die Rechnung ist nur so gut wie ihr letzter
         Lauf. Eine Routine, die Operationen von der Seite abschneidet –
         zurückgenommene Zeilen, eine Überschrift, die mitgeht, eine
         verschobene Tabellenzeile –, ruft nach dem Schnitt
@@ -2546,7 +2547,7 @@
 <td class="entry">eine Tabelle über mehrere Seiten und eine Tabellenzeile in Teilen; Rahmen über das Ende einer Seite hinweg; Flächen fester Größe</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>goto.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>outline.sgml</code></td>
-<td class="entry">die Ziele von Links und die Gliederung</td>
+<td class="entry">die Sprungziele von Links und die Gliederung</td>
 </tr>
 </tbody>
 </table>

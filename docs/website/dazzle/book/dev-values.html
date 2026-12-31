@@ -677,7 +677,7 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
 <p class="para"><span id="dev-values-memory-indexterm-1" class="indexterm"></span>The original frees a value when its collector finds that
       nothing reaches it. This engine has no collector. Memory is
       allocated in regions and a region is given back whole
-      (<a class="xref" href="dev-port.html">Chapter 4</a> says what that means for the whole
+      (<a class="xref" href="dev-port.html#dev-port-memory">Section 4.5</a> says what that means for the whole
       program), so the question "when is this value freed" is the
       question "on which region was it made". There are six answers,
       and a seventh that is a stretch of one of them.</p>
@@ -1038,7 +1038,7 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
         value's own page, so the memo seam is off with it. A run that
         writes a wrong file with the mark and the right one without it
         has named the mechanism; that is the first thing to try.</p>
-<p class="para">Two more variables switch parts of it:
+<p class="para"><span id="dev-values-switches-indexterm-3" class="indexterm"></span><span id="dev-values-switches-indexterm-4" class="indexterm"></span>Two more variables switch parts of it:
         <code class="envar">DAZZLE_<wbr>EVACUATE</code> is the number of pages a span
         may have run on for its result to be carried out, 0 for never;
         <code class="envar">DAZZLE_<wbr>VIEWS</code><code class="literal">=0</code> leaves the view
@@ -1721,7 +1721,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
       what it held, so the run is right until some other allocation
       takes the place. The suites run under
       <code class="envar">SCALY_<wbr>POISON</code> for that reason
-      (<a class="xref" href="dev-testing.html">Chapter 3</a>), and each rule below says what
+      (<a class="xref" href="dev-testing.html#dev-testing-poison">Section 3.11.3</a>), and each rule below says what
       holds it.</p>
 <section id="dev-values-host" class="section">
 <h3 class="title"><span class="label">8.14.1. </span>What a Value Holds Lies on a Page That Lives as Long as the Value</h3>
@@ -1957,7 +1957,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         it at that moment, with
         <code class="methodname">GroveNode<wbr>.make_decl</code> on the
         <code class="literal">host</code> of the primitive that was asked
-        (<a class="xref" href="dev-grove.html">Chapter 6</a> says why they are made on
+        (<a class="xref" href="dev-grove.html#dev-grove-node">Section 6.1</a> says why they are made on
         demand). During a rule that is the evaluation region, and
         inside a frame it is the frame's span.</p>
 <p class="para">So a node that came out of a node list is not known to
@@ -2138,7 +2138,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         <code class="methodname">SelectGen.make</code>, which every maker of
         a lazy list calls. A field added to either is added there, and
         to every call of the one constructor in the same change.
-        <a class="xref" href="dev-port.html">Chapter 4</a> has the rule for the whole
+        <a class="xref" href="dev-port.html#dev-port-positional">Section 4.7.4</a> has the rule for the whole
         port.</p>
 </section>
 <section id="dev-values-shapes" class="section">
@@ -2202,7 +2202,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         that stays the same when a changed document is read again, one
         that counts something else -- keeps a table of its own beside
         the grove and leaves the field alone
-        (<a class="xref" href="dev-grove.html">Chapter 6</a> has the rule on the grove's side,
+        (<a class="xref" href="dev-grove.html#dev-grove-element-index">Section 6.8.1</a> has the rule on the grove's side,
         <a class="xref" href="dev-session.html#dev-session-numbers">Section 15.4</a> what a session does).
         Were the field renumbered under a cache that holds positions,
         <code class="literal">element-<wbr>number</code> would count on from the

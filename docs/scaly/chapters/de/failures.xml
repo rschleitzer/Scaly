@@ -46,7 +46,7 @@ exit status 15</screen>
       in der Reihenfolge, in der sie geschrieben wurden.</para>
     <para><indexterm><primary><code>null</code></primary></indexterm>Der zweite Laufzeitfehler ist eine Referenz, von der es hieß, sie sei da, und die
       nicht da ist. <code>x as ref[T]</code> macht aus einer Referenz, die
-      nichts sein darf, eine, die da ist, und prüft das:</para>
+      nichts sein darf (<xref linkend="types-option"/>), eine, die da ist, und prüft das:</para>
     <programlisting>define Point(var x: int)
 
 function x_of(p: ref[Point]?) returns int
@@ -106,7 +106,7 @@ exit status 3</screen>
           <row>
             <entry>15</entry>
             <entry><computeroutput>Array[]: index out of bounds</computeroutput>, <code>array[]</code> bei einem Array fester Größe, ebenso <code>Vector[]</code> und <code>Slice[]</code> sowie <code>at</code> und <code>put</code> der drei, wie in <computeroutput>Vector.put:</computeroutput></entry>
-            <entry>ein Index außerhalb seines Containers</entry>
+            <entry>ein Index außerhalb seines Containers oder seines Arrays</entry>
             <entry><code>OutOfBounds</code></entry>
           </row>
           <row>
@@ -124,7 +124,7 @@ exit status 3</screen>
           <row>
             <entry>21</entry>
             <entry><computeroutput>Scaly: null unwrapped as ref in</computeroutput></entry>
-            <entry><code>as ref[T]</code> traf auf null oder <code>unwrap()</code> auf eine Option, die nichts ist</entry>
+            <entry><code>as ref[T]</code> traf auf null oder <code>unwrap()</code> auf einen optionalen Wert, der nichts ist</entry>
             <entry><code>NullReference</code></entry>
           </row>
           <row>
@@ -355,8 +355,8 @@ Array[]: index out of bounds (index 3, length 1)
 exit status 15</screen>
       <para>Ein <code>try</code>, das keinen Laufzeitfehler durchlassen darf,
         endet mit einem <code>else</code>.</para>
-      <para><emphasis>Nach einem Zweig, der nicht hinausführt, steht in der
-        Bindung null.</emphasis> Hinter einem abgefangenen Laufzeitfehler oder
+      <para><emphasis>Nach einem Zweig, der nicht hinausführt, geht es mit
+        Nullen weiter.</emphasis> Hinter einem abgefangenen Laufzeitfehler oder
         einem geworfenen Fehler hat die Operation der Bindung des
         <code>try</code> keinen Wert gegeben. Ein Zweig, der zurückkehrt, wie
         der in <code>third_or_zero</code> oben, bekommt das nie zu spüren.
@@ -604,7 +604,7 @@ print "not reached either"</programlisting>
 <screen>$ scaly run taskout.scaly || echo "exit status $?"
 Array[]: index out of bounds (index 3, length 1)
 exit status 15</screen>
-    <para>Zwei Laufzeitfehler gibt es nur mit Tasks und den Kanälen zwischen
+    <para><indexterm><primary>Überlauf</primary><secondary>eines Stacks</secondary></indexterm><indexterm><primary>Deadlock</primary></indexterm>Zwei Laufzeitfehler gibt es nur mit Tasks und den Kanälen zwischen
       ihnen. Ein Task, dessen Rekursion über seinen Stack hinausgeht, beendet
       das Programm mit <computeroutput>fiber stack overflow (guard page
       hit)</computeroutput> (Stacküberlauf eines Fibers, Schutzseite
@@ -622,8 +622,8 @@ exit status 15</screen>
       bemerkt – in der Tabelle der Status heißen sie „nicht abfangbar“ –,
       beenden das Programm, gleich welches <code>try</code> um sie herum steht.
       Und wenn das System das Programm beendet, wird das Programm nicht mehr
-      gefragt. Zwei Wege führen dorthin, die weder C noch das Rechnen mit
-      Zeigern brauchen:</para>
+      gefragt. Zwei Wege dorthin kommen ohne C und ohne das Rechnen mit
+      Zeigern aus:</para>
     <itemizedlist>
       <listitem><para>Das Lesen durch eine <code>ref[T]?</code>, die nichts
         ist, ohne Prüfung. Der Compiler lässt zu, dass eine optionale Referenz
@@ -659,14 +659,14 @@ let more big + 1
 let zero 0.0
 print "`more` and `1.0 / zero`"</programlisting>
 <screen>-9223372036854775808 and inf</screen>
-    <para>Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
+    <para><indexterm><primary>Überlauf</primary><secondary>einer ganzen Zahl</secondary></indexterm>Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
       Ende des Wertebereichs, und ebenso die kleinste Zahl eines Typs, wenn sie
       durch <code>-1</code> geteilt wird; eine Gleitkommadivision durch null
       liefert unendlich.</para>
-    <para><indexterm><primary>Division durch null</primary></indexterm>Eine <emphasis>ganzzahlige</emphasis> Division durch null hat kein
+    <para><indexterm><primary>Division</primary><secondary>durch null</secondary></indexterm>Eine <emphasis>ganzzahlige</emphasis> Division durch null hat kein
       Ergebnis, mit dem es weitergehen könnte; sie ist ein Laufzeitfehler wie
       die aus <xref linkend="failures-stops"/>. Das gilt auch für
-      <code>unwrap()</code> bei einer Option, die nichts ist, und für einen
+      <code>unwrap()</code> bei einem optionalen Wert, der nichts ist, und für einen
       Index, der außerhalb eines Arrays fester Größe liegt:</para>
     <programlisting>function share(total: int, heads: int) returns int
     total / heads
@@ -685,8 +685,8 @@ print "`share(7, 0)`"</programlisting>
 Scaly: integer division by zero in _Z5shareii
 0
 exit status 26</screen>
-    <para>Unbemerkt bleibt ein Zugriff über einen Pointer: Ein
-      <code>pointer[T]</code>, auch einer, der von einem Array genommen ist,
+    <para>Unbemerkt bleibt ein Zugriff über einen Zeiger: Ein
+      <code>pointer[T]</code> (<xref linkend="types-pointers"/>), auch einer, der von einem Array genommen ist,
       weiß nicht, wie viele Elemente hinter ihm liegen, und <code>p[i]</code>
       liest, was dort steht. Ein <code>Slice</code> weiß es und wird
       geprüft.</para>

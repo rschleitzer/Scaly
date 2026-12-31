@@ -296,7 +296,7 @@ p1|2|275|DELETE
       resource table. That is all the server knows of a deletion: a
       read of it answers 410, its versions can still be read, and an id
       that is written again goes on with the next version number
-      (<a class="xref" href="user-rest.html">Chapter 2</a>). Each of the three requests was one
+      (<a class="xref" href="user-rest.html#user-rest-delete">Section 2.6</a>). Each of the three requests was one
       transaction of the database: the resource's row, the copy in the
       history and the search rows are written together or not at
       all.</p>
@@ -555,7 +555,8 @@ b1|1|Hello, fire!</pre>
       <code class="uri"><span class="nb">/f</span>ire</code>; the others are outside it, under
       <code class="uri"><span class="nb">/a</span>dmin</code> and <code class="uri"><span class="nb">/p</span>urgeschema</code>, and answer an
       OperationOutcome of severity <code class="literal">information</code> when
-      they have done their work.</p>
+      they have done their work (<code class="literal">warning</code> for a reseed of
+      which something failed).</p>
 <aside class="warning" role="alert">
 <p class="title">Warning</p>
 <p class="para"><span id="user-databases-upkeep-indexterm-3" class="indexterm"></span>None
@@ -564,7 +565,7 @@ b1|1|Hello, fire!</pre>
         can drop its indexes, purge its deleted data or take a version
         back. The server is meant to stand behind
         something that decides who may ask
-        (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>); let that something keep
+        (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>); let that something keep
         <code class="uri"><span class="nb">/a</span>dmin</code> and <code class="uri"><span class="nb">/p</span>urgeschema</code> to those who look
         after the database.</p>
 </aside>
@@ -599,7 +600,7 @@ b1|1|Hello, fire!</pre>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
               <code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
-<td class="entry">loads the seed data: <a class="xref" href="user-loading.html">Chapter 7</a></td>
+<td class="entry">loads the seed data: <a class="xref" href="user-loading.html#user-loading-seed">Section 7.5</a></td>
 </tr>
 </tbody>
 </table>
@@ -784,7 +785,7 @@ sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type =
         server answers as before -- a search reads whole tables --, so
         this is for a load into a database nobody searches meanwhile;
         what it saved in a small trial is in
-        <a class="xref" href="user-loading.html">Chapter 7</a>. Both requests take the names of
+        <a class="xref" href="user-loading.html#user-loading-long">Section 7.7</a>. Both requests take the names of
         the indexes from the schema the server carries: an index made by
         hand is not theirs.</p>
 </section>

@@ -63,7 +63,7 @@
   <section xml:id="matrices-backprop">
     <title>Backpropagation with Matrices</title>
     <para><indexterm><primary>backpropagation</primary></indexterm>Backwards it works the same way. <indexterm><primary>share of the error</primary></indexterm>In chapter 2 every neuron had,
-      for every point, its share of the error, the error after its sum.
+      for every point, its share of the error, the derivative of the loss by its sum.
       Write these shares one under the other as well, a row for each point
       and a column for each neuron, and they make a matrix <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> the
       size of <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation>: <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> is neuron <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation>'s share of the

@@ -504,8 +504,8 @@ mkp: skipping codegen — no DSSSL engine (the committed generated files stay va
 </section>
 <section id="dev-building-archive" class="section">
 <h2 class="title"><span class="label">2.7. </span>Das Laufzeitarchiv</h2>
-<p class="para"><span id="dev-building-archive-indexterm-1" class="indexterm"></span><span id="dev-building-archive-indexterm-2" class="indexterm"></span>Wenn <b class="command">scalyc</b> ein Programm linkt, setzt
-      es ein Archiv mit auf die Kommandozeile, das das Standardpaket und
+<p class="para"><span id="dev-building-archive-indexterm-1" class="indexterm"></span><span id="dev-building-archive-indexterm-2" class="indexterm"></span>Wenn <b class="command">scalyc</b> ein Programm linkt, nimmt
+      es ein Archiv in die Kommandozeile auf, das das Standardpaket und
       das Laufzeitsystem enthält:
       <code class="filename made">libscaly.a</code>. Es enthält</p>
 <div class="itemizedlist">
@@ -567,7 +567,7 @@ mkp: skipping codegen — no DSSSL engine (the committed generated files stay va
 </div>
 </div>
 <p class="para"><code class="filename">tools/<wbr>cycle.sh</code>
-      (<a class="xref" href="dev-seed.htm">Kapitel 3</a>) legt ein weiteres an, am selben Ort und
+      (<a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Abschnitt 3.4</a>) legt ein weiteres an, am selben Ort und
       auf dieselbe Weise wie der Bootstrap, und das Installationsskript
       <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> legt, wenn es aus dem
       Seed baut, ein optimiertes in das Verzeichnis
@@ -756,14 +756,14 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       deklariert, das in der Liste hinter ihm steht, wird abgelehnt, und
       ein neues Paket bekommt dort seinen Platz. Der Status ist 1, wenn
       ein Paket gescheitert ist. <code class="filename">build.sh</code>,
-      <code class="filename">tools/<wbr>bar.sh</code> und
-      <code class="filename">tools/<wbr>seed.sh</code> führen das Skript aus.</p>
+      <code class="filename">tools/<wbr>bar.sh</code>, <code class="filename">tools/<wbr>seed.sh</code> und
+      <code class="filename">trust/<wbr>check.sh</code> führen das Skript aus.</p>
 <p class="para">Auch ohne die Schnittstellen lässt sich alles kompilieren; jedes
-      Paket wird dann aus seinen Quellen gelesen. Die einzige Stelle, die
-      auf ihnen besteht, ist das Erzeugen des Seeds
+      Paket wird dann aus seinen Quellen gelesen. Nur das Erzeugen des Seeds
+      besteht auf ihnen
       (<code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code> in
-      <code class="filename">tools/<wbr>seed.sh</code>,
-      <a class="xref" href="dev-seed.htm">Kapitel 3</a>).</p>
+      <code class="filename">tools/<wbr>seed.sh</code> und <code class="filename">trust/<wbr>check.sh</code>,
+      <a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Abschnitt 3.8.10</a>).</p>
 </section>
 <section id="dev-building-windows" class="section">
 <h2 class="title"><span class="label">2.11. </span>Windows</h2>
@@ -994,7 +994,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Dateien, und heraus kommt womöglich ein Compiler, der aus beiden
         gemischt ist. Auf einem Rechner läuft also immer nur ein Build,
         und eine zweite Arbeitskopie wartet. Anders ist es mit der
-        Objektdatei, die ein einzelner Kompiliervorgang auf dem Weg zu
+        Objektdatei, die eine einzelne Kompilierung auf dem Weg zu
         einem Programm schreibt: In ihrem Namen steht die Prozessnummer
         des Compilers.</p>
 </section>
@@ -1010,7 +1010,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Warnungen des Linkers herausfiltert: Ohne das Entfernen bliebe,
         wenn sich die Quellen nicht kompilieren lassen, der Compiler des
         letzten Laufs dort liegen, wo die Suiten suchen, und jede Suite
-        wäre bestanden, mit einem Compiler, der von der Änderung nichts
+        gelänge, mit einem Compiler, der von der Änderung nichts
         weiß. An diese Regel hält sich auch jeder neue Schritt
         eines Build-Skripts, der ein Ergebnis schreibt: zuerst entfernen,
         danach prüfen.</p>
@@ -1183,7 +1183,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         ebenso.</p>
 <p class="para">Der Compiler läuft nicht blind an das Ende seines Stacks. Der
         Planner prüft auf jeder Ebene, wie viel er verbraucht hat, und
-        jenseits von vier Fünfteln der Grenze beendet er das Kompilieren
+        jenseits von vier Fünfteln der Grenze beendet er die Kompilierung
         mit Status 17 und sagt, was zu tun ist. Die Variable
         <code class="envar">SCALYC_<wbr>STACK_<wbr>BUDGET</code> legt diese Schwelle in Bytes
         fest. Eine Datei der Suite <code class="filename">tests/<wbr>regress/</code>
@@ -1258,7 +1258,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         gibt dieses Verzeichnis an jeden Compiler weiter, den es startet,
         und dieser sucht dann dort das Laufzeitarchiv; aus diesem Grund
         hebt <code class="filename">tests/<wbr>platform.sh</code>, das die
-        Testskripte der Suiten einlesen, den Export der Variablen
+        Laufskripte der Suiten einlesen, den Export der Variablen
         auf.</p>
 <p class="para">Git Bash schreibt ein Argument, das mit einem Schrägstrich
         beginnt, in einen Windows-Pfad um, bevor ein natives Programm es
@@ -1278,7 +1278,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         Programm, das es gerade gelinkt hat, und was übrig bleibt, ruft
         sich selbst auf.</p>
 <p class="para">Die beiden bekommen deshalb verschiedene Namen. Das Skript, mit
-        dem dazzle sein Kommando für seine Suiten baut
+        dem dazzle seinen Befehl für seine Suiten baut
         (<code class="literal">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code> dort), linkt
         <code class="filename made">dazzle-<wbr>native.exe</code> neben ein
         Skript <code class="filename made">dazzle</code>. Hier sichert kein
@@ -1289,11 +1289,12 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
 <h2 class="title"><span class="label">2.13. </span>Was den Build sichert</h2>
 <p class="para">Ein Build hat keine eigene Suite; ihn sichert, was mit seinen
       Ergebnissen geschieht. Der Lauf aller Suiten,
-      <code class="filename">tools/<wbr>bar.sh</code>, beginnt mit vier der Skripte
+      <code class="filename">tools/<wbr>bar.sh</code>, beginnt mit fünf der Skripte
       nacheinander – <code class="filename">mkp</code>,
       <code class="filename">tools/<wbr>bootstrap.sh</code>,
       <code class="filename">tools/<wbr>seed.sh</code>,
-      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> –, bevor
+      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>,
+      <code class="filename">tools/<wbr>interfaces.sh</code> –, bevor
       irgendeine Suite läuft
       (<a class="xref" href="dev-testing.htm">Kapitel 4</a>, <a class="xref" href="dev-seed.htm">Kapitel 3</a>): Ist
       ein Skript dieses Kapitels kaputt, bleibt der Lauf dort stehen.

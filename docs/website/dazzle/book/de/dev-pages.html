@@ -126,7 +126,7 @@
       aller Seiten hintereinander, jede mit <code class="constant">POP_SIZE</code>
       Zahlen: die Art, x, y und sechs Operanden, deren Bedeutung von der
       Art abhängt. <code class="function">write_<wbr>pages</code> macht daraus die
-      Inhaltsströme eines PDF, <code class="function">write_<wbr>canvas</code> macht
+      Inhaltsstreams eines PDF, <code class="function">write_<wbr>canvas</code> macht
       daraus JSON. Keine der beiden fragt dann noch den Baum, das Dokument
       oder das Stylesheet nach irgendetwas. Was eine Seite über diese drei
       angibt, kam in ihre Operationen oder in Tabellen daneben, während
@@ -406,11 +406,11 @@
             (<code class="literal">[x, y, width, height]</code>, mit dem Nullpunkt
             links unten, wie PDF ihn hat) und den
             <code class="literal">content</code> dieser Seite, den dekodierten
-            Inhaltsstrom als Zeichenkette, in der jedes Byte das Zeichen
+            Inhaltsstream als Zeichenkette, in der jedes Byte das Zeichen
             mit seinem Code ist (<code class="function">json_bytes</code>):
             <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> zeichnet sie ohne
-            ein Leseprogramm für PDF. Verlangt die Datei, dass ein
-            Leseprogramm diese Seite gedreht zeigt (mit
+            einen PDF-Reader. Verlangt die Datei, dass ein
+            Reader diese Seite gedreht zeigt (mit
             <code class="literal"><span class="nb">/R</span>otate</code>), so hat <code class="literal">form</code>
             als letztes Mitglied <code class="literal">turn</code>, die Grade im
             Uhrzeigersinn: 90, 180 oder 270. <code class="literal">box</code> und
@@ -754,7 +754,8 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
 <td class="entry">paragraph</td>
 <td class="entry"><code class="literal">d</code> minus eins: das Element, für das
               der Absatz der Zeile erzeugt wurde, über
-              <code class="function">says</code>; -1, wenn es keines gibt</td>
+              <code class="function">says</code>
+              (<a class="xref" href="dev-pages.html#dev-pages-says">Abschnitt 14.14.3</a>); -1, wenn es keines gibt</td>
 </tr>
 <tr class="row"><td class="entry">7</td>
 <td class="entry">again</td>
@@ -828,7 +829,7 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
       wurde, und ist nicht noch einmal gesetzt. Auch eine Zeile, die noch
       einmal gesetzt ist, kann ein Element nennen: Der Tabellenkopf auf der
       Seite, auf der die Tabelle weitergeht, endet mit
-      <code class="literal">22,1</code>, dem Absatz einer Zelle.</p>
+      <code class="literal">22,1</code>, nennt also den Absatz einer Zelle.</p>
 <section id="dev-pages-runs" class="section">
 <h3 class="title"><span class="label">14.6.1. </span>Ein Textlauf wird nach der Herkunft seiner Zeichen aus einer
         Textoperation herausgeschnitten</h3>
@@ -1181,7 +1182,7 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
       braucht das für
       <code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code> und für
       <code class="option"><span class="nb">--l</span>ocations</code>. Und <code class="function">write_<wbr>pages</code>
-      legt ein benanntes Ziel des PDF an die Marke eines Elements, zu dem ein
+      legt ein benanntes Sprungziel des PDF an die Marke eines Elements, zu dem ein
       Link führt. Eine Marke wird deshalb mit und ohne Herkunftsangaben
       erzeugt, und nur ihr Eintrag in <code class="literal">marks</code> hängt von der
       Option ab. Das gilt auch für die Marke, die
@@ -1199,7 +1200,7 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
       wird.</p>
 <p class="para">Die Zeile, in der eine Fußnote aufgerufen wird, enthält ein
       <code class="constant">POP_NOTE</code>. Es gehört dem Umbruch: Es geht dorthin,
-      wohin die Zeile geht, und was eine Seite ihrem Fuß schuldet, wird
+      wohin die Zeile geht, und was eine Seite an ihrem Fuß unterbringen muss, wird
       anhand der <code class="constant">POP_NOTE</code> unter ihren Operationen gezählt.
       Geschrieben wird keine Seite mit ihm. <code class="function">emit_page</code>
       lässt es weg und legt mit den Herkunftsangaben an seine Stelle ein
@@ -1312,8 +1313,8 @@ $ <kbd class="userinput">grep -o '\["link"[^]]*\]' a.json</kbd>
       <code class="literal">#e:<span class="nb">-1</span></code>.</p>
 <p class="para">Im PDF ist dieselbe Operation eine Link-Annotation:
       <code class="function">write_<wbr>pages</code> macht aus einem Ziel, das mit
-      <code class="literal">#</code> beginnt, einen Sprung zu einem benannten Ziel und
-      legt dieses benannte Ziel dorthin, wo die Marke des Elements steht
+      <code class="literal">#</code> beginnt, einen Sprung zu einem benannten Sprungziel und
+      legt dieses dorthin, wo die Marke des Elements steht
       (<code class="property">link_targets</code>,
       <code class="function">destination_name</code>). Schon der Bauart nach führt ein
       Link also in beiden Ausgaben an dieselbe Stelle.</p>

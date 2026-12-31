@@ -97,7 +97,7 @@ Allocation: region, this function's own region; released when it returns.</progr
         rename will change before it is applied.</para>
       <para><indexterm><primary>outline</primary></indexterm>For a file it gives the outline — functions and procedures,
         definitions with their methods — and the ranges an editor folds;
-        for the workspace, the symbols by name. It says which construct
+        for the workspace, the symbols by name. <indexterm><primary>call hierarchy</primary></indexterm>It says which construct
         surrounds a place, so that an editor can widen a selection step by
         step, and it answers the questions of a call hierarchy: who calls
         a routine, and what a routine calls.</para>
@@ -292,7 +292,7 @@ Allocation: region, this function's own region; released when it returns.</progr
           </tbody>
         </tgroup>
       </informaltable>
-      <para>The compiler's errors in the output of a task go to the
+      <para><indexterm><primary>problem matcher</primary></indexterm>The compiler's errors in the output of a task go to the
         <guilabel>Problems</guilabel> panel: the extension brings the
         problem matcher <literal>$scaly</literal>, which reads lines of the
         form

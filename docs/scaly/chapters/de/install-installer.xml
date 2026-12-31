@@ -77,7 +77,10 @@ sh install.sh</programlisting>
         <para>Es sieht sich das System an. Bei jedem anderen System als
           macOS und Linux endet es, ebenso auf einem Rechner, der weder
           <command>curl</command> noch <command>wget</command> hat oder dem
-          <command>tar</command> fehlt.</para>
+          <command>tar</command> fehlt. Auch auf einem Mac mit
+          Intel-Prozessor endet es, sofern nicht
+          <envar>SCALY_VERSION</envar> oder <envar>SCALY_FROM_SEED</envar>
+          angegeben ist (<xref linkend="install-installer-stops"/>).</para>
       </listitem>
       <listitem>
         <para>Es zeigt die Lizenz und fragt
@@ -306,13 +309,12 @@ tls</screen>
           <row>
             <entry><filename role="made">cache/</filename></entry>
             <entry>kompilierte Pakete und ihre Schnittstellen, erzeugt, wenn
-              ein Programm ein Paket zum ersten Mal benutzt; den Anfang
-              macht die Prüfung des Installationsskripts.
+              ein Programm ein Paket zum ersten Mal benutzt.
               <envar>SCALY_CACHE</envar> nennt eine andere Stelle.</entry>
           </row>
           <row>
             <entry><filename role="made">packages/</filename></entry>
-            <entry>aus git-Repositorys geholte Pakete, jedes unter dem Namen
+            <entry>aus Git-Repositorys geholte Pakete, jedes unter dem Namen
               seines Hosts. <envar>SCALY_PACKAGES</envar> nennt eine andere
               Stelle.</entry>
           </row>
@@ -754,9 +756,9 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           kein <command>tar</command>.</para>
       </listitem>
       <listitem>
-        <para>Der Rechner ist ein Mac mit Intel-Prozessor
+        <para><indexterm><primary>Rosetta</primary></indexterm>Der Rechner ist ein Mac mit Intel-Prozessor
           (<xref linkend="install-what-systems"/>), oder die Shell läuft auf
-          einem Mac mit Apple Silicon als Intel-Programm unter Rosetta: Die
+          einem Mac mit Apple-Chip als Intel-Programm unter Rosetta: Die
           Meldung enthält die Zeile, die stattdessen einzugeben ist.</para>
       </listitem>
       <listitem>

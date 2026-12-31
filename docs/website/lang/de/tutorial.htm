@@ -147,8 +147,8 @@ Hello, World!</pre>
         <kbd class="userinput">scaly test hello<wbr>.scaly</kbd> führt die Tests der
         Datei aus: jede Funktion oder Prozedur, deren Name
         <code class="literal">test</code> ist oder mit <code class="literal">test_</code> beginnt
-        und die keine Argumente nimmt und einen <code class="code">int</code> liefert, 0 für
-        bestanden (<a class="xref" href="testing.htm">Kapitel 10</a>).</p>
+        und die keine Argumente nimmt und einen <code class="code">int</code> liefert, 0, wenn
+        der Test gelingt (<a class="xref" href="testing.htm">Kapitel 10</a>).</p>
 <p class="para">Das ist der ganze Kreislauf aus Bearbeiten, Kompilieren und
         Ausführen. Von hier an kommen nur noch interessantere Dinge zwischen
         die geschweiften Klammern.</p>
@@ -202,9 +202,11 @@ scaly&#62; :quit</pre>
         <span class="guimenuitem">Install from VSIX…</span> (aus VSIX installieren …)
         und dann die heruntergeladene Datei.</p>
 <p class="para">Die Erweiterung startet <b class="command">scalyls</b> über Ihren
-        <code class="envar">PATH</code>; installieren Sie deshalb zuerst die Toolchain
+        <code class="envar">PATH</code> oder von dort, wohin das Installationsskript ihn legt;
+        installieren Sie deshalb zuerst die Toolchain
         (<a class="xref" href="tutorial.htm#tut-install">Abschnitt 2.1.1</a>). Lief VS Code schon, als Sie die
-        Toolchain installiert haben, dann starten Sie es neu (nicht nur das
+        Toolchain installiert haben, und findet es sie nicht, dann starten
+        Sie es neu (nicht nur das
         Fenster), damit sein Prozess den geänderten <code class="envar">PATH</code>
         übernimmt. <span id="tut-vscode-extension-indexterm-2" class="indexterm"></span><span id="tut-vscode-extension-indexterm-3" class="indexterm"></span>Liegt das Programm des Sprachservers an einem
         ungewöhnlichen Ort, dann tragen Sie diesen in der Einstellung
@@ -250,7 +252,7 @@ if d = 42
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Umbenennen</em> (<kbd class="keycap">F2</kbd>) – benennt
             ein Symbol überall um, wo es benutzt wird, und berücksichtigt dabei
-            verdeckte Namen.</p>
+            verdeckte Namen (<a class="xref" href="editors.htm#editors-server-navigation">Abschnitt 11.1.3</a>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Gliederung und Symbole</em> – die Ansicht
             Outline (Gliederung) und
@@ -487,11 +489,11 @@ else
         den Rumpf von <code class="code">area</code> und hält bei <code class="code">var result w *
         h</code> an.</p>
 <p class="para">Der Bereich <span class="guilabel">Call Stack</span> (Aufrufstack; unten
-        links in der Ansicht Run and Debug) führt jetzt zwei Frames auf – oben
+        links in der Ansicht Run and Debug) führt jetzt zwei Stackrahmen auf – oben
         <code class="code">area</code> und darunter <code class="code">main</code> – und zeigt damit
-        genau, wie Sie hierhergekommen sind. Klicken Sie auf einen Frame, um
+        genau, wie Sie hierhergekommen sind. Klicken Sie auf einen Stackrahmen, um
         den Bereich <span class="guilabel">Variables</span> und den Editor auf den
-        Kontext dieses Frames umzuschalten: Wählen Sie <code class="code">main</code> aus,
+        Kontext dieses Stackrahmens umzuschalten: Wählen Sie <code class="code">main</code> aus,
         dann sehen Sie wieder <code class="code">width</code> und <code class="code">height</code>; bei
         <code class="code">area</code> sehen Sie dessen lokale Bindung <code class="code">result</code>
         (ihr ist hier noch kein Wert zugewiesen, so wie es im vorigen Beispiel
@@ -573,7 +575,7 @@ Hi, Grace!</pre>
 </section>
 <section id="tut-vscode-limits" class="section">
 <h3 class="title"><span class="label">2.2.10. </span>Was der Debugger zeigt</h3>
-<p class="para">Für den Stackframe, der gerade ausgewählt ist, gilt:</p>
+<p class="para">Für den Stackrahmen, der gerade ausgewählt ist, gilt:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><span id="tut-vscode-limits-indexterm-1" class="indexterm"></span>Haltepunkte greifen bei Anweisungen auf oberster Ebene, bei
@@ -665,7 +667,8 @@ Hi, Grace!</pre>
 </ol>
 </div>
 <p class="para"><span id="tut-windows-vscode-extension-indexterm-4" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-5" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-6" class="indexterm"></span>Die Scaly-Erweiterung startet <b class="command">scalyls</b> und
-          <b class="command">scaly</b> über Ihren <code class="envar">PATH</code>; liegen die
+          <b class="command">scaly</b> über Ihren <code class="envar">PATH</code> oder von dort, wohin
+          das Installationsskript sie legt; liegen die
           beiden an einem ungewöhnlichen Ort, dann tragen Sie diesen in den
           Einstellungen <code class="code">scaly<wbr>.server.path</code> und
           <code class="code">scaly<wbr>.tool.path</code> ein.</p>
@@ -879,7 +882,7 @@ else
 </li>
 <li class="listitem"><p class="para"><span id="tut-windows-vscode-callstack-indexterm-1" class="indexterm"></span>Der Bereich <span class="guilabel">Call Stack</span>, in der Ansicht
               <span class="guilabel">Run and Debug</span> unter
-              <span class="guilabel">Variables</span>, führt zwei Frames auf: oben
+              <span class="guilabel">Variables</span>, führt zwei Stackrahmen auf: oben
               <code class="code">area</code>, darunter <code class="code">main</code>, beide mit dem Namen
               des Programms davor
               (<samp class="computeroutput">rectangle.exe!</samp>). Klicken Sie auf
@@ -1095,7 +1098,7 @@ for name in os.arguments()
 <p class="para">Die Erweiterung findet <b class="command">scaly</b> und
           <b class="command">scalyls</b> über Ihren <code class="envar">PATH</code>, sonst dort,
           wohin das Installationsskript sie gelegt hat. Liegen sie woanders,
-          dann tragen Sie ihre Pfade unter <span class="guimenu">Tools</span> (Werkzeuge)
+          dann tragen Sie ihre Pfade unter <span class="guimenu">Tools</span> (Extras)
           &#62; <span class="guimenuitem">Options</span> (Optionen) &#62;
           <span class="guimenuitem">Scaly</span> ein.</p>
 </section>
@@ -1375,7 +1378,7 @@ for name in os.arguments()
               <code class="filename">sums.scaly</code> hinzu. <span id="tut-windows-vs-test-indexterm-1" class="indexterm"></span><span id="tut-windows-vs-test-indexterm-2" class="indexterm"></span>Ein Test ist eine Funktion, deren Name <code class="code">test</code>
               ist oder mit <code class="code">test_</code> beginnt und die keine Argumente
               nimmt und einen <code class="code">int</code> liefert: 0, wenn der Test
-              bestanden ist, jeden anderen Wert, wenn er fehlschlägt. Der dritte
+              gelingt, jeden anderen Wert, wenn er fehlschlägt. Der dritte
               Test schlägt mit Absicht fehl:</p>
 <pre class="programlisting">
 <code>function add(a: int, b: int) returns int
@@ -1397,7 +1400,7 @@ function test_wrong() returns int
 <li class="listitem"><p class="para">Klicken Sie auf <span class="guibutton">Run All Tests</span> (alle
               Tests ausführen), das doppelte Dreieck in der Leiste des Test
               Explorers. <code class="code">test_add</code> und <code class="code">test_zero</code>
-              sind bestanden und werden grün; <code class="code">test_wrong</code> schlägt
+              gelingen und werden grün; <code class="code">test_wrong</code> schlägt
               fehl und wird rot. Klicken Sie auf diesen Test: Im Bereich darunter steht
               <samp class="computeroutput">(answered 1)</samp> (hat 1
               geliefert).</p>
@@ -1405,7 +1408,7 @@ function test_wrong() returns int
 <li class="listitem"><p class="para">Doppelklicken Sie auf <code class="code">test_wrong</code>, um im Editor zu
               dem Test zu gehen. Ändern Sie die <code class="code">3</code> in
               <code class="code">2</code>, speichern Sie und führen Sie den Test noch einmal
-              aus: Jetzt ist er bestanden.</p>
+              aus: Jetzt gelingt er.</p>
 </li>
 </ol>
 </div>
@@ -1453,7 +1456,7 @@ function test_wrong() returns int
 <h2 class="title"><span class="label">2.4. </span>Eine Rundreise durch Scaly</h2>
 <p class="para">Dieser Abschnitt führt mit kleinen, vollständigen Programmen schnell
       durch die Sprache. Wenn hier etwas nicht ganz erklärt wird, keine Sorge –
-      der Rest dieser Spezifikation behandelt jede Möglichkeit der Sprache
+      der Rest dieses Buchs behandelt jede Möglichkeit der Sprache
       ausführlich, und jeder Teil der Rundreise verweist auf das passende
       Kapitel. Jedes Programm gibt aus, was es berechnet; <code class="code">print</code> <span id="tut-tour-indexterm-1" class="indexterm"></span>schreibt
       eine Zeile:</p>
@@ -1671,7 +1674,7 @@ if b.area() = 12
         geschrieben hat, ist nur eine Zeile entfernt:</p>
 <pre class="programlisting fragment">
 <code>package json 0.1.3 "github.com/someone/json"</code></pre>
-<p class="para"><b class="command">scaly</b> <span id="tut-modules-indexterm-4" class="indexterm"></span>holt es aus diesem git-Repository, wenn das
+<p class="para"><b class="command">scaly</b> <span id="tut-modules-indexterm-4" class="indexterm"></span>holt es aus diesem Git-Repository, wenn das
         Programm zum ersten Mal ausgeführt, getestet oder gebaut wird; und
         <kbd class="userinput">scaly install</kbd> baut die Programme, die ein solches
         Paket anbietet, und nimmt sie in Ihren <code class="envar">PATH</code> auf. Um
@@ -1722,7 +1725,7 @@ choose result
       (Division durch null nicht möglich) aus – die Union macht aus dem
       Fehlschlag einen Wert, den Sie behandeln müssen, und keinen Absturz, den
       Sie vergessen können.</p>
-<p class="para">Die Einzelheiten liefert von hier an der Rest dieser Spezifikation:
+<p class="para">Die Einzelheiten liefert von hier an der Rest dieses Buchs:
       die lexikalischen Regeln (<a class="xref" href="lexical.htm">Kapitel 15</a>), das vollständige
       Modell der Ausdrücke (<a class="xref" href="expressions.htm">Kapitel 19</a>) und das Typsystem
       (<a class="xref" href="types.htm">Kapitel 16</a>) mit Generics und der Speicherverwaltung in

@@ -340,7 +340,7 @@
       <varlistentry>
         <term><literal>posix</literal></term>
         <listitem>
-          <para>Four legs, one a system, none stopped by another's
+          <para>Three legs, one a system, none stopped by another's
             failure. On macOS a leg installs LLVM and Zstandard with
             Homebrew and runs <filename>tools/make-bindist.sh</filename>;
             on Linux the runner only lends docker to
@@ -483,7 +483,10 @@
           where its programs do not start, or with
           <envar>SCALY_FROM_SEED</envar> set to 1, it builds the three
           programs and the runtime archive from the seed, with the LLVM
-          and the C compiler of the machine. That route is the recipe of
+          and the C compiler of the machine; on a Mac with an Intel
+          processor it ends instead, unless a version is named or that
+          variable is set (<xref linkend="install-what-systems"/>).
+          That route is the recipe of
           <filename>tools/build-from-seed.sh</filename> written a second
           time (<xref linkend="dev-release-must-route"/>).
           <filename>docs/website/install.ps1</filename> has no such
@@ -796,7 +799,7 @@
         <filename>tools/make-bindist-linux.sh</filename> then reads
         which glibc the programs ask for; the workflow runs the
         x86-64 compiler on an emulated processor of the lowest level
-        promised; the Macs' legs run on the runners the table of
+        promised; the Mac's leg runs on the runner the table of
         <xref linkend="dev-release-what"/> names.</para>
       <para>Built on a newer system, an archive is made without a
         message and starts on nothing older; the installer then falls
@@ -881,7 +884,7 @@
 
     <section xml:id="dev-release-must-checked">
       <title>What Cannot Be Checked Is Not Installed</title>
-      <para><indexterm><primary>checksums</primary><secondary>an archive without one is not installed</secondary></indexterm><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm>Both installers hold every archive against the checksums of
+      <para><indexterm><primary>checksums</primary></indexterm><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm>Both installers hold every archive against the checksums of
         its version, and everything that keeps them from it ends them:
         the list cannot be fetched, whatever the reason; what came is
         not a list; the archive has no line in it; the machine has no
@@ -898,8 +901,8 @@
         beside them. A new way to fetch something, or a new thing
         fetched, goes through the same check.
         <filename>tests/install/checks.sh</filename> holds the shell
-        installer to it, <filename>tests/install/run-windows.sh</filename>
-        the other.</para>
+        installer to it, <filename>tests/install/checks-windows.sh</filename>
+        and <filename>tests/install/run-windows.sh</filename> the other.</para>
     </section>
 
     <section xml:id="dev-release-must-commit">

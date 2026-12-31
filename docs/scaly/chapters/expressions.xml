@@ -99,7 +99,7 @@
       is refused by the compiler. The smallest number of a type divided by
       <literal>-1</literal> has no place in the type and wraps around to
       itself, its remainder is 0. The same holds for each lane of a
-      vector, and it holds on every target.</para>
+      vector (<xref linkend="scaling-lanes"/>), and it holds on every target.</para>
   </section>
 
   &generated-expressions;

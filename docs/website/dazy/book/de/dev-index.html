@@ -44,7 +44,7 @@
 <li class="section"><a href="dev-index.html#dev-index-runs"><span class="label">16.6.5. </span>Ein Teil wird durch eine einzige Methode aus seinen Stücken geschrieben, und ein Befehl, der Stichwörtern einen neuen Wortlaut gibt, reicht die Stücke weiter</a></li>
 <li class="section"><a href="dev-index.html#dev-index-one-step"><span class="label">16.6.6. </span>Ein Befehl ist ein Schritt des Verlaufs, und einer, der scheitert, nimmt nur zurück, was er ausgeführt hat</a></li>
 <li class="section"><a href="dev-index.html#dev-index-valid"><span class="label">16.6.7. </span>Jeder Zustand zwischen zwei Schritten ist gültig: Teile gehen vom Ende her und kommen vom Anfang her</a></li>
-<li class="section"><a href="dev-index.html#dev-index-host"><span class="label">16.6.8. </span>Was in einem Stichwort ist, wird als Host geschrieben; das Stichwort selbst kommt und geht als Autor</a></li>
+<li class="section"><a href="dev-index.html#dev-index-host"><span class="label">16.6.8. </span>Was in einem Stichwort steht, wird als Host geschrieben; das Stichwort selbst wird als Autor angelegt und entfernt</a></li>
 <li class="section"><a href="dev-index.html#dev-index-before"><span class="label">16.6.9. </span>Ein Stichwort wird von der Stelle aus wiedergefunden, an die die Schreibmarke gestellt wurde, als sie zu ihm gebracht wurde</a></li>
 <li class="section"><a href="dev-index.html#dev-index-switch"><span class="label">16.6.10. </span>Der Schalter, der die Stichwörter zeigt, ist eine Definition neben dem Stylesheet, nie ein geschriebenes Stylesheet</a></li>
 <li class="section"><a href="dev-index.html#dev-index-same-object"><span class="label">16.6.11. </span>Das Stichwortverzeichnis ist dasselbe Objekt, solange sich an den Stichwörtern nichts geändert hat</a></li>
@@ -125,7 +125,7 @@
               Stichwort eingeordnet wird, die Ordnung zweier
               Stichwörter, und welche Stichwörter zusammen einen
               einzigen Eintrag bilden</td>
-<td class="entry">die Satzmaschine (<a class="xref" href="dev-print.html">Kapitel 21</a>)</td>
+<td class="entry">die Satzmaschine (<a class="xref" href="dev-print.html#dev-print-index">Abschnitt 21.9</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -186,8 +186,8 @@
       der Teil, wie er geschrieben ist, ohne die Attribute seines
       Markups; hat er kein Markup, ist es sein Text
       (<code class="function">shape_of</code>);
-      <code class="function">mark_of</code> nennt das eine Element, das um den
-      ganzen Teil liegt, wenn es eines gibt. Ein gelesener Teil hat
+      <code class="function">mark_of</code> nennt das eine Element, mit dem der Name
+      in einem Teil ausgezeichnet ist, wenn es eines gibt. Ein gelesener Teil hat
       außerdem <code class="property">wraps</code>, die Elemente um seinen Text,
       wenn er aus einem einzigen Stück besteht, und null, wenn er aus
       mehreren besteht: eine ältere Form, die noch gelesen wird, wenn ein Teil
@@ -207,7 +207,7 @@
   wrong,            <span class="c">// the kinds of what is wrong with it</span>
   part, shapes }    <span class="c">// its own text as a term writes it; the ways its terms do</span></code></pre>
 <p class="para">Ein Haupteintrag, der nur Untereinträge hat, ist eine Zeile
-      ohne eigene Stichwörter. <code class="function">index_of</code> antwortet
+      ohne eigene Stichwörter. <code class="function">index_of</code> antwortet mit
       <code class="literal">{ lines, wrong, counts, terms, by_letters }</code>;
       ein Eintrag von <code class="property">wrong</code> ist
       <code class="literal">{ kind, line, said }</code>, mit
@@ -219,7 +219,7 @@
       für jeden Platz), den Platz eines jeden Buchstabens unter denen, die
       sich diesen Platz teilen (der einfache Buchstabe vor dem mit
       diakritischem Zeichen), ob er klein oder groß ist, die
-      Sonderzeichen des Textes und die Überschrift, unter der der Text
+      Sonderzeichen des Texts und die Überschrift, unter der der Text
       steht. Zwei Schlüssel werden in
       dieser Reihenfolge verglichen
       (<code class="function">keys_compared</code>); die Sonderzeichen
@@ -313,7 +313,7 @@
       Anker dorthin, wo der Fokus ist, und setzt die Seiten oder lässt
       sie veraltet stehen, wenn schon ein anderer Befehl wartet
       (<code class="property">hurry</code>). Die Regeln, die sie einhält, sind
-      <a class="xref" href="dev-index.html#dev-index-one-step">Abschnitt 16.6.6</a> und die drei Abschnitte, die
+      <a class="xref" href="dev-index.html#dev-index-one-step">Abschnitt 16.6.6</a> und die zwei Abschnitte, die
       darauf folgen.</p>
 </section>
 <section id="dev-index-walk" class="section">
@@ -331,11 +331,11 @@
       Namens) oder <em class="emphasis">Wörter</em> (ein Begriff: Gesucht
       werden ganze Wörter hintereinander, jedes in den Formen, die
       <code class="function">forms_of</code> aus ihm bildet, und nicht dort, wo
-      der Text einen Namen auszeichnet). Die Funktion antwortet null,
+      der Text einen Namen auszeichnet). Die Funktion antwortet mit null,
       wenn der Haupteintrag nichts hat, wonach sich suchen ließe, also
       nur aus Sonderzeichen besteht. <code class="function">stands</code> findet
       die Stellen im Text eines Absatzes und bekommt dazu eine Funktion, die sagt, ob
-      ein Offset dieses Textes in einem Element eines Namens liegt.
+      ein Offset dieses Texts in einem Element eines Namens liegt.
       Für eine Zeile unter einem Haupteintrag findet die Funktion eine
       Stelle je Satz: die, an der der Haupteintrag steht, wenn im selben
       Satz auch jedes aussagekräftige Wort aus dem eigenen Wortlaut der
@@ -361,7 +361,7 @@
       Stichwörter und
       <code class="property">skip</code> für das, was kein Stichwort bekommt:
       eine Überschrift, Text, der seine Zeilen behält, und das, was im
-      <code class="tag">info</code> eines Textes über ihn gesagt wird. Ein
+      <code class="tag">info</code> eines Texts über ihn gesagt wird. Ein
       <em class="emphasis">Rahmen</em> ist ein Element, wie es gelesen
       wurde: seine Nummer in der Reihenfolge des Dokuments, sein Name,
       sein Elternelement, wie viele Einheiten es enthält, seine ID,
@@ -400,8 +400,8 @@
 <h2 class="title"><span class="label">16.5. </span>Das Bedienfeld und die Karte</h2>
 <p class="para"><span id="dev-index-panel-indexterm-1" class="indexterm"></span><code class="function">index_<wbr>panel</code> bekommt ein Element, den
       Editor, die Ansicht und das Array der Funktionen, die die Seite
-      nach jedem Befehl aufruft, und füllt das Element mit einem Feld, um
-      im Stichwortverzeichnis zu suchen, den Zahlen, der Liste, der Leiste
+      nach jedem Befehl aufruft, und füllt das Element mit einem
+      Suchfeld für das Stichwortverzeichnis, den Zahlen, der Liste, der Leiste
       und der Liste des Gangs und einer Zeile, die sagt, was getan
       wurde. Die Funktion antwortet mit einem Objekt, das enthält, was
       die Schaltflächen und Tasten der Seite aufrufen:
@@ -522,7 +522,7 @@
         eine Art einem Leser sagt, steht für das Bedienfeld in
         <code class="constant">WRONG</code> und für das Skript im Dictionary
         <code class="literal">said</code> seiner Funktion
-        <code class="function">main</code>.</p>
+        <code class="function">summary</code>.</p>
 <p class="para">Der Test prüft <code class="function">wrong_<wbr>lines</code> eines Buchs
         mit jedem Fall an dem, was das Skript mit
         <code class="option"><span class="nb">--w</span>rong</code> ausgibt (die Art, einen Tabulator und
@@ -572,7 +572,7 @@
         Autor in der Anwendung geht, eine andere als die, die das
         Skript für dasselbe Buch ausgibt.
         <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> prüft die Formen
-        eines Wortes, einen Begriff, einen Namen und eine Zeile unter
+        eines Worts, einen Begriff, einen Namen und eine Zeile unter
         einem Haupteintrag für sich, und dann ein Buch mit jedem Fall
         (ein Bereich, eine Zone, eine Fußnote, ein Listing, was über
         das Buch gesagt wird): Für fünf Einträge werden die Stellen, die
@@ -716,7 +716,7 @@
         Stelle durch jeden Schritt mitführt, liest sie zurück, sobald
         der Anfang angelegt ist, und vergisst sie. Das Fach ist 7
         (<code class="constant">TO</code>); <code class="constant">FROM</code>, 6, ist
-        daneben benannt. Der Editor hat die Fächer 0 bis 3 (<a class="xref" href="dev-session.html">Kapitel 7</a>), und wer ein weiteres Fach braucht,
+        daneben benannt. Der Editor hat die Fächer 0 bis 3 (<a class="xref" href="dev-session.html#dev-session-places">Abschnitt 7.2</a>), und wer ein weiteres Fach braucht,
         nimmt weder 6 noch 7.</p>
 <p class="para">Der Name eines Bereichs wird aus dem Text gebildet, unter
         dem er eingeordnet ist (<code class="literal">ix.second-<wbr>items</code>),
@@ -725,7 +725,7 @@
         Namens findet.</p>
 </section>
 <section id="dev-index-host" class="section">
-<h3 class="title"><span class="label">16.6.8. </span>Was in einem Stichwort ist, wird als Host geschrieben; das Stichwort selbst kommt und geht als Autor</h3>
+<h3 class="title"><span class="label">16.6.8. </span>Was in einem Stichwort steht, wird als Host geschrieben; das Stichwort selbst wird als Autor angelegt und entfernt</h3>
 <p class="para"><span id="dev-index-host-indexterm-1" class="indexterm"></span>Solange die Seiten nichts von einem Stichwort zeigen, ist
         es für den Autor ein Ganzes: Der Kern lehnt einen Schritt in
         das Stichwort hinein ab (<a class="xref" href="dev-editor.html#dev-editor-shown">Abschnitt 12.6.9</a>). Die Teile eines Stichworts
@@ -824,7 +824,8 @@
         <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>. Das Argument wird in
         <code class="property">more</code> des Editors gelegt und durch
         Vergleich mit diesen beiden Zeichenketten wieder
-        herausgenommen, und das Dokument wird als Ganzes gesetzt.
+        herausgenommen, und das Dokument wird als Ganzes gesetzt
+        (<a class="xref" href="dev-app-page.html#dev-app-page-terms">Abschnitt 19.17.19</a>).
         Keine Datei ändert sich. Vier Dinge in diesem Code gehen
         leicht verloren:</p>
 <div class="itemizedlist">
@@ -864,7 +865,7 @@
         ausgeschaltet, ist es wieder ein Ganzes, und die Datei ist so,
         wie sie war. Die vier Punkte oben sind Sache der Seite und werden nur
         gesichert, wenn die Anwendung in einem Browser gesteuert wird
-        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+        (<a class="xref" href="dev-testing.html#dev-testing-browser">Abschnitt 3.7</a>).</p>
 </section>
 <section id="dev-index-same-object" class="section">
 <h3 class="title"><span class="label">16.6.11. </span>Das Stichwortverzeichnis ist dasselbe Objekt, solange sich an den Stichwörtern nichts geändert hat</h3>
@@ -955,9 +956,9 @@
 <h3 class="title"><span class="label">16.6.14. </span>Die Stellen des Gangs werden gezählt, wie der Kern schreibt, und taugen nur für den Text, aus dem sie gelesen wurden</h3>
 <p class="para"><span id="dev-index-units-indexterm-1" class="indexterm"></span><code class="function">paragraphs_in</code> ist ein Scanner für den
         Text, mit dem <code class="methodname">Core.xml</code> antwortet, und
-        macht aus Offsets dieses Textes Stellen des Dokuments. Er
+        macht aus Offsets dieses Texts Stellen des Dokuments. Er
         zählt also wie der Schreiber (<a class="xref" href="dev-core.html#dev-core-xml">Abschnitt 9.3.8</a>). Eine Einheit im Inhalt eines
-        Behälters ist ein Zeichen seines eigenen Textes oder ein
+        Behälters ist ein Zeichen seines eigenen Texts oder ein
         Element darin. Der Kern schreibt die beiden Zeichen eines
         Zeilenendes der Datei als einen Zeilenvorschub, der deshalb
         als zwei Einheiten zählt; ein Zeichen jenseits der ersten Ebene
@@ -1106,7 +1107,7 @@
         Text, Ereignisse, die den Baum hinab und hinauf gehen, wie
         eine Seite sie meldet, Fokus und Verlust des Fokus und ein
         globales <code class="literal">Option</code>. Das ist nicht der
-        Stellvertreter der anderen Tests (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Eine Methode des DOM, die das
+        Stellvertreter der anderen Tests (<a class="xref" href="dev-testing.html#dev-testing-standin">Abschnitt 3.5</a>). Eine Methode des DOM, die das
         Bedienfeld neu verwendet, wird dieser Klasse hinzugefügt,
         sonst schlägt der Test an einer Stelle fehl, die mit der
         Änderung nichts zu tun hat. Und was nur ein Browser entscheidet
@@ -1126,7 +1127,7 @@
             geprüft an den Seiten, die die Stylesheets setzen, und am
             Skript; die
             neun Kennzahlen, und dass das Skript dasselbe sagt; was zu
-            etwas Getipptem passt; die Formen eines Wortes; die
+            etwas Getipptem passt; die Formen eines Worts; die
             Stellen eines Eintrags, und dass das Skript dasselbe sagt.
             Die Teile mit dem Skript werden ohne ein python3
             namentlich übersprungen.</p>

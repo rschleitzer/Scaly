@@ -34,8 +34,8 @@
       </listitem>
     </itemizedlist>
 
-    <para><indexterm><primary>Bezeichner</primary></indexterm>Die drei Formen von Bezeichnern aus dem Kapitel über die lexikalische
-      Struktur – alphanumerische Bezeichner, Operatorbezeichner und
+    <para><indexterm><primary>Bezeichner</primary></indexterm>Die drei Formen von Bezeichnern
+      (<xref linkend="lex-identifiers"/>) – alphanumerische Bezeichner, Operatorbezeichner und
       Zeichenkettenbezeichner in einfachen Anführungszeichen – sind hier als
       Namen austauschbar. Eine Funktion darf einen Namen aus Operatorzeichen
       haben, und ein Operator darf einen Namen aus Buchstaben oder in

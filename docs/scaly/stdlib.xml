@@ -34,7 +34,8 @@
         <term><literal>scaly.fiber</literal></term>
         <listitem><para><indexterm><primary><code>scaly.fiber</code></primary></indexterm><indexterm><primary>fibers</primary></indexterm>Fibers, the scheduler and the evented I/O beneath
           the operating-system module, the task pool a self-scaling
-          <literal>for</literal> runs on, threads and channels.</para></listitem>
+          <literal>for</literal> runs on, threads and channels
+          (<xref linkend="scaling-connections"/>).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><literal>scaly.os</literal></term>
@@ -45,7 +46,8 @@
       <varlistentry>
         <term><literal>scaly.cluster</literal></term>
         <listitem><para><indexterm><primary><code>scaly.cluster</code></primary></indexterm>Channels between processes over TCP: a region sent
-          to another node moves with its whole object graph.</para></listitem>
+          to another node moves with its whole object graph
+          (<xref linkend="scaling-machines"/>).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><literal>scaly.tensor</literal></term>

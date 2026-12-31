@@ -477,7 +477,7 @@ opensp: PASS (42 passed)</pre>
       a user would and does what the first chapter of the
       <cite class="citetitle">User's Guide</cite> does; the workflow runs
       it on each of the five systems before anything is laid out
-      (<a class="xref" href="dev-release.html">Chapter 19</a>).</p>
+      (<a class="xref" href="dev-release.html#dev-release-proof">Section 19.11</a>).</p>
 <p class="para">And every command these books show is run again when the
       books are built, its output held against what is printed:
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
@@ -614,7 +614,7 @@ opensp: PASS (42 passed)</pre>
         what the port does. If the original's own result is in
         doubt, it is run again by hand on the files of the test and
         looked at.</p>
-<p class="para">Four entries of the corpus are the other way round: what
+<p class="para"><span id="dev-testing-recorded-indexterm-2" class="indexterm"></span>Four entries of the corpus are the other way round: what
         <b class="command">onsgmls</b> does where a command is wrong is
         the port's own, on purpose (<a class="xref" href="dev-testing.html#dev-testing-deviations">Section 3.11.2</a>).
         Their manifests say <code class="literal">OWN=1</code> with the reason
@@ -794,7 +794,8 @@ deviation: confirmed — the reference still differs (100 golden lines)</pre>
 <p class="para">A parser is tested best with documents nobody wrote for
         a test, and those belong to somebody. The corpus has none
         but the five of the Scaly project; everything else was made
-        for it. Whoever has documents of their own to hold the
+        for it (<a class="xref" href="dev-change.html#dev-change-public">Section 21.4</a>).
+        Whoever has documents of their own to hold the
         programs against lays them where
         <b class="command">git</b> is told not to look:
         <code class="filename made">tests/<wbr>sgml/<wbr>corpus-<wbr>private/</code>

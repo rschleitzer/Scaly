@@ -615,12 +615,10 @@ python3 docs/tools/build.py</code></pre>
         <code class="filename">tests<span class="nb">/*</span>.sgm</code>, a production in
         <code class="filename">scaly.sgm</code>, the way either is written as
         DocBook in <code class="filename">codegen/</code>.
-        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> generates the
-        four <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> and
-        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> in a scratch directory
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> generates all
+        of these files in a scratch directory
         and fails where a committed file is not what the generators
-        give; <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> is not among
-        the files it compares. A text changed there owes its German
+        give. A text changed in one of the chapters owes its German
         unit (<a class="xref" href="dev-books.htm#dev-books-units">Section 19.8.1</a>).</p>
 </section>
 <section id="dev-books-listings" class="section">
@@ -798,7 +796,7 @@ python3 docs/tools/build.py</code></pre>
               in both languages</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code></td>
-<td class="entry">that the generated chapters, but for the grammar's,
+<td class="entry">that the generated chapters
               are what the generators give</td>
 </tr>
 </tbody>

@@ -465,8 +465,8 @@
       Für jeden Modus gibt <code class="classname">ModeInfo</code> an, welche Tokens
       dort beginnen können: ein Begrenzer, ein Begrenzer mit dem, was auf
       ihn folgen muss, eine Menge von Zeichen, ein Funktionszeichen. Eine
-      <code class="classname">Partition</code> teilt die Zeichen in Klassen ein, so
-      dass alle Zeichen, die kein Modus unterscheiden kann, denselben Code
+      <code class="classname">Partition</code> teilt die Zeichen in Klassen ein, sodass
+      alle Zeichen, die kein Modus unterscheiden kann, denselben Code
       haben (<a class="xref" href="dev-parser.html#dev-parser-names">Abschnitt 5.6</a>), und ein
       <code class="classname">TrieBuilder</code> fügt die Codefolge jedes Tokens
       eines Modus in einen Trie ein. Beginnen zwei Tokens gleich, gewinnt
@@ -672,7 +672,7 @@
       Zeichen, diesmal mit wirksamen Verknüpfungen. Das ist der Grund,
       warum ein Durchlauf mit <code class="option"><span class="nb">-a</span></code> keine Ereignisse
       weiterreicht, solange er läuft.</p>
-<p class="para">Die Analyse eines Inhaltsmodells arbeitet mit Mengen, die niemand
+<p class="para"><span id="dev-parser-dtd-indexterm-4" class="indexterm"></span>Die Analyse eines Inhaltsmodells arbeitet mit Mengen, die niemand
       mehr braucht, sobald der Automat steht. Sie werden auf einer
       eigenen Speicherseite angelegt, die am Ende von
       <code class="methodname">compile</code> zurückgegeben wird, und nicht auf der
@@ -799,7 +799,7 @@
       und ein Text ein <code class="classname">StringC</code>; Bytes gibt es
       nur am Rand. Ein <code class="classname">CodingSystem</code> ist ein
       Record mit einer Art (Identität, UTF-8, die Erkennung von XML,
-      zwei und vier Bytes fest, UTF-16, EUC, Shift-JIS, Big5 und eine
+      fest zwei oder vier Bytes je Zeichen, UTF-16, EUC, Shift-JIS, Big5 und eine
       Tabelle über einer dieser Arten), der eine einzige Frage
       beantwortet: welches Zeichen an einem Byte beginnt und wie viele
       Bytes es lang ist (<code class="methodname">decode_one</code>). Zwei
@@ -813,7 +813,7 @@
       <code class="classname">CodingSystemKit</code>.</p>
 <p class="para">Mit welchem Kodierungssystem ein Lauf liest, entscheidet das
       Programm anhand der Umgebung, so wie das Original es entscheidet;
-      der Parser bekommt das Ergebnis in dem
+      der Parser bekommt das Ergebnis im
       <code class="classname">EmConfig</code> übergeben
       (<code class="property">input_cs</code>). Die Regel ist in den beiden
       Programmen verschieden; was ein Benutzer davon sieht, steht in
@@ -830,7 +830,7 @@
           bedeutet nichts.</p>
 </li>
 <li class="listitem"><p class="para"><span id="dev-parser-encodings-indexterm-4" class="indexterm"></span><b class="command">dazzle</b> ist, mit den Worten des
-          Originals, eine Anwendung, die innen Unicode verlangt: Sein
+          Originals, eine Anwendung, die intern Unicode verlangt: Sein
           Zeichensatz ist immer fest, was auch in
           <code class="envar">SP_CHARSET_<wbr>FIXED</code> steht, und der Name kommt
           immer aus <code class="envar">SP_ENCODING</code>
@@ -968,7 +968,7 @@
         <code class="filename made">xml.dcl</code>, vor einem Dokument
         genannt, ist ein Dateiargument: Der Katalog daneben wird
         gelesen. So verhält sich das Original, und dabei bleibt es; die
-        Folge betrifft den Ort, an den Dateien gelegt werden. Ein
+        Folge ist, dass es darauf ankommt, wohin man Dateien legt. Ein
         Katalog mit <code class="literal">SGMLDECL</code> gehört neben die
         Dokumente, für die er da ist, und ein Stylesheet in ein
         Verzeichnis ohne einen solchen. Darum hat das Stylesheet, mit
@@ -1039,7 +1039,7 @@
         <code class="methodname">say_nl</code> geschrieben, die den Encoder
         der Meldungen nach dem Deskriptor fragen. Schreibt eine neue
         Stelle eine Zeile selbst auf den Deskriptor 2 oder mit der
-        Routine der Laufzeitbibliothek für die Standardfehlerausgabe
+        Routine des Laufzeitsystems für die Standardfehlerausgabe
         (<code class="function">scaly_<wbr>eputs</code>), so ist sie in jedem Test
         richtig außer in dem mit <code class="option"><span class="nb">-f</span></code>: Dort fehlt ihre
         Zeile in der Datei und steht auf dem Bildschirm. Was jener

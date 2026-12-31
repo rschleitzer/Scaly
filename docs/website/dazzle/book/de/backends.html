@@ -325,8 +325,8 @@ $ <kbd class="userinput">dazzle -t pdf -d notice.dsl xml.dcl notice.xml</kbd></p
       ist eine Zeile lang. Darunter stehen die beiden Tabellenzeilen: die
       Tage am linken Rand, die Uhrzeiten rechtsbündig in einer zweiten
       Spalte, die 70 Millimeter vom Rand entfernt endet. Um die Zellen sind
-      keine Linien gezeichnet, denn das Stylesheet hat keine verlangt. Das
-      Leseprogramm zeigt neben der Seite ein Lesezeichen, <span class="quote">„Opening
+      keine Linien gezeichnet, denn das Stylesheet hat keine verlangt. Der
+      PDF-Reader zeigt neben der Seite ein Lesezeichen, <span class="quote">„Opening
       hours“</span> (Öffnungszeiten): Das macht dieses Backend aus
       <code class="literal">heading-<wbr>level:</code>
       (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7</a>).</p>
@@ -538,7 +538,8 @@ status 1</pre>
 </div>
 </div>
 <p class="para"><span id="backends-pdf-classes-indexterm-8" class="indexterm"></span>Merken sollten Sie sich die Tabellenzeilen mit <span class="quote">„nur der
-        Inhalt“</span>, denn nichts kündigt diese Fälle an. Das Stylesheet
+        Inhalt“</span>, denn nichts kündigt diese Fälle an
+        (<a class="xref" href="flow-objects.html#flow-objects-plain">Abschnitt 16.5</a>). Das Stylesheet
         <code class="filename">plain.dsl</code> schreibt in mehrere solcher Klassen
         je ein Wort oder einige wenige, und jedes Mal steht ein anderes Wort
         davor und eines dahinter:</p>
@@ -640,7 +641,7 @@ status 0</pre>
             vor einem Großbuchstaben in seinem Inneren
             (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>).</p>
 </li>
-<li class="listitem"><p class="para"><em class="emphasis">Zusammenhalten, was groß ist.</em> Was
+<li class="listitem"><p class="para"><em class="emphasis">Großes zusammenhalten.</em> Was
             mit dem nächsten Block zusammengehalten wird, geht nur mit,
             solange es selbst weniger als eine halbe Seite einnimmt; in Spalten bedeutet
             <code class="literal">keep: 'page</code> die nächste Spalte
@@ -677,7 +678,7 @@ status 0</pre>
             Breite des Satzspiegels ein.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Die Seitenzahl als Wert.</em> Ein Stylesheet
-            kann die Zahl einer Seite setzen lassen, aber nicht mit ihr
+            kann eine Seitenzahl setzen lassen, aber nicht mit ihr
             rechnen
             (<a class="xref" href="extensions.html#extensions-own-once">Abschnitt 37.5.5</a>).</p>
 </li>
@@ -736,11 +737,11 @@ text 116 81 11pt room
 text 144 81 11pt is
 text 156 81 11pt open
 ...</pre>
-<p class="para">Drei Optionen gehören zu diesem Backend:
+<p class="para">Zwei Optionen gehören nur zu diesem Backend:
       <code class="option"><span class="nb">--o</span>rigins</code> gibt zu jeder Textzeile an, welche Zeichen
-      des Dokuments sie zeigt; <code class="option"><span class="nb">--a</span>part</code> schreibt jede Seite
-      in eine eigene Zeile; und die dritte ist
-      <code class="option"><span class="nb">--l</span>ocations</code>.
+      des Dokuments sie zeigt, und <code class="option"><span class="nb">--a</span>part</code> schreibt jede Seite
+      in eine eigene Zeile. Eine dritte,
+      <code class="option"><span class="nb">--l</span>ocations</code>, gibt es auch bei <code class="option"><span class="nb">-t p</span>df</code>.
       <a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a> beschreibt das Format und alle
       drei.</p>
 </section>
@@ -845,7 +846,7 @@ Opening hours}<span class="c">%</span>
 <h2 class="title"><span class="label">35.8. </span>MIF</h2>
 <p class="para"><span id="backends-mif-indexterm-1" class="indexterm"></span><span id="backends-mif-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-t m</span>if</code> schreibt das Maker Interchange Format, die
       Textform der Dokumente des Programms FrameMaker. Das Backend stammt von
-      Kathleen Marszalek und Paul Prescod. Es deckt dieselben Flow-Objekte ab
+      Kathleen Marszalek und Paul Prescod. Es deckt fast dieselben Flow-Objekte ab
       wie das RTF-Backend und überlässt wie dieses die Zeilen und Seiten dem
       Programm, das die Datei öffnet.</p>
 <pre class="screen">
@@ -898,7 +899,7 @@ $ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#3
       Stilvorlage in CSS. Alles, was ein Stylesheet außerhalb eines
       Scroll-Objekts erzeugt, wird verworfen: Mit der Spezifikation, die
       Seiten erzeugt, schreibt dieses Backend nur die CSS-Datei und kein
-      HTML, und es sagt kein Wort dazu.</p>
+      HTML, und das ohne jede Meldung.</p>
 <p class="para">Dafür ist die zweite Spezifikation von
       <code class="filename">notice.dsl</code> da. Sie verwendet die erste und ersetzt
       eine einzige Regel, nämlich die, die das äußerste Flow-Objekt erzeugt
@@ -992,8 +993,8 @@ Opening hoursThe reading room is open to everyone who signs the book
 </section>
 <section id="backends-which" class="section">
 <h2 class="title"><span class="label">35.11. </span>Welches Backend wofür</h2>
-<p class="para"><span id="backends-which-indexterm-1" class="indexterm"></span>Für Seiten: PDF, es sei denn, in der Liste in
-      <a class="xref" href="backends.html#backends-pdf-missing">Abschnitt 35.4.3</a> steht etwas, worauf das Dokument
+<p class="para"><span id="backends-which-indexterm-1" class="indexterm"></span>Für Seiten: PDF, es sei denn, die Liste in
+      <a class="xref" href="backends.html#backends-pdf-missing">Abschnitt 35.4.3</a> nennt etwas, worauf das Dokument
       nicht verzichten kann. Dann TeX, wenn Sie JadeTeX haben und TeX gut
       genug kennen, um nachzuhelfen, oder RTF, wenn das Dokument ohnehin von
       Hand in einer Textverarbeitung fertiggestellt wird. Für eine Datei, die

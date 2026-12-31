@@ -52,14 +52,14 @@
 <section id="field-points" class="section">
 <h2 class="title"><span class="label">2.1. </span>Zwei Sorten von Punkten</h2>
 <p class="para">Gegeben sei eine Ebene mit den Koordinaten <span class="inlineequation"><math><mi>x</mi></math></span>
-      und <span class="inlineequation"><math><mi>y</mi></math></span>, jeweils von -6 bis +6. In diese Ebene setzen
+      und <span class="inlineequation"><math><mi>y</mi></math></span>, jeweils von −6 bis +6. In diese Ebene setzen
       wir Punkte zweier Sorten: orange und blau. In den Programmen wird die
       Sorte eines Punkts durch eine Zahl dargestellt: <code class="literal">1</code>
       für orange und <code class="literal"><span class="nb">-1</span></code> für blau.</p>
 <p class="para"><span id="field-points-indexterm-1" class="indexterm"></span>Ein <em class="emphasis">Modell</em> ist eine Funktion, die aus den
       Koordinaten <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> eines Orts
       in dieser Ebene eine Vermutung über die Sorte eines Punkts an diesem
-      Ort berechnet, einen Wert zwischen -1 und +1. Bei -1 ist sich das
+      Ort berechnet, einen Wert zwischen −1 und +1. Bei −1 ist sich das
       Modell sicher, dass dort ein blauer Punkt liegt, bei +1 sagt es mit
       Sicherheit einen orangen voraus. Werte dazwischen drücken Unsicherheit
       aus: Das Vorzeichen sagt, welche Sorte das Modell eher vermutet, und
@@ -72,7 +72,7 @@
 </figure>
 <div class="mediaobject"><img src="fig/model-linear.png" alt="Die Ebene, gefärbt nach f(x, y) = x / 6: links blau, rechts orange, in der Mitte blass."></div>
 </figure>
-<p class="para">Sie ist am rechten Rand +1, am linken -1 und auf der senkrechten
+<p class="para">Sie ist am rechten Rand +1, am linken −1 und auf der senkrechten
       Achse 0: Rechts vermutet sie orange, links blau, und je näher zur
       Mitte, desto unsicherer ist sie. Oder</p>
 <figure class="informalfigure beside">
@@ -149,7 +149,7 @@
         Die Gerade dreht und verschiebt sich, und die Seite zählt, wie viele
         der sechs Punkte richtig liegen. Mit Klick und Rechtsklick kannst
         du auch eigene Punkte setzen. Unter dem Bild steht die Funktion in
-        Scaly, die die Seite dafür rechnet.</p>
+        Scaly, die die Seite dafür berechnet.</p>
 </aside>
 </section>
 <section id="field-loss" class="section">
@@ -170,7 +170,7 @@
 <div class="mediaobject"><img src="fig/tanh.png" alt="Die Kurve von tanh: links nahe −1, steigt durch den Ursprung und nähert sich rechts 1; gestrichelt die Linien bei 1 und −1."></div>
 </figure>
 <p class="para">Mit dieser Funktion kann das Modell so antworten, wie es zu
-      Beginn des Kapitels verlangt war: nahe +1 oder -1, wo es sich sicher ist, nahe 0,
+      Beginn des Kapitels verlangt war: nahe +1 oder −1, wo es sich sicher ist, nahe 0,
       wo nicht. <span id="field-loss-indexterm-3" class="indexterm"></span>Eine solche Funktion wollen wir die
       <em class="emphasis">Aktivierungsfunktion</em> des Neurons nennen und
       <span class="inlineequation"><math><mi>a</mi></math></span> seine Antwort für einen bestimmten Punkt der Ebene. Jetzt lässt sich die Antwort mit
@@ -281,7 +281,7 @@
 <aside class="sidebar tryit">
 <p class="para"><a class="link" href="../play/model/#model=descent&#38;lang=de">Öffne die Seite, auf der das Neuron lernt,</a>
         und leg selbst ungünstige Punkte: einige orange in die Mitte und
-        einen Ring blauer darum. Ein Klick setzt einen orangen Punkt, ein
+        einen Ring aus blauen darum. Ein Klick setzt einen orangen Punkt, ein
         Rechtsklick einen blauen, ein Klick auf einen Punkt entfernt ihn.
         Drück „Lernen“: Das Neuron findet keine Gerade, die passt, gibt
         sich mit einer Ebene zufrieden, die überall unsicher ist, und hält
@@ -424,7 +424,7 @@
 <p class="para">Zuerst wird alles vorwärts gerechnet, wie bisher: die Antwort
       <span class="inlineequation"><math><msub><mi>h</mi><mi>j</mi></msub></math></span> jedes verborgenen Neurons, dann die Summe der
       Ausgabe und ihre Antwort <span class="inlineequation"><math><mi>a</mi></math></span>. Dann rückwärts. <span id="field-backprop-indexterm-2" class="indexterm"></span>Der
-      Anteil des Ausgabeneurons am Fehler, der Fehler nach seiner Summe,
+      Anteil des Ausgabeneurons am Fehler, die Ableitung des Fehlers nach seiner Summe,
       ist das bekannte</p>
 <figure class="informalequation">
 <div class="math"><math display="block"><mi>d</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></div>
@@ -455,7 +455,7 @@
         Antworten <span class="inlineequation"><math><msub><mi>h</mi><mi>j</mi></msub></math></span> und <span class="inlineequation"><math><mi>a</mi></math></span>, dann rückwärts
         <span class="inlineequation"><math><mi>d</mi></math></span> und daraus jedes <span class="inlineequation"><math><msub><mi>d</mi><mi>j</mi></msub></math></span>, und am Ende
         schiebt sie jede der dreizehn Zahlen ein Stück gegen ihren
-        Gradienten. Jeder Druck auf „Ein Schritt“ ist ein Aufruf dieser
+        Gradienten. Jeder Druck auf <span class="guilabel">Ein Schritt</span> ist ein Aufruf dieser
         Prozedur.</p>
 </aside>
 <p class="para"><span id="field-backprop-indexterm-6" class="indexterm"></span>Die verborgenen Neuronen auf der Seite beginnen mit Absicht bei
@@ -475,7 +475,7 @@
       wählst die Punkte, die Eingaben, wie viele verborgene Schichten es
       hat und wie viele Neuronen in jeder, und wie es lernt. Gerechnet wird
       genau so, wie es die letzten Abschnitte hergeleitet haben. Oben auf
-      der Seite liegt eine Leiste mit den Knöpfen. Darunter stehen
+      der Seite liegt eine Leiste mit den Schaltflächen. Darunter stehen
       nebeneinander drei Teile, von links nach rechts die Daten, das Netz
       und die Ausgabe; auf einem schmalen Bildschirm stehen sie
       untereinander. Das Bild zeigt die Seite mit der Spirale, nach gut
@@ -487,7 +487,7 @@
 <dl>
 <div class="varlistentry">
 <dt class="term">Die Leiste</dt>
-<dd class="listitem"><p class="para"><span class="guilabel">Pause</span> hält das Netz an; derselbe Knopf
+<dd class="listitem"><p class="para"><span class="guilabel">Pause</span> hält das Netz an; dieselbe Schaltfläche
             heißt dann <span class="guilabel">Lernen</span> und lässt es weiterlernen.
             Solange es angehalten ist, macht <span class="guilabel">Ein Schritt</span>
             genau einen Schritt des Gradientenabstiegs über alle Punkte,
@@ -531,8 +531,8 @@
             vier zieht die Seite 300 Punkte, zur Hälfte von jeder
             Sorte.</p>
 <p class="para">Der Regler <span class="guilabel">Rauschen</span> <span id="field-field-indexterm-5" class="indexterm"></span>verschiebt jeden
-            Punkt zufällig, bis zu 50 %, so dass die Sorten ineinander
-            greifen; bei den Wolken macht er statt dessen die Haufen
+            Punkt zufällig, bis zu 50 %, sodass die Sorten
+            ineinandergreifen; bei den Wolken macht er stattdessen die Haufen
             breiter. <span class="guilabel">Neue Punkte</span> zieht dieselbe
             Anordnung neu. Ein Wechsel der Daten tauscht nur die Punkte aus,
             das Netz lernt mit seinen bisherigen Gewichten weiter.</p>
@@ -586,7 +586,7 @@
             Richtungen, mit allen Punkten. Unter ihnen liegt die Antwort des
             Ausgabeneurons an jeder Stelle, je kräftiger die Farbe, desto
             näher an +1 oder −1. <span class="guilabel">Nur die Entscheidung</span>
-            zeigt statt dessen nur, auf welcher Seite der Null die Antwort
+            zeigt stattdessen nur, auf welcher Seite der Null die Antwort
             liegt, und damit die Grenze, die das Netz zieht.
             <span class="guilabel">Testpunkte zeigen</span> blendet die umrandeten
             Punkte ein und aus.</p>
@@ -607,7 +607,7 @@
 <aside class="sidebar tryit">
 <p class="para"><a class="link" href="../play/field/#data=spiral&#38;inputs=x,y&#38;hidden=4&#38;speed=30&#38;lang=de">Öffne das Spielfeld mit der Spirale, nur <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> als Eingaben und einer verborgenen Schicht aus vier Neuronen.</a>
         Das Netz lernt sofort los, aber sein Fehler fällt nur langsam und
-        bleibt hoch: vier Geraden reichen für die Spirale nicht.
+        bleibt hoch: Vier Geraden reichen für die Spirale nicht.
         Klick dann in der Spalte der Eingaben auf <span class="guilabel">sin x</span>
         und <span class="guilabel">sin y</span>. Das Netz beginnt neu, und nach
         einigen Sekunden ist sein Fehler auf einen Bruchteil gefallen.</p>
@@ -634,10 +634,10 @@
       wieder. Das ist <em class="emphasis">Überanpassung</em> (englisch
       <em class="emphasis">overfitting</em>). <span id="field-test-indexterm-8" class="indexterm"></span>Ein Mittel dagegen ist
       <em class="emphasis">Regularisierung</em>: Zum Fehler kommt für jedes
-      Gewicht <span class="inlineequation"><math><mi>w</mi></math></span> ein Strafterm <span class="inlineequation"><math><mi>λ</mi><msup><mi>w</mi><mn>2</mn></msup></math></span> hinzu.
+      Gewicht <span class="inlineequation"><math><mi>w</mi></math></span> ein Strafterm <span class="inlineequation"><math><mfrac><mi>λ</mi><mn>2</mn></mfrac><msup><mi>w</mi><mn>2</mn></msup></math></span> hinzu.
       <span class="inlineequation"><math><mi>λ</mi></math></span> ist eine kleine Zahl, die wir wählen. Große Gewichte
       werden dadurch teuer. Die Ableitung des Strafterms ist
-      <span class="inlineequation"><math><mn>2</mn><mi>λ</mi><mi>w</mi></math></span>, also zieht jeder Schritt des Gradientenabstiegs jedes
+      <span class="inlineequation"><math><mi>λ</mi><mi>w</mi></math></span>, also zieht jeder Schritt des Gradientenabstiegs jedes
       Gewicht ein Stück zur Null. Kleinere Gewichte geben glattere Grenzen,
       denn ein Neuron mit kleinen Gewichten geht nur langsam von −1 nach +1
       über. Weil der Strafterm das Quadrat der Gewichte ist, heißt diese
@@ -677,7 +677,7 @@
       auch ein Programm herleiten. Davon handeln die nächsten Kapitel:
       zuerst, wie man die Rechnung für alle Punkte auf einmal schreibt, mit
       Matrizen, und wie Scaly diese vielen Zahlen hält und schnell
-      verrechnet; dann ein Band, das die Rechnung vorwärts aufzeichnet und
+      mit ihnen rechnet; dann ein Band, das die Rechnung vorwärts aufzeichnet und
       rückwärts abspielt, um jede Ableitung zu bekommen.</p>
 </section>
 </section>

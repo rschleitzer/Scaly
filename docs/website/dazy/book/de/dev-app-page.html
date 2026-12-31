@@ -36,7 +36,7 @@
 <li class="section"><a href="dev-app-page.html#dev-app-page-states"><span class="label">19.3. </span>Vier Zustände, und drei davon enden früh</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-desk"><span class="label">19.4. </span>Der Schreibtisch</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-texts"><span class="label">19.5. </span>Die Dateien des Dokuments, wie sie daliegen</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-watch"><span class="label">19.6. </span>Eine Datei, die sich unter der Seite geändert hat</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-watch"><span class="label">19.6. </span>Eine Datei, die sich bei geöffneter Seite geändert hat</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-engine"><span class="label">19.7. </span>Die Satzmaschine in einem Worker, mit den Schriften des Rechners</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-change"><span class="label">19.8. </span>Nach jedem Befehl</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-refused"><span class="label">19.9. </span>Was zu einem Befehl gesagt wird, der nicht ausgeführt wurde</a></li>
@@ -59,7 +59,7 @@
 <li class="section"><a href="dev-app-page.html#dev-app-page-own-writing"><span class="label">19.17.9. </span>Was die Seite selbst schreibt, legt sie auch ihren Bibliotheken vor</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-moved"><span class="label">19.17.10. </span>Eine Datei, die eine andere Hand geschrieben hat, wird nie überschrieben</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-rest"><span class="label">19.17.11. </span>Wer das Dokument schreibt, lässt den Editor zuerst ruhen</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-lay"><span class="label">19.17.12. </span>Ein neuer Weg, auf dem sich eine Datei unter der Seite ändert, führt über lay</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-lay"><span class="label">19.17.12. </span>Ein neuer Weg, auf dem sich eine Datei bei geöffneter Seite ändert, führt über lay</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-typed"><span class="label">19.17.13. </span>Eine Datei, aus der der Dokumenttyp gelesen wird, öffnet das Dokument neu</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-made-kept"><span class="label">19.17.14. </span>Ein erzeugtes Stylesheet ist keine Datei, bis es behalten wird, und wer seinen Namen weitergibt, fragt zuerst</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-atomic"><span class="label">19.17.15. </span>Ohne Griffe sind die leeren Elemente ganze Elemente, und sie kommen zu dem hinzu, was die Hinweise sagen</a></li>
@@ -90,7 +90,7 @@
     zusammen, die <a class="xref" href="part-dev-page.html">Teil III</a> beschreibt, und ergänzt,
     was nur die Anwendung hat: ein Verzeichnis des Rechners hinter sich,
     ein Dokument, das in die Dateien gespeichert wird, aus denen es gelesen
-    wurde, Dateien, die sich unter ihr ändern, die Schriften des Rechners,
+    wurde, Dateien, die sich ändern, während sie geöffnet ist, die Schriften des Rechners,
     die Ausstattung für DocBook, ein Stylesheet, das erzeugt wird, wenn ein
     Verzeichnis keines hat, und diese Bücher als ihre Hilfe. Was ein Autor
     von all dem sieht, steht in <a class="xref" href="start.html">Kapitel 2, „Die Anwendung starten“ im Buch <cite>Benutzerhandbuch</cite></a> und
@@ -206,8 +206,9 @@
           Ausstattung durchsucht. Ist kein Stylesheet genannt und hat das
           Verzeichnis außerhalb einer Kopie keines, ist
           <code class="filename made">dsssl/<wbr>dazy.dsl</code> der Kopie das
-          Stylesheet und ihr <code class="filename made">xml.dcl</code> die
-          Deklaration (<a class="xref" href="dev-app-page.html#dev-app-page-outfit">Abschnitt 19.11</a>).</p>
+          Stylesheet; ist keine Deklaration genannt, ist ihr
+          <code class="filename made">xml.dcl</code> die Deklaration
+          (<a class="xref" href="dev-app-page.html#dev-app-page-outfit">Abschnitt 19.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">Immer noch kein Stylesheet, und keine Datei
           <code class="filename made">.dsl</code> im Verzeichnis: Es wird
@@ -228,7 +229,7 @@
           Frage <span class="quote">„Was habe ich von dieser Datei?“</span> geht an
           dieses Objekt.</p>
 </li>
-<li class="listitem"><p class="para">Die SGML-Deklaration wird festgelegt: die genannte, sonst
+<li class="listitem"><p class="para">Die SGML-Deklaration wird festgelegt: die genannte, sonst für ein XML-Dokument
           <code class="filename made">xml.dcl</code> neben dem Dokument oder
           auf der obersten Ebene, sonst die eigene der Seite, die als
           <code class="filename made">.dazy<span class="nb">-x</span>ml.dcl</code> zu den Dateien
@@ -285,7 +286,7 @@
   ...handles, spelling, arguments: terms_on ? [...TERMS_SHOWN] : [] });
 <span class="k">new</span> View(editor, pages, { roles, tab_stays: <span class="n">true</span>, near: <span class="n">true</span>, leaves: <span class="n">true</span>,
   patience: <span class="n">1500</span>, bytes_of });</code></pre>
-<p class="para">Jeder der sechs Schalter und jede der vier Optionen der Ansicht
+<p class="para"><span id="dev-app-page-begin-indexterm-2" class="indexterm"></span>Jeder der sechs Schalter und jede der vier Optionen der Ansicht
       ist etwas, das ein Host nicht hat; was sie tun, steht in
       <a class="xref" href="dev-editor.html">Kapitel 12</a> und <a class="xref" href="dev-view.html">Kapitel 13</a>. Für
       einen Blick aus der Konsole eines Browsers und für einen gesteuerten
@@ -546,11 +547,12 @@
       <a class="xref" href="files.html#files-modules">Abschnitt 10.3, „Ein Buch aus vielen Dateien“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
 </section>
 <section id="dev-app-page-watch" class="section">
-<h2 class="title"><span class="label">19.6. </span>Eine Datei, die sich unter der Seite geändert hat</h2>
+<h2 class="title"><span class="label">19.6. </span>Eine Datei, die sich bei geöffneter Seite geändert hat</h2>
 <p class="para"><span id="dev-app-page-watch-indexterm-1" class="indexterm"></span><span id="dev-app-page-watch-indexterm-2" class="indexterm"></span><code class="function">look</code> läuft, wenn das Fenster die Tasten
       bekommt, wenn es wieder zu sehen ist, und alle zwei Sekunden,
       solange es zu sehen ist; nie, während gerade gespeichert wird, und
-      nie zweimal zugleich. Die Funktion fragt
+      nie zweimal zugleich (was ein Autor davon sieht, steht in
+      <a class="xref" href="files.html#files-outside">Abschnitt 10.4, „Eine Datei ändert sich, während Sie arbeiten“ im Buch <cite>Benutzerhandbuch</cite></a>). Die Funktion fragt
       <code class="classname">Watch</code>, verwirft Pfade, die die Seite nicht
       gelesen hätte, und übergibt den Rest innerhalb des Zugs der
       Ansicht an <code class="methodname">Texts<wbr>.take_in</code>, damit kein
@@ -639,7 +641,8 @@
 <p class="para"><span id="dev-app-page-engine-indexterm-3" class="indexterm"></span><span id="dev-app-page-engine-indexterm-4" class="indexterm"></span><span id="dev-app-page-engine-indexterm-5" class="indexterm"></span><span id="dev-app-page-engine-indexterm-6" class="indexterm"></span>Die Satzmaschine hat kein Dateisystem außer den Dateien, die
       sie bekommt, also gibt die Seite ihr Schriften. Ein Rechner hat
       Hunderte; <code class="function">fonts_<wbr>wanted</code> trifft seine Wahl aus der
-      Liste des Programms allein nach dem Namen, ohne eine Datei zu lesen:
+      Liste des Programms (<a class="xref" href="dev-server.html#dev-server-machine">Abschnitt 18.8</a>)
+      allein nach dem Namen, ohne eine Datei zu lesen:
       Der Name ohne seine Endung und seinen Stil
       (<code class="constant">STYLE</code>) gilt als Name der Schriftfamilie,
       und eine Datei wird gebraucht, wenn ein Stylesheet des
@@ -727,10 +730,10 @@
       Stelle zulassen würde, bis zu sechsundneunzig Namen. Das sind zu
       viele für eine Zeile der Leiste, und ihre Reihenfolge hilft nicht;
       deshalb ordnet <code class="function">likely</code> sie nach Rang: zuerst
-      Text; dann, was die Griffe einen Absatz, einen Block, einen
-      Abschnitt, eine Liste nennen; dann, was einen Absatz enthält; dann,
-      was selbst Text aufnimmt; und innerhalb jeder Gruppe das, was das
-      Dokument schon verwendet, vor dem, was es nicht verwendet. Die
+      Text; dann das, was das Dokument schon verwendet, vor dem, was es
+      nicht verwendet; und innerhalb dieser beiden Gruppen zuerst, was die
+      Griffe einen Absatz, einen Block, einen Abschnitt, eine Liste nennen;
+      dann, was einen Absatz enthält; dann, was selbst Text aufnimmt. Die
       Zeile nennt acht davon und sagt, wie viele weitere es gibt, und die
       ganze Liste ist ihr Tooltip. Die Ansicht wartet diesen Listener ab,
       weil er den Kern nach den deklarierten Elementen fragt.</p>
@@ -764,8 +767,8 @@
       <code class="function">lacking</code> bei <code class="function">unruled</code> nach,
       welche Elemente der Dokumenttyp jetzt deklariert, für die das
       Stylesheet keine Regel hat, und <code class="function">lacks_<wbr>shown</code>
-      nennt sie in derselben Zeile. Und wenn sich der Dokumenttyp unter
-      der Seite ändert, während das erzeugte Stylesheet noch keine Datei
+      nennt sie in derselben Zeile. Und wenn sich der Dokumenttyp bei
+      geöffneter Seite ändert, während das erzeugte Stylesheet noch keine Datei
       ist und im Bedienfeld nicht daran weitergeschrieben wurde, erzeugt
       <code class="function">lay</code> es neu.</p>
 </section>
@@ -838,7 +841,7 @@
 </div>
 <p class="para"><span id="dev-app-page-outfit-indexterm-5" class="indexterm"></span><span id="dev-app-page-outfit-indexterm-6" class="indexterm"></span><code class="function">stamp_of</code> liest einen Stempel: eine erste
       Zeile, die die Ausstattung nennt, eine Version, ein Datum und eine
-      Zeile für jede Datei mit dem SHA-256 ihres Textes.
+      Zeile für jede Datei mit dem SHA-256 ihres Texts.
       <code class="function">digest_of</code> bildet diese Zahl aus den Bytes
       einer Datei, wobei ein Zeilenende aus zwei Zeichen als eines zählt,
       damit eine Datei nicht als geändert gilt, wenn eine Arbeitskopie
@@ -1258,7 +1261,7 @@
         und den Dokumenttyp mit einem anderen Leser als dem Parser zu
         lesen, wäre eine zweite Meinung darüber, was er deklariert. Die
         Folge, die leicht vergessen wird: Ändert sich der Dokumenttyp
-        unter der geöffneten Seite, wird das Dokument mit ihm neu
+        bei geöffneter Seite, wird das Dokument mit ihm neu
         gelesen (<a class="xref" href="dev-app-page.html#dev-app-page-typed">Abschnitt 19.17.13</a>), aber die Griffe
         des Editors, die Leiste und die Tipps sind noch die vom Beginn
         der Seite, bis die Seite neu geladen wird.</p>
@@ -1377,9 +1380,11 @@
         <code class="methodname">Texts<wbr>.changed</code> auch eine Datei nennen,
         die noch so ist, wie sie dort liegt. Das ist richtig für ein Wort in der
         Leiste, das berichtigt wird, wenn die Hand ruht, und falsch für
-        alles, was nach der Antwort handelt: <code class="function">save</code>,
-        die Frage vor dem Verlassen und ein Test fragen ohne diese
-        Angabe. <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> zählt die
+        alles, was nach der Antwort handelt: <code class="function">save</code>
+        vergleicht die Bytes jeder Datei selbst, und ein Test fragt ohne
+        diese Angabe. Die Frage vor dem Verlassen richtet sich nach
+        dem, was zuletzt für die Leiste ermittelt wurde: Sie kann unnötig gestellt werden,
+        aber nie ausbleiben. <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> zählt die
         Dateien, die der Kern für einen Tastendruck in einem Buch aus
         fünfzig Dateien schreiben soll: keine für einen Tastendruck in
         einem Kapitel, das schon geändert ist, eine, wenn eine sichere
@@ -1453,7 +1458,7 @@
         ein leeres Element, das niemand verlangt hat.</p>
 </section>
 <section id="dev-app-page-lay" class="section">
-<h3 class="title"><span class="label">19.17.12. </span>Ein neuer Weg, auf dem sich eine Datei unter der Seite ändert, führt über lay</h3>
+<h3 class="title"><span class="label">19.17.12. </span>Ein neuer Weg, auf dem sich eine Datei bei geöffneter Seite ändert, führt über lay</h3>
 <p class="para"><span id="dev-app-page-lay-indexterm-1" class="indexterm"></span>Vier Dinge halten eine Kopie einer Datei:
         <code class="varname">files</code>, der Kern, die Satzmaschine und, sobald
         sein Bedienfeld einmal gezeigt wurde, der Sprachserver mit den
@@ -1716,7 +1721,7 @@
         Verzeichnis das Dokument auch liegt
         (<a class="xref" href="dev-editor.html">Kapitel 12</a>). Ein Dokument unterhalb der
         obersten Ebene, das seinen Dokumenttyp über einen Pfad von dort
-        nennt, wo es liegt, wird vom Kern gelesen und von der
+        nennt, wo es liegt, wird vom Kern gelesen, aber von der
         Satzmaschine nicht gesetzt.
         <code class="methodname">Outfit<wbr>.begin</code> berechnet diesen Pfad für
         jede Tiefe richtig, und <code class="filename">tests/<wbr>outfit.mjs</code>
@@ -1790,8 +1795,8 @@
         Leiste tut dasselbe bei einem Klick neben ihre Schaltflächen. Ein
         Fall bleibt: Ein Browser meldet einen Klick auf eine
         deaktivierte Schaltfläche niemandem, weder der Schaltfläche
-        noch der Leiste. Die Seite sieht ihn vom anderen Ende her
-        – das <code class="literal">blur</code> des Textfelds ohne Ziel, während
+        noch der Leiste. Die Seite erkennt ihn an seiner Folge
+        – dem <code class="literal">blur</code> des Textfelds ohne Ziel, während
         der Zeiger über der Leiste ist – und gibt die Tasten zurück.
         Eine neue Schaltfläche folgt der ersten Regel; ein neues
         Steuerelement, das die Tasten nehmen muss, ein Feld zum Tippen,
@@ -1949,7 +1954,7 @@
         (<a class="xref" href="dev-app-page.html#dev-app-page-said">Abschnitt 19.17.3</a>).
         <code class="varname">with_document</code> ist falsch, bis ein Dokument
         genannt ist, und <code class="function">place_of</code> antwortet dafür
-        mit der Startseite. Und so etwas sieht die Seite an, wie sie
+        mit der Startseite. Und es richtet sich nach der Seite, wie sie
         ist, wenn es gefragt wird, nicht wie sie war, als es
         eingerichtet wurde: <code class="function">help_here</code> liest die Elemente beim
         Klick, und <code class="function">help_at_<wbr>start</code> wird von zwei
@@ -2010,7 +2015,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-app-page-tests-indexterm-2" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para"><code class="classname">Outfit</code>: ein Stempel, der gelesen
-            wird, und was keiner ist, die Prüfsumme eines Textes, die
+            wird, und was keiner ist, die Prüfsumme eines Texts, die
             nächste Kopie; die Ausstattung in ein leeres Verzeichnis
             gelegt, dort unverändert, noch einmal hineingelegt, ohne dass
             etwas geschrieben wird; eine geänderte Kopie, die genannt

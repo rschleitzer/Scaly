@@ -307,7 +307,7 @@ Content-Length: 27470</pre>
 <h2 class="title"><span class="label">5.4. </span>Eine Antwort der API als Seite</h2>
 <p class="para"><span id="user-pages-html-indexterm-1" class="indexterm"></span><span id="user-pages-html-indexterm-2" class="indexterm"></span><span id="user-pages-html-indexterm-3" class="indexterm"></span>Jede
       Antwort der API, die eine Ressource ist, gibt es in drei Formen: JSON,
-      XML und HTML (<a class="xref" href="user-overview.html">Kapitel 1</a>). Als HTML kommt sie,
+      XML und HTML (<a class="xref" href="user-overview.html#user-overview-formats">Abschnitt 1.3</a>). Als HTML kommt sie,
       wenn im Query-String <code class="literal">_format=html</code> oder
       <code class="literal">_format=text<span class="nb">/h</span>tml</code> steht. Sie kommt auch dann als
       HTML, wenn es kein <code class="literal">_format</code> gibt und die Kopfzeile
@@ -451,7 +451,7 @@ Content-Length: 267
 <p class="para"><span id="user-pages-html-indexterm-10" class="indexterm"></span>Beim
       Lesen eines <code class="literal">Binary</code>, das Daten hat, bekommt auch
       ein Browser die Bytes dieser Daten und keine Seite
-      (<a class="xref" href="user-bundles.html">Kapitel 4</a>); eine Suche nach
+      (<a class="xref" href="user-bundles.html#user-bundles-binary">Abschnitt 4.9</a>); eine Suche nach
       <code class="literal">Binary</code> ergibt die Bundle-Seite. Die Bytes kommen
       mit denselben zwei Kopfzeilen: Ein Browser zeigt ein Bild, einen Text
       oder eine gespeicherte HTML-Seite, doch diese Seite führt kein Skript
@@ -487,7 +487,7 @@ Content-Length: 8
       Seite nennt ihre Skripte und Stilvorlagen mit Pfaden, die an der Wurzel
       des Hosts beginnen, und ebenso nennen die Skripte die API:
       <code class="uri"><span class="nb">/j</span>s/</code>, <code class="uri"><span class="nb">/c</span>ss/</code>, <code class="uri"><span class="nb">/f</span>ire/</code>. Was vor dem
-      Server steht (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>), muss diese drei
+      Server steht (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>), muss diese drei
       Pfade unverändert weitergeben. Auch ein Server ohne Web-Verzeichnis
       antwortet mit der Seite; die Skripte werden dann nicht gefunden, und
       ein Browser zeigt eine leere Seite.</p>
@@ -512,10 +512,10 @@ Content-Length: 8
 <li class="listitem"><p class="para">eine Reihe von Links: <span class="guilabel">JSON</span> und
           <span class="guilabel">XML</span> sowie die Links zu anderen Seiten des
           Ergebnisses, die das Bundle hat, benannt nach ihrer Beziehung:
-          <span class="guilabel">next</span> (nächste),
-          <span class="guilabel">previous</span> (vorige),
-          <span class="guilabel">first</span> (erste), <span class="guilabel">last</span>
-          (letzte);</p>
+          <span class="guilabel">next</span> (nächste) und
+          <span class="guilabel">previous</span> (vorige); auch
+          <span class="guilabel">first</span> (erste) und <span class="guilabel">last</span>
+          (letzte) kennt das Skript, doch der Server sendet sie nicht;</p>
 </li>
 <li class="listitem"><p class="para">eine Tabelle mit einer Zeile für jeden Eintrag des
           Bundles.</p>
@@ -571,7 +571,7 @@ Content-Length: 8
         spitzen Klammern und erzeugt kein Element der Seite.</p>
 <p class="para"><span id="user-pages-bundle-table-indexterm-3" class="indexterm"></span>Die Links zu
         anderen Seiten eines Ergebnisses sind die des Bundles
-        (<a class="xref" href="user-search.html">Kapitel 3</a>), jedoch ohne den Host: Der Browser
+        (<a class="xref" href="user-search.html#user-search-paging">Abschnitt 3.10</a>), jedoch ohne den Host: Der Browser
         fragt den Server, von dem er die Seite hat, und die Antwort ist die
         nächste Bundle-Seite. Das gilt auch für eine Historie. Aus einem
         Link, der nicht zu einer Adresse unter <code class="uri"><span class="nb">/f</span>ire</code> führt, wird
@@ -627,7 +627,7 @@ HTTP/1.1 204 No Content</pre>
         Kopfzeilen an die Adresse, die der Browser zeigt, ohne deren
         <code class="literal">_format</code>, falls sie eines hat. Das ist ein
         bedingtes Löschen mit dem Query-String der Seite
-        (<a class="xref" href="user-rest.html">Kapitel 2</a>).</p>
+        (<a class="xref" href="user-rest.html#user-rest-conditional-delete">Abschnitt 2.7.3</a>).</p>
 <aside class="warning" role="alert">
 <p class="title">Warnung</p>
 <p class="para"><span id="user-pages-bundle-delete-indexterm-6" class="indexterm"></span><span class="guibutton">Delete
@@ -688,7 +688,7 @@ HTTP/1.1 400 Bad Request
         dazu noch zeigt. Hat die Antwort keinen Rumpf, wie es bei 405 der Fall
         ist, so besteht die Meldung nur aus dem Status. Gelöscht wird dabei so,
         wie die API löscht: Die Versionen bleiben in der Historie, und
-        <a class="xref" href="user-databases.html">Kapitel 6</a> sagt, wie gelöschte Ressourcen
+        <a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a> sagt, wie gelöschte Ressourcen
         wiederhergestellt oder endgültig entfernt werden.</p>
 </section>
 <section id="user-pages-bundle-new" class="section">
@@ -711,8 +711,9 @@ HTTP/1.1 400 Bad Request
         bekommt dieselbe Seite, ebenso die Historie eines Typs und die
         Gesamthistorie. Für jede Version gibt es eine Zeile, und der Typ
         darin führt zu dieser Version. Eine Löschung ist ein Eintrag ohne
-        Ressource. In ihrer Zeile stehen der Typ, die ID und die Zeit der
-        Löschung und in der Spalte <span class="guilabel">Version</span> das Wort
+        Ressource. In ihrer Zeile stehen der Typ, die ID, als Zeit die der Version,
+        die durch die Löschung endete (<a class="xref" href="user-rest.html#user-rest-delete">Abschnitt 2.6</a>), und in der Spalte
+        <span class="guilabel">Version</span> das Wort
         <samp class="computeroutput">deleted</samp> (gelöscht); die Zeile hat
         kein Kontrollkästchen und führt nirgendwohin.</p>
 <p class="para">Die Schaltflächen gibt es auch bei einer Historie.
@@ -740,7 +741,7 @@ HTTP/1.1 400 Bad Request
 <dt class="term"><span class="guibutton">Save</span><span id="user-pages-resource-buttons-indexterm-1" class="indexterm"></span><span id="user-pages-resource-buttons-indexterm-2" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Das Skript macht aus dem Inhalt des Formulars eine Ressource
               und sendet sie als JSON. Hat das Formular eine ID, so ist das
-              eine Aktualisierung (<a class="xref" href="user-rest.html">Kapitel 2</a>):</p>
+              eine Aktualisierung (<a class="xref" href="user-rest.html#user-rest-update">Abschnitt 2.4</a>):</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s -i -X PUT -H <span class="s">"$PAGE"</span> -H <span class="s">"$FHIR"</span> -H <span class="s">'If-Match: W/"1"'</span> \
   <span class="s">"$BASE/Patient/$a"</span> -d \
@@ -815,7 +816,7 @@ ETag: W/"1"</pre>
 <p class="para">mit der Version, die das Formular zeigt, und ohne Rumpf. Der
               Server entfernt die aktuelle Version endgültig, auch aus der
               Historie, und die Version davor ist wieder die aktuelle
-              (<a class="xref" href="user-databases.html">Kapitel 6</a>). Der Browser geht dann zu der
+              (<a class="xref" href="user-databases.html#user-databases-rollback">Abschnitt 6.6.1</a>). Der Browser geht dann zu der
               Version, die der Server in seiner Antwort nennt.</p>
 <p class="para">In zwei Fällen wird ein Rollback abgelehnt. Dann ist nichts
               geändert, die Seite bleibt stehen, und oben steht
@@ -862,7 +863,7 @@ HTTP/1.1 409 Unknown
         gezeigt, <code class="uri"><span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/&#60;</span>id&#62;</code>, und führt so zu deren
         Ressourcenseite. Der Text des Links ist ein Name, nach dem das Skript
         den Server fragt, mit der erweiterten Anfrage, die
-        <a class="xref" href="user-bundles.html">Kapitel 4</a> beschreibt:</p>
+        <a class="xref" href="user-bundles.html#user-bundles-autocomplete">Abschnitt 4.10</a> beschreibt:</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s <span class="s">"$BASE/Patient/\$autocomplete?_id=$a&#38;_autocomplete=name"</span></code></pre>
 <pre class="screen">
@@ -993,7 +994,7 @@ HTTP/1.1 409 Unknown
 <p class="para"><span id="user-pages-editing-indexterm-5" class="indexterm"></span>Die
       Seite prüft nichts. Was in den Feldern steht, wird gesendet, und der
       Server validiert es wie jede Ressource
-      (<a class="xref" href="user-rest.html">Kapitel 2</a>); was er ablehnt, steht oben auf der
+      (<a class="xref" href="user-rest.html#user-rest-validation">Abschnitt 2.10</a>); was er ablehnt, steht oben auf der
       Seite:</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s -X PUT -H <span class="s">"$PAGE"</span> -H <span class="s">"$FHIR"</span> -H <span class="s">'If-Match: W/"2"'</span> \
@@ -1076,7 +1077,7 @@ HTTP/1.1 409 Unknown
       Seiten sind Werkzeuge für den, der einen Server betreibt und seine Daten
       kennt. Aus dem, was dieses Kapitel gesagt hat, folgt dreierlei.</p>
 <p class="para">Der Server authentifiziert niemanden
-      (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>): Wer ihn mit einem Browser
+      (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>): Wer ihn mit einem Browser
       erreicht, dem stehen die Schaltflächen zur Verfügung, und eine Seite
       fragt ein einziges Mal nach, in einem Dialog, bevor sie löscht oder
       eine Version zurücknimmt.
@@ -1091,9 +1092,9 @@ HTTP/1.1 409 Unknown
       ein Link, den jemand in ein Narrativ geschrieben hat, führt, wohin
       sein Verfasser wollte. Er sendet ein GET, und kein GET ändert etwas,
       auch nicht bei den Anfragen zur Pflege der Datenbank
-      (<a class="xref" href="user-databases.html">Kapitel 6</a>). Eine Änderung, die eine Seite
+      (<a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>). Eine Änderung, die eine Seite
       einer anderen Website den Browser senden lässt, wird abgelehnt
-      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>). Beides fragt nicht,
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>). Keines von beiden fragt,
       wer vor dem Browser sitzt: Was vor dem Server steht, sollte
       <code class="uri"><span class="nb">/a</span>dmin</code> und <code class="uri"><span class="nb">/p</span>urgeschema</code> für alle sperren, die nur
       die Seiten benutzen.</p>

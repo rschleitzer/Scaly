@@ -391,7 +391,9 @@ scaly uninstall dazzle      ; remove one of them</programlisting>
         <term><envar>SCALY_CC</envar>, <envar>CC</envar></term>
         <listitem><para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm><indexterm><primary>C compiler</primary></indexterm>The C compiler that links a program and compiles the C
           files a package brings: <envar>SCALY_CC</envar> where it is set,
-          else <envar>CC</envar>, else <command>clang</command>. On
+          else the one the installer noted (<filename>toolchain/CC</filename>,
+          <xref linkend="install-installer-layout"/>), else <envar>CC</envar>,
+          else <command>clang</command>. On
           Windows a program is linked by the Visual Studio Build Tools
           unless one of the two names a compiler; the C files a package
           brings are compiled by a C compiler there as well, so a package

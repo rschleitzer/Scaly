@@ -73,7 +73,7 @@ print "`e[0]` `e[1]` `e[2]` `e[3]`"</code></pre>
       done as one of each. A scalar on one side of an operator stands for
       itself in every lane, as the <code class="code">2.0</code> does. <code class="code">d[i]</code>
       <span id="scaling-lanes-overview-indexterm-8" class="indexterm"></span>reads a lane and stops the program with exit code 15 when there is no
-      lane <code class="code">i</code>; <code class="code">a.with(i, x)</code> is a copy of
+      lane <code class="code">i</code> (<a class="xref" href="failures.htm#failures-statuses">Section 14.2</a>); <code class="code">a.with(i, x)</code> is a copy of
       <code class="code">a</code> with one lane replaced. A vector is a value like a
       <code class="code">double</code>: it is copied, passed and returned in registers,
       and it never lives on a page.</p>

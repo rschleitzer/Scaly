@@ -110,7 +110,7 @@
 <p class="para">„Jeder höchstens einmal und in beliebiger Reihenfolge“ ist in
       Form der Alternativen ausgeschrieben, die damit gemeint sind, denn
       eine DTD hat dafür kein Wort. Deshalb ist ein Modell wie
-      <code class="literal">db.titles</code> lang:</p>
+      <code class="literal">db.titleonly</code> lang:</p>
 <pre class="programlisting">
 <code class="language-dtd"><span class="d">&#60;!ENTITY</span> % db.titleonly
   <span class="s">"(((title, (titleabbrev)?)|(titleabbrev, (title)?))?, (info)?)"</span>&#62;</code></pre>
@@ -294,8 +294,8 @@ the schema has them in, the attributes, the values of the enumerated ones.</pre>
 <h2 class="title"><span class="label">20.4. </span>Die Namen, die die Stylesheets lesen</h2>
 <p class="para"><span id="dev-dtd-names-indexterm-1" class="indexterm"></span><span id="dev-dtd-names-indexterm-2" class="indexterm"></span><span id="dev-dtd-names-indexterm-3" class="indexterm"></span>Ein Stylesheet kann einen Dokumenttyp nichts fragen; es sieht
       das Dokument. Was die Stylesheets von den Deklarationen von DocBook
-      wissen müssen, schreibt ihnen deshalb
-      <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code> heraus: Es liest die
+      wissen müssen, schreibt deshalb
+      <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code> für sie heraus: Es liest die
       DTD mit aufgelösten Parameterentitäten und schreibt
       <code class="filename">docbook/<wbr>dsssl/<wbr>names.dsl</code>, drei Listen:</p>
 <div class="variablelist">
@@ -358,7 +358,7 @@ the schema has them in, the attributes, the values of the enumerated ones.</pre>
 <div class="varlistentry">
 <dt class="term"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code></dt>
 <dd class="listitem"><p class="para">Die Hinweise: 176 Verarbeitungsanweisungen
-            <code class="literal">ed</code> und sonst nichts, jede mit einem Tipp,
+            <code class="literal">ed</code> und sonst nichts, fast alle mit einem Tipp,
             der sagt, wann man ein Element wählt und nicht das daneben,
             und viele mit einer Rolle (<a class="xref" href="hints.html">Kapitel 19, „Hinweise: Tipps, Rollen und Symbole“ im Buch <cite>Benutzerhandbuch</cite></a>). Keine
             Deklaration von DocBook steht darin, und keine wird geändert.
@@ -404,7 +404,7 @@ the schema has them in, the attributes, the values of the enumerated ones.</pre>
         <code class="filename">docbook/<wbr>tests/<wbr>looser/</code>.</p>
 <p class="para">Der Grund liegt darin, wer die Datei benutzt. Ein Autor
         bringt ein Buch mit, das anderswo gültig war; ein Editor, der es
-        an der Tür abweist oder darin einen Schritt ablehnt, den DocBook
+        schon beim Öffnen abweist oder darin einen Schritt ablehnt, den DocBook
         erlaubt, liegt auf eine Weise falsch, die der Autor nicht
         umgehen kann. Ein Editor, der ein wenig mehr erlaubt als
         DocBook, liegt nur dort falsch, wo der Autor etwas tut, was

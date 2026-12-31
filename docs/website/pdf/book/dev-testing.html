@@ -373,15 +373,14 @@ SCALY=<var class="replaceable">path-to-scaly</var> tests/run.sh</code></pre>
 </section>
 <section id="dev-testing-expected" class="section">
 <h3 class="title"><span class="label">5.5.2. </span>A Test Says in Its Head What Its Line Means</h3>
-<p class="para">The expected line of a test is a row of words and
-        numbers. What makes it readable a year later is the comment
-        above it, which names every word of the line and says what the
-        number behind it is and why it is that number:
-        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> derives each of its
-        heights from the values <code class="filename">tools/<wbr>tinyfont.py</code>
-        wrote into the font. A check that is added to a test is added
-        to that comment. A number in an expected line that nobody can
-        derive is a number nobody will dare to change.</p>
+<p class="para"><span id="dev-testing-expected-indexterm-1" class="indexterm"></span>The expected line of a test is a row of words and numbers. What makes
+        it readable a year later is the comment above it, which names every
+        word of the line and says what the number behind it is and why it is
+        that number: <code class="filename">tests/<wbr>lines<wbr>.scaly</code> derives each of
+        its heights from the values <code class="filename">tools/<wbr>tinyfont.py</code>
+        wrote into the font. A check that is added to a test is added to
+        that comment. A number in an expected line that nobody can derive is
+        a number nobody will dare to change.</p>
 </section>
 <section id="dev-testing-fonts-written" class="section">
 <h3 class="title"><span class="label">5.5.3. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</h3>

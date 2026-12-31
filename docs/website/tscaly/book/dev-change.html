@@ -522,8 +522,9 @@ README: how to get the stage-<span class="n">2</span> corpus</code></pre>
         and the statement of changes in
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> rests on that
         sentence being true of every file. One command says whether
-        it is; it prints the files that lack the line, and prints
-        nothing at the commit these books describe:</p>
+        it is; it prints the files that lack the line, and at the
+        commit these books describe those are examples of these books
+        alone, none of the three packages:</p>
 <pre class="programlisting">
 <code class="language-sh">git ls-files <span class="s">'*.scaly'</span> | <span class="k">while</span> <span class="k">read</span> f; <span class="k">do</span>
   head -<span class="n">1</span> <span class="s">"$f"</span> | grep -q <span class="s">'^; SPDX-License-Identifier: Apache-2.0'</span> || <span class="k">echo</span> <span class="s">"$f"</span>

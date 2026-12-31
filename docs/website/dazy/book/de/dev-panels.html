@@ -35,7 +35,7 @@
 <li class="section"><a href="dev-panels.html#dev-panels-bars"><span class="label">14.2. </span>Die beiden Leisten</a></li>
 <li class="section"><a href="dev-panels.html#dev-panels-path"><span class="label">14.3. </span>Der Pfad, seine Karten und der Katalog</a></li>
 <li class="section"><a href="dev-panels.html#dev-panels-tree"><span class="label">14.4. </span>Die Struktur</a></li>
-<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>Das Menü eines Wortes, Suchen und Ersetzen, die Symbole</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>Das Menü eines Worts, Suchen und Ersetzen, die Symbole</a></li>
 <li class="section"><a href="dev-panels.html#dev-panels-hold"><span class="label">14.6. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-panels.html#dev-panels-told"><span class="label">14.6.1. </span>Was von einer Änderung erfährt, fragt den Editor direkt; ein Listener fragt über die Ansicht</a></li>
 <li class="section"><a href="dev-panels.html#dev-panels-made"><span class="label">14.6.2. </span>Ein Bedienfeld fragt nichts, während es erzeugt wird</a></li>
@@ -57,10 +57,10 @@
 <p class="para"><span id="dev-panels-indexterm-1" class="indexterm"></span>Rund um die Seiten zeigt eine Webseite, was die Seiten nicht
     zeigen: die Schaltflächen einer Leiste, die Elemente, in denen die
     Schreibmarke steht, die Struktur des Dokuments, das Menü eines falsch
-    geschriebenen Wortes, die Leiste, mit der ein Text gesucht wird. Jedes
+    geschriebenen Worts, die Leiste, mit der ein Text gesucht wird. Jedes
     davon ist ein eigenes Modul unter <code class="filename">web/</code>, eine
     einzige Funktion, die ein Element der Seite bekommt und es füllt.
-    <a class="xref" href="view-api.html#view-bars">Abschnitt 24.4, „Zwei Leisten“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="view-api.html#view-path">Abschnitt 24.5, „Der Pfad“ im Buch <cite>Benutzerhandbuch</cite></a> und <a class="xref" href="view-api.html#view-tree">Abschnitt 24.6, „Der Baum, das Menü eines Wortes, die Suchleiste“ im Buch <cite>Benutzerhandbuch</cite></a> beschreiben, wie eine Seite sie aufruft; dieses
+    <a class="xref" href="view-api.html#view-bars">Abschnitt 24.4, „Zwei Leisten“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="view-api.html#view-path">Abschnitt 24.5, „Der Pfad“ im Buch <cite>Benutzerhandbuch</cite></a> und <a class="xref" href="view-api.html#view-tree">Abschnitt 24.6, „Der Baum, das Menü eines Worts, die Suchleiste“ im Buch <cite>Benutzerhandbuch</cite></a> beschreiben, wie eine Seite sie aufruft; dieses
     Kapitel beschreibt, wie sie gebaut sind und was gelten muss, wenn
     eines von ihnen geändert oder ein neues geschrieben wird.</p>
 <p class="para">Keines der Bedienfelder bewahrt etwas vom Dokument auf. Was ein
@@ -117,7 +117,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
 </tr>
 <tr class="row"><td class="entry"><code class="filename">web<span class="nb">/w</span>ords.mjs</code></td>
 <td class="entry"><code class="function">words</code></td>
-<td class="entry">Das Menü eines falsch geschriebenen Wortes. Belegt das <code class="property">on_misspelled</code> der Ansicht; hängt nichts an <code class="code">told</code> an.</td>
+<td class="entry">Das Menü eines falsch geschriebenen Worts. Belegt das <code class="property">on_misspelled</code> der Ansicht; hängt nichts an <code class="code">told</code> an.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">web<span class="nb">/f</span>ind.mjs</code></td>
 <td class="entry"><code class="function">finder</code></td>
@@ -386,7 +386,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
       <code class="literal">hands</code>.</p>
 </section>
 <section id="dev-panels-small" class="section">
-<h2 class="title"><span class="label">14.5. </span>Das Menü eines Wortes, Suchen und Ersetzen, die Symbole</h2>
+<h2 class="title"><span class="label">14.5. </span>Das Menü eines Worts, Suchen und Ersetzen, die Symbole</h2>
 <p class="para"><span id="dev-panels-small-indexterm-1" class="indexterm"></span><span id="dev-panels-small-indexterm-2" class="indexterm"></span><span id="dev-panels-small-indexterm-3" class="indexterm"></span><code class="function">words</code> und <code class="function">finder</code> lauschen
       gar nicht auf Änderungen. Beide belegen je eine Eigenschaft der
       Ansicht und warten darauf, aufgerufen zu werden:
@@ -414,7 +414,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
 <p class="para"><code class="filename">web<span class="nb">/i</span>cons.mjs</code> enthält
       <code class="constant">ICONS</code>, ein Bild von 16 mal 16 für jede Rolle
       aus dem Vokabular der Hinweise, gezeichnet in der Farbe des
-      Textes, in dem es steht. <code class="function">icons_of</code> macht aus
+      Texts, in dem es steht. <code class="function">icons_of</code> macht aus
       den Hinweisen und den Griffen, was
       <code class="function">element_bar</code> entgegennimmt:
       <code class="literal">marks</code>, die Rollen in der Zeile, die der Editor
@@ -474,7 +474,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
 <p class="para">Ein Bedienfeld wird erzeugt, während die Seite sich öffnet,
         und die Seite stellt dem Kern währenddessen eigene Fragen, eine
         hinter der anderen. Fragt ein Bedienfeld zwischen zwei von
-        ihnen, so ist das genau der zweite Befehl aus <a class="xref" href="dev-core.html#dev-core-turn">Abschnitt 9.3.1</a>: Weil eine Leiste nach ihrem Zustand
+        ihnen, so ist das genau die zweite Frage aus <a class="xref" href="dev-core.html#dev-core-turn">Abschnitt 9.3.1</a>: Weil eine Leiste nach ihrem Zustand
         fragte, während die Seite das Dokument las, bewahrte die Seite
         einen falschen Text als das auf, was in der Datei liegt, und
         danach wurde jedes Speichern abgelehnt. Die erste
@@ -527,14 +527,14 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
         sie zurück, wenn es fertig ist und wenn die Esc-Taste es
         wegschickt. Das tun <code class="function">close</code> des Pfads und
         <code class="code">back</code> der Leiste aus dem Dokumenttyp, des Baums und
-        des Menüs eines Wortes.</p>
+        des Menüs eines Worts.</p>
 <p class="para">Ohne das Erste lässt ein Klick auf „bold“ die Tasten auf
         der Schaltfläche, und das nächste getippte Zeichen geht
         nirgendwohin. Ohne das Zweite geschieht dasselbe einen Schritt
         später. Aus diesem Grund nehmen die Zeilen des Baums überhaupt
         keine Taste entgegen; auch sie unterbinden das Standardverhalten
         von <code class="literal">mousedown</code>.</p>
-<p class="para">Das Menü eines Wortes zeigt eine Feinheit. Wurde es mit dem
+<p class="para">Das Menü eines Worts zeigt eine Feinheit. Wurde es mit dem
         Zeiger verlangt, muss es den Fokus sofort in den Text
         zurücklegen: Die andere Taste auf einer Seite nimmt ihn dort
         weg, und was nach der Esc-Taste getippt wird, die das Menü
@@ -591,7 +591,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
         Pfeile), der Name einer Datei in einer Karte und im Menü des
         Baums (dort wird jede Taste außer Esc angehalten, damit keine
         Taste des Formulars eine Taste des Dokuments wird) und das Menü eines
-        Wortes, das die Eingabetaste selbst entgegennimmt, damit nicht
+        Worts, das die Eingabetaste selbst entgegennimmt, damit nicht
         auch der Text sie bekommt, der einen Augenblick später die
         Tasten wieder hat.</p>
 <p class="para">Zwei Listener außerhalb der Bedienfelder gehören zur selben
@@ -664,7 +664,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
 <p class="para"><code class="function">card_at</code> und <code class="code">here()</code> fragen
         über <code class="code">view.run</code>. Sie sind für Listener gedacht: Die
         Anwendung ruft sie aus dem <code class="property">on_context</code> der
-        Ansicht und aus dem Menü eines Wortes auf, und diese beiden
+        Ansicht und aus dem Menü eines Worts auf, und diese beiden
         werden von der Ansicht außerhalb ihres Zugs aufgerufen. Riefe
         eine Funktion aus <code class="code">told</code> die beiden Funktionen auf,
         würden sie auf den Zug warten, in dem sie sich befinden (<a class="xref" href="dev-panels.html#dev-panels-told">Abschnitt 14.6.1</a>).</p>
@@ -751,7 +751,7 @@ path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, t
         seiner Aufrufe richtig und auf einem Bildschirm falsch sein. Was
         node nicht hat, sind der Fokus, eine Taste auf ihrem Weg durch
         mehrere Listener und ein Zeiger, der sich nicht bewegt,
-        während sich das Element unter ihm ändert: die Themen der fünf
+        während sich das Element unter ihm ändert: die Themen der
         Abschnitte vor diesem.</p>
 <p class="para">Eine Änderung an einem Bedienfeld wird deshalb mit einer
         Kopie des Quellbaums und mit echten Klicks und Tasten in einem
@@ -852,7 +852,7 @@ node --no-warnings tests/web/names.mjs ~/core <span class="s">"$DAZZLE_WEB"</spa
   app/handles/docbook.json</code></pre>
 <p class="para">Der Test meldet <samp class="computeroutput">dazy<span class="nb">-n</span>ames: PASS</samp>
       mit 22 Prüfungen und nennt sie, oder <samp class="computeroutput">FAIL</samp>
-      mit den ersten zwölf, die nicht bestanden wurden.</p>
+      mit den ersten zwölf, die fehlgeschlagen sind.</p>
 <p class="para">In einem Browser sind die Beispiele des Benutzerhandbuchs die
       Tests: <code class="filename">book<span class="nb">/e</span>xamples/<wbr>20-<wbr>pieces/</code> öffnet eine
       Seite mit der Leiste aus den Griffen und dem Pfad, drückt eine

@@ -187,8 +187,8 @@ $ python3 outfit.py docbook
   (status 0)</pre>
 <p class="para">Das Skript meldet, was es geschrieben hat, wie ein Dokument
         mit der Kopie in einem Terminal gesetzt wird und wie daraus HTML-Seiten
-        werden (<a class="xref" href="html.html#html-where">Abschnitt 17.2.1</a> nennt ein Wort, das bei
-        einem Buch mit Bildern an diese Zeile anzufügen ist), wie ein
+        werden (<a class="xref" href="html.html#html-where">Abschnitt 17.2.1</a> sagt mehr zu dieser Zeile
+        für ein Buch mit Bildern), wie ein
         Dokument dort seinen Dokumenttyp nennt und wie ein Buch um seine
         Kopie herum angeordnet ist: das Dokument, daneben ein eigenes
         Stylesheet, wenn das Buch eines will, die Kopie ein Verzeichnis
@@ -226,8 +226,10 @@ the document type named by its public identifier alone: status 0, the engine
         Ausstattung bei sich und schreibt sie, wenn Sie es verlangen.
         Enthält ein Verzeichnis ein DocBook-Dokument und weder ein
         Stylesheet noch eine Kopie der Ausstattung, bietet die Seite
-        eine Schaltfläche an, deren Beschriftung mit <span class="guibutton">lay the
-        outfit for DocBook here</span> (die Ausstattung für DocBook
+        neben der Schaltfläche, die das aus dem Dokumenttyp erzeugte
+        Stylesheet behält (<a class="xref" href="setup.html#setup-plain">Abschnitt 18.2</a>), eine zweite
+        an, deren Beschriftung mit <span class="guibutton">or lay the
+        outfit for DocBook here</span> (oder die Ausstattung für DocBook
         hierher legen) beginnt und die Version nennt, die sie schreiben
         wird; sie legt die Kopie in
         <code class="filename">docbook/</code>.</p>
@@ -322,7 +324,7 @@ and has a line for every file, as:
   &#60;sha-256&#62;  dsssl/dazy.dsl</pre>
 <p class="para">Die Version ist eine Zahl, die hochzählt: um eins für jede
       Ausstattung, die sich von der vorigen unterscheidet. Darunter steht
-      jede Datei der Ausstattung mit einer Prüfsumme ihres Textes. Ein
+      jede Datei der Ausstattung mit einer Prüfsumme ihres Texts. Ein
       Zeilenende zählt gleich, ob es aus einem Zeichen besteht oder aus
       zweien; eine Arbeitskopie, die Zeilenenden umwandelt, hat deshalb
       nichts geändert. Das Skript liest den Stempel, wenn es gefragt wird, was in
@@ -433,7 +435,7 @@ $ python3 outfit.py docbook
   NOT written: docbook has version N+1, newer than this outfit (N)
   (status 1)</pre>
 <p class="para">Ein Buch in einem eigenen Repository übernimmt eine neuere
-        Ausstattung als einen einzigen Commit: den Stempel und die
+        Ausstattung in einem einzigen Commit: den Stempel und die
         Dateien, die sich unterscheiden.</p>
 </section>
 <section id="outfit-newer-application" class="section">

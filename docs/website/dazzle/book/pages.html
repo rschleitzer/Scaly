@@ -526,7 +526,7 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       same height; this is the work of <code class="literal">(balance? #t)</code>.
       Below them the title of the next chapter follows across the measure,
       and a new column set begins under it.</p>
-<p class="para">A paragraph with <code class="literal">break-<wbr>before: 'column</code> begins
+<p class="para"><span id="pages-columns-indexterm-7" class="indexterm"></span>A paragraph with <code class="literal">break-<wbr>before: 'column</code> begins
       the next column. A column set cannot stand inside another, nor in a
       table cell, a header or a footer. And a table is not at home in
       one: where it is longer than its column, its next rows stand on
@@ -552,18 +552,18 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-7" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
 <dd class="listitem"><p class="para">the number of columns. They are of one width and
             together fill the measure.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
 <dd class="listitem"><p class="para">the space between two columns.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-10" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
 <dd class="listitem"><p class="para">with <code class="literal">#t</code>, the columns of the last
             page of the sequence end at about the same height.</p>
 </dd>
@@ -615,7 +615,7 @@ page
       footer stand across the page, on every page once, and so do
       footnotes that are called in the columns
       (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>).</p>
-<p class="para"><span id="pages-columns-indexterm-10" class="indexterm"></span>The balance gives way to what a stylesheet keeps together
+<p class="para"><span id="pages-columns-indexterm-11" class="indexterm"></span>The balance gives way to what a stylesheet keeps together
       (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>). Half of what is left is
       not always a height at which the columns can end: a heading
       that stays with the next block could be left at the head of the
@@ -634,7 +634,7 @@ page
       characteristics <code class="literal">column<span class="nb">-s</span>et</code> and
       <code class="literal">balance-<wbr>columns?</code> make a column set of a
       display group without a model, anywhere in a sequence of one
-      column (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>).<span id="pages-columns-indexterm-11" class="indexterm"></span></p>
+      column (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>).<span id="pages-columns-indexterm-12" class="indexterm"></span></p>
 </section>
 <section id="pages-areas" class="section">
 <h2 class="title"><span class="label">18.5. </span>Areas of a fixed size</h2>
@@ -787,10 +787,12 @@ status 1</pre>
       gives it.</p>
 <p class="para"><span id="pages-fit-indexterm-3" class="indexterm"></span>A program that calls dazzle to make a PDF should therefore look
       at the exit code and not at whether a file came out. A run that
-      ends with 0 has set everything it was given.</p>
+      ends with 0 has set everything it was given, but for a picture it
+      could not use (<a class="xref" href="graphics.html#graphics-external">Section 22.1</a>).</p>
 <p class="para">Content that is too <em class="emphasis">wide</em> is not reported: a
-      word longer than the measure, or a line of a paragraph with
-      <code class="literal">lines: 'asis</code>, runs out over the margin.</p>
+      word longer than the measure is parted where the line ends
+      (<a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>), and a line of a paragraph with
+      <code class="literal">lines: 'asis</code> runs out over the margin.</p>
 </section>
 <section id="pages-exercises" class="section">
 <h2 class="title"><span class="label">18.7. </span>Exercises</h2>

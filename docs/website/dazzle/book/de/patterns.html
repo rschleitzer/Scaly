@@ -298,7 +298,8 @@ src-gen/shop.ts</pre>
       liest. Dafür hat die Satzmaschine eine Prozedur,
       <span id="patterns-fixed-indexterm-2" class="indexterm"></span><code class="literal">read<span class="nb">-e</span>ntity</code>, einen Zusatz, der von Jade stammt. Wie
       schon <code class="literal">debug</code> muss man die Prozedur mit ihrem
-      öffentlichen Bezeichner anfordern. Sie nimmt den Namen einer Datei,
+      öffentlichen Bezeichner anfordern
+      (<a class="xref" href="extensions.html#extensions-procedures">Abschnitt 37.2</a>). Sie nimmt den Namen einer Datei,
       bezogen auf das Verzeichnis, in dem das Programm läuft, und liefert den
       Inhalt als Zeichenkette. Die Datei <code class="filename">prelude.txt</code>:</p>
 <pre class="programlisting">
@@ -522,7 +523,7 @@ $ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml 
       auch wenn man es ihnen nicht ansieht. <code class="literal">join</code>,
       angewandt auf die sechzigtausend Namen des größten Modells, brauchte
       eine halbe Sekunde. Dabei läuft eine Rekursion ab, die sechzigtausend
-      Aufrufe tief ist und eine einzige Zeichenkette von 800 000 Zeichen
+      Aufrufe tief ist und eine einzige Zeichenkette von 800 000 Zeichen
       aufbaut.</p>
 </section>
 <section id="patterns-testing" class="section">
@@ -839,7 +840,7 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
 </div>
 <p class="para">Und nun, um auch dem Werkzeug gerecht zu werden, die Fälle, in
       denen es das richtige ist. Das Modell ist ein Dokument oder lässt sich
-      naheliegenderweise als eines schreiben, mit einem Dokumenttyp, der es
+      zwanglos als eines schreiben, mit einem Dokumenttyp, der es
       schwer macht, falsche Modelle zu schreiben. Die Ausgabe besteht aus
       vielen Dateien, deren Gestalt der Gestalt des Modells folgt. Dasselbe
       Modell speist mehrere Ziele, und eines davon ist ein Dokument für

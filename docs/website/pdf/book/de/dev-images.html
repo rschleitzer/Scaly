@@ -540,7 +540,7 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
 <dt class="term">die Farben</dt>
 <dd class="listitem"><p class="para">Mit einer Palette: <code class="literal">[<span class="nb">/I</span>ndexed <span class="nb">/D</span>eviceRGB</code>,
             die Anzahl ihrer Farben minus eins und die Palette selbst als
-            eine Zeichenkette aus hexadezimalen Ziffern. Sonst nach den
+            eine Zeichenkette aus Hexadezimalziffern. Sonst nach den
             Komponenten: <code class="literal"><span class="nb">/D</span>eviceGray</code> bei einer,
             <code class="literal"><span class="nb">/D</span>eviceRGB</code> bei dreien. Bei vieren – die nur
             ein JPEG hat – <code class="literal"><span class="nb">/D</span>eviceCMYK</code> und, wenn Feld 7
@@ -599,10 +599,10 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
       aus der Datei – die Box der Seite und ihre Drehung, ihren Inhalt und
       ihre Ressourcen –, und <code class="classname">PdfObjects</code> liest von
       einem PDF gerade so viel, wie nötig ist, um das zu finden. Ein
-      PDF-Reader ist das nicht, und aufbewahrt wird nichts: Es handelt sich
-      um eine Sammlung von Funktionen, die die Bytes der Datei und eine Stelle
-      darin erwarten und eine andere Stelle liefern. Welche Arten von
-      Dateien angenommen werden, steht aus der Sicht eines Programms in
+      PDF-Reader ist das nicht, und aufbewahrt wird nichts: Es ist eine
+      Sammlung von Funktionen, die die Bytes der Datei und eine Stelle darin
+      erwarten und eine andere Stelle liefern. Welche Arten von Dateien
+      angenommen werden, steht aus der Sicht eines Programms in
       <a class="xref" href="ref-images.html#ref-images-pdf">Abschnitt 13.4, „Ein PDF als Bild“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
 <section id="dev-images-objects" class="section">
 <h3 class="title"><span class="label">4.7.1. </span>Objekte finden und Werte lesen</h3>
@@ -869,21 +869,20 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
 <p class="para"><span id="dev-images-as-is-indexterm-1" class="indexterm"></span>Ein JPEG kommt vollständig in die Datei, ein PNG ohne
         Alphakanal mit seinen komprimierten Bildzeilen. Das Paket folgt den
         Segmenten und Chunks und sieht sich die Pixel nie an. Deshalb
-        braucht es für keines von beiden einen Decoder, deshalb kostet ein
-        Bild die Datei, was es auf der Platte gekostet hat, und deshalb
-        geht nichts davon verloren. Es bedeutet aber auch, dass das
+        braucht es für keines von beiden einen Decoder, deshalb belegt ein
+        Bild in der Datei so viel Platz wie vorher auf der Platte, und
+        deshalb geht nichts davon verloren. Es bedeutet aber auch, dass das
         Dictionary genau das angeben muss, was im Kopf der Bilddatei steht:
-        Die Komponenten, die Bittiefe und die Breite gehen an den Reader, der
-        nach ihnen die Filter rückgängig macht. Ob eine weitere Art von PNG
-        unterstützt werden kann, ist daher zuerst eine Frage an das
-        PDF-Format – kann ein Reader diese Bildzeilen verarbeiten, wie
-        sie sind? –, und nur wenn die Antwort nein lautet, geht es ums
+        Die Komponenten, die Bittiefe und die Breite gehen an den Reader,
+        der nach ihnen die Filter rückgängig macht. Ob eine weitere Art von
+        PNG unterstützt werden kann, ist daher zuerst eine Frage an das
+        PDF-Format – kann ein Reader diese Bildzeilen verarbeiten, wie sie
+        sind? –, und nur wenn die Antwort nein lautet, geht es ums
         Dekodieren. Eine falsche Zahl im Dictionary ergibt ein Bild aus
         schrägen Streifen und nirgends einen Fehler.
-        <code class="filename">tests/<wbr>images<wbr>.scaly</code> prüft die Bytes einer
-        Datei mit einem JPEG und je einem PNG der drei Arten ohne
-        Alphakanal; dass ein Reader die Bilder zeigt, sieht man in einem
-        Reader.</p>
+        <code class="filename">tests/<wbr>images<wbr>.scaly</code> prüft die Bytes einer Datei
+        mit einem JPEG und je einem PNG der drei Arten ohne Alphakanal; dass
+        ein Reader die Bilder zeigt, sieht man in einem Reader.</p>
 </section>
 <section id="dev-images-late" class="section">
 <h3 class="title"><span class="label">4.9.2. </span>Ein Bild mit Alphakanal wird dekodiert, wenn die Datei geschrieben wird, nicht wenn es angenommen wird</h3>
@@ -1013,13 +1012,12 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
 </section>
 <section id="dev-images-bounded" class="section">
 <h3 class="title"><span class="label">4.9.8. </span>Das Modul, das die Objekte eines PDF liest, geht bis zu einer festen Tiefe und nicht weiter</h3>
-<p class="para"><span id="dev-images-bounded-indexterm-1" class="indexterm"></span>In einem PDF, das von außen kommt, können Verweise im Kreis
-        führen: ein Objekt, das ein Verweis auf sich selbst ist, ein
-        Knoten, der sein eigener Elternknoten ist, ein Dictionary, das sich
-        selbst enthält. Jede Schleife von <code class="classname">PdfObjects</code>,
-        die der Datei folgt, zählt deshalb mit:
-        <code class="function">resolve</code> folgt 32 Verweisen,
-        <code class="function">first_page</code> und
+<p class="para"><span id="dev-images-bounded-indexterm-1" class="indexterm"></span><span id="dev-images-bounded-indexterm-2" class="indexterm"></span>In einem PDF, das von außen kommt, können Verweise im Kreis führen:
+        ein Objekt, das ein Verweis auf sich selbst ist, ein Knoten, der
+        sein eigener Elternknoten ist, ein Dictionary, das sich selbst
+        enthält. Jede Schleife von <code class="classname">PdfObjects</code>, die
+        der Datei folgt, zählt deshalb mit: <code class="function">resolve</code>
+        folgt 32 Verweisen, <code class="function">first_page</code> und
         <code class="function">inherited</code> besuchen 32 Knoten,
         <code class="function">copy_direct</code> geht 32 Ebenen tief. Ein Array in
         einem Array kommt auch ohne Verweis in die Tiefe:
@@ -1029,18 +1027,18 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
         Arrays und Dictionarys; das nächste darin behandelt die Funktion so,
         als endete es erst dort, wo die Datei endet. Hinter einem solchen
         Wert wird dann nichts mehr gefunden, und eine Seite, in deren
-        Dictionary einer steht, wird abgelehnt. Eine neue Funktion, die Verweisen
-        folgt oder sich selbst aufruft, bekommt ebenfalls einen Zähler.
-        Ohne ihn ließe eine kleine, eigens dafür gemachte Datei das
-        Programm endlos im Kreis laufen oder verbrauchte den Stack, und
-        dann endet das Programm an einer Stelle, an der sich keine Antwort
-        mehr geben lässt. <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> sichert
-        die Grenze für einen Wert, über den hinweggegangen wird, mit 256
+        Dictionary einer steht, wird abgelehnt. Eine neue Funktion, die
+        Verweisen folgt oder sich selbst aufruft, bekommt ebenfalls einen
+        Zähler. Ohne ihn ließe eine kleine, eigens dafür gemachte Datei das
+        Programm endlos im Kreis laufen oder verbrauchte den Stack, und dann
+        endet das Programm an einer Stelle, an der sich keine Antwort mehr
+        geben lässt. <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> sichert die
+        Grenze für einen Wert, über den hinweggegangen wird, mit 256
         ineinanderliegenden Arrays, die angenommen werden, und mit 257 und
-        einer Million, die abgelehnt werden. Kein Test hat eine Datei,
-        deren Verweise im Kreis führen; die anderen Zähler sichert also
+        einer Million, die abgelehnt werden. Kein Test hat eine Datei, deren
+        Verweise im Kreis führen; die anderen Zähler sichert also
         keiner.</p>
-<p class="para"><span id="dev-images-bounded-indexterm-2" class="indexterm"></span>Ein Zähler für die Ebenen begrenzt, wie tief das Modul geht,
+<p class="para"><span id="dev-images-bounded-indexterm-3" class="indexterm"></span>Ein Zähler für die Ebenen begrenzt, wie tief das Modul geht,
         nicht, wie viel es schreibt. Ein Array, das zehnmal das nächste
         Objekt nennt, das wiederum dasselbe tut, verzehnfacht die Menge mit
         jedem Objekt. Das Array und der Verweis zählen je als eine Ebene,
@@ -1119,10 +1117,10 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
 </section>
 <section id="dev-images-window" class="section">
 <h3 class="title"><span class="label">4.9.11. </span>Ein komprimierter Stream sieht nur, was er selbst geschrieben hat</h3>
-<p class="para"><span id="dev-images-window-indexterm-1" class="indexterm"></span>Ein komprimierter Stream sagt <span class="quote">„kopiere von so weit
-        zurück“</span>, und der Decoder hat zwei Benutzer, die ihm
-        verschiedene Arrays übergeben: <code class="function">decode_<wbr>alpha</code>
-        ein leeres, <code class="function">stream_data</code> das Array
+<p class="para"><span id="dev-images-window-indexterm-1" class="indexterm"></span>Ein komprimierter Stream sagt <span class="quote">„kopiere, was so weit
+        zurückliegt“</span>, und der Decoder hat zwei Benutzer, die ihm
+        verschiedene Arrays übergeben: <code class="function">decode_<wbr>alpha</code> ein
+        leeres, <code class="function">stream_data</code> das Array
         <code class="property">image_data</code> des Dokuments, in dem die vorher
         angenommenen Bilder liegen. Deshalb merkt sich
         <code class="function">run</code> in <code class="property">base</code>, wo das Array
@@ -1130,13 +1128,12 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
         als Schaden, ebenso wie eine, die vor den Anfang des Arrays reicht.
         Würde sie nur mit der Länge des Arrays verglichen, so würde ein
         beschädigter Inhaltsstream Bytes eines anderen Bildes in eine Seite
-        kopieren oder je nachdem, was vor ihm angenommen wurde,
-        verschieden ausfallen: Dieselbe Datei würde in einem Dokument
-        abgelehnt und in einem anderen angenommen.
-        <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> lässt ein Bild annehmen und
-        übergibt dann eine Seite, deren Inhalt mit einer Kopie von einer
-        Stelle vor seinem eigenen Anfang beginnt, und prüft, dass sie
-        abgelehnt wird.</p>
+        kopieren oder je nachdem, was vor ihm angenommen wurde, verschieden
+        ausfallen: Dieselbe Datei würde in einem Dokument abgelehnt und in
+        einem anderen angenommen. <code class="filename">tests/<wbr>boxes<wbr>.scaly</code>
+        lässt ein Bild annehmen und übergibt dann eine Seite, deren Inhalt
+        mit einer Kopie von einer Stelle vor seinem eigenen Anfang beginnt,
+        und prüft, dass sie abgelehnt wird.</p>
 </section>
 <section id="dev-images-ends-anywhere" class="section">
 <h3 class="title"><span class="label">4.9.12. </span>Ein PDF kann überall enden, also wird jede Stelle geprüft, bevor sie gelesen wird</h3>

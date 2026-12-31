@@ -156,7 +156,8 @@
       <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>. Ein Kapitel hat auf
       Papier und auf einem Bildschirm dieselbe Nummer, weil eine einzige
       Prozedur es zählt; ein Verweis hat denselben Wortlaut, ein
-      Stichwortverzeichnis dieselbe Ordnung.</p>
+      Stichwortverzeichnis dieselbe Ordnung
+      (<a class="xref" href="dev-index.html#dev-index-order">Abschnitt 16.6.1</a>).</p>
 <p class="para">Wo sich Druck und HTML mitten in etwas Gemeinsamem
       unterscheiden, ruft die gemeinsame Datei eine Prozedur auf, die
       beide je für sich definieren. Es sind wenige:</p>
@@ -171,7 +172,7 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="function">reference<span class="nb">-p</span>age</code></td>
-<td class="entry">die Zahl der Seite, auf der ein Element beginnt,
+<td class="entry">die Nummer der Seite, auf der ein Element beginnt,
               hinter dem Wort dafür</td>
 <td class="entry">nichts: Ein Verweis nennt keine Seite</td>
 </tr>
@@ -317,7 +318,7 @@
 </section>
 <section id="dev-html-search" class="section">
 <h2 class="title"><span class="label">22.5. </span>Die Datei der Suche</h2>
-<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>Das Suchfeld durchsucht eine Datei, die die Stylesheets neben
+<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>Das Suchfeld (<a class="xref" href="html.html#html-search">Abschnitt 17.6.1, „Das Feld auf jeder Seite“ im Buch <cite>Benutzerhandbuch</cite></a>) durchsucht eine Datei, die die Stylesheets neben
       die Seiten schreiben (<code class="code">%html<span class="nb">-s</span>earch<span class="nb">-d</span>ata%</code>,
       <code class="filename made">dazy<span class="nb">-i</span>ndex.js</code>). Geschrieben wird
       sie von <code class="function">search<span class="nb">-d</span>ata</code> in
@@ -347,10 +348,18 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">index</code>, <code class="literal">books</code></dt>
+<dt class="term"><code class="literal">index</code>, <code class="literal">title</code>,
+          <code class="literal">books</code>, <code class="literal">bookPages</code></dt>
 <dd class="listitem"><p class="para">der Adresse der Seite mit dem Stichwortverzeichnis samt
-            dem Anfang der Namen ihrer Einträge, und den Titeln der
-            Bücher einer Reihe;</p>
+            dem Anfang der Namen ihrer Einträge, dem Titel des Dokuments und
+            den Titeln der Bücher einer Reihe mit den Adressen ihrer ersten Seiten;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">most</code>, <code class="literal">wrap</code></dt>
+<dd class="listitem"><p class="para">den Grenzen dafür, wie viel das Suchfeld auf einmal zeigt, und
+            dem, was das Skript braucht, um einen langen Namen zu umbrechen
+            (<a class="xref" href="dev-html.html#dev-html-plan-thrice">Abschnitt 22.8.5</a>);</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -381,9 +390,9 @@
       verglichen wird) und <code class="classname">Index</code> (die gelesene
       Datei, was zu einem Text gefunden wird, die Stücke eines Eintrags
       für die Anzeige), und dahinter den Teil, der aus dem Link, den eine
-      Seite ohne Skripte hat, das Suchfeld macht. Wo es kein
-      <code class="literal">document</code> gibt, erzeugt es kein Feld und belegt
-      <code class="literal">dazySearch</code> mit den beiden Klassen: So führt der
+      Seite ohne Skripte hat, das Suchfeld macht. Es belegt
+      <code class="literal">dazySearch</code> mit den beiden Klassen, und wo es kein
+      <code class="literal">document</code> gibt, erzeugt es kein Feld: So führt der
       Test es unter node aus.</p>
 </section>
 <section id="dev-html-code" class="section">
@@ -399,7 +408,7 @@
       Zahl oder eine Konstante, und für Markup <code class="literal">t</code>,
       <code class="literal">a</code>, <code class="literal">e</code> und
       <code class="literal">d</code>. Die Stilvorlage gibt jeder Klasse eine Farbe,
-      hell und dunkel.</p>
+      hell und dunkel (<a class="xref" href="html.html#html-colours">Abschnitt 17.4.2, „Die Wörter eines Listings in Farben“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 <p class="para">Beim Markup ist <code class="literal">t</code> der Name eines Tags,
       <code class="literal">a</code> der Name eines Attributs,
       <code class="literal">e</code> eine Referenz und <code class="literal">d</code> das,
@@ -418,7 +427,7 @@
       Hinweisen und ein Listing einer DTD nicht einfarbig;
       <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code> prüft ein
       Listing jeder Art Stück für Stück.</p>
-<p class="para">Der Leser kennt keine Grammatik. Eine Sprache ist eine Zeile
+<p class="para"><span id="dev-html-code-indexterm-2" class="indexterm"></span>Der Leser kennt keine Grammatik. Eine Sprache ist eine Zeile
       der Tabelle <code class="code">%html<span class="nb">-c</span>ode-<wbr>languages%</code>: ihre Namen, was
       einen Kommentar beginnt, der mit seiner Zeile endet, Paare, die
       einen Kommentar öffnen und schließen, die Zeichen, die eine
@@ -888,7 +897,7 @@
         das den Text einer Seite mit Farben an derselben Seite prüft,
         gesetzt mit ausgeschaltetem <code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code>. Die Seiten
         dieses Buchs sind der größere Test, denn jedes Listing darin
-        nennt seine Sprache (<a class="xref" href="dev-books.html">Kapitel 25</a>); ein Listing
+        nennt seine Sprache (<a class="xref" href="dev-books.html#dev-books-listings">Abschnitt 25.3.5</a>); ein Listing
         ohne eine hat auf der Website keine Farben, und nichts schlägt
         fehl.</p>
 </section>

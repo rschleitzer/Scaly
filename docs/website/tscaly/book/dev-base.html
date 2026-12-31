@@ -84,7 +84,8 @@
     scanner 7 000. Nothing in it names the binder, the checker or
     the driver; it is compiled by itself, to an object of its own,
     before the two packages above it (<code class="function">build_<wbr>packages</code>
-    in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>). In the
+    in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>;
+    <a class="xref" href="dev-building.html#dev-building-packages">Section 2.2</a>). In the
     reference most of its matter is spread over the Go packages
     <code class="filename made">internal/<wbr>scanner/</code>, <code class="filename made">internal<span class="nb">/a</span>st/</code>,
     <code class="filename made">internal/<wbr>parser/</code>, <code class="filename made">internal/<wbr>jsnum/</code>,
@@ -1260,7 +1261,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
 <p class="para"><span id="dev-base-state-indexterm-1" class="indexterm"></span><code class="methodname">Scanner.mark</code> is a copy of the
         state and <code class="methodname">Scanner<wbr>.rewind</code> an
         assignment. A field that a scan changes and that a parser may
-        read after it has gone back therefore belongs into
+        read after it has gone back therefore belongs in
         <code class="classname">ScannerState</code>; put into
         <code class="classname">Scanner</code> it would keep, after a rewind,
         what the discarded scan left there. The token's value is in

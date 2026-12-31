@@ -165,7 +165,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o note.json -d note.dsl
 <dd class="listitem"><p class="para">die Dateien der Bilder, die auf den Seiten zu sehen sind.
             Sie werden auf dieselbe Weise genannt. Ein Bild, das ein PDF
             ist, hat außerdem in <code class="literal">form</code>, was man braucht,
-            um seine Seite ohne ein Leseprogramm für PDF zu zeichnen: das
+            um seine Seite ohne einen PDF-Reader zu zeichnen: das
             Rechteck der Seite als <code class="literal">box</code>, ihren Inhalt
             als <code class="literal">content</code> und, wenn die Seite gedreht
             gezeigt wird, <code class="literal">turn</code>, die Grade im
@@ -391,7 +391,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o note-origin
         <code class="literal">t</code>, beginnt in Zeile 1 bei x 73643. Seine Marke
         hat drei Zahlen mehr, wie jede Marke in einer Zeile: die Größe des
         Texts, den das Element setzt, 10000, die Grundlinie dieses Texts und
-        1 für geneigt, 2 für fett oder 3 für beides. Ein Programm, das eine
+        1 für schräg gestellt, 2 für fett oder 3 für beides. Ein Programm, das eine
         Schreibmarke in ein leeres Element stellt, weiß daraus, wie die
         Schreibmarke aussehen soll.</p>
 <p class="para">Noch eine weitere Art von Marke gibt ebenso viel an: die eines
@@ -408,9 +408,9 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o note-origin
   &#60;<span class="t">p</span>&#62;&#60;/<span class="t">p</span>&#62;
 &#60;/<span class="t">draft</span>&#62;</code></pre>
 <p class="para"><code class="filename">draft.dsl</code> erzeugt für jedes der drei einen
-        Absatz, für den Titel in 16 Punkt fett auf Zeilen von 20 Punkt, für
-        die anderen in 10 Punkt auf Zeilen von 12 Punkt, mit 4 Punkt Abstand
-        nach jedem:</p>
+        Absatz, für den Titel in 16 Punkt fett auf Zeilen von 20 Punkt, mit
+        6 Punkt Abstand danach, für die anderen in 10 Punkt auf Zeilen von
+        12 Punkt, mit 4 Punkt Abstand nach jedem:</p>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o draft.json -d draft.dsl xml.dcl draft.xml &#38;&#38; sh fold.sh draft.json | sed -n '/"lines"/,/"by"/p' </kbd>
 "lines":[
@@ -446,9 +446,11 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o draft.json 
 <p class="para">Das <code class="literal">y</code> einer solchen Marke liegt auf der
         Seite, auf der die Zeile stünde. Wäre die Zeile die erste der
         nächsten Seite, so steht die Marke auf der nächsten Seite und
-        nicht unter der letzten Zeile der vorigen. Nur was ganz am Ende einer
-        Seitenfolge nichts setzt, hat seine Marke auf der letzten Seite der Folge, denn
-        eine weitere Seite hat sie nicht.</p>
+        nicht unter der letzten Zeile der vorigen. Hat die Zeile keinen Platz
+        und wird auch keine Seite für sie angelegt, ganz am Ende einer Seitenfolge
+        oder vor etwas, das niedriger ist als eine Zeile, so steht die Marke auf
+        der vorhandenen Seite und hat eine elfte Zahl, 1
+        (<a class="xref" href="dev-pages.html#dev-pages-marks">Abschnitt 14.7, „Marken“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
 </section>
 <section id="page-description-shown" class="section">
 <h3 class="title"><span class="label">24.3.3. </span>Text, den das Dokument nicht hat, und zweimal gezeigter
@@ -805,8 +807,8 @@ page 1, line 2: Check the gauge.
             <code class="literal">heading</code>. Der Absatz darum gehört dem
             Abschnitt. Die Seite nennt aber die Regel, die für das Element
             gewählt wurde, das ihn füllt, und die Regel des Abschnitts,
-            Zeile 16, als diejenige, von der aus sie erreicht wurde. Darüber
-            stehen die Regel des Berichts und zuletzt <span class="quote">„none“</span>
+            Zeile 16, als diejenige, von der aus sie erreicht wurde. Danach
+            kommen die Regel des Berichts und zuletzt <span class="quote">„none“</span>
             (keine): Auf die Wurzel des Dokuments passte keine Regel, und
             die Satzmaschine hat ihre Kinder verarbeitet
             (<a class="xref" href="processing.html#processing-builtin">Abschnitt 15.7</a>).</p>
@@ -986,7 +988,8 @@ description = json.load(open(sys.argv[<span class="n">1</span>]))
       gemeinsam haben. Ein Textlauf liefert die linke Kante und die Breite
       eines Stücks Text. Die Stellen der einzelnen Zeichen darin ergeben
       sich aus den Vorschüben der Operation, die ihn zeichnet, genau wie
-      beim Zeichnen. Ein Textlauf aus Leerraum hat keine Operation und gilt
+      beim Zeichnen. Ein Textlauf aus Leerraum und einer für eine Formel oder
+      eine Grafik in der Zeile haben keine Operation und gelten
       als eine einzige Stelle.</p>
 <p class="para">Die Stelle 75 Punkt von links und 30 von oben auf der Seite der
       Notiz liegt in der zweiten Zeile, in dem kursiven Wort:</p>
@@ -1112,7 +1115,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o log-whole.j
 2   44.607  [day][ ][before].</pre>
 <p class="para">Die Zeichen eines Textlaufs sind eins zu eins die seiner
       Operation, von <code class="literal">first</code> an; der Text wird also aus der
-      Operation herausgeschnitten. Ein Textlauf ohne Operation ist Leerraum
+      Operation herausgeschnitten. Ein Textlauf ohne Operation ist Leerraum oder
+      eine Formel oder Grafik in der Zeile
       und wird als ein Leerzeichen ausgegeben, für wie viele Zeichen des
       Dokuments er auch steht.</p>
 <p class="para">3. Aus der Marke des Elements auf der Seite, auf der es beginnt,

@@ -45,7 +45,7 @@
 </nav>
 <p class="para">A generator is judged by the files it leaves behind: which ones,
     where, and whether they can be told from the files people wrote. This
-    chapter is about the two flow objects that write files and make
+    chapter is about the flow objects that write files and make
     directories, about laying out a whole tree of generated files in one
     rule, and about the questions that come up as soon as a generator runs
     for the second time: what happens to the files of the run before, and
@@ -308,7 +308,7 @@ A summary of shop.</pre>
       look for the message above it. The cure is to nest: one
       <code class="literal">directory</code> for each step of the path.</p>
 <p class="para">A name with a directory in it is fine once the directory
-      exists, as the next section shows. So are two
+      exists, as <a class="xref" href="files.html#files-stale">Section 29.6</a> shows. So are two
       <code class="literal">directory</code> flow objects for the same path: the
       second finds the directory made. Two
       <code class="literal">entity</code> flow objects for the same name are not
@@ -532,7 +532,8 @@ include/voucher.h</pre>
             <span class="s">". Yours to edit from here on."</span>))))</code></pre>
 <p class="para">The switch is an ordinary definition with the value
       <code class="literal">#f</code>. The option <code class="option"><span class="nb">-V</span></code> of the command
-      line defines a name as true for one run, and that definition comes
+      line defines a name as true for one run
+      (<a class="xref" href="command-line.html#command-line-variables">Section 33.5</a>), and that definition comes
       before the stylesheet's. An ordinary run writes the generated
       files:</p>
 <pre class="screen">
@@ -559,7 +560,7 @@ project/src/purchase_order.txt</pre>
 <h2 class="title"><span class="label">29.8. </span>Line ends and encoding</h2>
 <p class="para"><span id="files-bytes-indexterm-1" class="indexterm"></span>A file gets exactly the characters its content makes. Three
       facts about them are specific to the engine.</p>
-<p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>A line end in a string of the stylesheet is one character, the
+<p class="para">A line end in a string of the stylesheet is one character, the
       one the definition of <code class="literal">newline</code> holds. Written to a
       file it is a line feed. The
       character can also be written
@@ -571,7 +572,7 @@ project/src/purchase_order.txt</pre>
       tools insist on; the run can, for everything it writes, with the
       environment variable <code class="literal">SP_LINE_TERM</code>
       (<a class="xref" href="command-line.html#command-line-encoding">Section 33.11</a>).</p>
-<p class="para">A line end in the <em class="emphasis">text of an XML document</em>
+<p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>A line end in the <em class="emphasis">text of an XML document</em>
       is two characters to the engine, the end of one line and the
       beginning of the next, of which the second is dropped on output.
       It matters as soon as a stylesheet counts the characters of a text

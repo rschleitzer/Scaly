@@ -560,7 +560,7 @@
 </section>
 <section id="dev-print-char-units" class="section">
 <h3 class="title"><span class="label">21.5.5. </span>An <code class="literal">em</code> Is the Size of the Body, Wherever It Stands</h3>
-<p class="para">The standard has no unit that follows the font. The library
+<p class="para"><span id="dev-print-char-units-indexterm-1" class="indexterm"></span>The standard has no unit that follows the font. The library
         defines one for convenience,
         <code class="code">(define<span class="nb">-u</span>nit em %bf<span class="nb">-s</span>ize%)</code>, and it is a fixed
         length: <code class="literal">2em</code> in a footnote or a heading is
@@ -867,8 +867,7 @@
 <h3 class="title"><span class="label">21.7.1. </span><code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> Takes the Whole Paragraph Along</h3>
 <p class="para"><span id="dev-print-keep-next-indexterm-1" class="indexterm"></span><span id="dev-print-keep-next-indexterm-2" class="indexterm"></span>The engine keeps a block with the next by taking
         <em class="emphasis">all</em> of it to the next page, and gives the
-        keep up before a block longer than half a page or a row that is
-        divided. On a heading that is what is wanted. On every paragraph
+        keep up where what would go along is half a page or more. On a heading that is what is wanted. On every paragraph
         before a listing it would leave half-empty pages. The rule for a
         paragraph that announces something is therefore narrow, by its
         last character (<code class="code">%lead<span class="nb">-i</span>n-<wbr>colon%</code> in

@@ -91,6 +91,9 @@
 <tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-l</span>ive</code></td>
 <td class="entry">what only the looks of the page say, in words, read out when it changes</td>
 </tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-t</span>ip</code></td>
+<td class="entry">with <code class="property">links</code>: a line at the pointer that says where a click with the command key would lead; it lies in the body of the page, not in the container</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -508,13 +511,13 @@ dazy-hosted: PASS (25 checks: a view that says nothing of what a page for a book
         once and gives it <code class="property">extend</code> for the Shift
         key; nothing else is written about selecting. A key it has a
         command for is prevented and run; a key it has none for is left
-        to the browser, which is how typing reaches the text area. Two
+        to the browser, which is how typing reaches the text area. Some
         keys need more care. The menu key asks the browser for a menu
         <em class="emphasis">after</em> the key was handled, so the view
         remembers in <code class="property">menu_key</code> that it took the key
         and prevents the event that follows. And the Enter key between
-        elements, F2 and the menu key hand over to a listener of the
-        page only in the <code class="literal">then</code> of their turn, with
+        elements, F2 and the menu key at a misspelled word hand over to a
+        listener of the page only in the <code class="literal">then</code> of their turn, with
         the screen up to date, because what the listener opens takes
         its place from the caret as drawn
         (<a class="xref" href="dev-core.html#dev-core-microtasks">Section 9.3.3</a> says why the opening

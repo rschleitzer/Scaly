@@ -13,14 +13,14 @@
         there is no syntax to ask for it. The proof rests on the difference
         between a <code>function</code>, which only reads its arguments and
         returns a value, and a <code>procedure</code>, which may change
-        things.</para>
+        things (<xref linkend="scaling-why"/>).</para>
       </listitem>
       <listitem>
         <para><emphasis>Memory without ceremony</emphasis> — Memory is managed
         in regions the compiler infers: no garbage collector, no reference
         counting, no manual freeing, and in ordinary code no annotations. An
         escape checker proves at compile time that no reference outlives its
-        memory.</para>
+        memory (<xref linkend="types-lifetimes"/>).</para>
       </listitem>
       <listitem>
         <para><emphasis>A uniform grammar</emphasis> — Operators are ordinary
@@ -28,7 +28,7 @@
         language and its standard library share one small, regular syntax. An
         operation is read from left to right, the type of the value in hand
         saying what comes next; how strongly operators bind is stated by the
-        standard library, not by the compiler.</para>
+        standard library, not by the compiler (<xref linkend="expressions"/>).</para>
       </listitem>
     </itemizedlist>
     <para>Simple programs stay simple — a program is a file of statements,

@@ -59,7 +59,7 @@
 <li class="section"><a href="dev-portal.htm#dev-portal-leaves"><span class="label">18.6.5. </span>Der Abgleich lässt aus, was ein anderes Skript veröffentlicht</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-engine"><span class="label">18.6.6. </span>Die Satzmaschine wird nach ihrer Ausgabeoption gefragt, bevor sie ein Buch setzt</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-outfit"><span class="label">18.6.7. </span>Die Kopie der Ausstattung wird nicht hier bearbeitet</a></li>
-<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Textes</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-hash"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Texts</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-media"><span class="label">18.6.9. </span>Die Satzmaschine kopiert kein Bild dieser Bücher</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-host"><span class="label">18.6.10. </span>Keine Seite fragt bei einem anderen Host an</a></li>
 <li class="section"><a href="dev-portal.htm#dev-portal-twice"><span class="label">18.6.11. </span>Das Aussehen des Portals steht in einer einzigen Datei, und eine Kopie davon muss gleich sein</a></li>
@@ -132,7 +132,10 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/d</span>azy/</code>,
               <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/p</span>df/</code>,
-              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/</code></td>
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>tscaly/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/f</span>ire/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">-n</span>et/</code></td>
 <td class="entry">die Seiten eines Projekts:
               <code class="filename made">index.html</code> mit der Stelle
               für die Karten seiner Handbücher und, wenn ein Projekt sie
@@ -161,7 +164,10 @@
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazy<span class="nb">/b</span>ook/</code>,
               <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>pdf<span class="nb">/b</span>ook/</code>,
-              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">/b</span>ook/</code></td>
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>tscaly<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fire<span class="nb">/b</span>ook/</code>,
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>dazzle-<wbr>net<span class="nb">/b</span>ook/</code></td>
 <td class="entry">die Bücher eines Projekts aus einem anderen Repository:
               die Seiten aller seiner Bücher in einem Verzeichnis, die
               PDFs daneben</td>
@@ -596,7 +602,7 @@
         <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/</code>, deren Parameter
         <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>README.md</code> nennt.
         <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code> ist ihr Stempel: die
-        Version, das Datum und jede Datei mit der SHA-256 ihres Textes.
+        Version, das Datum und jede Datei mit der SHA-256 ihres Texts.
         Das Skript aus der Arbeitskopie von dazy legt die Kopie an und
         holt eine neuere Version:</p>
 <pre class="programlisting">
@@ -712,7 +718,7 @@
         <code class="filename made">runnable.js</code> neben den Seiten:
         nicht ihr Text, sondern ein Hash davon, und das Skript der Seiten
         gibt einem Listing eine Schaltfläche „Ausführen“, wenn der Hash
-        seines Textes in dieser Liste steht
+        seines Texts in dieser Liste steht
         (<a class="xref" href="dev-portal.htm#dev-portal-hash">Abschnitt 18.6.8</a>). Ein Stück eines Programms,
         eine Kommandozeile, ein Listing, das einen Fehler zeigt: Keines
         davon läuft, also bekommt keines eine Schaltfläche. Die
@@ -854,7 +860,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
 </section>
 <section id="dev-portal-committed" class="section">
 <h3 class="title"><span class="label">18.6.2. </span>Die Bücher eines anderen Repositorys werden aus dem gesetzt, was dort eingecheckt ist</h3>
-<p class="para"><span id="dev-portal-committed-indexterm-1" class="indexterm"></span>Die Bücher von dazy und dazzle werden in ihren eigenen
+<p class="para"><span id="dev-portal-committed-indexterm-1" class="indexterm"></span>Die Bücher von dazy, dazzle und den anderen Projekten werden in ihren eigenen
         Repositorys geschrieben, und während die Website gesetzt wird,
         schreibt vielleicht jemand an einem Kapitel.
         <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> liest deshalb nicht die
@@ -981,16 +987,16 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
         haben, zeigt das Diff, da sie eingecheckt sind.</p>
 </section>
 <section id="dev-portal-hash" class="section">
-<h3 class="title"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Textes</h3>
+<h3 class="title"><span class="label">18.6.8. </span>Die beiden Leser eines Listings bilden den Hash desselben Texts</h3>
 <p class="para">Eine Schaltfläche „Ausführen“ hängt davon ab, dass zwei
-        Programme sich einig sind, was der Text eines Listings ist.
+        Programme sich darüber einig sind, was der Text eines Listings ist.
         <code class="filename">docs<span class="nb">/r</span>unnable.py</code> liest das Listing aus der
         Datei der Seite: den Inhalt des Elements <code class="tag">code</code>, aus dem
         jedes Tag entfernt ist und in dem die Entitäten aufgelöst sind,
         ohne Zeilenenden davor und ohne Leerraum dahinter
         (<code class="function">text_of</code>).
         <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> liest dasselbe Listing im
-        Browser. Beide bilden den Hash der Bytes dieses Textes in UTF-8 mit
+        Browser. Beide bilden den Hash der Bytes dieses Texts in UTF-8 mit
         derselben Funktion (<code class="function">fnv1a</code>, in beiden Dateien),
         und die Schaltfläche erscheint, wenn die beiden Hashes
         übereinstimmen.</p>
@@ -1070,7 +1076,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
 <p class="para">Die Seite <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>license/<wbr>index.html</code>
         zeigt den Text von <code class="filename">LICENSE</code>, und beide
         Installationsskripte zeigen ihn, bevor sie einen Benutzer bitten,
-        der Lizenz zuzustimmen. Das sind drei Kopien eines Textes, der eine einzige
+        der Lizenz zuzustimmen. Das sind drei Kopien eines Texts, der eine einzige
         Quelle hat. <code class="filename">tools/<wbr>publish-<wbr>install.sh</code>
         vergleicht jede mit der Datei an der Wurzel und weigert sich, ein
         Release zu veröffentlichen, wenn eine abweicht. Eine Änderung an

@@ -39,7 +39,7 @@
 <li class="section"><a href="tape.htm#tape-relu"><span class="label">4.4. </span>Another Activation</a></li>
 </ol>
 </nav>
-<p class="para">In chapter 3 we derived every derivative by hand and wrote a
+<p class="para">In chapter 3 (<a class="xref" href="matrices.htm#matrices-backprop">Section 3.2</a>) we derived every derivative by hand and wrote a
     function for each. In this chapter the program forms them itself: we
     write only the forward computation, the way the formulas read, and the
     way back follows from it.</p>
@@ -311,7 +311,7 @@ procedure backward(mutable loss: Value)
 <p class="para"><span id="tape-relu-indexterm-1" class="indexterm"></span><span id="tape-relu-indexterm-2" class="indexterm"></span><span id="tape-relu-indexterm-3" class="indexterm"></span>What does the tape bring if it computes the same numbers more
       slowly? It pays off as soon as the network changes. In the two hidden
       layers, let us take instead of tanh the activation chapter 2
-      mentioned for large networks, ReLU:</p>
+      mentioned for large networks (<a class="xref" href="field.htm#field-loss">Section 2.3</a>), ReLU:</p>
 <figure class="informalequation">
 <div class="math"><math display="block"><mi>H</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow></math></div>
 </figure>

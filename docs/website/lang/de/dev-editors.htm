@@ -307,9 +307,9 @@
 </div>
 </div>
 <p class="para">Wie das Programm eines Builds heißt, bestimmt
-        <code class="function">outputOf</code>: wie die Datei ohne ihre Endung, und es
-        liegt neben der Datei, unter Windows mit
-        <code class="filename made">.exe</code>.</p>
+        <code class="function">outputOf</code>: wie die Datei ohne ihre Endung, unter
+        Windows mit <code class="filename made">.exe</code>; es liegt neben
+        der Datei.</p>
 </section>
 <section id="dev-editors-vscode-debug" class="section">
 <h3 class="title"><span class="label">15.1.4. </span>Debuggen</h3>
@@ -624,7 +624,7 @@ npm run package</code></pre>
               aus <code class="filename">editors/<wbr>visualstudio/<wbr>LICENSE</code>. Es
               kompiliert
               <code class="filename">editors/<wbr>visualstudio/<wbr>Scaly<wbr>.TestAdapter/<wbr>ScalyModules.cs</code>
-              als eigene Datei mit ein. Die Schnittstellen des Test Explorers
+              als eigene Datei mit. Die Schnittstellen des Test Explorers
               nimmt es beim Kompilieren so, wie sie in dem Visual Studio
               liegen, das baut, und liefert sie nicht mit.</p>
 </dd>
@@ -797,8 +797,8 @@ npm run package</code></pre>
         Visual Studio sagt
         <code class="filename">editors/<wbr>visualstudio/<wbr>Scaly<wbr>.VisualStudio/<wbr>Testing/<wbr>ScalyTestContainers.cs</code>,
         welche Dateien Tests enthalten können.
-        <code class="classname">ScalyTestContainerDiscoverer</code> geht die
-        Scaly-Dateien des Verzeichnisses durch, lässt diejenigen aus, die von
+        <code class="classname">ScalyTestContainerDiscoverer</code> durchläuft die
+        Scaly-Dateien des Verzeichnisses, lässt diejenigen aus, die von
         einer anderen Datei als Modul geladen werden, und bietet eine Datei als
         Container an, wenn in ihr oder in einem von ihr geladenen Modul eine
         Zeile steht, mit der
@@ -1347,7 +1347,7 @@ npm run package</code></pre>
         die anderen werden als nicht ausgeführt gezeigt. Kann er die Zeile eines
         Tests überhaupt nicht lesen, so bleibt jeder Test ohne Ergebnis, und ein
         Test ohne Ergebnis wird als fehlgeschlagen gezeigt, mit der ganzen
-        Ausgabe als Meldung: rot, obwohl alle bestanden sind.</p>
+        Ausgabe als Meldung: rot, obwohl alle gelungen sind.</p>
 <p class="para">Kein Test sichert das. <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>
         sichert, was das Werkzeug ausgibt (<a class="xref" href="dev-cli.htm">Kapitel 11</a>); nichts
         führt den Adapter aus.</p>

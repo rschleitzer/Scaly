@@ -74,7 +74,7 @@
 <li class="section"><a href="dev-session.html#dev-session-found-is"><span class="label">7.13.12. </span>Ob die Auswahl der gefundene Text ist, wird found_is gefragt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-flowed"><span class="label">7.13.13. </span>Was ein Host kopiert, ist so, wie die Datei es hat</a></li>
 <li class="section"><a href="dev-session.html#dev-session-block-between"><span class="label">7.13.14. </span>is_block ist wahr für Elemente, die keinen Text aufnehmen</a></li>
-<li class="section"><a href="dev-session.html#dev-session-range-walk"><span class="label">7.13.15. </span>Ein Gang über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</a></li>
+<li class="section"><a href="dev-session.html#dev-session-range-walk"><span class="label">7.13.15. </span>Ein Durchlauf über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</a></li>
 <li class="section"><a href="dev-session.html#dev-session-step-cost"><span class="label">7.13.16. </span>Was bei jedem Schritt der Schreibmarke gefragt wird, durchläuft nicht, was der Behälter enthält</a></li>
 <li class="section"><a href="dev-session.html#dev-session-tags"><span class="label">7.13.17. </span>tags zählt bis zum Nächsten, das die Seite zeigt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-is-kind"><span class="label">7.13.18. </span>Wer die Auszeichnungen eines Namens durchläuft, fragt is_kind</a></li>
@@ -109,7 +109,7 @@
     <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>, von denen jeder seine Argumente
     an eine Methode hier weiterreicht (<a class="xref" href="dev-core.html">Kapitel 9</a>); die
     Tests des Pakets rufen sie direkt auf.</p>
-<p class="para">Die Datei ist lang, rund 360 Routinen, denn in der Sitzung sind
+<p class="para">Die Datei ist lang, rund 310 Routinen, denn in der Sitzung sind
     die Regeln des Editors über Text zu Hause: was ein Schritt der
     Schreibmarke überquert, wo ein getipptes Zeichen zu stehen kommt, wie
     eine Auszeichnung über eine Auswahl gelegt wird, die in drei Elemente
@@ -185,7 +185,8 @@
       einer Zeile; der Kommentar über jeder Routine nennt die
       Felder.</p>
 <p class="para">Der Quelltext ist in der Reihenfolge der folgenden Tabelle
-      angeordnet. Die Überschriften sind die der Kommentare, die die Datei
+      angeordnet, bis auf den Teil über Tabellen, der hinter dem Teil „between
+      elements“ kommt. Die Überschriften sind die der Kommentare, die die Datei
       gliedern (<code class="literal">; <span class="nb">----</span> places <span class="nb">----</span></code>), sodass sich jede
       durch eine Suche finden lässt.</p>
 <div class="informaltable">
@@ -230,7 +231,7 @@
 <td class="entry">Die Auswahl als Zeilen für eine Zwischenablage, die mehr als Text transportiert (<a class="xref" href="dev-session.html#dev-session-copied">Abschnitt 7.10</a>).</td>
 </tr>
 <tr class="row"><td class="entry">beside the page; the catalogue; around elements (neben der Seite; der Katalog; um Elemente herum)</td>
-<td class="entry">Was der Dokumenttyp deklariert und an einer Stelle zulässt, beim <code class="classname">Document</code> erfragt; ein Element, erzeugt mit dem wenigsten, was es enthalten muss (<code class="methodname">Session.make</code>, <code class="methodname">Session<wbr>.wrap_in</code>).</td>
+<td class="entry">Was der Dokumenttyp deklariert und an einer Stelle zulässt, beim <code class="classname">Document</code> erfragt; ein Element, erzeugt mit dem Mindesten, was es enthalten muss (<code class="methodname">Session.make</code>, <code class="methodname">Session<wbr>.wrap_in</code>).</td>
 </tr>
 <tr class="row"><td class="entry">between elements (zwischen Elementen)</td>
 <td class="entry">Stellen in Elementen, die keinen Text aufnehmen, und die Schritte zwischen ihnen.</td>
@@ -321,7 +322,7 @@
 </table>
 </div>
 </div>
-<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span>Für die meisten Befehle hat die Auswahl keine Richtung, und zwei
+<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span><span id="dev-session-places-indexterm-5" class="indexterm"></span>Für die meisten Befehle hat die Auswahl keine Richtung, und zwei
       Stellen zu vergleichen kostet einen Gang den Baum hinauf
       (<code class="methodname">Session<wbr>.common</code>,
       <code class="methodname">Session.rank</code>,
@@ -337,7 +338,7 @@
       aufbewahrte Stellen sind, führen die Schritte des Befehls sie mit:
       Nachdem eine Auszeichnung an beiden Enden geteilt wurde, sagen die
       Fächer 6 und 7, wo die Auswahl jetzt ist.</p>
-<p class="para"><span id="dev-session-places-indexterm-5" class="indexterm"></span>Nachdem eine Gruppe zurückgenommen oder wiederhergestellt wurde,
+<p class="para"><span id="dev-session-places-indexterm-6" class="indexterm"></span>Nachdem eine Gruppe zurückgenommen oder wiederhergestellt wurde,
       folgt noch eine Korrektur. Eine Stelle der Auswahl kann zwischen
       Absätzen zu stehen kommen, weil das, worin sie stand, zurückgenommen
       oder unter einem anderen Namen neu erzeugt wurde.
@@ -378,7 +379,7 @@
       oder, mit <code class="varname">after</code>, die des Zeichens dahinter. Steht
       ein Element neben der Stelle, ist die Kante die letzte in diesem
       Element (<code class="methodname">Session<wbr>.edge_in</code>); endet der
-      Behälter dort, geht der Gang neben dem Behälter weiter, und er hält
+      Behälter dort, geht der Durchlauf neben dem Behälter weiter, und er hält
       an, wo ein Absatz endet: Was neben einem Absatz steht, zeigt
       keine Stelle in ihm. Die Antwort ist 1 für eine Kante, die
       <code class="methodname">Session<wbr>.edge_<wbr>element</code>,
@@ -456,12 +457,12 @@
 <p class="para"><span id="dev-session-moving-indexterm-4" class="indexterm"></span><code class="methodname">Session<wbr>.move_on</code> bewegt die Stelle eines
       Fachs um einen solchen Schritt; <code class="methodname">Session.move</code>
       tut dasselbe, ohne zu ruhen. Mit <code class="varname">word</code> geht die
-      Stelle weiter zum Anfang des nächsten Wortes oder zurück zu dem des
-      Wortes davor. Ein Wort besteht aus Buchstaben und Ziffern; eine
+      Stelle weiter zum Anfang des nächsten Worts oder zurück zu dem des
+      Worts davor. Ein Wort besteht aus Buchstaben und Ziffern; eine
       Folge anderer Zeichen ist ein eigenes Wort, und ebenso alles, was
       als Ganzes überquert wird
       (<code class="methodname">Session<wbr>.sort_of</code> ordnet ein Zeichen ein:
-      kein Teil eines Wortes, ein Buchstabe oder eine Ziffer, irgendein
+      kein Teil eines Worts, ein Buchstabe oder eine Ziffer, irgendein
       anderes Zeichen). <code class="methodname">Session<wbr>.move_<wbr>block</code> geht
       zum Anfang des Absatzes, von dort zu dem des Absatzes davor, oder
       vorwärts zum nächsten.</p>
@@ -668,7 +669,7 @@
         Lockerung des Dokuments wieder auf
         (<code class="methodname">Document<wbr>.tighten</code>) und gibt auf, wenn ein
         Schritt abgelehnt wurde oder das Dokument, bei dem der Befehl
-        angekommen ist, nicht gültig ist. <a class="xref" href="dev-document.html">Kapitel 5</a>
+        angekommen ist, nicht gültig ist. <a class="xref" href="dev-document.html#dev-document-loose">Abschnitt 5.6</a>
         erklärt den Mechanismus. Die Befehle selbst lesen sich wie eine
         Beschreibung dessen, was sie mit dem Baum tun:
         <code class="methodname">Session<wbr>.list_on</code> und
@@ -967,7 +968,7 @@
 <section id="dev-session-undo" class="section">
 <h2 class="title"><span class="label">7.8. </span>Gruppen, zurück und wieder vor</h2>
 <p class="para"><span id="dev-session-undo-indexterm-1" class="indexterm"></span><span id="dev-session-undo-indexterm-2" class="indexterm"></span>Der Verlauf gehört dem Dokument
-      (<a class="xref" href="dev-tree.html">Kapitel 4</a>): Schritte in Gruppen, und eine Gruppe
+      (<a class="xref" href="dev-document.html#dev-document-history">Abschnitt 5.8</a>): Schritte in Gruppen, und eine Gruppe
       ist das, was ein Rückgängig zurücknimmt. Die Sitzung entscheidet
       nichts darüber, wo eine Gruppe endet. Ihr Aufrufer ruft
       <code class="methodname">Session<wbr>.group</code> vor einem Befehl auf, und
@@ -1292,7 +1293,7 @@
       eingerückt; im Baum stehen zwischen den beiden Wörtern vor und
       hinter einem Zeilenende ein Wagenrücklauf, ein Zeilenvorschub und
       sechs Leerzeichen, auf der Seite ein Leerzeichen. Ein Leerzeichen
-      des gesuchten Textes steht deshalb für eine ganze Leerraumfolge des
+      des gesuchten Texts steht deshalb für eine ganze Leerraumfolge des
       Dokuments (<code class="methodname">Session<wbr>.is_<wbr>white</code>), die als
       Ganzes gefunden wird. In Text, der seine Zeilen behält, gilt das
       nicht: Die Namen solcher Elemente werden mit
@@ -1365,7 +1366,7 @@
 <h3 class="title"><span class="label">7.13.1. </span>Ein neues Feld kommt ans Ende der Definition und ans Ende des einen Aufrufs in open</h3>
 <p class="para"><span id="dev-session-constructor-indexterm-1" class="indexterm"></span><span id="dev-session-constructor-indexterm-2" class="indexterm"></span>Ein Typ wird in Scaly erzeugt, indem seine Felder in der
         Reihenfolge seiner Definition angegeben werden.
-        <code class="classname">Session</code> hat etwa achtzig, und sie werden in
+        <code class="classname">Session</code> hat etwa siebzig, und sie werden in
         einer einzigen Zeile am Ende von
         <code class="methodname">Session.open</code> angegeben:
         <code class="literal">Session^home(page, d, t, 0, 0, NONE, ...)</code>.
@@ -1523,7 +1524,7 @@ touch_any()</code></pre>
         der der nächste Tastendruck nicht tippt.
         <code class="function">test_moves</code> sichert beide Antworten an
         derselben Stelle: Hinter einem fetten Element steht die
-        Schreibmarke ohne <code class="property">exact</code> „im Fetten“ und mit
+        Schreibmarke ohne <code class="property">exact</code> „in Fett“ und mit
         diesem Schalter nicht.</p>
 </section>
 <section id="dev-session-settle-text" class="section">
@@ -1563,7 +1564,7 @@ touch_any()</code></pre>
 <p class="para"><span id="dev-session-boundary-indexterm-1" class="indexterm"></span><span id="dev-session-boundary-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.advance</code> antwortet mit
         <code class="literal">0x0A</code> für die Grenze zwischen zwei Absätzen, und
         die Routine antwortet mit derselben Zahl für einen Zeilenvorschub,
-        der ein Zeichen eines Textes ist, das zweite Zeichen eines
+        der ein Zeichen eines Texts ist, das zweite Zeichen eines
         Zeilenendes der Datei. Wer liest, was überquert wurde, und wissen
         muss, welches von beiden es war, fragt, ob der Schritt in seinem
         Absatz geblieben ist:
@@ -1581,7 +1582,7 @@ touch_any()</code></pre>
         beiden Zeichen des Zeilenendes davor, und wurde von dort aus das
         Wort gelöscht, blieb ein einzelner Wagenrücklauf in der Datei
         zurück. Jetzt fragt sie nach den Blöcken, bei dem Schritt, mit dem
-        der Gang beginnt, und bei jedem Schritt darin. Das sichert
+        der Durchlauf beginnt, und bei jedem Schritt darin. Das sichert
         <code class="methodname">Check<wbr>.test_<wbr>word_<wbr>over_<wbr>a_<wbr>line_end</code>: ein
         Absatz aus zwei Zeilen, ein Wortschritt zurück und vorwärts über
         das Zeilenende, und der Schritt an der Grenze zwischen zwei
@@ -1592,7 +1593,7 @@ touch_any()</code></pre>
 </section>
 <section id="dev-session-found-run" class="section">
 <h3 class="title"><span class="label">7.13.11. </span>Eine Fundstelle beginnt nie innerhalb einer Leerraumfolge</h3>
-<p class="para"><span id="dev-session-found-run-indexterm-1" class="indexterm"></span>Ein Leerzeichen des gesuchten Textes passt auf eine ganze Folge.
+<p class="para"><span id="dev-session-found-run-indexterm-1" class="indexterm"></span>Ein Leerzeichen des gesuchten Texts passt auf eine ganze Folge.
         Könnte eine Fundstelle bei jedem beliebigen Leerzeichen der Folge
         beginnen, begänne eine Suche nach „ bar“ rückwärts vom Ende am
         letzten Leerzeichen der Folge, und beim Ersetzen blieben das
@@ -1651,7 +1652,7 @@ touch_any()</code></pre>
         aus.</p>
 </section>
 <section id="dev-session-range-walk" class="section">
-<h3 class="title"><span class="label">7.13.15. </span>Ein Gang über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</h3>
+<h3 class="title"><span class="label">7.13.15. </span>Ein Durchlauf über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</h3>
 <p class="para"><span id="dev-session-range-walk-indexterm-1" class="indexterm"></span><span id="dev-session-range-walk-indexterm-2" class="indexterm"></span>An derselben Tatsache scheitert eine Routine, die einen Bereich
         durchläuft und mit <code class="literal">block_of(x) = last_block</code>
         fragt, um zu wissen, dass ein Schritt noch im letzten Absatz ist.
@@ -1848,8 +1849,8 @@ touch_any()</code></pre>
         „Ist das eine Datei des Dokuments?“, vergleicht Namen von dort aus,
         wo das Dokument liegt, mit
         <code class="methodname">Session<wbr>.file_<wbr>named</code>; die drei Befehle, die
-        einen Namen entgegennehmen, tun das, neben dem Vergleich der
-        Pfade.</p>
+        einen Namen entgegennehmen, tun das, Aufteilung und
+        Umbenennung neben dem Vergleich der Pfade.</p>
 </section>
 <section id="dev-session-rename" class="section">
 <h3 class="title"><span class="label">7.13.26. </span>rename lässt die Attribute fallen, renamed behält sie, und beide sagen der Sitzung, dass der neue Name einen Absatz erzeugt</h3>
@@ -1879,7 +1880,7 @@ touch_any()</code></pre>
         <code class="methodname">Session<wbr>.caret_cell</code> findet die Zelle der
         Schreibmarke nur in einer Tabellenzeile dieses Namens, und jeder
         Befehl für Tabellen beginnt damit. Der Gang von Zelle zu Zelle
-        aber geht nach den Zellen: Ein Dokumenttyp kann die Zellen eines
+        aber richtet sich nach den Zellen: Ein Dokumenttyp kann die Zellen eines
         Tabellenkopfs in ein Element mit einem anderen Namen legen, und
         Umschalt+Tab von der ersten Zelle der ersten Tabellenzeile führt
         dann in die letzte Zelle dieses Kopfs, wo die Tabulatortaste keine
@@ -1926,7 +1927,7 @@ touch_any()</code></pre>
 <td class="entry">Eine Sitzung, die geöffnet, benutzt und geschlossen wurde, hinterlässt keinen belegten Speicher.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">test_long_<wbr>session</code></td>
-<td class="entry">Tausende von Gruppen mit <code class="methodname">Session<wbr>.compact</code> dazwischen: Die Kopie ist das Dokument, Speicher und Knotennummern wachsen nicht weiter.</td>
+<td class="entry">Tausende von Gruppen mit <code class="methodname">Document<wbr>.copy_to</code> dazwischen: Die Kopie ist das Dokument, Speicher und Knotennummern wachsen nicht weiter.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">test_moves</code><span id="dev-session-tests-indexterm-2" class="indexterm"></span></td>
 <td class="entry">Die Schritte einer Schreibmarke um ein Zeichen, ein Wort und einen Absatz; das Ruhen an Tags; wo getippter Text mit und ohne <code class="property">exact</code> steht; das leer gelegte Element, wenn es verworfen wird, wenn hineingetippt wird, wenn es zurückgenommen und wenn es widerrufen wird.</td>

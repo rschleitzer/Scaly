@@ -103,7 +103,7 @@
 </nav>
 <p class="para"><span id="dev-session-indexterm-1" class="indexterm"></span><span id="dev-session-indexterm-2" class="indexterm"></span>A program is started, sets a document and ends. An editor that
     shows the pages of a document while it is written -- dazy is one --
-    cannot have that for every key: a book of some hundred pages with a
+    cannot have that for every key: a book of some hundreds of pages with a
     large stylesheet takes most of a second, and a key is to be on the
     page before the next one. So the engine is also a library whose
     instance stays (<a class="xref" href="dev-web.html">Chapter 17</a>), and over it stands a
@@ -411,8 +411,9 @@
 </li>
 </ul>
 </div>
-<p class="para">A builder is kept only where the document was processed
-        once. A stylesheet with an indirect sosofo has the document
+<p class="para"><span id="dev-session-kept-builder-indexterm-2" class="indexterm"></span>A builder is kept only where the document was processed
+        once. A stylesheet with an indirect sosofo
+        (<a class="xref" href="dev-processing.html#dev-processing-pages">Section 10.8</a>) has the document
         run twice, the second time into a second builder that knows
         the pages of the first; that one is not kept, and every key
         and change in such a document is a setting.</p>
@@ -1008,8 +1009,8 @@
 <p class="para">So the builder notes who shows whom. When an element is
         about to be processed in another mode than the initial one,
         <code class="methodname">note_shown</code> looks for the nearest
-        bracket open in the initial mode and, if that is of an
-        element the node is <em class="emphasis">in</em> and is recorded,
+        recorded bracket open in the initial mode and, if that is of an
+        element the node is <em class="emphasis">in</em>,
         writes its number into <code class="property">shown_by</code> of the
         node's; of several, the innermost stays. And
         <code class="methodname">resume_at</code> asks
@@ -1376,7 +1377,8 @@
 <dd class="listitem"><p class="para">What a run ended the instance with, where the
             session went on all the same: a change it then answered
             by a setting in a new instance, a key it answered with
-            <code class="literal">'whole'</code>.</p>
+            <code class="literal">'whole'</code>. A key has beside it
+            <code class="property">said</code>, the messages of that run.</p>
 </dd>
 </div>
 </dl>
@@ -1534,8 +1536,8 @@
         changes, and the reserve becomes one and a quarter times
         that. Either way the stylesheet is read once more, in a new
         instance, at the next setting of a document that took more
-        than the reserve -- or at its first change, which finds the
-        memory grown and is answered by a setting. From then on it
+        than the reserve -- or, where the memory has grown, at its first
+        change, which is answered by a setting. From then on it
         is not. The tests set a document three times before they
         measure anything for that reason, and a caller that knows
         its document hands the constructor the
@@ -1643,7 +1645,8 @@
         fails in the call that makes the mistake.
         <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> therefore runs
         its keys, its changes and its footnotes a second time with
-        <code class="envar">SCALY_<wbr>POISON</code> set, under which every region
+        <code class="envar">SCALY_<wbr>POISON</code> set
+        (<a class="xref" href="dev-port.html#dev-port-regions">Section 4.7.7</a>), under which every region
         released is overwritten first: a thing that lay on one reads
         as nonsense at once.</p>
 </section>
@@ -2255,7 +2258,7 @@ node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span clas
               many pages there are: the document is run twice, no
               builder is kept, and a key and a change are answered
               <code class="literal">'whole'</code>
-              (<a class="xref" href="dev-session.html#dev-session-type">Section 15.5</a>).</p>
+              (<a class="xref" href="dev-session.html#dev-session-answer">Section 15.9</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">

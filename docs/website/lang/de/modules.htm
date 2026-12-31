@@ -38,7 +38,7 @@
 <li class="section"><a href="modules.htm#mod-overview"><span class="label">21.1. </span>Überblick</a></li>
 <li class="section"><a href="modules.htm#mod-module"><span class="label">21.2. </span>Module</a></li>
 <li class="section"><a href="modules.htm#mod-package"><span class="label">21.3. </span>Pakete</a><ol>
-<li class="section"><a href="modules.htm#mod-package-source"><span class="label">21.3.1. </span>Pakete aus einem git-Repository</a></li>
+<li class="section"><a href="modules.htm#mod-package-source"><span class="label">21.3.1. </span>Pakete aus einem Git-Repository</a></li>
 <li class="section"><a href="modules.htm#mod-package-cache"><span class="label">21.3.2. </span>Der Cache</a></li>
 <li class="section"><a href="modules.htm#mod-package-versions"><span class="label">21.3.3. </span>Versionen, und was Veröffentlichen heißt</a></li>
 <li class="section"><a href="modules.htm#mod-package-new"><span class="label">21.3.4. </span>Ein Paket beginnen</a></li>
@@ -127,7 +127,7 @@ if b.area() = 12
       gesucht. Ist ein deklariertes Paket nirgends zu finden, scheitert das
       Kompilieren mit einer Fehlermeldung, die die durchsuchten Stellen
       nennt.</p>
-<p class="para"><span id="mod-package-indexterm-5" class="indexterm"></span>Die Version in einer Deklaration ist ein <em class="emphasis">Minimum</em>.
+<p class="para"><span id="mod-package-indexterm-5" class="indexterm"></span><span id="mod-package-indexterm-6" class="indexterm"></span>Die Version in einer Deklaration ist ein <em class="emphasis">Minimum</em>.
       Beim Kompilieren wird von jedem Paket eine einzige Version genommen, und
       wenn ein Programm dasselbe Paket über mehrere Deklarationen erreicht –
       seine eigene und die der Pakete, die es verwendet –, ist es die höchste
@@ -157,25 +157,25 @@ if b.area() = 12
       aber nie senken. Die Wurzeldatei eines Pakets deklariert selbst die
       Pakete, die es verwendet; ein Programm nennt also nur die Pakete, die es
       direkt aufruft.</p>
-<p class="para">Das Paket <code class="code">scaly</code> der Standardbibliothek <span id="mod-package-indexterm-6" class="indexterm"></span><span id="mod-package-indexterm-7" class="indexterm"></span>ist das implizite
+<p class="para">Das Paket <code class="code">scaly</code> der Standardbibliothek <span id="mod-package-indexterm-7" class="indexterm"></span><span id="mod-package-indexterm-8" class="indexterm"></span>ist das implizite
       <em class="emphasis">Prelude</em>: Jedes Programm hängt von selbst davon ab,
       und seine Typen sind überall ohne eine <code class="code">use</code>-Anweisung
       sichtbar. Mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> kompilieren Sie ohne das
       Prelude. Was die Standardbibliothek bietet, steht in
       <a class="xref" href="stdlib.htm">Anhang B</a>.</p>
-<p class="para"><span id="mod-package-indexterm-8" class="indexterm"></span><span id="mod-package-indexterm-9" class="indexterm"></span>Mit dem Prelude kommen die Routinen <code class="code">print</code> und
+<p class="para"><span id="mod-package-indexterm-9" class="indexterm"></span><span id="mod-package-indexterm-10" class="indexterm"></span>Mit dem Prelude kommen die Routinen <code class="code">print</code> und
       <code class="code">println</code>, die ebenfalls kein <code class="code">use</code> brauchen. In
       den Modulen eines Pakets bedeuten sie dasselbe wie in einem Programm:
       Ein Paket, das etwas ausgibt, wird gegen ihre Deklarationen kompiliert,
       und das Programm, in das es eingebaut wird, enthält ihre Rümpfe, und
       zwar einmal.</p>
 <section id="mod-package-source" class="section">
-<h3 class="title"><span class="label">21.3.1. </span>Pakete aus einem git-Repository</h3>
+<h3 class="title"><span class="label">21.3.1. </span>Pakete aus einem Git-Repository</h3>
 <p class="para"><span id="mod-package-source-indexterm-1" class="indexterm"></span>Eine Deklaration darf nennen, woher ihr Paket kommt, als Zeichenkette
         hinter der Version:</p>
 <pre class="programlisting">
 <code>package json 0.1.3 "github.com/someone/json"</code></pre>
-<p class="para">Die Quelle ist ein git-Repository, das das Paket unter
+<p class="para">Die Quelle ist ein Git-Repository, das das Paket unter
         <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> enthält – so angeordnet wie
         die eigenen Pakete eines Projekts. Ein Repository liefert jede
         Version, die es veröffentlicht hat
@@ -203,7 +203,7 @@ if b.area() = 12
         die Kopie bearbeitet, passt damit eine Abhängigkeit an.</p>
 <p class="para">Eine Version, die in der Liste des Pakets steht, wird aus dem dort
         genannten Commit genommen, jede andere von der Spitze des
-        Standard-Branches. Eine veröffentlichte Version ändert sich nicht
+        Hauptbranches. Eine veröffentlichte Version ändert sich nicht
         (<a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3</a>). Beim ersten Holen werden der
         Commit und der Inhalt des Verzeichnisses der Version daneben
         festgehalten; eine Version, die noch einmal geholt wird und nicht mehr
@@ -218,7 +218,8 @@ if b.area() = 12
         das es über zwei verschiedene Quellen erreicht, wird abgelehnt; zwei
         Schreibweisen derselben Adresse dagegen sind eine Quelle.</p>
 <p class="para">Ein Paket darf Dateien in C oder Assembler mitbringen, und sie
-        werden auf dem Rechner kompiliert, der es baut; das Werkzeug meldet
+        werden auf dem Rechner kompiliert, der es baut
+        (<a class="xref" href="tools.htm#tools-environment">Abschnitt A.4</a>); das Werkzeug meldet
         das, wenn es ein solches Paket holt.</p>
 <p class="para"><span id="mod-package-source-indexterm-4" class="indexterm"></span>Was ein Paket definiert, gehört dem Paket: Zwei Pakete dürfen jedes
         eine Funktion, einen Record mit seinen Methoden oder eine veränderliche
@@ -290,18 +291,18 @@ if b.area() = 12
 <code>0.1.2 8c1f0e…  5d2a97…
 0.1.3 b41c77…  0e93ab…</code></pre>
 <p class="para">Die Zeile nennt die Version, den Commit, in dem ihr Verzeichnis
-        lag, als sie veröffentlicht wurde, und den git-Tree dieses
+        lag, als sie veröffentlicht wurde, und den Git-Tree dieses
         Verzeichnisses. <b class="command">scal<span class="nb">y p</span>ublish</b> schreibt die Zeilen;
         sonst braucht das niemand zu tun. Ein Verzeichnis einer Version
         <em class="emphasis">ohne</em> Zeile ist eine Version in Arbeit: Sie darf
-        sich von Commit zu Commit ändern, auch auf dem Standard-Branch, und
+        sich von Commit zu Commit ändern, auch auf dem Hauptbranch, und
         ein Programm, das sie deklariert, bekommt sie in dem Stand, in dem sie
         geholt wurde, bis <b class="command">scal<span class="nb">y u</span>pdate</b> sie neu holt und
         meldet, was sich verschoben hat
         (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1</a>).</p>
 <p class="para"><em class="emphasis">Eine veröffentlichte Version ändert sich
         nicht.</em> Ihre Zeile bleibt, wie sie ist, und ihr Verzeichnis
-        bleibt, solange es im Quellbaum liegt, der git-Tree, den die Zeile
+        bleibt, solange es im Quellbaum liegt, der Git-Tree, den die Zeile
         nennt. Eine Korrektur, wie klein sie auch sei, ist eine neue Version:
         Kopieren Sie das Verzeichnis, und ändern Sie die Kopie.</p>
 <p class="para"><em class="emphasis">Eine veröffentlichte Version darf den Quellbaum
@@ -400,7 +401,7 @@ scaly publish</code></pre>
         werden hochgeladen. Von da an steht die Version fest.</p>
 <p class="para">Die nächste Version eines Pakets entsteht demnach so: Geben Sie
         <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> die Nummer, die die Änderung
-        verlangt, arbeiten Sie dort und checken Sie ein, solange es
+        verlangt, arbeiten Sie dort und legen Sie Commits an, solange es
         dauert, und rufen Sie <kbd class="userinput">scaly publish</kbd> auf, wenn
         die Version fertig ist. Das Verzeichnis darf kopiert werden, dann
         liegen beide Versionen nebeneinander; es darf ebenso gut
@@ -461,7 +462,7 @@ define shapes
         Tests aus (<a class="xref" href="testing.htm#testing-packages">Abschnitt 10.6</a>). Ein Programm in dem
         Verzeichnis, das <code class="filename">packages/</code> enthält, verwendet das
         Paket mit <code class="code">package shapes 0.1.0</code>; ist das Verzeichnis erst
-        irgendwo ein git-Repository, kann das jedes Programm, indem es dieses
+        irgendwo ein Git-Repository, kann das jedes Programm, indem es dieses
         Repository als Quelle nennt.</p>
 </section>
 <section id="mod-package-programs" class="section">

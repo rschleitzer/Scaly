@@ -256,7 +256,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</pre>
 <p class="para">Die andere Hälfte des Versprechens betrifft Runden, in denen etwas
       schiefgeht. <span id="scaling-gpu-exact-indexterm-3" class="indexterm"></span>Auf dem Prozessor beendet ein Index außerhalb seines
       Vektors das Programm mit dem Exit-Status 15, eine ganzzahlige Division
-      durch null mit 26. Eine Karte kann kein Programm beenden. Stattdessen
+      durch null mit 26 (<a class="xref" href="failures.htm#failures-statuses">Abschnitt 14.2</a>). Eine Karte kann kein Programm beenden. Stattdessen
       setzt ihre Runde ein Flag und berechnet nichts. Ist die Karte fertig und
       das Flag gesetzt, werden alle ihre Ergebnisse verworfen, und die
       Schleife läuft auf dem Prozessor – der in derselben Runde anhält wie
@@ -345,7 +345,7 @@ mandelbrot 8000: 25402925 points inside</pre>
       einer Schleife macht, <kbd class="userinput">off</kbd> dazu, herauszufinden,
       was es kostet, ohne sie auszukommen. Bei einem Programm, das schnell sein
       soll, wird keines von beiden gesetzt.</p>
-<p class="para"><span id="scaling-gpu-where-indexterm-4" class="indexterm"></span>Im Scaly Playground können Sie all das in einem Browser verfolgen,
+<p class="para"><span id="scaling-gpu-where-indexterm-4" class="indexterm"></span>Im Scaly Playground (<a class="xref" href="playground.htm">Kapitel 12</a>) können Sie all das in einem Browser verfolgen,
       auf den Kernen und der Grafikkarte Ihres eigenen Rechners. Sein Kapitel
       <span class="quote">„Viele Kerne, und die Grafikkarte“</span> lässt eine Schleife auf
       einem, zwei, vier und allen Kernen und auf der Karte um die Wette laufen,

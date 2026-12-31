@@ -37,7 +37,7 @@
 <li class="section"><a href="numbering.html#numbering-references"><span class="label">21.4. </span>Verweise</a></li>
 <li class="section"><a href="numbering.html#numbering-addresses"><span class="label">21.5. </span>Wohin ein Link führt</a></li>
 <li class="section"><a href="numbering.html#numbering-contents"><span class="label">21.6. </span>Ein Inhaltsverzeichnis</a></li>
-<li class="section"><a href="numbering.html#numbering-outline"><span class="label">21.7. </span>Die Gliederung und benannte Ziele</a></li>
+<li class="section"><a href="numbering.html#numbering-outline"><span class="label">21.7. </span>Die Gliederung und benannte Sprungziele</a></li>
 <li class="section"><a href="numbering.html#numbering-exercises"><span class="label">21.8. </span>Übungen</a></li>
 <li class="section"><a href="numbering.html#numbering-solutions"><span class="label">21.9. </span>Lösungen</a></li>
 </ol>
@@ -51,12 +51,12 @@
     Dokuments auf eine andere, mit Nummer, Titel, Seite und Link, von einem
     Inhaltsverzeichnis über verschachtelte Abschnitte und von den beiden
     Dingen, die ein PDF außer seinen Seiten enthält, damit man sich darin
-    zurechtfindet: der Gliederung und den Zielen mit Namen.</p>
+    zurechtfindet: der Gliederung und den benannten Sprungzielen.</p>
 <section id="numbering-count" class="section">
 <h2 class="title"><span class="label">21.1. </span>Elemente zählen</h2>
 <p class="para"><span id="numbering-count-indexterm-1" class="indexterm"></span>Das Dokument dieses Kapitels ist ein kleines Handbuch,
       <code class="filename">handbook.xml</code>, dessen Abschnitte beliebig tief
-      ineinander liegen. Ein Abschnitt kann eine ID haben, und das Element
+      verschachtelt sind. Ein Abschnitt kann eine ID haben, und das Element
       <code class="literal">see</code> verweist auf einen solchen Abschnitt:</p>
 <pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
@@ -473,7 +473,7 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 <dt class="term"><code class="literal">(node<span class="nb">-l</span>ist-<wbr>address <var class="replaceable">Knoten</var>)</code></dt>
 <dd class="listitem"><p class="para"><span id="numbering-addresses-indexterm-5" class="indexterm"></span>Die Adresse eines Knotens; diese sollten Sie verwenden. Der
             Link führt an die Stelle, an der der Knoten auf seiner Seite
-            beginnt. In der Datei hat das Ziel einen Namen: die ID des
+            beginnt. In der Datei hat das Sprungziel einen Namen: die ID des
             Elements, hier <code class="literal">patch</code>.</p>
 </dd>
 </div>
@@ -481,7 +481,7 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 <dt class="term"><span id="numbering-addresses-indexterm-6" class="indexterm"></span><code class="literal">(current-<wbr>node-<wbr>address)</code></dt>
 <dd class="listitem"><p class="para">Dasselbe für den aktuellen Knoten, hier das Handbuch selbst.
             Das Handbuch hat keine ID, deshalb benennt die Satzmaschine das
-            Ziel selbst: <code class="literal">e:0</code>, in der Schreibweise eines
+            Sprungziel selbst: <code class="literal">e:0</code>, in der Schreibweise eines
             PDF <code class="literal">e#3A0</code>.</p>
 </dd>
 </div>
@@ -589,9 +589,9 @@ $ <kbd class="userinput">dazzle -t pdf -o handbook.pdf -d handbook.dsl xml.dcl h
       tragen ihre Nummer in der Fußzeile.</p>
 </section>
 <section id="numbering-outline" class="section">
-<h2 class="title"><span class="label">21.7. </span>Die Gliederung und benannte Ziele</h2>
+<h2 class="title"><span class="label">21.7. </span>Die Gliederung und benannte Sprungziele</h2>
 <p class="para"><span id="numbering-outline-indexterm-1" class="indexterm"></span><span id="numbering-outline-indexterm-2" class="indexterm"></span>Ein PDF kann ein eigenes Inhaltsverzeichnis mitführen, das ein
-      Leseprogramm neben den Seiten zeigt: die Gliederung, auch Lesezeichen
+      PDF-Reader neben den Seiten zeigt: die Gliederung, auch Lesezeichen
       genannt. dazzle schreibt eine solche Gliederung, und sie entsteht aus
       Absätzen: Jeder Absatz mit einem <span id="numbering-outline-indexterm-3" class="indexterm"></span><code class="literal">heading-<wbr>level:</code>
       größer als 0 ist ein Eintrag, der Text des Absatzes ist dessen Titel,
@@ -657,11 +657,11 @@ $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook
       2.2 und unter <span class="quote">„2.1 A Puncture“</span> dessen drei Abschnitte. Die
       Ebene muss nur größer als 0 sein; hätte jeder Titel die Ebene 1, wäre
       die Gliederung dieselbe.<sup class="footnote-call"><a id="numbering-outline-footnote-1-call" href="numbering.html#numbering-outline-footnote-1" role="doc-noteref">1</a></sup> Die Datei ist so geschrieben, dass
-      ein Leseprogramm sie mit ausgeklapptem oberstem Eintrag öffnet und die
-      drei Abschnitte eingeklappt sind.</p>
-<p class="para"><span id="numbering-outline-indexterm-4" class="indexterm"></span>Das Zweite, die benannten Ziele, betrifft Links von außen.
-      Jede Stelle, zu der ein Link des Dokuments führt, ist in der Datei ein Ziel, und ein Ziel hat einen
-      Namen: die ID des Elements, falls es eine hat.</p>
+      ein Reader sie mit aufgeklapptem oberstem Eintrag öffnet und die
+      drei Abschnitte zugeklappt sind.</p>
+<p class="para"><span id="numbering-outline-indexterm-4" class="indexterm"></span>Das Zweite, die benannten Sprungziele, betrifft Links von außen.
+      Jede Stelle, zu der ein Link des Dokuments führt, ist in der Datei ein
+      Sprungziel, und ein Sprungziel hat einen Namen: die ID des Elements, falls es eine hat.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook.xml; grep -ao '/Dest /[a-z]* ' h.pdf | sort -u</kbd>
 <samp class="computeroutput">/Dest /before 
@@ -677,7 +677,7 @@ $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook
       <span class="quote">„Patching the Tube“</span> ankommen. Dort kommt er auch dann noch
       an, wenn das Handbuch mit anderen Seitenumbrüchen oder von einem anderen
       Stylesheet neu gesetzt wird, solange die ID bleibt. Ein Element, zu dem
-      kein Link führt, hat kein Ziel. Ein Dokument, auf das von außen
+      kein Link führt, hat kein Sprungziel. Ein Dokument, auf das von außen
       verwiesen werden soll, braucht deshalb ein Inhaltsverzeichnis oder ein
       Stichwortverzeichnis, das alles Wichtige erfasst.</p>
 </section>

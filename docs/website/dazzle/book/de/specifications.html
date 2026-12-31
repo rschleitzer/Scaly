@@ -50,7 +50,7 @@
     Stylesheets, die Elemente und ihre Attribute, wie eine Spezifikation
     ausgewählt wird und was sie von den Spezifikationen bekommt, die sie
     verwendet, wie Dateien hereingeholt werden, welche Zeichen eines Rumpfs
-    es genau sind, die der Parser für Markup hält, ein Stylesheet in einem eigenen
+    der Parser im Einzelnen für Markup hält, ein Stylesheet in einem eigenen
     Dokumenttyp und die Definitionen, die die Satzmaschine vor jedem
     Stylesheet liest.</p>
 <p class="para">Die Beispiele verarbeiten eine Notiz aus zwei Absätzen,
@@ -102,7 +102,7 @@ PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" "style-sheet.dtd"
 PUBLIC "-//OpenJade//DTD DSSSL Style Sheet//EN" "style-sheet.dtd"
 SYSTEM "builtins.dsl" "builtins.dsl"</code></pre>
 <p class="para"><span id="specifications-document-indexterm-3" class="indexterm"></span><span id="specifications-document-indexterm-4" class="indexterm"></span>Zwei öffentliche Bezeichner nennen den Dokumenttyp der
-      Stylesheets, der von James Clark und der des OpenJade Project; ein
+      Stylesheets, der von James Clark und der des OpenJade-Projekts; ein
       Stylesheet darf mit jedem von beiden beginnen. Die Deklarationen der
       Elemente, um die es in diesem Kapitel geht, stehen in
       <code class="filename">style-<wbr>sheet.dtd</code>:</p>
@@ -333,13 +333,17 @@ First.Second.</pre>
 $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d chars.dsl xml.dcl note.xml</kbd>
 • ∘</pre>
 <p class="para">(Die Satzmaschine kennt mehrere hundert Zeichen schon von sich aus
-      mit Namen; welche das sind, steht in <a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>, und die Option
-      <code class="option"><span class="nb">-s</span></code> nimmt sie weg.) Von den übrigen Deklarationen
-      führen <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code> und
-      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> zu der Meldung
+      mit Namen, mehr als die Norm vorgibt; die Option <code class="option"><span class="nb">-s</span></code>
+      nimmt sie weg, <a class="xref" href="conformance.html#conformance-jade">Abschnitt 36.8</a>.) Von den übrigen
+      Deklarationen nennen <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code> und
+      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> Zeichen, die in einem Namen
+      stehen dürfen oder wie ein Leerzeichen trennen. Sie sind für ein
+      Zeichen da, das in der Sprache noch keine Rolle hat, wie das
+      At-Zeichen, <code class="literal">commercial<span class="nb">-a</span>t</code>; bei jedem anderen führen
+      sie zu der Meldung
       <samp class="computeroutput">error in declaration element</samp> (Fehler
-      im Deklarationselement). Gebraucht werden sie nicht: Jedes Zeichen
-      jenseits von ASCII darf in einem Namen stehen, wie es ist.</p>
+      im Deklarationselement). Zeichen jenseits von ASCII brauchen sie
+      nicht: Jedes darf in einem Namen stehen, wie es ist.</p>
 </section>
 <section id="specifications-choice" class="section">
 <h2 class="title"><span class="label">34.3. </span>Welche Spezifikation ein Lauf nimmt</h2>
@@ -468,7 +472,7 @@ dazzle:twice.dsl:12:20:E: identifier "who" already defined in same part
 dazzle:twice.dsl:11:1: first definition was here
 first</pre>
 <p class="para">Zwei Regeln für dasselbe Muster in einem Teil fallen erst auf,
-          wenn beide auf einen Knoten passen (<a class="xref" href="rules.html">Kapitel 8, „Konstruktionsregeln“</a>).</p>
+          wenn beide auf einen Knoten passen (<a class="xref" href="processing.html#processing-specificity">Abschnitt 15.3</a>).</p>
 </li>
 <li class="listitem"><p class="para">Eine Definition von der Kommandozeile, mit
           <code class="option"><span class="nb">-V</span></code>, kommt vor allen Teilen
@@ -732,7 +736,10 @@ bold
 AT
 done </pre>
 <p class="para">Solche Zeichen lassen sich auf vier Arten schreiben, und
-      <code class="filename">escaped.dsl</code> verwendet sie alle:</p>
+      <code class="filename">escaped.dsl</code> verwendet sie alle (in einer
+      Zeichenkette gibt es eine fünfte, die Nummer in der Schreibweise der
+      Ausdruckssprache, <code class="literal">\U<span class="nb">-0</span>03C;</code>:
+      <a class="xref" href="language-server.html#language-server-traps-markup">Abschnitt 38.3.1</a>):</p>
 <pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
   <span class="d">&#60;!ENTITY</span> lt  CDATA <span class="s">"&#60;"</span>&#62;

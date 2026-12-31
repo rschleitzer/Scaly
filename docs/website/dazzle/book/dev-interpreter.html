@@ -893,7 +893,8 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
 <dd class="listitem"><p class="para">A <code class="classname">PushModeInsn</code>, the content,
               a <code class="classname">PopModeInsn</code>: the mode is a
               field of the machine that the primitives which make
-              sosofos read. A mode nobody defined is reported here
+              sosofos read (<a class="xref" href="dev-processing.html#dev-processing-modes">Section 10.2.2</a>).
+              A mode nobody defined is reported here
               (<code class="methodname">Interpreter<wbr>.check_<wbr>mode_<wbr>defined</code>)
               and compiled all the same.</p>
 </dd>
@@ -1303,7 +1304,8 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
             <code class="property">spec_level</code> and
             <code class="property">actual_deps</code>. The process context
             sets them around an evaluation
-            (<a class="xref" href="dev-processing.html#dev-processing-bracket">Section 10.10.1</a>).</p>
+            (<a class="xref" href="dev-processing.html#dev-processing-node">Section 10.2</a>,
+            <a class="xref" href="dev-processing.html#dev-processing-asking">Section 10.5.3</a>).</p>
 </dd>
 </div>
 </dl>
@@ -1380,7 +1382,9 @@ dazzle:trace.dsl:2:18:E: 1st argument for primitive "car" of wrong type: "5" not
 dazzle:trace.dsl:3:38:I: called from here
 dazzle:trace.dsl:4:37:I: called from here
 dazzle:trace.dsl:5:15:I: called from here</pre>
-<p class="para">Without the option only the first line is printed. That the
+<p class="para"><span id="dev-interpreter-machine-indexterm-7" class="indexterm"></span>Without the option only the first line is printed. Of a long
+      list the middle is left out: four lines, one that says how many
+      are missing ("called from here...(11 calls omitted)"), and the last five. That the
       option also turns tail calls into ordinary ones is for this
       list: a caller whose frame a tail call gave up would be missing
       from it.</p>
@@ -1570,7 +1574,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
       <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code> from what the
       language server says of the engine; messages are not among
       them.</p>
-<p class="para">To add a message: a line at the END of the catalog (or, for
+<p class="para"><span id="dev-interpreter-messages-indexterm-5" class="indexterm"></span>To add a message: a line at the END of the catalog (or, for
       a thing the original does not have, a function in a definition
       of its own with a number far from the catalog's), the generator
       run and its output written over the module
@@ -1690,11 +1694,11 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         nothing; inlined into the dispatch, that is paid by every
         step that enters the tier. So the
         arms of the second tier that can report --
-        <code class="classname">CheckInitInsn</code>, the two assignments,
-        <code class="classname">AppendInsn</code> -- hold only the test, and
-        the reporting is in
-        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code>,
-        <code class="methodname">Insn.read_<wbr>only_fail</code> and
+        <code class="classname">CheckInitInsn</code>, the two assignments --
+        hold only the test, and the reporting is in
+        <code class="methodname">Insn.check_<wbr>init_<wbr>report</code> and
+        <code class="methodname">Insn.read_<wbr>only_fail</code>;
+        <code class="classname">AppendInsn</code>, in the third tier, reports in
         <code class="methodname">Insn.splice_<wbr>not_<wbr>list_fail</code>. The
         dispatch of the primitives keeps the same rule
         (<a class="xref" href="dev-values.html#dev-values-primitive">Section 8.10.1</a>). A new check in a
@@ -1709,10 +1713,10 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         <code class="classname">TestInsn</code>, the entries of a
         <code class="classname">VarargsInsn</code> for a number of arguments
         the signature cannot have. Null there is how a chain ends,
-        and a reader of a successor must not unwrap it. So are the
+        and a reader of a successor must not unwrap it. The
         prototypes and the two arrays of characteristics of a
-        <code class="classname">MakeFlowObjInsn</code>, which the compiler
-        makes only when there is something to put in.</p>
+        <code class="classname">MakeFlowObjInsn</code> may be null too: the compiler
+        makes them only when there is something to put in.</p>
 <p class="para">In an <code class="classname">Expression</code> a part is null
         only where the form may lack it: the third part of an
         <code class="literal">if</code>, the <code class="literal">else</code> of a
@@ -2016,7 +2020,8 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         (<code class="methodname">TableNIC.copy</code> and its like,
         <code class="methodname">FlowObj<wbr>.macro_copy</code> for a macro), and
         the values that are computed later are written into the
-        copy. A record shared with the instruction would carry the
+        copy (<a class="xref" href="dev-processing.html#dev-processing-nic">Section 10.10.14</a>).
+        A record shared with the instruction would carry the
         value computed for one node into the next. A new kind of
         record gets its copy there, and its arm in
         <code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code>.</p>

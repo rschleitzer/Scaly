@@ -394,8 +394,8 @@
           with TrueType outlines. One with PostScript outlines is
           embedded as a font file, and the collection is none a reader
           takes: <code class="function">single</code> writes the first font's
-          tables as a file of their own when the document is
-          written.</p>
+          tables as a file of their own when the document is written
+          (<a class="xref" href="dev-fonts.html#dev-fonts-objects">Section 3.9</a>).</p>
 </li>
 <li class="listitem"><p class="para">The directory begins with a version. Three are taken:
           0x00010000 and the characters <code class="literal">true</code> for
@@ -935,7 +935,8 @@
         would also be lost the next time the script runs.
         <code class="filename">tests/<wbr>run.sh</code> runs the script with
         <code class="option"><span class="nb">--c</span>heck</code> after the test programs and counts a
-        difference as a failure.</p>
+        difference as a failure
+        (<a class="xref" href="dev-testing.html#dev-testing-generated">Section 5.5.4</a>).</p>
 </section>
 <section id="dev-fonts-measured" class="section">
 <h3 class="title"><span class="label">3.11.2. </span>What Is Measured Is What Is Set</h3>
@@ -1417,9 +1418,9 @@
             refused; a collection with PostScript outlines, whose
             document is the one of the font by itself; and the same
             collection with its directory at the end of the file,
-            cut, counted one too high, and naming one table two
-            hundred times; and a font whose glyphs share the bytes of
-            their outlines, whose subset is no longer for it.</p>
+            cut, counted one too high, and naming one table two hundred
+            times more; and a font whose glyphs share the bytes of their
+            outlines, whose subset is no longer for it.</p>
 </dd>
 </div>
 <div class="varlistentry">

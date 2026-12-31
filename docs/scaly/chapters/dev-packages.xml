@@ -237,7 +237,7 @@ published: tls 0.2.0 is published and differs here:
       server and of <literal>json</literal> with
       <envar>SCALY_REQUIRE_INTERFACES</envar> set, with which the
       compiler refuses a declared package that has no interface in the
-      cache and names this script (<xref linkend="dev-seed"/>).</para>
+      cache and names this script (<xref linkend="dev-seed-must-interfaces"/>).</para>
     <para><indexterm><primary><filename>tools/interface/roundtrip.sh</filename></primary></indexterm><filename>tools/interface/roundtrip.sh</filename> is the proof
       that an interface carries all a caller needs. It takes a package
       and the root of something that uses it, emits the user's LLVM IR

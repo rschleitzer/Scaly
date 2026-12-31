@@ -137,8 +137,8 @@
 <dt class="term"><code class="option"><span class="nb">--v</span>ersion</code></dt>
 <dd class="listitem"><p class="para"><span id="program-arguments-indexterm-10" class="indexterm"></span>Ausgeben, was dieses Programm ist, und enden. Ausgegeben wird
             die erste Zeile der Datei <code class="filename">VERSION</code> neben
-            ihm, die ein Archiv eines Release enthält, oder dass es aus
-            seinen Quellen gebaut wurde.</p>
+            ihm, die ein Archiv eines Release enthält, oder die Auskunft,
+            dass es aus seinen Quellen gebaut wurde.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -196,7 +196,7 @@ usage: dazy-serve [--port n] ...</samp></pre>
             <code class="literal">declaration</code>, jedes ein Pfad vom
             Verzeichnis aus. Gelesen bei jedem Öffnen; geschrieben, wenn
             auf der Seite ein Stylesheet gewählt oder ein aus dem
-            Dokumenttyp erzeugtes behalten wird. Allein das Programm
+            Dokumenttyp erzeugtes behalten wird (<a class="xref" href="start.html#start-settings">Abschnitt 2.8</a>). Allein das Programm
             liest und schreibt diese Datei, und sie gehört nicht zu den
             Dateien, die aus einem Verzeichnis an die Seite ausgeliefert
             werden.</p>
@@ -211,7 +211,7 @@ usage: dazy-serve [--port n] ...</samp></pre>
 <dt class="term"><code class="filename">dazy.words</code><span id="program-files-indexterm-4" class="indexterm"></span> in einem geöffneten Verzeichnis</dt>
 <dd class="listitem"><p class="para">Die Wörter, die Sie für richtig erklärt haben, ein Wort
             je Zeile. Von der Seite gelesen und, wenn es die Datei gibt,
-            von ihr geschrieben.</p>
+            von ihr geschrieben (<a class="xref" href="find-spell.html#spell-own">Abschnitt 9.3.5</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -297,7 +297,8 @@ usage: dazy-serve [--port n] ...</samp></pre>
             <span class="quote">„bullets“</span>) anstelle der Leiste aus dem
             Dokumenttyp. Ein Dokument, neben dem eine
             <code class="filename">dazy.json</code> liegt, hat diese Leiste
-            ohnehin.</p>
+            ohnehin, wenn diese Datei nichts anderes sagt (<a class="xref" href="handles.html#handles-bar">Abschnitt 20.8</a>); <code class="literal">bar=elements</code>
+            ist die andere Leiste.</p>
 </dd>
 </div>
 <div class="varlistentry">

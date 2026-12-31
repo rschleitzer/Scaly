@@ -204,7 +204,7 @@ exit status 4</screen>
 
     <section xml:id="pitfalls-narrowed">
       <title>Eine Zahl passt an ihre Stelle oder wird abgelehnt, wo immer sie geschrieben wird</title>
-      <para><indexterm><primary>ganze Zahlen</primary></indexterm>Eine Zahl wird mit dem Typ der Stelle verglichen, an die sie
+      <para><indexterm><primary>ganze Zahlen</primary></indexterm>Eine Zahl wird am Typ der Stelle geprüft, an die sie
         kommt, und das gilt nicht nur für eine Bindung oder ein Argument:
         Auch ein Feld einer Konstruktion, der Vorgabewert eines Felds, die
         Variante einer Union, der Wert einer Konstante und jedes Element
@@ -231,7 +231,7 @@ exit status 4</screen>
         Verschiebung arbeitet, bestimmt allein, was links von
         <code>&lt;&lt;</code> steht; die Breite der Anzahl spielt keine
         Rolle, und der Typ, in den das Ergebnis kommt, auch nicht.
-        <code>1 &lt;&lt; n</code> verschiebt auf 64 Bits, denn
+        <code>1 &lt;&lt; n</code> arbeitet auf 64 Bits, denn
         <code>1</code> ist ein <code>int</code>. Ein <code>i32</code>, der
         um 32 oder mehr verschoben wird, ist eine Zahl ohne Bedeutung, auch
         wenn er an einen <code>int</code> gebunden wird. Verbreitern Sie
@@ -726,7 +726,7 @@ done</screen>
       <para><indexterm><primary>Closures</primary></indexterm>Ein Lambda darf unter den Werten
         einer Konstruktion stehen. Um die Closure aufzurufen, die dann im
         Feld liegt, binden Sie sie zuerst an einen Namen mit ihrem
-        Delegate-Typ:</para>
+        Delegate-Typ (<xref linkend="types-closures-delegates"/>):</para>
       <programlisting>define Op delegate(int) returns int
 define Step(name: String, act: Op)
 {
@@ -1108,7 +1108,7 @@ print "`x_of(&amp;pt)`"</programlisting>
 star.scaly:4:7: error: dereferencing a reference: a ref already reads and writes as its pointee, so drop the star. A nullable ref[T]? is an Option and still needs one
 exit status 4</screen>
       <para><code>p.x</code> genügt. Mit der optionalen Form ist es anders,
-        wie die Meldung sagt: Eine <code>ref[T]?</code> ist eine Option, und
+        wie die Meldung sagt: Eine <code>ref[T]?</code> ist ein optionaler Wert, und
         <code>*r</code> liest durch eine Referenz, die geprüft wurde
         (<xref linkend="pitfalls-get"/> zeigt es).</para>
     </section>
@@ -1192,10 +1192,15 @@ p.x is 2, q.x is 9</screen>
         <code>ref[Point]</code> verhält sich wie <code>fixed</code>. Ein
         Wert auf der rechten Seite, <code>moving := Point(5)</code>, wird
         in beiden Fällen im Objekt abgelegt.</para>
+      <para><indexterm><primary>Alias, eine Bindung aus einer Referenz</primary></indexterm>Eine Bindung ohne Typ, die aus einer Referenz entsteht, ist diese
+        Referenz: Nach <code>let before r</code> macht der Name
+        <code>before</code> jede spätere Änderung des Objekts mit. Mit dem
+        Typ des Werts, <code>let before: int r</code>, ist es eine
+        Kopie.</para>
     </section>
 
     <section xml:id="pitfalls-ref-null">
-      <title>Nur eine <code>ref[T]?</code> darf nichts sein – und sie wird geprüft, bevor sie gelesen wird</title>
+      <title>Nur eine <code>ref[T]?</code> darf auch nichts sein – und sie wird geprüft, bevor sie gelesen wird</title>
       <para><indexterm><primary><code>null</code></primary></indexterm>Eine <code>ref[T]</code> verweist immer auf etwas, deshalb wird
         ihr <code>null</code> nicht zugewiesen, und sie wird auch nicht
         damit verglichen:</para>
@@ -1596,7 +1601,7 @@ print "`v[0]`"</programlisting>
         <code>Vector</code> oder eines <code>Slice</code> beendet das
         Programm (<xref linkend="failures"/>): <code>a[i]</code> sagt, dass
         das Element da ist. Ist das nicht sicher, fragen Sie mit
-        <code>get</code>, das eine Referenz liefert, die nichts sein
+        <code>get</code>, das eine Referenz liefert, die auch nichts sein
         darf:</para>
       <programlisting>var a Array[int]()
 a.add(7)
@@ -1609,10 +1614,10 @@ if miss = null
 <screen>slot 0 holds 7
 slot 2 is not there</screen>
       <para>Der Stern liest durch die geprüfte Referenz. Ohne ihn bekämen
-        die Backticks etwas, das nichts sein kann, und das lehnt der
+        die Backticks etwas, das auch nichts sein kann, und das lehnt der
         Compiler ab: <literal>optional reference where a number is
-        wanted</literal>. Eine Methode, die eine Zahl nimmt, lehnt es
-        ebenso ab.</para>
+        wanted</literal> (optionale Referenz, wo eine Zahl verlangt ist).
+        Eine Methode, die eine Zahl nimmt, lehnt es ebenso ab.</para>
     </section>
 
     <section xml:id="pitfalls-vector">
@@ -1648,7 +1653,7 @@ notags.scaly:2:9: error: method not found: add in type HashMap
 exit status 4</screen>
       <para>Die Einträge kommen in einen <code>HashMapBuilder</code>, und aus
         ihm wird die Zuordnung erzeugt. Die Indizierung einer Zuordnung
-        liefert eine Referenz, die nichts sein darf – ein fehlender
+        liefert eine Referenz, die auch nichts sein darf – ein fehlender
         Schlüssel ist ein gewöhnliches Ergebnis, anders als ein Index
         außerhalb eines Arrays:</para>
       <programlisting>var b HashMapBuilder[String, int]()

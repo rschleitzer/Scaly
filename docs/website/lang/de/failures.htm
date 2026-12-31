@@ -95,7 +95,7 @@ exit status 15</pre>
       in der Reihenfolge, in der sie geschrieben wurden.</p>
 <p class="para"><span id="failures-stops-indexterm-2" class="indexterm"></span>Der zweite Laufzeitfehler ist eine Referenz, von der es hieß, sie sei da, und die
       nicht da ist. <code class="code">x as ref[T]</code> macht aus einer Referenz, die
-      nichts sein darf, eine, die da ist, und prüft das:</p>
+      nichts sein darf (<a class="xref" href="types.htm#types-option">Abschnitt 16.7.2</a>), eine, die da ist, und prüft das:</p>
 <pre class="programlisting">
 <code>define Point(var x: int)
 
@@ -152,7 +152,7 @@ exit status 3</pre>
 </tr>
 <tr class="row"><td class="entry">15</td>
 <td class="entry"><samp class="computeroutput">Array[]: index out of bounds</samp>, <code class="code">array[]</code> bei einem Array fester Größe, ebenso <code class="code">Vector[]</code> und <code class="code">Slice[]</code> sowie <code class="code">at</code> und <code class="code">put</code> der drei, wie in <samp class="computeroutput">Vector.put:</samp></td>
-<td class="entry">ein Index außerhalb seines Containers</td>
+<td class="entry">ein Index außerhalb seines Containers oder seines Arrays</td>
 <td class="entry"><code class="code">OutOfBounds</code></td>
 </tr>
 <tr class="row"><td class="entry">18</td>
@@ -167,7 +167,7 @@ exit status 3</pre>
 </tr>
 <tr class="row"><td class="entry">21</td>
 <td class="entry"><samp class="computeroutput">Scaly: null unwrapped as ref in</samp></td>
-<td class="entry"><code class="code">as ref[T]</code> traf auf null oder <code class="code">unwrap()</code> auf eine Option, die nichts ist</td>
+<td class="entry"><code class="code">as ref[T]</code> traf auf null oder <code class="code">unwrap()</code> auf einen optionalen Wert, der nichts ist</td>
 <td class="entry"><code class="code">NullReference</code></td>
 </tr>
 <tr class="row"><td class="entry">22</td>
@@ -388,8 +388,8 @@ Array[]: index out of bounds (index 3, length 1)
 exit status 15</pre>
 <p class="para">Ein <code class="code">try</code>, das keinen Laufzeitfehler durchlassen darf,
         endet mit einem <code class="code">else</code>.</p>
-<p class="para"><em class="emphasis">Nach einem Zweig, der nicht hinausführt, steht in der
-        Bindung null.</em> Hinter einem abgefangenen Laufzeitfehler oder
+<p class="para"><em class="emphasis">Nach einem Zweig, der nicht hinausführt, geht es mit
+        Nullen weiter.</em> Hinter einem abgefangenen Laufzeitfehler oder
         einem geworfenen Fehler hat die Operation der Bindung des
         <code class="code">try</code> keinen Wert gegeben. Ein Zweig, der zurückkehrt, wie
         der in <code class="code">third_<wbr>or_zero</code> oben, bekommt das nie zu spüren.
@@ -652,7 +652,7 @@ print "not reached either"</code></pre>
 $ scaly run taskout.scaly || echo "exit status $?"
 Array[]: index out of bounds (index 3, length 1)
 exit status 15</pre>
-<p class="para">Zwei Laufzeitfehler gibt es nur mit Tasks und den Kanälen zwischen
+<p class="para"><span id="failures-tasks-indexterm-2" class="indexterm"></span><span id="failures-tasks-indexterm-3" class="indexterm"></span>Zwei Laufzeitfehler gibt es nur mit Tasks und den Kanälen zwischen
       ihnen. Ein Task, dessen Rekursion über seinen Stack hinausgeht, beendet
       das Programm mit <samp class="computeroutput">fiber stack overflow (guard page
       hit)</samp> (Stacküberlauf eines Fibers, Schutzseite
@@ -669,8 +669,8 @@ exit status 15</pre>
       bemerkt – in der Tabelle der Status heißen sie „nicht abfangbar“ –,
       beenden das Programm, gleich welches <code class="code">try</code> um sie herum steht.
       Und wenn das System das Programm beendet, wird das Programm nicht mehr
-      gefragt. Zwei Wege führen dorthin, die weder C noch das Rechnen mit
-      Zeigern brauchen:</p>
+      gefragt. Zwei Wege dorthin kommen ohne C und ohne das Rechnen mit
+      Zeigern aus:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Das Lesen durch eine <code class="code">ref[T]?</code>, die nichts
@@ -712,14 +712,14 @@ let zero 0.0
 print "`more` and `1.0 / zero`"</code></pre>
 <pre class="screen">
 -9223372036854775808 and inf</pre>
-<p class="para">Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
+<p class="para"><span id="failures-unnoticed-indexterm-2" class="indexterm"></span>Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
       Ende des Wertebereichs, und ebenso die kleinste Zahl eines Typs, wenn sie
       durch <code class="code"><span class="nb">-1</span></code> geteilt wird; eine Gleitkommadivision durch null
       liefert unendlich.</p>
-<p class="para"><span id="failures-unnoticed-indexterm-2" class="indexterm"></span>Eine <em class="emphasis">ganzzahlige</em> Division durch null hat kein
+<p class="para"><span id="failures-unnoticed-indexterm-3" class="indexterm"></span>Eine <em class="emphasis">ganzzahlige</em> Division durch null hat kein
       Ergebnis, mit dem es weitergehen könnte; sie ist ein Laufzeitfehler wie
       die aus <a class="xref" href="failures.htm#failures-stops">Abschnitt 14.1</a>. Das gilt auch für
-      <code class="code">unwrap()</code> bei einer Option, die nichts ist, und für einen
+      <code class="code">unwrap()</code> bei einem optionalen Wert, der nichts ist, und für einen
       Index, der außerhalb eines Arrays fester Größe liegt:</p>
 <pre class="programlisting">
 <code>function share(total: int, heads: int) returns int
@@ -740,8 +740,8 @@ $ scaly run share.scaly || echo "exit status $?"
 Scaly: integer division by zero in _Z5shareii
 0
 exit status 26</pre>
-<p class="para">Unbemerkt bleibt ein Zugriff über einen Pointer: Ein
-      <code class="code">pointer[T]</code>, auch einer, der von einem Array genommen ist,
+<p class="para">Unbemerkt bleibt ein Zugriff über einen Zeiger: Ein
+      <code class="code">pointer[T]</code> (<a class="xref" href="types.htm#types-pointers">Abschnitt 16.7.1</a>), auch einer, der von einem Array genommen ist,
       weiß nicht, wie viele Elemente hinter ihm liegen, und <code class="code">p[i]</code>
       liest, was dort steht. Ein <code class="code">Slice</code> weiß es und wird
       geprüft.</p>

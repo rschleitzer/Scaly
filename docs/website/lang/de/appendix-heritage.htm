@@ -42,7 +42,7 @@
 <li class="section"><a href="appendix-heritage.htm#heritage-memory"><span class="label">D.5. </span>Speicher</a></li>
 <li class="section"><a href="appendix-heritage.htm#heritage-scaling"><span class="label">D.6. </span>Skalieren von selbst</a></li>
 <li class="section"><a href="appendix-heritage.htm#heritage-modules"><span class="label">D.7. </span>Module und Pakete</a></li>
-<li class="section"><a href="appendix-heritage.htm#heritage-cql"><span class="label">D.8. </span>Ein unerwarteter Vorfahr</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-cql"><span class="label">D.8. </span>Ein unerwarteter Vorläufer</a></li>
 <li class="section"><a href="appendix-heritage.htm#heritage-own"><span class="label">D.9. </span>Und was ist Scalys Eigenes?</a></li>
 <li class="section"><a href="appendix-heritage.htm#heritage-implementation"><span class="label">D.10. </span>Die Umsetzung</a></li>
 </ol>
@@ -105,8 +105,8 @@
 <div class="varlistentry">
 <dt class="term">Operatoren sind Bezeichner</dt>
 <dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-3" class="indexterm"></span><span id="heritage-lexical-indexterm-4" class="indexterm"></span>Dass ein Operator ein gewöhnlicher Name aus Operatorzeichen
-          ist und seine Bedeutung eine gewöhnliche Definition, ist die Art von
-          ML und Haskell und der binären Nachrichten von Smalltalk; Scala hat
+          ist und seine Bedeutung eine gewöhnliche Definition, kennt man von
+          ML und Haskell und von den binären Nachrichten von Smalltalk; Scala hat
           gezeigt, dass dieser Gedanke eine ganze Sprache trägt, ohne dass ein
           einziger Operator in die Grammatik eingebaut ist. Die Wörter
           <code class="literal">and</code>, <code class="literal">or</code> und
@@ -185,7 +185,7 @@
 <dt class="term">Zuerst der Name, dann ein Doppelpunkt, dann der Typ: <code class="literal">count: int</code></dt>
 <dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-5" class="indexterm"></span><span id="heritage-bindings-indexterm-6" class="indexterm"></span>Parameter, Felder, Bindungen mit Typ und die Varianten einer
           Union werden alle so deklariert, und unter den Programmiersprachen
-          ist das die Art von Pascal (Niklaus Wirth, 1970). Vor Pascal
+          ist das die Schreibweise von Pascal (Niklaus Wirth, 1970). Vor Pascal
           stellten ALGOL 60 und Wirths eigenes ALGOL W den Typ voran,
           <code class="literal">integer n</code>, und C folgte ihnen. In älteren Sprachen
           stand der Name vorn – COBOL (1959) und PL/I (1964) schreiben einen
@@ -339,7 +339,7 @@
           zurück – eine Union aus dem Wert und dem Fehler –, und nichts wird
           abgewickelt: Das <code class="literal">Result</code> von Rust gab diesem
           Typ seinen Namen und machte ihn zu dem einen Weg, auf dem eine
-          Systemsprache Fehlschläge meldet, nachdem das
+          Systemsprache Fehler meldet, nachdem das
           <code class="literal">Either</code> von Haskell gezeigt hatte, dass ein Fehler
           ein gewöhnlicher Wert sein kann. Und <code class="literal">try</code> stammt
           vom Makro <code class="literal">try!</code> in Rust ab, dem Vorgänger des
@@ -449,13 +449,13 @@
 <p class="para">Mit dem Muster <code class="literal">0xDD</code>, das
       <code class="literal">SCALY_<wbr>POISON</code>
       <span id="heritage-memory-indexterm-4" class="indexterm"></span>über freigegebenen Speicher schreibt, überschreibt auch der
-      Debug-Heap von Microsoft freigegebene Blöcke.</p>
+      Debug-Heap von Microsoft freigegebene Blöcke (<a class="xref" href="dev-memory.htm#dev-memory-poison">Abschnitt 8.2.7, „<code class="envar">SCALY_<wbr>POISON</code>: der Zeuge eines Zugriffs nach der Freigabe“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
 </section>
 <section id="heritage-scaling" class="section">
 <h2 class="title"><span class="label">D.6. </span>Skalieren von selbst</h2>
 <p class="para"><span id="heritage-scaling-indexterm-1" class="indexterm"></span>Dass eine einfache Schleife parallel läuft, wenn der Compiler
-      beweisen kann, dass das sicher ist, und ohne eine Syntax, die darum
-      bittet, war das Versprechen der automatisch parallelisierenden
+      beweisen kann, dass das sicher ist, und dass es dafür keine eigene
+      Syntax braucht, war das Versprechen der automatisch parallelisierenden
       Fortran-Compiler der 1980er Jahre; Fortress (Guy Steele, Sun, 2006)
       machte die parallele Schleife zur Vorgabe einer Sprache, und ParaSail
       (Tucker Taft, 2009) baute eine ganze Sprache um implizite Parallelität
@@ -520,7 +520,7 @@
 </div>
 </section>
 <section id="heritage-cql" class="section">
-<h2 class="title"><span class="label">D.8. </span>Ein unerwarteter Vorfahr</h2>
+<h2 class="title"><span class="label">D.8. </span>Ein unerwarteter Vorläufer</h2>
 <p class="para"><span id="heritage-cql-indexterm-1" class="indexterm"></span>Die Clinical Quality Language ist eine Sprache von HL7, einer
       Normungsorganisation im Gesundheitswesen, in der klinische Regeln und
       Qualitätsmaße formuliert werden – eine reine Ausdruckssprache über
@@ -645,7 +645,7 @@
 <p class="para"><span id="heritage-own-indexterm-8" class="indexterm"></span>Was wirklich Scalys Eigenes zu sein scheint, liegt anderswo. Die
       Lebensdauer-Suffixe an einer Konstruktion – <code class="literal">#</code> für die
       Region des Aufrufers, <code class="literal">^name</code> für eine benannte,
-      <code class="literal">!</code> für einen geworfenen Wert – sind eine Notation, die
+      <code class="literal">!</code> für einen geworfenen Wert (<a class="xref" href="types.htm#types-lifetime-explicit">Abschnitt 16.14.3</a>) – sind eine Notation, die
       sich nirgends sonst findet, so klein sie ist. Dasselbe gilt für die
       Verbindung, die der Sprache ihren Namen gibt: Regionen, die der Compiler
       ableitet, Funktionen, deren Reinheit der Compiler prüft, und ein

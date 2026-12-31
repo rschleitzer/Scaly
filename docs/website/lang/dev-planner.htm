@@ -474,7 +474,7 @@ Planning completed successfully</pre>
         <code class="property">instantiating_<wbr>structures</code>, binds each
         parameter to its argument, plans the definition with
         <code class="function">plan_structure</code> or
-        <code class="function">plan_union</code> — the members with it —, and
+        <code class="function">plan_union</code> — the members with it — and
         takes the bindings and the note back. An instantiation that
         reaches itself while it is under way, as a list whose node
         names the list, finds its symbol in
@@ -1214,9 +1214,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
       different program. So the rules below are about saying it.</p>
 <section id="dev-planner-must-cover" class="section">
 <h3 class="title"><span class="label">7.11.1. </span>Arms Without an <code class="code">else</code> Are Held Against the Union</h3>
-<p class="para"><span id="dev-planner-must-cover-indexterm-1" class="indexterm"></span>The emitter writes a switch over the tag, and where no
+<p class="para"><span id="dev-planner-must-cover-indexterm-1" class="indexterm"></span>The Emitter writes a switch over the tag, and where no
         <code class="code">else</code> was written it has nothing to put behind the
-        tags no arm names. So the planner makes sure that there are none
+        tags no arm names. So the Planner makes sure that there are none
         where it matters: <code class="methodname">Planner<wbr>.report_<wbr>try_<wbr>left_open</code>
         for a <code class="code">try</code> over a call that throws,
         <code class="methodname">Planner<wbr>.report_<wbr>open_<wbr>choose</code> for a
@@ -2009,7 +2009,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         with two such packages is refused.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>two_<wbr>namespaces<wbr>.scaly</code>
-        and by the part <code class="literal">instances</code> of
+        and by the leg <em class="emphasis">instances</em> of
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>.</p>
 </section>
 <section id="dev-planner-must-parameter" class="section">
@@ -2024,14 +2024,15 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         not counted, its operators are not found, and nothing says so.
         The question of the name is left where only a type as written
         is at hand. <code class="function">needs_<wbr>implicit_<wbr>return_page</code> is
-        such a place, and it is a gap: a routine that returns a record
-        of one letter gets no caller page.</p>
+        such a place; <code class="function">returns_<wbr>into_<wbr>caller_page</code> asks
+        behind it whether the program defines a record or a union of that
+        name, so that a routine that returns one gets the caller's page.</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>one_<wbr>letter_<wbr>type<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>one_<wbr>letter_<wbr>result<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>count<wbr>.scaly</code>
         and
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>component<wbr>.scaly</code>.
-        No test holds the gap.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>component<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-template" class="section">
 <h3 class="title"><span class="label">7.11.27. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</h3>
@@ -2098,7 +2099,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>symbol_<wbr>collision<wbr>.scaly</code>
         and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>record_<wbr>layout_<wbr>collision<wbr>.scaly</code>;
-        that two packages keep their names apart, by the part of
+        that two packages keep their names apart, by the leg of
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> that builds two packages
         with a function and a record of one name.</p>
 </section>
@@ -2163,7 +2164,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>qualified_<wbr>global_<wbr>path<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>path<wbr>.scaly</code> and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>in_<wbr>module<wbr>.scaly</code>;
-        for two packages by the part <code class="literal">pkgglobals</code> of
+        for two packages by the leg <em class="emphasis">pkgglobals</em> of
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, which runs its program
         from memory, built and built for release.</p>
 </section>
@@ -2229,8 +2230,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="code">X[i]</code> reads an element and <code class="code">X</code> is handed
         to a parameter of type <code class="code">pointer[T]</code> as the address of
         the first one. The length is not in that type, and neither is
-        that it is constant: <code class="code">X[1] := 5</code> compiles, and the
-        built program is ended by the system at the store.</p>
+        that it is constant: the store <code class="code">X[1] := 5</code> is refused
+        by the global it goes to
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-target">Section 7.11.15</a>).</p>
 <p class="para">Held by
         <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>init_<wbr>exact<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>const_<wbr>array_<wbr>folded_<wbr>elements<wbr>.scaly</code>,
@@ -2244,8 +2246,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         and
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>single_<wbr>width<wbr>.scaly</code>,
         what stays legal by
-        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>.
-        No test holds the store into a constant array.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>;
+        for the store into a constant array by
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>constant_<wbr>array<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-members" class="section">
 <h3 class="title"><span class="label">7.11.34. </span>What Registration Judges It Judges Once, at the First Registration</h3>

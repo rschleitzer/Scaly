@@ -58,7 +58,7 @@
       function's type, and the program splits into two kinds of
       code.</p>
 <p class="para"><span id="scaling-connections-overview-indexterm-3" class="indexterm"></span><span id="scaling-connections-overview-indexterm-4" class="indexterm"></span>Scaly does neither. A connection is a <dfn class="firstterm">task</dfn>:
-      a small stack of its own (128 KB, of which only what is touched costs
+      a small stack <span id="scaling-connections-overview-indexterm-5" class="indexterm"></span>of its own (128 KB, of which only what is touched costs
       memory) and a region of its own, run by a
       <dfn class="firstterm">scheduler</dfn> that switches between tasks in user
       space. When a task reads from a socket that has nothing to read, it is
@@ -68,7 +68,8 @@
 </section>
 <section id="scaling-connections-server" class="section">
 <h2 class="title"><span class="label">7.2. </span>A Server</h2>
-<p class="para">The <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>package of the standard library is a server
+<p class="para">The <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>package, which comes with the toolchain
+      (<a class="xref" href="stdlib.htm#stdlib-packages">Section B.2</a>), is a server
       built that way. A handler takes the request and the response, a
       router maps paths to handlers, and <code class="code">serve</code> runs it:</p>
 <pre class="programlisting fragment">
@@ -169,7 +170,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       <code class="code">shutdown</code> and <code class="code">wait</code> end it. The router and the
       clients' scheduler each get a page to live on. <code class="code">&#38;delay</code>
       and <code class="code">&#38;client</code> <span id="scaling-connections-server-indexterm-6" class="indexterm"></span>hand the procedures themselves to the
-      router and the scheduler.</p>
+      router and the scheduler (<a class="xref" href="types.htm#types-closures-delegates">Section 16.10.2</a>).</p>
 <p class="para">All hundred clients waited at the same time, with all cores and
       with one: a hundred requests that take a tenth of a second each were
       answered, built with <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd>,
@@ -208,7 +209,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 <h2 class="title"><span class="label">7.4. </span>One Scheduler per Core</h2>
 <p class="para"><span id="scaling-connections-cores-indexterm-1" class="indexterm"></span><span id="scaling-connections-cores-indexterm-2" class="indexterm"></span><span id="scaling-connections-cores-indexterm-3" class="indexterm"></span>A scheduler runs on one thread, and one thread uses one core.
       <code class="code">serve</code> and <code class="code">start</code> therefore run one scheduler
-      per core — as many as <code class="envar">SCALY_<wbr>WORKERS</code> allows — and the
+      per core — as many as <code class="envar">SCALY_<wbr>WORKERS</code> allows (<a class="xref" href="scaling-why.htm#scaling-why-same">Section 3.5</a>) — and the
       connections are spread over them. On Linux each scheduler has a
       listener of its own on the same port, and the kernel hands each new
       connection to one of them; on macOS and Windows one scheduler accepts

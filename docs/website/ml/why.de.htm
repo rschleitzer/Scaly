@@ -43,11 +43,11 @@
     warum wir in diesem Buch einen anderen Weg gehen.</p>
 <section id="why-two" class="section">
 <h2 class="title"><span class="label">1.1. </span>Zwei Sprachen</h2>
-<p class="para"><span id="why-two-indexterm-1" class="indexterm"></span>Ein neuronales Netz rechnet sehr viele sehr einfache Dinge:
+<p class="para"><span id="why-two-indexterm-1" class="indexterm"></span>Ein neuronales Netz berechnet sehr viele sehr einfache Dinge:
       Multiplikationen, Additionen, hier und da ein tanh. In Python
       geschrieben, ist jedes davon langsam, denn Python sieht bei jeder Zahl
       aufs Neue nach, was für ein Wert sie ist und was ein Pluszeichen für
-      sie bedeutet. Deshalb rechnet in Python kaum jemand selbst. <span id="why-two-indexterm-2" class="indexterm"></span><span id="why-two-indexterm-3" class="indexterm"></span><span id="why-two-indexterm-4" class="indexterm"></span>Die Arbeit
+      sie bedeutet. Deshalb rechnet kaum jemand in Python selbst. <span id="why-two-indexterm-2" class="indexterm"></span><span id="why-two-indexterm-3" class="indexterm"></span><span id="why-two-indexterm-4" class="indexterm"></span>Die Arbeit
       tun Bibliotheken, die in C, C++ oder CUDA geschrieben sind, NumPy für
       Matrizen, PyTorch und JAX für ganze Netze, und Python sagt ihnen nur,
       was sie tun sollen.</p>
@@ -57,7 +57,7 @@
       beide. Man arbeitet dann mit zwei Sprachen, und was eigentlich
       gerechnet wird, steht in der, die man gerade nicht vor sich
       hat.</p>
-<p class="para"><span id="why-two-indexterm-5" class="indexterm"></span><span id="why-two-indexterm-6" class="indexterm"></span>Wie groß der Unterschied ist, zeigt das Programm aus Kapitel 3,
+<p class="para"><span id="why-two-indexterm-5" class="indexterm"></span><span id="why-two-indexterm-6" class="indexterm"></span>Wie groß der Unterschied ist, zeigt das Programm aus Kapitel 3 (<a class="xref" href="matrices.de.htm#matrices-backprop">Abschnitt 3.2</a>),
       das einen Kreis lernt: einmal in Python, Schleife für Schleife wie in
       Scaly, einmal mit NumPy, wo jede Schicht eine Zeile ist, und einmal in
       Scaly. Alle drei lernen dasselbe Netz auf denselben Punkten von
@@ -112,7 +112,7 @@
       Prozessors und auf die Grafikkarte, wo es sich lohnt, ohne dass im
       Programm etwas davon steht. <span id="why-one-indexterm-5" class="indexterm"></span>Den Speicher räumt kein Garbage Collector
       auf: Jeder Aufruf gibt frei, was er angelegt hat, wenn er zurückkehrt.
-      Beides sehen wir in Kapitel 3 genauer an. <span id="why-one-indexterm-6" class="indexterm"></span><span id="why-one-indexterm-7" class="indexterm"></span>Und dieselben Programme
+      Beides sehen wir uns in Kapitel 3 genauer an (<a class="xref" href="matrices.de.htm#matrices-memory">Abschnitt 3.3</a>, <a class="xref" href="matrices.de.htm#matrices-fast">Abschnitt 3.4</a>). <span id="why-one-indexterm-6" class="indexterm"></span><span id="why-one-indexterm-7" class="indexterm"></span>Und dieselben Programme
       laufen auch im Browser: Die Seiten neben diesem Buch rechnen mit
       Scaly-Programmen, für WebAssembly gebaut.</p>
 </section>
@@ -130,7 +130,7 @@
       in 9 Millisekunden, mit Apples Bibliothek Accelerate; die schlichte
       Schleife aus Kapitel 3 braucht dafür auf der Grafikkarte
       0,27 Sekunden. Diesen Abstand nehmen wir uns später vor: Wir
-      schreiben das Matrixprodukt selbst besser und messen es gegen die
+      schreiben das Matrixprodukt selbst besser und messen es an den
       Bibliotheken der Hersteller.</p>
 </section>
 </section>

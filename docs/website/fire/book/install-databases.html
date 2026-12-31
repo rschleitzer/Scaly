@@ -65,7 +65,7 @@
 <ol type="1">
 <li class="listitem"><p class="para">It judges its settings, the connection string among
           them, and tries its port. A setting it cannot take ends it
-          with status 2, a port that is taken with status 4 (<a class="xref" href="install-configuring.html">Chapter 4</a>), and no database has been
+          with status 2, a port that is taken with status 4 (<a class="xref" href="install-configuring.html#install-configuring-status">Section 4.7</a>), and no database has been
           touched then.</p>
 </li>
 <li class="listitem"><p class="para">It reaches the database. For SQLite the file is made if
@@ -75,7 +75,7 @@
 <li class="listitem"><p class="para"><span id="install-databases-start-indexterm-3" class="indexterm"></span>It
           asks the database for its version. A database the server
           wrote before has one, and if that is newer than the server's
-          own, the server ends (<a class="xref" href="install-updating.html">Chapter 6</a>).</p>
+          own, the server ends (<a class="xref" href="install-updating.html#install-updating-version">Section 6.4</a>).</p>
 </li>
 <li class="listitem"><p class="para">A database that has no version and nothing else of the
           server's is new: the server creates the whole schema, for
@@ -86,11 +86,11 @@
           then.</p>
 </li>
 <li class="listitem"><p class="para">A database whose version is behind is lifted by the
-          upgrade steps of the model (<a class="xref" href="install-updating.html">Chapter 6</a>).</p>
+          upgrade steps of the model (<a class="xref" href="install-updating.html#install-updating-steps">Section 6.5</a>).</p>
 </li>
 <li class="listitem"><p class="para"><span id="install-databases-start-indexterm-4" class="indexterm"></span>Into
           a database it has just created the schema in, the server
-          loads the seed data, if there is a directory of them (<a class="xref" href="install-configuring.html">Chapter 4</a>).</p>
+          loads the seed data, if there is a directory of them (<a class="xref" href="install-configuring.html#install-configuring-seed">Section 4.5</a>).</p>
 </li>
 </ol>
 </div>

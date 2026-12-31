@@ -322,7 +322,7 @@ status 1</pre>
       nirgends beim Kunden gespeichert; es sind die Bestellungen, deren Feld
       auf ihn verweist, und man findet sie, indem man danach fragt. Was nicht
       gespeichert wird, ist kein Feld, und ein Generator, der Tabellen
-      schreibt, müsste jedes Mal daran denken, wenn er auf ein solches
+      schreibt, müsste jedes Mal daran denken, wenn er auf so etwas
       trifft. Deshalb wird die Liste zu einem eigenen Element, das ein
       Generator, der es nicht braucht, nie zu sehen bekommt. Wer zwischen einem neuen
       Wert eines Attributs und einem neuen Element wählt, bedenkt dabei alle
@@ -699,9 +699,9 @@ class "</span>(name-of (current-node))<span class="s">":
   (not (node-list-empty? (select-elements (children node) <span class="s">"list"</span>))))</code></pre>
 <p class="para">Der zweite Schnitt ersetzt <code class="literal">Order</code>. Die Liste
       verweist auf ein Feld, und gesucht ist der Name des Datensatzes, in
-      dem dieses Feld steht: vom Verweis zum Element mit
-      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>, vom Feld zu seinem Datensatz
-      mit <code class="literal">parent</code>. Der Datensatz bekommt mit
+      dem dieses Feld steht: Vom Verweis führt
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> zum Element, vom Feld führt
+      <code class="literal">parent</code> zu seinem Datensatz. Der Datensatz bekommt mit
       <code class="literal">let</code> einen Namen, damit sich die Zeile der
       Vorlage so liest wie das, was sie schreibt. Diese Zeile war länger
       geworden, als eine Zeile des Generators sein sollte. Sie wurde noch

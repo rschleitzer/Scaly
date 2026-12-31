@@ -71,7 +71,10 @@
           <row>
             <entry><filename>docs/website/dazy/</filename>,
               <filename>docs/website/pdf/</filename>,
-              <filename>docs/website/dazzle/</filename></entry>
+              <filename>docs/website/dazzle/</filename>,
+              <filename>docs/website/tscaly/</filename>,
+              <filename>docs/website/fire/</filename>,
+              <filename>docs/website/dazzle-net/</filename></entry>
             <entry>die Seiten eines Projekts:
               <filename role="made">index.html</filename> mit der Stelle
               für die Karten seiner Handbücher und, wenn ein Projekt sie
@@ -102,7 +105,10 @@
           <row>
             <entry><filename>docs/website/dazy/book/</filename>,
               <filename>docs/website/pdf/book/</filename>,
-              <filename>docs/website/dazzle/book/</filename></entry>
+              <filename>docs/website/dazzle/book/</filename>,
+              <filename>docs/website/tscaly/book/</filename>,
+              <filename>docs/website/fire/book/</filename>,
+              <filename>docs/website/dazzle-net/book/</filename></entry>
             <entry>die Bücher eines Projekts aus einem anderen Repository:
               die Seiten aller seiner Bücher in einem Verzeichnis, die
               PDFs daneben</entry>
@@ -562,7 +568,7 @@
         <filename>docs/docbook/dsssl/</filename>, deren Parameter
         <filename>docs/docbook/dsssl/README.md</filename> nennt.
         <filename>docs/docbook/dazy.outfit</filename> ist ihr Stempel: die
-        Version, das Datum und jede Datei mit der SHA-256 ihres Textes.
+        Version, das Datum und jede Datei mit der SHA-256 ihres Texts.
         Das Skript aus der Arbeitskopie von dazy legt die Kopie an und
         holt eine neuere Version:</para>
       <programlisting language="sh">python3 ../dazy/docbook/outfit.py docs/docbook</programlisting>
@@ -680,7 +686,7 @@
         <filename role="made">runnable.js</filename> neben den Seiten:
         nicht ihr Text, sondern ein Hash davon, und das Skript der Seiten
         gibt einem Listing eine Schaltfläche „Ausführen“, wenn der Hash
-        seines Textes in dieser Liste steht
+        seines Texts in dieser Liste steht
         (<xref linkend="dev-portal-hash"/>). Ein Stück eines Programms,
         eine Kommandozeile, ein Listing, das einen Fehler zeigt: Keines
         davon läuft, also bekommt keines eine Schaltfläche. Die
@@ -828,7 +834,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
 
     <section xml:id="dev-portal-committed">
       <title>Die Bücher eines anderen Repositorys werden aus dem gesetzt, was dort eingecheckt ist</title>
-      <para><indexterm><primary>Arbeitskopie eines anderen Projekts</primary></indexterm>Die Bücher von dazy und dazzle werden in ihren eigenen
+      <para><indexterm><primary>Arbeitskopie eines anderen Projekts</primary></indexterm>Die Bücher von dazy, dazzle und den anderen Projekten werden in ihren eigenen
         Repositorys geschrieben, und während die Website gesetzt wird,
         schreibt vielleicht jemand an einem Kapitel.
         <filename>docs/books.sh</filename> liest deshalb nicht die
@@ -961,16 +967,16 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
     </section>
 
     <section xml:id="dev-portal-hash">
-      <title>Die beiden Leser eines Listings bilden den Hash desselben Textes</title>
+      <title>Die beiden Leser eines Listings bilden den Hash desselben Texts</title>
       <para>Eine Schaltfläche „Ausführen“ hängt davon ab, dass zwei
-        Programme sich einig sind, was der Text eines Listings ist.
+        Programme sich darüber einig sind, was der Text eines Listings ist.
         <filename>docs/runnable.py</filename> liest das Listing aus der
         Datei der Seite: den Inhalt des Elements <tag>code</tag>, aus dem
         jedes Tag entfernt ist und in dem die Entitäten aufgelöst sind,
         ohne Zeilenenden davor und ohne Leerraum dahinter
         (<function>text_of</function>).
         <filename>docs/book/book.js</filename> liest dasselbe Listing im
-        Browser. Beide bilden den Hash der Bytes dieses Textes in UTF-8 mit
+        Browser. Beide bilden den Hash der Bytes dieses Texts in UTF-8 mit
         derselben Funktion (<function>fnv1a</function>, in beiden Dateien),
         und die Schaltfläche erscheint, wenn die beiden Hashes
         übereinstimmen.</para>
@@ -1054,7 +1060,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
       <para>Die Seite <filename>docs/website/license/index.html</filename>
         zeigt den Text von <filename>LICENSE</filename>, und beide
         Installationsskripte zeigen ihn, bevor sie einen Benutzer bitten,
-        der Lizenz zuzustimmen. Das sind drei Kopien eines Textes, der eine einzige
+        der Lizenz zuzustimmen. Das sind drei Kopien eines Texts, der eine einzige
         Quelle hat. <filename>tools/publish-install.sh</filename>
         vergleicht jede mit der Datei an der Wurzel und weigert sich, ein
         Release zu veröffentlichen, wenn eine abweicht. Eine Änderung an

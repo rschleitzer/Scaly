@@ -194,7 +194,7 @@
       Whatever is read from a page is an index and is good for the pages
       it was read from; whatever is kept from one command to the next is
       a node, or a place in a slot.</p>
-<p class="para">A place is a holder (a node: the document or an element) and an
+<p class="para"><span id="dev-core-class-indexterm-4" class="indexterm"></span>A place is a holder (a node: the document or an element) and an
       offset in the units of its content, where a character of the
       holder's own texts counts one and a child element counts one. Beside
       it the origins count an element's <em class="emphasis">own characters</em>:
@@ -374,7 +374,7 @@
 </tr>
 <tr class="row"><td class="entry">6, 7</td>
 <td class="entry"><code class="constant">FROM</code>, <code class="constant">TO</code></td>
-<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: the ends of a range while its terms come in (<a class="xref" href="dev-index.html">Chapter 16</a>) -- and the session's own while one of its commands over the selection runs: the two ends of the selection in their order</td>
+<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: the end of a range, in 7, while its terms come in; 6 is named there and not used (<a class="xref" href="dev-index.html">Chapter 16</a>) -- and the session's own while one of its commands over the selection runs: the two ends of the selection in their order</td>
 </tr>
 </tbody>
 </table>
@@ -426,7 +426,8 @@
         parser delivers them. The end of a line in a file is two
         characters to the parser (a record end and a record start,
         0x0D 0x0A in the tree), so a paragraph written over three lines
-        has four more own characters than its text has on the page. The
+        has four own characters for its two line ends, where the page sets
+        two spaces. The
         editor passes the answer to the engine as it is
         (<a class="xref" href="dev-editor.html#dev-editor-paths">Section 12.5.2</a>) and must not recount it
         from a JavaScript string.</p>

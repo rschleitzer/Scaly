@@ -3,13 +3,13 @@
 
   <section xml:id="pg-sheet">
     <title>Ein Blatt zum Zeichnen</title>
-    <para>Eine <code>Drawing</code> ist ein Blatt Papier: du sagst, wie breit
+    <para>Eine <code>Drawing</code> ist ein Blatt Papier: Du sagst, wie breit
       und wie hoch es ist, in Punkten, und zeichnest dann darauf. Der Punkt
       (0, 0) ist die linke obere Ecke; x wächst nach rechts und y nach unten.
       Was du später zeichnest, liegt über dem, was du vorher gezeichnet
       hast.</para>
     <para><code>show()</code> legt das Blatt neben das Programm. Eine Farbe ist
-      ein Name wie <code>"gold"</code> (auf Englisch), oder
+      ein Name wie <code>"gold"</code> (auf Englisch) oder
       <code>"#2a5db0"</code> für einen genauen Farbton.</para>
     <programlisting>var sheet Drawing(400, 300)
 sheet.rect(0, 0, 400, 300, "midnightblue")     ; der Himmel
@@ -20,7 +20,7 @@ sheet.line(120, 120, 180, 220, "white")
 sheet.text(20, 40, "Hallo von Scaly", "white")
 sheet.show()</programlisting>
     <para>Schieb die Sonne woandershin, mach sie größer, mal die Wiese in einer
-      anderen Farbe an — und lass es noch einmal laufen.</para>
+      anderen Farbe an – und lass es noch einmal laufen.</para>
   </section>
 
   <section xml:id="pg-loop-drawing">
@@ -60,10 +60,10 @@ chart.series("Quadrate")
 for i in 10
     chart.add(i * i)
 chart.show()</programlisting>
-    <para>Eine Weile laufen die beiden Linien dicht beieinander — bei 2 und bei
-      4 treffen sie sich, bei 3 liegen die Quadrate sogar vorn —, und dann
+    <para>Eine Weile laufen die beiden Linien dicht beieinander – bei 2 und bei
+      4 treffen sie sich, bei 3 liegen die Quadrate sogar vorn –, und dann
       lässt das Verdoppeln die Quadrate weit hinter sich. Mach die Schleifen
-      länger: wie weit?</para>
+      länger: Wie weit?</para>
   </section>
 
   <section xml:id="pg-bars">
@@ -90,16 +90,16 @@ rain.add(9)
 rain.bars()
 rain.show()</programlisting>
     <para>An welchem Tag war es am nassesten? Füg beiden Wochen Samstag und
-      Sonntag hinzu — und schau, wie das Diagramm ohne
+      Sonntag hinzu – und schau, wie das Diagramm ohne
       <code>rain.bars()</code> aussieht.</para>
   </section>
 
   <section xml:id="pg-points">
     <title>Punkte an ihrem eigenen Platz</title>
-    <para><code>point(x, y)</code> setzt einen Wert dorthin, wo sein x sagt,
-      statt einen nach dem anderen: jetzt hat auch die Achse unten Zahlen.
+    <para><code>point(x, y)</code> setzt einen Wert an die Stelle, die sein x angibt,
+      statt einen nach dem anderen: Jetzt hat auch die Achse unten Zahlen.
       <code>dots()</code> zeichnet nur die Punkte, ohne Linie dazwischen. Hier
-      rechnet eine Schleife die Parabel x · x von −2 bis 2.</para>
+      berechnet eine Schleife die Parabel x · x von −2 bis 2.</para>
     <programlisting>var curve Chart("Eine Parabel")
 curve.axes("x", "x * x")
 for i in 41
@@ -110,7 +110,7 @@ for i in 41
 curve.dots()
 curve.show()</programlisting>
     <para>Mach aus <code>x * x</code> ein <code>x * x * x</code>, oder zeichne
-      nach <code>curve.series("…")</code> eine zweite Kurve — und lass
+      nach <code>curve.series("…")</code> eine zweite Kurve – und lass
       <code>dots()</code> weg, dann verbinden Linien die Punkte.</para>
   </section>
 </chapter>

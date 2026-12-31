@@ -496,7 +496,8 @@
         (<b class="command">scal<span class="nb">y b</span>uild</b>),
         which files a target takes is decided in one place,
         <code class="methodname">tool.select_<wbr>native</code> in
-        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>,
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>
+        (<a class="xref" href="dev-packages.htm#dev-packages-native-files">Section 13.5.1</a>),
         and by the files' <em class="emphasis">names</em>: a file ending in
         <code class="filename made">.c</code>, <code class="filename made">.S</code> or
         <code class="filename made">.s</code> is a native file of its package; the
@@ -585,7 +586,7 @@
         emitter writes,
         which calls the same <code class="function">scaly_<wbr>panic_oob</code> the
         containers call.</p>
-<p class="para"><span id="dev-runtime-failure-checks-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-4" class="indexterm"></span>The other three stand where the operation itself has no
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-4" class="indexterm"></span><span id="dev-runtime-failure-checks-indexterm-5" class="indexterm"></span>The other three stand where the operation itself has no
         answer. <code class="methodname">Emitter<wbr>.emit_<wbr>divisor_<wbr>check</code> asks a
         divisor whether it is zero, the lanes of a vector all at once:
         arm64 answers 0
@@ -641,7 +642,7 @@
         returns 0 where no catch point stands and does not return at all
         where one does. Only then does it write its message and call
         <code class="function">exit</code> with the status. A helper therefore
-        never returns to its caller, whichever way it leaves. An eighth
+        never returns to its caller, whichever way it leaves. A ninth
         helper in the same file, <code class="function">scaly_<wbr>panic_<wbr>string</code>,
         is for a failure that is not caught
         (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Section 12.4.3</a>): it counts, writes
@@ -667,7 +668,7 @@
 </section>
 <section id="dev-runtime-failure-kinds" class="section">
 <h3 class="title"><span class="label">12.4.3. </span>The Kinds, Their Statuses and What Stays Deadly</h3>
-<p class="para"><span id="dev-runtime-failure-kinds-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-kinds-indexterm-2" class="indexterm"></span>Seven kinds can be caught. Each is a variant of the union
+<p class="para"><span id="dev-runtime-failure-kinds-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-kinds-indexterm-2" class="indexterm"></span>Eight kinds can be caught. Each is a variant of the union
         <code class="classname">RuntimeFault</code> in
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>runtime<wbr>.scaly</code>,
         with a record that says what the check saw.</p>
@@ -819,7 +820,7 @@
         failure carries — a kind, a status, a static string and two
         numbers. The head of the chain, <code class="code">scaly_<wbr>catch_top</code>, is
         thread-local there. A helper's jump function
-        (<code class="function">scaly_<wbr>panic_jump</code> and its six siblings,
+        (<code class="function">scaly_<wbr>panic_jump</code> and its seven siblings,
         one a kind) looks at the head: none, and it returns 0; one, and
         it writes the kind, the status and the words into the frame and
         jumps.</p>
@@ -1634,9 +1635,11 @@ Vector[]: index out of bounds (index 2, length 2)
 <dt class="term"><code class="filename">tests/<wbr>regress/</code></dt>
 <dd class="listitem"><p class="para">The fixtures named <code class="filename made">trap_…</code>: each
             check ending the process with its status and message. Those
-            named <code class="filename made">try_…</code>: six of the eight kinds
+            named <code class="filename made">try_…</code>: five of the eight kinds
             caught (a refused resource and a deadlock are with the
-            fibers), by an arm and by an <code class="code">else</code>, with the
+            fibers, a division by zero is in
+            <code class="filename">tests/<wbr>regress/<wbr>division_<wbr>ok<wbr>.scaly</code>), by an
+            arm and by an <code class="code">else</code>, with the
             record's fields, the catcher's locals and the regions
             afterwards.
             <code class="filename">tests/<wbr>regress/<wbr>panic_<wbr>caught<wbr>.scaly</code> and

@@ -311,7 +311,7 @@
       <code class="classname">SchemeParser</code>. Für den Katalog und die
       Dokumenttypen gilt das nicht. Denn der Parser erwartet einen Katalog
       und alles, was ein Katalog nennt, als Dateien
-      (<a class="xref" href="dev-parser.html">Kapitel 5</a>), und für eine Datei, die es nur im
+      (<a class="xref" href="dev-parser.html#dev-parser-catalogs">Abschnitt 5.4</a>), und für eine Datei, die es nur im
       Speicher gibt, hätte jeder Weg geändert werden müssen, auf dem der
       Parser liest. Deshalb legt <code class="function">dsssl_<wbr>directory</code> die
       Dateien einmal ab, in einem Verzeichnis des Benutzers, das nach dem Stempel
@@ -533,7 +533,7 @@
         und danach wiederhergestellt, weil solche Ladevorgänge ineinander
         verschachtelt sind. Ein Kopf, der danach immer noch für nichts
         steht, wird mit dem Fundort seines ersten Verweises gemeldet:
-        „no style-specification or external-specification with ID ...“
+        „no style-specification or external-specification with ID …“
         (keine Spezifikation mit dieser ID). Ein Dokument wird erst geladen,
         wenn einer seiner Köpfe zum ersten Mal aufgelöst wird. Ein
         <code class="tag">external-<wbr>specification</code>, das unterwegs in keinem
@@ -602,7 +602,7 @@
       (<a class="xref" href="dev-interpreter.html#dev-interpreter-messages">Abschnitt 7.7</a>).
       <code class="methodname">Interpreter.make</code> bekommt von der
       Kommandozeile fünf Angaben: die Speicherseite, auf der der
-      Interpreter liegt, die Zahl der Einheiten in einem Zoll (72 000 für
+      Interpreter liegt, die Zahl der Einheiten in einem Zoll (72 000 für
       jedes Backend außer <code class="option"><span class="nb">-t r</span>tf</code>, das in Zwanzigsteln
       eines Punkts rechnet) und die drei Schalter
       <code class="option"><span class="nb">-G</span></code>, <code class="option"><span class="nb">-2</span></code> und
@@ -814,7 +814,8 @@
         <code class="methodname">Interpreter.iic</code> (nichts: falsch, null,
         leer), <code class="methodname">Interpreter.iicn</code> (eine Zahl),
         <code class="methodname">Interpreter<wbr>.iicsym</code> (ein Symbol),
-        <code class="methodname">Interpreter<wbr>.iicstr</code> (eine Zeichenkette)
+        <code class="methodname">Interpreter<wbr>.iicstr</code> (eine Zeichenkette),
+        <code class="methodname">Interpreter<wbr>.iicborder</code> (keine Rahmenlinie)
         und <code class="methodname">Interpreter<wbr>.iicobj</code> (ein beliebiger Wert,
         für ein Merkmal, das angenommen wird und für das kein Backend
         einen Zweig hat). Für die wenigen Merkmale von eigener Art wird
@@ -837,7 +838,7 @@
         davor. Es sind die Primitive
         <code class="constant">PRIM_INHERITED_C</code> und
         <code class="constant">PRIM_ACTUAL_C</code>; sie finden ihr Merkmal, indem
-        sie diesen Vorsatz von ihrem eigenen Namen abstreifen. Ein
+        sie dieses Präfix von ihrem eigenen Namen abstreifen. Ein
         Merkmal, das später durch eine Deklaration hinzukommt, erhält die
         beiden auf demselben Weg.</p>
 </section>
@@ -896,7 +897,7 @@
 </table>
 </div>
 </div>
-<p class="para">Bei einem Merkmal befragt
+<p class="para"><span id="dev-rules-backends-indexterm-4" class="indexterm"></span>Bei einem Merkmal befragt
         <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>
         die Tabellen der eingeschalteten Backends in fester Reihenfolge:
         <code class="literal">rtf</code>, <code class="literal">pdf</code>,
@@ -980,7 +981,7 @@
 </li>
 <li class="listitem"><p class="para">Wird ein Name in demselben Teil noch einmal definiert, so
           ist das ein Fehler:
-          „identifier ... already defined in same part“ (der Bezeichner
+          „identifier … already defined in same part“ (der Bezeichner
           ist in demselben Teil schon definiert). Eine zweite Zeile gibt
           an, wo die erste Definition stand
           (<code class="methodname">Interpreter<wbr>.emit_aux</code>), und die erste
@@ -1000,7 +1001,7 @@
       den Rest des Laufs am Bezeichner, auch ein Fehlerwert. Eine
       Definition, nach der gefragt wird, während sie gerade berechnet
       wird, bezieht sich auf sich selbst:
-      „loop in specification of value of ...“ (Schleife in der Angabe des
+      „loop in specification of value of …“ (Schleife in der Angabe des
       Werts).</p>
 <p class="para">Aufgerufen wird die Routine an zwei Stellen. Ohne Zwang wird
       sie aufgerufen, wenn ein Bezug auf einen Namen der obersten Ebene
@@ -1088,7 +1089,8 @@ doc:ok.two</pre>
       Meldungen dort ab, statt sie zu schreiben. Die Kommandozeile
       schreibt sie nach den Meldungen, die beim Parsen des Dokuments
       entstehen, an die Stelle also, an der sie auch beim Original
-      stehen. Was beim Kompilieren gemeldet wird, kommt danach.</p>
+      stehen (<a class="xref" href="dev-cli.html#dev-cli-held">Abschnitt 16.10.9</a>). Was beim Kompilieren gemeldet
+      wird, kommt danach.</p>
 <p class="para">Drei weitere Dinge werden auf dieselbe Weise beim Laden
       aufbewahrt und später erledigt.</p>
 <div class="variablelist">
@@ -1103,9 +1105,9 @@ doc:ok.two</pre>
             <code class="methodname">Unit.try_<wbr>compute</code> wertet ihn aus,
             wenn zum ersten Mal eine Zahl mit dieser Maßeinheit aufgelöst
             wird. Erst dann kommt gegebenenfalls die Meldung
-            „loop in specification of value of unit ...“ (Schleife in der
+            „loop in specification of value of unit …“ (Schleife in der
             Angabe des Werts der Maßeinheit) oder
-            „bad value specified for unit ...“ (ungültiger Wert für die
+            „bad value specified for unit …“ (ungültiger Wert für die
             Maßeinheit).</p>
 </dd>
 </div>
@@ -1118,7 +1120,7 @@ doc:ok.two</pre>
             Diese Routine bewahrt den Bezeichner und den Ausdruck in zwei
             parallelen Arrays auf. Der erste Ausdruck für ein Merkmal
             bleibt; zu einem zweiten in demselben Teil kommt die Meldung
-            „initial value already declared for characteristic ... in same part“
+            „initial value already declared for characteristic … in same part“
             (in demselben Teil ist schon ein Anfangswert für das Merkmal
             deklariert).
             <code class="methodname">Interpreter<wbr>.compile_<wbr>initial_<wbr>values</code>
@@ -1360,7 +1362,7 @@ doc:ok.two</pre>
       Attribute. Alles, was mit einem Schlüsselwort geschrieben wird,
       und <code class="literal">#t</code> als Glied einer Liste sind nur mit
       <code class="option"><span class="nb">-2</span></code> zugelassen. Ohne die Option führt ein
-      Schlüsselwort in einem Muster zur Meldung „... cannot occur in a
+      Schlüsselwort in einem Muster zur Meldung „… cannot occur in a
       pattern“ (darf in einem Muster nicht vorkommen); die Regel wird
       nicht hinzugefügt, ihr Rumpf aber trotzdem gelesen. Für
       fehlerhafte Muster hat der Konverter neun Meldungen, und die
@@ -1848,7 +1850,7 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
 </section>
 <section id="dev-rules-twice" class="section">
 <h3 class="title"><span class="label">9.11.5. </span>Ein Teil, der auf zwei Wegen erreicht wird, steht zweimal in der Liste</h3>
-<p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
+<p class="para"><span id="dev-rules-twice-indexterm-1" class="indexterm"></span><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
         versieht einen Teil nur so lange mit einer Markierung, wie der
         Durchlauf durch das dauert, was der Teil verwendet. Die Markierung
         deckt eine Schleife auf; sie hält nicht fest, dass ein Teil schon
@@ -2058,7 +2060,7 @@ top fancy lib fancy</pre>
         noch etwas mit, so muss es auch in
         <code class="methodname">DssslSpecEventHandler<wbr>.set_<wbr>parse</code>
         weitergegeben werden. Das sichern die Fälle „an external specification,
-        ...“ in <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> mit den Dateien
+        …“ in <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> mit den Dateien
         aus <code class="filename">tests/<wbr>dazzle/<wbr>cli<span class="nb">/e</span>xt/</code>:
         <code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">-c</span></code>, eine Datei, die in einem
         Suchverzeichnis gefunden wird, der Start der Satzmaschine in einem
@@ -2106,13 +2108,14 @@ top fancy lib fancy</pre>
             (<code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code> ohne
             Region) und setzt sie danach wieder ein.</p>
 </li>
-<li class="listitem"><p class="para">Die sortierten Listen eines Modus. Allein aus diesem Grund
+<li class="listitem"><p class="para">Die sortierte Liste der Konstruktionsregeln eines Modus. Allein aus diesem Grund
             baut <code class="methodname">Interpreter<wbr>.compile</code> sie für jeden
             Modus vor dem ersten Knoten auf und nicht erst bei der ersten
             Suche.</p>
 </li>
 <li class="listitem"><p class="para">Der Index der Regeln eines Groves, der bei der ersten Suche
-            in diesem Grove entsteht:
+            in diesem Grove entsteht, und die sortierte Liste der Stilregeln,
+            die bei der ersten Suche nach einer solchen gebildet wird:
             <code class="methodname">ProcessingMode<wbr>.grove_<wbr>rules_for</code> verlangt
             ausdrücklich die Speicherseite des Laufs.</p>
 </li>
@@ -2368,7 +2371,7 @@ top fancy lib fancy</pre>
         <code class="classname">ProcessingMode</code>, einer Konstante, die um zwei
         größer ist als diese Zahl. Eine weitere Stelle bedeutet eine
         Änderung an allen drei Orten und in der Reihenfolge der Konstanten
-        <code class="constant">SPEC_IMPORTANCE</code> ...
+        <code class="constant">SPEC_IMPORTANCE</code> …
         <code class="constant">SPEC_ATTRIBUTE</code>, die die Reihenfolge des
         Vergleichs ist. Die Schleifen lesen die Konstante; wurde die Zahl
         nur an einem Ort geändert, so lesen sie sofort über das Ende eines
@@ -2384,14 +2387,14 @@ top fancy lib fancy</pre>
 </section>
 <section id="dev-rules-fold" class="section">
 <h3 class="title"><span class="label">9.11.20. </span>Ein Name in einem Muster wird so umgewandelt, wie der Grove des Knotens Namen umwandelt, und nur auf einer Seite des Vergleichs</h3>
-<p class="para"><span id="dev-rules-fold-indexterm-1" class="indexterm"></span>Der Parser speichert den Namen eines Elements so, wie es
+<p class="para"><span id="dev-rules-fold-indexterm-1" class="indexterm"></span>Der Parser legt den Namen eines Elements so ab, wie es
         die SGML-Deklaration seines Dokuments vorgibt: in Großbuchstaben,
         wenn das Dokument Namen umwandelt, und wie geschrieben bei XML. Ein
         Muster steht in einem Stylesheet, und das weiß davon nichts. Deshalb
         wird der Name im Muster mit der Tabelle des Groves umgewandelt, zu
         dem der Knoten gehört
         (<code class="methodname">Pattern<wbr>.normalize_<wbr>general</code>), und Zeichen
-        für Zeichen mit dem gespeicherten Namen verglichen
+        für Zeichen mit dem abgelegten Namen verglichen
         (<code class="methodname">Pattern<wbr>.gi_<wbr>matches</code>). Dasselbe gilt für den
         Namen eines Attributs, für eine ID und für den Wert eines Attributs,
         der ein Name oder eine Liste von Namen ist
@@ -2468,7 +2471,7 @@ top fancy lib fancy</pre>
         Wort: <code class="literal">or<span class="nb">-e</span>lement</code> ohne die Option ergibt „unknown
         top level form“. Ein Schlüssel, der eingetragen ist und nicht
         zugelassen wird, hat eine eigene Meldung: Das Schlüsselwort eines
-        Zusatzes ohne die Option ergibt „... cannot occur in a pattern“,
+        Zusatzes ohne die Option ergibt „… cannot occur in a pattern“,
         weil die Schlüssel der Zusätze in jedem Fall eingetragen werden.
         Mit Blick darauf wird entschieden, an welche Stelle eine neue Form
         dieser Option gehört, und die Suite führt ihre

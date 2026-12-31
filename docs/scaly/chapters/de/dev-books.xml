@@ -1,6 +1,6 @@
 <chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-books">
   <title>Wie diese Bücher entstehen</title>
-  <para><indexterm significance="preferred"><primary>Bücher von Scaly, wie sie entstehen</primary></indexterm>Die drei Bücher sind ein einziges DocBook-Dokument, eine
+  <para><indexterm significance="preferred"><primary>Bücher zu Scaly, wie sie entstehen</primary></indexterm>Die drei Bücher sind ein einziges DocBook-Dokument, eine
     Buchreihe. Gesetzt wird sie von einer Satzmaschine, die in Scaly
     geschrieben ist, mit der Ausstattung für DocBook: einem Dokumenttyp,
     den Stylesheets für den Druck und für HTML-Seiten und einer
@@ -219,7 +219,7 @@
       <para><indexterm><primary><filename>docs/examples/run.sh</filename></primary></indexterm>Die Kapitel, die mit der Reihe geschrieben wurden, zeigen
         mehr, als die drei Suiten von sich aus erfassen, und
         <filename>docs/examples/run.sh</filename> führt es noch einmal
-        aus. Das Skript bekommt wie die Suiten einen Compiler angegeben
+        aus. Das Skript bekommt wie die Suiten einen Compiler übergeben
         und hat drei Teile, jeden mit einer eigenen Zeile:</para>
       <programlisting language="sh">docs/examples/run.sh ~/.scaly/bin/scalyc</programlisting>
       <variablelist>
@@ -417,7 +417,7 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
       der Seiten (<literal>.htm</literal>, die Adressen, die die Website
       schon gehabt hat), das Aussehen und die Skripte aus
       <filename>docs/book/</filename>, die Links, die aus einer Seite
-      hinausführen, die Schrift des Textes und, im Druck, die fortlaufend
+      hinausführen, die Schrift des Texts und, im Druck, die fortlaufend
       gesetzten Kapitel.</para>
   </section>
 
@@ -572,14 +572,11 @@ python3 docs/tools/build.py</programlisting>
         <filename>tests/*.sgm</filename> geändert, eine Produktion in
         <filename>scaly.sgm</filename> und die Art, wie beides als DocBook
         geschrieben wird, in <filename>codegen/</filename>.
-        <filename>tests/dazzle/codegen/run.sh</filename> erzeugt die vier
-        <filename>docs/scaly/generated-*.xml</filename> und
-        <filename>docs/book/words.js</filename> in einem temporären
+        <filename>tests/dazzle/codegen/run.sh</filename> erzeugt alle diese Dateien in einem
+        temporären
         Verzeichnis und schlägt fehl, wenn eine Datei im Repository nicht
-        mit dem übereinstimmt, was die Generatoren ergeben;
-        <filename>docs/scaly/grammar.xml</filename> ist nicht unter den
-        Dateien, die die Suite vergleicht. Nach einer Änderung an einem
-        solchen Text ist seine deutsche Einheit fällig
+        mit dem übereinstimmt, was die Generatoren ergeben. Nach einer Änderung am Text
+        eines dieser Kapitel ist seine deutsche Einheit fällig
         (<xref linkend="dev-books-units"/>).</para>
     </section>
 
@@ -660,8 +657,8 @@ python3 docs/tools/build.py</programlisting>
         Dateien, in denen die alte Nummer in einem Pfad steht, dem der
         Befehl nicht gefolgt ist, nennt er die ersten zwölf; und
         <filename>docs/tools/names.py</filename> meldet ein
-        <tag>filename</tag> des Entwicklerhandbuchs, das jetzt nichts
-        Vorhandenes mehr nennt. Für die beiden anderen Bücher gibt es keine solche
+        <tag>filename</tag> des Entwicklerhandbuchs, das jetzt ins
+        Leere zeigt. Für die beiden anderen Bücher gibt es keine solche
         Prüfung.</para>
     </section>
 
@@ -776,7 +773,7 @@ python3 docs/tools/build.py</programlisting>
           </row>
           <row>
             <entry><filename>tests/dazzle/codegen/run.sh</filename></entry>
-            <entry>dass die erzeugten Kapitel, bis auf das der Grammatik,
+            <entry>dass die erzeugten Kapitel
               mit dem übereinstimmen, was die Generatoren ergeben</entry>
           </row>
         </tbody>

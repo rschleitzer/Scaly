@@ -248,7 +248,8 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</pre>
       bit for bit, not merely close to it.</p>
 <p class="para">The other half of the promise is what happens when a round goes
       wrong. <span id="scaling-gpu-exact-indexterm-3" class="indexterm"></span>On the processor an index outside its vector stops the
-      program with exit code 15, and an integer division by zero with 26. A
+      program with exit code 15, and an integer division by zero with 26
+      (<a class="xref" href="failures.htm#failures-statuses">Section 14.2</a>). A
       card cannot stop a program. Its round raises a flag instead and
       computes nothing; when the card is done and the flag is up, all of
       its results are thrown away, and the loop runs on the processor
@@ -328,7 +329,7 @@ mandelbrot 8000: 25402925 points inside</pre>
       with a loop, <kbd class="userinput">off</kbd> for finding out what it
       costs to do without; a program that is to be fast sets
       neither.</p>
-<p class="para"><span id="scaling-gpu-where-indexterm-4" class="indexterm"></span>The Scaly Playground lets you watch all of this in a browser, on
+<p class="para"><span id="scaling-gpu-where-indexterm-4" class="indexterm"></span>The Scaly Playground (<a class="xref" href="playground.htm">Chapter 12</a>) lets you watch all of this in a browser, on
       the cores and the graphics card of your own machine: its chapter
       <span class="quote">“Many Cores, and the Card”</span> races a loop over one, two,
       four and all cores and the card, draws from what size on the card

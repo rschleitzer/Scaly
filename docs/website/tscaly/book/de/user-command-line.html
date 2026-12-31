@@ -125,7 +125,7 @@ usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
             neben den Modi enthält und die in der Aufrufzeile nicht
             stehen. Mit ihnen werden zwei kleine Portierungen an dem
             geprüft, was das Original aus Bibliotheken bezieht:
-            <code class="option"><span class="nb">--x</span>xh3</code> gibt den Hashwert jedes Anfangsstücks
+            <code class="option"><span class="nb">--x</span>xh3</code> gibt den Hash jedes Anfangsstücks
             der Datei aus, von null Bytes bis zu 2100 Bytes oder bis zur
             ganzen Datei, je einen in einer Zeile, und
             <code class="option"><span class="nb">--g</span>unzip</code> schreibt, was eine gzip-Datei
@@ -270,7 +270,7 @@ run hello.ts
 </div>
 </dl>
 </div>
-<p class="para">Dann kommen die Schritte. Ein Schritt besteht aus der Zeile
+<p class="para"><span id="user-command-line-scenario-indexterm-9" class="indexterm"></span>Dann kommen die Schritte. Ein Schritt besteht aus der Zeile
       <code class="literal">step</code> mit seiner Nummer, von 0 an gezählt, den
       Änderungen am Baum und einem Befehl. Die Nummern sind nicht bloß
       Namen: Die Bibliotheksdateien werden vor den Befehlen des Schritts 0
@@ -280,13 +280,13 @@ run hello.ts
       mit einer Nummer über 0 bekommen den zweiten Build aus <a class="xref" href="user-command-line.html#user-command-line-answer">Abschnitt 2.3</a>. Das System entsteht
       bei der ersten Zeile <code class="literal">step</code>: Eine Änderung, die
       davor steht, wird stillschweigend übergangen, und ein Befehl an
-      dieser Stelle beendet das Programm mit einer Meldung der Laufzeit
+      dieser Stelle beendet das Programm mit einer Meldung des Laufzeitsystems
       von Scaly und einem eigenen Status.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="literal">write</code> <var class="replaceable">Bytes</var> <var class="replaceable">Pfad</var>, dann der Text</dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-9" class="indexterm"></span>Eine Datei mit diesem Text, neu oder anstelle der bisher
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-10" class="indexterm"></span>Eine Datei mit diesem Text, neu oder anstelle der bisher
             vorhandenen. Wie bei <code class="literal">deflib</code> sorgt die
             Längenangabe dafür, dass der Text jede beliebige Zeile
             enthalten kann, auch eine, die wie ein Wort des Formats
@@ -295,7 +295,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">file</code> <var class="replaceable">Pfad</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-10" class="indexterm"></span>Eine Datei, die unter genau diesem Pfad auf der Platte des
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-11" class="indexterm"></span>Eine Datei, die unter genau diesem Pfad auf der Platte des
             Rechners liegt. Ihr Text steht nicht im Szenario: Das Programm
             liest ihn von der Platte, sobald zum ersten Mal etwas danach
             fragt. Mit <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> wird eine Datei,
@@ -320,7 +320,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">delete</code> <var class="replaceable">Pfad</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-11" class="indexterm"></span>Die Datei wird entfernt.</p>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-12" class="indexterm"></span>Die Datei wird entfernt.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -336,7 +336,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">run</code> <var class="replaceable">Argumente</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-12" class="indexterm"></span>Der Befehl: die Argumente von <b class="command">tsc</b>,
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-13" class="indexterm"></span><span id="user-command-line-scenario-indexterm-14" class="indexterm"></span>Der Befehl: die Argumente von <b class="command">tsc</b>,
             nicht durch Leerzeichen getrennt, sondern durch das Zeichen
             U+001F, den Unit Separator, damit ein Argument ein
             Leerzeichen enthalten kann. <code class="literal">run</code> und ein
@@ -346,7 +346,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">cycle</code></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-13" class="indexterm"></span>Steht anstelle von <code class="literal">run</code>, nach einem
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-15" class="indexterm"></span>Steht anstelle von <code class="literal">run</code>, nach einem
             Schritt, der einen überwachenden Befehl gestartet hat: Der
             Überwacher erfährt, welche Dateien von den Änderungen
             dieses Schritts betroffen sind, und macht seine nächste Runde (<a class="xref" href="user-compiling.html#user-compiling-watch">Abschnitt 3.11</a>). Wenn kein Befehl überwacht,
@@ -356,7 +356,7 @@ run hello.ts
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">unsupported</code> <var class="replaceable">Beliebiges</var></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-14" class="indexterm"></span>Steht ebenfalls anstelle eines Befehls: Der Schritt hält
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-16" class="indexterm"></span>Steht ebenfalls anstelle eines Befehls: Der Schritt hält
             mit der Kennung <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>
             an. Der Maßstab schreibt dieses Wort, wenn eine Baseline des
             Originals eine Änderung enthält, die das Format nicht
@@ -472,7 +472,7 @@ unsupported rewrite c:/work/one.ts
             eine Datei: der Tick der Uhr, bei dem sie zuletzt geschrieben
             wurde oder eine neue Änderungszeit bekam; eine 1, wenn der
             Befehl des Schritts sie geschrieben hat – also nur im zweiten
-            Baum –, und sonst eine 0; die Länge ihres Textes in Byte; ihr
+            Baum –, und sonst eine 0; die Länge ihres Texts in Byte; ihr
             Pfad. Der Text folgt
             in den nächsten Zeilen. Eine Zeile <code class="literal">S</code> ist
             ein symbolischer Link mit seinem Ziel. Eine Zeile
@@ -1457,7 +1457,7 @@ error TS6369: Option '--build' must be the first command line argument.</pre>
       <code class="option"><span class="nb">--f</span>orce</code>, <code class="option"><span class="nb">--c</span>lean</code>,
       <code class="option"><span class="nb">--b</span>uilders</code>, <code class="option"><span class="nb">--s</span>topBuildOnErrors</code>),
       die des Überwachens und die ersten 28 aus der Tabelle des Compilers,
-      die beiden Befehlen gemeinsam sind (in <a class="xref" href="user-options.html">Anhang A</a> sind sie gekennzeichnet). Jeder der beiden
+      die beiden Befehlen gemeinsam sind (<a class="xref" href="user-options.html#user-options-shared">Abschnitt A.5</a> führt sie auf). Jeder der beiden
       Befehle lehnt die Optionen des anderen ab und nennt den richtigen
       Ort:</p>
 <pre class="screen">
@@ -1626,7 +1626,7 @@ $ TSCALY_STATS=1 tscaly_exec --batch hello.scenario | grep -c '^stat '
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="envar">SCALY_<wbr>POISON</code></dt>
-<dd class="listitem"><p class="para">Eine Hilfe der Laufzeit von Scaly zur Fehlersuche:
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-9" class="indexterm"></span>Eine Hilfe des Laufzeitsystems von Scaly zur Fehlersuche:
             Zurückgegebener Speicher wird überschrieben, sodass ein
             Lesezugriff darauf sofort fehlschlägt.</p>
 </dd>

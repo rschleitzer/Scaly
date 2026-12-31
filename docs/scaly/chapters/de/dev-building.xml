@@ -436,8 +436,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang      # Ubuntu</programlisting>
 
   <section xml:id="dev-building-archive">
     <title>Das Laufzeitarchiv</title>
-    <para><indexterm significance="preferred"><primary>Laufzeitarchiv</primary></indexterm><indexterm><primary><filename role="made">libscaly.a</filename></primary><see>Laufzeitarchiv</see></indexterm>Wenn <command>scalyc</command> ein Programm linkt, setzt
-      es ein Archiv mit auf die Kommandozeile, das das Standardpaket und
+    <para><indexterm significance="preferred"><primary>Laufzeitarchiv</primary></indexterm><indexterm><primary><filename role="made">libscaly.a</filename></primary><see>Laufzeitarchiv</see></indexterm>Wenn <command>scalyc</command> ein Programm linkt, nimmt
+      es ein Archiv in die Kommandozeile auf, das das Standardpaket und
       das Laufzeitsystem enthält:
       <filename role="made">libscaly.a</filename>. Es enthält</para>
     <itemizedlist>
@@ -501,7 +501,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang      # Ubuntu</programlisting>
       </tgroup>
     </informaltable>
     <para><filename>tools/cycle.sh</filename>
-      (<xref linkend="dev-seed"/>) legt ein weiteres an, am selben Ort und
+      (<xref linkend="dev-seed-fixpoint"/>) legt ein weiteres an, am selben Ort und
       auf dieselbe Weise wie der Bootstrap, und das Installationsskript
       <filename>docs/website/install.sh</filename> legt, wenn es aus dem
       Seed baut, ein optimiertes in das Verzeichnis
@@ -699,14 +699,14 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       deklariert, das in der Liste hinter ihm steht, wird abgelehnt, und
       ein neues Paket bekommt dort seinen Platz. Der Status ist 1, wenn
       ein Paket gescheitert ist. <filename>build.sh</filename>,
-      <filename>tools/bar.sh</filename> und
-      <filename>tools/seed.sh</filename> führen das Skript aus.</para>
+      <filename>tools/bar.sh</filename>, <filename>tools/seed.sh</filename> und
+      <filename>trust/check.sh</filename> führen das Skript aus.</para>
     <para>Auch ohne die Schnittstellen lässt sich alles kompilieren; jedes
-      Paket wird dann aus seinen Quellen gelesen. Die einzige Stelle, die
-      auf ihnen besteht, ist das Erzeugen des Seeds
+      Paket wird dann aus seinen Quellen gelesen. Nur das Erzeugen des Seeds
+      besteht auf ihnen
       (<envar>SCALY_REQUIRE_INTERFACES</envar> in
-      <filename>tools/seed.sh</filename>,
-      <xref linkend="dev-seed"/>).</para>
+      <filename>tools/seed.sh</filename> und <filename>trust/check.sh</filename>,
+      <xref linkend="dev-seed-must-interfaces"/>).</para>
   </section>
 
   <section xml:id="dev-building-windows">
@@ -948,7 +948,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Dateien, und heraus kommt womöglich ein Compiler, der aus beiden
         gemischt ist. Auf einem Rechner läuft also immer nur ein Build,
         und eine zweite Arbeitskopie wartet. Anders ist es mit der
-        Objektdatei, die ein einzelner Kompiliervorgang auf dem Weg zu
+        Objektdatei, die eine einzelne Kompilierung auf dem Weg zu
         einem Programm schreibt: In ihrem Namen steht die Prozessnummer
         des Compilers.</para>
     </section>
@@ -965,7 +965,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Warnungen des Linkers herausfiltert: Ohne das Entfernen bliebe,
         wenn sich die Quellen nicht kompilieren lassen, der Compiler des
         letzten Laufs dort liegen, wo die Suiten suchen, und jede Suite
-        wäre bestanden, mit einem Compiler, der von der Änderung nichts
+        gelänge, mit einem Compiler, der von der Änderung nichts
         weiß. An diese Regel hält sich auch jeder neue Schritt
         eines Build-Skripts, der ein Ergebnis schreibt: zuerst entfernen,
         danach prüfen.</para>
@@ -1129,7 +1129,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
 
     <section xml:id="dev-building-stack">
       <title>Der Compiler wird mit einem Stack von 64 MB kompiliert</title>
-      <para><indexterm><primary>Stack</primary><secondary>was ein großer Kompiliervorgang braucht</secondary></indexterm><indexterm><primary><envar>SCALYC_STACK_BUDGET</envar></primary></indexterm>Der Planner ruft sich für jede Ebene, in die ein Konstrukt
+      <para><indexterm><primary>Stack</primary><secondary>was eine große Kompilierung braucht</secondary></indexterm><indexterm><primary><envar>SCALYC_STACK_BUDGET</envar></primary></indexterm>Der Planner ruft sich für jede Ebene, in die ein Konstrukt
         verschachtelt ist, einmal selbst auf, und in einer langen
         Kette von <literal>else if</literal> ist jeder Zweig eine Ebene.
         Ein großes Paket braucht dafür mehr Stack, als eine Shell einem
@@ -1145,7 +1145,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         ebenso.</para>
       <para>Der Compiler läuft nicht blind an das Ende seines Stacks. Der
         Planner prüft auf jeder Ebene, wie viel er verbraucht hat, und
-        jenseits von vier Fünfteln der Grenze beendet er das Kompilieren
+        jenseits von vier Fünfteln der Grenze beendet er die Kompilierung
         mit Status 17 und sagt, was zu tun ist. Die Variable
         <envar>SCALYC_STACK_BUDGET</envar> legt diese Schwelle in Bytes
         fest. Eine Datei der Suite <filename>tests/regress/</filename>
@@ -1220,7 +1220,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         gibt dieses Verzeichnis an jeden Compiler weiter, den es startet,
         und dieser sucht dann dort das Laufzeitarchiv; aus diesem Grund
         hebt <filename>tests/platform.sh</filename>, das die
-        Testskripte der Suiten einlesen, den Export der Variablen
+        Laufskripte der Suiten einlesen, den Export der Variablen
         auf.</para>
       <para>Git Bash schreibt ein Argument, das mit einem Schrägstrich
         beginnt, in einen Windows-Pfad um, bevor ein natives Programm es
@@ -1241,7 +1241,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Programm, das es gerade gelinkt hat, und was übrig bleibt, ruft
         sich selbst auf.</para>
       <para>Die beiden bekommen deshalb verschiedene Namen. Das Skript, mit
-        dem dazzle sein Kommando für seine Suiten baut
+        dem dazzle seinen Befehl für seine Suiten baut
         (<literal>tests/dazzle/build-cli.sh</literal> dort), linkt
         <filename role="made">dazzle-native.exe</filename> neben ein
         Skript <filename role="made">dazzle</filename>. Hier sichert kein
@@ -1253,11 +1253,12 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
     <title>Was den Build sichert</title>
     <para>Ein Build hat keine eigene Suite; ihn sichert, was mit seinen
       Ergebnissen geschieht. Der Lauf aller Suiten,
-      <filename>tools/bar.sh</filename>, beginnt mit vier der Skripte
+      <filename>tools/bar.sh</filename>, beginnt mit fünf der Skripte
       nacheinander – <filename>mkp</filename>,
       <filename>tools/bootstrap.sh</filename>,
       <filename>tools/seed.sh</filename>,
-      <filename>tools/build-from-seed.sh</filename> –, bevor
+      <filename>tools/build-from-seed.sh</filename>,
+      <filename>tools/interfaces.sh</filename> –, bevor
       irgendeine Suite läuft
       (<xref linkend="dev-testing"/>, <xref linkend="dev-seed"/>): Ist
       ein Skript dieses Kapitels kaputt, bleibt der Lauf dort stehen.

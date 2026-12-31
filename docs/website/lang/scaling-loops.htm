@@ -196,7 +196,7 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</pre>
       one.</p>
 <p class="para">The other reasons are of the same kind. <span id="scaling-loops-order-indexterm-2" class="indexterm"></span><span id="scaling-loops-order-indexterm-3" class="indexterm"></span>A loop keeps its order
       when a round reads a global that can change
-      (<code class="code">mutable</code> or <code class="code">shared</code>), writes one, reaches
+      (<code class="code">mutable</code> or <code class="code">shared</code>, <a class="xref" href="definitions.htm#def-globals">Section 18.3</a>), writes one, reaches
       the world outside the program, writes a slot of a vector at an index
       two rounds could share (<code class="code">i / 2</code>, an element of another
       vector), reads the vector it writes at any other slot, calls a routine the

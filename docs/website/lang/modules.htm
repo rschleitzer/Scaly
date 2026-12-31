@@ -124,7 +124,7 @@ if b.area() = 12
       <code class="envar">SCALY_HOME</code> only the current directory is searched. A
       declared package that is nowhere fails the compile with an error naming
       the places.</p>
-<p class="para"><span id="mod-package-indexterm-5" class="indexterm"></span>The version in a declaration is a <em class="emphasis">minimum</em>. One
+<p class="para"><span id="mod-package-indexterm-5" class="indexterm"></span><span id="mod-package-indexterm-6" class="indexterm"></span>The version in a declaration is a <em class="emphasis">minimum</em>. One
       compilation takes one version of a package, and where a program reaches
       the same package through several declarations — its own and those of
       the packages it uses — it takes the highest version any of them names:
@@ -149,12 +149,12 @@ if b.area() = 12
       dependency can raise a version but never lower one. A package's root
       file declares the packages it uses itself, so a program names only the
       packages it calls directly.</p>
-<p class="para">The standard library package <code class="code">scaly</code> <span id="mod-package-indexterm-6" class="indexterm"></span><span id="mod-package-indexterm-7" class="indexterm"></span>is the implicit
+<p class="para">The standard library package <code class="code">scaly</code> <span id="mod-package-indexterm-7" class="indexterm"></span><span id="mod-package-indexterm-8" class="indexterm"></span>is the implicit
       <em class="emphasis">prelude</em>: every program depends on it automatically,
       and its types are visible everywhere without any <code class="code">use</code>
       statement. Pass <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> to compile without it. See <a class="xref" href="stdlib.htm">Appendix B</a> for
       what the standard library provides.</p>
-<p class="para"><span id="mod-package-indexterm-8" class="indexterm"></span><span id="mod-package-indexterm-9" class="indexterm"></span>With it come the routines <code class="code">print</code> and
+<p class="para"><span id="mod-package-indexterm-9" class="indexterm"></span><span id="mod-package-indexterm-10" class="indexterm"></span>With it come the routines <code class="code">print</code> and
       <code class="code">println</code>, which need no <code class="code">use</code> either. They
       mean the same in the modules of a package as in a program: a package
       that prints is compiled against their declarations, and the program
@@ -203,7 +203,7 @@ if b.area() = 12
         that reaches it through two different sources is refused, while two
         spellings of one address are one source.</p>
 <p class="para">A package may bring C or assembly files, which are compiled on the
-        machine that builds it; the tool says so when it fetches one.</p>
+        machine that builds it (<a class="xref" href="tools.htm#tools-environment">Section A.4</a>); the tool says so when it fetches one.</p>
 <p class="para"><span id="mod-package-source-indexterm-4" class="indexterm"></span>What a package defines is the package's own: two packages may
         each define a function, a record with its methods or a mutable global
         of one name, and each keeps its own. A record of one package is

@@ -54,7 +54,7 @@
 <li class="section"><a href="dev-port.html#dev-port-tag"><span class="label">4.3.18. </span>A func value with several bodies is a tag and the union of what the bodies capture</a></li>
 <li class="section"><a href="dev-port.html#dev-port-cell"><span class="label">4.3.19. </span>A value of the whole computation is a field of the checker, saved and restored where the computation nests</a></li>
 <li class="section"><a href="dev-port.html#dev-port-children"><span class="label">4.3.20. </span>ForEachChild is a count and an index, in the reference's order, absent children skipped</a></li>
-<li class="section"><a href="dev-port.html#dev-port-lookahead"><span class="label">4.3.21. </span>A lookahead is a method that marks, asks and rewinds, and what it cannot answer is unported, not false</a></li>
+<li class="section"><a href="dev-port.html#dev-port-lookahead"><span class="label">4.3.21. </span>A look-ahead is a method that marks, asks and rewinds, and what it cannot answer is unported, not false</a></li>
 <li class="section"><a href="dev-port.html#dev-port-seq"><span class="label">4.3.22. </span>A generator is a list where its consumer never stops early</a></li>
 <li class="section"><a href="dev-port.html#dev-port-mark"><span class="label">4.3.23. </span>A list of diagnostics that a caller may throw away is a mark on the one list</a></li>
 <li class="section"><a href="dev-port.html#dev-port-identity"><span class="label">4.3.24. </span>Identity is the address; a number is handed out on the first ask, from one counter for the process</a></li>
@@ -293,7 +293,7 @@
       it.</p>
 <section id="dev-port-dispatch" class="section">
 <h3 class="title"><span class="label">4.3.1. </span>An interface with many implementations is a union, and a method on it a choose</h3>
-<p class="para"><span id="dev-port-dispatch-indexterm-1" class="indexterm"></span><span id="dev-port-dispatch-indexterm-2" class="indexterm"></span><span id="dev-port-dispatch-indexterm-3" class="indexterm"></span>The reference reaches a node's own fields through an
+<p class="para"><span id="dev-port-dispatch-indexterm-1" class="indexterm"></span><span id="dev-port-dispatch-indexterm-2" class="indexterm"></span><span id="dev-port-dispatch-indexterm-3" class="indexterm"></span><span id="dev-port-dispatch-indexterm-4" class="indexterm"></span>The reference reaches a node's own fields through an
         interface, <code class="code">nodeData</code>, and a type's through
         <code class="code">TypeData</code>; 170 structs of its package
         <code class="filename made">ast</code> have a
@@ -1209,7 +1209,7 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         (<a class="xref" href="dev-port.html#dev-port-generated">Section 4.3.27</a>).</p>
 </section>
 <section id="dev-port-lookahead" class="section">
-<h3 class="title"><span class="label">4.3.21. </span>A lookahead is a method that marks, asks and rewinds, and what it cannot answer is unported, not false</h3>
+<h3 class="title"><span class="label">4.3.21. </span>A look-ahead is a method that marks, asks and rewinds, and what it cannot answer is unported, not false</h3>
 <p class="para"><span id="dev-port-lookahead-indexterm-1" class="indexterm"></span><span id="dev-port-lookahead-indexterm-2" class="indexterm"></span>The reference speculates by handing
         <code class="code">lookAhead</code> a method value,
         <code class="code">p.lookAhead((*Parser).nextTokenIsOpenBrace)</code>. The
@@ -1224,7 +1224,8 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
 }</code></pre>
 <p class="para">What <code class="methodname">Parser<wbr>.rewind</code> puts back is
         what the reference's <code class="code">rewind</code> puts back, and one
-        thing more that stands for it. The reference truncates its
+        thing more that stands for it
+        (<a class="xref" href="dev-base.html#dev-base-rewind">Section 7.8.18</a>). The reference truncates its
         list of diagnostics to the mark: a speculation that reported
         errors and was thrown away has reported nothing. The port's
         record of a stop inside the speculation,
@@ -1331,7 +1332,8 @@ c.forEachMappedTypePropertyKeyTypeAndIndexSignatureKeyType(
         dozen more: maps from the pointer to a record of facts, whose
         <code class="code">Get</code> makes an empty record for a key it does not
         find. The port's are arrays of rows in the
-        <code class="classname">Checker</code>, with the same reader. The
+        <code class="classname">Checker</code>, with the same reader
+        (<a class="xref" href="dev-checker.html#dev-checker-records">Section 8.5</a>). The
         tables asked most often are indexed by the key's link
         ordinal:</p>
 <pre class="programlisting">

@@ -87,8 +87,8 @@ exit status 15</pre>
       program, as it did when this screen was made. In a terminal the
       lines appear in the order in which they were written.</p>
 <p class="para"><span id="failures-stops-indexterm-2" class="indexterm"></span>The second is a reference that was said to be there and is not.
-      <code class="code">x as ref[T]</code> turns a reference that may be nothing into
-      one that is there, and checks it:</p>
+      <code class="code">x as ref[T]</code> turns a reference that may be nothing
+      (<a class="xref" href="types.htm#types-option">Section 16.7.2</a>) into one that is there, and checks it:</p>
 <pre class="programlisting">
 <code>define Point(var x: int)
 
@@ -635,7 +635,7 @@ print "not reached either"</code></pre>
 $ scaly run taskout.scaly || echo "exit status $?"
 Array[]: index out of bounds (index 3, length 1)
 exit status 15</pre>
-<p class="para">Two failures come only with tasks and the channels between
+<p class="para"><span id="failures-tasks-indexterm-2" class="indexterm"></span><span id="failures-tasks-indexterm-3" class="indexterm"></span>Two failures come only with tasks and the channels between
       them. A task that recurses
       beyond its stack ends the program with
       <samp class="computeroutput">fiber stack overflow (guard page
@@ -694,10 +694,10 @@ let zero 0.0
 print "`more` and `1.0 / zero`"</code></pre>
 <pre class="screen">
 -9223372036854775808 and inf</pre>
-<p class="para">An integer that grows beyond its type wraps around, and so does
+<p class="para"><span id="failures-unnoticed-indexterm-2" class="indexterm"></span>An integer that grows beyond its type wraps around, and so does
       the smallest number of a type divided by <code class="code"><span class="nb">-1</span></code>; a
       floating-point division by zero answers infinity.</p>
-<p class="para"><span id="failures-unnoticed-indexterm-2" class="indexterm"></span>An <em class="emphasis">integer</em> division by zero has no
+<p class="para"><span id="failures-unnoticed-indexterm-3" class="indexterm"></span>An <em class="emphasis">integer</em> division by zero has no
       result to run on with, and is a failure like those of
       <a class="xref" href="failures.htm#failures-stops">Section 14.1</a>. So are <code class="code">unwrap()</code> on an
       option that is nothing and the index of a fixed-size array that lies
@@ -722,7 +722,7 @@ Scaly: integer division by zero in _Z5shareii
 0
 exit status 26</pre>
 <p class="para">What stays unnoticed is an access through a pointer: a
-      <code class="code">pointer[T]</code>, one taken from an array too, does not know
+      <code class="code">pointer[T]</code> (<a class="xref" href="types.htm#types-pointers">Section 16.7.1</a>), one taken from an array too, does not know
       how many elements lie behind it, and <code class="code">p[i]</code> reads what is
       there. A <code class="code">Slice</code> knows, and is checked.</p>
 </section>

@@ -213,7 +213,7 @@
       <varlistentry>
         <term>the root, <filename role="made">/tmp/scalyc_seed_root</filename></term>
         <listitem>
-          <para><indexterm significance="preferred"><primary><filename>tools/seed-root-key.sh</filename></primary></indexterm>The compiler of the committed seed, made by
+          <para><indexterm significance="preferred"><primary><filename>tools/seed-root-key.sh</filename></primary></indexterm><indexterm><primary>root of the bootstrap</primary></indexterm>The compiler of the committed seed, made by
             <filename>tools/build-from-seed.sh</filename> without the
             tool and the language server. It is a function of the seed
             and of the script that builds it, so it is kept: the
@@ -801,7 +801,9 @@ tools/verify-seed.sh [compiler]     # default scalyc/build/scalyc</programlistin
         first four are also members of the runtime archive beside the
         standard library, in <filename>tools/bootstrap.sh</filename>,
         <filename>tools/cycle.sh</filename>,
-        <filename>tools/build-from-seed.sh</filename> and the
+        <filename>tools/build-from-seed.sh</filename>,
+        <filename>tools/install.sh</filename>, on Windows
+        <filename>tools/win-archive.sh</filename>, and the
         installer; the scripts of the tree add what
         <filename>tools/gpu.sh</filename> makes, on macOS the host of
         the graphics card.</para>

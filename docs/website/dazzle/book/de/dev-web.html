@@ -199,7 +199,7 @@ web/build.sh dssslls out      <span class="c"># dssslls.wasm, dssslls.mjs, wasi.
           Systems, der kein Shell-Skript ausführt, und die
           Konfigurationsdatei neben diesem clang nennt dasselbe
           Systemverzeichnis.) Die Pakete haben C neben ihrem Scaly, und
-          die Laufzeitbibliothek ist in C geschrieben. All das kompiliert
+          das Laufzeitsystem ist in C geschrieben. All das kompiliert
           dieser Compiler für die Webseite.</p>
 </li>
 <li class="listitem"><p class="para">Es baut. Ein Programm entsteht mit
@@ -385,7 +385,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
           sein, oder es muss feststehen, dass es nicht da
           ist.</em> Neben jeder Datei, die er liest, fragt er nach
           einer Datei <code class="filename made">catalog</code>
-          (<a class="xref" href="dev-parser.html">Kapitel 5</a>). In einem
+          (<a class="xref" href="dev-parser.html#dev-parser-catalog-beside">Abschnitt 5.13.1</a>). In einem
           <code class="classname">MemoryFiles</code> ohne
           Ausweichfunktionen ist ein Pfad, der nicht da ist, einfach nicht
           da, und das ist richtig so. Eine Ausweichfunktion, die Dateien
@@ -398,7 +398,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
           ihrem ersten Lauf in
           <code class="filename made">.cache/<wbr>dazzle</code> ab, unter dem
           Verzeichnis, das <code class="envar">HOME</code> nennt
-          (<a class="xref" href="dev-cli.html">Kapitel 16</a>). In einer Webseite kommen diese
+          (<a class="xref" href="dev-rules.html#dev-rules-data">Abschnitt 9.2</a>). In einer Webseite kommen diese
           Dateien in den Speicher. Die Webseite der Satzmaschine gibt
           jedem Lauf dafür ein Benutzerverzeichnis, <code class="literal">HOME: '<span class="nb">/h</span>ome'</code>, und
           legt dieses Verzeichnis in ihren Dateien an. Eine Satzmaschine,
@@ -564,7 +564,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         <code class="filename made">run.mjs</code> liegen nicht in diesem
         Repository. Sie gehören zur Standardbibliothek von Scaly, liegen in
         dessen Installation, und <code class="filename">web<span class="nb">/b</span>uild.sh</code> kopiert
-        sie neben das, was es baut. Die Laufzeitbibliothek in einem Modul
+        sie neben das, was es baut. Das Laufzeitsystem in einem Modul
         und der Host darunter sind zwei Hälften einer Sache, und sie werden
         aus derselben Installation genommen, damit sie
         zusammenpassen.</p>
@@ -584,7 +584,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 </section>
 <section id="dev-web-no-wait" class="section">
 <h3 class="title"><span class="label">17.7.4. </span>Ein Modul wartet nie</h3>
-<p class="para">Jeder WASI-Aufruf wird sofort beantwortet: Der Host hat keine
+<p class="para"><span id="dev-web-no-wait-indexterm-1" class="indexterm"></span>Jeder WASI-Aufruf wird sofort beantwortet: Der Host hat keine
         Möglichkeit, ein Modul im Haupt-Thread einer Webseite schlafen zu
         lassen, und ein Modul lässt sich nicht mitten in einem Aufruf
         verlassen. Daraus folgt dreierlei.</p>
@@ -630,7 +630,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 <section id="dev-web-ended" class="section">
 <h3 class="title"><span class="label">17.7.6. </span>Eine Instanz, die beendet ist, wird verworfen</h3>
 <p class="para"><span id="dev-web-ended-indexterm-1" class="indexterm"></span>Ein Aufruf, der das Programm beendet, durch einen Exit, einen Trap
-        oder eine Panik der Laufzeitbibliothek, lässt die Instanz dort
+        oder eine Panik des Laufzeitsystems, lässt die Instanz dort
         stehen, wo sie angehalten hat. Ihr Stack ist nicht abgebaut, und
         ihr Speicher ist in keinem Zustand, in dem es weitergehen könnte.
         Der Host verwirft sie. Der nächste Aufruf bekommt eine neue, deren
@@ -643,7 +643,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         einer Webseite wird noch einmal mitgeteilt, was der Instanz davor
         mitgeteilt worden war
         (<a class="xref" href="dev-lsp.html#dev-lsp-kept-messages">Abschnitt 18.8.14</a>).</p>
-<p class="para">Ein Speicher von WebAssembly kann wachsen, aber nie schrumpfen. Eine
+<p class="para"><span id="dev-web-ended-indexterm-2" class="indexterm"></span>Ein Speicher von WebAssembly kann wachsen, aber nie schrumpfen. Eine
         Webseite, die ein einziges sehr großes Dokument gesetzt hat, behält
         dessen Speicher für immer, wenn sie nichts anderes angibt: Mit
         <code class="property">recycle_<wbr>above</code>, einer Anzahl von Bytes, wird
@@ -668,9 +668,9 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         globalen Variablen von einem Lauf für den nächsten aufbewahrt. Eine
         Webseite, die bei jedem Tastendruck setzt, bekäme einen solchen
         Speicherverlust binnen einer Stunde zu spüren.</p>
-<p class="para">Eines kommt hinzu; es geht auf die Laufzeitbibliothek zurück und
+<p class="para">Eines kommt hinzu; es geht auf das Laufzeitsystem zurück und
         ist begrenzt. Von den Blöcken, die größer als eine Speicherseite
-        sind und die ein Lauf freigegeben hat, behält die Laufzeitbibliothek
+        sind und die ein Lauf freigegeben hat, behält das Laufzeitsystem
         von Scaly bis zu vier, zusammen zwei Megabyte, für die nächste
         Anforderung, und welche vier das sind, hängt davon ab, in welcher
         Reihenfolge sie freigegeben wurden. Der Speicher einer Instanz, die
@@ -679,7 +679,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         einigen Speicherseiten des Moduls, und in welcher Runde das
         geschieht, hängt von allem ab, was vorher angefordert wurde: vom
         Build, von der Länge eines Verzeichnisnamens, von der Umgebung, die
-        die Instanz kopiert. Wird der Laufzeitbibliothek gesagt, dass sie
+        die Instanz kopiert. Wird dem Laufzeitsystem gesagt, dass es
         nichts behalten soll (mit <code class="envar">SCALY_<wbr>POISON</code> in der
         Umgebung der Instanz; das ist für Tests da und kostet Zeit), so
         wird jeder Block sofort zurückgegeben, und der Speicher ist eine
@@ -701,8 +701,8 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         der Umgebung: die drei Dokumente, die mit dem Verzeichnis
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> gesetzt werden. Dort
         darf der Speicher nach der letzten Runde größer sein als nach der
-        zehnten, aber höchstens um die zwei Megabyte, die die
-        Laufzeitbibliothek behalten darf, und die Seiten sind
+        zehnten, aber höchstens um die zwei Megabyte, die das
+        Laufzeitsystem behalten darf, und die Seiten sind
         dieselben.</p>
 <p class="para">Trifft die erste Aussage nicht zu, so geht also Speicher
         verloren: Eine globale Variable der Satzmaschine bewahrt etwas von
@@ -710,7 +710,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
         und wird <code class="envar">ROUNDS</code> auf das Dreifache gesetzt, so zeigt
         er sich dreimal so groß. Die zweite Aussage allein ließe einen
         kleinen Verlust durchgehen. Eine Messung dagegen, die kein Wachstum
-        zulässt, während die Laufzeitbibliothek etwas behält, würde in der
+        zulässt, während das Laufzeitsystem etwas behält, würde in der
         einen oder anderen Runde an einer Stufe fehlschlagen, die kein
         Verlust ist. Eine neue Speichermessung wird deshalb auf eine dieser
         beiden Arten angelegt: Soll sie „kein Wachstum“ besagen, so wird

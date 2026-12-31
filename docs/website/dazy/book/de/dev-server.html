@@ -98,16 +98,17 @@
       <code class="literal">dazy: http:<span class="nb">//1</span>27.0.0.1:</code><var class="replaceable">Port</var><code class="literal">/</code>.
       Nach dieser Zeile beantwortet das Programm nur noch
       Anfragen.</p>
-<p class="para">Das Programm endet auf fünf Arten vorzeitig, jede mit einer
-      Zeile und einem Status: bei mehr als vier Namen, bei einem
+<p class="para">Außer bei <code class="option"><span class="nb">--v</span>ersion</code> endet das Programm auf fünf
+      Arten vorzeitig, jede mit einer Zeile und einem Status: bei mehr als vier Namen, bei einem
       Wörterbuch, das nicht als Sprache und Pfad angegeben ist, oder
-      wenn es keine Seite auszuliefern gibt, mit der Aufrufzeile und 2;
+      wenn es keine Seite auszuliefern gibt, mit der Aufrufübersicht und 2;
       bei einer Option, die es nicht kennt, oder einer, der fehlt, was
       sie nennt, mit einer Zeile, die sagt, welche es ist, der
-      Aufrufzeile und 2 (<a class="xref" href="dev-server.html#dev-server-options">Abschnitt 18.10.16</a>); bei
+      Aufrufübersicht und 2 (<a class="xref" href="dev-server.html#dev-server-options">Abschnitt 18.10.16</a>); bei
       einem ersten Argument, das kein Verzeichnis ist, mit 1; bei einem
-      Port, auf dem es nicht lauschen kann, mit 1; und mit 0, nachdem es
-      sein Verzeichnis einem laufenden Programm übergeben hat
+      Port, auf dem es nicht lauschen kann, mit 1; und mit 0, nachdem ein
+      schon laufendes Programm das Verzeichnis übernommen oder, wenn
+      keines genannt ist, geantwortet hat
       (<a class="xref" href="dev-server.html#dev-server-kept">Abschnitt 18.5</a>). Auf die Zeile mit der Adresse
       warten alle, die das Programm starten: wer das Startskript
       benutzt, <code class="filename">tests/<wbr>app.sh</code> und die Tests, die das
@@ -361,7 +362,7 @@
       <a class="xref" href="dev-server.html#dev-server-page-files">Abschnitt 18.10.17</a>).</p>
 <p class="para">Ein Handler eines Verzeichnisses beginnt wie dieser, der ein
       Stück eines PDF schreibt. Die Reihenfolge ist in allen dieselbe:
-      Darf die Anfrage etwas ändern; der Pfad, dekodiert; das
+      ob die Anfrage etwas ändern darf; der Pfad, dekodiert; das
       Verzeichnis, aus der Anfrage; und eine einzige Ablehnung für
       einen Pfad, auf den nicht zugegriffen werden darf, einen leeren
       oder einen Schlüssel, der keiner ist.</p>
@@ -474,7 +475,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term">Was gelesen wurde, wird aufbewahrt und an der Platte geprüft</dt>
+<dt class="term">Was gelesen wurde, wird aufbewahrt und am Stand auf der Platte geprüft</dt>
 <dd class="listitem"><p class="para">Der Inhalt einer Datei wird für jeden Thread
             aufbewahrt, der Anfragen beantwortet. Jede Anfrage fragt das
             System, was die Datei jetzt ist – ihre Größe, die Zeit, zu
@@ -501,7 +502,7 @@
 </div>
 </dl>
 </div>
-<p class="para">Der Zwilling ist der Teil, den man kennen muss, denn ein
+<p class="para"><span id="dev-server-serve-file-indexterm-3" class="indexterm"></span>Der Zwilling ist der Teil, den man kennen muss, denn ein
       Browser sagt bei jeder Anfrage, dass er gzip nimmt, und eine Seite
       kann ihn nicht dazu bringen, etwas anderes zu sagen. Für die
       eigenen Dateien der Seite ist das so, wie es sein soll: Ein Build
@@ -635,7 +636,8 @@
 <dt class="term"><code class="filename made">settings.json</code></dt>
 <dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-6" class="indexterm"></span>Beim Start gelesen, nie geschrieben: die Wörterbücher und
             die Verzeichnisse mit Trennmustern dieses Rechners, jeweils
-            hinter denen, die auf der Kommandozeile genannt wurden. Eine
+            hinter denen, die auf der Kommandozeile genannt wurden
+            (<a class="xref" href="program.html#program-files">Abschnitt C.2, „Die Dateien, die es liest und aufbewahrt“ im Buch <cite>Benutzerhandbuch</cite></a>). Eine
             Datei, die kein JSON ist, wird in einer Zeile gemeldet und
             übergangen.</p>
 </dd>
@@ -666,7 +668,7 @@
       (<code class="function">settings_read</code>,
       <code class="function">settings_<wbr>write</code>), und wird bei jedem
       <code class="literal">GET <span class="nb">/c</span>onfig</code> neu gelesen. Was beim Start
-      genannt wurde, geht dem vor, allein für das beim Start genannte
+      genannt wurde, geht dem vor, aber nur für das beim Start genannte
       Verzeichnis.</p>
 </section>
 <section id="dev-server-who" class="section">
@@ -868,7 +870,7 @@
 <td class="entry"><code class="function">realpath</code>: jedem Link
               gefolgt</td>
 <td class="entry">der vollständige Pfad von etwas, das es gibt, ein
-              Kurzname zum langen gemacht, <code class="literal">\</code> zu
+              Kurzname durch den langen ersetzt, <code class="literal">\</code> durch
               <code class="literal">/</code>, kein Schrägstrich am Ende außer bei
               einem Laufwerk</td>
 </tr>
@@ -1074,7 +1076,7 @@
 <span class="c">; ... the list is written ...</span>
 <span class="k">if</span> mine
     rmdir(turn.to_c_string())</code></pre>
-<p class="para"> Die neue Liste wird neben die alte geschrieben und an
+<p class="para">Die neue Liste wird neben die alte geschrieben und an
         deren Stelle gelegt (<code class="function">dazy_host_<wbr>replace</code>),
         sodass, wer sie liest, die eine oder die andere liest, als
         Ganzes; dann wird der Zug mit <code class="function">rmdir</code>
@@ -1250,7 +1252,7 @@
 <h3 class="title"><span class="label">18.10.15. </span>Das Verzeichnis, mit dem ein Programm gestartet wurde, ist dort offen, was auch aus der Liste geworden ist</h3>
 <p class="para">Die Liste teilen sich alle Programme des Benutzers, und sie
         enthält zwanzig Pfade; ein Programm, das einen Tag lang läuft,
-        kann erleben, dass sein eigenes Verzeichnis von ihr verdrängt
+        kann erleben, dass sein eigenes Verzeichnis aus ihr verdrängt
         wurde.
         <code class="function">root_of</code> beantwortet den Schlüssel des beim
         Start genannten Verzeichnisses deshalb aus dem Record, bevor
@@ -1288,7 +1290,7 @@
         Option allein, eine hinter einem Verzeichnis,
         <code class="option"><span class="nb">--p</span>ort</code> hinter einem Verzeichnis, aber ohne
         Zahl, und <code class="option"><span class="nb">--d</span>ictionary</code> ohne Wert – jedes Mal
-        der Status 2, die Zeile, die Aufrufzeile, und nichts
+        der Status 2, die Zeile, die Aufrufübersicht, und nichts
         geöffnet.</p>
 </section>
 <section id="dev-server-page-files" class="section">

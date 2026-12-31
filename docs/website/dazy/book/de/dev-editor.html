@@ -64,7 +64,7 @@
 <li class="section"><a href="dev-editor.html#dev-editor-carries"><span class="label">12.6.13. </span>Die Stücke einer Adresse kommen als ein Element herein</a></li>
 <li class="section"><a href="dev-editor.html#dev-editor-flowed-twice"><span class="label">12.6.14. </span>Was so kopiert wird, wie die Seite es setzt, steht an zwei Stellen, einmal für den Text und einmal für das HTML</a></li>
 <li class="section"><a href="dev-editor.html#dev-editor-lists"><span class="label">12.6.15. </span>Es gibt zwei Arten von Listen, und ein Befehl über Listen fragt, welche</a></li>
-<li class="section"><a href="dev-editor.html#dev-editor-units"><span class="label">12.6.16. </span>Das Ende eines Absatzes ist <code class="methodname">Core.units</code>, nicht die Länge seines Textes</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-units"><span class="label">12.6.16. </span>Das Ende eines Absatzes ist <code class="methodname">Core.units</code>, nicht die Länge seines Texts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-editor.html#dev-editor-clipboard"><span class="label">12.7. </span>Die Zwischenablage</a></li>
@@ -252,7 +252,7 @@
       selben Fluss; höchstens 400 Zeilen und 48 Elemente werden
       gefragt), denn die Zeile daneben kann die einer Überschrift sein.
       Mit <code class="property">exact</code> fügt sie <code class="property">ink</code>
-      hinzu, die Form des Textes dort: seine Oberkante und Höhe, ob er
+      hinzu, die Form des Texts dort: seine Oberkante und Höhe, ob er
       geneigt ist, ob er fett ist. Die Form hat drei Quellen, je
       nachdem, wodurch die Stelle gezeigt wird. Zeigt ein Zeichen die
       Stelle, ist der Textlauf dieses Zeichens die Quelle
@@ -410,8 +410,8 @@
             Satzmaschine aufbewahrt hat.</p>
 </li>
 <li class="listitem"><p class="para">Auch <code class="methodname">Editor.open</code> belegt diese
-            Eigenschaft mit falsch. Was sonst das Dokument unter dem
-            Editor austauscht (eine neu geladene Datei), geht durch
+            Eigenschaft mit falsch. Was sonst das Dokument während der
+            Bearbeitung austauscht (eine neu geladene Datei), geht durch
             <code class="methodname">Editor.open</code> oder tut
             dasselbe.</p>
 </li>
@@ -714,7 +714,7 @@
         dann als das Überquerte 0xFFFA, etwas Drittes neben
         einem Zeichen und dem 0x0A einer Grenze zwischen zwei Absätzen),
         und <code class="methodname">Editor<wbr>.caret</code> nennt in
-        <code class="property">ink</code> die Form des Textes dort, weil der
+        <code class="property">ink</code> die Form des Texts dort, weil der
         Punkt allein nicht mehr sagt, wo die Schreibmarke ist.</p>
 <p class="para">Was gelten muss: Jede Frage der Form „wäre das, was hier
         getippt wird, in X“ (ist dieser Text fett, läge er in einem
@@ -1011,7 +1011,7 @@
         und in einen Begriff einsetzt, es mit der Rücktaste wegnimmt
         und dann die Taste am Anfang drückt.</p>
 <p class="para">Das Suchen von Text hat dasselbe Problem von der anderen
-        Seite: Ein Leerzeichen des gesuchten Textes steht für eine
+        Seite: Ein Leerzeichen des gesuchten Texts steht für eine
         Leerraumfolge des Dokuments. Das ist Sache des Kerns
         (<code class="methodname">Core.find</code>,
         <code class="methodname">Core.found_is</code>,
@@ -1045,7 +1045,7 @@
             Enden einer Auswahl nur innerhalb eines Flusses nach Zeile
             und x; über Flüsse hinweg fragt es
             <code class="methodname">Editor.#behind_note</code> (für eine Stelle
-            des Textes und eine Fußnote) oder vergleicht die Elemente
+            des Texts und eine Fußnote) oder vergleicht die Elemente
             der beiden Fußnoten. <code class="methodname">Editor.#boxes</code>
             ist für zwei Kanten eines Flusses da und geht mit
             <code class="methodname">Geometry<wbr>.line_on</code> weiter;
@@ -1054,7 +1054,7 @@
 </li>
 <li class="listitem"><p class="para">„Das Ende des Dokuments“
             (<code class="methodname">Editor.#edge</code>) ist das Ende seines
-            Textes, nicht die letzte Zeile der letzten Seite, denn diese
+            Texts, nicht die letzte Zeile der letzten Seite, denn diese
             kann zu einer Fußnote gehören.</p>
 </li>
 </ul>
@@ -1096,7 +1096,7 @@
             waren in jedem Buch mit einem Stichwortverzeichnis die
             Stichwörter offen, und ein Schritt durch einen Absatz führte
             ans Ende des Buchs. Ein Element ohne Kindelemente wird durch einen Textlauf
-            seines eigenen Textes gezeigt, der in keinem Modus steht
+            seines eigenen Texts gezeigt, der in keinem Modus steht
             und in keiner Zeile, die noch einmal gesetzt wurde; eines
             ohne Inhalt durch Text des Stylesheets dort, wo es beginnt
             (<code class="methodname">Geometry.made</code>), es sei denn, am
@@ -1301,7 +1301,7 @@
         nichts oder das Falsche.</p>
 </section>
 <section id="dev-editor-units" class="section">
-<h3 class="title"><span class="label">12.6.16. </span>Das Ende eines Absatzes ist <code class="methodname">Core.units</code>, nicht die Länge seines Textes</h3>
+<h3 class="title"><span class="label">12.6.16. </span>Das Ende eines Absatzes ist <code class="methodname">Core.units</code>, nicht die Länge seines Texts</h3>
 <p class="para">Ein Offset in einem Behälter zählt ein Kindelement als eine
         Einheit und ein eigenes Zeichen als eine.
         <code class="methodname">Core.own_text</code> eines Absatzes, der

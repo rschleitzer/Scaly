@@ -103,7 +103,7 @@
       And whichever route was taken, the new toolchain must run a
       program, and build one where it can, before it replaces what was
       installed (<a class="xref" href="install-installer.htm#install-installer-steps">Section 2.3</a>).</p>
-<p class="para">What these checks are worth, plainly: the checksums come from
+<p class="para"><span id="install-verifying-installer-indexterm-4" class="indexterm"></span>What these checks are worth, plainly: the checksums come from
       the same place as the archives, over the same HTTPS. They catch a
       download that was cut short or damaged, and an archive that was
       exchanged by itself. They do not tell you who made the archives.
@@ -183,8 +183,8 @@ $ ./hello
 Hello, World!</pre>
 <p class="para">A <kbd class="userinput">scaly build</kbd> that finds the cache
       empty compiles the standard library and takes that much longer:
-      the first one after <kbd class="userinput">scaly clean</kbd>, and on
-      Windows the first one after an installation, whose own check
+      the first one after <kbd class="userinput">scaly clean</kbd>, and
+      the first one after an installation, whose own check
       uses a cache of its own. A build prints nothing
       when it succeeds. Where <kbd class="userinput">scaly run</kbd> works
       and <kbd class="userinput">scaly build</kbd> does not, look for the C

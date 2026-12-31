@@ -93,7 +93,7 @@
 <td class="entry">den Baum, als Durchlauf, der Art, Position, Ende und
               Flags jedes Knotens nennt, in der Reihenfolge, die die Kinder
               in der Referenz haben; die Diagnosen der Syntax mit Code und
-              Textbereich; dazu die Diagnosen, die die Referenz bei einer
+              Spanne; dazu die Diagnosen, die die Referenz bei einer
               JavaScript-Datei gesondert führt</td>
 </tr>
 <tr class="row"><td class="entry">JSDoc</td>
@@ -405,7 +405,7 @@ submodule_compiler_pathMappingBasedModuleResolution_rootImport_aliasWithRoot_dif
       wo.</p>
 <p class="para">Der vierte ist die eine akzeptierte Abweichung am Maßstab des
       Checkers, und sie lässt sich ansehen. Jeder Lauf bewahrt beide Ausgaben
-      jeder Einheit in einer Ablage auf, und
+      jeder Einheit in einer Ablage auf (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8, „Die Ablage und der Cache der Referenzantworten“ im Buch <cite>Entwicklerhandbuch</cite></a>), und
       <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>, nach einem Lauf
       von der Wurzel des Repositorys aus gestartet, zeigt sie. Der Fall
       besteht aus drei Zeilen aus dem Korpus der Referenz,
@@ -455,8 +455,8 @@ submodule_compiler_pathMappingBasedModuleResolution_rootImport_aliasWithRoot_dif
 <p class="para"><code class="literal">CORPUS</code> (Korpus) sagt, dass auch die Referenz
         diese Diagnose bei keiner Einheit der Stufe 2 meldet, dass also
         nichts im Korpus die Stelle erreichen kann;
-        <code class="literal">OPTION</code> sagt, dass die Stelle hinter einer Option
-        liegt, die der Maßstab festlegt. Benutzer sollten diese Datei kennen, weil
+        <code class="literal">OPTION</code> sagt, dass die Stelle nur mit einer Option
+        erreicht wird, deren Wert der Maßstab festlegt. Benutzer sollten diese Datei kennen, weil
         sie etwas einräumt: Sie hat dreiundfünfzig Zeilen, und
         jede steht für einen Aufruf in der Portierung, der eine Diagnose
         meldet und den keine Einheit der Suite dazu bringt. (Die Liste, die

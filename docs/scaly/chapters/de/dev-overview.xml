@@ -163,7 +163,7 @@
             ausgeschrieben, und die Skripte, die aus diesem C++ einen
             Compiler bauen und den Seed, den er erzeugt, mit dem in
             <filename>seed/</filename> vergleichen
-            (<xref linkend="dev-seed"/>).</para>
+            (<xref linkend="dev-seed-trust"/>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -288,7 +288,7 @@
             <filename>.gitignore</filename> hält aus dem Repository
             heraus, was ein Build erzeugt, darunter
             <filename role="made">scalyc/build/</filename>.
-            <filename>.vscode/</filename> enthält Tasks und eine
+            <filename>.vscode/</filename> enthält Aufgaben und eine
             Startkonfiguration für alle, die die Arbeitskopie in VS Code
             öffnen: Damit wird die geöffnete Datei mit
             <filename role="made">scalyc/build/scalyc</filename> und
@@ -375,7 +375,7 @@
     <para>Zwei Dateien in diesem Verzeichnis sind nicht in Scaly
       geschrieben:
       <filename>packages/scalyc/0.2.1/scalyc/compiler/wasm_eh.cpp</filename>,
-      die einzige C++-Datei, aus der die drei Programme gebaut werden
+      die einzige C++-Datei unter den Quellen der drei Programme
       (<xref linkend="dev-building-needs"/>), und
       <filename>packages/scalyc/0.2.1/scalyc/compiler/stubs_wasm.c</filename>.
       Diese steht für das ein, was ein für WebAssembly gebauter Compiler
@@ -385,7 +385,7 @@
 
   <section xml:id="dev-overview-pipeline">
     <title>Der Weg eines Programms vom Quelltext zur Binärdatei</title>
-    <para><indexterm><primary>Weg durch den Compiler</primary></indexterm><indexterm><primary><function>cli.run</function></primary></indexterm>Eine einzige Prozedur steuert das Kompilieren vom ersten bis
+    <para><indexterm><primary>Weg durch den Compiler</primary></indexterm><indexterm><primary><function>cli.run</function></primary></indexterm>Eine einzige Prozedur steuert die Kompilierung vom ersten bis
       zum letzten Schritt: <methodname>cli.run</methodname> in
       <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>. Sie
       bekommt die Optionen der Kommandozeile übergeben, und mit der einen
@@ -418,7 +418,7 @@
           bekommt den Namen, den der Linker sehen wird. Was am Programm
           falsch ist, wird in Form von Diagnosen gesammelt; sie werden
           nach diesem Schritt ausgegeben, und wenn es welche gibt, endet
-          das Kompilieren dort
+          die Kompilierung dort
           (<xref linkend="dev-planner-diagnostics"/>).</para>
       </listitem>
       <listitem>
@@ -551,13 +551,10 @@
         verschwunden, sobald das nächste Mal jemand baut, der eine
         Satzmaschine zur Hand hat, und bis dahin widersprechen sich die
         Datei und ihre Quelle.</para>
-      <para>Das sichert für die Dateien, die sie nennt, die Suite
+      <para>Das sichert für jede Datei der Tabelle die Suite
         <filename>tests/dazzle/codegen/run.sh</filename>: Sie erzeugt die
         Dateien in einem eigenen Verzeichnis noch einmal und vergleicht
-        jede Byte für Byte mit der eingecheckten. Zwei Dateien der
-        Tabelle sind nicht dabei,
-        <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>
-        und <filename>docs/scaly/grammar.xml</filename>
+        jede Byte für Byte mit der eingecheckten
         (<xref linkend="dev-grammar-outputs"/>). Die Suite braucht eine
         Arbeitskopie der Satzmaschine; fehlt sie, so meldet die Suite
         <computeroutput>SKIP</computeroutput> und den Grund.</para>
@@ -578,7 +575,7 @@ tools/scaly-of.sh bin/compiler</programlisting>
       <screen>scalyc/build/scaly
 /tmp/scaly_stage2
 bin/compiler</screen>
-      <para>Wer einen Compiler baut, baut also das Werkzeug unter diesem
+      <para>Was immer einen Compiler baut, baut also das Werkzeug unter diesem
         Namen daneben, und ein Compiler wird nicht allein kopiert oder
         umbenannt. Ein Compiler, dessen Name nicht mit
         <literal>scalyc</literal> beginnt, hat nach dieser Regel kein

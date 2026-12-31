@@ -163,7 +163,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
 </section>
 <section id="user-measuring-throughput" class="section">
 <h2 class="title"><span class="label">9.3. </span>The Script <code class="filename">tools/<wbr>throughput.sh</code></h2>
-<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span>The
+<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span><span id="user-measuring-throughput-indexterm-3" class="indexterm"></span>The
       script takes the database as its one argument --
       <code class="literal">postgresql</code>, <code class="literal">sqlite</code>, or
       <code class="literal">both</code>, which it is without one:</p>
@@ -456,7 +456,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
 <section id="user-measuring-readme" class="section">
 <h2 class="title"><span class="label">9.4. </span>Reading the README's Table</h2>
 <p class="para"><span id="user-measuring-readme-indexterm-1" class="indexterm"></span>The
-      table under "What it does in a second" in
+      table under <span class="quote">“What it does in a second”</span> in
       <code class="filename">README.md</code> is made of the two tables of
       <b class="command">tools/<wbr>throughput.s<span class="nb">h p</span>ostgresql</b>. Its conditions
       stand above it, and a figure means nothing without them: both
@@ -608,7 +608,7 @@ throughput: oha is not on the PATH (brew install oha)</pre>
       generator on a second machine, and that reaches the server only
       through whatever stands in front of it, since the server listens
       on the loopback address and speaks HTTP without TLS
-      (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>) -- and what stands in
+      (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>) -- and what stands in
       front has a cost of its own. And two thousand resources of two
       types are a small database: the scenarios say what a request
       costs the server, not how a search behaves on a large one.</p>

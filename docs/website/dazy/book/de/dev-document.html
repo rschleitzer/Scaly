@@ -39,7 +39,7 @@
 </li>
 <li class="section"><a href="dev-document.html#dev-document-catalogue"><span class="label">5.4. </span>Der Katalog</a><ol>
 <li class="section"><a href="dev-document.html#dev-document-catalogue-place"><span class="label">5.4.1. </span>Was eine Stelle zulässt</a></li>
-<li class="section"><a href="dev-document.html#dev-document-catalogue-least"><span class="label">5.4.2. </span>Das Mindeste, das ein Element enthalten muss</a></li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue-least"><span class="label">5.4.2. </span>Das Mindeste, was ein Element enthalten muss</a></li>
 <li class="section"><a href="dev-document.html#dev-document-catalogue-lines"><span class="label">5.4.3. </span>Was das Dokument über eine Stelle und über seinen Typ sagt</a></li>
 </ol>
 </li>
@@ -77,7 +77,7 @@
     <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Document<wbr>.scaly</code> ist ein
     <code class="classname">Tree</code> (<a class="xref" href="dev-tree.html">Kapitel 4</a>) zusammen
     mit der DTD, die der Parser gelesen hat. Es führt einen Schritt aus,
-    sieht nach, was der Schritt berührt hat, und nimmt ihn zurück, wenn
+    prüft, was der Schritt berührt hat, und nimmt ihn zurück, wenn
     das nicht mehr gültig ist. Dasselbe Modul beantwortet, was eine
     Stelle des Dokuments zuließe (der Katalog), hält den Benutzer aus
     den Teilen heraus, die ein Host verschließt (die Schutzregeln), und
@@ -137,7 +137,7 @@
       SGML, die XML nicht hat.</p>
 <p class="para">Die Prozeduren sind klein und bauen aufeinander auf:
       <code class="methodname">Document<wbr>.content</code> und
-      <code class="methodname">Document<wbr>.attributes</code> sehen ein Element an,
+      <code class="methodname">Document<wbr>.attributes</code> prüfen ein Element,
       <code class="methodname">Document<wbr>.under</code> ein Element mit allem, was
       darin ist, <code class="methodname">Document<wbr>.holder</code> den eigenen
       Inhalt eines Behälters (bei Knoten 0: dass er das Dokumentelement
@@ -315,10 +315,10 @@
         etwas um die Folge gelegt wird.</p>
 </section>
 <section id="dev-document-catalogue-least" class="section">
-<h3 class="title"><span class="label">5.4.2. </span>Das Mindeste, das ein Element enthalten muss</h3>
+<h3 class="title"><span class="label">5.4.2. </span>Das Mindeste, was ein Element enthalten muss</h3>
 <p class="para"><span id="dev-document-catalogue-least-indexterm-1" class="indexterm"></span><span id="dev-document-catalogue-least-indexterm-2" class="indexterm"></span><span id="dev-document-catalogue-least-indexterm-3" class="indexterm"></span>Ein Kapitel, das leer hereinkäme, wäre nicht gültig: Es muss
         einen Titel haben. Deshalb wird ein Element mit dem
-        <em class="emphasis">Mindesten</em> erzeugt, das es enthalten muss,
+        <em class="emphasis">Mindesten</em> erzeugt, was es enthalten muss,
         und das findet derselbe Automat: der billigste Weg durch das
         Modell des Elements zu einem Zustand, der fertig ist.
         <code class="methodname">Document<wbr>.cost_of</code> sucht ihn. Es merkt
@@ -366,7 +366,7 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="methodname">Document<wbr>.catalogue</code> (Element, Einheit)</td>
-<td class="entry">der Name eines Elements, das die Stelle zulässt; Buchstaben, <code class="literal">t</code>: es nimmt Text auf, <code class="literal">m</code>: es kann hier mit dem Mindesten erzeugt werden, das es enthalten muss; die Attribute, die es haben muss. In der Reihenfolge des Modells.</td>
+<td class="entry">der Name eines Elements, das die Stelle zulässt; Buchstaben, <code class="literal">t</code>: es nimmt Text auf, <code class="literal">m</code>: es kann hier mit dem Mindesten erzeugt werden, was es enthalten muss; die Attribute, die es haben muss. In der Reihenfolge des Modells.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="methodname">Document<wbr>.wrappers</code> (Element, von, bis)</td>
 <td class="entry">dieselben drei Felder für ein Element, das um diese Kinder gelegt werden kann; dann das, was es vor ihnen enthalten muss; dann ein Feld, das immer leer ist (<a class="xref" href="dev-document.html#dev-document-around">Abschnitt 5.5</a>)</td>
@@ -450,8 +450,8 @@
       angesehen, und zwar das ganze. Die Schritte dazwischen bleiben
       ausgeführt; wer den Befehl begonnen hat, nimmt sie zurück, wenn
       der Befehl nicht bei einem Dokument angekommen ist.</p>
-<p class="para"><span id="dev-document-loose-indexterm-4" class="indexterm"></span><span id="dev-document-loose-indexterm-5" class="indexterm"></span>Jeder Befehl der Sitzung, der diesen Weg geht, hat dasselbe
-      Gerüst:</p>
+<p class="para"><span id="dev-document-loose-indexterm-4" class="indexterm"></span><span id="dev-document-loose-indexterm-5" class="indexterm"></span>Jeder Befehl der Sitzung, der diesen Weg geht
+      (<a class="xref" href="dev-session.html#dev-session-commands">Abschnitt 7.5.1</a>), hat dasselbe Gerüst:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">let</span> mark document.done_count()
 document.loosen()
@@ -665,8 +665,8 @@ document.loosen()
         Umkehrung des Schritts ungeschehen gemacht, sodass „wie es war“ keinen
         eigenen Code braucht.</p>
 <p class="para"><code class="function">test_valid</code><span id="dev-document-after-step-indexterm-2" class="indexterm"></span>
-        führt von jeder Art einen Schritt aus, den die DTD erlaubt, und
-        einen, den sie nicht erlaubt, mit dem Grund jeder Ablehnung.
+        führt Schritte jeder Art außer dem Verbinden aus, solche, die die DTD erlaubt,
+        und solche, die sie nicht erlaubt, mit dem Grund jeder Ablehnung.
         <code class="function">test_random_<wbr>valid</code><span id="dev-document-after-step-indexterm-3" class="indexterm"></span>
         zieht zufällig Schritte und prüft sie an einer DTD, zehn
         Startwerte mit je sechshundert Runden: Was ausgeführt wird, lässt
@@ -932,7 +932,7 @@ document.loosen()
         <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>,
         <a class="xref" href="dev-app-page.html">Kapitel 19</a>). Ein Leser von
         <code class="property">missed</code>, der das Feld zeigt, wie es ist,
-        bringt neunzig Namen von DocBook in einem Satz unter.</p>
+        packt neunzig Namen von DocBook in einen einzigen Satz.</p>
 <p class="para">Das Feld wird bei <em class="emphasis">jeder</em> Ablehnung von
         Inhalt geschrieben, auch wenn kein Automat befragt wird: Inhalt,
         der nur als Zeichen deklariert ist (<code class="literal">CDATA</code>,
@@ -1024,14 +1024,14 @@ document.loosen()
         <code class="methodname">Session<wbr>.compact</code> ein Element mit dem,
         was sein Modell gerade als Erstes nennt, und nichts meldet das:
         Die Seite hat ihren Absatz einmal genannt, als das Dokument
-        geöffnet wurde, und eine Sitzung zieht von selbst auf frischen
-        Speicher um. Für jedes Feld, das zu
+        geöffnet wurde, und wann eine Sitzung auf frischen Speicher
+        umzieht, bestimmt der Host. Für jedes Feld, das zu
         <code class="classname">Document</code> hinzukommt, stellt sich hier die
         Frage: Wird es wiedergefunden, wenn gefragt wird, oder wird es
         mitgetragen?
-        <code class="methodname">Check<wbr>.test_<wbr>preferred_kept</code> erzeugt einen
-        Abschnitt vor und nach einem solchen Umzug und prüft, dass beide
-        den bevorzugten Absatz haben.</p>
+        <code class="methodname">Check<wbr>.test_<wbr>preferred_kept</code> erzeugt eine
+        Liste vor und nach einem solchen Umzug und prüft, dass der Listenpunkt
+        beide Male den bevorzugten Block enthält.</p>
 <p class="para">Was die Kopie nicht verlieren darf, ist das, was ein
         Rückgängigmachen brauchen wird: ein Knoten, den ein aufbewahrter
         Schritt nennt, mit dem Baum, in dem er hängt
@@ -1040,7 +1040,7 @@ document.loosen()
         <code class="property">loose</code> nicht mit, und wer einen eigenen
         Knoten hält, der in keinem Dokument und in keinem Schritt steht,
         hat danach eine Nummer, zu der kein Knoten gehört. <code class="function">test_long_<wbr>session</code><span id="dev-document-copy-indexterm-2" class="indexterm"></span>
-        prüft eine Kopie an ihrem Original (dasselbe XML, ein ganzer
+        prüft eine Kopie an ihrem Original (dasselbe XML, ein unversehrter
         Baum, dieselbe Anzahl zurückgenommener Schritte, dasselbe XML
         danach), sechzigmal in einer Sitzung mit zwölftausend
         Gruppen.</p>
@@ -1061,7 +1061,7 @@ document.loosen()
         Zeilen hinzukommt, geht bei jedem Tastendruck eine Speicherseite
         verloren, in einer Bibliothek, deren Speicher von einer Webseite
         gezählt wird (<a class="xref" href="host.html#host-long">Abschnitt 25.7, „Lange Sitzungen“ im Buch <cite>Benutzerhandbuch</cite></a>); und eine Antwort, die
-        in die Arbeitsseite zeigt – eine Zeichenkette oder ein Zustand,
+        in die temporäre Speicherseite zeigt – eine Zeichenkette oder ein Zustand,
         die herausgegeben werden, ohne in bleibendem Speicher neu erzeugt
         zu sein –, wird gelesen, nachdem die Speicherseite
         zurückgegangen ist.</p>

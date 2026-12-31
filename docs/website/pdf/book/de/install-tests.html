@@ -40,7 +40,7 @@
 <p class="para">Um das Paket zu benutzen, braucht niemand das Repository: Was ein
     Programm braucht, holt das Werkzeug. Das Repository ist für alle da,
     die sehen wollen, dass das Paket auf ihrem Rechner funktioniert, die
-    seine Quellen neben diesen Büchern lesen oder die es ändern wollen. Dieses
+    seine Quellen neben diesen Büchern lesen oder die das Paket ändern wollen. Dieses
     Kapitel holt das Repository und führt aus, was es mitbringt; von da an
     übernimmt das <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
 <section id="install-tests-clone" class="section">
@@ -68,9 +68,9 @@
       der Zeile, die das Programm erwartet. Dann prüft es, dass die
       Breitentabelle der Standardschriften dem entspricht, was ihr
       Generator schreibt, dass keine veröffentlichte Version des Pakets
-      geändert wurde und dass diese letzte Prüfung die Wahrheit sagt;
-      das probiert es in eigenen temporären Repositorys aus. Das Ganze dauert ein paar
-      Sekunden. Eine Zeile zählt, was bestanden hat und was
+      geändert wurde und dass diese letzte Prüfung richtig meldet;
+      das erprobt es in eigenen temporären Repositorys. Das Ganze dauert ein paar
+      Sekunden. Eine Zeile zählt, was gelungen und was
       fehlgeschlagen ist: <code class="literal">pdf:</code>, eine Zahl und
       <code class="literal">PASS</code>, eine Zahl und <code class="literal">FAIL</code>; ohne
       Fehlschlag ist sie die letzte Zeile, und der Status ist 0.</p>
@@ -87,7 +87,8 @@
       erzeugt haben, und die Summe seiner Bytes: Das Paket schreibt für
       dieselben Aufrufe auf jedem Rechner dieselben Bytes. Eine Zahl, die
       bei Ihnen anders lautet, ist deshalb eine Meldung an das Repository
-      wert, mitsamt der Zeile.</p>
+      wert, mitsamt der Zeile. Was die Tests im Einzelnen sichern, steht
+      in <a class="xref" href="dev-testing.html">Kapitel 5, „Tests und Werkzeuge“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
 </section>
 <section id="install-tests-examples" class="section">
 <h2 class="title"><span class="label">3.3. </span>Die Programme dieser Bücher</h2>

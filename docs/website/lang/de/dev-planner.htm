@@ -38,7 +38,7 @@
 <li class="section"><a href="dev-planner.htm#dev-planner-place"><span class="label">7.1. </span>Wo der Durchgang steht und wie er ausgeführt wird</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-given"><span class="label">7.2. </span>Was der Planner bekommt</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-gives"><span class="label">7.3. </span>Was der Planner liefert: der Plan</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>Der Gang durch das Modell</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-walk"><span class="label">7.4. </span>Der Durchlauf durch das Modell</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-types"><span class="label">7.5. </span>Typen, und was abgeleitet wird</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-generics"><span class="label">7.6. </span>Generics, instanziiert</a><ol>
 <li class="section"><a href="dev-planner.htm#dev-planner-generics-types"><span class="label">7.6.1. </span>Ein generischer Typ</a></li>
@@ -208,7 +208,7 @@ Planning completed successfully</pre>
       <code class="property">model_<wbr>operators</code> mit
       <code class="property">model_<wbr>operator_<wbr>index</code>. Die Register enthalten die
       Records <em class="emphasis">des Modells</em>, keine geplanten: Eine
-      Routine wird geplant, wenn der Gang durch das Modell sie erreicht oder
+      Routine wird geplant, wenn der Durchlauf durch das Modell sie erreicht oder
       wenn ein generischer Aufruf eine Instanz von ihr braucht. Weil das
       Registrieren ein eigener Durchgang ist, darf ein Name oberhalb seiner
       Definition verwendet werden und in einem anderen Modul als dem, das
@@ -313,7 +313,7 @@ Planning completed successfully</pre>
       <a class="xref" href="dev-planner.htm#dev-planner-types">Abschnitt 7.5</a>.</p>
 </section>
 <section id="dev-planner-walk" class="section">
-<h2 class="title"><span class="label">7.4. </span>Der Gang durch das Modell</h2>
+<h2 class="title"><span class="label">7.4. </span>Der Durchlauf durch das Modell</h2>
 <p class="para"><span id="dev-planner-walk-indexterm-1" class="indexterm"></span><code class="function">plan_program</code> tut Folgendes, in dieser
       Reihenfolge: Es merkt sich die <code class="code">use</code>-Klauseln des Programms
       und die Pakete, die es deklariert, registriert die Schwesterprogramme,
@@ -327,7 +327,7 @@ Planning completed successfully</pre>
       gesendet werden (<a class="xref" href="dev-memory.htm">Kapitel 8</a>), sowie
       <code class="function">check_<wbr>use_<wbr>paths</code>. Zuletzt legt es den
       <code class="classname">Plan</code> an.</p>
-<p class="para">Der Gang folgt dem Modell. <code class="function">plan_module</code> plant
+<p class="para">Der Durchlauf folgt dem Modell. <code class="function">plan_module</code> plant
       die Untermodule und die Member eines Moduls;
       <code class="function">plan_concept</code> geht weiter zu
       <code class="function">plan_structure</code>, <code class="function">plan_union</code>,
@@ -567,13 +567,13 @@ Planning completed successfully</pre>
         oder wenn keine andere Routine des Namens die Argumente nimmt,
         leitet die Typargumente ebenso ab oder bindet die Liste und
         vergleicht die Argumente mit den Parametern. Die Instanz wird mit
-        ihrem Eigentümer geplant: in dessen Geltungsbereich, mit dessen
+        ihrem Eigentümer geplant: in dessen Gültigkeitsbereich, mit dessen
         eigenen Typargumenten gebunden und mit ihm in ihrem Symbol.</p>
 <p class="para"><span id="dev-planner-generics-functions-indexterm-2" class="indexterm"></span>Eine generische Funktion wird noch ein weiteres Mal geplant, so
         wie sie geschrieben ist: <code class="function">plan_function</code> (in
         <code class="function">plan_function_<wbr>planned</code>, das es umhüllt) bindet
         jeden Typparameter, der keine Bindung hat, an eine neue Typvariable
-        und setzt <code class="property">planning_<wbr>template</code>. In dieser Vorlage
+        und schaltet <code class="property">planning_<wbr>template</code> ein. In dieser Vorlage
         wird ein Fehler, der nicht von den Typargumenten abhängt, auch dann
         gefunden, wenn nichts die Routine instanziiert; ein Aufruf darin,
         der einen Wert eines Typparameters nimmt, lässt sich nicht
@@ -955,7 +955,7 @@ print <span class="s">"`c` `d` `e` `f`\n"</span></code></pre>
         der linken Seite. Findet sich nichts davon, bleibt die eingebaute
         Operation, auf Zahlen, Zeigern und SIMD-Vektoren: ein
         <code class="classname">PlannedCall</code>, dessen
-        <code class="property">is_intrinsic</code> gesetzt ist. Die eingebaute
+        <code class="property">is_intrinsic</code> wahr ist. Die eingebaute
         Operation ist keine Zuflucht für alles, was nichts gefunden hat:
         Trifft ein Record auf sie, wird das von
         <code class="function">report_<wbr>undeclared_<wbr>operator</code> und den Prüfungen
@@ -1005,8 +1005,8 @@ print <span class="s">"`c` `d` `e` `f`\n"</span></code></pre>
         jede Stelle der Arten, bei denen es sich lohnt, sie einzeln zu
         lesen. Eine Änderung daran, wie eine Operation gelesen wird, lässt
         sich damit vorher und nachher messen: Ein Schritt, der von einer Art
-        zu einer anderen wandert, ist dort zu sehen, während eine nach wie
-        vor bestandene Suite nichts zeigt.</p>
+        zu einer anderen wandert, ist dort zu sehen, während eine Suite, die
+        nach wie vor gelingt, nichts zeigt.</p>
 </section>
 </section>
 <section id="dev-planner-calls" class="section">
@@ -1284,7 +1284,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         und keine Kennung; es hat die Zweige <code class="code">Error</code> und
         <code class="code">Success</code> und keinen anderen
         (<code class="methodname">Planner<wbr>.report_<wbr>throws_<wbr>choose</code>). Bliebe die
-        Frage aus, so ließe sich jeder dieser Fälle übersetzen: Der Zweig einer
+        Frage aus, so ließe sich jeder dieser Fälle kompilieren: Der Zweig einer
         anderen Variante läuft mit Nutzdaten, die nicht seine sind, oder eine
         Routine liefert Bytes, die niemand geschrieben hat. Die Testprogramme
         sind <code class="filename">tests/<wbr>regress/<wbr>xfail_try_*</code> und
@@ -1443,8 +1443,8 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         Bindung ist, ruft <code class="function">fit_integer_<wbr>value</code> auf, das
         alles davon tut – die Konstante, die Zweige eines <code class="code">if</code>
         als Wert, die Prüfung und das Erweitern –, mit dem Namen der
-        Position; mit ihm beginnt die Meldung. Sonst speichert der Emitter
-        den Wert in seiner eigenen Breite: Bei einem schmalen bleibt in der
+        Position; mit ihm beginnt die Meldung. Sonst legt der Emitter
+        den Wert in seiner eigenen Breite ab: Bei einem schmalen bleibt in der
         oberen Hälfte stehen, was dort stand, oder sie wird mit dem falschen
         Vorzeichen gefüllt. Ein Vorgabewert wird einmal beurteilt, wo sein
         Feld deklariert ist (<code class="function">plan_property</code>), weil eine
@@ -1578,7 +1578,8 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         kein Test findet eine neue Stelle, die nur nach dem Namen
         fragt.</p>
 <p class="para">Die Argumente einer Methode sind ein eigener Fall, denn ihre
-        Prüfung nimmt die Option und die Referenz ab, bevor sie vergleicht.
+        Prüfung nimmt dem Typ die Hülle des optionalen Werts und die Referenz
+        ab, bevor sie vergleicht.
         Eine <code class="code">ref[int]?</code> käme durch, wo die Zahl verlangt ist,
         und niemand liest sie: Die Adresse ginge als Zahl weiter.
         <code class="function">report_<wbr>optional_<wbr>number</code> lehnt das ab und damit
@@ -1618,7 +1619,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="code">ref[T]</code> entscheidet
         <code class="function">set_target_<wbr>stores_<wbr>through</code> nach der Quelle und
         nach dem Ziel. Ein Wert vom Typ <code class="code">T</code> wird dort
-        gespeichert, worauf <code class="code">r</code> verweist. Eine Referenz vom Typ
+        abgelegt, worauf <code class="code">r</code> verweist. Eine Referenz vom Typ
         des Ziels lässt ein <code class="code">var</code> auf etwas anderes verweisen;
         ein Parameter und ein <code class="code">let</code> können das nicht, und dort
         wird deshalb der Wert von der einen Stelle an die andere
@@ -1674,12 +1675,12 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 <p class="para">Auch eine Zahl ohne Platz – ein <code class="code">let</code>, ein
         Parameter, eine Konstante, ein Ergebnis – hat keine eigene Adresse,
         und ihr Typ ist nicht schon selbst eine. Der Emitter legt eine Kopie
-        in den Frame und liefert deren Adresse. Daraus folgen zwei Regeln,
+        in den Stackrahmen und liefert deren Adresse. Daraus folgen zwei Regeln,
         und beide fragen <code class="function">number_<wbr>without_<wbr>place</code>. Der Typ
-        ist der einer Referenz in den Frame, auch bei einem Parameter,
+        ist der einer Referenz in den Stackrahmen, auch bei einem Parameter,
         damit die Escape-Prüfung sie nicht hinauslässt. Und
         <code class="methodname">WriteCensus<wbr>.note_<wbr>lost_<wbr>write</code> lehnt das
-        Argument ab, wo die gerufene Routine den Parameter schreibt, denn
+        Argument ab, wo die aufgerufene Routine den Parameter schreibt, denn
         der Wert käme nirgends an, wo das Programm ihn wieder lesen kann.
         Bei einem Record wird die zweite Frage nicht gestellt. Das sichert
         <code class="filename">tests/<wbr>regress/<wbr>address_<wbr>of_<wbr>number<wbr>.scaly</code>,
@@ -1751,7 +1752,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 </section>
 <section id="dev-planner-must-target" class="section">
 <h3 class="title"><span class="label">7.11.15. </span>Eine Zuweisung, die keinen Speicher erreicht, wird gemeldet</h3>
-<p class="para"><span id="dev-planner-must-target-indexterm-1" class="indexterm"></span>Der Emitter speichert, wo das Ziel eine Stelle im Speicher
+<p class="para"><span id="dev-planner-must-target-indexterm-1" class="indexterm"></span>Der Emitter legt den Wert ab, wo das Ziel eine Stelle im Speicher
         hat; für ein Ziel ohne eine solche Stelle erzeugt er nichts. Der
         Planner muss das vorher melden:
         <code class="function">report_<wbr>unassignable_<wbr>ref_<wbr>target</code> lehnt ein
@@ -1769,13 +1770,13 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="function">report_<wbr>placeless_<wbr>target</code> da: für eine
         Konstante und ein Element eines konstanten Arrays, für das, was
         ein Operator oder eine Routine als Wert liefert, für ein Feld
-        eines solchen Records und für eine Option über einer Referenz
-        (<code class="code">map[key] := v</code>), für die der Emitter kein Speichern
-        hat.</p>
+        eines solchen Records und für einen optionalen Wert um eine Referenz
+        (<code class="code">map[key] := v</code>), für den der Emitter kein Ablegen
+        kennt.</p>
 <p class="para">Die andere Hälfte: Ein Ziel, das eine Stelle hat, behält sie in
         jeder Schreibweise. <code class="code">(p).x := v</code>,
         <code class="code">(*p).x := v</code> und
-        <code class="code">(a as ref[T]).x := v</code> speichern, wie
+        <code class="code">(a as ref[T]).x := v</code> legen den Wert ab, wie
         <code class="code">p.x := v</code> es tut;
         <code class="function">collapse_<wbr>grouping_<wbr>target</code> nimmt die runden
         Klammern weg, weil sie um einen Wert eine Kopie ergeben. Eine neue
@@ -1966,13 +1967,13 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         (<code class="function">closure_<wbr>components</code>), der Wert für eine
         Variante (<code class="function">fit_variant_<wbr>payload</code>), eine Zuweisung.
         Eine Stelle, die das auslässt, erzeugt für das Lambda nichts, und
-        damit entfällt auch das Speichern, zu dem es gehört: Jedes Feld des
+        damit entfällt auch das Ablegen, zu dem es gehört: Jedes Feld des
         Records ist leer, ohne Meldung.</p>
-<p class="para">Eine solche Closure entsteht im Stackframe. In dem, was eine
-        Routine liefert, kommt sie auf die Page des Aufrufers
+<p class="para">Eine solche Closure entsteht im Stackrahmen. In dem, was eine
+        Routine liefert, kommt sie auf die Seite des Aufrufers
         (<code class="function">promote_<wbr>escaping_guts</code>,
         <code class="function">promote_<wbr>tail_<wbr>operand</code>), in einem Record, der mit
-        Namen auf eine Page gelegt ist, auf diese; was im Stackframe bleibt
+        Namen auf eine Seite gelegt ist, auf diese; was im Stackrahmen bleibt
         und ihn verlässt, wird abgelehnt.
         <code class="function">holds_<wbr>stack_<wbr>closure</code> stellt die Frage auch für
         einen Record und eine Variante und für die Namen, an die sie
@@ -2023,7 +2024,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         geschrieben ist noch von einem Argument genannt wird, wird der
         Aufruf abgelehnt. Das gilt auch für die Member eines Namensraums und
         eines Records: Ein Aufruf, der die Deklaration nimmt, wie sie
-        dasteht, wird übersetzt, führt einen leeren Rumpf aus und liefert
+        dasteht, wird kompiliert, führt einen leeren Rumpf aus und liefert
         irgendeine Zahl.</p>
 <p class="para">Das sichern
         <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>free_<wbr>function<wbr>.scaly</code>,
@@ -2094,14 +2095,14 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="function">siblings_<wbr>first</code> stellt die Routinen des
         Namensraums, in dem der Aufruf steht, vor die, die ein
         <code class="code">use</code> nennt.</p>
-<p class="para">Jedes Package, das eine solche Routine aufruft, definiert die
+<p class="para">Jedes Paket, das eine solche Routine aufruft, definiert die
         Instanz. <code class="function">tool.is_<wbr>instance_<wbr>symbol</code> muss sie als
         solche erkennen, an den Namen, die
         <code class="function">generic_<wbr>function_<wbr>names</code> aufzählt; sonst wird ein
-        Programm mit zwei solchen Packages abgelehnt.</p>
+        Programm mit zwei solchen Paketen abgelehnt.</p>
 <p class="para">Das sichern
         <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>two_<wbr>namespaces<wbr>.scaly</code> und
-        der Teil <code class="literal">instances</code> von
+        der Teil <em class="emphasis">instances</em> von
         <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>.</p>
 </section>
 <section id="dev-planner-must-parameter" class="section">
@@ -2116,19 +2117,20 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         gezählt, seine Operatoren nicht gefunden, und nichts meldet es. Die
         Frage nach dem Namen bleibt dort, wo nur ein geschriebener Typ
         vorliegt. <code class="function">needs_<wbr>implicit_<wbr>return_page</code> ist so
-        eine Stelle, und sie ist eine Lücke: Eine Routine, die einen Record
-        mit einem Buchstaben zurückgibt, bekommt keine Page des
-        Aufrufers.</p>
+        eine Stelle; dahinter fragt
+        <code class="function">returns_<wbr>into_<wbr>caller_page</code>, ob das Programm einen
+        Record oder eine Union dieses Namens definiert, damit eine Routine,
+        die so etwas zurückgibt, die Seite des Aufrufers bekommt.</p>
 <p class="para">Das sichern
         <code class="filename">tests/<wbr>regress/<wbr>one_<wbr>letter_<wbr>type<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>one_<wbr>letter_<wbr>result<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>count<wbr>.scaly</code>
         und
-        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>component<wbr>.scaly</code>.
-        Die Lücke sichert kein Test.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>one_<wbr>letter_<wbr>component<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-template" class="section">
 <h3 class="title"><span class="label">7.11.27. </span>Eine Vorlage beurteilt, was sie kann, und lässt offen, was an einem Typparameter hängt</h3>
-<p class="para"><span id="dev-planner-must-template-indexterm-1" class="indexterm"></span>Solange <code class="property">planning_<wbr>template</code> gesetzt ist, hat ein Wert
+<p class="para"><span id="dev-planner-must-template-indexterm-1" class="indexterm"></span>Solange <code class="property">planning_<wbr>template</code> eingeschaltet ist, hat ein Wert
         eines Typparameters keinen Typ: Ein Member von ihm ist ein
         Platzhalter, ein daran gebundener Name hat den leeren Typ. Eine
         Prüfung, die einen solchen Wert beurteilte, lehnte eine richtige
@@ -2153,8 +2155,8 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 <p class="para"><span id="dev-planner-must-file-indexterm-1" class="indexterm"></span><span id="dev-planner-must-file-indexterm-2" class="indexterm"></span>Eine Spanne besteht aus zwei Offsets und nennt keine Datei.
         <code class="function">add_diagnostic</code> trägt <code class="property">file</code>
         des Planners ein, und <code class="function">plan_module</code> sorgt dafür,
-        dass es beim Gang durch die Module stimmt. Wird ein Rumpf außerhalb
-        dieses Gangs geplant – eine Instanz eines generischen Typs oder
+        dass es beim Durchlauf durch die Module stimmt. Wird ein Rumpf außerhalb
+        dieses Durchlaufs geplant – eine Instanz eines generischen Typs oder
         einer generischen Funktion, erreicht von einer Aufrufstelle in einer
         anderen Datei –, muss <code class="property">file</code> auf die Datei
         gestellt werden, in der der Rumpf geschrieben wurde, und danach
@@ -2264,7 +2266,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>qualified_<wbr>global_<wbr>path<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>path<wbr>.scaly</code> und
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>dangling_<wbr>in_<wbr>module<wbr>.scaly</code>;
-        für zwei Pakete sichert es der Teil <code class="literal">pkgglobals</code>
+        für zwei Pakete sichert es der Teil <em class="emphasis">pkgglobals</em>
         von <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>, der sein Programm aus
         dem Speicher, gebaut und für ein Release gebaut laufen
         lässt.</p>
@@ -2334,8 +2336,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         liest und <code class="code">X</code> einem Parameter vom Typ
         <code class="code">pointer[T]</code> als Adresse des ersten übergeben wird. Die
         Länge steht nicht in diesem Typ, und auch nicht, dass es konstant
-        ist: <code class="code">X[1] := 5</code> lässt sich kompilieren, und das
-        gebaute Programm wird beim Speichern vom System beendet.</p>
+        ist: Die Zuweisung <code class="code">X[1] := 5</code> wird an der globalen
+        Variablen erkannt, in die sie geht, und abgelehnt
+        (<a class="xref" href="dev-planner.htm#dev-planner-must-target">Abschnitt 7.11.15</a>).</p>
 <p class="para">Das sichern
         <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>init_<wbr>exact<wbr>.scaly</code>,
         <code class="filename">tests/<wbr>regress/<wbr>const_<wbr>array_<wbr>folded_<wbr>elements<wbr>.scaly</code>,
@@ -2349,8 +2352,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
         und
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>const_<wbr>array_<wbr>single_<wbr>width<wbr>.scaly</code>,
         und was erlaubt bleibt,
-        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>. Für
-        das Schreiben in ein konstantes Array gibt es keinen Test.</p>
+        <code class="filename">tests/<wbr>regress/<wbr>global_<wbr>literal_<wbr>width<wbr>.scaly</code>; für
+        die Zuweisung in ein konstantes Array
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>constant_<wbr>array<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-planner-must-members" class="section">
 <h3 class="title"><span class="label">7.11.34. </span>Was das Registrieren beurteilt, beurteilt es einmal, bei der ersten Registrierung</h3>
@@ -2386,9 +2390,9 @@ missing.scaly:5:7: error: function not found: shwo</pre>
 <p class="para"><span id="dev-planner-must-lazy-indexterm-1" class="indexterm"></span>Ein verzögertes Argument ist kein Wert, der sich übergeben ließe:
         Es ist eine Operation, geplant an der Stelle, an der der Rumpf es
         nennt, in den Gültigkeitsbereichen des Aufrufers. Es gibt nichts
-        aufzurufen; der Gang durch das Modell überspringt eine solche
+        aufzurufen; der Durchlauf durch das Modell überspringt eine solche
         Routine deshalb, und <code class="function">plan_function</code> meldet eine,
-        die ihm trotzdem übergeben wird – der Gang, der sie hätte
+        die ihm trotzdem übergeben wird – der Durchlauf, der sie hätte
         überspringen sollen, hat sie übersehen. Ein Operator mit einem
         verzögerten Parameter muss die Gestalt haben, die
         <code class="function">read_lazy_<wbr>operators</code> einsetzen kann: zwei
@@ -2458,7 +2462,7 @@ missing.scaly:5:7: error: function not found: shwo</pre>
             <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler<wbr>.scaly</code>.
             Sie sichert die Routinen ohne Zustand – die Namenskodierung, die
             Prädikate über Typen, den Löser – und, an einem eigenen Planner,
-            kleine Stücke des Gangs: die Gültigkeitsbereiche, einen Typ
+            kleine Stücke des Durchlaufs: die Gültigkeitsbereiche, einen Typ
             unter einer Ersetzung, das Planen eines konstanten Operanden,
             einer Rückgabe, eines Felds, eines Initialisierers und eines
             Operators.</p>

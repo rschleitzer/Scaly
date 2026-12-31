@@ -396,7 +396,7 @@
 <p class="para">Der Server wird mit SIGTERM beendet, und das Skript wartet auf
       sein Ende. Eine Signalbehandlung (trap) beendet den Server und
       entfernt den Container, gleich, wie das Skript endet. Einen Port für
-      PostgreSQL oder für den Server, auf dem schon jemand lauscht, lehnt
+      die Datenbank oder für den Server, auf dem schon jemand lauscht, lehnt
       das Skript mit einer Zeile ab, die sagt, welche Variable zu setzen
       ist.</p>
 <section id="dev-testing-pyrtest" class="section">
@@ -723,8 +723,8 @@ PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
         so zählen, wie das Skript sie zählt:</p>
 <pre class="programlisting">
 <code class="language-sh">grep -vc <span class="s">'^#\|^$'</span> tools/turns/queries.txt tools/turns/steps.txt tools/turns/last.txt</code></pre>
-<p class="para">Es sind mehr als vierhundert Anfragen und mehr als
-        zweihundertfünfzig Schritte. <code class="filename">README.md</code>
+<p class="para">Es sind mehr als vierhundertfünfzig Anfragen und mehr als
+        dreihundertfünfzig Schritte. <code class="filename">README.md</code>
         nennt beide Zahlen; die der Schritte ist dort, wie in der
         letzten Zeile des Wechsellaufs, die Summe aus den beiden Dateien
         mit Schritten. Zwei der Schritte sind mit <code class="literal">!</code>
@@ -856,14 +856,14 @@ healthy</pre>
               hinterlassen hat. Jede ID, jeder Identifier und jeder Name,
               den der Schritt anlegt, enthält <code class="literal">zz{S}</code>;
               der Rumpf ist eine Datei in
-              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. Keine Zeile des
-              Wechsellaufs sendet ein Bundle, das schreibt: Die Bundles
-              aus <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> ändern
-              nichts, und das eine aus
-              <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, das an
-              <code class="literal">..<span class="nb">/f</span>ire</code> gesendet wird, liest nur. Eine
-              Transaktion und ein Batch, die schreiben, gehören zu den
-              Schritten der Variante
+              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. Ein Bundle, das
+              schreibt, ist ein <code class="literal">POST</code> an
+              <code class="literal">..<span class="nb">/f</span>ire</code>, wie der Batch
+              <code class="filename">tools/<wbr>turns/<wbr>steps/<wbr>admin/<wbr>bundle-<wbr>if-<wbr>match.json</code>;
+              die Bundles aus
+              <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> ändern
+              nichts. Eine Transaktion, die durchgeht, gibt es nur in
+              den Schritten der Variante
               (<a class="xref" href="dev-testing.html#dev-testing-variant">Abschnitt 3.7</a>), deren Skript die
               Zeile
               <code class="literal">BUNDLE <var class="replaceable">Datei</var></code>
@@ -978,10 +978,10 @@ client: csharp ended in order on SIGTERM</pre>
 <td class="entry">eine fehlerhafte Anfrage wird abgelehnt und der Fehler genannt, mit 400 und nicht mit 500 oder 503; die Links eines Bundles führen zu dem, was sie nennen; ein Wert einer Suche steht für sich selbst; ein Schreibvorgang, der eine andere Version verlangt oder den Typ einer Ressource ändern würde, wird nicht ausgeführt</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>admin.sh</code></td>
-<td class="entry">eine Adresse neben FHIR, die Daten ändert, tut es auf POST; jede andere Methode wird mit 405 abgelehnt, und nichts wird geändert</td>
+<td class="entry">eine Adresse neben FHIR, die Daten ändert, tut das nur bei POST; jede andere Methode wird mit 405 abgelehnt, und nichts wird geändert</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>origin.sh</code></td>
-<td class="entry">eine Änderung, die eine Seite eines anderen Ursprungs verlangt, wird abgelehnt, auf jedem Weg, Daten zu ändern; was durchkommt, und die Einstellung <code class="envar">Origins</code></td>
+<td class="entry">eine Änderung, die eine Seite eines anderen Ursprungs verlangt, wird abgelehnt, auf jedem Weg, Daten zu ändern; was durchkommt, und die Einstellung <code class="envar">Origins</code> (<a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
 <td class="entry">keine Anfrage beendet den Prozess: Suchen mit bis zu 2500 Alternativen, eine Kette, die auf 1200 Ressourcen passt; und eine bedingte Interaktion wird abgelehnt, wenn auf ihre Kette oder umgekehrte Kette mehr als zehntausend Ressourcen passen</td>
@@ -1026,7 +1026,7 @@ writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
 ...
 writes: FAILED -- 53 of 74 checks
 checks: FAILED -- 1 of 1 scripts</pre>
-<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Vier
+<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span><span id="dev-testing-checks-indexterm-6" class="indexterm"></span>Vier
       Variablen bestimmen, was geprüft wird. <code class="envar">FIRE_SERVER</code>
       nennt einen anderen Server als
       <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, etwa einen
@@ -1116,9 +1116,9 @@ finish</code></pre>
         Ressourcen und dem Wortlaut der Ablehnung. Eine Zeile in
         <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code> nennt einen Typ,
         einen Parameter mit der Nummer seines Pfads und die Frage, die
-        nicht beantwortet wird (<code class="literal">*</code> für alle), unter einem Kommentar mit dem Grund. Sie
-        wird herausgenommen, wenn der Server die Frage beantwortet, sonst
-        schlägt die Prüfung fehl.
+        nicht beantwortet wird (<code class="literal">*</code> für alle), unter einem Kommentar mit dem Grund.
+        Sobald der Server die Frage beantwortet, muss die Zeile heraus,
+        sonst schlägt die Prüfung fehl.
         <b class="command">tools/<wbr>checks/<wbr>parameters.s<span class="nb">h r</span>ows</b> mit den Namen
         zweier Datenbanken vergleicht die Zeilen ihrer
         Suchtabellen.</p>

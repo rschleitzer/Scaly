@@ -96,7 +96,7 @@
     von ihnen brauchen, <a class="xref" href="dev-search.html">Kapitel 10</a>. Was ein Benutzer
     des Servers davon sieht, steht in <a class="xref" href="user-rest.html">Kapitel 2, „Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie“ im Buch <cite>Benutzerhandbuch</cite></a> und
     <a class="xref" href="user-bundles.html">Kapitel 4, „Bundles, Binary und die erweiterte API“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
-<p class="para">Eine einzige Frage beherrscht diesen Code. Der Scaly-Server muss eine
+<p class="para">Eine einzige Forderung beherrscht diesen Code. Der Scaly-Server muss eine
     Anfrage mit denselben Bytes beantworten wie der C#-Server und dieselben
     Zeilen speichern. Eine Ablehnung hat also den Wortlaut des C#-Servers,
     eine Liste hat seine Reihenfolge, und etwas geschieht oder unterbleibt,
@@ -633,7 +633,7 @@
         einen <code class="varname">scope</code>, eine Zahl, die für die Transaktion
         steht, und jeder Aufruf des Repositorys durch einen Eintrag bekommt
         sie übergeben; ein Batch übergibt 0, und damit ist jeder Aufruf eine
-        eigene Transaktion (<a class="xref" href="dev-storage.html">Kapitel 9</a>).</p>
+        eigene Transaktion (<a class="xref" href="dev-storage.html#dev-storage-transactions">Abschnitt 9.6.2</a>).</p>
 <p class="para">Drittens ist alles zu Ende, sobald ein Eintrag mit einem Status
         beantwortet wird, der mit 4 oder 5 beginnt. Die Transaktion wird
         zurückgerollt (<code class="literal">transaction_<wbr>end(scope, false)</code>), und
@@ -805,8 +805,8 @@
 <section id="dev-interactions-binary" class="section">
 <h2 class="title"><span class="label">8.5. </span>Binary</h2>
 <p class="para"><span id="dev-interactions-binary-indexterm-1" class="indexterm"></span><span id="dev-interactions-binary-indexterm-2" class="indexterm"></span><code class="literal">Binary</code>
-      ist der einzige Ressourcentyp, den das Laufzeitsystem beim Namen kennt,
-      und zwar für zwei Dinge.
+      ist einer der beiden Ressourcentypen, die das Laufzeitsystem beim Namen kennt
+      (<a class="xref" href="dev-runtime.html#dev-runtime-no-type">Abschnitt 7.12.1</a>), und zwar für zwei Dinge.
       <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Binary<wbr>.scaly</code> hat für jedes
       eine Prozedur.</p>
 <div class="variablelist">
@@ -833,7 +833,7 @@
             auf seine Weise (<a class="xref" href="dev-interactions.html#dev-interactions-words">Abschnitt 8.10.5</a>). Bei
             SQLite und SQL Server bleiben die Daten im Inhalt, wie sie gesendet
             wurden, und werden beim Schreiben nicht dekodiert. Die Tabelle und
-            die Anweisungen stehen in <a class="xref" href="dev-storage.html">Kapitel 9</a>.</p>
+            die Anweisungen stehen in <a class="xref" href="dev-storage.html#dev-storage-binary">Abschnitt 9.6.4</a>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1116,8 +1116,8 @@ hello</pre>
       zuschreibt, geht durch <code class="function">searchset_<wbr>entry</code>: Seine
       Ressource wird vom Validator geprüft und unter der ID gespeichert, die
       sie nennt. Steht in <code class="varname">only</code> ein Typ, werden die
-      Einträge anderer Typen weggelassen. <code class="varname">totals</code> zählt
-      drei Zahlen nach dem Status, mit dem jeder Eintrag beantwortet wurde:
+      Einträge anderer Typen weggelassen. <code class="varname">totals</code> hält
+      drei Zahlen fest, je nach dem Status, mit dem ein Eintrag beantwortet wurde:
       angelegt, aktualisiert, gescheitert. Was nicht hineinkommt, steht in
       der Ausgabe des Servers, Datei für Datei (eine Datei, die kein
       JSON-Objekt ist, eine, die kein Bundle ist, wie viele Ressourcen einer
@@ -1181,7 +1181,7 @@ hello</pre>
         Skript sendet auf jedem der beiden Wege eine Ressource eines anderen
         Typs, eine ohne Typ und eine mit einer anderen ID und prüft
         hinterher, dass nichts gespeichert wurde.</p>
-<p class="para">Jeder Handler, der bis zu einer Anweisung gelangt, beginnt mit
+<p class="para"><span id="dev-interactions-address-indexterm-4" class="indexterm"></span>Jeder Handler, der bis zu einer Anweisung gelangt, beginnt mit
         denselben zwei Zeilen: <code class="function">nul_in_<wbr>request</code>
         (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>)
         sucht nach einem NUL-Zeichen, U+0000, in der Adresse der Anfrage, in
@@ -1216,7 +1216,7 @@ hello</pre>
         to</code> (es gibt keine frühere Version, auf die zurückgegangen
         werden könnte); bei einer Version, die nicht die aktuelle ist,
         bleibt es bei Status 404. Die Reihenfolge ist die Regel: Eine
-        Anweisung, die etwas entfernt, kommt hinter der, die findet, was an
+        Anweisung, die etwas entfernt, kommt nach der, die findet, was an
         dessen Stelle tritt. Das sichert
         <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: die Ablehnung, die
         Ressource und ihre Historie danach und den Rollback einer zweiten
@@ -1226,7 +1226,7 @@ hello</pre>
 <h3 class="title"><span class="label">8.10.3. </span>Ein bedingtes Aktualisieren rührt nie an, was seine Suche nicht gefunden hat</h3>
 <p class="para"><span id="dev-interactions-unfound-indexterm-1" class="indexterm"></span><span id="dev-interactions-unfound-indexterm-2" class="indexterm"></span>Ein
         bedingtes Aktualisieren sagt mit seinen Kriterien, um welche
-        Ressource es geht. Ein einziger Treffer wird ersetzt; ohne einen
+        Ressource es geht. Ein einziger Treffer wird ersetzt; ohne Treffer
         legt <code class="function">resource_<wbr>put_<wbr>conditional</code> eine Ressource
         an, und zweierlei, was ein Client gesagt haben kann, verbietet das.
         Ein <code class="literal">If<span class="nb">-M</span>atch</code>, das eine Version nennt, sagt, dass
@@ -1658,9 +1658,9 @@ hello</pre>
 <section id="dev-interactions-post-alone" class="section">
 <h3 class="title"><span class="label">8.10.20. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</h3>
 <p class="para"><span id="dev-interactions-post-alone-indexterm-1" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-2" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-3" class="indexterm"></span>Ein
-        GET sendet alles, was nur etwas ansehen will: ein Link, dem jemand
-        folgt, ein Browser, der im Voraus holt, eine Vorschau, ein Crawler,
-        ein Bild in einer Seite. Es darf nichts tun. Unter
+        GET wird von allem gesendet, was nur etwas ansehen will: von einem Link, dem jemand
+        folgt, einem Browser, der im Voraus lädt, einer Vorschau, einem Crawler,
+        einem Bild in einer Seite. Es darf nichts tun. Unter
         <code class="literal"><span class="nb">/f</span>ire</code> sorgen die Methoden von FHIR dafür; eine
         Route neben FHIR muss so eingetragen werden. Eingetragen wird sie
         mit <code class="function">change_<wbr>route</code> und nie mit
@@ -1675,7 +1675,7 @@ hello</pre>
         changes data: it answers to POST alone</code> (diese Adresse
         ändert Daten: sie antwortet nur auf POST). Hat der C#-Server für
         jeden Typ, den er speichert, eine eigene Route – beim endgültigen
-        Löschen und den beiden Routen einer Suchtabelle –, so ist ein Typ,
+        Löschen und den beiden Routen einer Suchtabelle –, so gibt es für einen Typ,
         den er nicht speichert, keine Route, und
         <code class="function">post_only</code> antwortet wie der Handler mit 404
         ohne Rumpf. Bei den beiden Routen, die jedes Wort als Typ annehmen,
@@ -1683,8 +1683,8 @@ hello</pre>
         <code class="function">reseed</code>, ist es 405, welcher Typ es auch ist
         und welches Geheimnis: Die Antwort sagt, dass es eine solche
         Adresse im Code gibt, nicht, ob ein Geheimnis gesetzt ist. Bei
-        einer neuen Route mit einem Typ ist zu fragen, welche der beiden
-        Arten sie ist.</p>
+        einer neuen Route mit einem Typ ist zu fragen, zu welcher der beiden
+        Arten sie gehört.</p>
 <p class="para">Eine Route, die auf GET Daten änderte, würde für eine Seite
         jeder beliebigen Website ausgeführt, denn die Schranke, die nach
         dem Ursprung einer Änderung fragt, lässt ein GET durch
@@ -1743,13 +1743,14 @@ hello</pre>
 <dd class="listitem"><p class="para"><code class="filename">tools/<wbr>turns/<wbr>refused/</code>: Ressourcen, die
             der Validator ablehnen muss, jede an beide Server gesendet,
             Status 400 und dieselben Bytes.
-            <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>: die neun Bundles
+            <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>: die zwölf Bundles
             aus <code class="filename">tools/<wbr>turns/<wbr>bundles/</code>
             (<code class="literal">BUNDLE</code>-Zeilen: ein Batch mit jeder Methode
             und mit Einträgen, die scheitern, einer aus Suchen, in denen
             Ketten und zusammengesetzte Parameter vorkommen, einer mit
-            Einträgen, die abgelehnt werden, drei Transaktionen, die abgelehnt werden, ein
-            Batch ohne Einträge, ein Bundle eines Typs, der nicht ausgeführt
+            Einträgen, die abgelehnt werden, drei Transaktionen, die abgelehnt werden,
+            drei Bundles mit einem NUL-Zeichen darin, ein Batch ohne Einträge,
+            ein Bundle eines Typs, der nicht ausgeführt
             wird, und ein Rumpf, der kein Bundle ist), die Historie des
             Servers, <code class="literal">metadata</code>,
             <code class="literal">SearchParameter</code>, <code class="literal">healthz</code>

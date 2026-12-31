@@ -111,7 +111,7 @@
 </div>
 <p class="para">Past the server, with SQL of one's own, is no way: a resource
       is its row and the rows of its search tables together
-      (<a class="xref" href="user-databases.html">Chapter 6</a>), and only the server derives
+      (<a class="xref" href="user-databases.html#user-databases-holds">Section 6.1</a>), and only the server derives
       the one from the other.</p>
 </section>
 <section id="user-loading-requests" class="section">
@@ -370,7 +370,7 @@ Practitioner|drx|1</pre>
       that records addresses; it keeps the request from being sent by
       accident, not from anybody who reads such a log. Like the other
       requests under <code class="uri"><span class="nb">/a</span>dmin</code>, both are for whoever looks after
-      the database (<a class="xref" href="user-databases.html">Chapter 6</a>).</p>
+      the database (<a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a>).</p>
 <p class="para">The starts and the requests of this section are
       the example
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>loading/<wbr>seeding.sh</code>; the
@@ -479,14 +479,14 @@ Practitioner|drx|1</pre>
           behind the network of a container wherever the client is not
           what costs. That says where the database stood, not which one
           to choose: SQLite carries out one write at a time
-          (<a class="xref" href="user-databases.html">Chapter 6</a>), and the eight loops side
+          (<a class="xref" href="user-databases.html#user-databases-three">Section 6.4</a>), and the eight loops side
           by side gained on both.</p>
 </li>
 </ul>
 </div>
 <p class="para"><span id="user-loading-long-indexterm-2" class="indexterm"></span>The
       server can drop its indexes for searching and make them again
-      (<a class="xref" href="user-databases.html">Chapter 6</a>), and a large load is what that
+      (<a class="xref" href="user-databases.html#user-databases-indexes">Section 6.6.4</a>), and a large load is what that
       is for. This was tried the same way, with the same reservations:
       <code class="filename">tools/<wbr>throughput/<wbr>load.py</code> with 3000 Patients
       and their Observations, on a database made anew for each run,

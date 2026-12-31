@@ -149,7 +149,7 @@
       (<code class="function">open_page</code>, <code class="function">make_room</code>,
       <code class="function">new_page</code>, <code class="function">settle_<wbr>notes</code>);
       was in ihnen geschieht, bleibt
-      <a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-flow">Abschnitt 13.5</a>, <a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>,
       <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a> und
       <a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a> überlassen.</p>
 </section>
@@ -524,7 +524,7 @@
         eines abgesetzten Flow-Objekts aus seinem Aufruf
         (<code class="function">display</code>: Abstand davor und danach,
         Zusammenhalt, Umbrüche; alles dazu in
-        <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a>) und öffnet ihn. Sein
+        <a class="xref" href="dev-layout.html#dev-layout-tree">Abschnitt 13.1</a>) und öffnet ihn. Sein
         <code class="property">element</code> ist das Element, dessen Regel gerade
         im Anfangsmodus ausgeführt wird, das oberste in
         <code class="property">node_elements</code>. Wird ein Element in einem
@@ -1253,8 +1253,8 @@
         Schleife – <code class="function">line_start</code>, der Einzug,
         <code class="function">line_break</code>, der zweite Umbruch für ein Zeichen
         in Text, der seine Zeilen behält –; er zählt Zeilen bis zu einer
-        Höchstzahl und setzt nichts. Die Schleife verwendet ihn für die
-        Hurenkinder und für einen Absatz, mit dem das Folgende zusammenbleibt.
+        Höchstzahl und setzt nichts. Die Schleife verwendet ihn, um
+        Hurenkinder zu vermeiden, und für einen Absatz, mit dem das Folgende zusammenbleibt.
         Dieses bleibt mit den letzten Zeilen eines solchen Absatzes
         zusammen, nicht mit allen, und <code class="function">lines_<wbr>ahead</code>
         stellt fest, ob die Zeile, die gerade gesetzt werden soll, zu ihnen
@@ -1330,7 +1330,7 @@
       vor der Zeile noch aussteht, zu <code class="property">y</code>, bringt die
       Marken, die gewartet haben, auf die Seite und hält fest, was mit dem
       nächsten Block zusammenbleiben muss
-      (<a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>). Nach seiner Rückkehr ist
+      (<a class="xref" href="dev-layout.html#dev-layout-flow">Abschnitt 13.5</a>). Nach seiner Rückkehr ist
       <code class="property">y</code> die Oberkante der Zeile. Dann wird die Zeile
       in ihrem Raum ausgerichtet:</p>
 <div class="itemizedlist">
@@ -1375,7 +1375,7 @@
       der Zeile, mit einem <code class="property">x</code>, das dabei wächst, und
       schreibt Operationen in <code class="property">ops</code>
       (<code class="function">op</code>: eine Art, x, y und sechs Operanden;
-      <a class="xref" href="dev-layout.html">Kapitel 13</a> beschreibt die Operationen insgesamt):</p>
+      <a class="xref" href="dev-layout.html#dev-layout-ops">Abschnitt 13.2</a> beschreibt die Operationen insgesamt):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -1626,7 +1626,7 @@
         kommt ein Absatz von tausend Wörtern mit einer einzigen
         Momentaufnahme aus. Richtig ist das aber nur, solange jeder, der
         <code class="property">next</code> schreibt, vorher
-        <code class="property">snap</code> auf null setzt:
+        <code class="property">snap</code> mit null belegt:
         <code class="function">set_ic</code> tut es in seiner ersten Zeile, und
         <code class="function">start_link</code> und
         <code class="function">start_<wbr>score</code> tun es auch.
@@ -2063,7 +2063,7 @@
         <code class="property">glyph_<wbr>chars</code> dafür, wie es gesetzt wird.
         Eine <code class="property">glyph_<wbr>length</code> von 0 bedeutet, dass es kein
         Zeichen gibt:
-        <code class="function">flush_<wbr>lines</code> setzt sie am Anfang jeder Runde
+        <code class="function">flush_<wbr>lines</code> stellt sie am Anfang jeder Runde
         auf 0 und <code class="function">set_line</code>, sobald es sie gelesen hat.
         Die Felder gelten also für die nächste Zeile, die gesetzt wird, und
         für keine andere.</p>
@@ -2074,7 +2074,7 @@
         <code class="function">ends_in_word</code> wiederholt daher die Suche von
         <code class="function">part_word</code>: Es geht denselben Weg vom Anfang
         der Zeile bis zum ersten Atom, das über sie hinausläuft, und wird
-        von denselben Atomen angehalten. Die beiden Schleifen stehen zweimal da und müssen
+        von denselben Atomen angehalten. Die Schleife steht zweimal da, und beide Fassungen müssen
         gleich bleiben. Weichen sie voneinander ab, bekommt eine Zeile
         Raum für ein Zeichen und endet dann anderswo, oder ein Wort wird
         umbrochen, ohne dass Raum für das Zeichen bleibt, das die Zeile dann
@@ -2187,7 +2187,7 @@
 </section>
 <section id="dev-lines-patterns" class="section">
 <h3 class="title"><span class="label">12.10.15. </span>Im Repository liegt keine Trennmusterdatei, und eine Sprache ohne eine solche Datei löst keine Meldung aus</h3>
-<p class="para"><span id="dev-lines-patterns-indexterm-1" class="indexterm"></span>Die Trennmuster einer Sprache sind jemandes Arbeit unter
+<p class="para"><span id="dev-lines-patterns-indexterm-1" class="indexterm"></span>Die Trennmuster einer Sprache sind das Werk anderer und stehen unter
         einer eigenen Lizenz, und für jede Sprache gibt es eigene. Die
         Satzmaschine liest sie dort, wohin
         <code class="envar">DAZZLE_<wbr>HYPHENATION</code> zeigt, und bringt keine mit. Die
@@ -2490,9 +2490,9 @@ dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made i
 </li>
 </ol>
 </div>
-<p class="para">Erst danach werden die Referenzausgaben festgehalten, werden die
-      Testvorlagen, die anders ausfallen, als Seiten angesehen und wird das
-      README um das ergänzt, was das Backend jetzt tut
+<p class="para">Erst danach werden die Referenzausgaben festgehalten, nachdem die
+      Testvorlagen, die anders ausfallen, als Seiten angesehen wurden, und das
+      README wird um das ergänzt, was das Backend jetzt tut
       (<a class="xref" href="dev-change.html">Kapitel 21</a>). Eine neue Art von Stelle oder ein
       neues Merkmal bekommt eine eigene Testvorlage nach dem Vorbild von
       <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code>: denselben Absatz

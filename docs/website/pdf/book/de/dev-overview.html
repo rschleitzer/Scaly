@@ -52,12 +52,12 @@
     <cite class="citetitle">Benutzerhandbuch</cite> gesehen haben und ungefähr
     wissen, was eine PDF-Datei ist. Es setzt nicht voraus, dass Sie je in
     eine Schriftdatei oder ein PNG hineingesehen haben. Dieses erste
-    Kapitel ist die Landkarte: wo alles liegt, welche Module es gibt und
-    die eine Art, auf die überall Daten gehalten werden.</p>
+    Kapitel ist die Landkarte: wo alles liegt, welche Module es gibt und auf
+    welche eine Art überall Daten gehalten werden.</p>
 <section id="dev-overview-layout" class="section">
 <h2 class="title"><span class="label">1.1. </span>Das Repository</h2>
 <p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Das Repository enthält ein einziges Paket, seine Tests, die
-      Werkzeuge, die zwei Arten seiner Dateien generieren, und diese
+      Werkzeuge, die zwei Arten seiner Dateien erzeugen, und diese
       Bücher:</p>
 <div class="variablelist">
 <dl>
@@ -74,11 +74,10 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>pdf/<wbr>published</code></dt>
-<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>das Register der veröffentlichten Versionen: für jede
-            eine Zeile mit ihrer Nummer, dem Commit, mit dem sie
-            veröffentlicht wurde, und dem Git-Tree ihres Verzeichnisses.
-            Das Scaly-Werkzeug schreibt das Register; eine Zeile darin
-            ändert sich nicht mehr.</p>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>die Liste der veröffentlichten Versionen: für jede eine Zeile mit
+            ihrer Nummer, dem Commit, mit dem sie veröffentlicht wurde, und
+            dem Git-Tree ihres Verzeichnisses. Das Scaly-Werkzeug schreibt
+            die Liste; eine Zeile darin ändert sich nicht mehr.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -93,11 +92,11 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tools/</code></dt>
-<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>metrics.py</code> generiert die
-            Breitentabelle der Standardschriften aus den Metrikdateien
-            von Adobe in <code class="filename">tools<span class="nb">/a</span>fm/</code>, und
-            <code class="filename">tools/<wbr>tinyfont.py</code> schreibt die
-            Schriften der Tests.</p>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>metrics.py</code> erzeugt die
+            Breitentabelle der Standardschriften aus den Metrikdateien von
+            Adobe in <code class="filename">tools<span class="nb">/a</span>fm/</code>, und
+            <code class="filename">tools/<wbr>tinyfont.py</code> schreibt die Schriften
+            der Tests (<a class="xref" href="dev-testing.html#dev-testing-tools">Abschnitt 5.3</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -135,7 +134,7 @@
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code></td>
 <td class="entry">keiner: zwei Tabellen</td>
 <td class="entry">die Breiten der Standardschriften und die Zeichen auf
-              den oberen Codes ihrer Kodierung; generiert</td>
+              den oberen Codes ihrer Kodierung; erzeugt</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Font<wbr>.scaly</code></td>
 <td class="entry"><code class="classname">PdfFont</code></td>
@@ -339,13 +338,13 @@
         wird so übernommen, wie seine Datei es enthält, weil dafür kein
         Decoder nötig ist. Für die eine Art, bei der das nicht geht, ein
         PNG mit Alphakanal, gibt es einen eigenen Decoder von rund 440
-        Zeilen. Komprimiert wird nichts, weil dafür die andere Hälfte von
-        zlib nötig wäre. Eine Änderung, die mit einer Bibliothek kurz
-        wäre, ändert diese Entscheidung und ist keine Einzelheit.
-        <code class="filename">tests/<wbr>run.sh</code> baut jeden Test mit
-        <b class="command">scal<span class="nb">y b</span>uild</b> und nennt dabei keine Bibliothek;
-        ein Paket, das eine brauchte, ließe sich dort nicht
-        linken.</p>
+        Zeilen (<a class="xref" href="dev-images.html#dev-images-inflate">Abschnitt 4.5</a>). Komprimiert wird
+        nichts, weil dafür die andere Hälfte von zlib nötig wäre. Eine
+        Änderung, die mit einer Bibliothek kurz wäre, ändert diese
+        Entscheidung und ist keine Einzelheit.
+        <code class="filename">tests/<wbr>run.sh</code> baut jeden Test mit <b class="command">scal<span class="nb">y
+        b</span>uild</b> und nennt dabei keine Bibliothek; ein Paket, das
+        eine brauchte, ließe sich dort nicht linken.</p>
 </section>
 <section id="dev-overview-root" class="section">
 <h3 class="title"><span class="label">1.5.2. </span>Ein Modul wird in der Wurzeldatei genannt, hinter den Modulen, die es braucht</h3>
@@ -360,39 +359,40 @@
 </section>
 <section id="dev-overview-stride" class="section">
 <h3 class="title"><span class="label">1.5.3. </span>Ein Datensatz wird nach seiner Konstante und seinem Kommentar gelesen</h3>
-<p class="para">Die Zahl der Felder eines Datensatzes ist eine Konstante, und
-        jede Schleife über eine Liste geht in Schritten dieser Weite vor.
-        Ein neues Feld kommt ans Ende seines Datensatzes, die Konstante
-        wird erhöht, und jede Stelle, die einen Datensatz anhängt, hängt
-        auch das neue Feld an: Ein Datensatz, dem eine Zahl fehlt,
-        verschiebt jeden Datensatz hinter ihm, und nichts meldet das. Bei
-        den Bildern gibt es vier solche Stellen,
-        <code class="function">add_jpeg</code>, <code class="function">add_png</code>,
-        <code class="function">add_png_<wbr>alpha</code> und
+<p class="para">Die Zahl der Felder eines Datensatzes ist eine Konstante – nur
+        die drei einer benutzten Glyphe werden ohne eine gezählt –, und jede
+        Schleife über eine Liste geht in Schritten dieser Weite vor. Ein
+        neues Feld kommt ans Ende seines Datensatzes, die Konstante wird
+        erhöht, und jede Stelle, die einen Datensatz anhängt, hängt auch das
+        neue Feld an: Ein Datensatz, dem eine Zahl fehlt, verschiebt jeden
+        Datensatz hinter ihm, und nichts meldet das. Bei den Bildern gibt es
+        vier solche Stellen, <code class="function">add_jpeg</code>,
+        <code class="function">add_png</code>, <code class="function">add_png_<wbr>alpha</code> und
         <code class="function">add_pdf</code>. Was jedes Feld bedeutet, sagt der
-        Kommentar über der Liste oder bei ihrer Konstante, und nur er; er
-        wird im selben Commit geändert. Wird ein Datensatz falsch gelesen,
-        schlagen die Tests fehl, die eine Datei mit Dingen dieser Art
-        erzeugen: Deren Bytes stimmen dann nicht.</p>
+        Kommentar über der Liste oder bei ihrer Konstante, und im Code nur
+        er; er wird im selben Commit geändert und mit ihm die Tabelle der
+        Felder in <a class="xref" href="dev-fonts.html#dev-fonts-record">Abschnitt 3.2</a> oder
+        <a class="xref" href="dev-images.html#dev-images-record">Abschnitt 4.1</a>. Wird ein Datensatz falsch
+        gelesen, schlagen die Tests fehl, die eine Datei mit Dingen dieser
+        Art erzeugen: Deren Bytes stimmen dann nicht.</p>
 </section>
 <section id="dev-overview-places" class="section">
 <h3 class="title"><span class="label">1.5.4. </span>Eine Stelle in einem Puffer wird als Zahl aufbewahrt</h3>
 <p class="para">Ein Datensatz bezeichnet seine Bytes dadurch, wo sie in ihrem
         Puffer beginnen und wie lang sie sind, nie durch einen Zeiger oder
-        ein aufbewahrtes Slice. Die Puffer wachsen, während ein Dokument
+        einen aufbewahrten Slice. Die Puffer wachsen, während ein Dokument
         gefüllt wird, und ein Array, das wächst, kann verschoben werden:
         Eine Zahl bleibt gültig, eine Adresse nicht. Aus demselben Grund
         zählen die Stellen im Datensatz einer Schrift vom Anfang von
         <code class="property">font_data</code> an, dem einen Puffer aller
-        Schriftdateien, und nicht vom Anfang der eigenen Datei der
-        Schrift. Wer sich ein Slice eines Puffers holt, benutzt es sofort,
-        wie <code class="function">finish</code> es tut, wenn es die Bytes eines
-        Bildes schreibt. Zwei Slices bekommt der Aufrufer, und sie sind
-        nur eine Zeit lang gültig, wie ihre Beschreibungen sagen: das von
-        <code class="function">form_content</code>, bis das nächste Bild
-        angenommen, die Datei erzeugt oder das Dokument geleert wird,
-        und das von <code class="function">finish</code>, bis das Dokument geleert
-        wird.</p>
+        Schriftdateien, und nicht vom Anfang der eigenen Datei der Schrift.
+        Wer sich einen Slice eines Puffers holt, benutzt ihn sofort, wie
+        <code class="function">finish</code> es tut, wenn es die Bytes eines Bildes
+        schreibt. Zwei Slices bekommt der Aufrufer, und sie sind nur eine
+        Zeit lang gültig, wie ihre Beschreibungen sagen: der von
+        <code class="function">form_content</code>, bis das nächste Bild angenommen,
+        die Datei erzeugt oder das Dokument geleert wird, und der von
+        <code class="function">finish</code>, bis das Dokument geleert wird.</p>
 </section>
 <section id="dev-overview-utf8" class="section">
 <h3 class="title"><span class="label">1.5.5. </span>Text ist UTF-8, und ein einziger Decoder liest ihn</h3>

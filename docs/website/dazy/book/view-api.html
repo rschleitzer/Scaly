@@ -94,7 +94,7 @@
 <td class="entry">Which pages are drawn and described beside their canvas. Unless said, every page is. <code class="literal">true</code>: those near what the window shows, the others keeping their room; an element: those near what that element shows, for pages that scroll in it.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">leaves</code></td>
-<td class="entry">Whether <kbd class="keycap">Alt</kbd> with the arrow up or down (on a Mac <kbd class="keycap">Option</kbd> and <kbd class="keycap">Command</kbd>) takes the caret out of the element it is in, to the place between elements. Unless said it does not, and the keys are the plain arrow keys: a page that shows no such place has no use for it.</td>
+<td class="entry">Whether <kbd class="keycap">Alt</kbd> with the arrow up or down (on a Mac <kbd class="keycap">Option</kbd> and <kbd class="keycap">Command</kbd>) takes the caret out of the element it is in, to the place between elements (<a class="xref" href="structure.html#structure-there">Section 6.2</a>). Unless said it does not, and the keys are the plain arrow keys: a page that shows no such place has no use for it.</td>
 </tr>
 </tbody>
 </table>
@@ -319,7 +319,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <dd class="listitem"><p class="para">The structure, level by level
             (<code class="filename">tree.mjs</code>): a row an element with the
             beginning of its text (at most <code class="code">most</code> characters,
-            48), the places between elements, and a menu on a row. It
+            48 unless said), the places between elements, and a menu on a row. It
             follows the caret and asks only the rows that are open, so a
             book costs no more than a letter. <code class="code">hands</code> is what
             the page does for files that the editor cannot,

@@ -564,7 +564,7 @@ generate: codegen/scaly.dsl has errors</pre>
       <code class="literal">@@</code>, a character for its kind, a colon and its
       key, and holds what follows up to the next record, without its
       last line feed. The runtime indexes the text once when the server
-      starts and asks it by kind and key.</p>
+      starts and asks it by kind and key (<a class="xref" href="dev-runtime.html#dev-runtime-model">Section 7.2</a>).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 10%"><col style="width: 60%"><col style="width: 30%"></colgroup>
@@ -1045,8 +1045,9 @@ diff -r -q server ../fire/server</code></pre>
         directory the root's rule would have made, and wrote the nine
         SQL scripts into a directory <code class="filename made">sql/</code>
         where it ran. And it wrote
-        every description of the model, 147 thousand characters of
-        running text, to the standard output. Started in the root of the
+        every description of the data types and of the model's own code
+        sets, 147 thousand characters of running text,
+        to the standard output. Started in the root of the
         repository, it would have left that directory there, which
         <code class="filename">.gitignore</code> does not name. The same mistake
         under the script says two lines:</p>
@@ -1098,7 +1099,7 @@ generate: codegen/scaly.dsl has errors</pre>
         single bytes. The files of <code class="filename">codegen/</code> and the
         model are ASCII and would not care, but most of upstream's files
         are not, and neither is the documentation. A run of the first
-        stylesheet without the variable gave some ninety errors
+        stylesheet without the variable gave some eighty errors
         (<code class="literal">non SGML character number 128</code> and its like,
         the first of them in a comment of
         <code class="filename">upstream/<wbr>codegen/<wbr>general.scm</code>), and the
@@ -1269,8 +1270,8 @@ generate: codegen/scaly.dsl has errors</pre>
         base type, which gets no entry of its own, as
         <code class="literal">Element</code> gets none among the data types. The
         data types are another matter:
-        <code class="filename">codegen/<wbr>search.scm</code> knows a Period and a
-        Coding by their IDs, the parts of a person's name, and the
+        <code class="filename">codegen/<wbr>search.scm</code> knows a Period
+        by its ID, the parts of a person's name, and the
         parameters called <code class="literal">telecom</code> and
         <code class="literal">name</code>, as the procedures of
         <code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code> it follows do
@@ -1286,7 +1287,7 @@ generate: codegen/scaly.dsl has errors</pre>
         Patients shows, the names that are a person's, a table of its
         own for a Binary), and through them the Scaly side takes over what they
         decide. That is upstream's to change, for both servers. A new
-        such place does not belong into
+        such place does not belong in
         <code class="filename">codegen/</code>: what a type needs said is said in
         the model (<a class="xref" href="dev-model.html">Chapter 4</a>).
         <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> runs both generators

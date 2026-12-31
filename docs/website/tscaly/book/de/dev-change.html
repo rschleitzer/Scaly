@@ -328,14 +328,14 @@
 <h2 class="title"><span class="label">12.5. </span>Die Lizenzgrenze</h2>
 <p class="para"><span id="dev-change-licence-indexterm-1" class="indexterm"></span><span id="dev-change-licence-indexterm-2" class="indexterm"></span>tscaly steht unter der Apache License 2.0, weil auch der
       Compiler, aus dem es entstanden ist, unter ihr steht. Scaly – Compiler,
-      Laufzeit, Standardbibliothek – steht unter der MIT-Lizenz und liegt
+      Laufzeitsystem, Standardbibliothek – steht unter der MIT-Lizenz und liegt
       in einem eigenen Repository. Beide begegnen sich in jeder
       portierten Datei, die ein vom Code Microsofts abgeleitetes
       Werk ist und die Bibliothek von Scaly verwendet. Die eine Regel, die
       daraus folgt, steht in
       <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>:</p>
 <blockquote class="blockquote">
-<p class="para">Kein Code wandert aus tscaly in den Compiler, die Laufzeit
+<p class="para">Kein Code wandert aus tscaly in den Compiler, das Laufzeitsystem
         oder die Standardbibliothek von Scaly. Gedanken und Ideen ja;
         wörtlicher Code nein.</p>
 </blockquote>
@@ -473,7 +473,7 @@ README: how to get the stage-<span class="n">2</span> corpus</code></pre>
         und das gelingt nur, solange beide dieselbe Gestalt
         haben.</p>
 <p class="para">Wo die Portierung abweichen muss – Regionen anstelle des
-        Garbage-Collectors, Summentypen und Mustervergleich anstelle des
+        Garbage Collectors, Summentypen und Mustervergleich anstelle des
         Aufrufs über Interfaces, wie
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> die Änderung
         beschreibt, und das, was für Goroutinen einsteht
@@ -563,8 +563,8 @@ README: how to get the stage-<span class="n">2</span> corpus</code></pre>
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> stützt sich
         darauf, dass dieser Satz für jede Datei stimmt. Ein Befehl sagt,
         ob es so ist; er gibt die Dateien aus, denen die Zeile fehlt, und
-        in dem Commit, den diese Bücher beschreiben, gibt er nichts
-        aus:</p>
+        in dem Commit, den diese Bücher beschreiben, sind das nur Beispiele
+        dieser Bücher, keine Datei der drei Pakete:</p>
 <pre class="programlisting">
 <code class="language-sh">git ls-files <span class="s">'*.scaly'</span> | <span class="k">while</span> <span class="k">read</span> f; <span class="k">do</span>
   head -<span class="n">1</span> <span class="s">"$f"</span> | grep -q <span class="s">'^; SPDX-License-Identifier: Apache-2.0'</span> || <span class="k">echo</span> <span class="s">"$f"</span>

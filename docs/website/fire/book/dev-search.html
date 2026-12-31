@@ -397,9 +397,10 @@ r search_link reach link.other:r</pre>
             <code class="literal">http:<span class="nb">//e</span>xample<wbr>.org/<wbr>fhir/<wbr>Patient/<wbr>p2/<wbr>_history<span class="nb">/3</span></code>
             is type <code class="literal">Patient</code>, id <code class="literal">p2</code>,
             version <code class="literal">3</code>. A reference of one part alone is
-            an id without a type. Only the member
-            <code class="literal">reference</code> is read, and only when it is a
-            string.</p>
+            an id without a type. Of an object only the
+            member <code class="literal">reference</code> is read, and only when it is
+            a string; a canonical, which is a string without an object, is
+            read itself (<code class="function">reference_row</code>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -436,7 +437,8 @@ r search_link reach link.other:r</pre>
       search rows with it.</p>
 <p class="para">One more caller fills a single table for every stored resource
       of a type: <code class="function">sql_create_<wbr>search</code>, behind the
-      maintenance route that makes the table of one search parameter anew.
+      maintenance route that makes the table of one search parameter anew
+      and an upgrade step that adds one (<a class="xref" href="dev-storage.html#dev-storage-upgrade">Section 9.8</a>).
       It calls <code class="function">insert_<wbr>search</code> with that table's line
       for each resource it reads, so a table filled that way holds what a
       write would have put there.</p>
@@ -750,7 +752,7 @@ r search_link reach link.other:r</pre>
 <p class="para">The answer is appended to the caller's buffers as cells, two a
       resource: its id and its content. For a type that keeps its data
       apart from its content (<code class="function">keeps_<wbr>data_<wbr>apart</code>;
-      <a class="xref" href="dev-storage.html">Chapter 9</a>) the page is read first and the data
+      <a class="xref" href="dev-storage.html#dev-storage-binary">Section 9.6.4</a>) the page is read first and the data
       put back into each content
       (<code class="function">restore_all</code>).</p>
 <section id="dev-search-sort" class="section">
@@ -838,14 +840,16 @@ general-practitioner !</pre>
           (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.13</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">autocomplete_<wbr>column</code>: how a date is
-          shown as a day.</p>
+          shown as a day; and <code class="function">sql_autocomplete</code>: how
+          an offset without a count is written.</p>
 </li>
 </ul>
 </div>
 <p class="para"><span id="dev-search-databases-indexterm-4" class="indexterm"></span><span id="dev-search-databases-indexterm-5" class="indexterm"></span>A search's text is made for the request, so
       <code class="function">sql_search</code> does not prepare it under a name of
       its own as the statements of a write are. It calls
-      <code class="methodname">DbConn<wbr>.begin_<wbr>query</code>. On PostgreSQL that
+      <code class="methodname">DbConn<wbr>.begin_<wbr>query</code>
+      (<a class="xref" href="dev-storage.html#dev-storage-queries">Section 9.3.4</a>). On PostgreSQL that
       prepares the text under a name made of its hash
       (<code class="function">put_shape_name</code>) and runs it by that name from
       then on. The text depends on which parameters were asked, how
@@ -1753,7 +1757,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 </section>
 <section id="dev-search-ten-thousand" class="section">
 <h3 class="title"><span class="label">10.14.16. </span>A search inside a search sees ten thousand resources</h3>
-<p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span>The searches a chain, a reverse chain, a
+<p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span><span id="dev-search-ten-thousand-indexterm-2" class="indexterm"></span>The searches a chain, a reverse chain, a
         <code class="literal">_revinclude</code> and a composite parameter are
         answered with ask for 10000 resources from the first, in the
         default order; the comment over <code class="function">search_<wbr>all_<wbr>saying</code>
@@ -1779,16 +1783,18 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 </section>
 <section id="dev-search-tests" class="section">
 <h2 class="title"><span class="label">10.15. </span>What Holds Search</h2>
-<p class="para"><span id="dev-search-tests-indexterm-1" class="indexterm"></span>Search has no tests of its own in the package. Four scripts of
+<p class="para"><span id="dev-search-tests-indexterm-1" class="indexterm"></span>Search has no tests of its own in the package. Five scripts of
       <code class="filename">tools/<wbr>checks/</code> start the Scaly server alone and
       hold what a search decides beyond a list:
       <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>,
       <code class="filename">tools/<wbr>checks/<wbr>criteria.sh</code> and
       <code class="filename">tools/<wbr>checks/<wbr>limits.sh</code>
       (<a class="xref" href="dev-search.html#dev-search-one-search">Section 10.14.1</a> and the two sections behind
-      it), and <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>, which has the
+      it), <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>, which has the
       values that stand for themselves, the links and what is refused by
-      name. The rest is held by
+      name, and <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code>, which asks
+      by every parameter of the model
+      (<a class="xref" href="dev-search.html#dev-search-one-or-list">Section 10.14.6</a>). The rest is held by
       the comparison of the two servers on one database,
       <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>
       (<a class="xref" href="dev-testing.html">Chapter 3</a>), in two ways.</p>

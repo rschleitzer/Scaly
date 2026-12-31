@@ -70,7 +70,7 @@
             <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> legt das Werkzeug
             <b class="command">scaly</b> und den Compiler
             <b class="command">scalyc</b> in den <code class="envar">PATH</code> und
-            daneben die Standardbibliothek und die Laufzeitbibliothek. Die
+            daneben die Standardbibliothek und das Laufzeitsystem. Die
             Zahlen dieses Kapitels gelten für Scaly 0.2.38. Sonst
             ist am Kompilieren nichts beteiligt: Es gibt kein Makefile
             und keinen Konfigurationsschritt.</p>
@@ -85,7 +85,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term">Platz auf dem Stack für den Compiler</dt>
-<dd class="listitem"><p class="para"><span id="dev-building-need-indexterm-2" class="indexterm"></span>unter macOS und Linux; er wird vor dem Build in der Shell verlangt:
+<dd class="listitem"><p class="para"><span id="dev-building-need-indexterm-2" class="indexterm"></span>unter macOS und Linux, vor dem Build in der Shell angegeben:
             <b class="command">ulimi<span class="nb">t -s 6</span>5520</b>, 64 MB. Die
             Satzmaschine hat Routinen mit Tausenden von Zeilen – die
             Verteilung auf alle Primitive der Sprache, den Umbruch
@@ -117,7 +117,7 @@
 <p class="para">Auf den Speicher kommt es mehr an als auf den Prozessor: Die
       Satzmaschine zu kompilieren braucht in der Spitze viereinhalb
       Gigabyte.</p>
-<p class="para">Auch die Skripte der Tests nehmen das installierte Scaly;
+<p class="para"><span id="dev-building-need-indexterm-3" class="indexterm"></span>Auch die Skripte der Tests nehmen das installierte Scaly;
       ihnen lässt sich aber ein anderes nennen.
       <code class="filename">tests/<wbr>toolchain.sh</code>, das von jedem dieser
       Skripte zuerst gelesen wird, nimmt den Compiler aus <code class="envar">SCALYC</code>,
@@ -180,7 +180,8 @@
       <code class="filename">tools/<wbr>next-<wbr>version.sh</code> beginnt die nächste,
       wenn eine veröffentlicht wurde: Das Skript benennt das
       Verzeichnis um und zieht jede Deklaration nach, ebenso die
-      Nummer, die ein Programm als seine Version ausgibt.</p>
+      Nummer, die ein Programm als seine Version ausgibt
+      (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>).</p>
 </section>
 <section id="dev-building-programs" class="section">
 <h2 class="title"><span class="label">2.3. </span>Die drei Programme</h2>
@@ -255,7 +256,8 @@ scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly 
 <kbd class="userinput">./dazzle -v &#60; /dev/null</kbd>
 ./dazzle:I: "dazzle" version "0.2.0"</pre>
 <p class="para">Das Datum und den Commit, die ein Programm aus einem Release
-      ausgibt, stempelt das Skript ein, das ein Release baut;
+      ausgibt, stempelt das Skript ein, das ein Release baut
+      (<a class="xref" href="dev-release.html#dev-release-tree">Abschnitt 19.12.2</a>);
       <b class="command">onsgmls</b> gibt wie das Original die Version des
       OpenSP aus, dessen Portierung es ist, 1.5.2.</p>
 <p class="para"><span id="dev-building-programs-indexterm-2" class="indexterm"></span>Die Programme brauchen nichts neben sich. Was das Original in
@@ -304,12 +306,13 @@ ln -s ../../pdf/packages/pdf packages/pdf</code></pre>
 <code class="language-sh">web/build.sh onsgmls out
 web/build.sh dazzle out
 web/build.sh dssslls out</code></pre>
-<p class="para">Es braucht ein wasi-sdk, dessen clang das C der
-      Laufzeitbibliothek für dieses Zielsystem kompiliert: das
+<p class="para">Es braucht ein wasi-sdk, dessen clang das C des
+      Laufzeitsystems für dieses Zielsystem kompiliert: das
       Verzeichnis, das <code class="envar">WASI_SDK</code> nennt, sonst das letzte
       <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi<span class="nb">-s</span>dk<span class="nb">-*</span></code>. Ist keines da,
       meldet das Skript das in einer Zeile und endet mit dem Status 3,
-      den die Suiten als „übersprungen“ lesen. In das Verzeichnis
+      den die Suiten als „übersprungen“ lesen
+      (<a class="xref" href="dev-testing.html#dev-testing-skipped">Abschnitt 3.9</a>). In das Verzeichnis
       schreibt es:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -428,7 +431,7 @@ Error: package dazzle did not build</pre>
         die auf dem neuesten Stand ist. Und ein Build, der an jemand
         anderen weitergegeben werden soll, gibt an, welches Paket er
         enthält: <code class="filename">tools/<wbr>release.sh</code> schreibt den
-        Git-Baum des Pakets in die Datei
+        Git-Tree des Pakets in die Datei
         <code class="filename made">VERSION</code> des Archivs und lehnt
         eine verlinkte Arbeitskopie ab, die Änderungen ohne Commit hat
         (<a class="xref" href="dev-release.html">Kapitel 19</a>). Eine Änderung an dazzle, die

@@ -244,7 +244,7 @@
 </div>
 </div>
 <p class="para">Eine Ressource in einem Eintrag wird geprüft wie eine, die für sich
-      allein gesendet wird (<a class="xref" href="user-rest.html">Kapitel 2</a>). Ihr
+      allein gesendet wird (<a class="xref" href="user-rest.html#user-rest-validation">Abschnitt 2.10</a>). Ihr
       <code class="literal">resourceType</code> muss der Typ aus der
       <code class="literal">url</code> sein (400,
       <samp class="computeroutput">Resource type mismatch: expected Patient, got
@@ -650,7 +650,7 @@ curl -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
       Suche mit mehr Treffern, als auf eine Seite passen, wird Seite für Seite
       zurückgesendet. Die Dateien mit Anfangsdaten, die der Server bei seinem
       ersten Start lädt, sind Bundles, die auf diese Weise gelesen werden
-      (<a class="xref" href="user-databases.html">Kapitel 6</a>).</p>
+      (<a class="xref" href="user-loading.html#user-loading-seed">Abschnitt 7.5</a>).</p>
 </section>
 <section id="user-bundles-history" class="section">
 <h2 class="title"><span class="label">4.7. </span>Die Gesamthistorie</h2>
@@ -660,7 +660,7 @@ curl -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
       viele Einträge eine Seite hat (ohne Angabe 20, höchstens 1000),
       <code class="literal">_offset</code>, wie viele übersprungen werden. Ein Eintrag
       sieht aus wie in der Historie einer einzelnen Ressource
-      (<a class="xref" href="user-rest.html">Kapitel 2</a>): die Version mit einem
+      (<a class="xref" href="user-rest.html#user-rest-history">Abschnitt 2.8</a>): die Version mit einem
       <code class="literal">request</code>, in dem <code class="literal">PUT</code> steht, und
       einer <code class="literal">response</code> mit dem Status 200, auch bei der
       Version, mit der die Ressource angelegt wurde; eine Löschung ist ein
@@ -812,7 +812,7 @@ Content-Length: 748
         das eine gelöschte Ressource wiederherstellt. Letzteres und
         <code class="literal">POST <span class="nb">/f</span>ire/<var class="replaceable">Typ</var>/<wbr><var class="replaceable">ID</var>/<wbr>_rollback/<wbr><var class="replaceable">Version</var></code>,
         das die aktuelle Version zurücknimmt, gehören zur Pflege einer
-        Datenbank: <a class="xref" href="user-databases.html">Kapitel 6</a>.</p>
+        Datenbank: <a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>.</p>
 </section>
 </section>
 <section id="user-bundles-binary" class="section">

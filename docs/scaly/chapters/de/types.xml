@@ -187,7 +187,7 @@ let (q, r) divide(17, 5)     ; q is 3, r is 2
       <para><indexterm><primary>Zeiger</primary></indexterm><indexterm><primary><code>pointer[T]</code></primary></indexterm>Für die maschinennahe Umsetzung von Datenstrukturen wie
         <literal>Page</literal>, <literal>HashMap</literal> oder
         <literal>List</literal> gibt es den Typ
-        <literal>pointer[T]</literal>. Er ist ein Notausgang für alle, die
+        <literal>pointer[T]</literal>. Er ist ein Ausweg für alle, die
         solche Strukturen schreiben, und nicht für alltäglichen Code
         gedacht.</para>
       <programlisting>
@@ -493,9 +493,9 @@ apply(c.plus, 2)             ; c.plus is the method bound to c
 
     <section xml:id="types-closures-lifetime">
       <title>Lebensdauer einer Closure</title>
-      <para><indexterm><primary>Closures</primary></indexterm><indexterm><primary>Escape-Prüfung</primary></indexterm>Eine an eine lokale Variable gebundene Closure lebt im Stackframe
+      <para><indexterm><primary>Closures</primary></indexterm><indexterm><primary>Escape-Prüfung</primary></indexterm>Eine an eine lokale Variable gebundene Closure lebt im Stackrahmen
         und vergeht mit ihm. Eine Closure, die von einer Funktion
-        <emphasis>zurückgegeben</emphasis> wird, muss den Stackframe überleben; der
+        <emphasis>zurückgegeben</emphasis> wird, muss den Stackrahmen überleben; der
         Compiler legt sie deshalb von selbst in der Region des Aufrufers an,
         hinter <literal>return</literal> ebenso wie als letzter Ausdruck des
         Rumpfs –
@@ -514,9 +514,9 @@ let add5 make_adder(5)
 let r add5(2)                ; 7
       </programlisting>
       <para><emphasis>Nicht</emphasis> erlaubt ist es, eine auf dem Stack
-        angelegte Closure aus ihrem Stackframe hinauszuschmuggeln – eine
+        angelegte Closure aus ihrem Stackrahmen hinauszuschmuggeln – eine
         lokale Bindung zurückzugeben, sie in einem Objekt abzulegen, das den
-        Stackframe überlebt, oder sie einer Routine zu übergeben, die sie
+        Stackrahmen überlebt, oder sie einer Routine zu übergeben, die sie
         ablegt. All das lehnt der Compiler mit einem Fehler ab:</para>
       <programlisting>
 function bad(n: int) returns IntFn
@@ -560,7 +560,7 @@ function parse(input: String) returns AST throws ParseError
     ...
 }
       </programlisting>
-      <para>Unter der Oberfläche ist das gleichbedeutend damit,
+      <para>Intern ist das gleichbedeutend damit,
         <literal>Result[AST, ParseError]</literal> zurückzugeben, hat aber der
         Klarheit wegen eine eigene Syntax.</para>
     </section>
@@ -607,7 +607,7 @@ try let v read_thing(false)
         auslässt, und ebenso einen Zweig, der etwas nennt, das der Aufruf nicht
         wirft. Ein Fehler, der keine Union ist, hat keine Varianten, die man
         nennen könnte: Ihn nimmt ein <literal>else</literal>. Verlässt ein Zweig die Routine
-        nicht, läuft sie mit null in der Bindung weiter
+        nicht, läuft sie mit dem Wert 0 in der Bindung weiter
         (<xref linkend="failures-catch-care"/>).</para>
     </section>
 
@@ -624,8 +624,11 @@ function process(x: int) returns int throws E
     v * 2
 }
       </programlisting>
-      <para>Stimmt der Fehlertyp genau überein, wird der Fehler von selbst
-        weitergereicht. Das vereinfacht tief verschachtelten Code wie Parser
+      <para>Der Fehler wird weitergereicht, wie er ist; wer <literal>inner</literal>
+        aufruft, wirft also denselben Fehlertyp. Kein Fehler wird unbemerkt
+        weitergereicht: Ein Aufruf, der werfen kann, wird ohne ein
+        <literal>try</literal> oder ein <literal>choose</literal> um ihn
+        herum abgelehnt. Das vereinfacht tief verschachtelten Code wie Parser
         und Visitors.</para>
     </section>
 
@@ -730,7 +733,8 @@ choose s
     <section xml:id="types-unions-option">
       <title>Der Typ Option</title>
       <para><literal>Option[T]</literal> <indexterm significance="preferred"><primary><code>Option[T]</code></primary></indexterm>ist die Union der Standardbibliothek für
-        Werte, die null sein dürfen:</para>
+        Werte, die null sein dürfen, kurz geschrieben <literal>T?</literal>
+        (<xref linkend="tests-OPTIONAL-SUGAR"/>):</para>
       <programlisting>
 define Option[T] union
 (
@@ -828,7 +832,7 @@ print "`t.get() + u.get()`"    ; 10
 
     <section xml:id="types-generics-mangling">
       <title>Namenskodierung</title>
-      <para><indexterm class="endofrange" startref="ix.generics"/>Der Planner erzeugt für jede Instanz eindeutige kodierte Namen (Name
+      <para><indexterm class="endofrange" startref="ix.generics"/><indexterm><primary>kodierte Namen</primary></indexterm>Der Planner erzeugt für jede Instanz eindeutige kodierte Namen (Name
         Mangling) nach den Konventionen der Itanium-ABI:</para>
       <programlisting>
 List[int]            → _ZN4ListIiE...
@@ -876,8 +880,8 @@ HashMap[String, int] → _ZN7HashMapI6StringiE...
       <title>Escape-Prüfung</title>
       <para><indexterm significance="preferred"><primary>Escape-Prüfung</primary></indexterm>Der Compiler prüft, dass keine Referenz den Speicher überlebt, auf
         den sie zeigt. Würde eine Referenz auf einen lokalen Wert dem
-        Stackframe entkommen – weil sie zurückgegeben wird, weil sie in einem
-        Objekt abgelegt wird, das den Stackframe überlebt, oder weil sie einer
+        Stackrahmen entkommen – weil sie zurückgegeben wird, weil sie in einem
+        Objekt abgelegt wird, das den Stackrahmen überlebt, oder weil sie einer
         Routine übergeben wird, die sie ablegt –, ist das ein Fehler beim
         Kompilieren:</para>
       <programlisting>

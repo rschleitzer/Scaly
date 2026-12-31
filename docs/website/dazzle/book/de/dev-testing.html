@@ -48,7 +48,7 @@
 <li class="section"><a href="dev-testing.html#dev-testing-one-program"><span class="label">3.11.4. </span>Jede Suite prüft das eine Programm, das gebaut wurde, auf jedem System</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-skip-read"><span class="label">3.11.5. </span>Ein SKIP wird gelesen und nicht als gelungen gezählt</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-scratch"><span class="label">3.11.6. </span>Eine Suite schreibt in ein temporäres Verzeichnis</a></li>
-<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was die Laufzeitbibliothek behalten darf, oder schaltet das Behalten aus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was das Laufzeitsystem behalten darf, oder schaltet das Behalten aus</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-own-documents"><span class="label">3.11.8. </span>Im Quellbaum liegen nur Dokumente, die für diesen Zweck gemacht sind</a></li>
 </ol>
 </li>
@@ -364,7 +364,7 @@ opensp: PASS (42 passed)</pre>
 <td class="entry">dass der Speicher vom Parsen einer Spezifikation zurückgegeben wird (<a class="xref" href="dev-port.html#dev-port-memory">Abschnitt 4.5</a>): fünf Stylesheets, dieselbe Ausgabe mit und ohne Rückgabe</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code></td>
-<td class="entry">dass der Speicher eines Stackrahmens zurückgegeben wird: Ein größerer Codegenerator läuft damit und wird an der Ausgabe und der Prüfsumme des Originals geprüft; die Rahmenmarke ist von Haus aus eingeschaltet, und beide Schalter schalten sie aus; ein Vektor, in den Prozeduren aus ihren eigenen Rahmen speichern (<code class="option"><span class="nb">-2</span></code>), ergibt denselben Flow-Objekt-Baum mit eingeschalteter Marke, mit überschriebenem freigegebenem Speicher und mit ausgeschalteter Marke</td>
+<td class="entry">dass der Speicher eines Stackrahmens zurückgegeben wird: Ein größerer Codegenerator läuft damit und wird an der Ausgabe und der Prüfsumme des Originals geprüft; die Rahmenmarke ist von Haus aus eingeschaltet, und beide Schalter schalten sie aus; ein Vektor, in dem Prozeduren aus ihren eigenen Stackrahmen Werte ablegen (<code class="option"><span class="nb">-2</span></code>), ergibt denselben Flow-Objekt-Baum mit eingeschalteter Marke, mit überschriebenem freigegebenem Speicher und mit ausgeschalteter Marke</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code></td>
 <td class="entry">das Backend für Seiten: siehe unten</td>
@@ -497,7 +497,7 @@ opensp: PASS (42 passed)</pre>
       ein Benutzer es täte, und tut, was im ersten Kapitel des
       <cite class="citetitle">Benutzerhandbuchs</cite> steht. Der Workflow führt
       ihn auf jedem der fünf Systeme aus, bevor etwas herausgegeben
-      wird (<a class="xref" href="dev-release.html">Kapitel 19</a>).</p>
+      wird (<a class="xref" href="dev-release.html#dev-release-proof">Abschnitt 19.11</a>).</p>
 <p class="para">Außerdem wird jeder Befehl, den diese Bücher zeigen, beim
       Bauen der Bücher noch einmal ausgeführt und seine Ausgabe an der
       gedruckten geprüft: <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
@@ -605,7 +605,7 @@ opensp: PASS (42 passed)</pre>
       Zeile mit SKIP die Wahrheit wäre.</p>
 <p class="para">Die zwei Suiten für eine Webseite brauchen einen Browser, denn
       sie prüfen die Seite selbst: dass sie ihre Module lädt, dass sie
-      zeichnet und dass sie einer Hand antwortet. Jede baut ihre Seite
+      zeichnet und dass sie auf Bedienung reagiert. Jede baut ihre Seite
       in ein temporäres Verzeichnis, liefert sie an einem Port aus, den
       das System wählt, und lädt eine zweite Seite
       (<code class="filename">tests/<wbr>dazzle/<wbr>page/<wbr>check.html</code>), die die erste
@@ -633,15 +633,15 @@ opensp: PASS (42 passed)</pre>
         bekommen. Das Programm selbst können sie nicht fragen, denn
         beide Programme melden <code class="literal">"OpenSP" version "1.5.2"</code>. Also
         sehen sie nach, woraus es besteht: Ein mit Scaly gebautes
-        Programm enthält den Namen einer Variablen, die seine
-        Laufzeitbibliothek liest (<code class="filename">tests/<wbr>original.sh</code>
+        Programm enthält den Namen einer Variablen, die sein
+        Laufzeitsystem liest (<code class="filename">tests/<wbr>original.sh</code>
         und <code class="function">is_port</code> im Treiber). Ein Ergebnis, das
         die Portierung geschrieben hat, sichert nichts; es besagt nur,
         dass die Portierung tut, was die Portierung tut. Bestehen Zweifel
         am Ergebnis des Originals selbst, so wird das Original noch
         einmal von Hand mit den Dateien des Tests ausgeführt und das
         Ergebnis angesehen.</p>
-<p class="para">Bei vier Einträgen des Korpus ist es umgekehrt: Was
+<p class="para"><span id="dev-testing-recorded-indexterm-2" class="indexterm"></span>Bei vier Einträgen des Korpus ist es umgekehrt: Was
         <b class="command">onsgmls</b> bei einem falschen Befehl tut, ist
         mit Absicht der Portierung eigen (<a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>).
         In ihren Manifesten steht <code class="literal">OWN=1</code> und darüber
@@ -785,20 +785,20 @@ deviation: confirmed — the reference still differs (100 golden lines)</pre>
         andere fehlschlagen.</p>
 </section>
 <section id="dev-testing-environment" class="section">
-<h3 class="title"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was die Laufzeitbibliothek behalten darf, oder schaltet das Behalten aus</h3>
+<h3 class="title"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was das Laufzeitsystem behalten darf, oder schaltet das Behalten aus</h3>
 <p class="para"><span id="dev-testing-environment-indexterm-1" class="indexterm"></span><span id="dev-testing-environment-indexterm-2" class="indexterm"></span>Ein Lauf gibt jede Speicherseite zurück, die er genommen
         hat, und trotzdem ist der Speicher einer Instanz in einer
         Webseite noch keine feste Zahl. Von den Blöcken, die größer
-        als eine Speicherseite sind, behält die Laufzeitbibliothek von
+        als eine Speicherseite sind, behält das Laufzeitsystem von
         Scaly bis zu vier der zuletzt freigegebenen, zusammen zwei
         Megabyte, für die nächste Anforderung. Welche vier das sind,
         hängt davon ab, in welcher Reihenfolge sie freigegeben wurden.
         Der Speicher kommt deshalb erst spät und in Stufen zur Ruhe,
         jeweils um einige Speicherseiten des Moduls. In welcher Runde
-        das geschieht, verschiebt sich mit allem, was vorher angefordert
+        das geschieht, verschiebt sich mit allem, was vorher angelegt
         wurde: mit dem Build, der Länge des Verzeichnisnamens, der Kopie
         der Umgebung. Mit <code class="envar">SCALY_<wbr>POISON</code> in der Umgebung
-        behält die Laufzeitbibliothek nichts und gibt jeden Block sofort
+        behält das Laufzeitsystem nichts und gibt jeden Block sofort
         zurück.</p>
 <p class="para">Ein Test könnte von einer Instanz mit der Umgebung der Shell
         verlangen, dass ihr Speicher nach der letzten Runde nicht größer
@@ -817,14 +817,14 @@ deviation: confirmed — the reference still differs (100 golden lines)</pre>
         von Dokumenten mit Schriftdateien noch einmal so gesetzt, wie
         eine Webseite sie hat, ohne diese Variable und mit einer
         zusätzlichen langen Variablen. Dort darf der Speicher am Ende um die zwei
-        Megabyte größer sein, die die Laufzeitbibliothek behalten darf,
+        Megabyte größer sein, die das Laufzeitsystem behalten darf,
         und um nicht mehr. Ein Fehlschlag der ersten Prüfung wird vor
         allem anderen mit mehr Runden (<code class="envar">ROUNDS</code>)
         untersucht: Was nicht zurückgegeben wird, wächst mit
         ihnen.</p>
 <p class="para">Eine neue Speichermessung wird ebenso angelegt. Soll sie
         „kein Zuwachs“ nachweisen, so wird im gemessenen Prozess
-        ausgeschaltet, dass die Laufzeitbibliothek etwas behält. Soll sie
+        ausgeschaltet, dass das Laufzeitsystem etwas behält. Soll sie
         etwas über ein Programm aussagen, wie es wirklich läuft, so
         nennt sie eine Schranke. Und ein Speichervergleich zwischen zwei
         Ständen der Satzmaschine wird in einer einzigen Shell mit einer
@@ -836,10 +836,11 @@ deviation: confirmed — the reference still differs (100 golden lines)</pre>
 <p class="para">Am besten prüft man einen Parser mit Dokumenten, die niemand
         für einen Test geschrieben hat, und solche Dokumente gehören
         jemandem. Das Korpus enthält davon nur die fünf des
-        Scaly-Projekts; alles andere wurde für das Korpus gemacht. Wer
+        Scaly-Projekts; alles andere wurde für das Korpus gemacht
+        (<a class="xref" href="dev-change.html#dev-change-public">Abschnitt 21.4</a>). Wer
         die Programme an eigenen Dokumenten prüfen will, legt sie
-        dorthin, wo <b class="command">git</b> laut Anweisung nicht
-        nachsieht: <code class="filename made">tests/<wbr>sgml/<wbr>corpus-<wbr>private/</code>
+        dorthin, wo <b class="command">git</b> nicht nachsehen
+        soll: <code class="filename made">tests/<wbr>sgml/<wbr>corpus-<wbr>private/</code>
         wird, wenn es vorhanden ist, in derselben Form mit dem Korpus
         ausgeführt und kommt nie in einen Commit. Auch die Messung von
         Zeit und Speicher liest Pfade des Rechners aus einer Datei

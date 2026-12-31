@@ -155,16 +155,9 @@
       <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>, a step of the
       bar. It runs the generators again in a scratch directory and
       compares what they write with the committed files, byte for byte:
-      the parser, the syntax tree, the language server's grammar, the
-      two files of the editor, the words, the generated chapters of the
-      literate tests and every program of
-      <code class="filename">tests/<wbr>selfhosted/</code>. A generated file that was
+      everything the first two rows of the table name. A generated file that was
       edited by hand fails there, and so does a generator that was
-      changed without its output being committed. Two files of the
-      first row are not among those it compares,
-      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
-      and <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>: after a change to
-      what they are generated from, the diff of the two is read. The
+      changed without its output being committed. The
       suite needs the dazzle checkout and is skipped by name without
       it.</p>
 <p class="para">The seed and the C++ are never merged and never mended by
@@ -436,7 +429,7 @@ published: json 0.2.0 is published and differs here:
         first, before a line is changed: in a second work tree of git at
         the last good commit, <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>
         builds it from the seed that lies there.</p>
-<p class="para">A change that is meant to be emission-neutral gives equal
+<p class="para"><span id="dev-change-emission-indexterm-2" class="indexterm"></span>A change that is meant to be emission-neutral gives equal
         files, and <b class="command">cmp</b> decides. A change that renames
         symbols, as every change of a <code class="code">pointer</code> parameter to
         a <code class="code">ref</code> does, cannot, and there

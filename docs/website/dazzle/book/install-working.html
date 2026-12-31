@@ -282,8 +282,8 @@ A card: 6 characters</pre>
 <p class="para"><span id="ix.install-working-encodings.1" class="indexterm"></span>Unless it is told otherwise, the parser reads a file as a
       sequence of single bytes. A document in UTF-8 that keeps to
       ASCII comes through unharmed. The first character beyond it does
-      not: it is two or three bytes, read as two or three characters,
-      some of which are no characters of a document at all. The
+      not: it is two to four bytes, each read as a character of its own,
+      and some of these are no characters of a document at all. The
       greeting has three such characters:</p>
 <pre class="programlisting">
 <code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;

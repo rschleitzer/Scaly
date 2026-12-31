@@ -102,7 +102,7 @@
 </div>
 <p class="para">"Each at most once and in any order" is written out as the
       alternatives it means, since a DTD has no word for it. That is why
-      a model such as <code class="literal">db.titles</code> is long:</p>
+      a model such as <code class="literal">db.titleonly</code> is long:</p>
 <pre class="programlisting">
 <code class="language-dtd"><span class="d">&#60;!ENTITY</span> % db.titleonly
   <span class="s">"(((title, (titleabbrev)?)|(titleabbrev, (title)?))?, (info)?)"</span>&#62;</code></pre>
@@ -332,7 +332,7 @@ the schema has them in, the attributes, the values of the enumerated ones.</pre>
 <div class="varlistentry">
 <dt class="term"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code></dt>
 <dd class="listitem"><p class="para">The hints: 176 processing instructions
-            <code class="literal">ed</code> and nothing else, each with a tip that
+            <code class="literal">ed</code> and nothing else, nearly all with a tip that
             says when an element is taken and not the one beside it, and
             many with a role (<a class="xref" href="hints.html">Chapter 19, “Hints: Tips, Roles and Icons” in <cite>User's Guide</cite></a>). No declaration of
             DocBook is in it and none is changed. The application lays

@@ -72,8 +72,8 @@
         <userinput>scaly test hello.scaly</userinput> führt die Tests der
         Datei aus: jede Funktion oder Prozedur, deren Name
         <literal>test</literal> ist oder mit <literal>test_</literal> beginnt
-        und die keine Argumente nimmt und einen <code>int</code> liefert, 0 für
-        bestanden (<xref linkend="testing"/>).</para>
+        und die keine Argumente nimmt und einen <code>int</code> liefert, 0, wenn
+        der Test gelingt (<xref linkend="testing"/>).</para>
       <para>Das ist der ganze Kreislauf aus Bearbeiten, Kompilieren und
         Ausführen. Von hier an kommen nur noch interessantere Dinge zwischen
         die geschweiften Klammern.</para>
@@ -129,9 +129,11 @@ scaly> :quit</screen>
         <guimenuitem>Install from VSIX…</guimenuitem> (aus VSIX installieren …)
         und dann die heruntergeladene Datei.</para>
       <para>Die Erweiterung startet <command>scalyls</command> über Ihren
-        <envar>PATH</envar>; installieren Sie deshalb zuerst die Toolchain
+        <envar>PATH</envar> oder von dort, wohin das Installationsskript ihn legt;
+        installieren Sie deshalb zuerst die Toolchain
         (<xref linkend="tut-install"/>). Lief VS Code schon, als Sie die
-        Toolchain installiert haben, dann starten Sie es neu (nicht nur das
+        Toolchain installiert haben, und findet es sie nicht, dann starten
+        Sie es neu (nicht nur das
         Fenster), damit sein Prozess den geänderten <envar>PATH</envar>
         übernimmt. <indexterm><primary>Visual Studio Code</primary><secondary>Erweiterung und Einstellungen</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (Einstellung)</primary></indexterm>Liegt das Programm des Sprachservers an einem
         ungewöhnlichen Ort, dann tragen Sie diesen in der Einstellung
@@ -181,7 +183,7 @@ if d = 42
         <listitem>
           <para><emphasis>Umbenennen</emphasis> (<keycap>F2</keycap>) – benennt
             ein Symbol überall um, wo es benutzt wird, und berücksichtigt dabei
-            verdeckte Namen.</para>
+            verdeckte Namen (<xref linkend="editors-server-navigation"/>).</para>
         </listitem>
         <listitem>
           <para><emphasis>Gliederung und Symbole</emphasis> – die Ansicht
@@ -417,11 +419,11 @@ else
         den Rumpf von <code>area</code> und hält bei <code>var result w *
         h</code> an.</para>
       <para>Der Bereich <guilabel>Call Stack</guilabel> (Aufrufstack; unten
-        links in der Ansicht Run and Debug) führt jetzt zwei Frames auf – oben
+        links in der Ansicht Run and Debug) führt jetzt zwei Stackrahmen auf – oben
         <code>area</code> und darunter <code>main</code> – und zeigt damit
-        genau, wie Sie hierhergekommen sind. Klicken Sie auf einen Frame, um
+        genau, wie Sie hierhergekommen sind. Klicken Sie auf einen Stackrahmen, um
         den Bereich <guilabel>Variables</guilabel> und den Editor auf den
-        Kontext dieses Frames umzuschalten: Wählen Sie <code>main</code> aus,
+        Kontext dieses Stackrahmens umzuschalten: Wählen Sie <code>main</code> aus,
         dann sehen Sie wieder <code>width</code> und <code>height</code>; bei
         <code>area</code> sehen Sie dessen lokale Bindung <code>result</code>
         (ihr ist hier noch kein Wert zugewiesen, so wie es im vorigen Beispiel
@@ -502,7 +504,7 @@ Hi, Grace!</screen>
 
     <section xml:id="tut-vscode-limits">
       <title>Was der Debugger zeigt</title>
-      <para>Für den Stackframe, der gerade ausgewählt ist, gilt:</para>
+      <para>Für den Stackrahmen, der gerade ausgewählt ist, gilt:</para>
       <itemizedlist>
         <listitem>
           <para><indexterm><primary>Debugger</primary><secondary>was er zeigt</secondary></indexterm>Haltepunkte greifen bei Anweisungen auf oberster Ebene, bei
@@ -600,7 +602,8 @@ Hi, Grace!</screen>
           </listitem>
         </orderedlist>
         <para><indexterm><primary>Visual Studio Code</primary><secondary>Erweiterung und Einstellungen</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (Einstellung)</primary></indexterm><indexterm><primary><code>scaly.tool.path</code> (Einstellung)</primary></indexterm>Die Scaly-Erweiterung startet <command>scalyls</command> und
-          <command>scaly</command> über Ihren <envar>PATH</envar>; liegen die
+          <command>scaly</command> über Ihren <envar>PATH</envar> oder von dort, wohin
+          das Installationsskript sie legt; liegen die
           beiden an einem ungewöhnlichen Ort, dann tragen Sie diesen in den
           Einstellungen <code>scaly.server.path</code> und
           <code>scaly.tool.path</code> ein.</para>
@@ -819,7 +822,7 @@ else
           <listitem>
             <para><indexterm><primary>Debugger</primary><secondary>Aufrufstack</secondary></indexterm>Der Bereich <guilabel>Call Stack</guilabel>, in der Ansicht
               <guilabel>Run and Debug</guilabel> unter
-              <guilabel>Variables</guilabel>, führt zwei Frames auf: oben
+              <guilabel>Variables</guilabel>, führt zwei Stackrahmen auf: oben
               <code>area</code>, darunter <code>main</code>, beide mit dem Namen
               des Programms davor
               (<computeroutput>rectangle.exe!</computeroutput>). Klicken Sie auf
@@ -1047,7 +1050,7 @@ for name in os.arguments()
         <para>Die Erweiterung findet <command>scaly</command> und
           <command>scalyls</command> über Ihren <envar>PATH</envar>, sonst dort,
           wohin das Installationsskript sie gelegt hat. Liegen sie woanders,
-          dann tragen Sie ihre Pfade unter <guimenu>Tools</guimenu> (Werkzeuge)
+          dann tragen Sie ihre Pfade unter <guimenu>Tools</guimenu> (Extras)
           &gt; <guimenuitem>Options</guimenuitem> (Optionen) &gt;
           <guimenuitem>Scaly</guimenuitem> ein.</para>
       </section>
@@ -1341,7 +1344,7 @@ for name in os.arguments()
               <filename>sums.scaly</filename> hinzu. <indexterm significance="preferred"><primary>Tests</primary></indexterm><indexterm><primary>Visual Studio</primary></indexterm>Ein Test ist eine Funktion, deren Name <code>test</code>
               ist oder mit <code>test_</code> beginnt und die keine Argumente
               nimmt und einen <code>int</code> liefert: 0, wenn der Test
-              bestanden ist, jeden anderen Wert, wenn er fehlschlägt. Der dritte
+              gelingt, jeden anderen Wert, wenn er fehlschlägt. Der dritte
               Test schlägt mit Absicht fehl:</para>
             <programlisting>function add(a: int, b: int) returns int
     a + b
@@ -1364,7 +1367,7 @@ function test_wrong() returns int
             <para>Klicken Sie auf <guibutton>Run All Tests</guibutton> (alle
               Tests ausführen), das doppelte Dreieck in der Leiste des Test
               Explorers. <code>test_add</code> und <code>test_zero</code>
-              sind bestanden und werden grün; <code>test_wrong</code> schlägt
+              gelingen und werden grün; <code>test_wrong</code> schlägt
               fehl und wird rot. Klicken Sie auf diesen Test: Im Bereich darunter steht
               <computeroutput>(answered 1)</computeroutput> (hat 1
               geliefert).</para>
@@ -1373,7 +1376,7 @@ function test_wrong() returns int
             <para>Doppelklicken Sie auf <code>test_wrong</code>, um im Editor zu
               dem Test zu gehen. Ändern Sie die <code>3</code> in
               <code>2</code>, speichern Sie und führen Sie den Test noch einmal
-              aus: Jetzt ist er bestanden.</para>
+              aus: Jetzt gelingt er.</para>
           </listitem>
         </orderedlist>
         <para>Ein Test, der das Programm abbricht, zum Beispiel mit einem Index
@@ -1424,7 +1427,7 @@ function test_wrong() returns int
     <title>Eine Rundreise durch Scaly</title>
     <para>Dieser Abschnitt führt mit kleinen, vollständigen Programmen schnell
       durch die Sprache. Wenn hier etwas nicht ganz erklärt wird, keine Sorge –
-      der Rest dieser Spezifikation behandelt jede Möglichkeit der Sprache
+      der Rest dieses Buchs behandelt jede Möglichkeit der Sprache
       ausführlich, und jeder Teil der Rundreise verweist auf das passende
       Kapitel. Jedes Programm gibt aus, was es berechnet; <code>print</code> <indexterm><primary><code>print</code> (Routine)</primary></indexterm>schreibt
       eine Zeile:</para>
@@ -1636,7 +1639,7 @@ if b.area() = 12
         <emphasis>Paket</emphasis>, und ein Paket, das jemand anderes
         geschrieben hat, ist nur eine Zeile entfernt:</para>
       <programlisting role="fragment">package json 0.1.3 "github.com/someone/json"</programlisting>
-      <para><command>scaly</command> <indexterm><primary><code>package</code> (Schlüsselwort)</primary></indexterm>holt es aus diesem git-Repository, wenn das
+      <para><command>scaly</command> <indexterm><primary><code>package</code> (Schlüsselwort)</primary></indexterm>holt es aus diesem Git-Repository, wenn das
         Programm zum ersten Mal ausgeführt, getestet oder gebaut wird; und
         <userinput>scaly install</userinput> baut die Programme, die ein solches
         Paket anbietet, und nimmt sie in Ihren <envar>PATH</envar> auf. Um
@@ -1684,7 +1687,7 @@ choose result
       (Division durch null nicht möglich) aus – die Union macht aus dem
       Fehlschlag einen Wert, den Sie behandeln müssen, und keinen Absturz, den
       Sie vergessen können.</para>
-    <para>Die Einzelheiten liefert von hier an der Rest dieser Spezifikation:
+    <para>Die Einzelheiten liefert von hier an der Rest dieses Buchs:
       die lexikalischen Regeln (<xref linkend="lexical"/>), das vollständige
       Modell der Ausdrücke (<xref linkend="expressions"/>) und das Typsystem
       (<xref linkend="types"/>) mit Generics und der Speicherverwaltung in

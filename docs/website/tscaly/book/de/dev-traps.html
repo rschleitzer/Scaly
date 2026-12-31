@@ -69,7 +69,8 @@
     ausprobiert, mit dem die Portierung gebaut wird, Scaly 0.2.38: an einer
     Datei von wenigen Zeilen, gebaut mit <b class="command">scal<span class="nb">y b</span>uild</b>, und
     zitiert ist die Meldung oder die Ausgabe, die dabei kam. Was hier über
-    den Compiler gesagt wird, gilt für diese Version. Die Dateien liegen in
+    den Compiler gesagt wird, gilt für diese Version, außer in
+    <a class="xref" href="dev-traps.html#dev-traps-bare-function">Abschnitt 6.2.6</a>: Dort ist 0.2.39 zitiert. Die Dateien liegen in
     <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/</code>, jede mit dem Befehl, der
     sie baut, und mit dem, was der Compiler geantwortet hat, und
     <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-t</span>raps</b> baut sie alle noch
@@ -122,9 +123,9 @@
       Zeile, die es vor seinem Ende geschrieben hat. Der Treiber hat eigene
       Statuswerte – 2 für eine falsche Kommandozeile, 1 für eine
       Szenariendatei, die es nicht gibt, 3 für eine, die er nicht als
-      Szenarien lesen kann –; sie gehören zu
-      <code class="filename made">tscaly_exec</code> und nicht zur
-      Laufzeit.</p>
+      Szenarien lesen kann (<a class="xref" href="user-command-line.html#user-command-line-program">Abschnitt 2.1, „Die eigenen Argumente des Programms“ im Buch <cite>Benutzerhandbuch</cite></a>) –; sie gehören zu
+      <code class="filename made">tscaly_exec</code> und nicht zum
+      Laufzeitsystem.</p>
 </section>
 <section id="dev-traps-must" class="section">
 <h2 class="title"><span class="label">6.2. </span>Was gelten muss</h2>
@@ -152,7 +153,7 @@ reserved-parameter.scaly:1:29: expected ')'</pre>
 <span class="k">let</span> <span class="k">union</span> <span class="n">2</span></code></pre>
 <pre class="screen">
 reserved-binding.scaly:2:5: expected LetBinding</pre>
-<p class="para">Die Position ist die des Wortes selbst – Spalte 29 ist das
+<p class="para">Die Position ist die des Worts selbst – Spalte 29 ist das
         <code class="code">o</code> von <code class="code">operator</code>, und bei einem Record,
         dessen Felder in eigenen Zeilen stehen, ist es die Zeile des Feldes.
         Die Regel, nach der man die Meldung liest, ist also kurz:
@@ -265,8 +266,8 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
 <section id="dev-traps-choose-arm" class="section">
 <h3 class="title"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</h3>
 <p class="para"><span id="dev-traps-choose-arm-indexterm-1" class="indexterm"></span>Ein <code class="code">choose</code>, das als Anweisung verwendet
-        wird, muss weder jeden Zweig seiner Union nennen noch ein
-        <code class="code">else</code> haben. Bei einem Wert, dessen Zweig nicht genannt
+        wird, muss weder jede Variante seiner Union nennen noch ein
+        <code class="code">else</code> haben. Bei einem Wert, dessen Variante nicht genannt
         ist, tut es nichts, und dahinter geht es weiter:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">function</span> name(u: U) <span class="k">returns</span> int
@@ -278,17 +279,17 @@ string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an
             <span class="k">return</span> <span class="n">2</span>
     <span class="n">0</span>
 }</code></pre>
-<p class="para">Bei einem dritten Zweig <code class="code">C</code> antwortet diese Funktion
+<p class="para">Bei einer dritten Variante <code class="code">C</code> antwortet diese Funktion
         mit 0, und gebaut wird sie ohne ein Wort. (Das Buch der Sprache
         verlangt ein <code class="code">else</code>, wenn nicht jede Variante genannt
         ist; der Compiler verlangt es bei dieser Form nicht.) Die Portierung
         verwendet die Form mit Absicht –
-        <code class="function">identifier_<wbr>text_of</code> nennt zwei von 190 Zweigen
+        <code class="function">identifier_<wbr>text_of</code> nennt zwei von 190 Varianten
         und antwortet für die übrigen mit einem leeren Text –; man kann vom
         Compiler also nicht verlangen, sie zu verbieten. Der Preis ist, dass
         eine Routine, die eine Art behandeln <em class="emphasis">sollte</em> und
         es nicht tut, nicht von einer zu unterscheiden ist, die diese Art zu
-        Recht übergeht: Ein neuer Zweig von <code class="classname">NodeData</code>
+        Recht übergeht: Eine neue Variante von <code class="classname">NodeData</code>
         oder <code class="classname">TypeData</code> fehlt in einer Routine, und die
         Routine antwortet mit ihrer Vorgabe. Wäre die Vorgabe eine falsche
         Antwort und nicht einfach „nichts“, endet die Routine mit einem
@@ -320,9 +321,9 @@ print <span class="s">"n is `n`"</span></code></pre>
 bare-function.scaly:5:1: error: 'ready' is a function and stands here without its tuple - a call takes it: 'ready()', and its address is '&#38;ready'</pre>
 <p class="para">(‚ready‘ ist eine Funktion und steht hier ohne ihr Tupel; zu einem
         Aufruf gehört es: ‚ready()‘.) Dasselbe gilt innerhalb eines Records
-        für ein Member, das bloß beim Namen genannt wird
+        für einen Member, der bloß beim Namen genannt wird
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>), für
-        eines, das über seinen Empfänger genannt wird
+        einen, der über seinen Empfänger genannt wird
         (<code class="code">if this.ready</code>, <code class="code">if b.ready</code>), und für eine
         Routine eines Records, die über den Record genannt wird
         (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>), mit
@@ -390,7 +391,7 @@ Scaly: null unwrapped as ref in main</pre>
 <section id="dev-traps-put" class="section">
 <h3 class="title"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</h3>
 <p class="para"><span id="dev-traps-put-indexterm-1" class="indexterm"></span>In Go führt <code class="code">s[i] = v</code> jenseits der Länge zur
-        Panik; <code class="code">append</code> lässt das Slice wachsen. Beim
+        Panik; <code class="code">append</code> lässt den Slice wachsen. Beim
         <code class="classname">Array</code> der Standardbibliothek ist es ebenso:
         <code class="methodname">add</code> lässt es wachsen,
         <code class="methodname">put</code> nicht, und ein
@@ -419,8 +420,8 @@ Array.put: index out of bounds (index 3, length 1)</pre>
 <code class="language-go"><span class="c">// Force reallocation if anything is ever appended to declarations</span>
 result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.Declarations):len(symbol.Declarations)]</code></pre>
 <p class="para">Ein Slice von Go, dessen Kapazität auf seine Länge begrenzt ist,
-        wird vom ersten <code class="code">append</code> kopiert; bis dahin wird es
-        gemeinsam verwendet. Die Portierung hat kein solches Slice. Eine als
+        wird vom ersten <code class="code">append</code> kopiert; bis dahin wird er
+        gemeinsam verwendet. Die Portierung hat keinen solchen Slice. Eine als
         Referenz gehaltene Liste, die zugewiesen wird, bleibt für immer
         gemeinsam, und ein <code class="methodname">add</code> an die Liste des
         Klons ist auch ein <code class="methodname">add</code> an die Liste des
@@ -435,7 +436,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         der Bibliothek und bleiben dort für die nächste Einheit. Eine
         Einheit, die richtig ist, wenn sie allein läuft, kann dann in einem
         Stapel hinter einer anderen falsch sein. Immer wenn eine Einheit
-        allein besteht und in der Suite fehlschlägt, wurde in etwas
+        allein gelingt und in der Suite fehlschlägt, wurde in etwas
         geschrieben, was den Einheiten gemeinsam ist.</p>
 </section>
 <section id="dev-traps-one-predicate" class="section">
@@ -456,7 +457,9 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         Kreis von Aufrufern erreichbar ist, und aus der anderen Routine wird
         ein Aufruf davon: <code class="methodname">Parser<wbr>.is_<wbr>import_call</code> ist eine
         einzige Zeile, die
-        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code> aufruft.</p>
+        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code> aufruft. Welche Namen
+        ein Record zweimal hat, listet ein Skript auf
+        (<a class="xref" href="dev-base.html#dev-base-dup">Abschnitt 7.8.21</a>).</p>
 </section>
 <section id="dev-traps-door" class="section">
 <h3 class="title"><span class="label">6.2.12. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</h3>
@@ -471,7 +474,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         vollständige. Wer die rohe Tabelle liest, wo die Referenz die
         Routine aufruft, schreibt etwas, das sich kompilieren lässt und für
         jedes Symbol ohne spät gebundene Member richtig ist; bei einem
-        Interface, dessen einziges Member einen berechneten Namen hat, ist
+        Interface, dessen einziger Member einen berechneten Namen hat, ist
         die rohe Tabelle leer (den Fall beschreibt der Kommentar über
         <code class="methodname">Checker<wbr>.get_<wbr>members_<wbr>of_<wbr>symbol</code>). Die
         Portierung einer Zeile ruft die Portierung der Funktion auf, die
@@ -576,12 +579,12 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">this.</code> vor einem Member, das ohne <code class="code">this</code> deklariert ist</dt>
+<dt class="term"><code class="code">this.</code> vor einem Member, der ohne <code class="code">this</code> deklariert ist</dt>
 <dd class="listitem"><p class="para"><samp class="computeroutput">wrong number of arguments for
           twice: got 1, expected 0 (the receiver fills the first
           parameter of a member that does not declare
           this)</samp> (falsche Anzahl von Argumenten: Der
-          Empfänger füllt den ersten Parameter). Ein solches Member wird
+          Empfänger füllt den ersten Parameter). Ein solcher Member wird
           mit seinem bloßen Namen aufgerufen oder mit dem Namen seines
           Records davor.</p>
 </dd>
@@ -622,7 +625,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term">Eine Zuweisung in die Bindung eines <code class="code">when</code></dt>
+<dt class="term">Ein Ablegen in der Bindung eines <code class="code">when</code></dt>
 <dd class="listitem"><p class="para">Wird abgelehnt, und die Meldung nennt die Abhilfe
           (<a class="xref" href="dev-port.html#dev-port-payload">Abschnitt 4.3.2</a>).</p>
 </dd>
@@ -639,8 +642,8 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 </section>
 <section id="dev-traps-tests" class="section">
 <h2 class="title"><span class="label">6.4. </span>Was eine Falle findet</h2>
-<p class="para">Die Fehler des vorigen Abschnitts findet der Compiler. Die
-      Laufzeit findet das Auspacken eines null und das Schreiben hinter das
+<p class="para">Die Fehler des vorigen Abschnitts findet der Compiler. Das
+      Laufzeitsystem findet das Auspacken eines null und das Schreiben hinter das
       Ende, bei der Eingabe, die dorthin gelangt, mit einer Zeile, die den
       Fehler nennt. Die Maßstäbe aus <a class="xref" href="dev-testing.html">Kapitel 3</a> finden
       eine falsche Antwort, wenn sie ändert, was ein Durchgang für eine

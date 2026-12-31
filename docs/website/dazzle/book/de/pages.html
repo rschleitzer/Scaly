@@ -542,7 +542,7 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       enden; dafür sorgt <code class="literal">(balance? #t)</code>. Darunter folgt
       über die ganze Satzbreite der Titel des nächsten Kapitels, und unter
       ihm beginnt ein neuer Spaltensatz.</p>
-<p class="para">Ein Absatz mit <code class="literal">break-<wbr>before: 'column</code> beginnt die
+<p class="para"><span id="pages-columns-indexterm-7" class="indexterm"></span>Ein Absatz mit <code class="literal">break-<wbr>before: 'column</code> beginnt die
       nächste Spalte. Ein Spaltensatz darf nicht in einem anderen stehen,
       auch nicht in einer Tabellenzelle, einer Kopf- oder einer Fußzeile.
       Und für Tabellen ist er nicht der richtige Ort: Ist eine Tabelle
@@ -571,18 +571,18 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-7" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
 <dd class="listitem"><p class="para">die Anzahl der Spalten. Sie sind gleich breit und füllen
             zusammen die Satzbreite.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
 <dd class="listitem"><p class="para">der Zwischenraum zwischen zwei Spalten.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-10" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
 <dd class="listitem"><p class="para">Mit <code class="literal">#t</code> enden die Spalten auf der letzten
             Seite der Seitenfolge etwa auf gleicher Höhe.</p>
 </dd>
@@ -634,7 +634,7 @@ page
       gehen über die ganze Seite und stehen auf jeder Seite einmal; dasselbe
       gilt für Fußnoten, die in den Spalten aufgerufen werden
       (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>).</p>
-<p class="para"><span id="pages-columns-indexterm-10" class="indexterm"></span>Was ein Stylesheet zusammenhält
+<p class="para"><span id="pages-columns-indexterm-11" class="indexterm"></span>Was ein Stylesheet zusammenhält
       (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>), geht dem Spaltenausgleich vor.
       Halbiert man, was übrig ist, so ergibt das nicht immer eine Höhe, auf
       der die Spalten enden können: Eine Überschrift, die beim nächsten
@@ -656,7 +656,7 @@ page
       <code class="literal">balance-<wbr>columns?</code> machen aus einer abgesetzten
       Gruppe einen Spaltensatz, ohne Modell und an jeder Stelle einer
       einspaltigen Seitenfolge
-      (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>).<span id="pages-columns-indexterm-11" class="indexterm"></span></p>
+      (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>).<span id="pages-columns-indexterm-12" class="indexterm"></span></p>
 </section>
 <section id="pages-areas" class="section">
 <h2 class="title"><span class="label">18.5. </span>Flächen fester Größe</h2>
@@ -815,9 +815,11 @@ status 1</pre>
 <p class="para"><span id="pages-fit-indexterm-3" class="indexterm"></span>Ein Programm, das dazzle aufruft, um ein PDF zu erzeugen, sollte
       deshalb den Exit-Status prüfen und nicht, ob eine Datei entstanden
       ist. Ein Lauf, der mit 0 endet, hat alles gesetzt, was ihm übergeben
-      wurde.</p>
+      wurde, ausgenommen ein Bild, mit dem er nichts anfangen konnte
+      (<a class="xref" href="graphics.html#graphics-external">Abschnitt 22.1</a>).</p>
 <p class="para">Zu <em class="emphasis">breiter</em> Inhalt wird nicht gemeldet: Ein
-      Wort, das länger ist als die Satzbreite, oder eine Zeile eines
+      Wort, das länger ist als die Satzbreite, wird am Ende der Zeile umbrochen
+      (<a class="xref" href="paragraphs.html#paragraphs-whitespace">Abschnitt 17.6</a>), und eine Zeile eines
       Absatzes mit <code class="literal">lines: 'asis</code> läuft über den Rand
       hinaus.</p>
 </section>

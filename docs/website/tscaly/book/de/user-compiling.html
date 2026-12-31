@@ -285,8 +285,9 @@ $ python3 ../lib/scenario.py run js -p .
 == scenario, step 0
 exit status: DiagnosticsPresent_OutputsSkipped
 error TS5081: Cannot find a tsconfig.json file at the current directory: /home/src/workspaces/project/tsconfig.json.</pre>
-<p class="para"><span id="user-compiling-config-indexterm-3" class="indexterm"></span>Beim Lesen einer Konfigurationsdatei kann die Portierung auch
-      anhalten, statt zu antworten. Der Treiber hat dafür drei Kennungen:
+<p class="para"><span id="user-compiling-config-indexterm-3" class="indexterm"></span><span id="user-compiling-config-indexterm-4" class="indexterm"></span><span id="user-compiling-config-indexterm-5" class="indexterm"></span>Beim Lesen einer Konfigurationsdatei kann die Portierung auch
+      anhalten, statt zu antworten (<a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Abschnitt 4.7</a>).
+      Der Treiber hat dafür drei Kennungen:
       <code class="literal">tsconfig-<wbr>json-<wbr>parse</code>, wenn der Parser der
       Portierung in der Datei auf etwas trifft, was er nicht kann;
       <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code>, wenn die mit
@@ -934,7 +935,7 @@ src/stock.ts(9,40): error TS2339: Property 'sort' does not exist on type 'readon
 <p class="para"><span id="user-compiling-libraries-indexterm-5" class="indexterm"></span>Die echten Bibliotheken liegen nicht im Repository der
       Portierung. Sie sind Dateien des Originals,
       <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs</code> in der
-      Referenz, und die ist da, sobald ihr Submodul geholt ist (<a class="xref" href="install-suite.html">Kapitel 4, „Die Suite ausführen“ im Buch <cite>Installation</cite></a>). Ein Szenario nimmt sie mit je einer
+      Referenz, und die ist da, sobald ihr Submodul geholt ist (<a class="xref" href="install-suite.html#install-suite-reference">Abschnitt 4.1, „Die Referenz“ im Buch <cite>Installation</cite></a>). Ein Szenario nimmt sie mit je einer
       Zeile <code class="literal">file<span class="nb">-a</span>s</code> auf, unter dem Pfad des
       Bibliotheksverzeichnisses; mit <code class="option"><span class="nb">--b</span>undled</code> schreibt das
       Skript des Buchs diese Zeilen. Mit ihnen hat dasselbe Programm
@@ -1036,8 +1037,8 @@ Found 1 error in src/stock.ts^[[90m:4^[[0m
       Escape-Zeichen der Farben als <code class="literal">^[</code> (<a class="xref" href="user-diagnostics.html#user-diagnostics-formats">Abschnitt 4.1</a>). Das Szenario selbst enthält
       die Pfade dieses Rechners und taugt nur dort, wo es entstanden ist:
       Es nennt die Bibliotheken dort, wo die Referenz liegt, und eine
-      Datei, die nicht mehr dort liegt, wo das Szenario es sagt, gilt ohne
-      ein Wort als leere Datei. Beides wurde ausprobiert: Sind die
+      Datei, die nicht mehr dort liegt, wo das Szenario es sagt, gilt
+      stillschweigend als leere Datei. Beides wurde ausprobiert: Sind die
       Bibliotheken verschoben, findet die Kompilierung kein
       <code class="literal">Array</code> – es kommen die zehn Fehler eines
       Szenarios ohne Bibliotheken –, und ist das Projekt verschoben,
@@ -1157,7 +1158,7 @@ exit status: Success
       Aufzeichnung nennt; und wenn eine Datei neuer ist als die
       Aufzeichnung – es sei denn, die Aufzeichnung enthält in einem
       Projekt mit <code class="option">incremental</code> oder
-      <code class="option">composite</code> den Hash des Textes, den die Datei noch
+      <code class="option">composite</code> den Hash des Texts, den die Datei noch
       immer hat. Ein Projekt ohne diese beiden Optionen wird auch dann
       gebaut, wenn eine seiner Ausgabedateien fehlt oder älter ist als
       seine neueste Quelle. Danach werden die Projekte betrachtet, auf
@@ -1267,7 +1268,7 @@ exit status: Success
       schreibt nichts, nicht einmal die Aufzeichnung. Der zweite schreibt
       beide Dateien noch einmal, obwohl nur eine geändert wurde. Die
       Aufzeichnung einer ersten Kompilierung enthält als Signatur einer
-      Datei den Hash ihres Textes; erst eine spätere Kompilierung bildet
+      Datei den Hash ihres Texts; erst eine spätere Kompilierung bildet
       die Signatur einer geänderten Datei aus deren Deklarationen
       (<code class="methodname">AffectedFilesHandler<wbr>.update_<wbr>shape_<wbr>signature</code>),
       und erst von da an bleibt eine Änderung, die die Deklarationen lässt,
@@ -1305,7 +1306,7 @@ b.ts(2,22): error TS2362: The left-hand side of an arithmetic operation must be 
       stellt sie zusammen). Für ein Projekt mit
       <code class="option">incremental</code> oder <code class="option">composite</code> nennt
       sie die Ausgangsdateien und jede Datei des Programms mit einem Hash
-      ihres Textes, die Optionen, welche Datei auf welche verweist, und,
+      ihres Texts, die Optionen, welche Datei auf welche verweist, und,
       soweit vorhanden, die Diagnosen jeder Datei und was noch zu erzeugen
       ist. Hinter jedem Hash steht der Text der Datei selbst: So schreibt
       die Referenz eine Aufzeichnung, wenn sie getestet wird (das letzte
@@ -1395,7 +1396,7 @@ export const answer = 43;</pre>
       zuliebe im Befehl: Ohne diese Option beginnen die beiden Meldungen,
       mit denen eine Kompilierung anfängt – die erste, die hier zu sehen
       ist, und <code class="literal">File change detected</code> (Dateiänderung
-      erkannt) –, mit den drei Steuerfolgen, die ein Terminal löschen,
+      erkannt) –, mit den drei Escape-Sequenzen, die ein Terminal löschen,
       und das auch im einfachen Format (<code class="option"><span class="nb">--d</span>iagnostics</code> und
       <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> halten sie ebenfalls
       fern):</p>
@@ -1484,7 +1485,7 @@ $ python3 ../lib/scenario.py run modules main.ts --traceResolution --noEmit | gr
 Module resolution kind is not specified, using 'Bundler'.
 Resolving in CJS mode with conditions 'import', 'types'.
 ...</pre>
-<p class="para"><code class="option"><span class="nb">--g</span>enerateTrace</code> mit einem Verzeichnis schreibt
+<p class="para"><span id="user-compiling-statistics-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--g</span>enerateTrace</code> mit einem Verzeichnis schreibt
       drei Dateien mit Ereignissen und Typen in den Baum. In einer
       inkrementellen Kompilierung, in einer überwachenden und in einem
       Build hält die Option an, mit der Kennung <code class="literal">generate-<wbr>trace</code>;

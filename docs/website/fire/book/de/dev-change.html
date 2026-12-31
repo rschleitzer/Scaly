@@ -190,8 +190,9 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
         umgegangen wird, was der C#-Server tut, aber nicht soll, steht in
         <a class="xref" href="dev-upstream.html">Kapitel 5</a>. In beiden Fällen wird die
         C#-Seite mit <code class="filename">upstream/<wbr>fire.sh</code> und
-        <b class="command">dotne<span class="nb">t b</span>uild</b> erzeugt und gebaut, und die
-        Betreffzeile des Commits beginnt mit <code class="literal">C#:</code>
+        <b class="command">dotne<span class="nb">t b</span>uild</b> erzeugt und gebaut. Die
+        Betreffzeile des Commits beginnt bei der ersten Art mit
+        <code class="literal">C#:</code> und enthält bei der zweiten „both servers“
         (<a class="xref" href="dev-change.html#dev-change-commit">Abschnitt 12.5</a>).</p>
 </section>
 <section id="dev-change-kinds-model" class="section">
@@ -237,7 +238,7 @@ tools/pin-model.sh --check</code></pre>
         <code class="filename">tools/<wbr>variants/</code> mit einem Skript, das aus
         dem Modell des Quellbaums ein anderes macht, und mit den
         Schritten, die an beide Server gehen
-        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+        (<a class="xref" href="dev-testing.html#dev-testing-variant">Abschnitt 3.7</a>).</p>
 </section>
 <section id="dev-change-kinds-tool" class="section">
 <h3 class="title"><span class="label">12.1.6. </span>Ein Werkzeug, die Dokumentation, diese Bücher</h3>
@@ -595,7 +596,7 @@ C#: one repository for the three databases</pre>
         Server. Die Änderung, die das Verhalten bringt, bringt
         also auch die Zeilen mit, dazu die Testvorlagen, die sie
         brauchen, und der Zählwert im README ändert sich
-        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+        (<a class="xref" href="dev-testing.html#dev-testing-adding">Abschnitt 3.4.3</a>).</p>
 </section>
 <section id="dev-change-both-sides" class="section">
 <h3 class="title"><span class="label">12.7.3. </span>Was die beiden Server gleich sagen, wird auf beiden Seiten zugleich geändert</h3>
@@ -717,8 +718,9 @@ C#: one repository for the three databases</pre>
         Die übrigen stehen in
         <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>,
         <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>,
-        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> und
-        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code>.
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>,
+        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code> und
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client<wbr>.scaly</code>.
         Dasselbe gilt für die Zeilen, die die Pakete der Installation
         verlangen, wenn eine neuere Toolchain die Mindestversion werden
         soll. Eine vergessene Stelle zeigt sich beim nächsten Build, aber

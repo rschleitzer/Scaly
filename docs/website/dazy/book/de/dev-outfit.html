@@ -41,7 +41,7 @@
 <li class="section"><a href="dev-outfit.html#dev-outfit-two-readers"><span class="label">23.5.3. </span>Zwei Leser des Stempels sagen dasselbe</a></li>
 <li class="section"><a href="dev-outfit.html#dev-outfit-changed-left"><span class="label">23.5.4. </span>Eine geänderte Kopie bleibt, wie sie ist</a></li>
 <li class="section"><a href="dev-outfit.html#dev-outfit-stamp-last"><span class="label">23.5.5. </span>Der Stempel wird zuletzt geschrieben, und eine halb geschriebene Kopie ist keine geänderte</a></li>
-<li class="section"><a href="dev-outfit.html#dev-outfit-no-route"><span class="label">23.5.6. </span>Die Seite schreibt mit den Händen, die der Server hat</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-no-route"><span class="label">23.5.6. </span>Die Seite schreibt mit den Mitteln, die der Server hat</a></li>
 <li class="section"><a href="dev-outfit.html#dev-outfit-catalogue"><span class="label">23.5.7. </span>Der Katalog nennt den Dokumenttyp und keine Deklaration</a></li>
 <li class="section"><a href="dev-outfit.html#dev-outfit-top"><span class="label">23.5.8. </span>Ein Buch wird auf der obersten Ebene seines Verzeichnisses begonnen</a></li>
 <li class="section"><a href="dev-outfit.html#dev-outfit-derived"><span class="label">23.5.9. </span>Was die Seite einer Kopie entnimmt, wird bei jedem Öffnen abgeleitet</a></li>
@@ -459,7 +459,7 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
         <code class="filename">tests/<wbr>outfit.mjs</code>.</p>
 </section>
 <section id="dev-outfit-no-route" class="section">
-<h3 class="title"><span class="label">23.5.6. </span>Die Seite schreibt mit den Händen, die der Server hat</h3>
+<h3 class="title"><span class="label">23.5.6. </span>Die Seite schreibt mit den Mitteln, die der Server hat</h3>
 <p class="para"><span id="dev-outfit-no-route-indexterm-1" class="indexterm"></span>Die Seite schreibt eine Ausstattung mit den beiden Aufrufen, die
         sie für jede Datei eines geöffneten Verzeichnisses hat:
         <code class="methodname">Desk.write</code> für eine Datei, die da ist,
@@ -490,7 +490,7 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
         Dokument, wird der Katalog der Kopie gelesen, und ein Dokument,
         das seinen Dokumenttyp allein mit dem öffentlichen Bezeichner
         nennt, wird gesetzt.</p>
-<p class="para">Ein Kommentar in einem Katalog steht zwischen zwei Paaren von
+<p class="para"><span id="dev-outfit-catalogue-indexterm-2" class="indexterm"></span>Ein Kommentar in einem Katalog steht zwischen zwei Paaren von
         Bindestrichen und endet beim nächsten Paar; der Kommentar am Kopf
         der Datei enthält deshalb keine zwei Bindestriche. Was der
         Katalog nicht haben darf, ist ein Eintrag
@@ -507,7 +507,7 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
         an, wie das README es sagt, setzt es mit seinem Stylesheet an
         drei Stellen und mit <code class="option"><span class="nb">-c</span></code> und schreibt dann einen
         solchen Katalog neben das Stylesheet, um zu sehen, dass die
-        Satzmaschine anhält, wie das README warnt.</p>
+        Satzmaschine anhält, wovor das README warnt.</p>
 </section>
 <section id="dev-outfit-top" class="section">
 <h3 class="title"><span class="label">23.5.8. </span>Ein Buch wird auf der obersten Ebene seines Verzeichnisses begonnen</h3>

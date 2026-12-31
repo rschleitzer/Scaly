@@ -262,7 +262,7 @@ next-version: tscaly 0.2.0 -&#62; 0.2.1 (packages/tscaly/0.2.1; 47 files named t
 next: tscaly 0.2.0 -&#62; 0.2.1 (packages/tscaly/0.2.1; 32 files named the old directory)
   0.2.0 was not published: this is a renumbering.
   Next: look at the diff, run the tests, commit.</pre>
-<p class="para">The tool's command renames the directory too, and rewrites
+<p class="para"><span id="dev-release-next-indexterm-3" class="indexterm"></span>The tool's command renames the directory too, and rewrites
       what names the old DIRECTORY: the build command in
       <code class="filename">README.md</code>, the scripts of the suite that
       have the path in a variable,
@@ -424,7 +424,8 @@ Error: "<var class="replaceable">source</var>" has no package scaly 0.1.0 - no d
         the head of
         <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code>
         names this as the case in which an unpublished version is
-        renumbered. A number that overstates is allowed and costs the
+        renumbered. A version of a new line may change anything, so it is
+        not compared, only compiled. A number that overstates is allowed and costs the
         users: a new line is a new package to every build that has the
         old one.</p>
 </section>

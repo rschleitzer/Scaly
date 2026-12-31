@@ -467,7 +467,7 @@
 <li class="listitem"><p class="para">If the schema was made in this start
           (<code class="function">database_<wbr>is_<wbr>fresh</code>), the seed data is put
           in (<code class="function">seed_load</code>,
-          <a class="xref" href="dev-interactions.html">Chapter 8</a>).</p>
+          <a class="xref" href="dev-interactions.html#dev-interactions-seed">Section 8.9</a>).</p>
 </li>
 </ol>
 </div>
@@ -753,7 +753,8 @@ Database version 5.0.2 is newer than software version 5.0.0</pre>
       <code class="literal">Binary</code> is no base64),
       <code class="constant">REFUSED</code> and <code class="constant">BROKEN</code> (a
       search upstream refuses, or fails on; <code class="constant">REFUSED</code>
-      also a search parameter the type has not).</p>
+      also a search parameter the type has not, and the bound of a purge
+      that cannot be read).</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1389,7 +1390,7 @@ Now listening on: http://localhost:<var class="replaceable">port</var></pre>
 </section>
 <section id="dev-storage-locked" class="section">
 <h3 class="title"><span class="label">9.9.7. </span>An update and a delete look at the current version with the row locked</h3>
-<p class="para"><code class="function">lock_current</code> is the first statement of
+<p class="para"><span id="dev-storage-locked-indexterm-1" class="indexterm"></span><code class="function">lock_current</code> is the first statement of
         an update, a delete and a rollback, inside the transaction. The
         next version is the one it read and one more, and
         <code class="literal">If<span class="nb">-M</span>atch</code> is compared with what it read. Read
@@ -1525,7 +1526,7 @@ Now listening on: http://localhost:<var class="replaceable">port</var></pre>
 </section>
 <section id="dev-storage-unbuilt-actions" class="section">
 <h3 class="title"><span class="label">9.9.13. </span>An upgrade action the server cannot do fails the step by its name</h3>
-<p class="para">The generator writes <code class="literal">applybundle</code> and
+<p class="para"><span id="dev-storage-unbuilt-actions-indexterm-1" class="indexterm"></span>The generator writes <code class="literal">applybundle</code> and
         <code class="literal">datamigration</code> into a step's record though the
         runtime does neither, and <code class="function">upgrade_step</code>
         prints which one it met and fails. That is on purpose. Left out

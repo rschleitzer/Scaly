@@ -303,7 +303,7 @@
       dauerte das bei einem Tastendruck in der größten von ihnen zwölf
       Millisekunden, auf dem Rechner, auf dem dieses Kapitel geschrieben
       wurde.</p>
-<p class="para">Was ein Problem ist und wie schwer es wiegt, richtet sich nach
+<p class="para"><span id="dev-lsp-message-indexterm-2" class="indexterm"></span>Was ein Problem ist und wie schwer es wiegt, richtet sich nach
       der Satzmaschine (<a class="xref" href="dev-lsp.html#dev-lsp-no-false-error">Abschnitt 18.8.6</a>). Die
       Schweregrade sind die des Protokolls: 1 ein Fehler, 2 eine Warnung,
       3 eine Information, 4 ein Hinweis. Jedes Problem hat einen
@@ -311,7 +311,7 @@
       <code class="literal">unknown-<wbr>class</code> oder
       <code class="literal">markup-<wbr>in-<wbr>string</code>, an dem die Korrekturen und die
       Tests es erkennen.</p>
-<p class="para">Zwei Anfragen sind dem Server eigen, im Programm wie im
+<p class="para"><span id="dev-lsp-message-indexterm-3" class="indexterm"></span>Zwei Anfragen sind dem Server eigen, im Programm wie im
       Modul. <code class="literal">dsssl/<wbr>files</code> liefert die Dateien der
       Spezifikation, zu der eine Datei gehört, die Hauptdatei zuerst.
       <code class="literal">dsssl/<wbr>rules</code> liefert die Stellen der Regeln, die
@@ -824,7 +824,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         gehören nicht zum Repository, und ohne sie wird dieser Teil
         namentlich übersprungen). Bei diesen Stylesheets lässt die Suite
         keinen Fehler und überhaupt keine Warnung zu, außer den
-        Warnungen in ihrer Liste <code class="constant">TRUE</code>, die auf sie
+        Warnungen in ihrer Liste <code class="constant">TRUE</code>, die dort
         wirklich zutreffen. Außerdem prüft sie zwei Zeiten:
         zwei Sekunden für das Öffnen der Spezifikation, eine
         Viertelsekunde für einen Tastendruck.</p>
@@ -856,7 +856,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
 <h3 class="title"><span class="label">18.8.8. </span>Was von einer Datei aufbewahrt wird, liegt auf der Speicherseite dieser Datei</h3>
 <p class="para"><span id="dev-lsp-file-page-indexterm-1" class="indexterm"></span>Der Server läuft so lange wie der Editor, und bei jedem
         Tastendruck wird eine Datei neu gelesen. In Scaly wird Speicher
-        regionsweise freigegeben, und darauf sind die Regionen des
+        regionsweise freigegeben (<a class="xref" href="dev-port.html#dev-port-memory">Abschnitt 4.5</a>), und darauf sind die Regionen des
         Servers angelegt: <code class="methodname">study.file</code> legt jedes
         Mal, wenn eine Datei gelesen wird, eine eigene Speicherseite an,
         und alles, was dabei entsteht, liegt darauf: der Text, die Tokens,
@@ -933,7 +933,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         Anfrage des Servers, wie es mit <code class="literal">dsssl/<wbr>files</code> und
         <code class="literal">dsssl/<wbr>rules</code> geschehen ist, und das Programm
         beantwortet sie ebenfalls. Das sichert
-        <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>: Das Skript führt die
+        <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>: Das Skript führt vier
         Suiten des Programms mit dem Modul aus, und zwar mit demselben
         Client, denn <code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code> spricht mit
         einem Programm, dessen Name auf
@@ -992,12 +992,12 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         ein Paket für sich deklariert. Was es auf drei Systemen unter
         einem Namen gibt, kann auf einem davon eine Inline-Funktion einer
         Header-Datei sein und gar kein Symbol. Aus diesem Grund nimmt der
-        Server die Zeit von der Laufzeitbibliothek
+        Server die Zeit vom Laufzeitsystem
         (<code class="function">scaly_<wbr>eio_<wbr>now_ns</code>). Was ein Paket unter
         Windows von der C-Bibliothek verlangt, lässt sich auch ohne einen
         Windows-Rechner ablesen: Ein Build für dieses Zielsystem auf einem
         anderen System kompiliert jedes Paket zu Objektdateien, bevor er
-        an den C-Quellen der Laufzeitbibliothek abbricht, und die
+        an den C-Quellen des Laufzeitsystems abbricht, und die
         undefinierten Namen dieser Objektdateien, abzüglich derer der
         Sprache selbst, sind die Liste.</p>
 <pre class="programlisting">
@@ -1224,7 +1224,8 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <section id="dev-lsp-left" class="section">
 <h2 class="title"><span class="label">18.9. </span>Was noch offen ist</h2>
 <p class="para">Was der Server nicht tut, steht im README unter „In an editor“
-      (In einem Editor), und diese Liste ist maßgeblich. Vier Punkte,
+      (In einem Editor), und diese Liste ist maßgeblich; das Benutzerhandbuch
+      hat eine eigene (<a class="xref" href="language-server.html#language-server-limits">Abschnitt 38.12, „Was der Server nicht tut“ im Buch <cite>Benutzerhandbuch</cite></a>). Vier Punkte,
       teils daraus, teils darüber hinaus, begegnen einem Entwickler
       zuerst. Der Server weiß nicht, für welches Backend ein Stylesheet
       geschrieben ist: Was mit einem Backend eine Erweiterung ist und mit

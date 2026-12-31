@@ -86,7 +86,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term">PostScript-Umrisse</dt>
-<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-4" class="indexterm"></span>Eine OpenType-Schrift mit PostScript-Umrissen (ihre Datei beginnt
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-4" class="indexterm"></span><span id="ref-fonts-given-indexterm-5" class="indexterm"></span>Eine OpenType-Schrift mit PostScript-Umrissen (ihre Datei beginnt
             mit <code class="literal">OTTO</code> und hat eine Tabelle namens CFF)
             wird vollständig eingebettet, als unveränderte Datei und unter
             ihrem bloßen Namen. Eine Datei, die eine solche
@@ -98,7 +98,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term">Eine Schriftsammlung</dt>
-<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-5" class="indexterm"></span>Aus einer Datei, die mehrere Schriften enthält
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-6" class="indexterm"></span>Aus einer Datei, die mehrere Schriften enthält
             (<code class="filename made">.ttc</code>), wird die erste
             genommen. Hat sie TrueType-Umrisse, wird eine Teilschrift von
             ihr eingebettet wie von jeder solchen Schrift; hat sie
@@ -144,8 +144,8 @@
           ist die Schrift die erste einer Sammlung, sind ihre Tabellen
           zusammen nicht länger als die Sammlung. Eine abgeschnittene
           Schriftdatei wird also abgelehnt, es sei denn, es ist eine
-          TrueType-Schrift, der nur Teile solcher Tabellen fehlen, auf die
-          das Paket verzichten kann, etwa der Namen oder der
+          TrueType-Schrift, der nur Teile von Tabellen fehlen, auf die das
+          Paket verzichten kann, etwa von denen für die Namen oder für die
           Unterschneidung.</p>
 </li>
 <li class="listitem"><p class="para">Sie zählt mindestens eine Glyphe und gibt an, wie viele ihrer
@@ -161,7 +161,7 @@
 </li>
 </ul>
 </div>
-<p class="para">Eine variable Schrift mit TrueType-Umrissen wird mit der einen
+<p class="para"><span id="ref-fonts-refused-indexterm-3" class="indexterm"></span>Eine variable Schrift mit TrueType-Umrissen wird mit der einen
       Gestaltung angenommen, die in ihren gewöhnlichen Tabellen steht; ihre
       Achsen werden nicht gelesen.</p>
 <p class="para">Die Umrisse selbst werden nicht untersucht: Eine Schrift, deren
@@ -174,9 +174,8 @@
       einer beschädigten, die für viele Glyphen denselben langen Umriss
       angibt, werden die Glyphen, die darüber hinausgingen, leer
       geschrieben. So kann eine kleine Schriftdatei kein großes Dokument
-      erzwingen: Eingebettet wird von ihr höchstens ein paarmal so viel, wie
-      sie lang ist, und dazu vier Bytes für jede Glyphe, die sie
-      zählt.</p>
+      erzwingen: Eingebettet wird von ihr höchstens ein kleines Vielfaches
+      ihrer Länge, dazu vier Bytes für jede Glyphe, die sie zählt.</p>
 </section>
 <section id="ref-fonts-text" class="section">
 <h2 class="title"><span class="label">12.4. </span>Ein Zeichen ist seine Glyphe</h2>

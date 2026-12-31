@@ -86,7 +86,7 @@ usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
       Standardbibliothek dagegen in der Installation. Deshalb wird der
       Befehl auf der obersten Ebene des Klons eingegeben.</p>
 <p class="para">Mit <code class="option"><span class="nb">--r</span>elease</code> entsteht das Programm optimiert,
-      als eine Einheit aus Programm, Paketen und Laufzeit; ohne diese
+      als eine Einheit aus Programm, Paketen und Laufzeitsystem; ohne diese
       Option ist der Build ein Debug-Build, der denen nützt, die die
       Portierung ändern (<a class="xref" href="dev-building.html">Kapitel 2, „tscaly bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).
       <code class="option"><span class="nb">-o</span></code> benennt das Programm;
@@ -224,7 +224,7 @@ usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
       <code class="filename made">.scaly/<wbr>cache</code> des
       Benutzerverzeichnisses oder in dem Verzeichnis, das
       <code class="envar">SCALY_<wbr>CACHE</code> nennt. Die Namen der Dateien dort
-      bestehen aus einem Paket, seiner Version und einem Schlüssel:</p>
+      bestehen aus dem Namen eines Pakets, seiner Version und einem Schlüssel:</p>
 <pre class="screen">
 tsbase-0.1.0-61c63deaecf4438d.iface
 tsbase-0.1.0-8a8f630ea47cb1ab.bc
@@ -276,7 +276,7 @@ tsdriver-0.1.0-a8295ba30ed39620.iface</pre>
       ein Teil des Compilers aus einer Datei gemacht hat – die Token, den
       Baum, das JSDoc, die Symbole, den Kontrollfluss, die Typen oder all
       das zugleich –, oder beantwortet eine kleine Frage zu Zahlen, zu den
-      Namen von Literaltypen, zu Hashwerten oder zu Pfaden, damit die
+      Namen von Literaltypen, zu Hashes oder zu Pfaden, damit die
       Suite die Ausgabe an der Antwort des Originals prüfen kann. Die
       Programme, die die Suite ausführt, baut sie selbst (<a class="xref" href="install-suite.html#install-suite-order">Abschnitt 4.2</a>); wer TypeScript kompilieren will,
       braucht keines davon. Die Suite, zu der sie gehören, beschreibt

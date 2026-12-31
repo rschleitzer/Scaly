@@ -25,7 +25,7 @@
     <varlistentry>
       <term><filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename></term>
       <listitem>
-        <para>Der Namensraum <classname>Modeler</classname>: der Gang durch
+        <para>Der Namensraum <classname>Modeler</classname>: der Durchlauf durch
           die Syntax, das Laden von Modulen und Paketen, die Wahl von
           Version und Verzeichnis eines Pakets und das Lesen der
           Schnittstelle eines Pakets aus dem Cache.</para>
@@ -255,7 +255,7 @@
       den Plan und lehnt eine private Routine ab, die zugleich nach C
       exportiert wird; der Emitter gibt einer privaten Funktion interne
       Linkage (<xref linkend="dev-emitter"/>).</para>
-    <para>Meistens ist der Gang durch die Syntax eine bloße Übertragung. An
+    <para>Meistens ist der Durchlauf durch die Syntax eine bloße Übertragung. An
       einigen Stellen schreibt der Modeler aber etwas, das in dieser Form
       nicht im Quelltext stand, und wer ein Modell liest, sollte sie
       kennen:</para>
@@ -674,7 +674,7 @@ shapes/Box.scaly
       steht, mit einem Glob importiert. Eine <code>use</code>-Zeile aus
       einem einzelnen Namen, ohne Pfad davor, macht ein Konzept dieses
       Namens sichtbar, wo immer es definiert ist. Auch ein Konzept, das der
-      Planner außerhalb des Gangs durch ein Modul registriert hat und
+      Planner außerhalb des Durchlaufs durch ein Modul registriert hat und
       dessen Herkunft er nicht kennt, ist sichtbar. Ein Konzept, das nicht
       sichtbar ist, gilt als <emphasis>nicht gefunden</emphasis>, und es
       folgt die gewöhnliche Meldung, an die ein Hinweis angehängt ist
@@ -793,7 +793,7 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
       <title>Eine Datei, die fehlt oder sich nicht parsen lässt, ist ein Fehler an ihrer eigenen Stelle, nie ein leeres Modul</title>
       <para><indexterm><primary>Moduldateien</primary><secondary>eine, die fehlt</secondary></indexterm><indexterm significance="preferred"><primary><varname>modeler_error_count</varname></primary></indexterm><function>build_referenced_module</function> liefert ein leeres
         Modul, wenn es seine Datei nicht lesen oder nicht parsen kann,
-        damit der Gang durch die Syntax weitergehen kann. Ein leeres Modul
+        damit der Durchlauf durch die Syntax weitergehen kann. Ein leeres Modul
         ist ein gültiges Modell. Bliebe es dabei, so würde ein Programm,
         dessen Modul oder Paket fehlt, bis zum Planner kompiliert und
         scheiterte dort mit „function not found“ (Funktion nicht gefunden)
@@ -806,7 +806,8 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         enthält; <function>report_load_error</function> meldet ein Paket oder
         ein Prelude, das nicht gefunden wurde;
         <function>handle_module_decl</function> meldet eine
-        <code>module</code>-Zeile ohne ihre Datei an dieser Zeile. Jede
+        <code>module</code>-Zeile ohne ihre Datei an dieser Zeile (eine in
+        einem <code>define</code> nur mit den Namen, ohne Stelle). Jede
         dieser Routinen erhöht <varname>modeler_error_count</varname>, und
         der Compiler ruft unmittelbar nach dem Bau des Modells
         <methodname>Modeler.had_errors</methodname> auf und endet mit
@@ -836,7 +837,7 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         geht bis <property>length</property>: Ungekürzt würde das Ende der
         Initialisierer als Initialisierer ohne Argumente geplant, und jeder
         Record ohne einen eigenen bekäme einen. Eine neue Liste, die im
-        selben Durchlauf gefüllt wird, wird ebenso gekürzt. Die Regel steht
+        selben Durchgang gefüllt wird, wird ebenso gekürzt. Die Regel steht
         im Code an den drei Stellen; ein Test ist dort nicht
         genannt.</para>
     </section>
@@ -1066,7 +1067,7 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
     <section xml:id="dev-modeler-use-strict">
       <title>Ein Konzept, das nicht sichtbar ist, wird nicht gefunden, und die Meldung sagt, welche Zeile fehlt</title>
       <para><indexterm><primary>Importe</primary><secondary>was die Regel sichert</secondary></indexterm>Die Prüfung sitzt im Nachschlagen selbst und nicht in einem
-        eigenen Durchlauf: Bei einem Konzept, das die Datei nicht nennen
+        eigenen Durchgang: Bei einem Konzept, das die Datei nicht nennen
         darf, liefert <methodname>Planner.lookup_concept</methodname>
         nichts, genau wie bei einem Namen, den niemand definiert hat.
         Folgen muss darauf die Meldung mit ihrem Hinweis. Der Planner hat
@@ -1132,7 +1133,11 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         die den ersten Eintrag eines Namens braucht, verwendet
         <methodname>ConceptIndex.insert_if_absent</methodname>; wer die
         beiden vertauscht, ändert stillschweigend, welche Definition ein
-        Name bedeutet.</para>
+        Name bedeutet. In drei Fällen entscheidet
+        <methodname>Planner.lookup_concept</methodname> nach der Stelle, die
+        fragt, und nicht nach der Reihenfolge: bei einem Namen, der in zwei
+        Namensräumen vorkommt, bei einem, den zwei Pakete deklarieren, und bei
+        einem, den ein ausdrückliches <code>use</code> nennt.</para>
     </section>
   </section>
 

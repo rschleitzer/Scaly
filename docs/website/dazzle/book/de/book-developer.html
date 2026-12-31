@@ -118,7 +118,7 @@
 <li class="section"><a href="dev-testing.html#dev-testing-one-program"><span class="label">3.11.4. </span>Jede Suite prüft das eine Programm, das gebaut wurde, auf jedem System</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-skip-read"><span class="label">3.11.5. </span>Ein SKIP wird gelesen und nicht als gelungen gezählt</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-scratch"><span class="label">3.11.6. </span>Eine Suite schreibt in ein temporäres Verzeichnis</a></li>
-<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was die Laufzeitbibliothek behalten darf, oder schaltet das Behalten aus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was das Laufzeitsystem behalten darf, oder schaltet das Behalten aus</a></li>
 <li class="section"><a href="dev-testing.html#dev-testing-own-documents"><span class="label">3.11.8. </span>Im Quellbaum liegen nur Dokumente, die für diesen Zweck gemacht sind</a></li>
 </ol>
 </li>
@@ -144,7 +144,7 @@
 <li class="section"><a href="dev-port.html#dev-port-one-source"><span class="label">4.7.9. </span>Nichts entscheidet sich an dem System, auf dem das Programm kompiliert wird</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.8. </span>Wodurch die Portierung gesichert ist</a></li>
+<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.8. </span>Was die Portierung sichert</a></li>
 </ol>
 </li>
 </ol>
@@ -201,7 +201,7 @@
 <li class="section"><a href="dev-grove.html#dev-grove-identity"><span class="label">6.8.5. </span>Ob zwei Knoten ein und derselbe sind, entscheidet, wofür sie stehen</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-two-parents"><span class="label">6.8.6. </span>Ein neuer Weg nach oben wählt zwischen den beiden Elternknoten</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-per-grove"><span class="label">6.8.7. </span>Was zu einem Grove gehört, hängt an seinem Dokumentknoten</a></li>
-<li class="section"><a href="dev-grove.html#dev-grove-copies"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und borgt, was der Parser aufbewahrt</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-copies"><span class="label">6.8.8. </span>Der Builder kopiert, was er von einem Ereignis behält, und leiht sich aus, was der Parser aufbewahrt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-grove.html#dev-grove-tests"><span class="label">6.9. </span>Was den Grove sichert</a></li>
@@ -236,14 +236,14 @@
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-walk"><span class="label">7.6. </span>Eine Definition und eine Regel, Schritt für Schritt</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-messages"><span class="label">7.7. </span>Meldungen</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-hold"><span class="label">7.8. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-leaf"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und die Zweige darin gelten den Varianten mit den ersten Tags der Union</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-leaf"><span class="label">7.8.1. </span><code class="methodname">Insn.execute</code> ruft nichts auf, und seine Zweige behandeln die ersten Varianten der Union</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-width"><span class="label">7.8.2. </span>Jede Instruktion ist so breit wie die breiteste Variante, also kommt Großes hinter eine Referenz</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-fail"><span class="label">7.8.3. </span>Nur <code class="methodname">VM.fail</code> macht <code class="property">sp</code> negativ, und wer einen Fehler auslöst, gibt zurück, was diese Prozedur liefert</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-report"><span class="label">7.8.4. </span>Ein Zweig, der etwas meldet, tut das in einer eigenen Prozedur</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-null"><span class="label">7.8.5. </span>Null ist das Ende einer Kette; in einem Baum steht Null nur für das, was in der Form fehlen darf</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-counted"><span class="label">7.8.6. </span>Eine Instruktion findet ihre Operanden dort, wo der Compiler sie gezählt hat</a></li>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-tail"><span class="label">7.8.7. </span>Was ein Rahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</a></li>
-<li class="section"><a href="dev-interpreter.html#dev-interpreter-mark"><span class="label">7.8.8. </span>Mit jedem neuen Rahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-tail"><span class="label">7.8.7. </span>Was ein Stackrahmen bei einem Endaufruf enthält, ist das, was seine Rückkehr verwerfen würde</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-mark"><span class="label">7.8.8. </span>Mit jedem neuen Stackrahmen wird eine Marke festgehalten, und die virtuelle Maschine teilt der Rahmenmarke alles mit, was sie behält</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-arena"><span class="label">7.8.9. </span>Was eine Kompilierung behält, entsteht in der Arena des Laufs</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-early"><span class="label">7.8.10. </span>Was der Compiler weiß, prüft er sofort: Der Aufruf eines bekannten Werts, der keine Prozedur ist, ist ein Fehler, auch wenn er nie ausgeführt wird</a></li>
 <li class="section"><a href="dev-interpreter.html#dev-interpreter-late"><span class="label">7.8.11. </span>Die Klasse eines make wird nachgeschlagen, wenn es kompiliert wird, nicht wenn es gelesen wird</a></li>
@@ -390,7 +390,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von einem Geschwisterelement zum nächsten reicht, ist ein Grund, abzulehnen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-aside"><span class="label">10.10.7. </span>Inhalt verlässt die Dokumentreihenfolge nur über <code class="methodname">FotSink<wbr>.set_save</code> und kommt nur über <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> zurück</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</a></li>
@@ -399,7 +399,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Record mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, und zwar leer oder nicht leer, wie er aufgelegt wurde</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-loop"><span class="label">10.10.18. </span>Ein Knoten wird nicht innerhalb seiner eigenen Verarbeitung verarbeitet: Jeder neue Weg, die Verarbeitung auf einen Knoten zu lenken, führt über <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></a></li>
@@ -525,7 +525,7 @@
 <li class="section"><a href="dev-layout.html#dev-layout-alone"><span class="label">13.16.1. </span>Der Umbruch fragt das Dokument nach nichts außer den Schriften und Bildern, mit denen er misst</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-carried"><span class="label">13.16.2. </span>Ein Feld, das der Fluss mitführt, wird in <code class="function">layout</code> zurückgesetzt, überall gesichert, wo der Fluss beiseitegelegt wird, und <code class="function">bound_<wbr>state</code> mitgeteilt</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-leaving"><span class="label">13.16.3. </span>Wer eine Fläche verlässt, teilt immer die Kästen, legt die Marken fest und gibt an, was er gebraucht hätte</a></li>
-<li class="section"><a href="dev-layout.html#dev-layout-recount"><span class="label">13.16.4. </span>Was eine Fläche ihrem Fuß schuldet, wird aus ihren Operationen gezählt: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-recount"><span class="label">13.16.4. </span>Wie viel Raum eine Fläche ihrem Fuß lassen muss, wird aus ihren Operationen errechnet: Wer welche abschneidet oder zurücklegt, ruft <code class="function">settle_<wbr>notes</code> auf</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-fits"><span class="label">13.16.5. </span>Wer fragt, ob etwas passt, rechnet hinzu, was dessen Fußnoten brauchen</a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-stays"><span class="label">13.16.6. </span>Ob eine Fläche hinter einem Block enden darf, beantwortet allein <code class="function">stays</code></a></li>
 <li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">13.16.7. </span>„Außer wenn das eine halbe Fläche ist“ misst, was mitgeht, nie den Block, der ohnehin weitergeht</a></li>
@@ -635,7 +635,7 @@
 <li class="section"><a href="dev-session.html#dev-session-through-ids"><span class="label">15.13.3. </span>Ein Index aus dem Grove wird durch <code class="methodname">id_of</code> zu einer Nummer, eine Nummer geht durch <code class="methodname">says</code> hinaus, und der Index im Grove wird nie geändert</a></li>
 <li class="section"><a href="dev-session.html#dev-session-pool-place"><span class="label">15.13.4. </span>Eine Stelle im Pool sagt nicht, was ein Text ist</a></li>
 <li class="section"><a href="dev-session.html#dev-session-refuse-first"><span class="label">15.13.5. </span>Ein Tastendruck wird abgelehnt, bevor etwas geändert ist, und er nennt ein ganzes Stück Text</a></li>
-<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, den ein Geschwisterelement an das nächste weitergibt, ist ein Grund, abzulehnen</a></li>
 <li class="section"><a href="dev-session.html#dev-session-captured"><span class="label">15.13.7. </span>Was der Kontext oder der Builder in ein Element hinein mitnimmt, steht in der Erfassung oder in der Aufzeichnung, und was eine Wiederaufnahme geändert hat, wird wiederhergestellt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-stamped"><span class="label">15.13.8. </span>Inhalt, der den Builder verspätet erreicht, wird gestempelt</a></li>
 <li class="section"><a href="dev-session.html#dev-session-mark-only"><span class="label">15.13.9. </span>Nur ein Element, dessen Aufzeichnung nichts als seine Marke ist, wird von dem Element aus verarbeitet, das es zeigt</a></li>

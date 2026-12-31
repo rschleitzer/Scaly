@@ -118,7 +118,7 @@
             öffnen dürfte, keinen Poller und keine Kindprozesse; ein
             paralleles <code class="code">for</code> läuft an Ort und Stelle, und ein
             Lesen blockiert dort, wo es steht. Ein Programm für dieses
-            Profil darf auch eine <em class="emphasis">Bibliothek</em> sein
+            Profil kann auch eine <em class="emphasis">Bibliothek</em> sein
             (<code class="option"><span class="nb">--l</span>ibrary</code>): ein Modul ohne Programm, das sein
             Host behält und aufruft.</p>
 </dd>
@@ -307,7 +307,7 @@ The sum is 499500.</pre>
 <h3 class="title"><span class="label">16.1.2. </span>Was das Werkzeug anders macht</h3>
 <p class="para"><span id="dev-web-target-tool-indexterm-1" class="indexterm"></span><span id="dev-web-target-tool-indexterm-2" class="indexterm"></span>Das Werkzeug
         (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>) wählt
-        die C- und Assemblerdateien eines Pakets nach ihren Namen aus: Ein
+        die C- und Assembler-Dateien eines Pakets nach ihren Namen aus: Ein
         Namensstamm, der auf <code class="literal">_wasm</code> endet, nennt das
         System, so wie es <code class="literal">_windows</code>,
         <code class="literal">_linux</code> und <code class="literal">_darwin</code> tun
@@ -810,7 +810,7 @@ console.log(answer.value, answer.status);</code></pre>
 <section id="dev-web-compiler-side" class="section">
 <h3 class="title"><span class="label">16.4.1. </span>Kein JIT: Eine Eingabe ist ein Nebenmodul</h3>
 <p class="para"><span id="dev-web-compiler-side-indexterm-1" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-2" class="indexterm"></span><span id="dev-web-compiler-side-indexterm-3" class="indexterm"></span>Nativ gehen <b class="command">scal<span class="nb">y r</span>un</b> und jede Eingabe der REPL
-        durch den JIT von LLVM. Ein WebAssembly-Modul kann keinen Code
+        durch den JIT von LLVM (<a class="xref" href="dev-emitter.htm#dev-emitter-jit">Abschnitt 10.5</a>). Ein WebAssembly-Modul kann keinen Code
         erzeugen und hineinspringen; deshalb hat der Compiler, der für diese
         Zielplattform gebaut ist, keinen JIT. Die Scaly-Quellen sind in beiden
         Fällen dieselben und fragen mit einem Aufruf nach dem JIT:
@@ -1177,7 +1177,7 @@ http://localhost:8791/</pre>
       nicht anlegen. Jedes Skript hier kopiert Dateien mit dem
       Kommandozeilenprogramm des Speicherdienstes der Website, jede mit ihrem
       Inhaltstyp und <code class="literal">no<span class="nb">-c</span>ache</code>, und weist danach die
-      Distribution an, ihre Kopien unter dem Pfad zu vergessen. Keines baut,
+      Distribution an, ihre Kopien unter dem Pfad zu verwerfen. Keines baut,
       was es hochlädt, mit zwei Ausnahmen, die unten stehen; ein Skript, das
       hochlädt, was ein Build hinterlassen hat, weigert sich mit Status 3,
       wenn es nicht da ist.</p>
@@ -1229,7 +1229,7 @@ http://localhost:8791/</pre>
             wird aus einem Verzeichnis genommen, das
             <code class="envar">DAZZLE_WEB</code> nennt, sonst aus dieser Arbeitskopie mit
             einem installierten Compiler gebaut. Die Seite wird auf dieselbe
-            Weise eingekleidet, und <code class="option"><span class="nb">--b</span>uild</code> tut
+            Weise angepasst, und <code class="option"><span class="nb">--b</span>uild</code> tut
             dasselbe.</p>
 </dd>
 </div>
@@ -1369,7 +1369,7 @@ http://localhost:8791/</pre>
 </section>
 <section id="dev-web-must-memory" class="section">
 <h3 class="title"><span class="label">16.8.7. </span>Eine Seite, die ein Programm wiederholt laufen lässt, behält dessen Speicher</h3>
-<p class="para">Ein Browser reserviert das ganze Maximum eines gemeinsamen
+<p class="para"><span id="dev-web-must-memory-indexterm-1" class="indexterm"></span>Ein Browser reserviert das ganze Maximum eines gemeinsamen
         Speichers, wenn dieser angelegt wird, und gibt den Adressraum erst spät
         wieder frei. Eine Seite, die für jeden Lauf einen neuen Speicher
         anlegt, hat nach einigen Läufen keinen Adressraum mehr: Der nächste

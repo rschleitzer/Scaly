@@ -165,8 +165,11 @@ refused: true {"how":"element","name":"em","takes":["text"]}
       <code class="code">lists</code>, <code class="code">sections</code>, <code class="code">entries</code>,
       <code class="code">table</code>, <code class="code">references</code>,
       <code class="code">spelling</code>, <code class="code">islands</code>,
-      <code class="code">dissolving</code>, and the three switches <code class="code">stops</code>,
-      <code class="code">exact</code> and <code class="code">written</code>. An editor made without
+      <code class="code">dissolving</code>, and the switches: <code class="code">stops</code>,
+      <code class="code">exact</code> and <code class="code">written</code> (below), <code class="code">flowed</code> and
+      <code class="code">carries</code> with its <code class="code">address</code> (<a class="xref" href="editor-api.html#editor-api-text">Section 23.5</a>), and <code class="code">onward</code><span id="editor-api-make-indexterm-3" class="indexterm"></span>,
+      with which <kbd class="keycap">Enter</kbd> in a heading behind which no
+      paragraph may stand goes on to the next place for text. An editor made without
       any of them is the
       one of <a class="xref" href="setup.html#setup-alone">Section 18.3</a>.</p>
 <p class="para">The entries <code class="literal">locked</code>, <code class="literal">atomic</code>,
@@ -751,7 +754,8 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <span class="k">let</span> path = [];
 <span class="k">await</span> view.run(<span class="k">async</span> () =&#62; { path = <span class="k">await</span> editor.path(); });</code></pre>
 <p class="para"><code class="code">view.run</code> runs them one after the other, brings the
-      screen up to date after the last, and tells
+      screen up to date after each (with the view's
+      <code class="code">patience</code>, after the last of a run: <a class="xref" href="view-api.html#view-make">Section 24.1</a>), and tells
       <code class="code">on_change</code>. What it gives back is a promise for the end
       of that turn, not the command's answer; a question is asked into a
       variable, as in the second line. The one exception is what
@@ -765,7 +769,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <p class="para"><span id="editor-api-files-indexterm-1" class="indexterm"></span><code class="code">file_split(node, name)</code>,
       <code class="code">file_join(node)</code>, <code class="code">file_rename(node, name)</code>
       and <code class="code">file_proposed(node)</code> make an element a file of its
-      own, undo that, rename the file, and propose a name. They answer 0
+      own, undo that, rename the file, and propose a name. The first three answer 0
       or a number that <code class="code">FILE_WHY</code> of
       <code class="filename">editor.mjs</code> puts into words, and tell
       <code class="code">on_files</code>, where a page set it, that the files of the

@@ -597,7 +597,7 @@ function bad(n: int) returns IntFn
 </section>
 <section id="types-closures-impl" class="section">
 <h3 class="title"><span class="label">16.10.4. </span>Implementation</h3>
-<p class="para">A named-called lambda costs nothing at runtime: each call site is
+<p class="para">A lambda called by its name costs nothing at runtime: each call site is
         monomorphized into a direct call, with captures passed as leading
         arguments. A delegate-typed closure is a small record — a code pointer
         plus the captured values — and calling it is one indirect call. No
@@ -679,7 +679,10 @@ function process(x: int) returns int throws E
     v * 2
 }
       </code></pre>
-<p class="para">When the error type matches exactly, the error propagates automatically.
+<p class="para">The error is passed on as it is, so the caller of <code class="literal">inner</code>
+        throws the same error type. No error is passed on unseen: a call that
+        throws is refused without a <code class="literal">try</code> or a
+        <code class="literal">choose</code> around it.
         This simplifies deeply nested code like parsers and visitors.</p>
 </section>
 <section id="types-errors-lifetime" class="section">
@@ -775,7 +778,8 @@ choose s
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Option Type</h3>
 <p class="para"><code class="literal">Option[T]</code> <span id="types-unions-option-indexterm-1" class="indexterm"></span>is the standard library's union for
-        nullable values:</p>
+        nullable values, written <code class="literal">T?</code> for short
+        (<a class="xref" href="expressions.htm#tests-OPTIONAL-SUGAR">Section 19.10.2</a>):</p>
 <pre class="programlisting">
 <code>
 define Option[T] union
@@ -879,7 +883,7 @@ print "`t.get() + u.get()`"    ; 10
 </section>
 <section id="types-generics-mangling" class="section">
 <h3 class="title"><span class="label">16.13.2. </span>Name Mangling</h3>
-<p class="para"><span id="types-generics-mangling-indexterm-1" class="indexterm"></span>The Planner generates unique mangled names for each instantiation,
+<p class="para"><span id="types-generics-mangling-indexterm-1" class="indexterm"></span><span id="types-generics-mangling-indexterm-2" class="indexterm"></span>The Planner generates unique mangled names for each instantiation,
         following Itanium ABI conventions:</p>
 <pre class="programlisting">
 <code>

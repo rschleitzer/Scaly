@@ -216,7 +216,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </section>
 <section id="dev-lsp-exchange" class="section">
 <h2 class="title"><span class="label">14.2. </span>An Exchange</h2>
-<p class="para">The server can be driven by hand: a message is a header line
+<p class="para"><span id="dev-lsp-exchange-indexterm-1" class="indexterm"></span>The server can be driven by hand: a message is a header line
       <code class="literal">Content-<wbr>Length:</code> with the number of bytes, an empty
       line, both ended by a carriage return and a line feed, and the JSON.
       What follows is what an installed server answered to a script that
@@ -750,7 +750,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 <dl>
 <div class="varlistentry">
 <dt class="term">A column is a count of bytes</dt>
-<dd class="listitem"><p class="para"><code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code> goes to
+<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-2" class="indexterm"></span><code class="function">symbols<wbr>.position_<wbr>to_<wbr>offset</code> goes to
             the line and then forward by <code class="literal">character</code>
             bytes, and positions in answers are made the same way, with
             one exception: the formatter counts the place where the
@@ -783,7 +783,7 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
 </div>
 <div class="varlistentry">
 <dt class="term">The diagnostics of a module of a package are of the saved files</dt>
-<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-2" class="indexterm"></span>Only the syntax error is of the text in the editor. All
+<dd class="listitem"><p class="para"><span id="dev-lsp-limits-indexterm-3" class="indexterm"></span>Only the syntax error is of the text in the editor. All
             others come from the plan of the root, which reads the files:
             their lines are the saved text's and may stand beside the
             wrong line until the file is saved, and what was typed and
@@ -1185,7 +1185,8 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         one, and the process that runs goes on as the old. So whoever
         built the compiler or the server starts the server again before
         looking at an answer, in Visual Studio Code with the command
-        <span class="guimenuitem">Scaly: Restart Language Server</span>.</p>
+        <span class="guimenuitem">Scaly: Restart Language Server</span>
+        (<a class="xref" href="dev-editors.htm#dev-editors-vscode-server">Section 15.1.2</a>).</p>
 <p class="para">Otherwise the answers are those of the old compiler, and
         they look like any other: a diagnostic the sources no longer
         give, a definition found by the rule that was just changed. On

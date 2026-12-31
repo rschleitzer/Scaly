@@ -522,7 +522,8 @@ status 1</pre>
 </div>
 </div>
 <p class="para"><span id="backends-pdf-classes-indexterm-8" class="indexterm"></span>The rows that say <span class="quote">“content only”</span> are the ones
-        to remember, because nothing announces them. The stylesheet
+        to remember, because nothing announces them
+        (<a class="xref" href="flow-objects.html#flow-objects-plain">Section 16.5</a>). The stylesheet
         <code class="filename">plain.dsl</code> puts a word or a few into each of
         several such classes, between two other words:</p>
 <pre class="programlisting">
@@ -712,11 +713,11 @@ text 116 81 11pt room
 text 144 81 11pt is
 text 156 81 11pt open
 ...</pre>
-<p class="para">Three options belong to this backend:
+<p class="para">Two options belong to this backend alone:
       <code class="option"><span class="nb">--o</span>rigins</code>, which adds to every line of text which
-      characters of the document it shows;
-      <code class="option"><span class="nb">--a</span>part</code>, which writes the pages one to a line;
-      and <code class="option"><span class="nb">--l</span>ocations</code>.
+      characters of the document it shows, and
+      <code class="option"><span class="nb">--a</span>part</code>, which writes the pages one to a line.
+      A third, <code class="option"><span class="nb">--l</span>ocations</code>, it shares with <code class="option"><span class="nb">-t p</span>df</code>.
       <a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a> describes the format and all
       three.</p>
 </section>
@@ -817,7 +818,7 @@ Opening hours}<span class="c">%</span>
 <h2 class="title"><span class="label">35.8. </span>MIF</h2>
 <p class="para"><span id="backends-mif-indexterm-1" class="indexterm"></span><span id="backends-mif-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-t m</span>if</code> writes the Maker Interchange Format,
       the text form of documents of the program FrameMaker. The backend,
-      by Kathleen Marszalek and Paul Prescod, covers the same flow
+      by Kathleen Marszalek and Paul Prescod, covers nearly the same flow
       objects as the RTF backend, and like it leaves the lines and pages
       to the program that opens the file.</p>
 <pre class="screen">

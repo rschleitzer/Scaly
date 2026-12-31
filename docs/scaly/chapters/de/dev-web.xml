@@ -34,7 +34,7 @@
             öffnen dürfte, keinen Poller und keine Kindprozesse; ein
             paralleles <code>for</code> läuft an Ort und Stelle, und ein
             Lesen blockiert dort, wo es steht. Ein Programm für dieses
-            Profil darf auch eine <emphasis>Bibliothek</emphasis> sein
+            Profil kann auch eine <emphasis>Bibliothek</emphasis> sein
             (<option>--library</option>): ein Modul ohne Programm, das sein
             Host behält und aufruft.</para>
         </listitem>
@@ -226,7 +226,7 @@ node packages/scaly/0.2.1/web/run.mjs hello.wasm</programlisting>
       <title>Was das Werkzeug anders macht</title>
       <para><indexterm><primary><function>tool.select_native</function></primary></indexterm><indexterm><primary>native Dateien eines Pakets, nach Zielplattform</primary></indexterm>Das Werkzeug
         (<filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>) wählt
-        die C- und Assemblerdateien eines Pakets nach ihren Namen aus: Ein
+        die C- und Assembler-Dateien eines Pakets nach ihren Namen aus: Ein
         Namensstamm, der auf <literal>_wasm</literal> endet, nennt das
         System, so wie es <literal>_windows</literal>,
         <literal>_linux</literal> und <literal>_darwin</literal> tun
@@ -743,7 +743,7 @@ console.log(answer.value, answer.status);</programlisting>
     <section xml:id="dev-web-compiler-side">
       <title>Kein JIT: Eine Eingabe ist ein Nebenmodul</title>
       <para><indexterm significance="preferred"><primary><methodname>Emitter.wasm_run</methodname></primary></indexterm><indexterm significance="preferred"><primary>Nebenmodul (Side Module)</primary></indexterm><indexterm significance="preferred"><primary><classname>SideModules</classname></primary></indexterm>Nativ gehen <command>scaly run</command> und jede Eingabe der REPL
-        durch den JIT von LLVM. Ein WebAssembly-Modul kann keinen Code
+        durch den JIT von LLVM (<xref linkend="dev-emitter-jit"/>). Ein WebAssembly-Modul kann keinen Code
         erzeugen und hineinspringen; deshalb hat der Compiler, der für diese
         Zielplattform gebaut ist, keinen JIT. Die Scaly-Quellen sind in beiden
         Fällen dieselben und fragen mit einem Aufruf nach dem JIT:
@@ -1124,7 +1124,7 @@ node web/repl/serve.mjs play 8791</programlisting>
       nicht anlegen. Jedes Skript hier kopiert Dateien mit dem
       Kommandozeilenprogramm des Speicherdienstes der Website, jede mit ihrem
       Inhaltstyp und <literal>no-cache</literal>, und weist danach die
-      Distribution an, ihre Kopien unter dem Pfad zu vergessen. Keines baut,
+      Distribution an, ihre Kopien unter dem Pfad zu verwerfen. Keines baut,
       was es hochlädt, mit zwei Ausnahmen, die unten stehen; ein Skript, das
       hochlädt, was ein Build hinterlassen hat, weigert sich mit Status 3,
       wenn es nicht da ist.</para>
@@ -1179,7 +1179,7 @@ node web/repl/serve.mjs play 8791</programlisting>
             wird aus einem Verzeichnis genommen, das
             <envar>DAZZLE_WEB</envar> nennt, sonst aus dieser Arbeitskopie mit
             einem installierten Compiler gebaut. Die Seite wird auf dieselbe
-            Weise eingekleidet, und <option>--build</option> tut
+            Weise angepasst, und <option>--build</option> tut
             dasselbe.</para>
         </listitem>
       </varlistentry>
@@ -1326,7 +1326,7 @@ node web/repl/serve.mjs play 8791</programlisting>
 
     <section xml:id="dev-web-must-memory">
       <title>Eine Seite, die ein Programm wiederholt laufen lässt, behält dessen Speicher</title>
-      <para>Ein Browser reserviert das ganze Maximum eines gemeinsamen
+      <para><indexterm><primary>gemeinsamer Speicher einer Seite</primary></indexterm>Ein Browser reserviert das ganze Maximum eines gemeinsamen
         Speichers, wenn dieser angelegt wird, und gibt den Adressraum erst spät
         wieder frei. Eine Seite, die für jeden Lauf einen neuen Speicher
         anlegt, hat nach einigen Läufen keinen Adressraum mehr: Der nächste

@@ -67,7 +67,10 @@
           <row>
             <entry><filename>docs/website/dazy/</filename>,
               <filename>docs/website/pdf/</filename>,
-              <filename>docs/website/dazzle/</filename></entry>
+              <filename>docs/website/dazzle/</filename>,
+              <filename>docs/website/tscaly/</filename>,
+              <filename>docs/website/fire/</filename>,
+              <filename>docs/website/dazzle-net/</filename></entry>
             <entry>a project's pages: <filename role="made">index.html</filename>
               with the place for the cards of its handbooks, and where a
               project has them a page below it for
@@ -95,7 +98,10 @@
           <row>
             <entry><filename>docs/website/dazy/book/</filename>,
               <filename>docs/website/pdf/book/</filename>,
-              <filename>docs/website/dazzle/book/</filename></entry>
+              <filename>docs/website/dazzle/book/</filename>,
+              <filename>docs/website/tscaly/book/</filename>,
+              <filename>docs/website/fire/book/</filename>,
+              <filename>docs/website/dazzle-net/book/</filename></entry>
             <entry>the books of a project from another repository: the
               pages of all its books in one directory, the PDFs beside
               them</entry>
@@ -770,7 +776,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
 
     <section xml:id="dev-portal-committed">
       <title>The Books of Another Repository Are Set From What Is Committed There</title>
-      <para><indexterm><primary>checkout of another project</primary></indexterm>The books of dazy and dazzle are written in their own
+      <para><indexterm><primary>checkout of another project</primary></indexterm>The books of dazy, dazzle and the other projects are written in their own
         repositories, and somebody may be writing on a chapter while the
         site is set. <filename>docs/books.sh</filename> therefore does
         not read the checkout of a project. It exports the commit the
@@ -828,7 +834,7 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
         the same, a run of <filename>docs/books.sh</filename> first. The
         PDFs of this repository's own books are not kept out: they are
         committed with their pages and are found in any
-        checkout -- all but those of the German handbooks in
+        checkout — all but those of the German handbooks in
         <filename role="made">website/lang/de</filename>, which are
         left out like those of the other repositories.</para>
     </section>

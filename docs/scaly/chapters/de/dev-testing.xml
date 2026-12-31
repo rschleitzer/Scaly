@@ -29,7 +29,7 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
       braucht. Die zweite führt die Suiten in Bahnen aus, die zugleich
       starten; innerhalb einer Bahn laufen die Schritte nacheinander. Sind
       die Bahnen zu Ende, folgen drei Schritte, die vom Zeitverhalten
-      abhängen. Der Exit-Status ist nur dann 0, wenn jeder Schritt bestanden
+      abhängen. Der Exit-Status ist nur dann 0, wenn jeder Schritt gelungen
       ist.</para>
 
     <section xml:id="dev-testing-bar-step">
@@ -47,7 +47,7 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
         <literal>FAIL(</literal><replaceable>Status</replaceable><literal>)</literal>,
         die Sekunden, die er gebraucht hat, und die letzte nicht leere Zeile
         seines Protokolls, nach neunzig Zeichen abgeschnitten. Eine
-        bestandene Suite endet mit ihrer zusammenfassenden Zeile; die
+        Suite, die gelingt, endet mit ihrer zusammenfassenden Zeile; die
         Messlatte zeigt also diese Zeile. Zeigt die Zeile eines Schritts etwas anderes,
         so hat die Suite ihre Fehlschläge unter der Zusammenfassung
         aufgeführt, oder sie ist – bei einer Meldung eines Linkers, einer
@@ -193,7 +193,7 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
               gesetzt sind. <envar>SCALYLS_PREBUILT</envar> nennt den
               Sprachserver, den Phase 1 gebaut hat, damit die Suite keinen
               eigenen baut. <envar>SCALYLS_BUDGET_MS</envar> hebt die Zeit,
-              die der Server einer Anfrage gibt, auf 300 000 Millisekunden
+              die der Server einer Anfrage gibt, auf 300&#160;000 Millisekunden
               an: Das Budget ist für einen Rechner bemessen, der nichts
               anderes tut. Neben den anderen Bahnen überschreitet eine
               Anfrage über den ganzen Quellbaum dieses Budget und wird leer
@@ -209,8 +209,8 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
               zeigt. Ist es da, so meldet die Bahn zuerst, auf welchem Commit
               es steht und ob <filename>tools/dazzle.pin</filename> einen
               anderen nennt. Der Schritt <literal>dazzle</literal> führt das
-              <filename role="made">tests/run.sh</filename> jenes Repositorys
-              selbst aus, mit dem Compiler dieses Quellbaums und unter
+              eigene <filename role="made">tests/run.sh</filename> jenes Repositorys
+              aus, mit dem Compiler dieses Quellbaums und unter
               <envar>SCALY_POISON</envar>; der Schritt
               <literal>dazzle-codegen</literal> ist
               <filename>tests/dazzle/codegen/run.sh</filename>. Ohne die
@@ -240,7 +240,7 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
               (<envar>TSCALY_REPO</envar>, sonst neben diesem), getestet mit
               dem Compiler dieses Quellbaums: ihre Suite auf der zweiten
               Stufe – mit <option>--quick</option> auf der ersten – und, ohne
-              <option>--quick</option>, ihre beiden Maßstäbe über Testfälle
+              <option>--quick</option>, ihre beiden Maßstäbe für ganze Fälle
               nebeneinander. Ist die Anzahl der Einheiten mit
               <literal>UNEXPLAINED</literal> oder die Anzahl von
               <literal>CRASH</literal> nicht null, so schlägt die Bahn fehl.
@@ -251,8 +251,8 @@ tools/bar.sh --quick    # the TypeScript port at its first stage only, without i
           </listitem>
         </varlistentry>
       </variablelist>
-      <para>Die Bahn tscaly beginnt mit dem größten Kompiliervorgang der
-        Messlatte, und auch die Bahnen lsp und dazzle beginnen mit ihrem
+      <para>Die Bahn tscaly beginnt mit der größten Kompilierung der
+        Messlatte, und auch die Bahnen lsp und dazzle beginnen mit ihrer
         jeweils größten. Deshalb warten diese beiden, und mit ihnen die Bahn
         ports (<function>await_tscaly_build</function>), bis die Suite der
         Portierung ihr Paket kompiliert hat oder bis der erste Schritt der
@@ -391,7 +391,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
           <row>
             <entry><filename>tests/cpp/</filename><indexterm><primary><filename>tests/cpp/</filename></primary></indexterm></entry>
             <entry>den C++-Emitter, geprüft am LLVM-Emitter: Seine eigenen Programme, das AOT-Korpus und jene Teile des Regressionskorpus, die für sich laufen, werden auf beide Arten gebaut und müssen dasselbe ausgeben und gleich enden (<xref linkend="dev-emitter"/>)</entry>
-            <entry>ein C++-Compiler (<envar>CXX</envar>)</entry>
+            <entry>ein C++-Compiler (<envar>CXX</envar>); perl, für das Zeitlimit</entry>
             <entry>nein</entry>
           </row>
           <row>
@@ -486,7 +486,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
           </row>
           <row>
             <entry><filename>tests/platform.sh</filename></entry>
-            <entry>keine Suite: was die Testskripte unter Windows anders machen; sie binden die Datei ein (<xref linkend="dev-testing-platform"/>)</entry>
+            <entry>keine Suite: was die Laufskripte unter Windows anders machen; sie binden die Datei ein (<xref linkend="dev-testing-platform"/>)</entry>
             <entry>–</entry>
             <entry>nein: Die Suiten binden sie ein</entry>
           </row>
@@ -594,7 +594,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
   <section xml:id="dev-testing-shape">
     <title>Wie eine Suite gebaut ist</title>
     <para><indexterm><primary>Suiten</primary><secondary>wie eine gebaut ist</secondary></indexterm>Ein
-      Testskript wechselt in die Wurzel des Quellbaums, bindet
+      Laufskript wechselt in die Wurzel des Quellbaums, bindet
       <filename>tests/platform.sh</filename> ein – die meisten tun das – und
       nimmt den Compiler als erstes Argument entgegen. Braucht es auch das
       Werkzeug, um ein Programm mit seinen Paketen aus dem Build-Cache zu
@@ -609,7 +609,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
     <programlisting language="sh">tests/json/run.sh scalyc</programlisting>
     <screen>json: 5 PASS, 0 FAIL</screen>
     <para>(Der Compiler ist hier einer im Suchpfad, mit seinem bloßen Namen
-      genannt; das erste Testskript gibt diesen Namen wieder aus.) Ein
+      genannt; das erste Laufskript gibt diesen Namen wieder aus.) Ein
       Fehlschlag fügt der Zeile den Namen des Testprogramms an und was es
       getan hat, oder beides steht darunter; der Status ist dann 1. Der
       Status und diese Zeile sind alles, was die Messlatte liest.</para>
@@ -823,14 +823,14 @@ status 4</screen>
       Programme von <filename>tests/aot/</filename> gehen den ganzen Weg: von
       <command>scalyc -o</command> kompiliert, mit dem Laufzeitarchiv
       gelinkt, ausgeführt. <filename>tools/aot_corpus.sh</filename> ist ihr
-      Testskript, mit dem Compiler als Argument: Ein Programm mit Zeilen
+      Laufskript, mit dem Compiler als Argument: Ein Programm mit Zeilen
       <literal>; Expected:</literal> muss mit Status 0 enden und sie
       ausgeben. Ein Programm ohne solche Zeilen wird ein zweites Mal gebaut,
       von <filename role="made">scalyc/build/scalyc</filename>, und beide
       Binärprogramme müssen dasselbe ausgeben und gleich enden. Ist dieser
       Compiler nicht da oder baut er das Programm nicht, so wird ein solches
       Programm übergangen.</para>
-    <para>Das Korpus hat kein Testskript in seinem Verzeichnis und keinen
+    <para>Das Korpus hat kein Laufskript in seinem Verzeichnis und keinen
       Schritt in der Messlatte, weil es zur Prüfung eines Seeds gehört:
       <filename>tools/seed.sh</filename> führt es mit dem Compiler aus, den
       es gerade aus dem erzeugten Seed gelinkt hat.
@@ -991,7 +991,7 @@ status 4</screen>
       Bericht ist ein Messinstrument; einer, dem man keinen Fehler nachweisen
       kann, ist nichts wert. Zu jedem gehört ein Verzeichnis mit einem
       Testprogramm, das für jede Klasse, die der Bericht kennt, eine Stelle
-      oder eine Schleife enthält, und mit einem Testskript, das den Bericht
+      oder eine Schleife enthält, und mit einem Laufskript, das den Bericht
       auf bis zu drei Arten prüft:</para>
     <itemizedlist>
       <listitem>
@@ -1052,11 +1052,11 @@ status 4</screen>
   <section xml:id="dev-testing-platform">
     <title><filename>tests/platform.sh</filename></title>
     <para><indexterm significance="preferred"><primary><filename>tests/platform.sh</filename></primary></indexterm><indexterm><primary>Suiten</primary><secondary>unter Windows</secondary></indexterm>Die
-      Suiten laufen auch unter Windows, in Git Bash. Was ein Testskript dort
-      anders macht, kommt aus einer einzigen Datei, die die Testskripte
-      einbinden. So liest sich ein Testskript hier wie dort gleich, und der
+      Suiten laufen auch unter Windows, in Git Bash. Was ein Laufskript dort
+      anders macht, kommt aus einer einzigen Datei, die die Laufskripte
+      einbinden. So liest sich ein Laufskript hier wie dort gleich, und der
       Unterschied lässt sich an einer Stelle nachlesen. Auf den anderen
-      Systemen ändert das Einbinden nichts an dem, was ein Testskript tut.</para>
+      Systemen ändert das Einbinden nichts an dem, was ein Laufskript tut.</para>
     <variablelist>
       <varlistentry>
         <term><varname>SCALY_COFF</varname></term>
@@ -1067,7 +1067,7 @@ status 4</screen>
       <varlistentry>
         <term><varname>SCALY_EXE</varname></term>
         <listitem>
-          <para>dort <literal>.exe</literal>, sonst leer: Ein Testskript
+          <para>dort <literal>.exe</literal>, sonst leer: Ein Laufskript
             hängt es an den Namen jedes Programms an, das es baut und
             ausführt</para>
         </listitem>
@@ -1075,7 +1075,7 @@ status 4</screen>
       <varlistentry>
         <term><varname>SCALY_STAGE_DEFAULT</varname></term>
         <listitem>
-          <para>der Compiler, den ein Testskript nimmt, wenn keiner genannt
+          <para>der Compiler, den ein Laufskript nimmt, wenn keiner genannt
             ist: <filename role="made">/tmp/scalyc_stage2</filename>, unter
             Windows mit der Endung</para>
         </listitem>
@@ -1112,7 +1112,7 @@ status 4</screen>
         <term><function>scaly_jit_available</function></term>
         <listitem>
           <para>ob ein Compiler auf diesem System ein Programm im eigenen
-            Prozess ausführen kann; heute überall wahr, und die Testskripte
+            Prozess ausführen kann; heute überall wahr, und die Laufskripte
             fragen es noch immer ab</para>
         </listitem>
       </varlistentry>
@@ -1120,9 +1120,9 @@ status 4</screen>
     <para>Unter Windows bindet die Datei außerdem
       <filename>tools/win-env.sh</filename> für die Umgebung des C-Compilers
       ein. Sie nimmt der Variablen <varname>TMP</varname> das
-      Export-Attribut: Windows exportiert sie, ein Dutzend Testskripte weist
+      Export-Attribut: Windows exportiert sie, ein Dutzend Laufskripte weist
       sein temporäres Verzeichnis einer Variablen dieses Namens zu, und jeder
-      Compiler, den sie starten, hielte das Verzeichnis des Testskripts für
+      Compiler, den sie starten, hielte das Verzeichnis des Laufskripts für
       sein eigenes. Und sie setzt <varname>__COMPAT_LAYER</varname> auf
       <literal>RunAsInvoker</literal>: Windows beurteilt ein Programm ohne
       Manifest nach seinem Namen, und einem Testprogramm, dessen Name
@@ -1134,15 +1134,15 @@ status 4</screen>
     <title>Die Suiten der Pakete</title>
     <para><indexterm><primary>Tests</primary><secondary>der Pakete</secondary></indexterm>Ein
       Paket hat seine Tests im Verzeichnis seines Namens unter
-      <filename>tests/</filename>, und die neun Testskripte – http, json,
+      <filename>tests/</filename>, und die neun Laufskripte – http, json,
       compress, sqlite, tds, tls, h3, pg, redis – folgen einem einzigen
       Muster. Jede Datei <filename role="made">*.scaly</filename> dort wird
       mit <command>scaly build</command> in ein temporäres Verzeichnis
-      gebaut, das das Testskript für den Lauf anlegt und an seinem Ende
+      gebaut, das das Laufskript für den Lauf anlegt und an seinem Ende
       entfernt. Das Paket, die Pakete, die es deklariert, die C-Dateien neben
       ihnen und die C-Bibliotheken, die sie nennen, kommen alle über das
       Werkzeug und seinen Build-Cache herein, wie bei jedem Benutzer; kein
-      Testskript übergibt einem Linker eine Bibliothek. Das Programm läuft
+      Laufskript übergibt einem Linker eine Bibliothek. Das Programm läuft
       mit gesetztem <envar>SCALY_POISON</envar>, muss mit Status 0 enden, und
       seine Standardausgabe muss die Zeile <literal>; Expected:</literal> des
       Testprogramms sein. Was jedes Paket ist, steht in
@@ -1161,7 +1161,7 @@ status 4</screen>
         <para><indexterm><primary><envar>PGTEST_URL</envar></primary></indexterm><indexterm><primary><envar>REDISTEST_URL</envar></primary></indexterm>Welcher
           Server benutzt wird, sagt eine Variable des Laufs. In pg und redis braucht ein
           Testprogramm, das <envar>DATABASE_URL</envar> oder
-          <envar>REDIS_URL</envar> liest, einen Server; das Testskript setzt
+          <envar>REDIS_URL</envar> liest, einen Server; das Laufskript setzt
           diese Variable aus <envar>PGTEST_URL</envar> oder
           <envar>REDISTEST_URL</envar>. Fehlt diese Angabe, so überspringt es
           das Testprogramm mit einer Zeile und zählt es – die Zusammenfassung hat
@@ -1171,7 +1171,7 @@ status 4</screen>
           Suite ohne <envar>TDSTEST_PORT</envar> und
           <envar>TDSTEST_PASSWORD</envar> als Ganzes übersprungen. Der Befehl, der einen
           Server in einem Container startet, steht im Kommentar ihres
-          Testskripts.</para>
+          Laufskripts.</para>
       </listitem>
       <listitem>
         <para>tls und h3 erzeugen mit <command>openssl</command> für den Lauf
@@ -1370,7 +1370,7 @@ status 4</screen>
       <listitem>
         <para>Etwas, was der Compiler oder das Laufzeitsystem falsch gemacht
           hat: ein Programm in <filename>tests/regress/</filename>, das vor
-          der Korrektur fehlschlägt und nach ihr bestanden ist. Eines, das sich
+          der Korrektur fehlschlägt und nach ihr gelingt. Eines, das sich
           selbst prüft und <literal>PASS</literal> ausgibt; ist die richtige
           Antwort eine Ablehnung, ein <literal>xfail_</literal> mit dem Text
           der Diagnose; ist sie ein Anhalten zur Laufzeit,
@@ -1400,7 +1400,7 @@ status 4</screen>
       <listitem>
         <para>Ein neues Urteil eines Berichts: eine Stelle oder eine Schleife
           im Testprogramm dieses Berichts, ihre Zeile im erwarteten Text und
-          eine eigene Prüfung im Testskript.</para>
+          eine eigene Prüfung im Laufskript.</para>
       </listitem>
       <listitem>
         <para>Etwas, was ein Buch zeigt: das Programm im Kapitel, mit seiner
@@ -1420,7 +1420,7 @@ status 4</screen>
     <section xml:id="dev-testing-must-compiler">
       <title>Eine Suite testet den Compiler, der ihr übergeben wird, und eine Änderung am Compiler erreicht sie nur über den Bootstrap</title>
       <para><indexterm><primary>Suiten</primary><secondary>welchen Compiler eine testet</secondary></indexterm>Ein
-        Testskript nimmt den Compiler als erstes Argument entgegen und
+        Laufskript nimmt den Compiler als erstes Argument entgegen und
         benutzt diesen für alles, einschließlich des Werkzeugs neben ihm.
         Ohne Argument nehmen die meisten
         <filename role="made">/tmp/scalyc_stage2</filename>. Diese Datei ist
@@ -1460,8 +1460,8 @@ status 4</screen>
       <para>Eine Änderung an <filename>packages/scaly/</filename> steckt also
         in einem Testprogramm der ersten Art ab dessen nächstem Build und in
         einem der zweiten Art erst, nachdem das Archiv neu gebaut wurde. Ein
-        mit dem alten Archiv gelinkter Test einer solchen Änderung ist
-        bestanden, ob die Änderung nun richtig ist oder nicht – und seine
+        mit dem alten Archiv gelinkter Test einer solchen Änderung
+        gelingt, ob die Änderung nun richtig ist oder nicht – und seine
         Gegenprobe ebenso. Nichts prüft das; die Messlatte baut das Archiv in
         Phase 1, vor jeder Suite.</para>
     </section>
@@ -1498,7 +1498,7 @@ status 4</screen>
         als bestanden, was sie nicht ausgeführt hat, und nie schlägt sie
         deswegen fehl. Eine Kontrolle, die nicht laufen kann, darf nicht
         aussehen wie eine, die gelaufen ist: Die Zeile sagt allen, die die
-        Ausgabe der Messlatte lesen, dass ein bestandener Schritt auf diesem
+        Ausgabe der Messlatte lesen, dass ein gelungener Schritt auf diesem
         Rechner weniger gesichert hat als auf einem anderen.</para>
       <para>Ob ein Werkzeug da ist, wird festgestellt, indem man es ausführt.
         <filename>tools/node.sh</filename> gibt ein node aus, das startet,
@@ -1537,16 +1537,16 @@ status 4</screen>
     </section>
 
     <section xml:id="dev-testing-must-status">
-      <title>Der Status eines Testskripts ist sein Ergebnis</title>
-      <para><indexterm><primary>Exit-Status</primary><secondary>eines Testskripts</secondary></indexterm><indexterm><primary>Exit-Status</primary><secondary>durch eine Pipeline gelesen</secondary></indexterm>Ein
-        Testskript endet genau dann mit Status 0, wenn nichts fehlgeschlagen
+      <title>Der Status eines Laufskripts ist sein Ergebnis</title>
+      <para><indexterm><primary>Exit-Status</primary><secondary>eines Laufskripts</secondary></indexterm><indexterm><primary>Exit-Status</primary><secondary>durch eine Pipeline gelesen</secondary></indexterm>Ein
+        Laufskript endet genau dann mit Status 0, wenn nichts fehlgeschlagen
         ist: Nach der Zusammenfassung bestimmt es seinen Status aus der
         Anzahl seiner Fehlschläge und überlässt ihn nicht dem
-        <command>echo</command> der Zusammenfassung. Und wer ein Testskript
-        durch eine Pipeline aufruft, liest den Status des Testskripts, nicht
-        den der Pipeline. Ein Testskript, das mit dem <command>echo</command>
+        <command>echo</command> der Zusammenfassung. Und wer ein Laufskript
+        durch eine Pipeline aufruft, liest den Status des Laufskripts, nicht
+        den der Pipeline. Ein Laufskript, das mit dem <command>echo</command>
         seiner Zusammenfassung aufhört, endet immer mit 0, und ein Aufrufer,
-        der ein Testskript durch <command>tail</command> leitet, um die
+        der ein Laufskript durch <command>tail</command> leitet, um die
         zusammenfassende Zeile zu behalten, liest den Status von
         <command>tail</command>: In beiden Fällen bleiben Programme, die sich
         nicht linken lassen, unbemerkt, und der Seed wird als gut gemeldet.
@@ -1560,7 +1560,7 @@ status 4</screen>
 
     <section xml:id="dev-testing-must-captured">
       <title>Die Ausgabe eines Programms wird erst aufgefangen, dann gefiltert</title>
-      <para>Muss ein Testskript vor dem Vergleich ändern, was ein Programm
+      <para>Muss ein Laufskript vor dem Vergleich ändern, was ein Programm
         geschrieben hat – die Wagenrückläufe unter Windows –, so schreibt es
         die Ausgabe in eine Datei, bewahrt den Status des Programms auf und
         filtert die Datei (<function>scaly_lf</function>). In
@@ -1603,8 +1603,8 @@ status 4</screen>
         (<filename role="made">rt_<replaceable>Name</replaceable></filename>
         in der Suite regress,
         <filename role="made">fiber_<replaceable>Name</replaceable></filename>
-        in der Suite fiber); ein Kompiliervorgang benennt seine temporäre
-        Objektdatei nach seinem Prozess; ein Fall der Suite des Werkzeugs,
+        in der Suite fiber); eine Kompilierung benennt ihre temporäre
+        Objektdatei nach ihrem Prozess; ein Fall der Suite des Werkzeugs,
         der zweimal baut, linkt in zwei Dateien, weil unter Windows das
         Image eines Programms, das gerade gelaufen ist, noch festgehalten
         sein kann, wenn es erneut gelinkt wird; und ein Block von
@@ -1620,7 +1620,7 @@ status 4</screen>
     <section xml:id="dev-testing-must-warm">
       <title>Ein Build läuft allein, bevor die Builds nebeneinander laufen</title>
       <para>Das Werkzeug kompiliert das Laufzeitsystem bei seinem ersten
-        Build in den Build-Cache. Startete ein Testskript seine Testprogramme
+        Build in den Build-Cache. Startete ein Laufskript seine Testprogramme
         mit einem leeren Cache parallel, so würde jedes von ihnen zugleich
         das Laufzeitsystem kompilieren.
         <filename>tests/regress/run.sh</filename> und
@@ -1633,7 +1633,7 @@ status 4</screen>
       <title>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</title>
       <para><indexterm><primary>Testprogramme</primary><secondary>ein Zeitlimit</secondary></indexterm>Ein
         Test eines Protokolls, bei dem ein Frame verloren geht, schlägt nicht
-        fehl; beide Seiten warten. Deshalb starten die Testskripte der
+        fehl; beide Seiten warten. Deshalb starten die Laufskripte der
         Pakete, die ein Protokoll sprechen, die literate Suite und die Suiten
         des JIT und des C++-Emitters jedes Programm über
         <command>perl</command> mit einem Alarm – macOS hat kein
@@ -1642,7 +1642,7 @@ status 4</screen>
         verlangt. Ein Programm, das der Alarm beendet, hat den Status 142,
         den des Signals – der Treiber der Suite regress meldet 124 und die
         Wörter <literal>timed out</literal> (Zeit abgelaufen) –, und das
-        liest sich als Zeitlimit und nicht als Absturz. Ein Limit muss einem
+        liest sich als Zeitlimit und nicht als Absturz. Ein Zeitlimit muss einem
         langsamen Rechner Spielraum lassen: Eines, das für den schnellsten
         bemessen ist, macht aus einer späten Antwort eine fehlende, und das
         liest sich wie ein Fehler der getesteten Sache.</para>
@@ -1661,14 +1661,14 @@ status 4</screen>
         <filename>tests/cluster/run.sh</filename> läuft dort als Ganzes
         (<xref linkend="dev-testing-bar-tail"/>). Ein neues Testprogramm, das
         Gabelungen, Übergaben oder gestohlene Aufrufe zählt, bekommt die
-        Markierung; ohne sie ist es bestanden, wenn es allein läuft, und
+        Markierung; ohne sie gelingt es, wenn es allein läuft, und
         schlägt in der Messlatte hin und wieder fehl.</para>
     </section>
 
     <section xml:id="dev-testing-must-retry">
       <title>Was fehlschlägt, wird nicht noch einmal ausgeführt</title>
       <para><indexterm><primary>Testprogramme</primary><secondary>kein zweiter Versuch</secondary></indexterm>Kein
-        Testskript führt ein fehlgeschlagenes Testprogramm ein zweites Mal
+        Laufskript führt ein fehlgeschlagenes Testprogramm ein zweites Mal
         aus, und keines führt eine Liste von Fehlschlägen, die zu übergehen
         sind. Schlägt ein Testprogramm hin und wieder fehl, so ist entweder
         die getestete Sache fehlerhaft, oder das Testprogramm teilt sich
@@ -1702,16 +1702,16 @@ status 4</screen>
       <title>Die Programme eines Pakets laufen im Poison-Modus</title>
       <para><indexterm><primary><envar>SCALY_POISON</envar></primary><secondary>in den Suiten</secondary></indexterm>Ein
         Programm, das eine Speicherseite liest, die es zurückgegeben hat,
-        gibt fast jedes Mal die richtige Zeile aus. Ein bestandener Lauf ohne
+        gibt fast jedes Mal die richtige Zeile aus. Ein gelungener Lauf ohne
         den Poison-Modus beweist darüber nichts, und ein
         gelegentlicher Absturz ist ein Zeuge, den niemand aufrufen kann.
-        Deshalb setzt jedes Testskript eines Pakets
+        Deshalb setzt jedes Laufskript eines Pakets
         <envar>SCALY_POISON</envar> für die Programme, die es gebaut hat; die
         Suite des Werkzeugs tut es für die http-Programme, die sie baut, und
         für ihre Sitzungen mit der REPL; die Läufe auf der Karte in
         <filename>tests/gpu/run.sh</filename> tun es ebenfalls, und die Messlatte führt
         die Suiten der beiden anderen Repositorys damit aus. Ein neues
-        Testskript nach dem Muster in <xref linkend="dev-testing-packages"/>
+        Laufskript nach dem Muster in <xref linkend="dev-testing-packages"/>
         behält die Variable in der Zeile, die das Programm startet.</para>
     </section>
 
@@ -1719,8 +1719,8 @@ status 4</screen>
       <title>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</title>
       <para>Eine Kontrolle, die nur den ganzen Bericht vergleicht, meldet
         „weicht ab“ bei einem geänderten Wort ebenso wie bei einer geänderten
-        Entscheidung, und eine Kontrolle, die nur positive Prüfungen hat, ist
-        bestanden, wenn der Bericht alles aufführt. Die drei Arten von
+        Entscheidung, und eine Kontrolle, die nur positive Prüfungen hat,
+        gelingt, wenn der Bericht alles aufführt. Die drei Arten von
         Prüfungen aus <xref linkend="dev-testing-reports"/> gehören zusammen;
         eine neue Klasse in einem Bericht bekommt alle drei in derselben
         Änderung.</para>
@@ -1764,11 +1764,11 @@ status 4</screen>
     </section>
 
     <section xml:id="dev-testing-must-stack">
-      <title>Ein großer Kompiliervorgang bekommt einen großen Stack</title>
+      <title>Eine große Kompilierung bekommt einen großen Stack</title>
       <para>Der Planner ruft sich für jede Verschachtelungsebene im Quelltext
         einmal selbst auf, und der Compiler, den der Bootstrap hinterlässt,
-        ist ohne Optimierung gebaut; seine Stackframes sind also groß. Die
-        Testskripte, die mit ihm viel kompilieren, heben die Grenze selbst an
+        ist ohne Optimierung gebaut; seine Stackrahmen sind also groß. Die
+        Laufskripte, die mit ihm viel kompilieren, heben die Grenze selbst an
         (<literal>ulimit -s 65520</literal> in der literaten Suite, in der
         der Escape-Prüfung, in denen des JIT und des Sprachservers und in
         drei Bahnen der Messlatte). Wer ein großes Paket von Hand mit

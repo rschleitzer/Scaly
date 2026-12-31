@@ -129,7 +129,10 @@ sh install.sh</code></pre>
 <li class="listitem"><p class="para">Es sieht sich das System an. Bei jedem anderen System als
           macOS und Linux endet es, ebenso auf einem Rechner, der weder
           <b class="command">curl</b> noch <b class="command">wget</b> hat oder dem
-          <b class="command">tar</b> fehlt.</p>
+          <b class="command">tar</b> fehlt. Auch auf einem Mac mit
+          Intel-Prozessor endet es, sofern nicht
+          <code class="envar">SCALY_<wbr>VERSION</code> oder <code class="envar">SCALY_<wbr>FROM_SEED</code>
+          angegeben ist (<a class="xref" href="install-installer.htm#install-installer-stops">Abschnitt 2.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">Es zeigt die Lizenz und fragt
           (<a class="xref" href="install-installer.htm#install-installer-license">Abschnitt 2.2</a>).</p>
@@ -334,12 +337,11 @@ tls</pre>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename made">cache/</code></td>
 <td class="entry">kompilierte Pakete und ihre Schnittstellen, erzeugt, wenn
-              ein Programm ein Paket zum ersten Mal benutzt; den Anfang
-              macht die Prüfung des Installationsskripts.
+              ein Programm ein Paket zum ersten Mal benutzt.
               <code class="envar">SCALY_<wbr>CACHE</code> nennt eine andere Stelle.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">packages/</code></td>
-<td class="entry">aus git-Repositorys geholte Pakete, jedes unter dem Namen
+<td class="entry">aus Git-Repositorys geholte Pakete, jedes unter dem Namen
               seines Hosts. <code class="envar">SCALY_<wbr>PACKAGES</code> nennt eine andere
               Stelle.</td>
 </tr>
@@ -752,9 +754,9 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
           <b class="command">curl</b> noch <b class="command">wget</b>, oder es gibt
           kein <b class="command">tar</b>.</p>
 </li>
-<li class="listitem"><p class="para">Der Rechner ist ein Mac mit Intel-Prozessor
+<li class="listitem"><p class="para"><span id="install-installer-stops-indexterm-2" class="indexterm"></span>Der Rechner ist ein Mac mit Intel-Prozessor
           (<a class="xref" href="install-what.htm#install-what-systems">Abschnitt 1.3</a>), oder die Shell läuft auf
-          einem Mac mit Apple Silicon als Intel-Programm unter Rosetta: Die
+          einem Mac mit Apple-Chip als Intel-Programm unter Rosetta: Die
           Meldung enthält die Zeile, die stattdessen einzugeben ist.</p>
 </li>
 <li class="listitem"><p class="para">Der Lizenz wurde nicht zugestimmt, oder es gab kein Terminal,

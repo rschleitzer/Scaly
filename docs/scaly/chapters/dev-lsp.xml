@@ -153,7 +153,7 @@
 
   <section xml:id="dev-lsp-exchange">
     <title>An Exchange</title>
-    <para>The server can be driven by hand: a message is a header line
+    <para><indexterm><primary>Language Server Protocol</primary></indexterm>The server can be driven by hand: a message is a header line
       <literal>Content-Length:</literal> with the number of bytes, an empty
       line, both ended by a carriage return and a line feed, and the JSON.
       What follows is what an installed server answered to a script that
@@ -341,7 +341,7 @@
       <varlistentry>
         <term><filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename></term>
         <listitem>
-          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename></primary></indexterm><indexterm significance="preferred"><primary>lenses</primary></indexterm>Puts the list of lenses together
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename></primary></indexterm><indexterm significance="preferred"><primary>code lenses</primary></indexterm>Puts the list of lenses together
             (<function>codelens.lenses</function>) and owns the four
             families that need no plan: the banner over a generated file,
             the file a <literal>package</literal> or
@@ -733,7 +733,7 @@
       <varlistentry>
         <term>A column is a count of bytes</term>
         <listitem>
-          <para><function>symbols.position_to_offset</function> goes to
+          <para><indexterm><primary>columns, counted in bytes by the language server</primary></indexterm><function>symbols.position_to_offset</function> goes to
             the line and then forward by <literal>character</literal>
             bytes, and positions in answers are made the same way, with
             one exception: the formatter counts the place where the
@@ -1194,7 +1194,8 @@
         one, and the process that runs goes on as the old. So whoever
         built the compiler or the server starts the server again before
         looking at an answer, in Visual Studio Code with the command
-        <guimenuitem>Scaly: Restart Language Server</guimenuitem>.</para>
+        <guimenuitem>Scaly: Restart Language Server</guimenuitem>
+        (<xref linkend="dev-editors-vscode-server"/>).</para>
       <para>Otherwise the answers are those of the old compiler, and
         they look like any other: a diagnostic the sources no longer
         give, a definition found by the rule that was just changed. On

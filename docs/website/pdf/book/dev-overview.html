@@ -91,8 +91,8 @@
 <dd class="listitem"><p class="para"><code class="filename">tools/<wbr>metrics.py</code>, which generates
             the width table of the standard fonts from Adobe's font
             metrics files in <code class="filename">tools<span class="nb">/a</span>fm/</code>, and
-            <code class="filename">tools/<wbr>tinyfont.py</code>, which writes the
-            fonts of the tests.</p>
+            <code class="filename">tools/<wbr>tinyfont.py</code>, which writes the fonts
+            of the tests (<a class="xref" href="dev-testing.html#dev-testing-tools">Section 5.3</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -323,13 +323,12 @@
 <p class="para">It is also why it has the shape it has. An image goes in
         as its file holds it, because that needs no decoder; the one
         kind that cannot, a PNG with an alpha channel, got a decoder
-        of some 440 lines of its own; nothing is deflated, because that
-        would need the other half of zlib. A change that would be
-        short with a library is a change of this decision, not a
-        detail. <code class="filename">tests/<wbr>run.sh</code> builds every test
-        with <b class="command">scal<span class="nb">y b</span>uild</b> and no word about a
-        library; a package that needed one would not link
-        there.</p>
+        of some 440 lines of its own (<a class="xref" href="dev-images.html#dev-images-inflate">Section 4.5</a>);
+        nothing is deflated, because that would need the other half of zlib.
+        A change that would be short with a library is a change of this
+        decision, not a detail. <code class="filename">tests/<wbr>run.sh</code> builds
+        every test with <b class="command">scal<span class="nb">y b</span>uild</b> and no word about a
+        library; a package that needed one would not link there.</p>
 </section>
 <section id="dev-overview-root" class="section">
 <h3 class="title"><span class="label">1.5.2. </span>A Module Is Named in the Root File, After the Modules It Needs</h3>
@@ -344,19 +343,21 @@
 </section>
 <section id="dev-overview-stride" class="section">
 <h3 class="title"><span class="label">1.5.3. </span>A Record Is Read by Its Constant and Its Comment</h3>
-<p class="para">The number of fields of a record is a constant, and every
-        loop over a list steps by it. A new field is added at the end
-        of its record, the constant is raised, and every place that
-        appends a record appends the new field too: a record that is
-        one number short shifts every record behind it, and nothing
-        says so. For images there are four such places,
-        <code class="function">add_jpeg</code>, <code class="function">add_png</code>,
-        <code class="function">add_png_<wbr>alpha</code> and
-        <code class="function">add_pdf</code>. The comment over the list, or at
-        its constant, says what each field is, and is the only place
-        that does; it is changed in the same commit. The tests that build a file
-        with the kind of thing in question fail by their bytes when a
-        record is misread.</p>
+<p class="para">The number of fields of a record is a constant -- only the three
+        of a glyph used are counted without one --, and every loop over a
+        list steps by it. A new field is added at the end of its record, the
+        constant is raised, and every place that appends a record appends
+        the new field too: a record that is one number short shifts every
+        record behind it, and nothing says so. For images there are four
+        such places, <code class="function">add_jpeg</code>,
+        <code class="function">add_png</code>, <code class="function">add_png_<wbr>alpha</code> and
+        <code class="function">add_pdf</code>. The comment over the list, or at its
+        constant, says what each field is, and is the only place in the code
+        that does; it is changed in the same commit, and with it the table
+        of the fields in <a class="xref" href="dev-fonts.html#dev-fonts-record">Section 3.2</a> or
+        <a class="xref" href="dev-images.html#dev-images-record">Section 4.1</a>. The tests that build a file
+        with the kind of thing in question fail by their bytes when a record
+        is misread.</p>
 </section>
 <section id="dev-overview-places" class="section">
 <h3 class="title"><span class="label">1.5.4. </span>A Place in a Buffer Is Kept as a Number</h3>

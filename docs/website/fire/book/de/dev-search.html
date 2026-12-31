@@ -345,7 +345,7 @@ r search_link reach link.other:r</pre>
       <code class="literal">each</code>, <code class="literal">identifier</code>,
       <code class="literal">telecom</code>, <code class="literal">concept</code> und ihre
       Verwandten), teilen sich die Schleife am Ende der Routine; sie nimmt
-      einen Member, der ein einzelner Wert ist, als Liste aus einem
+      einen Member, der ein einzelner Wert ist, als Liste mit einem Element
       (<code class="function">item_count</code>, <code class="function">item_at</code>). Zwei Gestalten folgen Pfaden:
       <code class="literal">reach</code> (<code class="function">reached_rows</code>: ein Pfad
       wie <code class="literal">component<wbr>.valueCodeableConcept</code>, bei dem Arrays
@@ -419,9 +419,10 @@ r search_link reach link.other:r</pre>
             <code class="literal">http:<span class="nb">//e</span>xample<wbr>.org/<wbr>fhir/<wbr>Patient/<wbr>p2/<wbr>_history<span class="nb">/3</span></code>
             ergibt den Typ <code class="literal">Patient</code>, die ID
             <code class="literal">p2</code>, die Version <code class="literal">3</code>. Eine
-            Referenz aus nur einem Teil ist eine ID ohne Typ. Gelesen wird
-            nur der Member <code class="literal">reference</code>, und nur, wenn er
-            eine Zeichenkette ist.</p>
+            Referenz aus nur einem Teil ist eine ID ohne Typ. Von einem
+            Objekt wird nur der Member <code class="literal">reference</code> gelesen, und nur, wenn
+            er eine Zeichenkette ist; ein Wert vom Typ canonical, der eine Zeichenkette ohne
+            Objekt ist, wird selbst gelesen (<code class="function">reference_row</code>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -462,7 +463,8 @@ r search_link reach link.other:r</pre>
 <p class="para">Ein weiterer Aufrufer füllt eine einzelne Tabelle für jede
       gespeicherte Ressource eines Typs:
       <code class="function">sql_create_<wbr>search</code>, das hinter der Wartungsroute
-      steht, die die Tabelle eines einzelnen Suchparameters neu anlegt. Es
+      steht, die die Tabelle eines einzelnen Suchparameters neu anlegt, und hinter einem
+      Upgrade-Schritt, der eine hinzufügt (<a class="xref" href="dev-storage.html#dev-storage-upgrade">Abschnitt 9.8</a>). Es
       ruft für jede Ressource, die es liest,
       <code class="function">insert_<wbr>search</code> mit der Zeile dieser Tabelle auf;
       eine so gefüllte Tabelle enthält daher, was ein Schreibvorgang dort
@@ -792,7 +794,7 @@ r search_link reach link.other:r</pre>
 <p class="para">Die Antwort wird als Zellen an die Puffer des Aufrufers angehängt,
       zwei je Ressource: ihre ID und ihr Inhalt. Bei einem Typ, der seine Daten
       getrennt von seinem Inhalt speichert
-      (<code class="function">keeps_<wbr>data_<wbr>apart</code>; <a class="xref" href="dev-storage.html">Kapitel 9</a>),
+      (<code class="function">keeps_<wbr>data_<wbr>apart</code>; <a class="xref" href="dev-storage.html#dev-storage-binary">Abschnitt 9.6.4</a>),
       wird zuerst die Seite gelesen; danach werden die Daten wieder in jeden
       Inhalt eingefügt (<code class="function">restore_all</code>).</p>
 <section id="dev-search-sort" class="section">
@@ -885,14 +887,16 @@ general-practitioner !</pre>
           (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.13</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">autocomplete_<wbr>column</code>: wie ein Datum als Tag
-          gezeigt wird.</p>
+          gezeigt wird; und <code class="function">sql_autocomplete</code>: wie ein Offset ohne
+          Anzahl geschrieben wird.</p>
 </li>
 </ul>
 </div>
 <p class="para"><span id="dev-search-databases-indexterm-4" class="indexterm"></span><span id="dev-search-databases-indexterm-5" class="indexterm"></span>Der Text einer Suche entsteht für die einzelne Anfrage; deshalb
       bereitet <code class="function">sql_search</code> ihn nicht unter einem eigenen
       Namen vor, wie es bei den Anweisungen eines Schreibvorgangs geschieht,
-      sondern ruft <code class="methodname">DbConn<wbr>.begin_<wbr>query</code> auf. Bei
+      sondern ruft <code class="methodname">DbConn<wbr>.begin_<wbr>query</code> auf
+      (<a class="xref" href="dev-storage.html#dev-storage-queries">Abschnitt 9.3.4</a>). Bei
       PostgreSQL bereitet diese Methode den Text unter einem Namen vor, der aus
       seinem Hash gebildet ist (<code class="function">put_shape_name</code>), und führt
       ihn von da an unter diesem Namen aus. Der Text hängt davon ab, nach
@@ -947,7 +951,7 @@ general-practitioner !</pre>
       Ketten sind, in ihrer Reihenfolge, und dahinter ein Paar für jede Gruppe:
       der Referenzparameter mit allen Treffern als Wert, durch Kommas getrennt
       (ein Treffer, dessen ID ein Komma enthält oder am Rand ein
-      Leerzeichen hat, kann in einem solchen Wert nicht stehen: er wird
+      Leerzeichen hat, kann in einem solchen Wert nicht stehen: Er wird
       weggelassen, und streng gelesen führt er zur Ablehnung der Kette),
       oder, wenn es keinen Treffer gab, <code class="literal">_id=</code> ohne Wert, was
       der Builder als eine Bedingung liest, die von nichts erfüllt wird. Eine
@@ -1233,7 +1237,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         <code class="function">search_<wbr>matches</code> auf, und eine, deren Treffer
         darüber entscheiden, was geschrieben wird, ruft
         <code class="function">conditional_<wbr>matches</code> auf.</p>
-<p class="para">Das sichert <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>: Es
+<p class="para">Das sichert <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>: Das Skript
         startet einen Server, sendet die bedingten Formen mit Ketten,
         umgekehrten Ketten und zusammengesetzten Parametern, einzeln und in
         den Einträgen eines Bundles, und sieht nach, was in der Datenbank
@@ -1877,7 +1881,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 </section>
 <section id="dev-search-ten-thousand" class="section">
 <h3 class="title"><span class="label">10.14.16. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</h3>
-<p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span>Die Suchen, mit denen eine Kette, eine umgekehrte Kette, ein
+<p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span><span id="dev-search-ten-thousand-indexterm-2" class="indexterm"></span>Die Suchen, mit denen eine Kette, eine umgekehrte Kette, ein
         <code class="literal">_revinclude</code> und ein zusammengesetzter Parameter
         beantwortet werden, verlangen 10 000 Ressourcen von der ersten
         an, in der vorgegebenen Reihenfolge; der Kommentar über
@@ -1906,16 +1910,18 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 </section>
 <section id="dev-search-tests" class="section">
 <h2 class="title"><span class="label">10.15. </span>Was die Suche sichert</h2>
-<p class="para"><span id="dev-search-tests-indexterm-1" class="indexterm"></span>Die Suche hat im Paket keine eigenen Tests. Vier Skripte aus
+<p class="para"><span id="dev-search-tests-indexterm-1" class="indexterm"></span>Die Suche hat im Paket keine eigenen Tests. Fünf Skripte aus
       <code class="filename">tools/<wbr>checks/</code> starten den Scaly-Server allein und
       sichern, was eine Suche über eine Liste hinaus entscheidet:
       <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>,
       <code class="filename">tools/<wbr>checks/<wbr>criteria.sh</code> und
       <code class="filename">tools/<wbr>checks/<wbr>limits.sh</code>
       (<a class="xref" href="dev-search.html#dev-search-one-search">Abschnitt 10.14.1</a> und die beiden folgenden
-      Abschnitte) sowie <code class="filename">tools/<wbr>checks/<wbr>small.sh</code> mit den
+      Abschnitte), <code class="filename">tools/<wbr>checks/<wbr>small.sh</code> mit den
       Werten, die für sich selbst stehen, den Links und dem, was namentlich
-      abgelehnt wird. Den Rest sichert der Vergleich der beiden Server auf
+      abgelehnt wird, sowie <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code>, das mit
+      jedem Parameter des Modells sucht (<a class="xref" href="dev-search.html#dev-search-one-or-list">Abschnitt 10.14.6</a>). Den Rest
+      sichert der Vergleich der beiden Server auf
       einer Datenbank, <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>
       (<a class="xref" href="dev-testing.html">Kapitel 3</a>), auf zwei Arten.</p>
 <p class="para">Die Zeilen: Jeder Server speichert die Dateien aus

@@ -456,7 +456,8 @@
         einzigen Stelle entschieden,
         <methodname>tool.select_native</methodname> in
         <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>, und
-        zwar anhand der <emphasis>Namen</emphasis> der Dateien. Eine Datei,
+        zwar anhand der <emphasis>Namen</emphasis> der Dateien
+        (<xref linkend="dev-packages-native-files"/>). Eine Datei,
         die auf <filename role="made">.c</filename>, <filename role="made">.S</filename> oder
         <filename role="made">.s</filename> endet, ist eine native Datei ihres
         Pakets. Die Kennungen <code>_windows</code>, <code>_linux</code>,
@@ -537,7 +538,7 @@
         Container, der Test auf eine übergelaufene Summe in
         <methodname>Array.add</methodname> und
         <methodname>Array.extend</methodname>, der Test des Längenpräfixes
-        einer Zeichenkette in den Routinen, die sie lesen, der Gang durch eine
+        einer Zeichenkette in den Routinen, die sie lesen, der Durchlauf durch eine
         Region, die von einem anderen Rechner empfangen wurde, der Allokator,
         der keinen Speicher findet, der Scheduler, der nichts findet, was
         laufen kann. Jede ruft einen Helfer auf und tut sonst nichts.</para>
@@ -554,28 +555,28 @@
         Speichern eines SIMD-Werts in einem Container: Sie stehen in Code, den
         der Emitter schreibt und der dasselbe
         <function>scaly_panic_oob</function> aufruft wie die Container.</para>
-      <para><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>Die übrigen drei stehen dort, wo die Operation selbst keine Antwort
-        hat. <methodname>Emitter.emit_divisor_check</methodname> fragt einen
-        Divisor, ob er null ist, die Spuren eines Vektors alle auf einmal:
-        arm64 antwortet dort 0, x86_64 beendet den Prozess, WebAssembly das Modul, und für LLVM
-        ist das Ergebnis undefiniert. (Ebenso undefiniert ist für LLVM die
+      <para><indexterm><primary>Division durch null</primary></indexterm><indexterm><primary><methodname>Emitter.emit_divisor_check</methodname></primary></indexterm><indexterm><primary><methodname>Emitter.emit_array_address</methodname></primary></indexterm>Die übrigen drei stehen dort, wo die Operation selbst keine Antwort
+        hat. <methodname>Emitter.emit_divisor_check</methodname> prüft, ob ein
+        Divisor null ist, bei einem Vektor alle Spuren auf einmal:
+        arm64 liefert in diesem Fall 0, x86_64 beendet den Prozess, WebAssembly das Modul,
+        und für LLVM ist das Ergebnis undefiniert. (Ebenso undefiniert ist für LLVM die
         kleinste Zahl, geteilt durch <code>-1</code>;
-        <methodname>Emitter.emit_signed_division</methodname> lässt sie ans
-        andere Ende des Wertebereichs springen, ohne anzuhalten.) Weiß LLVM,
-        dass ein Divisor nicht null ist, fällt die Frage weg, sodass
+        <methodname>Emitter.emit_signed_division</methodname> lässt sie
+        umlaufen, ohne anzuhalten.) Weiß LLVM,
+        dass ein Divisor nicht null ist, fällt die Prüfung weg, sodass
         <code>n / 10</code> im Modul keine hat; eine Null, die als Divisor
         dasteht, lehnt der Planner ab
         (<methodname>Planner.report_zero_divisor</methodname>).
-        <code>unwrap()</code> einer Option fragt wie die Typumwandlung, nach
-        null oder nach der Kennung der Union
+        <code>unwrap()</code> eines optionalen Werts prüft wie die
+        Typumwandlung, entweder auf null oder anhand der Kennung der Union
         (<methodname>Emitter.emit_none_trap</methodname>). Und
-        <methodname>Emitter.emit_array_address</methodname> fragt nach dem
-        Index eines Arrays fester Größe, das es an seinem eigenen Namen
-        erkennt: Ein Pointer, der von dem Array genommen ist, hat keine Länge
-        und wird nicht gefragt. Ein Kernel für eine Grafikkarte fragt seinen
-        Divisor dasselbe und setzt sein Flag (<xref linkend="scaling-gpu"/>).
+        <methodname>Emitter.emit_array_address</methodname> prüft den
+        Index bei einem Array fester Größe, das unter seinem eigenen Namen
+        bekannt ist: Ein Zeiger, der aus dem Array gewonnen wurde, hat keine Länge
+        und wird nicht geprüft. Ein Kernel für eine Grafikkarte prüft einen
+        Divisor ebenso und schaltet sein Flag ein (<xref linkend="scaling-gpu"/>).
         Der C++-Emitter schreibt diese letzten drei, mit Templates, die
-        dieselben Helfer aufrufen, und die ersten drei nicht.</para>
+        dieselben Helfer aufrufen, die ersten drei nicht.</para>
       <para>Dass eine Prüfung wenig kostet, beruht auf zwei Attributen, die
         der Emitter einem Helfer überall gibt, wo ein Modul ihn deklariert
         (<methodname>Emitter.mark_noreturn_callee</methodname>). Das eine ist
@@ -613,7 +614,7 @@
         zurück, wenn einer besteht. Erst dann schreibt der Helfer seine
         Meldung und ruft <function>exit</function> mit dem Status auf. Zu
         seinem Aufrufer kehrt ein Helfer also nie zurück, welchen Weg er auch
-        nimmt. Ein achter Helfer in derselben Datei,
+        nimmt. Ein neunter Helfer in derselben Datei,
         <function>scaly_panic_string</function>, ist für einen Laufzeitfehler
         da, der nicht abgefangen wird
         (<xref linkend="dev-runtime-failure-kinds"/>): Er zählt, schreibt und
@@ -642,7 +643,7 @@
 
     <section xml:id="dev-runtime-failure-kinds">
       <title>Die Arten, ihre Status, und was tödlich bleibt</title>
-      <para><indexterm significance="preferred"><primary>Exit-Status</primary><secondary>eines Laufzeitfehlers</secondary></indexterm><indexterm significance="preferred"><primary><classname>RuntimeFault</classname></primary></indexterm>Sieben Arten lassen sich abfangen. Jede ist eine Variante der Union
+      <para><indexterm significance="preferred"><primary>Exit-Status</primary><secondary>eines Laufzeitfehlers</secondary></indexterm><indexterm significance="preferred"><primary><classname>RuntimeFault</classname></primary></indexterm>Acht Arten lassen sich abfangen. Jede ist eine Variante der Union
         <classname>RuntimeFault</classname> in
         <filename>packages/scaly/0.2.1/scaly/memory/runtime.scaly</filename>,
         mit einem Record, der sagt, was die Prüfung gesehen hat.</para>
@@ -708,12 +709,12 @@
               <entry><code>DivisionByZero</code>: <property>where</property></entry>
               <entry>26</entry>
               <entry><function>scaly_panic_division</function></entry>
-              <entry>eine ganzzahlige Division oder deren Rest, wenn der Divisor null ist; <property>where</property> ist der Symbolname der Routine</entry>
+              <entry>einer Division ganzer Zahlen, auch der Berechnung des Rests, deren Divisor null ist; <property>where</property> ist der kodierte Name der Routine</entry>
             </row>
           </tbody>
         </tgroup>
       </table>
-      <para>Sechs haben je einen Status, der im Helfer steht. Die Helfer
+      <para>Sechs von ihnen haben je einen einzigen Status, der im Helfer steht. Die Helfer
         einer verweigerten Ressource und eines Deadlocks nehmen den Status als Parameter. Hinter den
         Stellen, an denen eine Ressource verweigert wird, stehen verschiedene
         Bedingungen, und nur der Status sagt, welche es war; die drei Stellen
@@ -819,7 +820,7 @@
         Zeichenkette und zwei Zahlen. Der Kopf der Kette,
         <code>scaly_catch_top</code>, ist dort für jeden Thread ein eigener.
         Die Sprungfunktion eines Helfers
-        (<function>scaly_panic_jump</function> und ihre sechs Schwestern, für
+        (<function>scaly_panic_jump</function> und ihre sieben Schwestern, für
         jede Art eine) sieht sich den Kopf an: Ist keiner da, liefert sie 0;
         ist einer da, schreibt sie die Art, den Status und die Wörter in den
         Frame und springt.</para>
@@ -959,7 +960,7 @@ declare i32 @setjmp(ptr) #2
 attributes #2 = { returns_twice }</literallayout>
       <para>Aufgerufen wird das <code>setjmp</code> vom erzeugten Code und nicht
         in der C-Datei, denn der gesicherte Zustand einer Funktion, die schon
-        zurückgekehrt ist, ist tot: Der Aufruf muss im Stackframe der Routine
+        zurückgekehrt ist, ist tot: Der Aufruf muss im Stackrahmen der Routine
         stehen, die abfängt. Außerdem steht er vor dem Code der Bedingung.
         Deshalb zweigt <methodname>Emitter.emit_try</methodname> gleich zu
         Beginn zu der Methode ab, die den Auffangpunkt erzeugt – sonst würden
@@ -1086,7 +1087,7 @@ the program goes on
         Windows nicht, und die Notizen bei dem Paar sagen, warum: Das
         <code>longjmp</code> der dortigen C-Bibliothek wickelt den Stack über
         die Ausnahmebehandlung des Systems ab, und diese verlangt für jeden
-        Stackframe zwischen dem Sprung und seinem Ziel registrierte Daten zum
+        Stackrahmen zwischen dem Sprung und seinem Ziel registrierte Daten zum
         Abwickeln. Code, den der Compiler für ein <option>--run</option> im
         Speicher erzeugt hat, hat keine, und auf arm64 kann ein Aufrufer
         keinen Sprung ohne das Abwickeln verlangen. Für eine
@@ -1299,7 +1300,7 @@ the program goes on
       <title>Eine Größe wird mit <function>scaly_eputu</function> ausgegeben</title>
       <para><indexterm><primary><function>scaly_eputu</function></primary></indexterm><function>scaly_eputi</function> nimmt ein <literal>i64</literal>. Eine
         Größe, die aus einer Subtraktion unter null hervorging, oder eine
-        Summe, die gleich umläuft, ist eine Zahl in der oberen Hälfte eines
+        Summe, die kurz davor ist umzulaufen, ist eine Zahl in der oberen Hälfte eines
         <literal>size_t</literal>, und gerade dafür ist eine Meldung über
         Größen da; als <literal>i64</literal> liest sie sich als
         <literal>-1</literal>. <function>scaly_eputu</function> nimmt ein
@@ -1329,7 +1330,7 @@ the program goes on
         jeder Vergleich und jedes Nachschlagen, eine Länge unter 128 ist ein
         einziges Byte, und danach ist die Schleife zu Ende;
         <methodname>String.equals</methodname> für zwei Zeichenketten
-        entschlüsselt die zweite Länge nicht einmal, sondern vergleicht die
+        dekodiert die zweite Länge nicht einmal, sondern vergleicht die
         beiden Byte für Byte. Gemeinsam haben die acht den Zweig, der
         scheitert, <function>scaly_panic_string</function>; diese Routine
         kehrt nie zurück und wird nicht inline eingesetzt.</para>
@@ -1359,7 +1360,7 @@ the program goes on
         <function>scaly_panic_oom</function> auf, während sie die zuvor
         angelegten Seiten noch in Händen hält, und ein abgefangener
         Laufzeitfehler lässt sie zurück. Wird der Laufzeitfehler erst später
-        ausgelöst, bei einem Gang durch eine vollständige Region, so gehört
+        ausgelöst, bei einem Durchlauf durch eine vollständige Region, so gehört
         die Region dem Aufrufer, und sein Zweig ruft
         <methodname>ReceivedRegion.release</methodname> auf.
         <filename>tests/regress/try_arm_catches_region.scaly</filename> fängt
@@ -1368,7 +1369,7 @@ the program goes on
     </section>
 
     <section xml:id="dev-runtime-must-setjmp">
-      <title>Das <code>setjmp</code> eines <code>try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</title>
+      <title>Das <code>setjmp</code> eines <code>try</code> steht im Stackrahmen dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</title>
       <para>Drei Dinge zu einem einzigen Aufruf. Er wird in die Routine hinein
         erzeugt, die das <code>try</code> enthält, und nie in eine Funktion
         eingehüllt, die zurückkehrt. Er wird vor der Bedingung erzeugt. Und
@@ -1457,7 +1458,7 @@ the program goes on
     </section>
 
     <section xml:id="dev-runtime-must-twin">
-      <title>Ein Zwilling für Windows schuldet das Verhalten, nicht nur den Namen</title>
+      <title>Ein Zwilling für Windows muss sich auch gleich verhalten, nicht nur gleich heißen</title>
       <para><indexterm><primary>POSIX-Namen unter Windows</primary></indexterm>Dass ein Symbol unter Windows aufgelöst wird, sagt nicht, dass es dort tut,
         was der Aufrufer meint. Bekommt das <function>close</function> der
         dortigen C-Bibliothek einen Socket oder ihr
@@ -1476,12 +1477,12 @@ the program goes on
         kann beides sein. Eine Funktion, die beides nimmt, fragt zuerst:
         <code>getsockopt</code> mit <code>SO_TYPE</code> gelingt nur bei
         einem Socket und verändert nichts, sobald Winsock gestartet ist
-        (<function>sc_is_socket</function>). <code>send</code> aufzurufen
-        und nach dem Fehler zu urteilen ist geraten; bevor Winsock gestartet
+        (<function>sc_is_socket</function>). Wer <code>send</code> aufruft
+        und nach dem Fehler urteilt, rät nur; bevor Winsock gestartet
         ist, ist es ein anderer Fehler, und die Ausgabe geht
         verloren.</para>
-      <para>Der Zwilling schuldet auch den Zustand, den die POSIX-Funktion
-        hinterlässt. Ein lauschender Socket wird in beiden Dateien auf nicht
+      <para>Der Zwilling muss auch denselben Zustand hinterlassen wie die
+        POSIX-Funktion. Ein lauschender Socket wird in beiden Dateien auf nicht
         blockierend gestellt, denn <methodname>Io.accept</methodname> fragt
         zuerst nach einer Verbindung und parkt seinen Task erst, wenn es
         erfährt, dass keine da ist; ein lauschender Socket, der blockiert,
@@ -1537,7 +1538,7 @@ the program goes on
         eines von beiden darf jemals abgefangen werden. Deshalb hat eine
         übergelaufene Größe 22 und nicht 14, und eine ungültige Region hat 18
         und nicht 17. Vollständig ist die Trennung nicht: Drei
-        Schutzprüfungen des Emitters, für einen Gang durch eine Region über
+        Schutzprüfungen des Emitters, für den Durchlauf durch eine Region bei
         einem Typ ohne Layout, beenden das Kompilieren mit 18; lehnt der
         Emitter eine Zielplattform ab, so endet es mit 2, das auch
         <methodname>Page.deallocate_exclusive_page</methodname> verwendet; und
@@ -1583,7 +1584,7 @@ the program goes on
       <title>Zu einer Prüfung gehört ein Testprogramm, das sie nicht besteht</title>
       <para><indexterm><primary>Testprogramme, die mit einem Status enden</primary></indexterm>Eine Prüfung, die kein Test auslöst, wirkt vielleicht längst nicht
         mehr, und ein Testprogramm, das den Prozess beendet, kann nicht mehr
-        ausgeben, dass es bestanden ist. Deshalb hat die Regressionssuite dafür
+        ausgeben, dass es gelungen ist. Deshalb hat die Regressionssuite dafür
         eine Markierung (<xref linkend="dev-testing"/>):
         <code>; expect-rc:</code> mit dem Status und
         <code>; expect-out:</code> mit einem Stück der Meldung, damit ein
@@ -1595,7 +1596,7 @@ the program goes on
         seine Geschwister mit Namen <filename role="made">trap_…</filename>), und
         <filename>tests/regress/trap_boundary_ok.scaly</filename> ist die
         Gegenprobe beim letzten zulässigen Index; ohne sie könnten alle
-        bestanden sein, weil das Muster immer scheitert. Die Suite der Fibers
+        gelingen, weil das Muster immer scheitert. Die Suite der Fibers
         hat dasselbe in <code>; ExpectedExit:</code> und
         <code>; ExpectedErr:</code>. Eine neue Prüfung kommt mit ihrem
         Testprogramm; lässt sich die Bedingung nicht herbeiführen, so wird ein
@@ -1655,8 +1656,8 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         dieses <code>try</code> nicht da: Gibt es einen Auffangpunkt weiter
         außen, springt <function>scaly_panic_reraise</function> dorthin, mit
         allem, was der Laufzeitfehler mitbrachte, und er wird nicht ein
-        zweites Mal gezählt; gibt es keinen, spricht die Hilfsroutine der Art
-        und beendet den Prozess, sodass Worte und Status die eines
+        zweites Mal gezählt; gibt es keinen, meldet sich der Helfer der Art
+        und beendet den Prozess, sodass Wortlaut und Status die eines
         Laufzeitfehlers sind, den niemand geschützt hat. Ein Block, der
         stattdessen hinter dem <code>try</code> weiterliefe, gäbe dem Programm
         eine Bindung, die niemand geschrieben hat, und der Laufzeitfehler
@@ -1667,7 +1668,7 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         Laufzeitfehler als Index außerhalb der Grenzen.
         <methodname>Region.panic_again</methodname> tut dasselbe für ein
         Programm, das <methodname>Region.run_guarded</methodname> benutzt, und
-        hält die Routine im Abbild des Compilers, wo ein Programm, das aus dem
+        hält die Routine im Image des Compilers, wo ein Programm, das aus dem
         Speicher läuft, sie findet
         (<xref linkend="dev-runtime-must-jit"/>).
         <filename>tests/regress/try_unnamed_fault_goes_on.scaly</filename>
@@ -1704,9 +1705,10 @@ procedure main(argc: int, argv: pointer[pointer[const_char]]) returns int
         <listitem>
           <para>Die Testprogramme mit Namen <filename role="made">trap_…</filename>:
             Jede Prüfung beendet den Prozess mit ihrem Status und ihrer
-            Meldung. Die mit Namen <filename role="made">try_…</filename>: Sechs der
+            Meldung. Die mit Namen <filename role="made">try_…</filename>: Fünf der
             acht Arten werden abgefangen (eine verweigerte Ressource und ein
-            Deadlock stehen bei den Fibers), von einem Zweig und von einem
+            Deadlock stehen bei den Fibers, eine Division durch null in
+            <filename>tests/regress/division_ok.scaly</filename>), von einem Zweig und von einem
             <code>else</code>, mit den Feldern des Records, den lokalen
             Variablen der abfangenden Routine und den Regionen danach.
             <filename>tests/regress/panic_caught.scaly</filename> und

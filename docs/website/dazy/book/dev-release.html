@@ -252,7 +252,7 @@ tools/release.sh --page-from application [outdir]
 </table>
 </div>
 </div>
-<p class="para">A tree with changes, or a dazzle or a pdf that is not the
+<p class="para"><span id="dev-release-script-indexterm-4" class="indexterm"></span>A tree with changes, or a dazzle or a pdf that is not the
       pinned one, makes a trial and no release: the handbooks of a
       trial's page name no PDF, since its files hang nowhere.</p>
 <p class="para">The script needs an installed Scaly with a C compiler, and for
@@ -473,7 +473,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
 <li class="listitem"><p class="para">Everything that can be built on Linux is: the page, the
             web archive, the books, the pages to try the editor on. The
             scarce machines are asked for only where they must be, for
-            their two programs and their proofs.</p>
+            their program and its proof.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">fresh</code> and <code class="literal">publish</code>
             run where an earlier leg failed
@@ -564,7 +564,8 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         <code class="filename made">wasi.mjs</code>,
         <code class="filename made">library.mjs</code>,
         <code class="filename made">dazzle.wasm</code> with
-        <code class="filename made">run.mjs</code>, the modules of
+        <code class="filename made">run.mjs</code>, <code class="filename made">dssslls.wasm</code>
+        with <code class="filename made">dssslls.mjs</code>, the modules of
         <code class="filename">web/</code>, the licences. A module that is renamed
         or moved breaks pages nobody here can see, at their next update.
         Nothing in the repository holds this but the list of files in the
@@ -757,7 +758,8 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         published. Installed by the scripts, the program starts, because
         what the scripts fetch is not marked as come from the web; an
         archive fetched with a browser is marked, and the README says
-        what a user then does on each system.</p>
+        what a user then does on each system
+        (<a class="xref" href="install-application.html#program-install-hand">Section 2.4, “By Hand, and Not Signed” in <cite>Installation</cite></a>).</p>
 <p class="para">A signed release would need three things in the workflow
         that are not there. A certificate of the platform's kind for
         each, as a secret of the repository available to the legs of that

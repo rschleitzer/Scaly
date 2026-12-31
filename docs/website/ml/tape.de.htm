@@ -39,7 +39,7 @@
 <li class="section"><a href="tape.de.htm#tape-relu"><span class="label">4.4. </span>Eine andere Aktivierung</a></li>
 </ol>
 </nav>
-<p class="para">In Kapitel 3 haben wir jede Ableitung von Hand hergeleitet und für
+<p class="para">In Kapitel 3 (<a class="xref" href="matrices.de.htm#matrices-backprop">Abschnitt 3.2</a>) haben wir jede Ableitung von Hand hergeleitet und für
     jede eine Funktion geschrieben. In diesem Kapitel bildet das Programm
     sie selbst: Wir schreiben nur noch die Vorwärtsrechnung, so wie die
     Formeln, und der Weg zurück ergibt sich aus ihr.</p>
@@ -60,7 +60,7 @@
 <p class="para"><code class="literal">kind</code> sagt, was gerechnet wurde, <code class="literal">a</code> und
       <code class="literal">b</code> sind die Einträge, aus denen der Wert entstand, und
       <code class="literal">value</code> ist der Wert selbst, eine Matrix. <span id="tape-values-indexterm-4" class="indexterm"></span>Das Fragezeichen
-      hinter <code class="literal">ref[Entry]</code> heißt, dass ein Verweis fehlen darf: Ein
+      hinter <code class="literal">ref[Entry]</code> heißt, dass eine Referenz fehlen darf: Ein
       tanh hat nur ein <code class="literal">a</code>, die Punkte und die Gewichte, mit denen
       die Rechnung beginnt, haben keins. <code class="literal">grad</code> ist so groß wie
       <code class="literal">value</code> und nimmt auf dem Weg zurück die Ableitungen auf;
@@ -73,7 +73,7 @@
 <p class="para">Die Zahl an Stelle <code class="literal">i, j</code> sagt, wie stark sich der
       Fehler <span class="inlineequation"><math><mi>L</mi></math></span> ändert, wenn sich <span class="inlineequation"><math><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math></span> ein wenig ändert. Das <span class="inlineequation"><math><mi>D</mi></math></span>
       aus Kapitel 3 ist so eine Matrix, das <span class="inlineequation"><math><msub><mi>G</mi><mi>Z</mi></msub></math></span> einer Schicht.</p>
-<p class="para"><span id="tape-values-indexterm-6" class="indexterm"></span><span id="tape-values-indexterm-7" class="indexterm"></span>Ein Wert der Rechnung ist ein Verweis auf seinen Eintrag, und für
+<p class="para"><span id="tape-values-indexterm-6" class="indexterm"></span><span id="tape-values-indexterm-7" class="indexterm"></span>Ein Wert der Rechnung ist eine Referenz auf seinen Eintrag, und für
       Werte schreiben wir die Operatoren <code class="literal">*</code> und
       <code class="literal">+</code> selbst:</p>
 <pre class="programlisting fragment">
@@ -93,7 +93,7 @@
 }</code></pre>
 <p class="para"><span id="tape-values-indexterm-8" class="indexterm"></span><span id="tape-values-indexterm-9" class="indexterm"></span><span id="tape-values-indexterm-10" class="indexterm"></span>Jeder rechnet mit den Matrizen seiner beiden Werte, mit
       <code class="literal">product</code>, dem Matrixprodukt, und mit <code class="literal">plus</code>,
-      das eine Zeile wie den Bias zu jeder Zeile zählt. Für das Ergebnis legt er
+      das wie beim Bias eine Zeile zu jeder Zeile addiert. Für das Ergebnis legt er
       einen neuen Eintrag an, der auf die beiden zeigt. Matrizen, mit denen
       die Rechnung beginnt, macht <code class="literal">leaf</code> zu Werten, und
       <code class="literal">tanh</code> ist eine Funktion, die wie die Operatoren einen
@@ -118,13 +118,13 @@ function tanh(x: Value) returns Value
       und die Reihenfolge, das eigentliche Band, bildet erst der Weg zurück
       aus ihm.</p>
 <p class="para"><span id="tape-values-indexterm-14" class="indexterm"></span><span id="tape-values-indexterm-15" class="indexterm"></span>Bleibt die Frage, wo die Einträge liegen. <code class="literal">&#38;# Entry(…)</code>
-      legt einen Eintrag an und gibt mit <code class="literal">&#38;</code> einen Verweis
+      legt einen Eintrag an und gibt mit <code class="literal">&#38;</code> eine Referenz
       darauf. Das <code class="literal">#</code> sagt wie in <code class="literal">zeros</code>, wo: auf der
       Seite des Aufrufers. Aufgerufen werden die Operatoren und
       <code class="literal">tanh</code> in <code class="literal">step</code>, also liegen alle Einträge eines
       Lernschritts auf dessen Seite und gehen mit ihr, wie die Matrizen in
       Kapitel 3. Kopiert wird dabei keine Zahl: Eine Matrix weiterzugeben
-      gibt ihre Größen und den Verweis auf ihre Zahlen weiter, und so sieht
+      gibt ihre Größen und die Referenz auf ihre Zahlen weiter, und so sieht
       der Eintrag, den <code class="literal">leaf(net.W1)</code> anlegt, dieselben Zahlen wie
       das Netz.</p>
 </section>
@@ -179,7 +179,7 @@ procedure backward(mutable loss: Value)
       <span class="inlineequation"><math><mi>D</mi><msup><mi>W</mi><mi>T</mi></msup></math></span>, das den Fehler eine Schicht nach vorn reicht, und <span class="inlineequation"><math><msup><mi>A</mi><mi>T</mi></msup><msub><mi>G</mi><mi>C</mi></msub></math></span> ist
       das <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup><mi>D</mi></math></span>, die Ableitung der Gewichte. Die Summe <span class="inlineequation"><math><mi>C</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>b</mi></math></span> reicht
       <span class="inlineequation"><math><msub><mi>G</mi><mi>C</mi></msub></math></span> unverändert weiter, an <span class="inlineequation"><math><mi>A</mi></math></span> und an <span class="inlineequation"><math><mi>b</mi></math></span>; weil <span class="inlineequation"><math><mi>b</mi></math></span> zu jeder
-      Zeile gezählt wurde, bekommt es die Spaltensummen, wie der Bias in
+      Zeile addiert wurde, bekommt es die Spaltensummen, wie der Bias in
       Kapitel 3. <span id="tape-back-indexterm-5" class="indexterm"></span>Für tanh wird jede Zahl mit der Steigung an ihrer Stelle
       malgenommen:</p>
 <figure class="informalequation">
@@ -196,8 +196,8 @@ procedure backward(mutable loss: Value)
       <code class="literal">b3</code> weiter, das Produkt an <code class="literal">h2</code> und an
       <code class="literal">w3</code>, und so fort bis zu den Punkten.</p>
 <p class="para">Lesen zwei Rechnungen denselben Wert, kommen bei seinem Eintrag
-      zwei Ableitungen an, und sie zählen sich zusammen. Darum zählen die
-      Regeln im Programm zu <code class="literal">grad</code> dazu, statt es zu setzen.
+      zwei Ableitungen an, und sie addieren sich. Darum addieren die
+      Regeln im Programm zu <code class="literal">grad</code>, statt es zu überschreiben.
       <code class="literal">back</code> <span id="tape-back-indexterm-6" class="indexterm"></span>wählt die Regel nach der Art des Eintrags:</p>
 <pre class="programlisting fragment">
 <code>procedure back(mutable e: ref[Entry])
@@ -294,7 +294,7 @@ procedure backward(mutable loss: Value)
       Reihenfolge. Kapitel 3 beginnt jede Summe mit dem Bias, das Band zählt
       ihn zuletzt dazu. Kapitel 3 teilt die fertige Ableitung durch die Zahl
       der Punkte, das Band teilt jeden Anteil, bevor es ihn dazuzählt.
-      Mathematisch ist das gleich, aber eine Kommazahl hat nur 53 Binärstellen,
+      Mathematisch ist das gleich, aber eine Gleitkommazahl hat nur 53 Binärstellen,
       und jede Rechnung rundet auf sie. In anderer Reihenfolge wird an
       anderen Stellen gerundet. Am Ergebnis ändert das nichts: Beide
       Programme raten 188 der 200 Testpunkte richtig.</p>
@@ -317,7 +317,7 @@ procedure backward(mutable loss: Value)
 <p class="para"><span id="tape-relu-indexterm-1" class="indexterm"></span><span id="tape-relu-indexterm-2" class="indexterm"></span><span id="tape-relu-indexterm-3" class="indexterm"></span>Was bringt das Band, wenn es dieselben Zahlen langsamer
       ausrechnet? Es zahlt sich aus, sobald sich das Netz ändert. Nehmen wir
       in den beiden verborgenen Schichten statt tanh die Aktivierung, die
-      Kapitel 2 für große Netze erwähnt hat, ReLU:</p>
+      Kapitel 2 für große Netze erwähnt hat (<a class="xref" href="field.de.htm#field-loss">Abschnitt 2.3</a>), ReLU:</p>
 <figure class="informalequation">
 <div class="math"><math display="block"><mi>H</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow></math></div>
 </figure>
@@ -358,8 +358,8 @@ procedure backward(mutable loss: Value)
       die Regeln sich verketten, ergibt sich aus dem Netz.</p>
 <p class="para"><span id="tape-relu-indexterm-5" class="indexterm"></span>Ob die neue Regel stimmt, lässt sich am Spielfeld aus Kapitel 2
       prüfen: Sein Programm kann ReLU auch, mit einer Rückwärtsrechnung von
-      Hand. Aus denselben Startgewichten druckt das Programm dieses
-      Abschnitts dieselben Fehler wie das Spielfeld, wieder bis auf die
+      Hand. Aus denselben Startgewichten gibt das Programm dieses
+      Abschnitts dieselben Fehler aus wie das Spielfeld, wieder bis auf die
       letzten Stellen.</p>
 <p class="para">Dabei zeigt sich, dass ReLU hier anders lernt. Nach 500 Schritten
       stimmen erst 132 der 200 Testpunkte, nach 2000 Schritten 157, und der

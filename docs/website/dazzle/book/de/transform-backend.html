@@ -347,7 +347,7 @@ $ <kbd class="userinput">dazzle -t sgml -d pages.dsl xml.dcl memo.xml</kbd>
       sind eine Knotenliste, <code class="literal">(attributes node)</code>, und zwar
       von einer Art, die sich nach den Namen ihrer Glieder fragen lässt:
       <span id="transform-backend-copy-indexterm-4" class="indexterm"></span><code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code> liefert diese Namen als
-      Liste von Zeichenketten. Die Prozedur durchläuft die Namen und behält jedes
+      Liste von Zeichenketten. Die Prozedur geht die Namen durch und behält jedes
       Attribut, für das <code class="literal">attribute-<wbr>string</code> einen Wert
       liefert, zusammen mit diesem Wert. Ein Attribut, das nach dem
       Dokumenttyp fehlen darf und im Dokument nicht angegeben ist, hat keinen
@@ -726,7 +726,8 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d unicode.dsl xml.
       Quellen ist das die richtige Einstellung.</p>
 <p class="para"><span id="transform-backend-encoding-indexterm-3" class="indexterm"></span>Auch das Ergebnis wird in der Kodierung aus
       <code class="literal">SP_ENCODING</code> geschrieben, sofern die Option
-      <span id="transform-backend-encoding-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-b</span></code> keine andere nennt. Ein Zeichen, das es in der
+      <span id="transform-backend-encoding-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-b</span></code> keine andere nennt
+      (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11</a>). Ein Zeichen, das es in der
       Kodierung der Ausgabe nicht gibt, wird als Zeichenreferenz mit seiner
       Nummer geschrieben:</p>
 <pre class="screen">

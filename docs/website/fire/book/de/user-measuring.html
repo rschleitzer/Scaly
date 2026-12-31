@@ -108,7 +108,7 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code></td>
-<td class="entry">pyrtest (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>), eine öffentliche Suite von Blackbox-Tests für einen FHIR-R5-Server über HTTP, mit dem Scaly-Server, mit dem C#-Server oder mit beiden nacheinander; das Ergebnis ist eine Tabelle, die für jede Testdatei angibt, wie viele Tests gelungen sind und wie viele es insgesamt sind</td>
+<td class="entry">pyrtest (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>), eine öffentliche Suite von Black-Box-Tests für einen FHIR-R5-Server über HTTP, mit dem Scaly-Server, mit dem C#-Server oder mit beiden nacheinander; das Ergebnis ist eine Tabelle, die für jede Testdatei angibt, wie viele Tests gelungen sind und wie viele es insgesamt sind</td>
 <td class="entry">pyrtest; dotnet für den C#-Server; Docker, außer bei SQLite</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">turns</code></td>
@@ -140,7 +140,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
       Prüfungen aus und eine weitere für jede Prüfung, die fehlgeschlagen ist.
       Der zweite baut den Server, startet ihn mit einer frischen Datei, lässt die
       Suite laufen und gibt die Tabelle aus; in den Läufen für dieses Buch zählte
-      deren letzte Zeile 259 gelungene Tests von 259, bei SQLite und bei
+      deren letzte Zeile 259 gelungene Tests von 259, mit SQLite und mit
       PostgreSQL in einem Container. In jedem Modus endet das Skript mit Status 1,
       wenn etwas fehlgeschlagen ist; die Tabelle wird trotzdem ausgegeben.
       <code class="envar">FIRE_HTTP_PORT</code> nennt den Port des Servers, wenn 5580 belegt
@@ -150,16 +150,16 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
       gesucht.</p>
 <p class="para">Gelingt pyrtest, so tut ein Server, was die Suite verlangt. Dass zwei
       Server gleich antworten, sagt das nicht; dafür gibt es den Wechsellauf, und
-      der braucht beide Server. In Läufen für dieses Buch, bei SQLite und bei
+      der braucht beide Server. In Läufen für dieses Buch, mit SQLite und mit
       PostgreSQL, gelangen mit jedem der beiden Server alle 259 Tests, und auch
-      der Wechsellauf gelang: Bei PostgreSQL wurden 487 lesende Anfragen und 369
+      der Wechsellauf gelang: Mit PostgreSQL wurden 487 lesende Anfragen und 369
       schreibende Schritte gleich beantwortet. Der Modus
       <code class="literal">client</code> gelang ebenfalls, mit 54 Prüfungen je
       Server.</p>
 </section>
 <section id="user-measuring-throughput" class="section">
 <h2 class="title"><span class="label">9.3. </span>Das Skript <code class="filename">tools/<wbr>throughput.sh</code></h2>
-<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span>Das
+<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span><span id="user-measuring-throughput-indexterm-3" class="indexterm"></span>Das
       Skript hat als einziges Argument die Datenbank –
       <code class="literal">postgresql</code>, <code class="literal">sqlite</code> oder
       <code class="literal">both</code>, das auch ohne Argument gilt:</p>
@@ -453,7 +453,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
 <section id="user-measuring-readme" class="section">
 <h2 class="title"><span class="label">9.4. </span>Die Tabelle im README lesen</h2>
 <p class="para"><span id="user-measuring-readme-indexterm-1" class="indexterm"></span>Die
-      Tabelle unter „What it does in a second“ in <code class="filename">README.md</code>
+      Tabelle unter <span class="quote">„What it does in a second“</span> in <code class="filename">README.md</code>
       ist aus den beiden Tabellen von
       <b class="command">tools/<wbr>throughput.s<span class="nb">h p</span>ostgresql</b> zusammengestellt. Ihre
       Bedingungen stehen darüber, und ohne sie sagt ein Messwert nichts: beide
@@ -601,7 +601,7 @@ throughput: oha is not on the PATH (brew install oha)</pre>
       Rechners würden Anfragen pro Sekunde nur mit einem Generator auf einem zweiten
       Rechner aussagen, und der erreicht den Server nur durch das, was vor ihm steht,
       denn der Server lauscht auf der Loopback-Adresse und spricht HTTP ohne TLS
-      (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>) – und was vor dem Server steht, hat seine
+      (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8, „Was der Server dem überlässt, was vor ihm steht“ im Buch <cite>Installation</cite></a>) – und was vor dem Server steht, hat seine
       eigenen Kosten. Außerdem sind zweitausend Ressourcen zweier Typen eine kleine
       Datenbank: Die Szenarien sagen, was eine Anfrage den Server kostet, nicht, wie
       sich eine Suche in einer großen Datenbank verhält.</p>

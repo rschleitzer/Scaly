@@ -48,7 +48,7 @@
           (<xref linkend="install-keeping-cache"/>);</para>
       </listitem>
       <listitem>
-        <para>die aus git-Repositorys geholten Pakete;</para>
+        <para>die aus Git-Repositorys geholten Pakete;</para>
       </listitem>
       <listitem>
         <para>die Programme in <filename role="made">bin</filename>, die

@@ -321,13 +321,14 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
             geändert; hat der Lauf des Tastendrucks die Instanz beendet,
             steht das neben diesem Status in der Antwort: in
             <code class="property">failed</code>, womit der Lauf geendet hat, und
-            in <code class="property">said</code>, was er geschrieben hat. Und in
-            einem Fall ist die Antwort eine Zahl: Für ein Dokument, das
-            die Satzmaschine zweimal durchläuft, weil auf einer Seite
+            in <code class="property">said</code>, was er geschrieben hat. Für ein
+            Dokument, das die Satzmaschine zweimal durchläuft, weil auf einer Seite
             steht, was sich erst aus den Seiten ergibt (in einer Fußzeile,
             wie viele Seiten es gibt), bewahrt sie nichts auf, woraus ein
-            Tastendruck zu setzen wäre, und der Status eines Tastendrucks
-            ist -1 (<a class="xref" href="dev-engine.html#dev-engine-not-zero">Abschnitt 10.4.10</a>). Die Antwort
+            Tastendruck zu setzen wäre, und beantwortet jeden Tastendruck mit
+            <code class="literal">'whole'</code>; eine ältere
+            Satzmaschine antwortet dort mit einer Zahl, -1
+            (<a class="xref" href="dev-engine.html#dev-engine-not-zero">Abschnitt 10.4.10</a>). Die Antwort
             auf einen Tastendruck hat kein
             <code class="property">stdout</code>.</p>
 </dd>
@@ -366,7 +367,7 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
       werden konnte, ein Vielfaches der Seiten des Dokuments, wenn das
       Dokument umbrochen wurde. Es ist eine Messgröße für Tests und
       Profile; der Editor liest es nicht.</p>
-<p class="para">Zwischen einem Tastendruck und dem nächsten Gesamtsatz sind die
+<p class="para"><span id="dev-engine-keeps-indexterm-2" class="indexterm"></span>Zwischen einem Tastendruck und dem nächsten Gesamtsatz sind die
       Seiten <em class="emphasis">vorläufig</em>: Sie sind so, wie die
       Seiten wären, wenn jede Regel anderswo aus dem geänderten Text
       dasselbe erzeugte wie zuvor
@@ -571,8 +572,10 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
         eine Trennmusterdatei, die später in das
         <code class="classname">MemoryFiles</code> gelegt wurde – sofern das
         Verzeichnis, in dem sie liegt, genannt wurde, als die
-        Satzmaschine erzeugt wurde. Ist die Variable leer oder nicht
-        vorhanden, wird nichts angesehen, was später hineingelegt wurde.
+        Satzmaschine erzeugt wurde. Ist die Variable leer, wird
+        nichts angesehen, was später hineingelegt wurde; fehlt
+        <code class="envar">DAZZLE_<wbr>FONTS</code>, sucht die Satzmaschine dort, wo die
+        Systeme ihre Schriften aufbewahren.
         Die Anwendung nutzt das nicht. Sie fragt die Stylesheets, welche
         Schriften und Trennmuster sie wollen, legt diese zu den Dateien
         und erzeugt erst dann ihre Satzmaschine, wobei sie ein
@@ -638,13 +641,15 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
         Satzmaschine (<a class="xref" href="dev-engine.html#dev-engine-refuses">Abschnitt 10.4.9</a>).</p>
 <p class="para">Die Regel ist die der Satzmaschine, und wer den Status als
         Liste bekannter Werte liest, scheitert am ersten, der nicht in
-        der Liste steht. Einem solchen Wert begegnet man leicht. Ein
+        der Liste steht. Einem solchen Wert begegnete man leicht. Ein
         Stylesheet, das in einer Fußzeile sagt, wie viele Seiten das
         Dokument hat, verlangt von der Satzmaschine etwas, das sich erst
         aus den Seiten ergibt; die Satzmaschine durchläuft ein
         solches Dokument zweimal und bewahrt vom zweiten Lauf keinen
         Baum auf, hat also nichts, woraus sie einen Tastendruck
-        setzen könnte, und beantwortet jeden Tastendruck mit -1. In
+        setzen könnte. Heute beantwortet sie jeden Tastendruck mit
+        <code class="literal">'whole'</code>; eine ältere
+        antwortete mit -1. In
         einen Editor, der bei einem Status, den er nicht kannte, einen Fehler warf, ließ sich
         in keinem solchen Dokument tippen: Jeder Tastendruck war ein
         Fehler, und eine Seite, die einen Befehl zurücknimmt, wenn das
@@ -703,7 +708,7 @@ JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</co
 <p class="para">Was übersprungen wird, wird mit seinem Grund ausgegeben
         („SKIPPED: the engine does not set footnotes at the foot of the
         page“: die Satzmaschine setzt keine Fußnoten am Fuß der Seite),
-        und die Suite besteht trotzdem. Die Gefahr dabei ist ein
+        und die Suite gelingt trotzdem. Die Gefahr dabei ist ein
         übersprungener Test, der einen Mangel verbirgt: Eine
         Satzmaschine, die Fußnoten am Fuß setzen sollte und sie verloren
         hat, sähe aus wie eine alte Satzmaschine.

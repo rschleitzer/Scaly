@@ -775,7 +775,8 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         <function>report_load_error</function> writes a package or a
         prelude that was not found;
         <function>handle_module_decl</function> reports a
-        <code>module</code> line without its file at that line. Each
+        <code>module</code> line without its file at that line (one inside
+        a <code>define</code> by its names alone, without a place). Each
         raises <varname>modeler_error_count</varname>, and the compiler
         asks <methodname>Modeler.had_errors</methodname> directly after
         the model is built and ends with status 2 before the planner
@@ -1086,7 +1087,10 @@ use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
         first entry of a name uses
         <methodname>ConceptIndex.insert_if_absent</methodname>;
         exchanging the two changes which definition a name means,
-        silently.</para>
+        silently. <methodname>Planner.lookup_concept</methodname> settles
+        three cases by the place that asks and not by the order: a name met
+        in two namespaces, one two packages declare, and one an explicit
+        <code>use</code> names.</para>
     </section>
   </section>
 

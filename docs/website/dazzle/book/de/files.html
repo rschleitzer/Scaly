@@ -46,7 +46,7 @@
 <p class="para">Ein Generator wird nach den Dateien beurteilt, die er hinterlässt:
     welche es sind, wo sie liegen und ob sie sich von den Dateien
     unterscheiden lassen, die Menschen geschrieben haben. Dieses Kapitel
-    handelt von den beiden Flow-Objekten, die Dateien schreiben und
+    handelt von den Flow-Objekten, die Dateien schreiben und
     Verzeichnisse anlegen, und davon, wie eine einzige Regel einen ganzen
     Baum erzeugter Dateien anlegt. Es handelt auch von den Fragen, die sich
     stellen, sobald ein Generator zum zweiten Mal läuft: was mit den Dateien
@@ -185,12 +185,12 @@ Wrote records.txt.</pre>
   purchase_order
   order_line</code></pre>
 <p class="para">Die Regel erzeugt drei Dinge hintereinander. Das erste und das
-      dritte stehen außerhalb von <code class="literal">entity</code>, und was
+      dritte stehen außerhalb der <code class="literal">entity</code>, und was
       außerhalb jedes solchen Flow-Objekts steht, geht dorthin, wohin die
       Ausgabe des Backends immer geht, auf die Standardausgabe. Ein Generator
       kann damit melden, was er tut. Was innerhalb steht, geht in die Datei,
-      auch das, was die Regeln für die Datensätze erzeugen: Ein
-      <code class="literal">entity</code> fängt alles auf, was sein Inhalt erzeugt,
+      auch das, was die Regeln für die Datensätze erzeugen: Eine
+      <code class="literal">entity</code> fängt alles auf, was ihr Inhalt erzeugt,
       gleich in welcher Tiefe.</p>
 <p class="para">Die Datei wird geschrieben, wenn das Flow-Objekt endet. Gibt es
       schon eine Datei dieses Namens, so wird sie ohne Rückfrage ersetzt. Der
@@ -316,7 +316,7 @@ A summary of shop.</pre>
       die darüber steht. Abhilfe schafft die Schachtelung: ein
       <code class="literal">directory</code> für jede Stufe des Pfads.</p>
 <p class="para">Ein Name mit einem Verzeichnis darin ist in Ordnung, sobald das
-      Verzeichnis existiert, wie der nächste Abschnitt zeigt. Das gilt auch
+      Verzeichnis existiert, wie <a class="xref" href="files.html#files-stale">Abschnitt 29.6</a> zeigt. Das gilt auch
       für zwei Flow-Objekte <code class="literal">directory</code> mit demselben Pfad:
       Das zweite findet das Verzeichnis schon vor. Zwei Flow-Objekte
       <code class="literal">entity</code> mit demselben Namen sind dagegen nicht in
@@ -328,8 +328,8 @@ A summary of shop.</pre>
 <h2 class="title"><span class="label">29.5. </span>Eine Datei neben der Ausgabe</h2>
 <p class="para"><span id="files-beside-indexterm-1" class="indexterm"></span>Nicht jede Datei eines Ergebnisses ist Text, den ein Stylesheet
       schreibt. Eine HTML-Seite zeigt ein Bild, und das Bild ist eine Datei,
-      die genau so, wie sie ist, dort liegen muss, wo die Seite sie sucht. Ein
-      <code class="literal">entity</code> kann sie nicht dorthin legen: Sein Inhalt
+      die genau so, wie sie ist, dort liegen muss, wo die Seite sie sucht. Eine
+      <code class="literal">entity</code> kann sie nicht dorthin legen: Ihr Inhalt
       besteht aus Zeichen, die in der Kodierung und mit den Zeilenenden des
       Laufs geschrieben werden, ein Bild dagegen besteht aus Bytes. Das
       Flow-Objekt <span id="files-beside-indexterm-2" class="indexterm"></span><code class="literal">file<span class="nb">-c</span>opy</code>, das wie
@@ -552,7 +552,8 @@ include/voucher.h</pre>
             <span class="s">". Yours to edit from here on."</span>))))</code></pre>
 <p class="para">Der Schalter ist eine gewöhnliche Definition mit dem Wert
       <code class="literal">#f</code>. Die Option <code class="option"><span class="nb">-V</span></code> der Kommandozeile
-      definiert einen Namen für einen Lauf als wahr, und diese Definition geht
+      definiert einen Namen für einen Lauf als wahr
+      (<a class="xref" href="command-line.html#command-line-variables">Abschnitt 33.5</a>), und diese Definition geht
       der des Stylesheets vor. Ein gewöhnlicher Lauf schreibt die erzeugten
       Dateien:</p>
 <pre class="screen">
@@ -581,7 +582,7 @@ project/src/purchase_order.txt</pre>
 <p class="para"><span id="files-bytes-indexterm-1" class="indexterm"></span>In eine Datei kommen genau die Zeichen, die ihr Inhalt erzeugt. Drei
       Tatsachen über diese Zeichen sind Besonderheiten der
       Satzmaschine.</p>
-<p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>Ein Zeilenende in einer Zeichenkette des Stylesheets ist ein
+<p class="para">Ein Zeilenende in einer Zeichenkette des Stylesheets ist ein
       einziges Zeichen; es ist das Zeichen in der Definition von
       <code class="literal">newline</code>. In eine Datei wird es als Zeilenvorschub
       geschrieben. Das Zeichen lässt sich auch als
@@ -594,7 +595,7 @@ project/src/purchase_order.txt</pre>
       es, für alles, was er schreibt, mit der Umgebungsvariablen
       <code class="literal">SP_LINE_TERM</code>
       (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11</a>).</p>
-<p class="para">Ein Zeilenende im <em class="emphasis">Text eines XML-Dokuments</em>
+<p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>Ein Zeilenende im <em class="emphasis">Text eines XML-Dokuments</em>
       besteht für die Satzmaschine aus zwei Zeichen, dem Ende der einen Zeile
       und dem Anfang der nächsten; das zweite wird bei der Ausgabe
       weggelassen. Das wird wichtig, sobald ein Stylesheet die Zeichen eines

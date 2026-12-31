@@ -53,7 +53,7 @@
     eine Prozedur genau tut, steht in ISO/IEC 10179 und, für die
     vorliegende Satzmaschine, in den Kapiteln dieses Buchs;
     <a class="xref" href="conformance.html">Kapitel 36, „dazzle und die Norm“</a> nennt die
-    Prozeduren, die hier aufgeführt sind und nicht das tun, was die Norm von
+    Formen und Prozeduren, die hier aufgeführt sind und nicht das tun, was die Norm von
     ihnen sagt.</p>
 <section id="appendix-procedures-forms" class="section">
 <h2 class="title"><span class="label">A.1. </span>Formen</h2>
@@ -78,7 +78,7 @@
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">=&#62;</code><span id="appendix-procedures-forms-indexterm-2" class="indexterm"></span></td>
 <td class="entry"></td>
-<td class="entry">In einem Zweig von cond: Der Wert der Bedingung wird an die Prozedur dahinter übergeben.</td>
+<td class="entry">In einem Zweig von cond, nach der Norm: Der Wert der Bedingung wird an die Prozedur dahinter übergeben. dazzle lehnt das ab.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code><span id="appendix-procedures-forms-indexterm-3" class="indexterm"></span></td>
 <td class="entry"></td>
@@ -418,12 +418,12 @@
 <tr class="row"><td class="entry"><code class="literal">ancestor</code><span id="appendix-procedures-list-indexterm-18" class="indexterm"></span></td>
 <td class="entry">1 bis 2</td>
 <td class="entry"></td>
-<td class="entry">Das nächste Element mit einem gegebenen Namen um einen Knoten herum.</td>
+<td class="entry">Das nächstgelegene Element mit einem gegebenen Namen um einen Knoten herum.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">ancestor-<wbr>child-<wbr>number</code><span id="appendix-procedures-list-indexterm-19" class="indexterm"></span></td>
 <td class="entry">1 bis 2</td>
 <td class="entry"></td>
-<td class="entry">Die Kindnummer des nächsten Elements mit einem gegebenen Namen um einen Knoten herum.</td>
+<td class="entry">Die Kindnummer des nächstgelegenen Elements mit einem gegebenen Namen um einen Knoten herum.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">ancestors</code><span id="appendix-procedures-list-indexterm-20" class="indexterm"></span></td>
 <td class="entry">1</td>
@@ -963,12 +963,12 @@
 <tr class="row"><td class="entry"><code class="literal">inherited-<wbr>attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-121" class="indexterm"></span></td>
 <td class="entry">1 bis 2</td>
 <td class="entry"></td>
-<td class="entry">Der Wert eines Attributs eines Knotens oder des nächsten Elements um ihn herum, das dieses Attribut hat.</td>
+<td class="entry">Der Wert eines Attributs eines Knotens oder des nächstgelegenen Elements um ihn herum, das dieses Attribut hat.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">inherited-<wbr>element-<wbr>attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-122" class="indexterm"></span></td>
 <td class="entry">2 bis 3</td>
 <td class="entry"></td>
-<td class="entry">Der Wert eines Attributs des nächsten Elements mit einem gegebenen Namen um einen Knoten herum; #f, wenn es das Attribut nicht hat.</td>
+<td class="entry">Der Wert eines Attributs des nächstgelegenen Elements mit einem gegebenen Namen um einen Knoten herum; #f, wenn es das Attribut nicht hat.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">inline-<wbr>space</code><span id="appendix-procedures-list-indexterm-123" class="indexterm"></span></td>
 <td class="entry">1 oder mehr</td>
@@ -2048,9 +2048,9 @@ $ <kbd class="userinput">dssslls --knowledge</kbd>
       jede Prozedur mit ihrem öffentlichen Bezeichner und den Backends, mit
       denen sie verfügbar ist. Diese Ausgabe wird bei den Beispielen dieses
       Buchs aufbewahrt. So meldet es das Skript, das die Beispiele ausführt
-      (<a class="xref" href="dev-books.html">Kapitel 20, „Wie diese Bücher entstehen“ im Buch <cite>Entwicklerhandbuch</cite></a>), wenn eine Satzmaschine etwas anderes
+      (<a class="xref" href="dev-books.html#dev-books-examples">Abschnitt 20.3, „Beispiele, die noch einmal ausgeführt werden“ im Buch <cite>Entwicklerhandbuch</cite></a>), wenn eine Satzmaschine etwas anderes
       sagt; und die Tabellen dieses Anhangs und des nächsten schreibt ein
-      Skript daraus, <code class="filename">tools/<wbr>reference.py</code>. Eine Prozedur,
+      Skript daraus, <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code>. Eine Prozedur,
       die zur Satzmaschine hinzukommt, erscheint hier, sobald das Buch neu
       gebaut wird, und das Skript meldet, dass ihr die Zeile fehlt, bis
       jemand eine schreibt.</p>

@@ -121,9 +121,10 @@ scaly> :quit</screen>
         <guimenuitem>Install from VSIX…</guimenuitem>, and pick the downloaded
         file.</para>
       <para>The extension launches <command>scalyls</command> from your
-        <envar>PATH</envar>, so install the toolchain first
-        (<xref linkend="tut-install"/>). If VS Code was already running when
-        you installed the toolchain, restart it (not just the window) so its
+        <envar>PATH</envar>, or from where the installer puts it, so install
+        the toolchain first (<xref linkend="tut-install"/>). If VS Code was already
+        running when you installed the toolchain and does not find it,
+        restart it (not just the window) so its
         process picks up the updated <envar>PATH</envar>. <indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (setting)</primary></indexterm>Should the server
         binary live somewhere unusual, point the
         <code>scaly.server.path</code> setting at it.</para>
@@ -165,7 +166,8 @@ if d = 42
         </listitem>
         <listitem>
           <para><emphasis>Rename</emphasis> (<keycap>F2</keycap>) — renames a
-            symbol everywhere it is used, shadow-aware.</para>
+            symbol everywhere it is used, shadow-aware
+            (<xref linkend="editors-server-navigation"/>).</para>
         </listitem>
         <listitem>
           <para><emphasis>Outline and symbols</emphasis> — the Outline view
@@ -544,7 +546,8 @@ Hi, Grace!</screen>
           </listitem>
         </orderedlist>
         <para><indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (setting)</primary></indexterm><indexterm><primary><code>scaly.tool.path</code> (setting)</primary></indexterm>The Scaly extension launches <command>scalyls</command> and
-          <command>scaly</command> from your <envar>PATH</envar>; should they
+          <command>scaly</command> from your <envar>PATH</envar>, or from where the
+          installer puts them; should they
           live somewhere unusual, point the <code>scaly.server.path</code> and
           <code>scaly.tool.path</code> settings at them.</para>
       </section>
@@ -1303,7 +1306,7 @@ function test_wrong() returns int
     <title>A Tour of Scaly</title>
     <para>This section sweeps quickly across the language using small, complete
       programs. If something is not fully explained here, do not worry —
-      every feature is covered in detail in the rest of this specification, and
+      every feature is covered in detail in the rest of this book, and
       each part of the tour points you to the relevant chapter. Each program
       prints what it computes; <code>print</code> <indexterm><primary><code>print</code> (routine)</primary></indexterm>writes a line:</para>
       <programlisting>print "Hello from Scaly"</programlisting>
@@ -1543,7 +1546,7 @@ choose result
     <para>Change the call to <code>safe_divide(7, 0)</code> and the same program
       prints <computeroutput>cannot divide by zero</computeroutput> — the union
       makes the failure a value you must handle, not a crash you can forget.</para>
-    <para>From here, the rest of this specification fills in the details: the
+    <para>From here, the rest of this book fills in the details: the
       <xref linkend="lexical"/> rules, the full <xref linkend="expressions"/>
       model, and the <xref linkend="types"/> system including generics and the
       inferred region-based memory management.</para>

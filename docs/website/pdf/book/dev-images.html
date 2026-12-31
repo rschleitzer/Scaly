@@ -981,31 +981,28 @@ code := code &#60;&#60; <span class="n">1</span></code></pre>
 </section>
 <section id="dev-images-bounded" class="section">
 <h3 class="title"><span class="label">4.9.8. </span>The Reader of PDF Objects Goes So Deep and No Further</h3>
-<p class="para"><span id="dev-images-bounded-indexterm-1" class="indexterm"></span>A PDF that comes from outside may refer in circles: an
-        object that is a reference to itself, a node that is its own
-        parent, a dictionary that holds itself. Every loop of
-        <code class="classname">PdfObjects</code> that follows the file has a
-        count for that: <code class="function">resolve</code> follows 32
-        references, <code class="function">first_page</code> and
-        <code class="function">inherited</code> visit 32 nodes,
-        <code class="function">copy_direct</code> goes 32 levels deep. An array
-        in an array needs no reference to go deep:
+<p class="para"><span id="dev-images-bounded-indexterm-1" class="indexterm"></span><span id="dev-images-bounded-indexterm-2" class="indexterm"></span>A PDF that comes from outside may refer in circles: an object that is
+        a reference to itself, a node that is its own parent, a dictionary
+        that holds itself. Every loop of <code class="classname">PdfObjects</code>
+        that follows the file has a count for that:
+        <code class="function">resolve</code> follows 32 references,
+        <code class="function">first_page</code> and <code class="function">inherited</code>
+        visit 32 nodes, <code class="function">copy_direct</code> goes 32 levels
+        deep. An array in an array needs no reference to go deep:
         <code class="function">skip_nested</code>, which passes over a value by
         calling itself, enters <code class="constant">PDF_NESTED_MOST</code>, 256,
-        arrays and dictionaries one in the other and takes one that
-        would be the next to end where the file
-        does. Nothing behind such a value is found then, and a page
-        that has one in its dictionary is refused. A new
-        function that follows references or calls itself gets a count
-        as well. Without one a small file made for it has the program
-        go round for ever, or uses up the stack, which ends the
-        program where no answer can be given.
-        <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> holds the bound of a
-        value passed over, with 256 arrays in one another,
-        which are taken, and with 257 and a million, which are refused. No test has
-        a file that refers in a circle, so the other counts are held
-        by none.</p>
-<p class="para"><span id="dev-images-bounded-indexterm-2" class="indexterm"></span>A count of levels bounds how deep the reader goes, not how
+        arrays and dictionaries one in the other and takes one that would be
+        the next to end where the file does. Nothing behind such a value is
+        found then, and a page that has one in its dictionary is refused. A
+        new function that follows references or calls itself gets a count as
+        well. Without one a small file made for it has the program go round
+        for ever, or uses up the stack, which ends the program where no
+        answer can be given. <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> holds
+        the bound of a value passed over, with 256 arrays in one another,
+        which are taken, and with 257 and a million, which are refused. No
+        test has a file that refers in a circle, so the other counts are
+        held by none.</p>
+<p class="para"><span id="dev-images-bounded-indexterm-3" class="indexterm"></span>A count of levels bounds how deep the reader goes, not how
         much it writes. An array that names the next object ten times,
         which does the same, makes ten times as much of every object.
         The array and the reference each count as a level, so sixteen

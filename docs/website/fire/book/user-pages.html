@@ -299,7 +299,7 @@ Content-Length: 27470</pre>
 <h2 class="title"><span class="label">5.4. </span>An Answer of the API as a Page</h2>
 <p class="para"><span id="user-pages-html-indexterm-1" class="indexterm"></span><span id="user-pages-html-indexterm-2" class="indexterm"></span><span id="user-pages-html-indexterm-3" class="indexterm"></span>Every
       answer of the API that is a resource can be had in three forms,
-      JSON, XML and HTML (<a class="xref" href="user-overview.html">Chapter 1</a>). It comes as
+      JSON, XML and HTML (<a class="xref" href="user-overview.html#user-overview-formats">Section 1.3</a>). It comes as
       HTML when the query has <code class="literal">_format=html</code> or
       <code class="literal">_format=text<span class="nb">/h</span>tml</code>, or when there is no
       <code class="literal">_format</code> and the <code class="literal">Accept</code> field
@@ -437,7 +437,7 @@ Content-Length: 267
 <p class="para"><span id="user-pages-html-indexterm-10" class="indexterm"></span>A
       read of a <code class="literal">Binary</code> that has data answers its
       bytes also to a browser, not a page
-      (<a class="xref" href="user-bundles.html">Chapter 4</a>); a search of
+      (<a class="xref" href="user-bundles.html#user-bundles-binary">Section 4.9</a>); a search of
       <code class="literal">Binary</code> answers the bundle page. The bytes come
       with the same two fields: a browser shows a picture, a text or a
       stored page of HTML, but the page runs no script and is a
@@ -472,7 +472,7 @@ Content-Length: 8
       API, by paths from the root of the host:
       <code class="uri"><span class="nb">/j</span>s/</code>, <code class="uri"><span class="nb">/c</span>ss/</code>, <code class="uri"><span class="nb">/f</span>ire/</code>. Whatever
       stands in front of the server
-      (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>) has to hand on these three
+      (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>) has to hand on these three
       paths unchanged. The page is answered also by a server that has no
       web root; the scripts are then not found, and a browser shows an
       empty page.</p>
@@ -497,8 +497,9 @@ Content-Length: 8
 <li class="listitem"><p class="para">a row of links: <span class="guilabel">JSON</span> and
           <span class="guilabel">XML</span>, and the links to other pages of the
           result that the Bundle has, named by their relation:
-          <span class="guilabel">next</span>, <span class="guilabel">previous</span>,
-          <span class="guilabel">first</span>, <span class="guilabel">last</span>;</p>
+          <span class="guilabel">next</span> and <span class="guilabel">previous</span>; the script knows
+          <span class="guilabel">first</span> and <span class="guilabel">last</span> too, but the server
+          sends neither;</p>
 </li>
 <li class="listitem"><p class="para">a table with a row for each entry of the Bundle.</p>
 </li>
@@ -554,7 +555,7 @@ Content-Length: 8
         makes no element of the page.</p>
 <p class="para"><span id="user-pages-bundle-table-indexterm-3" class="indexterm"></span>The
         links to other pages of a result are the Bundle's own
-        (<a class="xref" href="user-search.html">Chapter 3</a>), taken without the host: the
+        (<a class="xref" href="user-search.html#user-search-paging">Section 3.10</a>), taken without the host: the
         browser asks the server it has the page from, and the answer is
         the next bundle page. That holds for a history as well. A link
         that does not lead to an address below <code class="uri"><span class="nb">/f</span>ire</code> becomes
@@ -607,7 +608,7 @@ HTTP/1.1 204 No Content</pre>
         shown on this page!</samp> and then sends
         DELETE, with the same two fields, to the address the browser
         shows, without its <code class="literal">_format</code> if it has one. That is a conditional delete with the query of the page
-        (<a class="xref" href="user-rest.html">Chapter 2</a>).</p>
+        (<a class="xref" href="user-rest.html#user-rest-conditional-delete">Section 2.7.3</a>).</p>
 <aside class="warning" role="alert">
 <p class="title">Warning</p>
 <p class="para"><span id="user-pages-bundle-delete-indexterm-6" class="indexterm"></span><span class="guibutton">Delete
@@ -663,7 +664,7 @@ HTTP/1.1 400 Bad Request
         shows its rows. Where the answer has no body, as a 405 has none,
         the message is the status alone. What was
         deleted is deleted as the API deletes: the versions stay in the
-        history, and <a class="xref" href="user-databases.html">Chapter 6</a> says how deleted
+        history, and <a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a> says how deleted
         resources are brought back or removed for good.</p>
 </section>
 <section id="user-pages-bundle-new" class="section">
@@ -687,7 +688,8 @@ HTTP/1.1 400 Bad Request
         that version. A deletion is an entry without a resource. Its row
         has the type and the id, the word
         <samp class="computeroutput">deleted</samp> in the column
-        <span class="guilabel">Version</span> and the time of the deletion; it
+        <span class="guilabel">Version</span> and, as its time, that of the version
+        the deletion ended (<a class="xref" href="user-rest.html#user-rest-delete">Section 2.6</a>); it
         has no checkbox and leads nowhere.</p>
 <p class="para">The buttons are there on a history too.
         <span class="guibutton">Delete selected</span> deletes the resources of
@@ -713,7 +715,7 @@ HTTP/1.1 400 Bad Request
 <dt class="term"><span class="guibutton">Save</span><span id="user-pages-resource-buttons-indexterm-1" class="indexterm"></span><span id="user-pages-resource-buttons-indexterm-2" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The script makes a resource of what the form holds and
               sends it as JSON. If the form has an id, that is an update
-              (<a class="xref" href="user-rest.html">Chapter 2</a>):</p>
+              (<a class="xref" href="user-rest.html#user-rest-update">Section 2.4</a>):</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s -i -X PUT -H <span class="s">"$PAGE"</span> -H <span class="s">"$FHIR"</span> -H <span class="s">'If-Match: W/"1"'</span> \
   <span class="s">"$BASE/Patient/$a"</span> -d \
@@ -783,7 +785,7 @@ ETag: W/"1"</pre>
 <p class="para">with the version the form shows and without a body.
               The server takes the current version away for good, out
               of the history too, and the version before it is current
-              again (<a class="xref" href="user-databases.html">Chapter 6</a>). The browser then
+              again (<a class="xref" href="user-databases.html#user-databases-rollback">Section 6.6.1</a>). The browser then
               goes to the version the server names in its answer.</p>
 <p class="para">Two rollbacks are refused; nothing is changed then,
               the page stays, and <samp class="computeroutput">Rollback
@@ -829,7 +831,7 @@ HTTP/1.1 409 Unknown
         resource, <code class="uri"><span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/&#60;</span>id&#62;</code>, and so leads to
         its resource page. The text of the link is a name the script
         asks the server for, with the extended request
-        <a class="xref" href="user-bundles.html">Chapter 4</a> describes:</p>
+        <a class="xref" href="user-bundles.html#user-bundles-autocomplete">Section 4.10</a> describes:</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s <span class="s">"$BASE/Patient/\$autocomplete?_id=$a&#38;_autocomplete=name"</span></code></pre>
 <pre class="screen">
@@ -952,7 +954,7 @@ HTTP/1.1 409 Unknown
 <p class="para"><span id="user-pages-editing-indexterm-5" class="indexterm"></span>The
       page checks nothing. What the fields hold is sent, and the server
       validates it as it validates every resource
-      (<a class="xref" href="user-rest.html">Chapter 2</a>); what it refuses is said at
+      (<a class="xref" href="user-rest.html#user-rest-validation">Section 2.10</a>); what it refuses is said at
       the top of the page:</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s -X PUT -H <span class="s">"$PAGE"</span> -H <span class="s">"$FHIR"</span> -H <span class="s">'If-Match: W/"2"'</span> \
@@ -1032,7 +1034,7 @@ HTTP/1.1 409 Unknown
       pages are tools for whoever runs a server and knows its data.
       Three things follow from what this chapter said.</p>
 <p class="para">The server authenticates nobody
-      (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>): whoever reaches it with a
+      (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8, “What the Server Leaves to Whatever Stands in Front of It” in <cite>Installation</cite></a>): whoever reaches it with a
       browser has the buttons, and a page asks once, in a dialog,
       before it deletes or rolls back. <span class="guibutton">Delete all</span>
       deletes everything the page's search matches, on every page of the
@@ -1046,7 +1048,7 @@ HTTP/1.1 409 Unknown
       link somebody wrote into a narrative leads wherever its writer
       chose. What it sends is a GET, and no GET changes anything, the
       requests that maintain the database
-      (<a class="xref" href="user-databases.html">Chapter 6</a>) included. A change that a page of
+      (<a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a>) included. A change that a page of
       another website lets the browser send is refused
       (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>). Neither asks who
       sits before the browser: whatever stands in

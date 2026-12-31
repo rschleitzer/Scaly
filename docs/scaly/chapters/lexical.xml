@@ -44,7 +44,8 @@
     <section xml:id="lex-integers">
       <title>Integer Literals</title>
       <para><indexterm significance="preferred" class="startofrange" xml:id="ix.literals"><primary>literals</primary></indexterm>Integer literals represent whole numbers. They can be written in
-        decimal or hexadecimal notation.</para>
+        decimal or hexadecimal notation. Of which type one is, the context
+        says (<xref linkend="types-literals"/>).</para>
       <programlisting>
 42        ; decimal
 0x2A      ; hexadecimal (same value)
@@ -205,7 +206,7 @@ calculate_total   ; with underscore
       operator-character name such as <literal>++</literal> can name an ordinary
       function, and a string identifier such as <literal>'divided by'</literal>
       can name an operator. What a name denotes is fixed by its declaration, not
-      by how it is spelled (see the chapter on definitions).</para>
+      by how it is spelled (see <xref linkend="def-functions-operators"/>).</para>
   </section>
 
 </chapter>

@@ -194,7 +194,7 @@
         angenommenen Bilder, die Sprungziele, die Links, die
         Seitenbezeichnungen, die Einträge der Gliederung, welche Glyphen der
         übergebenen Schriften benutzt wurden, und die Datei, falls sie schon
-        erzeugt war. Behalten wird, was dem Dokument gilt und nicht seinen
+        erzeugt war. Behalten wird, was für das Dokument gilt und nicht für seine
         Seiten: die übergebenen Schriften, deren Nummern gültig bleiben, der
         Titel und was mit <code class="function">set_outline_open</code> festgelegt
         wurde. Die Prozedur ist für ein Programm gedacht, das seine Seiten
@@ -783,9 +783,9 @@
         für ein Programm gedacht, das eine solche Seite selbst zeichnet, wo
         kein PDF-Reader ist. Für eine Nummer, für die
         <code class="function">is_form</code> mit falsch antwortet, ist die Ecke 0,
-        und die Zeichenanweisungen sind leer. Das Slice, das
+        und die Zeichenanweisungen sind leer. Der Slice, den
         <code class="function">form_content</code> liefert, liegt im Puffer des
-        Dokuments für seine Bilder: Es ist gültig, bis das nächste Bild
+        Dokuments für seine Bilder: Er ist gültig, bis das nächste Bild
         übergeben, die Datei erzeugt oder das Dokument geleert wird.</p>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> form_y(<span class="n">this</span>, number: int) <span class="k">returns</span> int
@@ -951,7 +951,7 @@
 <h3 class="title"><span class="label">9.9.1. </span><code class="function">finish</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> finish(<span class="k">mutable</span> <span class="n">this</span>) <span class="k">returns</span> Slice[u8]</code></pre>
-<p class="para"><span id="ref-document-finish-indexterm-1" class="indexterm"></span>Erzeugt die Datei und liefert ihre Bytes. Das Slice gehört dem
+<p class="para"><span id="ref-document-finish-indexterm-1" class="indexterm"></span>Erzeugt die Datei und liefert ihre Bytes. Der Slice gehört dem
         Dokument und ist gültig, solange das Dokument nicht geleert wird. Die
         Datei wird nur einmal erzeugt: Ein zweiter Aufruf liefert dieselben
         Bytes, und Seiten, die nach dem ersten begonnen werden, zählt
@@ -959,8 +959,8 @@
         Datei. Erst nach <code class="function">clear</code> lässt sich aus dem
         Dokument wieder eine Datei erzeugen.</p>
 <p class="para"><span id="ref-document-finish-indexterm-2" class="indexterm"></span>Ein Dokument, in dem keine Seite begonnen wurde, ergibt keine
-        Datei, die ein PDF-Reader annimmt: Die Antwort sind keine Bytes, ein
-        Slice der Länge 0. Erzeugt wird dann nichts; es können immer noch
+        Datei, die ein PDF-Reader annimmt: Die Antwort enthält keine Bytes,
+        sie ist ein Slice der Länge 0. Erzeugt wird dann nichts; es können immer noch
         Seiten begonnen werden, und danach kann die Datei noch einmal
         verlangt werden.</p>
 </section>

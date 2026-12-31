@@ -93,14 +93,14 @@
       started, and the address is printed:
       <code class="literal">dazy: http:<span class="nb">//1</span>27.0.0.1:</code><var class="replaceable">port</var><code class="literal">/</code>.
       After that line the program only answers requests.</p>
-<p class="para">The program ends early in five ways, each with a line and a
-      status: more than four names, a dictionary not given as a language
+<p class="para">Apart from <code class="option"><span class="nb">--v</span>ersion</code>, the program ends early in five
+      ways, each with a line and a status: more than four names, a dictionary not given as a language
       and a path, or no page to serve, with the usage and 2; an option
       it does not know, or one that lacks what it names, with a line
       that says which, the usage and 2
       (<a class="xref" href="dev-server.html#dev-server-options">Section 18.10.16</a>); a first argument that is no directory with
-      1; a port it cannot listen on with 1; and, with 0, after it has
-      handed its directory to a program that runs
+      1; a port it cannot listen on with 1; and, with 0, after a program
+      that already runs has taken its directory or, without one, has answered it
       (<a class="xref" href="dev-server.html#dev-server-kept">Section 18.5</a>). The line with the address is
       what every script waits for that starts the program -- the
       starter's user, <code class="filename">tests/<wbr>app.sh</code>, the tests that
@@ -468,7 +468,7 @@
 </div>
 </dl>
 </div>
-<p class="para">The twin is the part to know, because a browser says with
+<p class="para"><span id="dev-server-serve-file-indexterm-3" class="indexterm"></span>The twin is the part to know, because a browser says with
       every request that it takes gzip, and a page cannot make it say
       otherwise. For the page's own files that is as it should be: a
       build may lay a module beside its packed form, and the browser is
@@ -587,7 +587,8 @@
 <dt class="term"><code class="filename made">settings.json</code></dt>
 <dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-6" class="indexterm"></span>Read at the start, never written: the dictionaries and the
             directories of patterns of this machine, each behind those
-            named on the command line. A file that is no JSON is said in
+            named on the command line (<a class="xref" href="program.html#program-files">Section C.2, “The Files It Reads and Keeps” in <cite>User's Guide</cite></a>).
+            A file that is no JSON is said in
             one line and passed over.</p>
 </dd>
 </div>
@@ -983,7 +984,7 @@
 <span class="c">; ... the list is written ...</span>
 <span class="k">if</span> mine
     rmdir(turn.to_c_string())</code></pre>
-<p class="para"> The new list is written
+<p class="para">The new list is written
         beside the old one and laid in its place
         (<code class="function">dazy_host_<wbr>replace</code>), so that whoever reads
         it reads one or the other, whole; then the turn is given back

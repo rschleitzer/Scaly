@@ -230,7 +230,7 @@ fork-plan: others.scaly:12:5: three + three</pre>
 <p class="para"><span id="scaling-forks-when-indexterm-4" class="indexterm"></span>Three things keep a recursion on one core: a pool of one worker
       (<kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd>), a call made inside a
       <code class="code">try</code> — a fault on another core could not reach its
-      handler —, and a build with <code class="option"><span class="nb">-g</span></code>, whose debugger
+      handler (<a class="xref" href="failures.htm#failures-catch">Section 14.3</a>) —, and a build with <code class="option"><span class="nb">-g</span></code>, whose debugger
       expects one body per function. The last one the compiler knows when
       it compiles, so <kbd class="userinput">scalyc <span class="nb">--t</span>ask<span class="nb">-p</span>lan <span class="nb">-g</span></kbd> lists
       no pair; the first two are decided when the program runs.</p>

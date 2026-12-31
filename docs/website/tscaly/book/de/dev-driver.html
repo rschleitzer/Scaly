@@ -99,7 +99,7 @@
 <dd class="listitem"><p class="para">Das Lesen einer Konfigurationsdatei:
           <code class="filename made">internal/<wbr>tsoptions/<wbr>tsconfigparsing.go</code>
           und der Abgleich der Platzhalter aus
-          <code class="filename made">vfs<span class="nb">/v</span>fsmatch/</code>. Die Records
+          <code class="filename made">internal/<wbr>vfs/<wbr>vfsmatch/</code>. Die Records
           sind <code class="classname">TsOptions</code>,
           <code class="classname">TsConfigParser</code>,
           <code class="classname">TsParsedCommandLine</code>,
@@ -153,7 +153,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code><span id="dev-driver-modules-indexterm-7" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Das Verzeichnis
-          <code class="filename made">execute/<wbr>incremental/</code>: das
+          <code class="filename made">internal/<wbr>execute/<wbr>incremental/</code>: das
           inkrementelle Programm, seine Momentaufnahme, die Behandlung
           der betroffenen und der noch zu erzeugenden Dateien und die
           Build-Info in beiden Richtungen. Die Records sind
@@ -178,7 +178,7 @@
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code><span id="dev-driver-modules-indexterm-9" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Der Befehl selbst,
           <code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code> mit dem
-          Verzeichnis <code class="filename made">execute<span class="nb">/t</span>sc/</code>:
+          Verzeichnis <code class="filename made">internal/<wbr>execute<span class="nb">/t</span>sc/</code>:
           <code class="classname">Execute</code> und
           <code class="classname">Reporter</code>.</p>
 </dd>
@@ -187,7 +187,7 @@
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code><span id="dev-driver-modules-indexterm-10" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>watcher.go</code>
           und der Watch-Manager aus
-          <code class="filename made">execute/<wbr>watchmanager/</code>, über
+          <code class="filename made">internal/<wbr>execute/<wbr>watchmanager/</code>, über
           dem Backend der Tests der Referenz
           (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>mock_<wbr>watch_<wbr>backend.go</code>):
           <code class="classname">Watcher</code> und
@@ -197,7 +197,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code><span id="dev-driver-modules-indexterm-11" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Das Verzeichnis
-          <code class="filename made">execute/<wbr>build/</code>: der
+          <code class="filename made">internal/<wbr>execute/<wbr>build/</code>: der
           Orchestrator von <b class="command">ts<span class="nb">c -b</span></b>, seine Aufgaben und
           ihr Aktualitätsstatus.
           <code class="classname">Orchestrator</code>,
@@ -230,8 +230,8 @@
       Referenz übergeben ihm ein eigenes, in dem die Dateien Einträge
       einer Map sind und die Uhr bei jeder Frage um eine Sekunde
       weitergeht. <code class="classname">ExecSystem</code> ist dieses System der
-      Tests und nicht das eines wirklichen Rechners. Der Grund ist die
-      Messung: Die Baselines, an denen der Treiber geprüft wird
+      Tests und nicht das eines wirklichen Rechners. Der Grund ist der
+      Maßstab: Die Baselines, an denen der Treiber geprüft wird
       (<a class="xref" href="dev-driver.html#dev-driver-yardstick">Abschnitt 10.14</a>), wurden mit ihm
       aufgezeichnet.</p>
 <p class="para"><span id="dev-driver-system-indexterm-3" class="indexterm"></span>Eine Datei des Systems ist ein
@@ -915,8 +915,10 @@ TSFILE: /home/src/workspaces/project/area.js
       (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>; unter
       <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> ruft <b class="command">tscaly_exec</b>
       diese Routine auf). Ist er eingeschaltet, sind es vier, unter der
-      Option <code class="literal">singleThreaded</code> einer, oder so viele, wie
-      die Option <code class="literal">checkers</code> angibt.
+      Option <code class="literal">singleThreaded</code> nur einer. Die Routine fragt
+      auch nach der Option <code class="literal">checkers</code>, aber so, wie das
+      Programm läuft, ändert diese Option die Anzahl nicht
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>).
       <code class="envar">TSCALY_<wbr>CHECKERS</code> tritt für eine Messung an die Stelle
       dieser Zahl, ob ein Treiber den Pool eingeschaltet hat oder nicht.
       In jedem Fall gibt es nie mehr Checker als Positionen und nie mehr
@@ -998,7 +1000,7 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
       gibt, wenn sie sich nicht parsen lässt, eine andere Version hat oder
       keine Dateien nennt. Zweitens vergleicht danach
       <code class="methodname">IncProgram<wbr>.create</code>: Die Version einer Datei
-      ist der Hashwert ihres Textes – XXH3 mit 128 Bit aus
+      ist der Hashwert ihres Texts – XXH3 mit 128 Bit aus
       <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code> –,
       gefolgt von einem Bindestrich und dem Text selbst
       (<code class="methodname">IncOptions<wbr>.compute_hash</code> mit
@@ -1007,7 +1009,7 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
       In die Menge der geänderten Dateien kommt eine Datei, wenn die alte
       Momentaufnahme sie nicht enthält oder wenn sie dort eine andere
       Version hat, ein anderes Modulformat, eine andere Antwort auf die
-      Frage, ob sie den globalen Geltungsbereich berührt, oder eine andere
+      Frage, ob sie den globalen Gültigkeitsbereich berührt, oder eine andere
       Menge von Dateien, auf die sie verweist. Drittens gehen die Fragen
       nach den Diagnosen und dem Emit an das inkrementelle Programm, das
       für die unveränderten Dateien aus der Momentaufnahme
@@ -1023,7 +1025,7 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
       nur diese Datei noch einmal geprüft. Ist sie eine andere, sind die
       Dateien betroffen, die auf sie verweisen, und durch jede von ihnen
       geht der Durchlauf nur weiter, wenn sich auch ihre eigene Signatur
-      geändert hat. Eine Datei, die den globalen Geltungsbereich berührt,
+      geändert hat. Eine Datei, die den globalen Gültigkeitsbereich berührt,
       betrifft alle Dateien; unter <code class="literal">isolatedModules</code>
       betrifft eine Datei nur sich selbst.</p>
 <p class="para"><span id="dev-driver-incremental-indexterm-4" class="indexterm"></span><span id="dev-driver-incremental-indexterm-5" class="indexterm"></span>Die Build-Info ist die Momentaufnahme als Datei,
@@ -1271,12 +1273,12 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="envar">SCALY_<wbr>POISON</code><span id="dev-driver-machine-indexterm-4" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Schaltet den Poison-Modus für die Speicherseiten der
-          Laufzeit ein (<code class="methodname">Page.enable_<wbr>poison</code>): Eine
+<dd class="listitem"><p class="para">Schaltet den Poison-Modus für die Speicherseiten des
+          Laufzeitsystems ein (<code class="methodname">Page.enable_<wbr>poison</code>): Eine
           Speicherseite, die zurückgegeben wird, wird zuvor überschrieben,
           sodass das Lesen über eine Referenz, die in sie zeigt, bei der
           ersten Benutzung fehlschlägt
-          (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+          (<a class="xref" href="dev-memory.html#dev-memory-outlives">Abschnitt 5.6.2</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1316,7 +1318,7 @@ b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre
       Treiber ruft sie nicht auf; er liest seine Bibliotheken durch das
       System.</p>
 <p class="para">Außerdem gibt es die monotone Uhr von
-      <code class="classname">CompileStats</code>; die Zählwerte der Laufzeit für
+      <code class="classname">CompileStats</code>; die Zählwerte des Laufzeitsystems für
       den Speicher, die <code class="option"><span class="nb">--d</span>iagnostics</code> und
       <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> einschalten
       (<code class="methodname">Page.enable_<wbr>statistics</code>); die Anzahl der
@@ -1572,7 +1574,7 @@ python3 tests/casedriver.py                    <span class="c"># every scenario<
         Auflösung aufbaut, nützt der nächsten nichts. Was den Aufruf
         überleben muss – der aufgelöste Name in einer Kante, eine Zeile
         eines Trace, eine Diagnose –, wird vor der Freigabe auf die eigene
-        Speicherseite des Laders kopiert. Ein Slice, das noch in die
+        Speicherseite des Laders kopiert. Ein Slice, der noch in die
         freigegebene Seite zeigt, liest, was auch immer als Nächstes
         dorthin geschrieben wird (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
 <p class="para">Das sichert ein Lauf des Maßstabs, bei dem

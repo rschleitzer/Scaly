@@ -58,7 +58,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von einem Geschwisterelement zum nächsten reicht, ist ein Grund, abzulehnen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-aside"><span class="label">10.10.7. </span>Inhalt verlässt die Dokumentreihenfolge nur über <code class="methodname">FotSink<wbr>.set_save</code> und kommt nur über <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> zurück</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</a></li>
@@ -67,7 +67,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Record mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, und zwar leer oder nicht leer, wie er aufgelegt wurde</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-loop"><span class="label">10.10.18. </span>Ein Knoten wird nicht innerhalb seiner eigenen Verarbeitung verarbeitet: Jeder neue Weg, die Verarbeitung auf einen Knoten zu lenken, führt über <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></a></li>
@@ -102,8 +102,8 @@
     haben ihren Aufbau behalten und, wo die Kommentare sie nennen, auch
     ihre Namen (<a class="xref" href="dev-port.html">Kapitel 4</a>). Drei Dinge gibt es im
     Original nicht, und von ihnen handeln die meisten Regeln am Ende des
-    Kapitels: die Speicherregionen, die an die Stelle einer
-    Speicherbereinigung treten; das, was ein Kontext bei einem Element
+    Kapitels: die Speicherregionen, die an die Stelle eines
+    Garbage Collectors treten; das, was ein Kontext bei einem Element
     aufbewahrt, damit sich das Element allein noch einmal verarbeiten
     lässt; und die Regel, die einem Backend für jeden Knoten mitgeteilt
     wird.</p>
@@ -404,7 +404,7 @@
         einer <code class="classname">PopModeInsn</code> dahinter kompiliert, und
         diese rufen <code class="methodname">VM.push_mode</code> und
         <code class="methodname">VM.pop_mode</code> auf
-        (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>).</p>
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-others">Abschnitt 7.3.4</a>).</p>
 <p class="para">Eine Prozedur, die Knoten verarbeiten lässt –
         <code class="literal">process-<wbr>children</code>,
         <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> und die übrigen aus
@@ -509,7 +509,7 @@
       Merkmale, deren Werte Konstanten sind, bereits in Records
       umgewandelt; und die geerbten Merkmale als zwei Arrays von Angaben.
       (Welches Schlüsselwort welcher Klasse wohin gehört, wird beim
-      Kompilieren entschieden: <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>.)
+      Kompilieren entschieden: <a class="xref" href="dev-interpreter.html#dev-interpreter-make">Abschnitt 7.3.5</a>.)
       Wird die Instruktion ausgeführt, so erzeugt sie ein
       <code class="classname">FlowObj</code>. Dieser Record enthält die Klasse
       (<code class="property">foc</code>), den Stil (<code class="property">style</code>),
@@ -652,8 +652,8 @@
         <code class="function">make</code>, die die Werte liefert, die für die
         Klasse gelten, wenn ein Stylesheet nichts angibt, und die Funktion
         <code class="function">copy</code>.</p>
-<p class="para">Im Original hat jede Klasse von Flow-Objekten ein Mitglied mit
-        ihrem eigenen Typ. Hier gibt es für alle Klassen denselben
+<p class="para">Im Original hat jede Klasse von Flow-Objekten einen Member mit
+        eigenem Typ. Hier gibt es für alle Klassen denselben
         Record <code class="classname">FlowObj</code>; der Record der
         einzelnen Klasse liegt deshalb hinter einem Fach, dessen Typ nicht
         mehr zu erkennen ist. <code class="property">nic</code> ist eine
@@ -709,14 +709,15 @@
         umschließt, was sein Rumpf ergibt, wenn er mit den gebundenen
         Merkmalen ausgewertet wird (<code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code>, auf
         der eigenen virtuellen Maschine des Kontexts, damit der Rumpf den
-        aktuellen Knoten und den aktuellen Modus sieht). Die Klassen mit
+        aktuellen Knoten und den aktuellen Modus sieht;
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-make">Abschnitt 7.3.5</a>). Die Klassen mit
         Ports zeichnen einen Teil ihres Inhalts auf und übergeben ihn in
         einer anderen Reihenfolge
         (<a class="xref" href="dev-processing.html#dev-processing-ports">Abschnitt 10.6</a>). Die Klassen für Tabellen
         führen einen gemeinsamen Zustand
         (<a class="xref" href="dev-processing.html#dev-processing-tables">Abschnitt 10.7</a>). Die Seitenfolgen
         verarbeiten auch, was nicht Inhalt ist
-        (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>). Ein
+        (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>). Eine
         <code class="literal">entity</code> des Transformations-Backends öffnet eine
         eigene Speicherklammer
         (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>). Und eine Klasse, die
@@ -975,12 +976,12 @@
 </section>
 <section id="dev-processing-asking" class="section">
 <h3 class="title"><span class="label">10.5.3. </span>Fragen: <code class="literal">inherited-</code> und <code class="literal">actual-</code></h3>
-<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span>Für jedes Merkmal trägt der Interpreter zwei Prozeduren ein,
+<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>Für jedes Merkmal trägt der Interpreter zwei Prozeduren ein,
         <code class="literal">inherited-</code> und <code class="literal">actual-</code>, an
         die sich jeweils der Name des Merkmals anschließt
         (<a class="xref" href="characteristics.html#characteristics-relative">Abschnitt 9.3, „Nach dem Geerbten fragen“ im Buch <cite>Benutzerhandbuch</cite></a>). Hinter beiden steht
-        ein einziges Primitiv, das sein Merkmal findet, indem es diesen
-        Vorsatz von seinem eigenen Namen abstreift. Aufrufen lassen
+        ein einziges Primitiv, das sein Merkmal findet, indem es dieses
+        Präfix von seinem eigenen Namen abstreift. Aufrufen lassen
         sich die Prozeduren nur, wenn die virtuelle Maschine einen
         Stil-Stack hat, den sie fragen kann
         (<code class="property">style_<wbr>stack</code> von
@@ -1016,7 +1017,7 @@
         lautet die Meldung „circular use of actual value of characteristic
         …“ (der tatsächliche Wert des Merkmals hängt von sich selbst
         ab).</p>
-<p class="para"><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>Die Liste ist mehr als ein Schutz. Sie ist das Feld
+<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Die Liste ist mehr als ein Schutz. Sie ist das Feld
         <code class="property">dependencies</code> des Eintrags, der ausgewertet
         wird, und entscheidet, wie lange der Wert gilt. Ein Wert, der
         allein aus geerbten Werten berechnet ist, stimmt so lange, wie
@@ -1044,7 +1045,7 @@
         steckt hinter „hängt ab von“ nicht: Ein abhängiges Merkmal folgt
         den Flow-Objekten nach innen, und wo kein solcher Ausdruck steht,
         kostet das nichts.</p>
-<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Was diese Prozeduren liefern, ist wieder ein Wert der
+<p class="para"><span id="dev-processing-asking-indexterm-6" class="indexterm"></span>Was diese Prozeduren liefern, ist wieder ein Wert der
         Ausdruckssprache. Bei einer berechneten Angabe ist es der Wert,
         den ihr Ausdruck ergeben hat. Bei einer konstanten muss der
         Record in einen Wert zurückverwandelt werden, und das tut
@@ -1456,8 +1457,8 @@ sg.end_table_part_serial()</code></pre>
 <h2 class="title"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</h2>
 <p class="para"><span id="dev-processing-again-indexterm-1" class="indexterm"></span><span id="dev-processing-again-indexterm-2" class="indexterm"></span>Ein Editor, der die Satzmaschine von einem Setzen des Dokuments bis
       zum nächsten aufbewahrt (<a class="xref" href="dev-session.html">Kapitel 15</a>), ändert
-      einen einzigen Absatz und will die Seiten dazu haben. Die Verarbeitung ist
-      die größere Hälfte eines Laufs, und fast alles daran ergäbe dasselbe
+      einen einzigen Absatz und will die Seiten dazu haben. Die Verarbeitung macht
+      mehr als die Hälfte eines Laufs aus, und fast alles daran ergäbe dasselbe
       wie zuvor. Das PDF-Backend bewahrt deshalb auf, was jedes Element
       erzeugt hat, und der Kontext hilft ihm dabei auf zwei Weisen. Nach
       beiden wird die Senke bei jedem Knoten gefragt, und eine Senke ohne
@@ -1538,7 +1539,7 @@ sg.end_table_part_serial()</code></pre>
 <h2 class="title"><span class="label">10.10. </span>Was gelten muss</h2>
 <section id="dev-processing-bracket" class="section">
 <h3 class="title"><span class="label">10.10.1. </span>Was die Auswertung eines Knotens belegt, vergeht mit dessen Klammer: Was sie überleben muss, wird herauskopiert oder in der Arena des Laufs erzeugt</h3>
-<p class="para"><span id="dev-processing-bracket-indexterm-1" class="indexterm"></span><span id="dev-processing-bracket-indexterm-2" class="indexterm"></span><span id="dev-processing-bracket-indexterm-3" class="indexterm"></span>Das Original hat eine Speicherbereinigung. Diese Satzmaschine belegt
+<p class="para"><span id="dev-processing-bracket-indexterm-1" class="indexterm"></span><span id="dev-processing-bracket-indexterm-2" class="indexterm"></span><span id="dev-processing-bracket-indexterm-3" class="indexterm"></span>Das Original hat einen Garbage Collector. Diese Satzmaschine belegt
         Speicher in Regionen und gibt eine Region als Ganzes frei
         (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Der meiste Abfall eines Laufs
         entsteht bei der Verarbeitung: jeder Zwischenwert einer Regel, der
@@ -1709,7 +1710,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         den Wert auf dem <code class="property">host</code> des Records
         erzeugen oder die Klammer aufbewahren.
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>columnstyles.dsl</code> ist
-        das Dokument mit solchen Spalten.</p>
+        das Stylesheet eines Dokuments mit solchen Spalten.</p>
 </section>
 <section id="dev-processing-captured-region" class="section">
 <h3 class="title"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</h3>
@@ -1836,7 +1837,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         ganzen Dokuments kostet.</p>
 </section>
 <section id="dev-processing-taken" class="section">
-<h3 class="title"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</h3>
+<h3 class="title"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von einem Geschwisterelement zum nächsten reicht, ist ein Grund, abzulehnen</h3>
 <p class="para"><span id="dev-processing-taken-indexterm-1" class="indexterm"></span>Wenn <code class="methodname">FotSink<wbr>.take_node</code> mit wahr antwortet,
         hat <code class="methodname">ProcessContext<wbr>.process_node</code> für das
         Element nichts getan und tut auch nichts mehr. Jeder Zähler, den
@@ -1844,7 +1845,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         steht noch, wo er stand. Für das meiste im Kontext ist das richtig,
         denn was ein Element daran ändert, wird rückgängig gemacht, wenn
         das Element endet. Falsch ist es für alles, was ein Element seinem
-        nächsten Geschwister hinterlässt, und genau das kommt bei einer
+        nächsten Geschwisterelement hinterlässt, und genau das kommt bei einer
         Tabelle vor: Jede Zelle ändert
         <code class="property">current_<wbr>column</code> und
         <code class="property">covered</code> des
@@ -2036,8 +2037,8 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
             (<a class="xref" href="dev-processing.html#dev-processing-saved">Abschnitt 10.10.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">Ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>,
-            der einen Wert in dieses Feld umwandelt und den lokalen
-            Namen <code class="literal">ok</code> wahr macht. Ohne ihn gelangt die
+            der einen Wert in dieses Feld umwandelt und die lokale
+            Variable <code class="literal">ok</code> wahr macht. Ohne ihn gelangt die
             Prozedur bei jedem Wert, den es gibt, zu der Meldung
             „invalid value for … characteristic“.</p>
 </li>
@@ -2220,7 +2221,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         ihre beiden Stacks. Wenn eine Maschine einen Stack vergrößert,
         während die Rahmenmarke arbeitet, ist das einer der Fälle, von
         denen die Marke erfahren muss
-        (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Die Testvorlage dafür ist
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-mark">Abschnitt 7.8.8</a>). Die Testvorlage dafür ist
         ein Merkmal, dessen Ausdruck vierzig Ebenen tief rekursiv ist,
         <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>. Wird die
         Regel verletzt, so zeigt die Testvorlage einen Absatz, der bei
@@ -2247,7 +2248,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Inhalt aufnimmt. Um den Namen und die Backends, mit denen sie
         verfügbar ist, geht es in <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>, um
         ihre Schlüsselwörter in
-        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>, um ihre Records in
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-new-keyword">Abschnitt 7.3.7</a>, um ihre Records in
         der nächsten Regel. Der Zweig ist leicht zu vergessen, weil sich
         nichts beschwert: Eine Klasse ohne Zweig gelangt ans Ende der Kette
         und ergibt nur ihren Inhalt, wie eine Klasse, die zu einem anderen
@@ -2267,7 +2268,8 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         eines Makros sind Plätze des Flow-Objekts und kein Record. Jede
         Ausführung der Instruktion kopiert den Record in das neue
         <code class="classname">FlowObj</code>, weil die Instruktion allen Knoten
-        gemeinsam ist, für die die Regel ausgewertet wird. Und
+        gemeinsam ist, für die die Regel ausgewertet wird
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-prototype">Abschnitt 7.8.13</a>). Und
         <code class="methodname">ProcessContext<wbr>.resolve_nics</code> kopiert den
         Record noch einmal, bevor die Nebenkette die berechneten Werte
         hineinschreibt. Denn ein Flow-Objekt kann mehr als einmal
@@ -2324,7 +2326,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         gemeldet.</p>
 </section>
 <section id="dev-processing-pushpop" class="section">
-<h3 class="title"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</h3>
+<h3 class="title"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, und zwar leer oder nicht leer, wie er aufgelegt wurde</h3>
 <p class="para">Jeder Zweig beginnt mit
         <code class="methodname">ProcessContext<wbr>.push_<wbr>fo_<wbr>style</code> und endet mit
         <code class="methodname">ProcessContext<wbr>.pop_<wbr>fo_<wbr>style</code>, und beide
@@ -2399,7 +2401,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
 </section>
 <section id="dev-processing-loop" class="section">
 <h3 class="title"><span class="label">10.10.18. </span>Ein Knoten wird nicht innerhalb seiner eigenen Verarbeitung verarbeitet: Jeder neue Weg, die Verarbeitung auf einen Knoten zu lenken, führt über <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></h3>
-<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span>Die Kinder eines Knotens können den Knoten nicht enthalten, und
+<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span><span id="dev-processing-loop-indexterm-3" class="indexterm"></span>Die Kinder eines Knotens können den Knoten nicht enthalten, und
         deshalb kommt die Verarbeitung von Kindern immer an ein Ende.
         <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> kann jeden Knoten nennen, auch
         den aktuellen und seine Vorfahren, und eine Regel, die das tut,

@@ -39,7 +39,7 @@
 <li class="section"><a href="view-api.html#view-keys"><span class="label">24.3. </span>Die Tasten, die die Ansicht entgegennimmt</a></li>
 <li class="section"><a href="view-api.html#view-bars"><span class="label">24.4. </span>Zwei Leisten</a></li>
 <li class="section"><a href="view-api.html#view-path"><span class="label">24.5. </span>Der Pfad</a></li>
-<li class="section"><a href="view-api.html#view-tree"><span class="label">24.6. </span>Der Baum, das Menü eines Wortes, die Suchleiste</a></li>
+<li class="section"><a href="view-api.html#view-tree"><span class="label">24.6. </span>Der Baum, das Menü eines Worts, die Suchleiste</a></li>
 <li class="section"><a href="view-api.html#view-hints"><span class="label">24.7. </span>Hinweise, Tipps und Symbole</a></li>
 <li class="section"><a href="view-api.html#view-reader"><span class="label">24.8. </span>Für Programme, die den Bildschirm vorlesen</a></li>
 </ol>
@@ -97,7 +97,7 @@
 <td class="entry">Welche Seiten gezeichnet und neben ihrem Canvas beschrieben werden. Ohne Angabe jede Seite. <code class="literal">true</code>: die Seiten nahe dem, was das Fenster zeigt, während die anderen ihren Raum behalten; ein Element: die Seiten nahe dem, was dieses Element zeigt, für Seiten, die in ihm scrollen.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">leaves</code></td>
-<td class="entry">Ob <kbd class="keycap">Alt</kbd> mit dem Pfeil nach oben oder unten (auf einem Mac <kbd class="keycap">Wahl</kbd> und <kbd class="keycap">Befehl</kbd>) die Schreibmarke aus dem Element, in dem sie steht, an die Stelle zwischen Elementen führt. Ohne Angabe nicht, und die Tasten sind die einfachen Pfeiltasten: Eine Seite, die keine solche Stelle zeigt, kann damit nichts anfangen.</td>
+<td class="entry">Ob <kbd class="keycap">Alt</kbd> mit dem Pfeil nach oben oder unten (auf einem Mac <kbd class="keycap">Wahl</kbd> und <kbd class="keycap">Befehl</kbd>) die Schreibmarke aus dem Element, in dem sie steht, an die Stelle zwischen Elementen führt (<a class="xref" href="structure.html#structure-there">Abschnitt 6.2</a>). Ohne Angabe nicht, und die Tasten sind die einfachen Pfeiltasten: Eine Seite, die keine solche Stelle zeigt, kann damit nichts anfangen.</td>
 </tr>
 </tbody>
 </table>
@@ -329,26 +329,26 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <code class="language-javascript">view.on_context = at =&#62; path.card_at(at);</code></pre>
 </section>
 <section id="view-tree" class="section">
-<h2 class="title"><span class="label">24.6. </span>Der Baum, das Menü eines Wortes, die Suchleiste</h2>
+<h2 class="title"><span class="label">24.6. </span>Der Baum, das Menü eines Worts, die Suchleiste</h2>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="code">tree_panel(element, editor, view, told, { most, hands })</code><span id="view-tree-indexterm-1" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Die Struktur, Ebene für Ebene
             (<code class="filename">tree.mjs</code>): eine Zeile je Element mit dem
-            Anfang seines Textes (höchstens <code class="code">most</code> Zeichen,
-            48), die Stellen zwischen Elementen und ein Menü an einer
+            Anfang seines Texts (höchstens <code class="code">most</code> Zeichen,
+            ohne Angabe 48), die Stellen zwischen Elementen und ein Menü an einer
             Zeile. Der Baum folgt der Schreibmarke und fragt nur nach den
             Zeilen, die offen sind; so kostet ein Buch nicht mehr als ein
-            Brief. <code class="code">hands</code> steht für das, was die Seite für
-            Dateien tut und was der Editor nicht kann,
+            Brief. <code class="code">hands</code> steht für das, was die Seite mit
+            Dateien tun kann, der Editor aber nicht,
             <code class="literal">{ include(holder, at, name), candidates() }</code>;
             fehlt es, bietet das Menü nichts dergleichen an.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="code">words(menu, editor, view, { learned, more })</code><span id="view-tree-indexterm-2" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para">Das Menü eines falsch geschriebenen Wortes
+<dd class="listitem"><p class="para">Das Menü eines falsch geschriebenen Worts
             (<code class="filename">words.mjs</code>) in einem Ihrer Elemente, das
             dort gezeigt wird, wo nach dem Wort gefragt wurde.
             <code class="code">learned(word)</code> wird aufgerufen, wenn der Benutzer

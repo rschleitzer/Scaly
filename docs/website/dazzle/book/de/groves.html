@@ -167,10 +167,10 @@
 (attribute-values (bread))     ==&#62; (<span class="s">"bread"</span> <span class="s">"8"</span> <span class="s">"main"</span>)
 (node-property 'implied? (node-list-first (attributes (bread)))) ==&#62; <span class="n">#f</span>
 (data (attribute <span class="s">"serves"</span> (bread))) ==&#62; <span class="s">"8"</span></code></pre>
-<p class="para">Was die ersten fünf Zeilen tun, hat der Lehrgang mit
+<p class="para">Was die ersten vier Zeilen tun, hat der Lehrgang mit
       <code class="literal">gi</code>, <code class="literal">id</code>,
-      <code class="literal">parent</code>, <code class="literal">children</code> und
-      <span id="groves-properties-indexterm-3" class="indexterm"></span><code class="literal">attributes</code> getan: Die Eigenschaft
+      <code class="literal">parent</code> und <code class="literal">children</code> getan; die
+      fünfte entspricht der Prozedur <span id="groves-properties-indexterm-3" class="indexterm"></span><code class="literal">attributes</code>: Die Eigenschaft
       <code class="literal">content</code> eines Elements enthält seine Kinder, die
       Eigenschaft <code class="literal">attributes</code> seine Attribute. Ein Zeichen
       hat die Eigenschaft <code class="literal">char</code>, deren Wert das Zeichen
@@ -601,7 +601,8 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       hat keinen Platz für eine Deklaration. Der Parser sucht jedoch im
       Verzeichnis jedes Dokuments, das er öffnet, nach einer Datei mit dem
       Namen <code class="filename">catalog</code>, und ein Katalog kann die
-      SGML-Deklaration für die Dokumente nennen, die neben ihm liegen. Deshalb
+      SGML-Deklaration für die Dokumente nennen, die neben ihm liegen
+      (<a class="xref" href="command-line.html#command-line-catalogs-declaration">Abschnitt 33.7.2</a>). Deshalb
       liegt das zweite Dokument in einem eigenen Verzeichnis, zusammen mit
       einer Datei <code class="filename">catalog</code> aus einer Zeile:</p>
 <pre class="programlisting">
@@ -681,8 +682,7 @@ water (for pears)</pre>
 <p class="para">Lässt sich eine Datei nicht öffnen, so wird das gemeldet, und
       <code class="literal">sgml<span class="nb">-p</span>arse</code> liefert dann eine Wurzel ohne
       Dokumentelement. Meldungen zum zweiten Dokument nennen dessen
-      Dateinamen, ebenso wie Meldungen zum ersten Dokument dessen Dateinamen
-      nennen.</p>
+      Dateinamen, so wie die zum ersten den seinen.</p>
 </section>
 <section id="groves-cost" class="section">
 <h2 class="title"><span class="label">14.9. </span>Primitive und der Prolog</h2>
@@ -791,7 +791,7 @@ water (for pears)</pre>
 <ol type="1">
 <li class="listitem"><p class="para">Zählen Sie die Arbeitsschritte des ganzen Buchs mit
           <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>, indem Sie die Zahl der
-          Arbeitsschritte aller Rezepte addieren.</p>
+          Arbeitsschritte jedes Rezepts addieren.</p>
 </li>
 <li class="listitem"><p class="para">Auf welche Rezepte verweist ein <code class="literal">see</code>? Bilden
           Sie die Liste ihrer IDs, jede nur einmal.</p>

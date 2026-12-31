@@ -161,13 +161,14 @@ a dessert: pears</pre>
 </section>
 <section id="processing-patterns-qualifiers" class="section">
 <h3 class="title"><span class="label">15.2.3. </span>Die Position und die übrigen Zusätze</h3>
-<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>Die Norm kennt für Muster weitere Zusätze, die als
-        Schlüsselwörter hinter dem Namen stehen. dazzle nimmt sie nur an, wenn
+<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>Für Muster gibt es weitere Zusätze, die als
+        Schlüsselwörter hinter dem Namen stehen. Sie gehören nicht zur Norm, und
+        dazzle nimmt sie nur an, wenn
         es mit der Option <span id="processing-patterns-qualifiers-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-2</span></code> aufgerufen wird. Sie schaltet
-        die Teile der Sprache ein, die über das hinausgehen, was die ersten
-        DSSSL-Satzmaschinen implementiert haben. Das Stylesheet
+        die Erweiterungen ein, die in der Dokumentation von OpenJade
+        experimentell heißen. Das Stylesheet
         <code class="filename">position.dsl</code> verwendet drei dieser
-        Zusätze:</p>
+        Zusätze (weitere nennt <a class="xref" href="conformance.html#conformance-style-rules">Abschnitt 36.7.1</a>):</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (place)
   (string-append (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">" "</span>
@@ -637,7 +638,7 @@ $ <kbd class="userinput">dazzle -t sgml -d trim.dsl xml.dcl memo.xml</kbd>
 </section>
 <section id="processing-missing" class="section">
 <h2 class="title"><span class="label">15.9. </span>Was es nicht gibt</h2>
-<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>Die Norm kennt eine vierte Art von Regel, die
+<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>Die Norm kennt eine fünfte Art von Regel, die
       <code class="literal">query</code>-Regel. Ihr Muster ist ein Ausdruck, der eine
       Knotenliste ergibt. dazzle hat sie nicht, weder mit noch ohne
       <code class="option"><span class="nb">-2</span></code>:</p>

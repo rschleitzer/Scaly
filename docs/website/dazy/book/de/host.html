@@ -119,7 +119,7 @@
 <dd class="listitem"><p class="para"><span id="host-rules-indexterm-4" class="indexterm"></span>Nichts in einem solchen Element ändert sich durch einen
             Befehl des Benutzers. Tippen im Kopf der Mitteilung wird
             mit false beantwortet, und der Grund ist
-            <code class="literal">REFUSED<wbr>.PROTECTED</code>. Die Schreibmarke geht
+            <code class="literal">REFUSED<wbr>.PROTECTED</code> (<a class="xref" href="editor-api.html#editor-api-refusals">Abschnitt 23.11</a>). Die Schreibmarke geht
             dorthin, Text wird dort ausgewählt und kopiert; der Inhalt
             ist zum Lesen da.</p>
 </dd>
@@ -366,7 +366,8 @@
         <code class="code">editor<wbr>.file_<wbr>join(node)</code> hebt das wieder auf;
         <code class="code">editor<wbr>.file_<wbr>rename(node, name)</code> benennt die Datei
         um; <code class="code">editor<wbr>.file_<wbr>proposed(node)</code> schlägt einen Namen
-        vor. Jeder dieser Befehle antwortet mit 0 oder mit einem Grund,
+        vor, <code class="literal">{ folder, name }</code>. Jeder der drei
+        anderen Befehle antwortet mit 0 oder mit einem Grund,
         den <code class="code">FILE_WHY</code> in Worte fasst. Keiner von ihnen ist
         ein Schritt des Dokuments: Das Rückgängigmachen nimmt sie nicht
         zurück, das tut nur der entgegengesetzte Befehl. Nach jedem
@@ -397,7 +398,7 @@
         tun ist, wenn der Benutzer eigene Änderungen in einer Datei hat, die von außen
         geändert wurde, entscheidet der Host; die Anwendung führt die
         beiden Texte mit einem eigenen Modul Zeile für Zeile zusammen
-        und übernimmt, was nicht kollidiert.</p>
+        und übernimmt, was nicht kollidiert (<a class="xref" href="files.html#files-outside">Abschnitt 10.4</a>).</p>
 </section>
 </section>
 <section id="host-long" class="section">
@@ -451,8 +452,10 @@
 <dd class="listitem"><p class="para">Was für die Anwendung hinzukam, ist eine Option, die
             ohne Angabe ausgeschaltet ist, ein Listener, den niemand
             belegen muss, eine neue Methode oder
-            ein neues Modul: <code class="code">stops</code>, <code class="code">exact</code> und
-            <code class="code">written</code> des Editors; <code class="code">links</code>,
+            ein neues Modul: <code class="code">stops</code>, <code class="code">exact</code>,
+            <code class="code">written</code>, <code class="code">flowed</code>, <code class="code">carries</code> und
+            <code class="code">onward</code> des Editors; <code class="code">patience</code>,
+            <code class="code">near</code>, <code class="code">leaves</code>, <code class="code">links</code>,
             <code class="code">on_unset</code>, <code class="code">on_context</code> und
             <code class="code">on_address</code> der Ansicht; <code class="code">used</code>,
             <code class="code">selected</code>, <code class="code">over</code> und

@@ -573,7 +573,7 @@
 <td class="entry">as a split asks of the name; and the file is declared in the document's own file, where the name can be changed (<code class="constant">FS_DECLARED</code>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_<wbr>include</code></td>
-<td class="entry">the place is between elements (<code class="constant">FS_NOT</code>); the file is not a part of the document already (<code class="constant">FS_IS</code>); it lies there (<code class="constant">FS_MISSING</code>)</td>
+<td class="entry">the place is between elements (<code class="constant">FS_NOT</code>); the name is one below the document's directory (<code class="constant">FS_NAME</code>); the file is not a part of the document already (<code class="constant">FS_IS</code>); it lies there (<code class="constant">FS_MISSING</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -603,8 +603,8 @@
       which files of a book are another than they lie in the directory,
       all of them would be written, for one character in one of them.
       So a step says which file it is written into
-      (<code class="methodname">Session<wbr>.touches</code>, explained with the
-      steps in <a class="xref" href="dev-session.html">Chapter 7</a>), and the source answers
+      (<code class="methodname">Session<wbr>.touches</code>, explained under
+      <a class="xref" href="dev-session.html#dev-session-touched">Section 7.9.3</a>), and the source answers
       the three questions that needs:</p>
 <div class="variablelist">
 <dl>
@@ -907,7 +907,7 @@
         reason. <code class="function">test_source_<wbr>files</code> types a character
         into the third of three files and holds that the other two are
         not changed; <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> does it for
-        a hundred texts ("one line of one file").</p>
+        every text of its three documents ("one line of one file").</p>
 </section>
 <section id="dev-source-whole" class="section">
 <h3 class="title"><span class="label">6.10.7. </span>What was written as one thing is kept whole or not at all</h3>
@@ -1026,8 +1026,8 @@
         document" asks <code class="methodname">Session<wbr>.file_<wbr>named</code>,
         which compares <code class="methodname">Session<wbr>.file_name</code> of
         every file -- its path with the document's directory taken off
-        (<code class="methodname">Session<wbr>.from_here</code>). The commands ask
-        both. The tests under node do not see the difference: there the two are
+        (<code class="methodname">Session<wbr>.from_here</code>). A split and a
+        renaming ask both. The tests under node do not see the difference: there the two are
         written alike. In a page they need not be, and
         <code class="methodname">Source<wbr>.has_file</code> alone then says of a
         file of the document that it is none.</p>
@@ -1053,7 +1053,7 @@
 </section>
 <section id="dev-source-live" class="section">
 <h3 class="title"><span class="label">6.10.13. </span>A file whose element went with the reference to it is not written</h3>
-<p class="para">Erasing a chapter that is a file must not empty the file on
+<p class="para"><span id="dev-source-live-indexterm-1" class="indexterm"></span>Erasing a chapter that is a file must not empty the file on
         the disk: the step may be taken back, and until then the file
         is simply not a part of the document. So
         <code class="methodname">Source<wbr>.passed</code> lets the reference go

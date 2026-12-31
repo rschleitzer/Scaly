@@ -555,7 +555,7 @@ tsdriver 10</pre>
             (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code>),
             a ported function nothing calls
             (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>nocaller.py</code>),
-            a place that reports a diagnostic and never does
+            a place that would report a diagnostic and never does
             (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code>),
             and others; the head of each says what it looks for and
             why. <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>portfiles.py</code>
@@ -940,7 +940,8 @@ tsdriver 10</pre>
         standard library under another licence without anybody having
         decided it. What follows from "concepts and ideas yes; literal
         code no" for such a helper: it is written again on the other
-        side, from what it must do. Nothing in this repository tests the
+        side, from what it must do (<a class="xref" href="dev-change.html#dev-change-licence">Section 12.5</a>).
+        Nothing in this repository tests the
         rule, and nothing here could: the other side is another
         repository.</p>
 </section>
@@ -1020,7 +1021,7 @@ tsdriver 10</pre>
 <p class="para"><span id="dev-overview-one-dump-indexterm-1" class="indexterm"></span>The text a yardstick compares is written by a module of
         a package -- <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>AstDump<wbr>.scaly</code>,
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>TypeDump<wbr>.scaly</code>
-        and the others the tables call instruments -- and never by a
+        and the other four dump modules of the tables -- and never by a
         program. Two programs print each of them: the one for its pass
         and <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>,
         which the runner starts. Were the body in the programs there

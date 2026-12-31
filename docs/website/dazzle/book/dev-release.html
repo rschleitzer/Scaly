@@ -751,7 +751,8 @@ proofs={"include":[...]}</pre>
         change that is not committed, and
         <code class="filename made">VERSION</code> names the git tree of
         the version built in, so that the same files give the same
-        name wherever the script runs.</p>
+        name wherever the script runs
+        (<a class="xref" href="dev-building.html#dev-building-pdf-kept">Section 2.7.3</a>).</p>
 </section>
 <section id="dev-release-trains" class="section">
 <h3 class="title"><span class="label">19.12.3. </span>A Change to the Training Material Can Break a Release Here</h3>
@@ -944,7 +945,7 @@ release-layout: PASS (96 checks)</pre>
 </section>
 <section id="dev-release-oldest" class="section">
 <h3 class="title"><span class="label">19.12.10. </span>A Program Is Linked for the Oldest System Promised</h3>
-<p class="para">A program linked on a build machine asks for that machine's
+<p class="para"><span id="dev-release-oldest-indexterm-1" class="indexterm"></span>A program linked on a build machine asks for that machine's
         C library unless it is built against an older one. On Linux the
         programs are therefore built in a container of the oldest
         system the archive is promised for, whose C library is glibc

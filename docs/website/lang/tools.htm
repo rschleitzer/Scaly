@@ -472,7 +472,9 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
 <dt class="term"><code class="envar">SCALY_CC</code>, <code class="envar">CC</code></dt>
 <dd class="listitem"><p class="para"><span id="tools-environment-indexterm-6" class="indexterm"></span><span id="tools-environment-indexterm-7" class="indexterm"></span>The C compiler that links a program and compiles the C
           files a package brings: <code class="envar">SCALY_CC</code> where it is set,
-          else <code class="envar">CC</code>, else <b class="command">clang</b>. On
+          else the one the installer noted (<code class="filename">toolchain<span class="nb">/C</span>C</code>,
+          <a class="xref" href="install-installer.htm#install-installer-layout">Section 2.4, “What Lands Where” in <cite>Installation</cite></a>), else <code class="envar">CC</code>,
+          else <b class="command">clang</b>. On
           Windows a program is linked by the Visual Studio Build Tools
           unless one of the two names a compiler; the C files a package
           brings are compiled by a C compiler there as well, so a package

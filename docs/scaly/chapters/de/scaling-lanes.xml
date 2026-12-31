@@ -32,7 +32,8 @@ print "`e[0]` `e[1]` `e[2]` `e[3]`"</programlisting>
       ausgeführt wie je eine einzige. Ein Skalar auf einer Seite eines
       Operators gilt mit seinem Wert in jeder Spur, wie hier
       <code>2.0</code>. <code>d[i]</code> <indexterm><primary>Index außerhalb der Grenzen</primary></indexterm>liest eine Spur und beendet das
-      Programm mit dem Exit-Status 15, wenn es keine Spur <code>i</code> gibt;
+      Programm mit dem Exit-Status 15, wenn es keine Spur <code>i</code> gibt
+      (<xref linkend="failures-statuses"/>);
       <code>a.with(i, x)</code> ist eine Kopie von <code>a</code>, in der eine
       Spur ersetzt ist. Ein Vektor ist ein Wert wie ein <code>double</code>: Er
       wird in Registern kopiert, übergeben und zurückgegeben und liegt nie auf
@@ -264,7 +265,7 @@ task-plan: double.scaly:3:1: parallel
 task-plan: double.scaly:7:1: blocked: SIMD store</screen>
     <para>Eine solche Schleife läuft der Reihe nach, auf einem Kern, mit ihren
       Spuren. Eine Schleife, deren Runden laden, rechnen und Zahlen abliefern –
-      eine Summe, eine Anzahl, einen eigenen Platz –, läuft mit ihren Spuren auf
+      eine Summe, eine Anzahl, einen Wert auf ihrem eigenen Platz –, läuft mit ihren Spuren auf
       allen Kernen, wie es die Zeilen der Mandelbrot-Menge tun.</para>
     <para><indexterm><primary><option>-mcpu=</option></primary></indexterm>Welche Befehle aus den Spuren werden, hängt von dem Prozessor ab, für
       den das Programm kompiliert wird, und ohne Angabe kompiliert der Compiler

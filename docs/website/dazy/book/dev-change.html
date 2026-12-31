@@ -273,7 +273,8 @@
           in the repository; each has a licence of its own, some of them
           not compatible with handing the file on under this one. The
           schema of DocBook is data on the machine that runs the
-          comparison. The fixtures' fonts are synthetic. A test that
+          comparison. The fixtures' fonts are synthetic
+          (<a class="xref" href="dev-testing.html#dev-testing-fixtures">Section 3.3</a>). A test that
           needs such a file writes a tiny one of its own, or names where
           the real one is expected and is skipped by name without
           it.</p>
@@ -308,7 +309,8 @@ A release is built with the dazzle that writes HTML with -t sgml-html, breaks a 
           appears, where it helps, as an aside between dashes.</p>
 </li>
 <li class="listitem"><p class="para">What a reader of the history needs later is in it: the
-          version the outfit has now, the commit a pin names.</p>
+          version the outfit has now, the commit a pin names
+          (<a class="xref" href="dev-release.html#dev-release-pins">Section 24.3</a>).</p>
 </li>
 <li class="listitem"><p class="para">How it was done is not in it. That is in the diff, and
           where it is not obvious, in a comment.</p>
@@ -343,7 +345,7 @@ A release is built with the dazzle that writes HTML with -t sgml-html, breaks a 
 <tr class="row"><td class="entry">the package, <code class="filename">packages<span class="nb">/d</span>azy/</code></td>
 <td class="entry"><code class="filename">tests/<wbr>run.sh</code>; then
               <code class="filename">tests/<wbr>web.sh</code>, since the core is built
-              from the package</td>
+              from the package, and for the session <code class="filename">tests/<wbr>app.sh</code></td>
 <td class="entry">a new kind of step or rule gets its round among the
               tests that draw steps by chance
               (<a class="xref" href="dev-testing.html">Chapter 3</a>)</td>

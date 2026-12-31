@@ -116,7 +116,7 @@
 <td class="entry">the entries of the index that is printed and of the
               one in HTML: what a term is filed by, the order of two
               terms, the terms that are one entry</td>
-<td class="entry">the engine (<a class="xref" href="dev-print.html">Chapter 21</a>)</td>
+<td class="entry">the engine (<a class="xref" href="dev-print.html#dev-print-index">Section 21.9</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -173,8 +173,8 @@
       the part as it is written without the attributes of its markup,
       and its text where it has no markup
       (<code class="function">shape_of</code>);
-      <code class="function">mark_of</code> says the one element that lies
-      around the whole of a part, where there is one. A part read also has
+      <code class="function">mark_of</code> says the one element the name in
+      a part is marked up with, where there is one. A part read also has
       <code class="property">wraps</code>, the elements around its text where
       it is one run and null where it is several: an older form that
       is still read where a part is given.</p>
@@ -284,7 +284,7 @@
       the next key, puts the anchor where the focus is, and sets the
       pages, or leaves them stale where another command is waiting
       already (<code class="property">hurry</code>). The rules it keeps are
-      <a class="xref" href="dev-index.html#dev-index-one-step">Section 16.6.6</a> and the three sections
+      <a class="xref" href="dev-index.html#dev-index-one-step">Section 16.6.6</a> and the two sections
       that follow it.</p>
 </section>
 <section id="dev-index-walk" class="section">
@@ -468,7 +468,7 @@
         <code class="constant">MOST_SECONDARIES</code> are in both. What a
         kind says to a reader is in <code class="constant">WRONG</code> for
         the panel and in the dictionary <code class="literal">said</code> of
-        the script's <code class="function">main</code>.</p>
+        the script's <code class="function">summary</code>.</p>
 <p class="para">The test holds <code class="function">wrong_<wbr>lines</code> of a
         book with every case against what the script prints with
         <code class="option"><span class="nb">--w</span>rong</code>, the kind, a tab and what it is
@@ -645,7 +645,7 @@
         a place through every step, reads it back when the beginning
         lies, and forgets it. The slot is 7
         (<code class="constant">TO</code>); <code class="constant">FROM</code>, 6, is
-        named beside it. The editor has slots 0 to 3 (<a class="xref" href="dev-session.html">Chapter 7</a>), and whoever needs another slot
+        named beside it. The editor has slots 0 to 3 (<a class="xref" href="dev-session.html#dev-session-places">Section 7.2</a>), and whoever needs another slot
         takes neither 6 nor 7.</p>
 <p class="para">The name of a range is made of the text it is filed
         under (<code class="literal">ix.second-<wbr>items</code>), with a number
@@ -740,8 +740,8 @@
         <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>: it is put into
         <code class="property">more</code> of the editor and taken out by
         comparing with those two strings, and the document is set
-        whole. No file changes. Four things in that code are easy to
-        lose:</p>
+        whole (<a class="xref" href="dev-app-page.html#dev-app-page-terms">Section 19.17.19</a>). No file changes.
+        Four things in that code are easy to lose:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">The PDF is written as the stylesheet says: the page
@@ -775,7 +775,7 @@
         a part stands there; switched off, it is a whole again and
         the file is the file it was. The four points above are the
         page's and are held only where the application is driven in
-        a browser (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+        a browser (<a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.7</a>).</p>
 </section>
 <section id="dev-index-same-object" class="section">
 <h3 class="title"><span class="label">16.6.11. </span>The Index Is the Same Object While No Term Is Another</h3>
@@ -985,7 +985,7 @@
         with attributes, children, listeners and a text, events
         that go down and up the tree as a page tells them, focus
         and blur, and a global <code class="literal">Option</code>. It is not
-        the stand-in of the other tests (<a class="xref" href="dev-testing.html">Chapter 3</a>). A method of the DOM that the
+        the stand-in of the other tests (<a class="xref" href="dev-testing.html#dev-testing-standin">Section 3.5</a>). A method of the DOM that the
         panel newly uses is added to that class, or the test fails
         in a place that has nothing to do with the change. And what
         only a browser decides, where a card is put, which element

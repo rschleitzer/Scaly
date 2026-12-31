@@ -303,7 +303,7 @@
       <code class="classname">SchemeParser</code>. The catalog and the
       document types are not, because the parser takes a catalog,
       and whatever a catalog names, as files
-      (<a class="xref" href="dev-parser.html">Chapter 5</a>), and a file that exists only in
+      (<a class="xref" href="dev-parser.html#dev-parser-catalogs">Section 5.4</a>), and a file that exists only in
       memory would have changed every path by which the parser reads.
       So <code class="function">dsssl_<wbr>directory</code> lays them down once, in
       a directory of the user's own that is named after the
@@ -779,6 +779,7 @@
         empty), <code class="methodname">Interpreter.iicn</code> (a number),
         <code class="methodname">Interpreter<wbr>.iicsym</code> (a symbol),
         <code class="methodname">Interpreter<wbr>.iicstr</code> (a string),
+        <code class="methodname">Interpreter<wbr>.iicborder</code> (no border),
         <code class="methodname">Interpreter<wbr>.iicobj</code> (any value, for a
         characteristic that is taken and that no backend has an arm
         for), and
@@ -860,7 +861,7 @@
 </table>
 </div>
 </div>
-<p class="para">For a characteristic,
+<p class="para"><span id="dev-rules-backends-indexterm-4" class="indexterm"></span>For a characteristic,
         <code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>
         asks the tables of the backends that are switched on, in a
         fixed order: <code class="literal">rtf</code>, <code class="literal">pdf</code>,
@@ -1037,7 +1038,8 @@ doc:ok.two</pre>
       <code class="property">msg_hold</code> is set, and both the parser and
       the interpreter lay their messages into it instead of writing
       them; the command line writes them behind the messages of the
-      document's parse, where the original has them. What the
+      document's parse, where the original has them
+      (<a class="xref" href="dev-cli.html#dev-cli-held">Section 16.10.9</a>). What the
       compiling says comes after that.</p>
 <p class="para">Three more things are kept at load and settled later in the
       same way.</p>
@@ -1748,7 +1750,7 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
 </section>
 <section id="dev-rules-twice" class="section">
 <h3 class="title"><span class="label">9.11.5. </span>A Part Reached by Two Ways Is in the List Twice</h3>
-<p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
+<p class="para"><span id="dev-rules-twice-indexterm-1" class="indexterm"></span><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
         marks a part only while it walks through what the part uses.
         The mark finds a loop; it does not remember that a part was
         seen. A specification that two others use is therefore added
@@ -1997,13 +1999,14 @@ top fancy lib fancy</pre>
             (<code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code> with
             nothing) and puts it back.</p>
 </li>
-<li class="listitem"><p class="para">The sorted lists of a mode.
-            <code class="methodname">Interpreter<wbr>.compile</code> builds them
+<li class="listitem"><p class="para">The sorted list of a mode's construction rules.
+            <code class="methodname">Interpreter<wbr>.compile</code> builds it
             for every mode before the first node, and not at the
             first search, for this reason alone.</p>
 </li>
 <li class="listitem"><p class="para">The index of a grove's rules, which is made at the
-            first search in that grove:
+            first search in that grove, and the sorted list of the
+            style rules, made at the first search for one:
             <code class="methodname">ProcessingMode<wbr>.grove_<wbr>rules_for</code>
             asks for the run's page by name.</p>
 </li>

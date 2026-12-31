@@ -286,7 +286,8 @@
             is in: that one ends before the paragraph, and what followed
             the paragraph is the new section's. Where the section the
             caret is in would be left with its heading alone, or the caret
-            is in none, the new section is made in it. The editor looks
+            is in none, the new section is made in what the paragraph
+            stands in. The editor looks
             at that itself and does not leave it to the document type: the
             memo's sections may hold a title alone, and still the first
             paragraph of the section <span class="quote">“Before the move”</span>
@@ -432,7 +433,8 @@
 <div class="varlistentry">
 <dt class="term"><code class="literal">language</code></dt>
 <dd class="listitem"><p class="para"><span id="handles-spelling-indexterm-1" class="indexterm"></span>The attributes that say what language a part of the
-            document is in. The nearest one around a word counts.</p>
+            document is in. The nearest one around a word counts
+            (<a class="xref" href="find-spell.html#spell-languages">Section 9.3.3</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -446,7 +448,8 @@
 <dd class="listitem"><p class="para">What is no word by the way it is written:
             <code class="literal">capitals</code> for words all in capitals,
             <code class="literal">mixed</code> for words with a capital behind a
-            small letter.</p>
+            small letter, <code class="literal">addresses</code> for addresses
+            written out, which the application always leaves alone.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -520,7 +523,9 @@
 <h2 class="title"><span class="label">20.9. </span>Entries for a Page of Your Own</h2>
 <p class="para">Two entries are options of the editor that the application's
       handles for DocBook do not use. They are explained with the page
-      they are meant for, in <a class="xref" href="host.html">Chapter 25</a>.</p>
+      they are meant for, in <a class="xref" href="host.html">Chapter 25</a>. A third,
+      <code class="literal">address</code>, names the element a link becomes that
+      comes in through the clipboard (<a class="xref" href="editor-api.html#editor-api-text">Section 23.5</a>).</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">

@@ -389,7 +389,7 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">posix</code></dt>
-<dd class="listitem"><p class="para">Four legs, one a system, none stopped by another's
+<dd class="listitem"><p class="para">Three legs, one a system, none stopped by another's
             failure. On macOS a leg installs LLVM and Zstandard with
             Homebrew and runs <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code>;
             on Linux the runner only lends docker to
@@ -523,7 +523,10 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
           where its programs do not start, or with
           <code class="envar">SCALY_<wbr>FROM_SEED</code> set to 1, it builds the three
           programs and the runtime archive from the seed, with the LLVM
-          and the C compiler of the machine. That route is the recipe of
+          and the C compiler of the machine; on a Mac with an Intel
+          processor it ends instead, unless a version is named or that
+          variable is set (<a class="xref" href="install-what.htm#install-what-systems">Section 1.3, “The Systems, and What Each Gets” in <cite>Installation</cite></a>).
+          That route is the recipe of
           <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> written a second
           time (<a class="xref" href="dev-release.htm#dev-release-must-route">Section 17.12.10</a>).
           <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> has no such
@@ -817,7 +820,7 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
         <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code> then reads
         which glibc the programs ask for; the workflow runs the
         x86-64 compiler on an emulated processor of the lowest level
-        promised; the Macs' legs run on the runners the table of
+        promised; the Mac's leg runs on the runner the table of
         <a class="xref" href="dev-release.htm#dev-release-what">Section 17.1</a> names.</p>
 <p class="para">Built on a newer system, an archive is made without a
         message and starts on nothing older; the installer then falls
@@ -914,8 +917,8 @@ make-dist: OK -&#62; dist/scaly-0.2.39.tar.gz (5.8M)
         beside them. A new way to fetch something, or a new thing
         fetched, goes through the same check.
         <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> holds the shell
-        installer to it, <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code>
-        the other.</p>
+        installer to it, <code class="filename">tests/<wbr>install/<wbr>checks-<wbr>windows.sh</code>
+        and <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> the other.</p>
 </section>
 <section id="dev-release-must-commit" class="section">
 <h3 class="title"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</h3>

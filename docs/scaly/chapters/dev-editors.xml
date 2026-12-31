@@ -142,7 +142,7 @@
 
     <section xml:id="dev-editors-vscode-server">
       <title>How the Server Is Found and Started</title>
-      <para><indexterm><primary>the language server</primary><secondary>started by the VS Code extension</secondary></indexterm><indexterm><primary><function>resolveServerPath</function></primary></indexterm><indexterm><primary>the installer</primary><secondary>where the VS Code extension looks for a program</secondary></indexterm><function>activate</function>
+      <para><indexterm><primary>extension for VS Code</primary><secondary>how it starts the language server</secondary></indexterm><indexterm><primary><function>resolveServerPath</function></primary></indexterm><indexterm><primary>installer</primary><secondary>where the VS Code extension looks for a program</secondary></indexterm><function>activate</function>
         starts the client and registers everything else.
         <function>buildClient</function> makes a
         <classname>LanguageClient</classname> whose server is a program
@@ -366,7 +366,7 @@ npm run package</programlisting>
           </listitem>
         </varlistentry>
       </variablelist>
-      <para><indexterm><primary>the version</primary><secondary>of the VS Code extension</secondary></indexterm><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>lays the VS Code extension out</secondary></indexterm>The
+      <para><indexterm><primary>extension for VS Code</primary><secondary>its version</secondary></indexterm><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>lays the VS Code extension out</secondary></indexterm>The
         archive, <filename role="made">out/</filename>,
         <filename role="made">node_modules/</filename> and the copied
         formatters are not in the repository
@@ -540,7 +540,7 @@ npm run package</programlisting>
         <varlistentry>
           <term><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></term>
           <listitem>
-            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></primary></indexterm><indexterm><primary>the version</primary><secondary>of the Visual Studio extension</secondary></indexterm>The
+            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></primary></indexterm><indexterm><primary>extension for Visual Studio</primary><secondary>its version</secondary></indexterm>The
               identity <literal>scaly-visualstudio</literal> and the
               version of the extension — the attribute
               <tag class="attribute">Version</tag> of
@@ -629,7 +629,7 @@ npm run package</programlisting>
 
     <section xml:id="dev-editors-vs-server">
       <title>The Language Server's Client</title>
-      <para><indexterm><primary>the language server</primary><secondary>started by the Visual Studio extension</secondary></indexterm><indexterm><primary><classname>ScalyLanguageServerProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Language/ScalyLanguageServerProvider.cs</filename>
+      <para><indexterm><primary>extension for Visual Studio</primary><secondary>how it starts the language server</secondary></indexterm><indexterm><primary><classname>ScalyLanguageServerProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Language/ScalyLanguageServerProvider.cs</filename>
         declares the document type <literal>scaly</literal> for
         <filename role="made">.scaly</filename> and a provider for
         it. <methodname>CreateServerConnectionAsync</methodname> finds
@@ -1244,7 +1244,7 @@ npm run package</programlisting>
 
     <section xml:id="dev-editors-install-places">
       <title>Where the Installer Puts the Programs Is Said in Three Files</title>
-      <para><indexterm><primary>the installer</primary><secondary>the three files that say where it puts the programs</secondary></indexterm>An
+      <para><indexterm><primary>installer</primary><secondary>the three files that say where it puts the programs</secondary></indexterm>An
         editor that does not find a program on <envar>PATH</envar>
         looks where the installers put it
         (<xref linkend="install-installer"/>):

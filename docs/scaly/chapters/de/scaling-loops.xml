@@ -154,7 +154,7 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</screen>
       Schleife kann mehr als einen haben.</para>
     <para>Die übrigen Gründe sind von derselben Art. <indexterm><primary>globale Variablen</primary><secondary>in einer Schleife</secondary></indexterm><indexterm><primary><code>shared</code> (Schlüsselwort)</primary></indexterm>Eine Schleife behält ihre
       Reihenfolge, wenn eine Runde eine globale Variable liest, die sich ändern
-      kann (<code>mutable</code> oder <code>shared</code>), eine globale Variable
+      kann (<code>mutable</code> oder <code>shared</code>, <xref linkend="def-globals"/>), eine globale Variable
       schreibt, in die Welt außerhalb des Programms wirkt, auf einen Platz
       eines Vektors an einem Index schreibt, den zwei Runden gemeinsam haben könnten
       (<code>i / 2</code>, ein Element eines anderen Vektors), den Vektor, in
@@ -275,7 +275,7 @@ task-plan: captions.scaly:6:1: parallel</screen>
       Allokator (<xref linkend="scaling-why-regions"/>). <indexterm><primary sortas="&amp;"><code>&amp;</code> (Adresse von)</primary></indexterm>Was eine Runde behält, muss
       ein Wert sein, den sie aufgebaut hat – eine Referenz auf etwas anderes
       wird abgelehnt, ebenso ein Rumpf, der mit <code>&amp;</code> eine Adresse
-      bildet, denn sie könnte in den Stackframe der Runde selbst zeigen.</para>
+      bildet, denn sie könnte in den Stackrahmen der Runde selbst zeigen.</para>
   </section>
 
   <section xml:id="scaling-loops-when">

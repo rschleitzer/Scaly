@@ -42,7 +42,7 @@
 <li class="section"><a href="dev-overview.html#dev-overview-licence"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-tasks"><span class="label">1.10. </span>Wohin sich wendet, wer eine Aufgabe hat</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.11. </span>Was gelten muss</a><ol>
-<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeitsystem oder Standardbibliothek von Scaly</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-spdx"><span class="label">1.11.2. </span>Jede Quelldatei beginnt mit der Zeile ihrer Lizenz</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-below"><span class="label">1.11.3. </span>Ein Paket liest nur die Pakete darunter</a></li>
 <li class="section"><a href="dev-overview.html#dev-overview-order"><span class="label">1.11.4. </span>Ein Modul hat seinen Platz in der Wurzeldatei, und der Grund steht daneben</a></li>
@@ -100,7 +100,7 @@
 <td class="entry"><a class="xref" href="dev-driver.html">Kapitel 10</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>published</code></td>
-<td class="entry">Das Register der veröffentlichten Versionen des Pakets <code class="literal">tscaly</code></td>
+<td class="entry">Die Liste der veröffentlichten Versionen des Pakets <code class="literal">tscaly</code></td>
 <td class="entry"><a class="xref" href="dev-release.html">Kapitel 13</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/</code></td>
@@ -856,7 +856,7 @@ tsdriver 10</pre>
 <section id="dev-overview-licence" class="section">
 <h2 class="title"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</h2>
 <p class="para"><span id="dev-overview-licence-indexterm-1" class="indexterm"></span><span id="dev-overview-licence-indexterm-2" class="indexterm"></span><span id="dev-overview-licence-indexterm-3" class="indexterm"></span>tscaly steht wie die Referenz unter der Apache License 2.0;
-      Scaly – Compiler, Laufzeit, Standardbibliothek – steht unter der
+      Scaly – Compiler, Laufzeitsystem, Standardbibliothek – steht unter der
       MIT-Lizenz und liegt in einem eigenen Repository. Im Aufbau des
       Repositorys zeigt sich das auf dreierlei Weise. Jedes der drei
       Pakete hat Lizenz und Vermerk neben sich:
@@ -948,7 +948,7 @@ tsdriver 10</pre>
 <section id="dev-overview-must" class="section">
 <h2 class="title"><span class="label">1.11. </span>Was gelten muss</h2>
 <section id="dev-overview-no-code-out" class="section">
-<h3 class="title"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</h3>
+<h3 class="title"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeitsystem oder Standardbibliothek von Scaly</h3>
 <p class="para"><span id="dev-overview-no-code-out-indexterm-1" class="indexterm"></span>Ideen und Gedanken dürfen das, wörtlicher Code nicht.
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> nennt die Regel und
         ihre Richtung, und
@@ -963,7 +963,8 @@ tsdriver 10</pre>
         Satz „concepts and ideas yes; literal code no“ (Gedanken und Ideen
         ja, wörtlicher Code nein) folgt für eine solche Hilfsfunktion,
         dass sie auf der anderen Seite neu geschrieben wird, ausgehend
-        von dem, was sie leisten muss. Nichts in diesem Repository testet
+        von dem, was sie leisten muss
+        (<a class="xref" href="dev-change.html#dev-change-licence">Abschnitt 12.5</a>). Nichts in diesem Repository testet
         die Regel, und nichts könnte es hier: Die andere Seite ist ein
         anderes Repository.</p>
 </section>
@@ -1048,7 +1049,7 @@ tsdriver 10</pre>
 <p class="para"><span id="dev-overview-one-dump-indexterm-1" class="indexterm"></span>Den Text, den ein Maßstab vergleicht, schreibt ein Modul eines
         Pakets – <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>AstDump<wbr>.scaly</code>,
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>TypeDump<wbr>.scaly</code>
-        und die anderen, die in den Tabellen Instrumente heißen – und
+        und die anderen vier Dump-Module der Tabellen – und
         niemals ein Programm. Jeden dieser Texte geben zwei Programme aus:
         das Programm für den jeweiligen Durchgang und
         <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>, das

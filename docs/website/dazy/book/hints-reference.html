@@ -1034,7 +1034,8 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
 <p class="para"><span id="hr-under-indexterm-1" class="indexterm"></span><span id="hr-under-indexterm-2" class="indexterm"></span><span id="hr-under-indexterm-3" class="indexterm"></span>A document type that says nothing itself may have hints laid
       under it from a file. The application does this for DocBook: every
       DocBook document whose document type has no hints of its own gets
-      those the application brings along, a file of processing
+      those of the copy of the outfit it is set with (<a class="xref" href="outfit.html#outfit-copy-used">Section 13.2.3</a>), and without a copy those
+      the application brings along, a file of processing
       instructions and nothing else, with no declaration of DocBook in it
       and none changed.</p>
 <p class="para">Hints laid under are held against the document type like any
@@ -1047,8 +1048,8 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
       <code class="code">name</code> or <code class="code">align</code> and this document type has
       not: the role stays, without it. Every other mistake is
       reported.</p>
-<p class="para">DocBook's hints give tips for some hundred of its elements and
-      for the attributes an author sets, and the roles: italic and bold
+<p class="para">DocBook's hints give tips for some hundred and forty of its
+      elements and for the attributes an author sets, and the roles: italic and bold
       (<code class="code">emphasis</code>, bold with its <code class="code">role</code>), low,
       high and code; the paragraph, the lists and their item, the
       procedure and its steps; the headings of <code class="code">sect1</code> to
@@ -1106,7 +1107,7 @@ table: "T" -- its rows are neither its children nor those of an element of it, o
 <span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span> <span class="a">tip</span>=<span class="s">"Where the lines of the paragraph stand"</span>?&#62;
 <span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span>
      <span class="a">value</span>=<span class="s">"justify"</span> <span class="a">tip</span>=<span class="s">"Both edges straight"</span>?&#62;</code></pre>
-<p class="para">From these sixteen lines the editor makes, without a handles
+<p class="para">From these lines the editor makes, without a handles
       file: the marks bold (<code class="code">b</code>) and italic (<code class="code">i</code>)
       with their keys; the paragraph <code class="code">p</code>; the lists
       <span class="quote">“bullets”</span> (<code class="code">ul</code>) and <span class="quote">“numbers”</span>

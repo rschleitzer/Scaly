@@ -122,7 +122,10 @@ sh install.sh</code></pre>
 <li class="listitem"><p class="para">It looks at the system. Anything but macOS and Linux ends
           it, and so does a machine with neither
           <b class="command">curl</b> nor <b class="command">wget</b>, or
-          without <b class="command">tar</b>.</p>
+          without <b class="command">tar</b>. A Mac with an Intel processor ends
+          it too, unless <code class="envar">SCALY_<wbr>VERSION</code> or
+          <code class="envar">SCALY_<wbr>FROM_SEED</code> is given
+          (<a class="xref" href="install-installer.htm#install-installer-stops">Section 2.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">It shows the license and asks
           (<a class="xref" href="install-installer.htm#install-installer-license">Section 2.2</a>).</p>
@@ -323,8 +326,7 @@ tls</pre>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename made">cache/</code></td>
 <td class="entry">compiled packages and their interfaces, made when a
-              program first uses a package; the installer's own check
-              begins it. <code class="envar">SCALY_<wbr>CACHE</code> names another
+              program first uses a package. <code class="envar">SCALY_<wbr>CACHE</code> names another
               place.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename made">packages/</code></td>
@@ -733,7 +735,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
           <b class="command">curl</b> or <b class="command">wget</b>, or no
           <b class="command">tar</b>;</p>
 </li>
-<li class="listitem"><p class="para">the machine is a Mac with an Intel processor
+<li class="listitem"><p class="para"><span id="install-installer-stops-indexterm-2" class="indexterm"></span>the machine is a Mac with an Intel processor
           (<a class="xref" href="install-what.htm#install-what-systems">Section 1.3</a>), or the shell runs as
           an Intel program under Rosetta on one with Apple silicon: the
           message holds the line to type instead;</p>

@@ -115,7 +115,7 @@
       mit einem Parser liest, bekommt die Zeichen zurück. Um die Antwort als
       XML oder als HTML-Seite zu erhalten, senden Sie eine Kopfzeile
       <code class="literal">Accept</code> oder den Parameter
-      <code class="literal">_format</code> (<a class="xref" href="user-overview.html">Kapitel 1</a>). Der
+      <code class="literal">_format</code> (<a class="xref" href="user-overview.html#user-overview-asking">Abschnitt 1.3.2</a>). Der
       Parameter sagt, wie die Antwort geschrieben wird, und ist
       keine Bedingung. Auch
       <code class="literal">_pretty</code> wird angenommen, ändert aber nichts: Das
@@ -250,12 +250,15 @@ Patient?name=brownl,taylor =&#62; 2: Patient/p3 Patient/p2
 Patient?name=brown&#38;name=taylor =&#62; 1: Patient/p3
 Patient?name=brown&#38;gender=male =&#62; 2: Patient/p3 Patient/p2
 Patient?name= =&#62; 4: Patient/p4 Patient/p3 Patient/p2 Patient/p1</pre>
-<p class="para">Ein Parameter ohne Wert ist keine Bedingung, mit drei Ausnahmen:
-      <code class="literal">_id=</code> findet nichts; <code class="literal">:not</code> ohne
+<p class="para">Ein Parameter ohne Wert ist keine Bedingung, mit vier Ausnahmen:
+      <code class="literal">_id=</code> findet nichts; <code class="literal">:missing</code> ohne
+      Wert findet die Ressourcen, die für den Parameter einen Wert haben;
+      <code class="literal">:not</code> ohne
       Wert findet bei einem String-Parameter die Ressourcen, die für den
       Parameter keinen Wert haben, und wird bei einem booleschen Parameter
-      abgelehnt. Ein Komma trennt immer: Einen Wert, der ein Komma enthält,
-      kann man nicht schreiben. In einem Query-String ist ein Pluszeichen
+      abgelehnt. Ein Komma trennt immer, außer bei <code class="literal">:not</code>
+      (<a class="xref" href="user-search.html#user-search-modifiers">Abschnitt 3.4</a>): Nach einem Wert, der ein Komma enthält,
+      kann man nicht suchen. In einem Query-String ist ein Pluszeichen
       ein Leerzeichen; das Pluszeichen eines Werts wird deshalb
       <code class="literal">%2B</code> geschrieben.</p>
 </section>
@@ -263,7 +266,7 @@ Patient?name= =&#62; 4: Patient/p4 Patient/p3 Patient/p2 Patient/p1</pre>
 <h2 class="title"><span class="label">3.3. </span>Worauf jeder Parametertyp passt</h2>
 <section id="user-search-string" class="section">
 <h3 class="title"><span class="label">3.3.1. </span>String</h3>
-<p class="para"><span id="user-search-string-indexterm-1" class="indexterm"></span><span id="user-search-string-indexterm-2" class="indexterm"></span><span id="user-search-string-indexterm-3" class="indexterm"></span>Ein
+<p class="para"><span id="user-search-string-indexterm-1" class="indexterm"></span><span id="user-search-string-indexterm-2" class="indexterm"></span><span id="user-search-string-indexterm-3" class="indexterm"></span><span id="user-search-string-indexterm-4" class="indexterm"></span>Ein
         String-Parameter passt auf einen Wert, der mit dem gesuchten Text
         <em class="emphasis">beginnt</em>, ohne Unterscheidung von Groß- und
         Kleinschreibung. Mit <code class="literal">:exact</code> muss der ganze Wert
@@ -301,7 +304,7 @@ Patient?address-city=ber =&#62; 1: Patient/p1</pre>
 Patient?name=b_own =&#62; 0: 
 Patient?name=%25ylo =&#62; 0: 
 Patient?name:contains=%25 =&#62; 0: </pre>
-<p class="para"><span id="user-search-string-indexterm-4" class="indexterm"></span>Bei
+<p class="para"><span id="user-search-string-indexterm-5" class="indexterm"></span>Bei
         SQLite gilt <span class="quote">„ohne Unterscheidung von Groß- und
         Kleinschreibung“</span> nur für die Buchstaben von ASCII. Ein
         Buchstabe außerhalb von ASCII wird verglichen, wie er geschrieben
@@ -355,7 +358,7 @@ Observation?combo-code=8480-6 =&#62; 1: Observation/o3</pre>
         meisten Typen, <code class="literal">gender</code>, <code class="literal">active</code>,
         <code class="literal">intent</code>, <code class="literal">priority</code> und einige
         mehr. Der Server führt sie als Spalte neben der Ressource
-        (<a class="xref" href="user-databases.html">Kapitel 6</a>) und vergleicht den Wert als
+        (<a class="xref" href="user-databases.html#user-databases-holds">Abschnitt 6.1</a>) und vergleicht den Wert als
         Ganzes: Gefunden wird der Code allein, nicht aber
         <code class="literal">system|code</code> und <code class="literal">|code</code>. Ein
         boolescher Wert ist <code class="literal">true</code> oder
@@ -373,7 +376,7 @@ Patient?active=yes =&#62; 400 Invalid value 'yes' for boolean search parameter '
 </section>
 <section id="user-search-date" class="section">
 <h3 class="title"><span class="label">3.3.3. </span>Datum</h3>
-<p class="para"><span id="user-search-date-indexterm-1" class="indexterm"></span><span id="user-search-date-indexterm-2" class="indexterm"></span>Ein
+<p class="para"><span id="user-search-date-indexterm-1" class="indexterm"></span><span id="user-search-date-indexterm-2" class="indexterm"></span><span id="user-search-date-indexterm-3" class="indexterm"></span>Ein
         Datum ist in einer Ressource wie in einer Suche eine Zeitspanne: ein
         Jahr, ein Monat oder ein Tag von seinem ersten Zeitpunkt bis zu
         seinem letzten, oder, bei einem Wert mit Uhrzeit, dieser eine
@@ -506,7 +509,8 @@ Observation?value-quantity=72|/min =&#62; 400 Invalid value '72|/min' for quanti
 Observation?value-quantity=abc =&#62; 400 Invalid value 'abc' for quantity search parameter
 Observation?value-quantity=sa72 =&#62; 400 Unsupported prefix 'sa' for quantity search parameter</pre>
 <p class="para">Das Modell hat vier Zahlenparameter
-        (<code class="literal">probability</code> bei RiskAssessment ist einer davon).
+        (<code class="literal">probability</code> bei RiskAssessment ist einer davon),
+        und keiner davon findet etwas (<a class="xref" href="user-not-here.html#user-not-here-search">Abschnitt A.3</a>).
         Sie nehmen dieselben sechs Präfixe an, <code class="literal">ap</code> aber
         nicht:</p>
 <pre class="screen">
@@ -673,7 +677,7 @@ Patient?nonsense.family=x =&#62; 0: </pre>
       welche das sind:</p>
 <pre class="screen">
 Observation?has-member.code-value-quantity=8867-4$gt80 =&#62; 1: Observation/o6</pre>
-<p class="para">Der Server beantwortet eine Kette, indem er zuerst den Zieltyp
+<p class="para"><span id="user-search-chains-indexterm-3" class="indexterm"></span>Der Server beantwortet eine Kette, indem er zuerst den Zieltyp
       durchsucht und dann nach Referenzen auf das Gefundene sucht. Vom
       Zieltyp nimmt er höchstens zehntausend Treffer: Erfüllen mehr
       Ressourcen die Bedingung einer Kette, so beachtet sie nur die

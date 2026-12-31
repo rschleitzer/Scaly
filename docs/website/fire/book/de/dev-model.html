@@ -167,7 +167,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
 </li>
 </ul>
 </div>
-<p class="para">Ob ein Modell gültig ist, sagt jeder validierende XML-Parser:
+<p class="para"><span id="dev-model-files-indexterm-5" class="indexterm"></span>Ob
+      ein Modell gültig ist, sagt jeder validierende XML-Parser:
       <b class="command">xmllin<span class="nb">t --n</span>oou<span class="nb">t --v</span>ali<span class="nb">d m</span>odel/<wbr>fhir.xml</b> gibt für
       das festgehaltene Modell nichts aus.</p>
 </section>
@@ -352,7 +353,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
         Vorgabewert ist <code class="literal">true</code>: Die Versionen einer
         Ressource werden aufbewahrt. Bei einer Ressource mit
         <code class="literal">history="false"</code> bleibt nur die aktuelle Version
-        erhalten. Auf der Scaly-Seite steht ihr Name dann im Datensatz
+        erhalten (<a class="xref" href="dev-interactions.html#dev-interactions-unversioned-types">Abschnitt 8.1.1</a>).
+        Auf der Scaly-Seite steht ihr Name dann im Datensatz
         <code class="literal">unversioned</code> des erzeugten Modells, das Schema
         hat keine Historientabelle für sie, und das CapabilityStatement
         gibt sie als <code class="literal">no<span class="nb">-v</span>ersion</code> an, ohne die
@@ -392,7 +394,7 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
 <p class="para"><span id="dev-model-unread-indexterm-1" class="indexterm"></span>Bei
         den <code class="tag">operations</code> einer Ressource ist es anders: Der
         Konverter schreibt sie – ein <code class="tag">operation</code> mit den
-        <code class="tag">parameter</code>-Elementen ihres <code class="tag">input</code> und ihres
+        <code class="tag">parameter</code>-Elementen seines <code class="tag">input</code> und seines
         <code class="tag">output</code> für jede OperationDefinition von HL7, die den
         Typ nennt –, aber kein Generator liest sie. Dass das Modell eine
         Operation nennt, bringt keinen der beiden Server dazu, sie zu
@@ -437,7 +439,8 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
           <code class="tag">notnull</code></dt>
 <dd class="listitem"><p class="para">Der Member darf mehrfach vorkommen; der Member muss da
             sein. Nach beiden richtet sich die Validierung einer
-            Ressource, und <code class="tag">iscollection</code>
+            Ressource (<a class="xref" href="dev-interactions.html#dev-interactions-validator">Abschnitt 8.2</a>), und
+            <code class="tag">iscollection</code>
             entscheidet außerdem, wie ein Suchparameter zu diesem Member
             gespeichert wird.</p>
 </dd>
@@ -981,10 +984,10 @@ record(out, "@@U:5.0.2\nnewsearch Practitioner qualification-period\n\n")</pre>
 scaly build tools/fhir-to-xml/fhir-to-xml.scaly \
     -o server/build/fhir-to-xml --release
 server/build/fhir-to-xml upstream/fhir-r5 model/fhir.xml</code></pre>
-<p class="para">Mit weniger Argumenten aufgerufen, gibt es seine Aufrufzeile aus
-      und endet mit Status 2. Kann es eine der vier Dateien nicht lesen
-      oder die Ausgabe nicht schreiben, meldet es das und endet mit
-      Status 1:</p>
+<p class="para">Kann es eine der vier Dateien nicht lesen oder die Ausgabe nicht
+      schreiben, meldet es das und endet mit Status 1. Mit weniger
+      Argumenten aufgerufen, gibt es seine Aufrufzeile aus und endet mit
+      Status 2:</p>
 <pre class="screen">
 usage: fhir-to-xml DEFINITIONS OUTPUT -- HL7's FHIR R5 definitions (the directory of definitions.json.zip, unpacked) as the model in XML</pre>
 <p class="para">Für dieses Buch wurde der Konverter mit der installierten
@@ -1135,7 +1138,7 @@ tools/pin-model.sh --check    <span class="c"># write nothing: compare</span></c
 <p class="para">In beiden Formen führt es zuerst
       <code class="filename">upstream/<wbr>tools/<wbr>fetch-<wbr>definitions.sh</code> aus – das
       auf den Server von HL7 zugreift, wenn die Definitionen noch nicht da
-      sind – und baut den Konverter als Release nach
+      sind – und baut den Konverter als Release-Build nach
       <code class="filename made">server/<wbr>build/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml</code>. Nötig
       sind dafür die Scaly-Toolchain und für die Definitionen
       <b class="command">curl</b> und <b class="command">unzip</b>, aber kein

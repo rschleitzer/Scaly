@@ -320,6 +320,7 @@
             einem Tabellenteil mit seinem Kopf und Fuß, bei den sechs
             Klassen der Mathematik, die Ports haben (eine davon ist der
             Bruch mit Zähler und Nenner), bei
+            <code class="literal">emphasizing<span class="nb">-m</span>ark</code>, bei
             <code class="literal">multi<span class="nb">-m</span>ode</code> und bei den Teilen der Kopf- und
             Fußzeile einer <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Eine
             solche Klasse wird als eine Klammer um das Ganze mitgeteilt
@@ -442,7 +443,7 @@
       alle gehören zum PDF-Backend; mit jedem anderen Backend lautet die
       Antwort „nein“.</p>
 <p class="para">Längen sind in jedem Aufruf ganze Zahlen in der Maßeinheit, mit
-      der der Interpreter erzeugt wurde: 72 000 auf den Zoll, also ein
+      der der Interpreter erzeugt wurde: 72 000 auf den Zoll, also ein
       Tausendstel Punkt, mit jedem Backend außer RTF. Mit RTF rechnet die
       Satzmaschine mit 1440 auf den Zoll, dem Zwanzigstel eines Punkts, in
       dem dieses Format zählt. Kein Builder rechnet je zwischen den beiden
@@ -525,7 +526,7 @@
 <tr class="row"><td class="entry"><code class="literal">mif</code></td>
 <td class="entry"><code class="classname">MifFOTBuilder</code></td>
 <td class="entry">die Kommandozeile legt die Datei an, der Builder schreibt sie und seine weiteren Dateien</td>
-<td class="entry"><code class="methodname">MifFOTBuilder<wbr>.commit</code></td>
+<td class="entry"><code class="methodname">MifFOTBuilder<wbr>.commit</code>; <code class="methodname">MifFOTBuilder<wbr>.failed</code> wird abgefragt</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code></td>
 <td class="entry"><code class="classname">TransformFOTBuilder</code></td>
@@ -918,7 +919,7 @@
         0208: chinesische Schriftzeichen, Kana, die breiten Formen der
         Buchstaben) wird geschrieben, wie die Referenz es schreibt: in
         Form seiner zwei Bytes in einer Schrift des Zeichensatzes 128, und
-        davor steht seine Nummer in Unicode, für ein Leseprogramm, das
+        davor steht seine Nummer in Unicode, für ein Programm, das
         damit umgehen kann:
         <code class="literal">\f1{\dbch\uc2\u31532\'91\'e6}\f0</code>. Die Tabelle
         erzeugt
@@ -926,7 +927,7 @@
         die der Parser für diesen Zeichensatz hat, und für ein Zeichen,
         das in keiner Tabelle steht, werden seine Nummer und ein
         Fragezeichen geschrieben.
-        <code class="filename">tests/<wbr>dazzle/<wbr>rtf/<wbr>han.dsl</code> prüft die Bytes der
+        <code class="filename">tests/<wbr>dazzle/<wbr>rtf/<wbr>han.dsl</code> sichert die Bytes der
         Referenz für beide Fälle, mit einer Sprache, die den Zeichensatz
         hat, und mit einer, die ihn nicht hat.</p>
 <p class="para">Nicht portiert sind zwei Dinge: das Einbetten eines Bilds als
@@ -1215,8 +1216,8 @@
 </section>
 <section id="dev-fot-transform-files" class="section">
 <h3 class="title"><span class="label">11.5.2. </span>Dateien und Verzeichnisse</h3>
-<p class="para"><span id="dev-fot-transform-files-indexterm-1" class="indexterm"></span>Ein <code class="literal">entity</code> schickt in eine Datei, was
-        in ihm erzeugt wird (<a class="xref" href="files.html#files-entity">Abschnitt 29.2, „Eine Datei, und was nicht in ihr steht“ im Buch <cite>Benutzerhandbuch</cite></a>).
+<p class="para"><span id="dev-fot-transform-files-indexterm-1" class="indexterm"></span>Eine <code class="literal">entity</code> schickt in eine Datei, was
+        in ihr erzeugt wird (<a class="xref" href="files.html#files-entity">Abschnitt 29.2, „Eine Datei, und was nicht in ihr steht“ im Buch <cite>Benutzerhandbuch</cite></a>).
         <code class="methodname">TransformFOTBuilder<wbr>.start_<wbr>entity</code> hängt
         den Namen an das offene Verzeichnis an, öffnet die Datei sofort
         zum Schreiben, um zu erfahren, ob sie geschrieben werden kann, und
@@ -1409,10 +1410,10 @@
           verändert den Zustand der Datensatzenden, und der Lauf geht bis
           an sein Ende weiter; seine übrige Ausgabe ist vollständig. Die
           Meldungen haben zwei Formen:
-          <code class="methodname">TransformFOTBuilder<wbr>.file_<wbr>error</code> ist für
-          das da, was das System abgelehnt hat (mit dessen Begründung),
-          und <code class="methodname">TransformFOTBuilder<wbr>.copy_<wbr>error</code> für
-          das, was der Builder abgelehnt hat:</p>
+          <code class="methodname">TransformFOTBuilder<wbr>.file_<wbr>error</code> gilt für
+          eine Datei, die sich nicht öffnen oder schreiben lässt (mit der Begründung des Systems),
+          <code class="methodname">TransformFOTBuilder<wbr>.copy_<wbr>error</code> für eine Quelle,
+          die sich nicht lesen lässt, und für das, was der Builder abgelehnt hat:</p>
 <pre class="screen">
 dazzle:E: cannot open output file "no_such_dir/out.txt" (No such file or directory)
 dazzle:E: cannot copy file "src/other.bin" to "site/fig/all.bin" (already copied from "src/all.bin")
@@ -1620,10 +1621,10 @@ status 1</pre>
         unterstützt“, dort zwei Zeilen. Aus demselben Grund braucht die
         Transformation keine davon: Auch die Merkmale werden ihr nicht
         mitgeteilt (<code class="methodname">FotSink<wbr>.set_ic</code> hat keinen
-        Zweig für sie). Die Testvorlagen von
-        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> führen jede
-        Gruppe von Klassen mit den Backends aus, die sie nur klammern,
-        und geben dabei bei jeder Klasse ein geerbtes Merkmal an.</p>
+        Zweig für sie). Mit den Testvorlagen von
+        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> läuft jede
+        Gruppe von Klassen mit den Backends, die sie nur klammern,
+        und bei jeder Klasse ist dabei ein geerbtes Merkmal angegeben.</p>
 </section>
 <section id="dev-fot-nothing" class="section">
 <h3 class="title"><span class="label">11.6.3. </span>Keine Kette endet mit <code class="literal">else</code>: Ein Aufruf, den ein Backend nicht entgegennimmt, bleibt ohne Folgen</h3>
@@ -1646,11 +1647,11 @@ status 1</pre>
         <code class="methodname">FotSink<wbr>.formatting_<wbr>instruction</code> hat zwei
         Zweige mehr, für das TeX- und das HTML-Backend
         (<a class="xref" href="dev-fot.html#dev-fot-transform">Abschnitt 11.5</a>), und endet mit den übrigen
-        ebenfalls dort. Die Testvorlagen <code class="literal">math4</code>,
+        ebenfalls dort. Mit den Testvorlagen <code class="literal">math4</code>,
         <code class="literal">layout3</code>, <code class="literal">online3</code> und
         <code class="literal">pagecol3</code> von
-        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> führen die
-        Klassen der Norm mit <code class="option"><span class="nb">-t s</span>gml</code> aus; dabei darf
+        <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code> laufen die
+        Klassen der Norm mit <code class="option"><span class="nb">-t s</span>gml</code>; dabei darf
         nur der Text des Dokuments übrig bleiben.
         <code class="literal">online3</code> schlägt mit Meldungen über Ports
         fehl, falls die Transformation je von diesem gemeinsamen Weg
@@ -1881,7 +1882,7 @@ status 1</pre>
         Stackrahmen einer Prozedur gebildet und in einem Feld abgelegt
         wird, ist eine Sicht auf Speicher, den der nächste Aufruf wieder
         verwendet (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>,
-        <a class="xref" href="dev-port.html">Kapitel 4</a>).</p>
+        <a class="xref" href="dev-port.html#dev-port-regions">Abschnitt 4.7.7</a>).</p>
 <p class="para">Zwei Formen dieses Fehlers sind schnell geschrieben. Die
         erste ist eine Zeichenkette, die aus einem Literal gebildet und
         einem langlebigen Feld zugewiesen wird: Würde die anfängliche
@@ -1971,12 +1972,12 @@ status 1</pre>
       Original, gebaut aus <code class="filename">upstream/</code>, mit der
       Testvorlage ausgeführt wird (<a class="xref" href="dev-testing.html">Kapitel 3</a>); sie
       ist nie eine Kopie der Ausgabe der Satzmaschine. Eine eigene
-      Referenzausgabe der Satzmaschine ist deren Ausgabe, gelesen, bevor
+      Referenzausgabe der Satzmaschine ist deren Ausgabe, durchgesehen, bevor
       sie aufbewahrt wird. Von der Herkunft hängt ab, was ein
       fehlgeschlagener Test bedeutet: Weicht die Ausgabe von einer
       Referenzausgabe des Originals ab, so ist die Portierung falsch;
-      weicht sie von einer eigenen ab, so muss man die Änderung
-      lesen.</p>
+      weicht sie von einer eigenen ab, so muss man sich die Änderung
+      ansehen.</p>
 <p class="para">Eine Suite baut das Programm, wenn sie keines bekommt. Nennt
       <code class="envar">DAZZLE_<wbr>PREBUILT</code> ein Programm, so läuft jede Suite
       dieses Kapitels damit:</p>

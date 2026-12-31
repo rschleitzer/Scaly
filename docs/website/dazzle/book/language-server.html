@@ -339,7 +339,7 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
           knows the mistake for what it is and says what to write
           instead.</p>
 </li>
-<li class="listitem"><p class="para">The server has four levels where the engine has one. An
+<li class="listitem"><p class="para">The server has four levels where the engine's list has one. An
           <em class="emphasis">error</em> is what the engine says while it loads
           the stylesheet, whatever the document: the run would not be clean.
           A <em class="emphasis">warning</em> is what the engine would say only
@@ -795,7 +795,8 @@ beyond.dsl:23:7: warning: "placement:" is no characteristic of the flow object c
         error (<a class="xref" href="extensions.html#extensions-door">Section 37.1</a>), and the server only
         notes it, since a misspelled identifier looks exactly the same.
         <code class="literal">vector</code> is a procedure of the full language,
-        there only with the option <code class="option"><span class="nb">-2</span></code>. And
+        there only with the option <code class="option"><span class="nb">-2</span></code>
+        (<a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1</a>). And
         <span id="language-server-traps-beyond-indexterm-1" class="indexterm"></span><code class="literal">placement:</code> is a keyword of the other class
         of that owner, <code class="literal">page<span class="nb">-f</span>loat</code>; the engine
         refuses it when it reads the stylesheet:</p>
@@ -1031,7 +1032,7 @@ element b</pre>
 </section>
 <section id="language-server-rename" class="section">
 <h2 class="title"><span class="label">38.8. </span>Renaming</h2>
-<p class="para"><span id="language-server-rename-indexterm-1" class="indexterm"></span>To give a definition another name is to change every place
+<p class="para"><span id="language-server-rename-indexterm-1" class="indexterm"></span><span id="language-server-rename-indexterm-2" class="indexterm"></span>To give a definition another name is to change every place
       that uses it, in every file, and nothing else. The server answers
       with the list of changes, and the editor makes them:</p>
 <pre class="screen">

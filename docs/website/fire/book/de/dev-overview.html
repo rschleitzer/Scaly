@@ -177,7 +177,7 @@
 <dt class="term">Das Laufzeitsystem</dt>
 <dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-6" class="indexterm"></span><span id="dev-overview-pieces-indexterm-7" class="indexterm"></span><code class="filename">packages<span class="nb">/f</span>hir/</code>: das Scaly-Paket
             <code class="literal">fhir</code>, von Hand geschrieben. Seine Wurzeldatei
-            <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code> nennt 32
+            <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code> nennt 33
             Module: die Einstellungen, JSON und XML, das Modell zur Laufzeit,
             die Validierung, die Handler, die Suche, Bundles, Patches, die
             Datenbankschicht mit einem Provider für jede der drei Datenbanken,
@@ -521,7 +521,9 @@ Application is shutting down...</pre>
           Prozedur beantwortet GET und HEAD, wenn es die verlangte Datei
           gibt, und lässt alles andere weitergehen – sofort alles, was weder
           GET noch HEAD ist, und alles, was mit der Route des Modells
-          beginnt.</p>
+          beginnt. (Davor steht nur eine Schranke: Eine Änderung, die eine
+          Seite eines anderen Ursprungs verlangt, wird abgelehnt,
+          <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>.)</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Die Route wurde aus dem Modell gebildet.</em>
           Beim Start ist <code class="function">add_resource_<wbr>routes</code>

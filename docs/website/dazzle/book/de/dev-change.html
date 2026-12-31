@@ -251,7 +251,8 @@
       Satzmaschine umbrochen hat, hält eine Satzmaschine in seiner
       Seite bereit, bearbeitet ein Stylesheet mit dem Sprachserver
       daneben und baut alle drei aus einem Commit dieses Repositorys,
-      den er nennt. Hier führt nichts die Tests von dazy aus. Andere
+      den er nennt (<a class="xref" href="dev-parser.html#dev-parser-dazy">Abschnitt 5.12</a>). Hier führt
+      nichts die Tests von dazy aus. Andere
       Leser sind überhaupt nicht zu sehen: ein Skript, das <b class="command">dazzle</b> aufruft
       und den Status auswertet, eine Seite, für die jemand das Web-Archiv
       irgendeines Release ausgepackt hat, ein Editor, der den
@@ -378,8 +379,8 @@
 <p class="para">Ein Leser, der einen Commit dieses Repositorys nennt, wie dazy
         es tut, kann jeden Commit des Hauptbranchs nennen, nicht nur
         einen, aus dem ein Release entstanden ist. Deshalb lässt sich der
-        Hauptbranch bei jedem Commit bauen, und seine Suiten laufen ohne
-        Fehlschlag durch; für eine halbe Änderung wird dort kein Commit angelegt.</p>
+        Hauptbranch bei jedem Commit bauen, und seine Suiten
+        gelingen; für eine halbe Änderung wird dort kein Commit angelegt.</p>
 <p class="para">Und die Reihenfolge steht fest. Was ein Leser von der
         Satzmaschine braucht – ein weiteres Feld in der
         Seitenbeschreibung, ein Merkmal, einen korrigierten Umbruch –,
@@ -649,7 +650,7 @@ The transformation writes what is read as HTML: -t sgml-html is -t sgml-raw with
 <td class="entry"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code>;
               <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> für
               <code class="filename">tools/<wbr>next-<wbr>version.sh</code> und die Zeile,
-              die die Release-Skripte einstempeln
+              die die Release-Skripte stempeln
               (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>); ein Lauf des
               Workflows ohne <code class="literal">publish</code>;
               <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> von Hand mit
@@ -674,7 +675,7 @@ The transformation writes what is read as HTML: -t sgml-html is -t sgml-raw with
 <div class="variablelist">
 <dl>
 <div id="dev-change-skipped" class="varlistentry">
-<dt class="term">Eine Suite, die etwas übersprungen hat, ist keine Suite,
+<dt class="term">Eine Suite, die übersprungen wurde, ist keine Suite,
           die gelungen ist</dt>
 <dd class="listitem"><p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Jedes Skript der Tests meldet namentlich, was es auf diesem
             Rechner nicht ausführen konnte: kein wasi-sdk, kein node, das
@@ -691,7 +692,7 @@ The transformation writes what is read as HTML: -t sgml-html is -t sgml-raw with
 <dt class="term">Eine aufgezeichnete Ausgabe ändert man durch eine
           Entscheidung, nicht durch einen Befehl</dt>
 <dd class="listitem"><p class="para">Die meisten Suiten vergleichen mit aufgezeichneten Dateien,
-            und die meisten haben einen Schalter, der diese Dateien neu
+            und einige haben einen Schalter, der diese Dateien neu
             aufzeichnet. Benutzt man ihn, damit ein fehlschlagender Test
             gelingt, so macht er aus der Suite eine Aufzeichnung dessen,
             was die Satzmaschine eben tut. Eine Ausgabe der Backends des

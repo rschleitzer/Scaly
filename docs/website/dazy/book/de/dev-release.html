@@ -133,7 +133,7 @@
 <p class="para"><code class="filename made">VERSION</code> nennt, woraus ein
       Archiv gebaut wurde, je eine Zeile: dazy mit Datum und Commit (und
       in einer Anwendung mit dem System), dazzle mit seinem Commit, das
-      Paket pdf mit Version, Commit und Quellbaum, das Scaly, mit dem
+      Paket pdf mit Version, Commit und Git-Tree, das Scaly, mit dem
       die Seite gebaut wurde, und das, mit dem das Programm gebaut
       wurde, das wasi-sdk, die Version der Ausstattung und die Adresse
       des Repositorys. Die erste Zeile ist das, was
@@ -157,7 +157,7 @@
 tools/release.sh --page [outdir]    <span class="c"># the page, the web archive, the books</span>
 tools/release.sh --page-from application [outdir]
                                     <span class="c"># the page OUT OF an application</span></code></pre>
-<p class="para">Wird das Skript vollständig ausgeführt, tut es vier Dinge und
+<p class="para">In der vollständigen Form tut das Skript vier Dinge und
       prüft jedes, bevor es weitermacht:</p>
 <div class="orderedlist">
 <ol type="1">
@@ -273,7 +273,7 @@ tools/release.sh --page-from application [outdir]
 </table>
 </div>
 </div>
-<p class="para">Ein Quellbaum mit Änderungen oder ein dazzle oder ein pdf, das
+<p class="para"><span id="dev-release-script-indexterm-4" class="indexterm"></span>Ein Quellbaum mit Änderungen oder ein dazzle oder ein pdf, das
       nicht das festgelegte ist, ergibt einen Probelauf und kein
       Release: Die Handbücher auf der Seite eines Probelaufs nennen kein
       PDF, weil seine Dateien nirgends zu haben sind.</p>
@@ -521,8 +521,8 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
 <li class="listitem"><p class="para">Alles, was unter Linux gebaut werden kann, wird dort
             gebaut: die Seite, das Web-Archiv, die Bücher, die Seiten
             zum Ausprobieren des Editors. Die knappen Rechner werden nur
-            angefordert, wo es sein muss: für ihre zwei Programme und
-            ihre Nachweise.</p>
+            angefordert, wo es sein muss: für ihr Programm und dessen
+            Nachweis.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">fresh</code> und <code class="literal">publish</code>
             laufen auch dann, wenn ein früherer Strang gescheitert ist
@@ -624,7 +624,8 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         <code class="filename made">wasi.mjs</code>,
         <code class="filename made">library.mjs</code>,
         <code class="filename made">dazzle.wasm</code> mit
-        <code class="filename made">run.mjs</code>, die Module aus
+        <code class="filename made">run.mjs</code>, <code class="filename made">dssslls.wasm</code>
+        mit <code class="filename made">dssslls.mjs</code>, die Module aus
         <code class="filename">web/</code>, die Lizenzen. Ein Modul, das
         umbenannt oder verschoben wird, macht Seiten unbrauchbar, die
         hier niemand sehen kann, und zwar bei ihrer nächsten
@@ -845,7 +846,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         holen, keine Kennzeichnung trägt, dass es aus dem Netz kommt;
         ein Archiv, das mit einem Browser geholt wurde, trägt sie, und
         das README sagt, was ein Benutzer dann auf jedem System
-        tut.</p>
+        tut (<a class="xref" href="install-application.html#program-install-hand">Abschnitt 2.4, „Von Hand, und nicht signiert“ im Buch <cite>Installation</cite></a>).</p>
 <p class="para">Ein signiertes Release bräuchte im Workflow drei Dinge, die
         es dort nicht gibt. Für jede Plattform ein Zertifikat ihrer
         Art, als Geheimnis des Repositorys, das den Strängen dieses
@@ -928,7 +929,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
       das Verzeichnis unter dem Pfad aus, den es haben wird. Für einen
       Blick genügt jeder Server für statische Dateien. Ein Treiber, der
       eine Seite immer wieder öffnet, sollte nicht den kleinen Server
-      nehmen, der mit python kommt: Er hat eine kurze Warteschlange,
+      nehmen, den python mitbringt: Er hat eine kurze Warteschlange,
       beantwortet manche Anfragen nach Modulen mit nichts, und die Seite
       bleibt bei „loading“ (lädt) stehen, aus einem Grund, der nicht in
       der Seite liegt.</p>

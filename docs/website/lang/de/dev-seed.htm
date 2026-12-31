@@ -276,7 +276,7 @@
 <dl>
 <div class="varlistentry">
 <dt class="term">die Wurzel, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code></dt>
-<dd class="listitem"><p class="para"><span id="dev-seed-stages-indexterm-3" class="indexterm"></span>Der Compiler des eingecheckten Seeds, gebaut von
+<dd class="listitem"><p class="para"><span id="dev-seed-stages-indexterm-3" class="indexterm"></span><span id="dev-seed-stages-indexterm-4" class="indexterm"></span>Der Compiler des eingecheckten Seeds, gebaut von
             <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> ohne das
             Werkzeug und den Sprachserver. Er hängt nur vom Seed und von
             dem Skript ab, das ihn baut, und wird deshalb aufbewahrt: Der
@@ -316,20 +316,20 @@
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-seed-stages-indexterm-4" class="indexterm"></span>Jede Stufe besteht aus zwei Programmen, die sich ein Archiv des
+<p class="para"><span id="dev-seed-stages-indexterm-5" class="indexterm"></span>Jede Stufe besteht aus zwei Programmen, die sich ein Archiv des
       Pakets teilen: dem Compiler und daneben dem Werkzeug
       (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage1</code>,
       <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage2</code>).
       <code class="function">link_stage</code> linkt beide, und eine Suite, der der
       Compiler einer Stufe übergeben wird, findet dessen Werkzeug über
       <code class="filename">tools/<wbr>scaly<span class="nb">-o</span>f.sh</code>. Die Stufen werden ohne
-      Optimierung der IR kompiliert, und jedes Kompilieren des
+      Optimierung der IR kompiliert, und jede Kompilierung des
       Compiler-Pakets läuft mit einem Stack von 64 MB (<b class="command">ulimi<span class="nb">t -s
       6</span>5520</b>).</p>
 <pre class="programlisting">
 <code class="language-sh">tools/bootstrap.sh            <span class="c"># the root, stage 1, stage 2</span>
 tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is REMOVED</span></code></pre>
-<p class="para"><span id="dev-seed-stages-indexterm-5" class="indexterm"></span>Mit <code class="option"><span class="nb">--s</span>tage1</code> endet das Skript, sobald Stufe 1 und das von
+<p class="para"><span id="dev-seed-stages-indexterm-6" class="indexterm"></span>Mit <code class="option"><span class="nb">--s</span>tage1</code> endet das Skript, sobald Stufe 1 und das von
       ihr gebaute Laufzeitarchiv da sind. Stufe 1 ist schon der neue
       Compiler; eine einzelne Suite kann also mit ihr laufen, wenn man der
       Suite den Namen des Programms übergibt
@@ -689,7 +689,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <code class="filename made">scalyc/<wbr>build/</code> erst, nachdem aus
         ihm der Seed neu geschrieben wurde.</p>
 <p class="para">Sonst wird eine Änderung mit einem Compiler ausprobiert, der
-        sie nicht enthält, und ob der Test bestanden ist oder
+        sie nicht enthält, und ob der Test gelingt oder
         fehlschlägt, liegt am alten Compiler. Dass eine Änderung in einem Programm steckt,
         ist nachgewiesen, wenn das Programm etwas tut, wozu nur die
         Änderung es bringt. Die Messlatte hält die Reihenfolge ein:
@@ -805,7 +805,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
 </section>
 <section id="dev-seed-must-guard" class="section">
 <h3 class="title"><span class="label">3.8.6. </span>Eine neue Schutzprüfung im Emitter wird mit <code class="filename">tools/<wbr>cycle.sh</code> erprobt</h3>
-<p class="para"><span id="dev-seed-must-guard-indexterm-1" class="indexterm"></span>Eine Schutzprüfung des Emitters beendet das Kompilieren, wenn der
+<p class="para"><span id="dev-seed-must-guard-indexterm-1" class="indexterm"></span>Eine Schutzprüfung des Emitters beendet die Kompilierung, wenn der
         Plan eine Form hat, die er nicht haben darf; so arbeitet
         <code class="function">refuse_<wbr>broken_join</code>
         (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Abschnitt 10.10.16</a>). Die Skripte, die den
@@ -905,7 +905,9 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         Standardbibliothek in das Laufzeitarchiv, und zwar in
         <code class="filename">tools/<wbr>bootstrap.sh</code>, in
         <code class="filename">tools/<wbr>cycle.sh</code>, in
-        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> und im
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, in
+        <code class="filename">tools/<wbr>install.sh</code>, unter Windows in
+        <code class="filename">tools/<wbr>win-<wbr>archive.sh</code> und im
         Installationsskript. Die Skripte des Quellbaums fügen hinzu, was
         <code class="filename">tools/<wbr>gpu.sh</code> erzeugt, unter macOS den Host
         der Grafikkarte.</p>
@@ -932,9 +934,9 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <code class="filename">tools/<wbr>interfaces.sh</code> mit genau dem Compiler
         auf, der danach die Dateien erzeugt. Die drei Dateien des
         Sprachservers erzeugen sie mit gesetztem
-        <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>; damit ist ein Paket, das
-        im Cache keine Schnittstelle hat, ein Fehler des
-        Compilers.</p>
+        <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>; damit meldet der
+        Compiler einen Fehler, wenn ein Paket im Cache keine
+        Schnittstelle hat.</p>
 <p class="para">Ohne die Variable gelingt das Erzeugen auch auf einem Rechner,
         dessen Cache keine Schnittstelle enthält, und liefert ein anderes
         <code class="filename">seed<span class="nb">/s</span>calyls.ll</code>: einen Seed, der sich von

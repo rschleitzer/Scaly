@@ -45,7 +45,7 @@
 <li class="section"><a href="command-line.html#command-line-search"><span class="label">33.8. </span>Suchverzeichnisse und eingeschränktes Lesen</a></li>
 <li class="section"><a href="command-line.html#command-line-include"><span class="label">33.9. </span>Teile eines Dokumenttyps einschalten</a></li>
 <li class="section"><a href="command-line.html#command-line-messages"><span class="label">33.10. </span>Meldungen</a><ol>
-<li class="section"><a href="command-line.html#command-line-warnings"><span class="label">33.10.1. </span>Warnungen, und ausgeschaltete Fehler</a></li>
+<li class="section"><a href="command-line.html#command-line-warnings"><span class="label">33.10.1. </span>Warnungen und ausgeschaltete Fehler</a></li>
 </ol>
 </li>
 <li class="section"><a href="command-line.html#command-line-encoding"><span class="label">33.11. </span>Kodierungen und Zeilenenden</a></li>
@@ -1121,7 +1121,7 @@ dazzle:trace.dsl:7:2:E: 2nd argument for primitive "string-append" of wrong type
 dazzle:trace.dsl:10:11:I: called from here
 AdaThe parcel has arrived (final).</pre>
 <section id="command-line-warnings" class="section">
-<h3 class="title"><span class="label">33.10.1. </span>Warnungen, und ausgeschaltete Fehler</h3>
+<h3 class="title"><span class="label">33.10.1. </span>Warnungen und ausgeschaltete Fehler</h3>
 <p class="para"><span id="command-line-warnings-indexterm-1" class="indexterm"></span><span id="command-line-warnings-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-w</span></code> mit dem Namen einer Art von Warnung schaltet
         diese Art ein; mit <code class="literal">no-</code> vor dem Namen schaltet die
         Option sie aus. Die Option kann mehrfach angegeben werden. Der
@@ -1268,7 +1268,8 @@ The parcel has arrived (final).!</pre>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">SGML_CATALOG_<wbr>FILES</code></td>
 <td class="entry">Kataloge, die nach denen der Kommandozeile und nach dem
-              Katalog neben dem Dokument gelesen werden.</td>
+              Katalog neben dem Dokument gelesen werden
+              (<a class="xref" href="command-line.html#command-line-catalogs-which">Abschnitt 33.7.1</a>).</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code></td>
 <td class="entry"><code class="literal">NO</code> oder <code class="literal">0</code>: Die
@@ -1303,7 +1304,8 @@ The parcel has arrived (final).!</pre>
               <code class="literal">USERPROFILE</code></td>
 <td class="entry">Wo das Programm seinen Katalog und den Dokumenttyp der
               Stylesheets aufbewahrt, unter
-              <code class="filename">.cache/<wbr>dazzle</code>.</td>
+              <code class="filename">.cache/<wbr>dazzle</code>
+              (<a class="xref" href="command-line.html#command-line-catalogs-which">Abschnitt 33.7.1</a>).</td>
 </tr>
 </tbody>
 </table>

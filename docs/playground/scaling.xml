@@ -238,7 +238,7 @@ chart.series("f32")
 for r in rounds
     chart.point(r + 1, digits(guess32[r as size_t], truth))
 chart.show()</programlisting>
-    <para>After two rounds <code>f64</code> is as exact as it gets;
+    <para>After four rounds <code>f64</code> is as exact as it gets;
       <code>f32</code> stops at about six digits, wherever it runs. That is the
       price of <code>f32</code> — and the card is fast because it pays it.</para>
   </section>

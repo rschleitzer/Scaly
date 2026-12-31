@@ -84,7 +84,7 @@ print "Abheben!"</programlisting>
     <para role="hint">Wie oft muss die Schleife laufen? Und mit welcher Zahl
       wird multipliziert?</para>
     <para role="hint"><code>for i in 10</code>, und 7 an beiden Stellen, an
-      denen das Programm 3 sagt.</para>
+      denen im Programm 3 steht.</para>
     <screen role="expect">7 x 1 = 7
 7 x 2 = 14
 7 x 3 = 21
@@ -102,7 +102,7 @@ print "Abheben!"</programlisting>
   <section xml:id="pg-square">
     <title>Eine eigene Funktion</title>
     <para>Eine Funktion nimmt Werte und gibt einen zurück. <code>double</code>
-      nimmt eine ganze Zahl <code>n</code> — ein <code>int</code> — und gibt ein
+      nimmt eine ganze Zahl <code>n</code> – ein <code>int</code> – und gibt ein
       <code>int</code> zurück: Die letzte Zeile ihres Rumpfs ist, was sie
       zurückgibt.</para>
     <programlisting>function double(n: int) returns int
@@ -115,7 +115,7 @@ print "das Doppelte von 21 ist `double(21)`"</programlisting>
     <para role="hint">Kopiere die Funktion <code>double</code>, nenne die Kopie
       <code>square</code> und ändere, was ihr Rumpf rechnet.</para>
     <para role="hint">Der Rumpf von <code>square</code> ist
-      <code>n * n</code>; die letzte Zeile wird
+      <code>n * n</code>; die letzte Zeile wird zu
       <code>print "das Quadrat von 12 ist `square(12)`"</code>.</para>
     <screen role="expect">das Quadrat von 12 ist 144</screen>
     <programlisting role="solution">function square(n: int) returns int

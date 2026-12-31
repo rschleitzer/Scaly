@@ -70,7 +70,10 @@ sh install.sh</programlisting>
         <para>It looks at the system. Anything but macOS and Linux ends
           it, and so does a machine with neither
           <command>curl</command> nor <command>wget</command>, or
-          without <command>tar</command>.</para>
+          without <command>tar</command>. A Mac with an Intel processor ends
+          it too, unless <envar>SCALY_VERSION</envar> or
+          <envar>SCALY_FROM_SEED</envar> is given
+          (<xref linkend="install-installer-stops"/>).</para>
       </listitem>
       <listitem>
         <para>It shows the license and asks
@@ -295,8 +298,7 @@ tls</screen>
           <row>
             <entry><filename role="made">cache/</filename></entry>
             <entry>compiled packages and their interfaces, made when a
-              program first uses a package; the installer's own check
-              begins it. <envar>SCALY_CACHE</envar> names another
+              program first uses a package. <envar>SCALY_CACHE</envar> names another
               place.</entry>
           </row>
           <row>
@@ -735,7 +737,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           <command>tar</command>;</para>
       </listitem>
       <listitem>
-        <para>the machine is a Mac with an Intel processor
+        <para><indexterm><primary>Rosetta</primary></indexterm>the machine is a Mac with an Intel processor
           (<xref linkend="install-what-systems"/>), or the shell runs as
           an Intel program under Rosetta on one with Apple silicon: the
           message holds the line to type instead;</para>
