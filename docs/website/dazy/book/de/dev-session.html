@@ -1021,12 +1021,14 @@
       Rechtschreibung kann einen einzigen Absatz prüfen, und die
       Anwendung kann eine einzige Datei fragen, ob sie sich geändert hat –
       aber nur, wenn der Kern genau sagt, wie wenig geschehen ist. Dafür
-      führt die Sitzung vier kleine Aufzeichnungen. Jede besteht aus einem
+      führt die Sitzung vier kleine Aufzeichnungen. Drei bestehen aus einem
       Zustand mit drei Werten (nichts, eine Sache, mehr) und daneben der
-      einen Sache; jede wird von <code class="methodname">Session.take</code> und von
+      einen Sache, die vierte ist ein Zähler
+      (<a class="xref" href="dev-session.html#dev-session-touched">Abschnitt 7.9.3</a>). Jede wird von
+      <code class="methodname">Session.take</code> und von
       den Schritten gespeist, die zurückgenommen und wiederhergestellt
-      werden; und jede fällt auf „mehr“ zurück, sobald sie nicht sicher
-      sein kann.</p>
+      werden; und jede fällt auf „mehr“ zurück, der Zähler auf „irgendeine
+      Datei“, sobald sie nicht sicher sein kann.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">

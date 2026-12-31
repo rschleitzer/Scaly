@@ -438,7 +438,7 @@ a paragraph written out as one string: "Its paragraph." is the stylesheet's; a
 <dd class="listitem"><p class="para"><kbd class="keycap">F12</kbd> oder ein Klick mit der
               Befehlstaste führt dorthin, wo der Name an der Schreibmarke
               definiert ist, in welcher Datei auch immer, und
-              <kbd class="keycap">Alt</kbd>+<kbd class="keycap">←</kbd> oder die
+              <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil links</kbd> oder die
               Pfeilschaltfläche führt zurück.
               <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">F12</kbd> listet jede
               Stelle auf, an der der Name steht. Ruht der Zeiger auf
@@ -490,6 +490,26 @@ a paragraph written out as one string: "Its paragraph." is the stylesheet's; a
               einklappen) klappt jede Regel der Datei auf ihre erste
               Zeile ein. Ein Sprung in Eingeklapptes klappt es wieder
               aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein eigenes Stylesheet</dt>
+<dd class="listitem"><p class="para"><span class="guibutton">my own …</span> (mein eigenes …) legt
+              ein eigenes Stylesheet an: eine Datei neben dem Dokument und
+              mit dessen Namen, <code class="filename">guide.dsl</code> für
+              <code class="filename">guide.xml</code>, die das Stylesheet
+              verwendet, mit dem die Seiten gesetzt werden, und selbst
+              noch nichts neu festlegt. Sie wird in das Verzeichnis
+              geschrieben, nie über eine vorhandene Datei, ist von da an
+              das Stylesheet des Verzeichnisses, und das Dokument wird mit
+              ihr neu geöffnet. Die Schaltfläche fehlt, wenn das Stylesheet
+              schon ein solches ist. Wird eine Datei gezeigt, die Ihr
+              Stylesheet verwendet, schreibt
+              <span class="guibutton">define in mine</span> (in meinem definieren)
+              die Definition, in der die Schreibmarke steht, einen
+              Parameter oder eine Prozedur, noch einmal in Ihr Stylesheet
+              und zeigt sie dort ausgewählt. Eine Regel wird so nicht
+              übernommen.</p>
 </dd>
 </div>
 </dl>

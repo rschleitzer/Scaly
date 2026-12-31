@@ -383,8 +383,9 @@
 <h2 class="title"><span class="label">25.7. </span>Long Sessions</h2>
 <p class="para"><span id="host-long-indexterm-1" class="indexterm"></span><span id="host-long-indexterm-2" class="indexterm"></span>The core keeps every step for undo, and what a step replaced
       stays in its memory. <code class="code">core.compact(keep)</code> moves the
-      document onto fresh memory with the last <code class="code">keep</code> groups
-      that can be taken back (100 unless said) and drops the rest;
+      document onto fresh memory with the last <code class="code">keep</code> steps
+      that can be taken back (100 unless said; a group is kept whole or
+      not at all) and all that can be taken again, and drops the rest;
       <code class="code">core.memory_<wbr>bytes()</code> says what the library holds. A
       host whose users keep a document open for a day calls it now and
       then, at a moment when nothing is asked of the editor.</p>
@@ -408,7 +409,8 @@
             <code class="code">Core</code> with its steps, rules and files, the plain
             <code class="code">Engine</code>, <code class="code">Editor</code> with the handles of
             a small document type, <code class="code">View</code> with
-            <code class="code">on_change</code> and <code class="code">on_atom</code>,
+            <code class="code">on_change</code>, <code class="code">on_atom</code> and
+            <code class="code">on_misspelled</code>,
             <code class="code">bar</code>, <code class="code">path_bar</code> with
             <code class="code">asked</code>, <code class="code">tree_panel</code>,
             <code class="code">finder</code> and <code class="code">words</code>. The tests drive
@@ -426,11 +428,12 @@
             method, or a new module: the editor's <code class="code">stops</code>,
             <code class="code">exact</code>, <code class="code">written</code>, <code class="code">flowed</code>,
             <code class="code">carries</code> and <code class="code">onward</code>; the view's
-            <code class="code">patience</code>, <code class="code">near</code>, <code class="code">leaves</code>, <code class="code">links</code>,
+            <code class="code">patience</code>, <code class="code">near</code>, <code class="code">leaves</code>,
+            <code class="code">tab_stays</code>, <code class="code">links</code>, <code class="code">lands</code>,
             <code class="code">on_unset</code>, <code class="code">on_context</code> and
             <code class="code">on_address</code>; the path's <code class="code">used</code>,
-            <code class="code">selected</code>, <code class="code">over</code> and
-            <code class="code">tips</code>; <code class="code">mark_element</code>,
+            <code class="code">selected</code>, <code class="code">over</code>, <code class="code">tips</code>
+            and <code class="code">cards</code>; <code class="code">mark_element</code>,
             <code class="code">marks_<wbr>named</code>, <code class="code">used</code>,
             <code class="code">values_used</code>, <code class="code">revoke</code>;
             <code class="filename">elements.mjs</code>,

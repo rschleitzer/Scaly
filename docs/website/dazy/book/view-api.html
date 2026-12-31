@@ -96,6 +96,9 @@
 <tr class="row"><td class="entry"><code class="code">leaves</code></td>
 <td class="entry">Whether <kbd class="keycap">Alt</kbd> with the arrow up or down (on a Mac <kbd class="keycap">Option</kbd> and <kbd class="keycap">Command</kbd>) takes the caret out of the element it is in, to the place between elements (<a class="xref" href="structure.html#structure-there">Section 6.2</a>). Unless said it does not, and the keys are the plain arrow keys: a page that shows no such place has no use for it.</td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">tab_stays</code></td>
+<td class="entry">Whether <kbd class="keycap">Tab</kbd> stays in the text where it is no command, outside of a table and an item: it does nothing there. Unless said it is the browser's and goes on to the next thing of the page that takes keys. For a page that is the document's own.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -132,8 +135,8 @@
 <td class="entry">after every command, when the screen is up to date</td>
 <td class="entry">nothing</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">on_refused({ reason, detail, node, missed, name })</code><span id="view-listen-indexterm-3" class="indexterm"></span></td>
-<td class="entry">when a command was refused by the document; <code class="code">name</code> is the element that was in the way</td>
+<tr class="row"><td class="entry"><code class="code">on_refused({ reason, detail, node, missed, name, asked })</code><span id="view-listen-indexterm-3" class="indexterm"></span></td>
+<td class="entry">when a command was refused by the document; <code class="code">name</code> is the element that was in the way, <code class="code">asked</code> the command where the reason does not tell it (<code class="literal">item deeper</code>, <code class="literal">item out</code>, <code class="literal">section deeper</code>, <code class="literal">section out</code>), else null</td>
 <td class="entry">a refusal is silent</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">on_unset({ messages, back })</code><span id="view-listen-indexterm-4" class="indexterm"></span></td>
@@ -192,6 +195,11 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
         document. The pointer becomes a hand where a click would follow,
         and while the command key is held a line at the pointer says
         where. Without <code class="code">links</code> a click is a click.</p>
+<p class="para">With <code class="code">view.lands = true</code> beside it a plain click
+        also follows a link on text the stylesheet wrote into a line of
+        the document, as a page number in a line of the index, and the
+        caret goes to where the element stands, not to where the pages
+        show it elsewhere: before the word an index term is for.</p>
 </section>
 </section>
 <section id="view-keys" class="section">
@@ -262,7 +270,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <section id="view-path" class="section">
 <h2 class="title"><span class="label">24.5. </span>The Path</h2>
 <pre class="programlisting">
-<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips });</code></pre>
+<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips, cards });</code></pre>
 <p class="para"><span id="view-path-indexterm-1" class="indexterm"></span><span id="view-path-indexterm-2" class="indexterm"></span>The row that names the elements the caret is in, from the
       document element down, with <span class="guibutton">insert …</span> for
       the catalogue of the caret (<code class="filename">path.mjs</code>). The
@@ -295,13 +303,16 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <tr class="row"><td class="entry"><code class="code">tips</code></td>
 <td class="entry">The tips of the document type, from <code class="code">tips_of</code>.</td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">cards</code></td>
+<td class="entry">A function <code class="code">(node, name)</code> that opens a card of your own for an element clicked in the row, and answers true where it did; else the row opens its card. The application has the card of an index term so.</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para"><code class="code">used</code>, <code class="code">selected</code>, <code class="code">over</code>
-      and <code class="code">tips</code> were added for the application and are off
-      unless given; the sample page gives <code class="code">asked</code>
+<p class="para"><code class="code">used</code>, <code class="code">selected</code>, <code class="code">over</code>,
+      <code class="code">tips</code> and <code class="code">cards</code> were added for the
+      application and are off unless given; the sample page gives <code class="code">asked</code>
       alone. <span id="view-path-indexterm-4" class="indexterm"></span>What the function returns is
       for the page: <code class="code">asks(name)</code>, <code class="code">take(anchor, name)</code>,
       <code class="code">here()</code> and <code class="code">card_at({ x, y })</code>, which opens
@@ -324,7 +335,9 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
             book costs no more than a letter. <code class="code">hands</code> is what
             the page does for files that the editor cannot,
             <code class="literal">{ include(holder, at, name), candidates() }</code>;
-            without it the menu has no such choice.</p>
+            without it the menu has no such choice. Its
+            <code class="code">more({ node, name })</code> may add lines of your own to
+            the menu of a row, <code class="literal">[{ label, run }]</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">

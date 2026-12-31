@@ -1172,14 +1172,14 @@ node --no-warnings tests/web/index.mjs ~/core <span class="s">"$DAZZLE_WEB"</spa
       Testvorlage und eine Satzmaschine, die neu setzt, genommen.
       Jeder Test endet mit einer Zeile:</p>
 <pre class="screen">
-dazy-filing: PASS (58 checks: ...)
-dazy-terms: PASS (434 checks, 72 rounds, DocBook as it is declared, an engine that keeps: ...)
-dazy-index: PASS (95 checks: ...)</pre>
+dazy-filing: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-terms: PASS (<var class="replaceable">n</var> checks, <var class="replaceable">n</var> rounds, DocBook as it is declared, an engine that keeps: ...)
+dazy-index: PASS (<var class="replaceable">n</var> checks: ...)</pre>
 <p class="para">Das Skript wird am Buch selbst erprobt, dessen Kapitel ein
       Text mit einigen tausend Stichwörtern sind:</p>
 <pre class="programlisting">
-<code class="language-sh">python3 tools/index.py --wrong book/chapters
-python3 tools/index.py --where <span class="s">'index terms'</span> book/chapters</code></pre>
+<code class="language-sh">python3 tools/index.py --wrong book/dazy-book.xml
+python3 tools/index.py --where <span class="s">'index terms'</span> book/dazy-book.xml</code></pre>
 <p class="para">Was die Tests nicht sichern, ist das, was nur ein Browser
       zeigt: wohin eine Karte gelegt wird und dass sie im Fenster
       bleibt, dass die Liste zur markierten Listenzeile gescrollt ist,

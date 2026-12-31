@@ -51,7 +51,7 @@
 <li class="section"><a href="dev-tree.html#dev-tree-only-steps"><span class="label">4.10.5. </span>Was im Dokument liegt, ändert sich durch einen Schritt und durch nichts sonst</a></li>
 <li class="section"><a href="dev-tree.html#dev-tree-normal"><span class="label">4.10.6. </span>Kein Text ist leer, und keine zwei Texte stehen nebeneinander</a></li>
 <li class="section"><a href="dev-tree.html#dev-tree-line-ends"><span class="label">4.10.7. </span>Ein Zeilenende der Datei ist im Baum zwei Zeichen und wird als eines geschrieben</a></li>
-<li class="section"><a href="dev-tree.html#dev-tree-free"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebenden Knoten ist abgeschlossen</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-free"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebendigen Knoten ist abgeschlossen</a></li>
 <li class="section"><a href="dev-tree.html#dev-tree-mirrored"><span class="label">4.10.9. </span>Die Ereignisarten des Parsers stehen in <code class="classname">Load</code> noch einmal</a></li>
 </ol>
 </li>
@@ -302,7 +302,9 @@
       (ein Knoten, der losgelöst sein muss, ist es nicht oder hat
       Inhalt), <code class="constant">R_INSIDE</code> (ein Behälter innerhalb
       dessen, was in ihn hinein soll), <code class="constant">R_NAME</code> (zwei
-      Elemente, die denselben Namen haben müssen, haben verschiedene),
+      Elemente, die denselben Namen haben müssen, haben verschiedene,
+      oder ein Attribut soll einen Namen bekommen, der im Baum keine
+      Nummer hat),
       <code class="constant">R_SIBLING</code> (kein nächster Geschwisterknoten zum
       Verbinden, oder kein Elternknoten) und <code class="constant">R_STEP</code>
       (kein solcher Schritt). Zu diesen Gründen fügt das Dokument zwei
@@ -423,7 +425,7 @@
 <p class="para">Alles verschwindet auf einmal, wenn der Baum auf eine neue
       Speicherseite kopiert und die alte zurückgegeben wird.
       <code class="methodname">Tree.copy_to</code> nimmt die neue Speicherseite und eine
-      Liste, die für jede Nummer sagt, ob ihr Knoten lebt. Ein lebender
+      Liste, die für jede Nummer sagt, ob ihr Knoten lebt. Ein lebendiger
       Knoten wird unter derselben Nummer in die Kopie geschrieben, mit
       seinem Platz in seiner Kette, seinen Attributen und seinen Zeichen.
       Jede andere Nummer ist in der Kopie frei:
@@ -640,16 +642,16 @@
         wurde, und als derselbe wieder gelesen.</p>
 </section>
 <section id="dev-tree-free" class="section">
-<h3 class="title"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebenden Knoten ist abgeschlossen</h3>
+<h3 class="title"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebendigen Knoten ist abgeschlossen</h3>
 <p class="para"><span id="dev-tree-free-indexterm-1" class="indexterm"></span>Auf ein und derselben Speicherseite wird eine Nummer nie
         zweimal verwendet: Ein Knoten, der losgelöst wurde, behält seine
         Nummer für immer, denn irgendwo kann ein Schritt ihn noch nennen. Nur
         <code class="methodname">Tree.copy_to</code> gibt Nummern frei, nämlich
-        die der Knoten, die sein Aufrufer nicht als lebend genannt hat.
+        die der Knoten, die sein Aufrufer nicht als lebendig genannt hat.
         Die Liste, die es bekommt, muss
         <em class="emphasis">abgeschlossen</em> sein: Mit einem Knoten gehören
         auch sein Elternknoten und alles, was in ihm liegt, dazu. Die Kopie
-        schreibt die Ketten, wie sie sind, und ein lebender Knoten,
+        schreibt die Ketten, wie sie sind, und ein lebendiger Knoten,
         dessen Nachbar ausgelassen wurde, würde auf eine Nummer zeigen,
         die frei ist und bald ein anderer Knoten sein wird.</p>
 <p class="para">Für alle, die einen Baum halten, heißt das: Nach einer Kopie
@@ -660,7 +662,7 @@
         <code class="function">test_long_<wbr>session</code><span id="dev-tree-free-indexterm-2" class="indexterm"></span>
         kopiert ein Dokument alle zweihundert Gruppen von Schritten,
         sechzigmal, prüft die Kopie jedes Mal am Original und sichert,
-        dass die Zahl der lebenden Bytes und die der vergebenen Nummern
+        dass die Zahl der lebendigen Bytes und die der vergebenen Nummern
         aufhören zu wachsen.</p>
 </section>
 <section id="dev-tree-mirrored" class="section">

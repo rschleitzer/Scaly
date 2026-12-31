@@ -927,11 +927,12 @@
       unusable in a book. The engine can set a key from the pages it kept,
       the spelling can look at one paragraph, and the application can ask
       one file whether it changed, but only if the core says exactly how
-      little happened. The session keeps four small records for that. Each
-      is a state of three values (nothing, one thing, more) with the one
-      thing beside it, each is fed by <code class="methodname">Session.take</code>
-      and by the steps taken back and again, and each falls to "more"
-      whenever it cannot be sure.</p>
+      little happened. The session keeps four small records for that.
+      Three are a state of three values (nothing, one thing, more) with the
+      one thing beside it, the fourth is a counter
+      (<a class="xref" href="dev-session.html#dev-session-touched">Section 7.9.3</a>). Each is fed by <code class="methodname">Session.take</code>
+      and by the steps taken back and again, and each falls to "more", the
+      counter to "any file", whenever it cannot be sure.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">

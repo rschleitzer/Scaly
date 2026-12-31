@@ -406,8 +406,9 @@
 <p class="para"><span id="host-long-indexterm-1" class="indexterm"></span><span id="host-long-indexterm-2" class="indexterm"></span>Der Kern bewahrt jeden Schritt für das Rückgängigmachen auf, und
       was ein Schritt ersetzt hat, bleibt in seinem Speicher.
       <code class="code">core.compact(keep)</code> zieht das Dokument auf frischen
-      Speicher um, mit den letzten <code class="code">keep</code> Gruppen, die sich
-      zurücknehmen lassen (100 ohne Angabe), und
+      Speicher um, mit den letzten <code class="code">keep</code> Schritten, die sich
+      zurücknehmen lassen (100 ohne Angabe; eine Gruppe bleibt ganz oder
+      gar nicht), und allem, was sich wiederherstellen lässt, und
       verwirft den Rest; <code class="code">core.memory_<wbr>bytes()</code> sagt, wie viel
       Speicher die Bibliothek belegt. Ein Host, dessen Benutzer ein
       Dokument einen Tag lang offen halten, stößt den Umzug hin und wieder
@@ -435,8 +436,8 @@
             Editor einbettet: <code class="code">Core</code> mit seinen Schritten, Regeln und
             Dateien, die einfache <code class="code">Engine</code>,
             <code class="code">Editor</code> mit den Griffen eines kleinen
-            Dokumenttyps, <code class="code">View</code> mit <code class="code">on_change</code>
-            und <code class="code">on_atom</code>, <code class="code">bar</code>,
+            Dokumenttyps, <code class="code">View</code> mit <code class="code">on_change</code>,
+            <code class="code">on_atom</code> und <code class="code">on_misspelled</code>, <code class="code">bar</code>,
             <code class="code">path_bar</code> mit <code class="code">asked</code>,
             <code class="code">tree_panel</code>, <code class="code">finder</code> und
             <code class="code">words</code>. Die Tests steuern Kern, Editor und
@@ -455,11 +456,12 @@
             ein neues Modul: <code class="code">stops</code>, <code class="code">exact</code>,
             <code class="code">written</code>, <code class="code">flowed</code>, <code class="code">carries</code> und
             <code class="code">onward</code> des Editors; <code class="code">patience</code>,
-            <code class="code">near</code>, <code class="code">leaves</code>, <code class="code">links</code>,
+            <code class="code">near</code>, <code class="code">leaves</code>, <code class="code">tab_stays</code>,
+            <code class="code">links</code>, <code class="code">lands</code>,
             <code class="code">on_unset</code>, <code class="code">on_context</code> und
             <code class="code">on_address</code> der Ansicht; <code class="code">used</code>,
-            <code class="code">selected</code>, <code class="code">over</code> und
-            <code class="code">tips</code> des Pfads; <code class="code">mark_element</code>,
+            <code class="code">selected</code>, <code class="code">over</code>, <code class="code">tips</code> und
+            <code class="code">cards</code> des Pfads; <code class="code">mark_element</code>,
             <code class="code">marks_<wbr>named</code>, <code class="code">used</code>,
             <code class="code">values_used</code>, <code class="code">revoke</code>;
             <code class="filename">elements.mjs</code>,

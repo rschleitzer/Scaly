@@ -1608,7 +1608,11 @@ Vector[]: index out of bounds (index 2, length 2)
         <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>unnamed_<wbr>fault_<wbr>goes_<wbr>on<wbr>.scaly</code>
         holds the way to an outer catch point, the count and the regions;
         <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>unnamed_<wbr>fault<wbr>.scaly</code> holds
-        the end without one. What an arm may leave out where the error is
+        the end without one, and
+        <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>unnamed_<wbr>division<wbr>.scaly</code> the
+        same of a division by zero: every kind needs its own case in
+        <code class="function">scaly_<wbr>panic_<wbr>again</code>, or it is told as an index
+        out of bounds. What an arm may leave out where the error is
         <em class="emphasis">thrown</em> is not decided here: the planner
         refuses it (<a class="xref" href="types.htm#types-errors-try">Section 16.11.3, “The <code class="literal">try</code>/<code class="literal">when</code> Pattern” in <cite>User's Guide</cite></a>).</p>
 </section>

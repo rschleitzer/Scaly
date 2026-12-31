@@ -99,6 +99,9 @@
 <tr class="row"><td class="entry"><code class="code">leaves</code></td>
 <td class="entry">Ob <kbd class="keycap">Alt</kbd> mit dem Pfeil nach oben oder unten (auf einem Mac <kbd class="keycap">Wahl</kbd> und <kbd class="keycap">Befehl</kbd>) die Schreibmarke aus dem Element, in dem sie steht, an die Stelle zwischen Elementen führt (<a class="xref" href="structure.html#structure-there">Abschnitt 6.2</a>). Ohne Angabe nicht, und die Tasten sind die einfachen Pfeiltasten: Eine Seite, die keine solche Stelle zeigt, kann damit nichts anfangen.</td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">tab_stays</code></td>
+<td class="entry">Ob <kbd class="keycap">Tab</kbd> im Text bleibt, wo die Taste kein Befehl ist, also außerhalb einer Tabelle und eines Listenpunkts: Sie tut dort nichts. Ohne Angabe gehört sie dem Browser und führt weiter zum nächsten Teil der Seite, der Tasten entgegennimmt. Für eine Seite, die ganz dem Dokument gehört.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -136,8 +139,8 @@
 <td class="entry">nach jedem Befehl, wenn der Bildschirm auf dem neuesten Stand ist</td>
 <td class="entry">nichts</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">on_refused({ reason, detail, node, missed, name })</code><span id="view-listen-indexterm-3" class="indexterm"></span></td>
-<td class="entry">wenn das Dokument einen Befehl abgelehnt hat; <code class="code">name</code> ist das Element, das im Weg war</td>
+<tr class="row"><td class="entry"><code class="code">on_refused({ reason, detail, node, missed, name, asked })</code><span id="view-listen-indexterm-3" class="indexterm"></span></td>
+<td class="entry">wenn das Dokument einen Befehl abgelehnt hat; <code class="code">name</code> ist das Element, das im Weg war, <code class="code">asked</code> der Befehl, wenn der Grund ihn nicht erkennen lässt (<code class="literal">item deeper</code>, <code class="literal">item out</code>, <code class="literal">section deeper</code>, <code class="literal">section out</code>), sonst null</td>
 <td class="entry">eine Ablehnung bleibt stumm</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">on_unset({ messages, back })</code><span id="view-listen-indexterm-4" class="indexterm"></span></td>
@@ -199,6 +202,12 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
         ein Klick einem Link folgen würde, und solange die Befehlstaste
         gedrückt gehalten wird, sagt eine Zeile am Zeiger, wohin. Ohne
         <code class="code">links</code> ist ein Klick ein Klick.</p>
+<p class="para">Mit <code class="code">view.lands = true</code> daneben folgt ein einfacher
+        Klick einem Link auch auf Text, den das Stylesheet in eine Zeile
+        des Dokuments geschrieben hat, etwa auf einer Seitenzahl in einer
+        Zeile des Stichwortverzeichnisses, und die Schreibmarke kommt dorthin, wo das
+        Element steht, nicht dorthin, wo die Seiten es sonst noch zeigen:
+        vor das Wort, für das ein Stichwort steht.</p>
 </section>
 </section>
 <section id="view-keys" class="section">
@@ -276,7 +285,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <section id="view-path" class="section">
 <h2 class="title"><span class="label">24.5. </span>Der Pfad</h2>
 <pre class="programlisting">
-<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips });</code></pre>
+<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips, cards });</code></pre>
 <p class="para"><span id="view-path-indexterm-1" class="indexterm"></span><span id="view-path-indexterm-2" class="indexterm"></span>Der Pfad ist die Reihe, die die Elemente nennt, in denen die
       Schreibmarke steht, vom Dokumentelement abwärts, mit
       <span class="guibutton">insert …</span> (einfügen …) für den Katalog der
@@ -312,13 +321,16 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
 <tr class="row"><td class="entry"><code class="code">tips</code></td>
 <td class="entry">Die Tipps des Dokumenttyps, aus <code class="code">tips_of</code>.</td>
 </tr>
+<tr class="row"><td class="entry"><code class="code">cards</code></td>
+<td class="entry">Eine Funktion <code class="code">(node, name)</code>, die für ein in der Reihe angeklicktes Element eine eigene Karte öffnet und dann mit true antwortet; sonst öffnet die Reihe ihre Karte. So kommt die Anwendung zur Karte eines Stichworts.</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para"><code class="code">used</code>, <code class="code">selected</code>, <code class="code">over</code>
-      und <code class="code">tips</code> kamen für die Anwendung hinzu und sind ohne
-      Angabe ausgeschaltet; die Beispielseite gibt allein
+<p class="para"><code class="code">used</code>, <code class="code">selected</code>, <code class="code">over</code>,
+      <code class="code">tips</code> und <code class="code">cards</code> kamen für die Anwendung
+      hinzu und sind ohne Angabe ausgeschaltet; die Beispielseite gibt allein
       <code class="code">asked</code> an. <span id="view-path-indexterm-4" class="indexterm"></span>Was die Funktion zurückgibt,
       ist für die Seite bestimmt: <code class="code">asks(name)</code>,
       <code class="code">take(anchor, name)</code>, <code class="code">here()</code> und
@@ -343,7 +355,10 @@ view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_
             Brief. <code class="code">hands</code> steht für das, was die Seite mit
             Dateien tun kann, der Editor aber nicht,
             <code class="literal">{ include(holder, at, name), candidates() }</code>;
-            fehlt es, bietet das Menü nichts dergleichen an.</p>
+            fehlt es, bietet das Menü nichts dergleichen an. Sein
+            <code class="code">more({ node, name })</code> kann dem Menü einer Zeile
+            eigene Zeilen hinzufügen,
+            <code class="literal">[{ label, run }]</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">

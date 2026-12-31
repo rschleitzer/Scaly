@@ -1690,7 +1690,11 @@ Vector[]: index out of bounds (index 2, length 2)
         <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>unnamed_<wbr>fault_<wbr>goes_<wbr>on<wbr>.scaly</code>
         sichert den Weg zu einem äußeren Auffangpunkt, die Zählung und die
         Regionen, <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>unnamed_<wbr>fault<wbr>.scaly</code>
-        das Ende ohne einen. Was ein Zweig auslassen darf, wenn der Fehler
+        das Ende ohne einen und
+        <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>unnamed_<wbr>division<wbr>.scaly</code>
+        dasselbe für eine Division durch null: Jede Art braucht ihren eigenen
+        Fall in <code class="function">scaly_<wbr>panic_<wbr>again</code>, sonst wird sie als Index
+        außerhalb der Grenzen gemeldet. Was ein Zweig auslassen darf, wenn der Fehler
         <em class="emphasis">geworfen</em> ist, entscheidet sich nicht hier: Der
         Planner lehnt es ab (<a class="xref" href="types.htm#types-errors-try">Abschnitt 16.11.3, „Das Muster <code class="literal">try</code>/<code class="literal">when</code>“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </section>
