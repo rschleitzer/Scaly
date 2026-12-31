@@ -914,10 +914,10 @@ TSFILE: /home/src/workspaces/project/area.js
       Treiber den Pool eingeschaltet hat
       (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>; unter
       <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> ruft <b class="command">tscaly_exec</b>
-      diese Routine auf). Ist er eingeschaltet, sind es vier, unter der
-      Option <code class="literal">singleThreaded</code> nur einer. Die Routine fragt
-      auch nach der Option <code class="literal">checkers</code>, aber so, wie das
-      Programm läuft, ändert diese Option die Anzahl nicht
+      diese Routine auf). Ist er eingeschaltet, sind es vier oder so
+      viele, wie die Option <code class="literal">checkers</code> angibt
+      (<code class="methodname">TsOptions<wbr>.number_of</code>), unter der Option
+      <code class="literal">singleThreaded</code> nur einer
       (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>).
       <code class="envar">TSCALY_<wbr>CHECKERS</code> tritt für eine Messung an die Stelle
       dieser Zahl, ob ein Treiber den Pool eingeschaltet hat oder nicht.

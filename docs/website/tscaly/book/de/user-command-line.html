@@ -1538,17 +1538,13 @@ UNPORTED: watch-cycle</pre>
 <dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-3" class="indexterm"></span>Die Zahl der Checker, die die Dateien eines Programms
             nebeneinander prüfen. Sie gilt anstelle von allem, was sonst
             darüber entscheiden würde: einer mit <code class="option"><span class="nb">--b</span>atch</code>;
-            mit <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> vier oder, wenn
-            <code class="option"><span class="nb">--s</span>ingleThreaded</code> angegeben ist, einer. Es
+            mit <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> vier oder so viele, wie
+            <code class="option"><span class="nb">--c</span>heckers</code> angibt, und einer, wenn
+            <code class="option"><span class="nb">--s</span>ingleThreaded</code> angegeben ist. Es
             sind nie mehr Checker, als das Programm Dateien hat, die
             Bibliotheksdateien mitgezählt, und nie mehr als 256; der Wert
             0 oder einer, der nicht mit einer Ziffer beginnt, gilt als
-            nicht gesetzt. Die Option <code class="option"><span class="nb">--c</span>heckers</code> ändert
-            die Zahl nicht. Die Kommandozeile nimmt sie an und prüft, wie
-            oben zu sehen, ob ihr Wert den kleinsten erlaubten erreicht,
-            und <code class="methodname">DriverProgram<wbr>.pool_size</code> fragt
-            nach ihm, aber der Wert kommt dort nicht an: Die Zeilen von
-            <code class="envar">TSCALY_<wbr>PROGRESS</code> weiter unten zeigen es.</p>
+            nicht gesetzt.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1582,15 +1578,15 @@ $ TSCALY_CHECKERS=1 TSCALY_PROGRESS=1 tscaly_exec --bench-batch hello.scenario |
 <p class="para">Dieselbe Zählung verrät, wie sich die beiden Optionen der
             Kommandozeile auf den Pool auswirken. Mit
             <code class="option"><span class="nb">--s</span>ingleThreaded</code> prüft ein einziger Checker,
-            und die Zeile ist da; mit <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> fehlt
-            sie:</p>
+            und die Zeile ist da; mit <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code>
+            ebenso:</p>
 <pre class="screen">
 $ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --singleThreaded &#62; single.scenario
 $ TSCALY_PROGRESS=1 tscaly_exec --bench-batch single.scenario | grep -c '^check'
 1
 $ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --checkers 1 &#62; checkers.scenario
 $ TSCALY_PROGRESS=1 tscaly_exec --bench-batch checkers.scenario | grep -c '^check' || true
-0</pre>
+1</pre>
 </dd>
 </div>
 <div class="varlistentry">

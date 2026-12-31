@@ -62,7 +62,6 @@
           Diese Stylesheets sind kein Teil des Repositorys: Sie gehören zu
           dazy und stehen unter der MIT License.</p>
 </div>
-<p class="releaseinfo">Ein erster Entwurf</p>
 </div>
 <p class="also"><a href="tscaly-developer.pdf">Dieses Buch als PDF</a></p>
 <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -226,16 +225,17 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf und wird abgelehnt</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Die Werte einer Konstruktion werden gezählt, außer wenn der Record nur einen Buchstaben als Namen hat</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.11. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.12. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.13. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.14. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.15. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-alias"><span class="label">6.2.6. </span>Eine Bindung aus einer Referenz ist die Referenz, solange ihr Typ nicht dasteht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.7. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf und wird abgelehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.8. </span>Die Werte einer Konstruktion werden gezählt, außer wenn der Record nur einen Buchstaben als Namen hat</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.9. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.10. </span>Ein put hinter das Ende beendet das Programm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.11. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.12. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.13. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.14. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.15. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.16. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>

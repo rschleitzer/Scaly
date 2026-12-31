@@ -233,21 +233,12 @@ Found 1 error in src/main.ts:5
       there are is decided in
       <code class="methodname">DriverProgram<wbr>.pool_size</code>, in this
       order: under <code class="option"><span class="nb">--b</span>atch</code> one; under
-      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or one if the command line
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or as many as the command line
+      says with <code class="option"><span class="nb">--c</span>heckers</code>, or one if it
       has <code class="option"><span class="nb">--s</span>ingleThreaded</code>; and before all of these
       the number in the environment variable
       <code class="envar">TSCALY_<wbr>CHECKERS</code>, if it is set and not 0. There
-      are never more checkers than files to check. (The README of
-      the measurement calls one the default; that holds for
-      <code class="option"><span class="nb">--b</span>atch</code>, not for the replay it measures
-      with.) The routine also asks for the command line's option
-      <code class="option"><span class="nb">--c</span>heckers</code>, and to no effect: the command
-      line keeps the option's value as a number and the routine asks
-      for a text, so a scenario whose command line says
-      <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> is checked by four checkers all
-      the same -- tried for this chapter with the lines of the next
-      paragraph, of which none came, and shown as a command in <a class="xref" href="user-command-line.html">Chapter 2</a>. The variable is the way to set
-      the number.</p>
+      are never more checkers than files to check. A command shows it in <a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9</a>.</p>
 <p class="para"><code class="envar">TSCALY_<wbr>PROGRESS</code>, set to anything, makes the
       program print a line <code class="literal">check</code> with the file's
       number and path when the check of a file begins, so that a run

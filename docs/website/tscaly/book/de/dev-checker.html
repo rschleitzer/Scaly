@@ -1164,10 +1164,9 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       eingeschaltet, wo ein Treiber ihn einschaltet
       (<code class="function">enable_<wbr>checker_pool</code>, wie es
       <code class="filename made">tscaly_exec</code> unter
-      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> tut); dann gibt es vier Checker, unter
-      der Option <code class="option">singleThreaded</code> nur einen. Die Routine
-      fragt auch nach der Option <code class="option">checkers</code>, aber so, wie das
-      Programm läuft, ändert diese Option die Anzahl nicht
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> tut); dann gibt es vier Checker oder so
+      viele, wie die Option <code class="option">checkers</code> angibt, unter
+      der Option <code class="option">singleThreaded</code> nur einen
       (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>). Die
       Umgebungsvariable <code class="envar">TSCALY_<wbr>CHECKERS</code> legt die Anzahl fest,
       ob der Pool eingeschaltet ist oder nicht, und es gibt nie mehr Checker

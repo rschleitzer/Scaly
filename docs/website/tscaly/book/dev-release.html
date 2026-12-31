@@ -517,12 +517,10 @@ Error: "<var class="replaceable">source</var>" has no package scaly 0.1.0 - no d
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> and these
         books. The tool's renaming rewrites a full path, and no
         later renaming makes right what an earlier one left:
-        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> shows the
-        sources under a directory <code class="filename made">0.1.3/</code>,
-        which the tree had for a few commits; it names the number
-        without the path before it, and the commit that renamed the
-        directory to <code class="filename made">0.2.0</code> did not
-        change the file. After a renaming, a search for version
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> names the
+        directory without the path before it, and for a while showed a
+        <code class="filename made">0.1.3/</code> that had become
+        <code class="filename made">0.2.0/</code>. After a renaming, a search for version
         directories in the documents is the test,
         <b class="command">gi<span class="nb">t g</span>re<span class="nb">p -n -E '</span>0\.[0<span class="nb">-9</span>]+\.[0<span class="nb">-9</span>]+<span class="nb">/' -- '</span>*.md'</b>,
         read line by line: a directory a line shows as present is one

@@ -861,10 +861,10 @@ TSFILE: /home/src/workspaces/project/area.js
       driver turned the pool on
       (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>,
       which <b class="command">tscaly_exec</b> calls under
-      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>); then four, or one under the option
-      <code class="literal">singleThreaded</code>. The routine asks for the option
-      <code class="literal">checkers</code> too, but as the program runs that
-      option does not change the number
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>); then four, or what the option
+      <code class="literal">checkers</code> says
+      (<code class="methodname">TsOptions<wbr>.number_of</code>), or one under the
+      option <code class="literal">singleThreaded</code>
       (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9, “The Environment” in <cite>User's Guide</cite></a>).
       <code class="envar">TSCALY_<wbr>CHECKERS</code> takes the place of that number,
       for a measurement, whether a driver turned the pool on or not.

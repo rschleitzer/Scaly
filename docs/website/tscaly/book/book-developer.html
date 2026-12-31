@@ -58,7 +58,6 @@
           the dazy stylesheets for DocBook. Those stylesheets are no
         part of this repository: they are dazy's, under the MIT License.</p>
 </div>
-<p class="releaseinfo">A first draft</p>
 </div>
 <p class="also"><a href="tscaly-developer.pdf">This book as a PDF</a></p>
 <nav class="toc" aria-label="Table of Contents">
@@ -222,16 +221,17 @@
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>A constant array holds integers; a table of strings is a function</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and is refused</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record's construction is counted, unless the record's name is one letter</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>A put past the end ends the program</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>A clone copies the list it will append to</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.11. </span>A function of the reference has one port, and the port is looked for before it is written</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.12. </span>A table is read through the routine the reference reads it through</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.13. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.14. </span>Where a comment and the code differ, the code is right</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.15. </span>A sentence about the language is tried before it is believed</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-alias"><span class="label">6.2.6. </span>A binding made from a reference is the reference, unless its type is said</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.7. </span>A routine named bare, without its parentheses, is not a call, and is refused</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.8. </span>A record's construction is counted, unless the record's name is one letter</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.9. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.10. </span>A put past the end ends the program</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.11. </span>A clone copies the list it will append to</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.12. </span>A function of the reference has one port, and the port is looked for before it is written</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.13. </span>A table is read through the routine the reference reads it through</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.14. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.15. </span>Where a comment and the code differ, the code is right</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.16. </span>A sentence about the language is tried before it is believed</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>What the Compiler Refuses by Name</a></li>

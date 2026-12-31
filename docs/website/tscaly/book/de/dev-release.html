@@ -560,13 +560,10 @@ Error: "<var class="replaceable">source</var>" has no package scaly 0.1.0 - no d
         <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> und diese Bücher.
         Die Umbenennung des Werkzeugs schreibt einen vollständigen Pfad
         um, und keine spätere Umbenennung berichtigt, was eine frühere
-        stehen ließ: <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> zeigt
-        die Quellen unter einem Verzeichnis
-        <code class="filename made">0.1.3/</code>, das der Quellbaum ein
-        paar Commits lang hatte; es nennt die Nummer ohne den Pfad davor,
-        und der Commit, der das Verzeichnis in
-        <code class="filename made">0.2.0</code> umbenannte, änderte die
-        Datei nicht. Nach einer Umbenennung ist eine Suche nach
+        stehen ließ: <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> nennt
+        das Verzeichnis ohne den Pfad davor und zeigte eine Weile ein
+        <code class="filename made">0.1.3/</code>, das längst
+        <code class="filename made">0.2.0/</code> hieß. Nach einer Umbenennung ist eine Suche nach
         Versionsverzeichnissen in den Dokumenten der Test,
         <b class="command">gi<span class="nb">t g</span>re<span class="nb">p -n -E '</span>0\.[0<span class="nb">-9</span>]+\.[0<span class="nb">-9</span>]+<span class="nb">/' -- '</span>*.md'</b>,
         Zeile für Zeile gelesen: Ein Verzeichnis, das eine Zeile als

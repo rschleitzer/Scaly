@@ -588,7 +588,7 @@ result.add(signature)
 result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre>
 <p class="para">Das Anhängen kommt zuerst, weil <code class="methodname">put</code>
         seinen Index prüft und ein Ablegen hinter dem Ende das Programm
-        beendet (<a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.9</a>). Die Schleife zählt
+        beendet (<a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.10</a>). Die Schleife zählt
         abwärts, weil sie aufwärts ein einziges Element über den ganzen
         hinteren Teil kopieren würde. Wo die Referenz ihre Liste der
         Diagnosen kürzt, <code class="code">s = s[:n]</code>, führt die Portierung
@@ -614,7 +614,7 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         zählt der Wert die eigenen Parameter der Klasse mit, und für sie
         selbst bleibt keiner übrig. Wo die alte Liste selbst noch einmal
         gelesen wird, wird sie zuerst kopiert
-        (<a class="xref" href="dev-traps.html#dev-traps-clone">Abschnitt 6.2.10</a>).</p>
+        (<a class="xref" href="dev-traps.html#dev-traps-clone">Abschnitt 6.2.11</a>).</p>
 </section>
 <section id="dev-port-maps" class="section">
 <h3 class="title"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</h3>

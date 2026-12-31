@@ -1488,17 +1488,12 @@ UNPORTED: watch-cycle</pre>
 <dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-3" class="indexterm"></span>The number of checkers that check the files of a
             program side by side, in the place of whatever else would
             decide it: one under <code class="option"><span class="nb">--b</span>atch</code>; under
-            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or one with
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or the number
+            <code class="option"><span class="nb">--c</span>heckers</code> says, or one with
             <code class="option"><span class="nb">--s</span>ingleThreaded</code>. There are never more
             checkers than the program has files, the library files
             counted, and never more than 256; a value of 0, or one
-            that does not begin with a digit, counts as not set. The option
-            <code class="option"><span class="nb">--c</span>heckers</code> does not change the number.
-            The command line takes it and holds its value against the
-            least it may be, as seen above, and
-            <code class="methodname">DriverProgram<wbr>.pool_size</code> asks for
-            it, but the value does not arrive there: the lines of
-            <code class="envar">TSCALY_<wbr>PROGRESS</code> below show it.</p>
+            that does not begin with a digit, counts as not set.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1532,14 +1527,14 @@ $ TSCALY_CHECKERS=1 TSCALY_PROGRESS=1 tscaly_exec --bench-batch hello.scenario |
             command line do to the pool. With
             <code class="option"><span class="nb">--s</span>ingleThreaded</code> one checker checks, and
             the line is there; with <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> it
-            is not:</p>
+            is there as well:</p>
 <pre class="screen">
 $ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --singleThreaded &#62; single.scenario
 $ TSCALY_PROGRESS=1 tscaly_exec --bench-batch single.scenario | grep -c '^check'
 1
 $ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --checkers 1 &#62; checkers.scenario
 $ TSCALY_PROGRESS=1 tscaly_exec --bench-batch checkers.scenario | grep -c '^check' || true
-0</pre>
+1</pre>
 </dd>
 </div>
 <div class="varlistentry">

@@ -572,7 +572,7 @@ result.add(signature)
 result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre>
 <p class="para">The append comes first, because
         <code class="methodname">put</code> checks its index and a store past
-        the end ends the program (<a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.9</a>); the loop counts down, because
+        the end ends the program (<a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.10</a>); the loop counts down, because
         counting up copies one element over the whole tail. Where the
         reference shortens its list of diagnostics,
         <code class="code">s = s[:n]</code>, the port
@@ -597,7 +597,7 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         before that call. Taken after it, the count includes the
         class's own parameters, and the class has none left of its
         own. Where the old list itself is read again, it is copied
-        first (<a class="xref" href="dev-traps.html#dev-traps-clone">Section 6.2.10</a>).</p>
+        first (<a class="xref" href="dev-traps.html#dev-traps-clone">Section 6.2.11</a>).</p>
 </section>
 <section id="dev-port-maps" class="section">
 <h3 class="title"><span class="label">4.3.7. </span>A map is one of three tables of the port's own, chosen by its key</h3>

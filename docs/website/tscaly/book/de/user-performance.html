@@ -236,22 +236,13 @@ Found 1 error in src/main.ts:5
       viele es sind, entscheidet
       <code class="methodname">DriverProgram<wbr>.pool_size</code> in dieser
       Reihenfolge: mit <code class="option"><span class="nb">--b</span>atch</code> einer; mit
-      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> vier, oder einer, wenn die
-      Kommandozeile <code class="option"><span class="nb">--s</span>ingleThreaded</code> enthält; und all dem
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> vier, oder so viele, wie die
+      Kommandozeile mit <code class="option"><span class="nb">--c</span>heckers</code> angibt, oder einer, wenn
+      sie <code class="option"><span class="nb">--s</span>ingleThreaded</code> enthält; und all dem
       geht die Zahl in der Umgebungsvariablen
       <code class="envar">TSCALY_<wbr>CHECKERS</code> vor, wenn diese gesetzt und nicht 0
-      ist. Es gibt nie mehr Checker als Dateien, die zu prüfen sind. (Das
-      README der Messung nennt einen Checker die Vorgabe; das gilt für
-      <code class="option"><span class="nb">--b</span>atch</code>, nicht für die Art des Nachspielens, mit der
-      es misst.) Die Routine fragt auch nach der Option
-      <code class="option"><span class="nb">--c</span>heckers</code> der Kommandozeile, aber ohne Wirkung:
-      Die Kommandozeile bewahrt den Wert der Option als Zahl auf, und die
-      Routine fragt nach einem Text. Ein Szenario, dessen Kommandozeile
-      <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> sagt, wird also trotzdem von vier
-      Checkern geprüft. Für dieses Kapitel wurde das anhand der Zeilen aus
-      dem nächsten Absatz ausprobiert, von denen keine kam; als Befehl
-      steht es in <a class="xref" href="user-command-line.html">Kapitel 2</a>. Festlegen lässt sich
-      die Anzahl mit der Variablen.</p>
+      ist. Es gibt nie mehr Checker als Dateien, die zu prüfen sind. Ein
+      Befehl zeigt es in <a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9</a>.</p>
 <p class="para">Ist <code class="envar">TSCALY_<wbr>PROGRESS</code> gesetzt, gleich auf welchen
       Wert, gibt das Programm eine Zeile <code class="literal">check</code> mit der
       Nummer und dem Pfad der Datei aus, wenn die Prüfung einer Datei
