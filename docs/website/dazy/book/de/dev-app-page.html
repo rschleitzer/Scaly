@@ -76,10 +76,11 @@
 <li class="section"><a href="dev-app-page.html#dev-app-page-derived"><span class="label">19.17.26. </span>Ein Dokument zu öffnen schreibt nichts in sein Verzeichnis</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-index-html"><span class="label">19.17.27. </span>Die Elemente der Seite und ihre Skriptzeile gehören auch der Website</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-keys-stay"><span class="label">19.17.28. </span>Die Tasten bleiben im Text, wenn ein Klick sie nicht braucht</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.29. </span>Eine Zeile der Tabelle der Stellen nennt eine Seite, die die Bücher haben</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-help-language"><span class="label">19.17.30. </span>Die Handbücher öffnen sich in der Sprache des Browsers, und nie mit einer Seite, die es nicht gibt</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.31. </span>Der Eintrag für die Handbücher wird nur gezeigt, wenn der Build sie hat</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.32. </span>Was jeder Zustand der Seite hat, wird vor den Zweigen eingerichtet</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-pictures"><span class="label">19.17.29. </span>Ein Bild in der Leiste sagt seinen Namen, und ein Klick darauf ist ein Klick auf seine Schaltfläche</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.30. </span>Eine Zeile der Tabelle der Stellen nennt eine Seite, die die Bücher haben</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-language"><span class="label">19.17.31. </span>Die Handbücher öffnen sich in der Sprache des Browsers, und nie mit einer Seite, die es nicht gibt</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.32. </span>Der Eintrag für die Handbücher wird nur gezeigt, wenn der Build sie hat</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.33. </span>Was jeder Zustand der Seite hat, wird vor den Zweigen eingerichtet</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>Die Tests, die es sichern</a></li>
@@ -371,7 +372,7 @@
       beginnt, und zwar von dem Schritt, der nach einem Dokument sucht;
       der Zweig selbst gibt der Seite nur ihren Namen.</p>
 <p class="para">Was daraus für eine Änderung folgt, ist eine eigene Regel
-      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Abschnitt 19.17.32</a>): Die Namen, denen ein
+      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Abschnitt 19.17.33</a>): Die Namen, denen ein
       Leser in der Datei am häufigsten begegnet –
       <code class="function">tell</code>, <code class="varname">view</code>,
       <code class="varname">editor</code>, <code class="varname">core</code> –, sind
@@ -915,7 +916,7 @@
               wird angehalten</td>
 <td class="entry">in jedem Zustand, sobald bekannt ist, dass es die
               Handbücher gibt
-              (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Abschnitt 19.17.31</a>)</td>
+              (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Abschnitt 19.17.32</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><kbd class="keycap">Strg</kbd>+<kbd class="keycap">S</kbd>, auf einem
               Mac <kbd class="keycap">Befehl</kbd>+<kbd class="keycap">S</kbd></td>
@@ -1803,8 +1804,27 @@
         gibt sie zurück, wenn es fertig ist
         (<code class="literal">view.input<wbr>.focus</code>).</p>
 </section>
+<section id="dev-app-page-pictures" class="section">
+<h3 class="title"><span class="label">19.17.29. </span>Ein Bild in der Leiste sagt seinen Namen, und ein Klick darauf ist ein Klick auf seine Schaltfläche</h3>
+<p class="para">Die Schaltflächen der ersten Reihe sind Bilder, die in
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> stehen. Der Name einer
+        jeden ist ihr <code class="literal">aria<span class="nb">-l</span>abel</code> und der Anfang ihres
+        <code class="literal">title</code>: Die Handbücher nennen die Schaltflächen
+        bei diesen Namen, und ein Leser findet sie sonst nirgends. Code,
+        der einen <code class="literal">title</code> neu schreibt, wie die Seite es
+        bei <span class="guibutton">undo</span> tut, solange die Tasten im
+        Stylesheet sind, beginnt ihn ebenfalls mit dem Namen und schreibt
+        nie <code class="literal">textContent</code>, denn das nähme das Bild weg.
+        Das Ziel eines Klicks ist das Bild, nicht die Schaltfläche: Ein
+        Listener des Dokuments fragt
+        <code class="literal">button<wbr>.contains(event<wbr>.target)</code>. Vergliche er mit
+        der Schaltfläche selbst, so schlösse der Druck die Liste der
+        Verzeichnisse, und der Klick, der sie schließen sollte, öffnete
+        sie wieder. Die Namen hält <code class="filename">tests/<wbr>help.mjs</code>;
+        den Klick kann nur ein Browser zeigen.</p>
+</section>
 <section id="dev-app-page-places" class="section">
-<h3 class="title"><span class="label">19.17.29. </span>Eine Zeile der Tabelle der Stellen nennt eine Seite, die die Bücher haben</h3>
+<h3 class="title"><span class="label">19.17.30. </span>Eine Zeile der Tabelle der Stellen nennt eine Seite, die die Bücher haben</h3>
 <p class="para"><span id="dev-app-page-places-indexterm-1" class="indexterm"></span><code class="constant">PLACES</code> in
         <code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code> ist die eine Stelle, an
         der die Seite Kapitel dieser Bücher nennt, und zwar mit ihren IDs. Eine
@@ -1824,7 +1844,7 @@
         dahinter steht in der Datei dieses Kapitels. Und an den Seiten,
         die der Build hingelegt hat: Die Seite gibt es in jeder
         Sprache, deren Reihe das Kapitel nennt
-        (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Abschnitt 19.17.30</a>), und der
+        (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Abschnitt 19.17.31</a>), und der
         Abschnitt steht darauf. Das Erste braucht keinen Build und
         keine Satzmaschine, es kann also auf jedem Rechner fehlschlagen,
         der die Suite ausführt; das Zweite prüft, was ein Benutzer
@@ -1841,7 +1861,7 @@
         (<a class="xref" href="dev-books.html#dev-books-languages-step">Abschnitt 25.10.1</a>).</p>
 </section>
 <section id="dev-app-page-help-language" class="section">
-<h3 class="title"><span class="label">19.17.30. </span>Die Handbücher öffnen sich in der Sprache des Browsers, und nie mit einer Seite, die es nicht gibt</h3>
+<h3 class="title"><span class="label">19.17.31. </span>Die Handbücher öffnen sich in der Sprache des Browsers, und nie mit einer Seite, die es nicht gibt</h3>
 <p class="para"><span id="dev-app-page-help-language-indexterm-1" class="indexterm"></span><span id="dev-app-page-help-language-indexterm-2" class="indexterm"></span>In welcher Sprache sich die Handbücher öffnen, bestimmt
         der Browser, keine Einstellung der Anwendung.
         <code class="methodname">Help.begin</code> nimmt
@@ -1903,7 +1923,7 @@
         (<a class="xref" href="dev-testing.html#dev-testing-node-not-page">Abschnitt 3.12.1</a>).</p>
 </section>
 <section id="dev-app-page-help-there" class="section">
-<h3 class="title"><span class="label">19.17.31. </span>Der Eintrag für die Handbücher wird nur gezeigt, wenn der Build sie hat</h3>
+<h3 class="title"><span class="label">19.17.32. </span>Der Eintrag für die Handbücher wird nur gezeigt, wenn der Build sie hat</h3>
 <p class="para">Das Element <code class="literal">#help</code> ist in
         <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> verborgen geschrieben,
         und <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> zeigt es und
@@ -1931,7 +1951,7 @@
         wird in einem Browser angesehen.</p>
 </section>
 <section id="dev-app-page-every-state" class="section">
-<h3 class="title"><span class="label">19.17.32. </span>Was jeder Zustand der Seite hat, wird vor den Zweigen eingerichtet</h3>
+<h3 class="title"><span class="label">19.17.33. </span>Was jeder Zustand der Seite hat, wird vor den Zweigen eingerichtet</h3>
 <p class="para"><code class="function">tell</code>, <code class="varname">view</code>,
         <code class="varname">editor</code>, <code class="varname">core</code>,
         <code class="varname">sheet</code> und die Funktionen um sie herum

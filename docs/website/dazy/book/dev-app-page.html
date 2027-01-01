@@ -76,10 +76,11 @@
 <li class="section"><a href="dev-app-page.html#dev-app-page-derived"><span class="label">19.17.26. </span>Opening a document writes nothing into its directory</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-index-html"><span class="label">19.17.27. </span>The page's elements and its script line are also the site's</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-keys-stay"><span class="label">19.17.28. </span>The keys stay in the text where a click takes nothing</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-help-language"><span class="label">19.17.30. </span>The handbooks open in the browser's language, and never at a page that is not there</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.31. </span>The entry for the handbooks is shown only where the build has them</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.32. </span>What every state of the page has is wired before the branches</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-pictures"><span class="label">19.17.29. </span>A picture in the bar says its name, and a click on it is a click on its button</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.30. </span>A line of the table of places names a page the books have</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-language"><span class="label">19.17.31. </span>The handbooks open in the browser's language, and never at a page that is not there</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.32. </span>The entry for the handbooks is shown only where the build has them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.33. </span>What every state of the page has is wired before the branches</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>The Tests That Hold It</a></li>
@@ -362,7 +363,7 @@
       chain begins, by the step that looks for a document; the branch
       itself only names the page.</p>
 <p class="para">What follows from this for a change is a rule of its own
-      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Section 19.17.32</a>): the names a
+      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Section 19.17.33</a>): the names a
       reader meets most in the file -- <code class="function">tell</code>,
       <code class="varname">view</code>, <code class="varname">editor</code>,
       <code class="varname">core</code> -- are constants of the last branch and
@@ -856,7 +857,7 @@
               <code class="function">help_here</code> says; the key is
               prevented and stopped</td>
 <td class="entry">in every state, once the handbooks are known to be
-              there (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.31</a>)</td>
+              there (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.32</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>, on a Mac
               <kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd></td>
@@ -1662,8 +1663,26 @@
         type in, gives them back when it is done
         (<code class="literal">view.input<wbr>.focus</code>).</p>
 </section>
+<section id="dev-app-page-pictures" class="section">
+<h3 class="title"><span class="label">19.17.29. </span>A picture in the bar says its name, and a click on it is a click on its button</h3>
+<p class="para">The buttons of the first row are pictures, written into
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>. The name of each is its
+        <code class="literal">aria<span class="nb">-l</span>abel</code> and the beginning of its
+        <code class="literal">title</code>: the handbooks call the buttons by these
+        names, and a reader has nowhere else to find them. Code that
+        writes a <code class="literal">title</code> anew, as the page does for
+        <span class="guibutton">undo</span> while the keys are in the stylesheet,
+        begins it with the name too, and never writes
+        <code class="literal">textContent</code>, which would take the picture
+        away. The target of a click is the picture, not the button: a
+        listener of the document asks <code class="literal">button<wbr>.contains(event<wbr>.target)</code>.
+        Compared with the button itself, the list of directories would be
+        closed by the press and opened again by the click that was to
+        close it. The names are held by <code class="filename">tests/<wbr>help.mjs</code>;
+        the click is a browser's to show.</p>
+</section>
 <section id="dev-app-page-places" class="section">
-<h3 class="title"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</h3>
+<h3 class="title"><span class="label">19.17.30. </span>A line of the table of places names a page the books have</h3>
 <p class="para"><span id="dev-app-page-places-indexterm-1" class="indexterm"></span><code class="constant">PLACES</code> in
         <code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code> is the one place where
         the page names chapters of these books, by their IDs. An ID is
@@ -1682,7 +1701,7 @@
         the stylesheets write a page for, and the ID behind it is in
         that chapter's file. And against the pages the build laid:
         the page is there in every language whose set names the
-        chapter (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Section 19.17.30</a>), and
+        chapter (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Section 19.17.31</a>), and
         the section is on it.
         The first needs no build and no engine, so it fails on every
         machine that runs the suite; the second holds what a user
@@ -1697,7 +1716,7 @@
         no second table (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 25.10.1</a>).</p>
 </section>
 <section id="dev-app-page-help-language" class="section">
-<h3 class="title"><span class="label">19.17.30. </span>The handbooks open in the browser's language, and never at a page that is not there</h3>
+<h3 class="title"><span class="label">19.17.31. </span>The handbooks open in the browser's language, and never at a page that is not there</h3>
 <p class="para"><span id="dev-app-page-help-language-indexterm-1" class="indexterm"></span><span id="dev-app-page-help-language-indexterm-2" class="indexterm"></span>Which language the handbooks open in is the browser's to
         say, not a setting of the application.
         <code class="methodname">Help.begin</code> takes
@@ -1752,7 +1771,7 @@
         (<a class="xref" href="dev-testing.html#dev-testing-node-not-page">Section 3.12.1</a>).</p>
 </section>
 <section id="dev-app-page-help-there" class="section">
-<h3 class="title"><span class="label">19.17.31. </span>The entry for the handbooks is shown only where the build has them</h3>
+<h3 class="title"><span class="label">19.17.32. </span>The entry for the handbooks is shown only where the build has them</h3>
 <p class="para">The element <code class="literal">#help</code> is written hidden in
         <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>, and
         <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> shows it, and listens
@@ -1778,7 +1797,7 @@
         the entry then stays hidden is seen in a browser.</p>
 </section>
 <section id="dev-app-page-every-state" class="section">
-<h3 class="title"><span class="label">19.17.32. </span>What every state of the page has is wired before the branches</h3>
+<h3 class="title"><span class="label">19.17.33. </span>What every state of the page has is wired before the branches</h3>
 <p class="para"><code class="function">tell</code>, <code class="varname">view</code>,
         <code class="varname">editor</code>, <code class="varname">core</code>,
         <code class="varname">sheet</code> and the functions around them are
