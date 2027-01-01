@@ -394,7 +394,9 @@ They are made for a page that is edited.
   variable `DAZZLE_HYPHENATION` names: `hyph-<language>-<country>.pat.txt`
   where there is one, else `hyph-<language>.pat.txt`, with
   `hyph-<language>.hyp.txt` for exceptions -- the text files of TeX's
-  hyph-utf8, in small letters (`hyph-en-us.pat.txt`, `hyph-de.pat.txt`).
+  hyph-utf8, in small letters (`hyph-en-us.pat.txt`, `hyph-fr.pat.txt`; one
+  that has a longer name there, as the German `hyph-de-1996.pat.txt`, is
+  laid as `hyph-de.pat.txt`).
   NO pattern file comes with the stylesheets or with the engine: each has
   a licence of its own. A language without a file is set whole, without a
   word about it. A listing is never parted.
@@ -812,8 +814,7 @@ it did.
   `%line-spacing-factor%` `%min-leading%` `%hsize-bump-factor%`
   `%smaller-size-factor%` `%footnote-size-factor%` `%verbatim-size-factor%`
   `%ss-size-factor%` `%ss-shift-factor%` `%default-quadding%`
-  `%hyphenation%` `%name-wrap%` `%name-wrap-after%` `%name-wrap-before%`
-  `%name-wrap-min%` `%name-wrap-char%` `%name-keep-blanks%`
+  `%hyphenation%`
 - *spacing and indents:* `%para-sep%` `%block-sep%` `%para-indent%`
   `%para-indent-firstpara%` `%body-start-indent%`
   `%blockquote-start-indent%` `%blockquote-end-indent%`
@@ -910,6 +911,7 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 | `%show-comments%` for `remark` alone | `%show-annotations%`, `%show-indexterms%`, `%indexterm-color-rgb%` beside it |
 | what is in `info` and on no list of a title page is set nowhere | `%titlepage-shows-rest%` (`#t`: on the back of the title page) |
 | a long line of a listing runs over the margin | `%verbatim-wrap%` (`#t`: it is broken), `%verbatim-wrap-char%`, `%verbatim-wrap-indent%` |
+| a long name is a word like another | `%name-wrap%` (`#t`: it is broken at its own places), `%name-wrap-after%`, `%name-wrap-before%`, `%name-wrap-min%`, `%name-wrap-char%`; `%name-keep-blanks%` |
 | no index is made (a script makes one of the HTML) | `%index-file-by-letters%`, for the index made of the index terms |
 | the pages begin anew at the first chapter, always | `%page-numbers-begin-with-text%` (`#t`: i, ii before the text, then 1, 2, 3 through the chapters) |
 | the index in two columns, always | `%index-columns%`, `%index-column-sep%`, `%index-balance-columns%`, `%index-repeat-primary%`, `%index-new-page%` |
@@ -1000,9 +1002,9 @@ in HTML the style sheet says them.
   term in another script is filed behind them, under its first letter, in
   the order of the document (the engine compares texts only by a language
   a stylesheet defines). And the word of an entry is not said again where
-  its lines go on in the next COLUMN (in one column it is, see above).
+  its lines go on in the next COLUMN (in one column it is, with `%index-repeat-primary%`).
 - **Patterns to part words by.** They are laid beside the engine by
-  whoever sets (see above).
+  whoever sets, in a directory `DAZZLE_HYPHENATION` names.
 - **MathML edited on the page.** The signs of a formula are set one by one,
   each spaced by its class; a formula comes and goes as a whole. What is
   set: `math mrow mi mn mo mtext mspace mfrac msup msub msubsup msqrt

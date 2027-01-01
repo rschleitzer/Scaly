@@ -629,7 +629,7 @@
 ;; behind it ("ls(1)")?
 (define %refentry-xref-manvolnum% #t)
 
-;; ==== Bibliographies and glossaries
+;; ==== Indexes
 
 ;; How many columns an index has, under its heading.
 (define %index-columns% 2)
@@ -662,6 +662,8 @@
 ;; term that begins with a sign is filed among the signs, before the
 ;; digits and the letters.
 (define %index-file-by-letters% #t)
+
+;; ==== Bibliographies and glossaries
 
 ;; Are only those entries of a bibliography set that the document refers
 ;; to?

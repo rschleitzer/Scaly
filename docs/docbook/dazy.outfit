@@ -1,6 +1,6 @@
 dazy outfit: DocBook
-version: 16
-date: 2026-12-29
+version: 18
+date: 2026-12-31
 from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 
 # The dazy outfit for DocBook: what a DocBook document is read, set and
@@ -20,7 +20,7 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 6f0ea979b5ea58d5e08eb0ef22c1351e774db10b30b760fec5cad3af99398cd6  catalog
 cb093ac5363d2fe1df9741a263d4cd2c16c7179753f16a0b250f8825750f78ac  dazy.dtd
 c47f57a07b82e56e77309152910e31064a4e1e823d533825c336bbdf98df3cc7  docbook.ed
-d36e4a31aa32c269851ffea49fbab00d00879fd4eb0f85a6f8ea02278480938f  dsssl/README.md
+4bc7cf244800a9681eac34c252952d29c81b6ef3173ab5abeef9a40f655e0f33  dsssl/README.md
 629ff15d66893254509121e56f7069e035a9d3a502407b6f21ed0aa1153b3545  dsssl/apparatus.dsl
 2706f12ff04cbba11133382b9804362d95d66a0e67de19a744f1982ec4eff2d9  dsssl/blocks.dsl
 7940705f48000b7128f99cd1c74680ddacd37591c0d41755181158c2e6006d4a  dsssl/book.dsl
@@ -55,7 +55,7 @@ f2b87423de097addae71baa5116283686345b77c4f9c5e8e80c13ff55873ed62  dsssl/math.dsl
 caed0859625eca3c0662c839fee4a89227afc87dfb9e54630fc3cd1e695de990  dsssl/numbers.dsl
 26c9e9c68d40a2860073c4690c392926841b2049c77a4891e60bc052ffa3e690  dsssl/others.dsl
 1f57685d2e2377ecaa4cba97be0ad83994186835076180b3e58a02554f0be93f  dsssl/pages.dsl
-697ebb20536c348ab2f357304ff0191b2efb532e675b4018f418654c23c4020f  dsssl/param.dsl
+4f286d3cb85c97dd15dfd4bc04feb735f60906e263ad7981af6592fe11ffa3d3  dsssl/param.dsl
 fe35fdeb77f16e36703f50743ddbc7024695390c42a532d4caabc3f5a0f5e7f2  dsssl/people.dsl
 7e6790a87f4a26400f23e05a8cd7cb1230988d9db6b9c704892555374bbe0778  dsssl/references.dsl
 3162e3bcc0c6b1ee1e2bdaa9680dd8eb0617214b73880c633910cec0696b52e2  dsssl/scaly.dsl
